@@ -23171,3 +23171,5 @@ code |
 | 2026-11-28 10:01 UTC | Plan milestone 2026.11.806 | OK | 14 tasks proposed |
 | 2026-11-28 10:43 UTC | Milestone 2026.11.806 activated | OK | 14 tasks queued |
 | 2026-11-28 13:06 UTC | Exp9507: Fix Exp9493 _YAML_CACHE memory-leak and m | OK | 121 passed, 1 warning in 526.38s (0:08:46) |
+| 2026-11-28 13:09 UTC | Exp9494: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9507-contract.contract_ready_score (actual=0 == expected=1) |
+| 2026-11-28 13:11 UTC | Exp9495: Execute the complete remediated V805 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9508-validation-closure) |
