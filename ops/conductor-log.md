@@ -23183,3 +23183,4 @@ code |
 | 2026-11-28 13:45 UTC | Exp9517: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9515-logit-admission) |
 | 2026-11-28 13:45 UTC | Exp9518: Audit primary gains, Selective-CRC (2512. | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9515-logit-admission) |
 | 2026-11-28 13:45 UTC | Exp9505: Measure complete service costs and operat | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9511-logit-runtime) |
+| 2026-11-28 14:16 UTC | Exp9520: Reconcile fourteen V806 outcomes and exac | OK | 89 passed, 1 warning in 74.04s (0:01:14) |
