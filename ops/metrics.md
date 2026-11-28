@@ -5009,3 +5009,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-11-25T19:12:49Z | 2026-11-25T19:23:26Z | Plan milestone 2026.11.804 (Exp9479-Exp9492): scan arXiv and secondary sources, append `research-references.md`, preserve V803 queue and design byte-for-byte, emit matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md`, and pass all parity, gate, schema, and exclusion-manifest linters. | unavailable |
+
+
+## Session: 2026-11-28 Milestone 2026.11.806 Operational Retrospective
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-28T14:22:46Z | 2026-11-28T14:24:40Z | Write operational retrospective for milestone 2026.11.806 (`results/operational_retro_2026_11_806.json`) preserving locked fields and appending `ops/changelog.md` and `docs/research-log.md`. | unavailable |

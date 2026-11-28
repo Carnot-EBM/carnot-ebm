@@ -1,0 +1,47 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.806",
+  "generated_at": "2026-11-28T14:22:32Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 5.0,
+  "experiments_completed": 3,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9520: Reconcile fourteen V806 outcomes and exact continuation boundaries",
+      "duration_minutes": 4.27,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9507: Fix Exp9493 _YAML_CACHE memory-leak and mutation defects, isolate V805 ",
+      "duration_minutes": 0.68,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9510: Advance Victris to v7 with Sequence-Form Consistent Opponent Modeling (",
+      "duration_minutes": 0.02,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.806 completed 3 synthesis-only experiments (0 compute-bound) in 5.0 total wall-time minutes (5 minutes / 0.1 hours, averaging 2 minutes per experiment) via disk-mtime reconstruction (retro_timing_fallback, after the live git-log path found 0 commits). Execution time was concentrated in Exp9520 (4.27 minutes / 4min [synthesis_only]), followed by Exp9507 (0.68 minutes / 1min [synthesis_only]) and Exp9510 (0.02 minutes / 0min [synthesis_only]). Because 0 compute-bound tasks ran, gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported GPU monitor not available (no data available this milestone for compute-bound GPU utilization).",
+  "bottlenecks_identified": [
+    "Capstone reconciliation dominance in synthesis-only execution: Exp9520 (Reconcile fourteen V806 outcomes and exact continuation boundaries) consumed 4.27 minutes (4min [synthesis_only]) of the 5.0 total wall-time minutes across the 3 completed synthesis-only experiments, compared to 0.68 minutes (1min [synthesis_only]) for Exp9507 and 0.02 minutes (0min [synthesis_only]) for Exp9510.",
+    "Primary git-log timing path returned 0 commits, requiring fallback to disk-mtime reconstruction (retro_timing_fallback, reconstructed_from_disk_mtime: true) to recover timing for the 3 completed experiments.",
+    "GPU telemetry unavailability: GPU STATE reported 'GPU monitor not available' (no data available this milestone for GPU utilization; non-blocking for this milestone because compute_bound_experiments_count is 0 and gpu_idle_on_compute_bound_tasks is null)."
+  ],
+  "improvements_suggested": [
+    "Pre-index outcome artifacts and continuation-boundary checks prior to capstone execution so reconciliation tasks like Exp9520 (4.27 minutes / 4min [synthesis_only]) avoid repeated sequential inspection across all 14 milestone tasks.",
+    "Align milestone activation markers with experiment commit timestamps so the primary live git-log timing query captures completed tasks directly without falling back to disk-mtime reconstruction (retro_timing_fallback).",
+    "Restore GPU monitor telemetry collection ahead of milestones containing compute-bound tasks (GGUF/CUDA/requires_gpu) so GPU utilization and multi-model DualGPURunner engagement can be verified when compute_bound_experiments_count > 0."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Cache validated task outcome summaries incrementally as experiments finish to trim capstone reconciliation wall time from 4.27 minutes (4min) on tasks like Exp9520.",
+    "Synchronize experiment commit logging with milestone timing window boundaries so live git-log extraction succeeds without relying on retro_timing_fallback disk-mtime reconstruction.",
+    "Enable health checks on the GPU monitor service before launching compute-bound workloads so GPU STATE telemetry is available when compute_bound_experiments_count > 0."
+  ],
+  "estimated_time_savings_pct": 40,
+  "meta_reflection": "All 3 completed tasks in milestone 2026.11.806 (Exp9520 at 4.27 minutes, Exp9507 at 0.68 minutes, and Exp9510 at 0.02 minutes) were synthesis-only (compute_bound_experiments_count: 0), so zero GPU utilization is expected behavior rather than a bottleneck (gpu_idle_on_compute_bound_tasks: null). Wall-time optimization for synthesis-only runs should target the 4.27-minute capstone reconciliation step (Exp9520) and primary git-log commit attribution rather than GPU harness changes."
+}
