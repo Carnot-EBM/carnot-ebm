@@ -1,7 +1,10 @@
 """REQ-REPORT-9208-V784: private original inputs keep successor queues out of old reducers."""
 
-import hashlib
+from collections.abc import Iterator
 from contextvars import ContextVar
+from copy import deepcopy
+import gc
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,7 +21,7 @@ from carnot.reporting import (
     v746_retained_evidence,
     v764_capstone_sources,
 )
-from carnot.reporting.current_work_receipt import atomic_json, sha256_file
+from carnot.reporting.current_work_receipt import sha256_file
 
 ROOT = Path(__file__).resolve().parents[3]
 _COLD_BASE = Path("/var/tmp/pytest-carnot-ianblenke/20261117T164052-1826645-9c4b92b6")
@@ -41,15 +44,21 @@ _V792_ARCHIVE_PIN = "sha256:9344787ee1d1999a90d9dd0153238f0386cb730869a8e4ab87cd
 _V792_CONFIG_PIN = "sha256:c50b4dd75343d92f385bdfba952f6c8b4b97f02e42d93bffc420beb45fc634b0"
 _V793_ARCHIVE_PIN = "sha256:a224c7d71332f5e8f02fda8c4c3b41e7c29dc6dc6a49e4e74d3e4e19cb9b6e1c"
 _V793_CONFIG_PIN = "sha256:051059dab44329f56c635ab711120eedf6f802999611cc4400b124c925b70ca4"
+_V805_ARCHIVE_PIN = "sha256:3e735565787cf06588abcd6ade61d7617c2798f936ea1708548938f9aa35ef2c"
+_V805_CONFIG_PIN = "sha256:ee9114435440a78cff584623dfe20ddafa4986b9ed4827abacfb2118ddcf06d9"
+_V805_CAPSTONE_CONFIG_PIN = (
+    "sha256:c73e779012265293645480110aff3f0993e5342c93b17d3d4603ad41a3d40528"
+)
 _COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
 _CACHE_FILE = _COLD_TERMINAL / "hci_caches_v1.pkl"
 _LOADED_CACHES: dict[str, Any] = (
     pickle.loads(_CACHE_FILE.read_bytes()) if _CACHE_FILE.is_file() else {}
 )
-_DIGESTS: dict[tuple[str, int, int, int, int], str] = _LOADED_CACHES.get("digests", {})
+_DIGESTS: dict[tuple[str, int, int, int, int], str] = _LOADED_CACHES.pop("digests", {})
 _ROOT_SOURCES: dict[tuple[str, int, str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
 _AUTHENTICATED: ContextVar[dict[str, Any] | None] = ContextVar("root_dependencies", default=None)
-_reporting._vo_hit({"affected_v789_paths": []})
+_original_vo_hit = _reporting._vo_hit
+_reporting._VO_CACHE.clear()
 _LINEAGE_SPECS: tuple[tuple[int, str, str, str, str], ...] = (
     (
         794,
@@ -212,6 +221,10 @@ CAPSTONES = {
         "experiment_9296_v790_capstone.json",
         "sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8",
     ),
+    805: (
+        "experiment_9506_v805_capstone.json",
+        "sha256:ea5678552a306a3652c5cdaa02a3238cc673ff4ee76b3535325877cd2c9b0c42",
+    ),
 }
 
 
@@ -225,11 +238,67 @@ def _digest(path: Path) -> str:
     return _DIGESTS[key]
 
 
+def _table_chunks(value: Any, indent: int | None = None) -> Iterator[str]:
+    """Encode inventory dictionaries in bounded pieces without doubling whole-table buffers."""
+    if isinstance(value, dict) and value:
+        prefix = "\n" + "  " * (indent + 1) if indent is not None else ""
+        yield "{" + prefix
+        for index, key in enumerate(sorted(value)):
+            if index:
+                yield "," + prefix
+            yield json.dumps(key) + (": " if indent is not None else ":")
+            yield from _table_chunks(value[key], None if indent is None else indent + 1)
+        yield ("\n" + "  " * indent if indent is not None else "") + "}"
+    elif indent is None:
+        yield json.dumps(value, sort_keys=True, separators=(",", ":"))
+    else:
+        yield json.dumps(value, indent=2, sort_keys=True).replace("\n", "\n" + "  " * indent)
+
+
+def _stream_canonical_hash(value: Any) -> str:
+    """Hash canonical JSON bytes in bounded chunks without allocating whole-table strings."""
+    digest = hashlib.sha256()
+    for chunk in _table_chunks(value):
+        digest.update(chunk.encode("utf-8"))
+    return "sha256:" + digest.hexdigest()
+
+
+def atomic_json(path: Path, value: Any) -> None:
+    """Write indented JSON atomically in bounded chunks and seed the file digest cache."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.tmp-{os.getpid()}")
+    digest = hashlib.sha256()
+    with temporary.open("wb") as stream:
+        for chunk in _table_chunks(value, 0):
+            encoded = chunk.encode("utf-8")
+            digest.update(encoded)
+            stream.write(encoded)
+        digest.update(b"\n")
+        stream.write(b"\n")
+    temporary.replace(path)
+    resolved = path.resolve()
+    st = resolved.stat()
+    _DIGESTS[(str(resolved), st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size)] = (
+        "sha256:" + digest.hexdigest()
+    )
+
+
+def _bounded_vo_hit(value: Any) -> tuple[str, bytes, str] | None:
+    """Skip bulky optional archives while preserving small authenticated private caches."""
+    cache = _reporting._VO_FILE
+    if not _reporting._VO_CACHE and cache.is_file() and cache.stat().st_size > 1_000_000:
+        return None
+    return _original_vo_hit(value)
+
+
+_reporting._vo_hit = _bounded_vo_hit
+_reporting._orig_canon = _stream_canonical_hash
+_reporting._cwr.atomic_json = atomic_json
 logit_methods_9126.sha256_file = _digest
 encoder_head_diagnosis_8972.sha256_file = _digest
 v746_retained_evidence.sha256_file = _digest
 v764_capstone_sources.sha256_file = _digest
-_YAML_CACHE: dict[str, Any] = _LOADED_CACHES.get("yaml", {})
+_YAML_CACHE: dict[str, Any] = dict(list(_LOADED_CACHES.pop("yaml", {}).items())[-2:])
 _FAST_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
     b'  "scan_rows": [\n': (b"  ],\n", b'  "scan_rows": [],\n'),
@@ -238,10 +307,11 @@ _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
     b'  "validation_obligations": {\n': (b"  },\n", b'  "validation_obligations": {},\n'),
     b'  "validation_scope_manifest": {\n': (b"  },\n", b'  "validation_scope_manifest": {},\n'),
 }
-_COMPACT_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.get("compact", {})
-_PROJECTED_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.get("projected", {})
-_JSON_CACHE: dict[str, Any] = _LOADED_CACHES.get("json", {})
-_V788_CACHE: dict[str, str] = _LOADED_CACHES.get("v788", {})
+_COMPACT_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.pop("compact", {})
+_PROJECTED_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.pop("projected", {})
+_JSON_CACHE: dict[str, Any] = _LOADED_CACHES.pop("json", {})
+_V788_CACHE: dict[str, str] = _LOADED_CACHES.pop("v788", {})
+gc.collect()
 _HIST_TOKEN = "__CARNOT_HIST_BASE__"
 _TPL_HB = _COLD_TERMINAL / "v788_tpl_hb"
 _V788_SUBROOTS: tuple[tuple[str, int, str], ...] = (
@@ -257,13 +327,17 @@ _V788_SUBROOTS: tuple[tuple[str, int, str], ...] = (
 
 
 def _cached_safe_load(stream: Any) -> Any:
-    """Cache multi-megabyte completion archives across repeated replay checks."""
-    raw = stream.encode("utf-8") if isinstance(stream, str) else stream
-    if isinstance(raw, bytes) and len(raw) >= 100_000:
-        key = hashlib.sha256(raw).hexdigest()
-        return _YAML_CACHE.get(key) or _YAML_CACHE.setdefault(
-            key, yaml.load(raw, Loader=_FAST_LOADER)
-        )
+    """Cache multi-megabyte completion archives with a 2-entry LRU bound and defensive copy."""
+    if isinstance(stream, bytes) and len(stream) >= 1_000_000:
+        key = hashlib.sha256(stream).hexdigest()
+        if key in _YAML_CACHE:
+            value = _YAML_CACHE.pop(key)
+        else:
+            while len(_YAML_CACHE) >= 2:
+                _YAML_CACHE.pop(next(iter(_YAML_CACHE)))
+            value = yaml.load(stream, Loader=_FAST_LOADER)
+        _YAML_CACHE[key] = value
+        return deepcopy(value)
     return yaml.load(stream, Loader=_FAST_LOADER)
 
 
@@ -334,7 +408,9 @@ def cached_v788_inspect(prior_mod: Any, historical_base: Path) -> dict[str, Any]
             )
         )
         _LOADED_CACHES["saved"] = True
-    return dict(json.loads(raw_tpl.replace(_HIST_TOKEN, str(historical_base))))
+    result = dict(json.loads(raw_tpl.replace(_HIST_TOKEN, str(historical_base))))
+    gc.collect()
+    return result
 
 
 def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]:
@@ -832,6 +908,67 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
         sources["research-roadmap.yaml"] = sources[
             "openspec/change-proposals/research-roadmap-v793-queue-preserved-20261123.yaml"
         ]
+    if generation == 805:
+        sources.update(
+            {
+                "openspec/change-proposals/v805-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v805-contract-inputs.json"),
+                    sha256=_V805_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/v805-capstone-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v805-capstone-inputs.json"),
+                    sha256=_V805_CAPSTONE_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v805-preserved-20261128.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v805-preserved-20261128.md"
+                    ),
+                    sha256="sha256:77441db3ccf25f8942b26b3165b140489389d8b12a83ff7a82810dfa8bbfbca1",
+                ),
+                "openspec/change-proposals/research-roadmap-v805-queue-preserved-20261128.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v805-queue-preserved-20261128.yaml"
+                    ),
+                    sha256="sha256:c179b01c3ec2de7d439ad290cfb2799e9068770398cc869b016fe9444940d3a0",
+                ),
+                "results/experiment_9493_v805_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9493_v805_contract.json"),
+                    sha256="sha256:da93b8990b9e8338b3f02e95bfd1c6f2e79d780cf25b19216dbc9059742f91ab",
+                ),
+                "results/experiment_9496_v805_victris_cfr_opponent_search.json": dict(
+                    path=str(
+                        ROOT / "results/experiment_9496_v805_victris_cfr_opponent_search.json"
+                    ),
+                    sha256="sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e",
+                ),
+                "results/experiment_9506_v805_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9506_v805_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v805_slot in [
+            "exp9493-contract",
+            "exp9496-victris-cfr-opponent-search",
+        ]:
+            authenticated(work["values"][v805_slot]["value"]["work_reference"], read=False)
+        v805_target = _COLD_TERMINAL / "v805_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v805_target), sha256=_V805_ARCHIVE_PIN), read=False)
+            if v805_target.exists()
+            else v805_target.write_bytes(
+                (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.805\n", 1)[0]
+            )
+        )
+        sources["research-complete.yaml"] = dict(path=str(v805_target), sha256=_V805_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v805-preserved-20261128.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v805-queue-preserved-20261128.yaml"
+        ]
     if generation in {785, 786, 787}:
         sources.update(
             {
@@ -1043,6 +1180,8 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
     frozen = json.loads(authenticated(reference))
     for name, pin in frozen["pins"].items():
         sources[name] = sources.get(name, dict(path=str(ROOT / name), sha256=pin))
+    del value, work, frozen
+    gc.collect()
     return sources
 
 
@@ -1130,6 +1269,12 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
                 "results/experiment_9326_v793_validation_remediation.json",
                 "results/experiment_9327_forward_qualification.json",
             },
+            805: {
+                "results/experiment_9493_v805_contract.json",
+                "results/experiment_9494_validation_closure.json",
+                "results/experiment_9496_v805_victris_cfr_opponent_search.json",
+                "results/experiment_9506_v805_capstone.json",
+            },
         }.get(generation, set()):
             target = destination / name
             if target.exists() or target.is_symlink():
@@ -1156,4 +1301,5 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
     atomic_json(
         destination / "historical_inputs.json", dict(generation=generation, suite=suite, rows=rows)
     )
+    gc.collect()
     return destination

@@ -119612,3 +119612,139 @@ outside-checkout private CLI E2E-018/021 checks pass.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9506-V805 | Implemented (`python/carnot/reporting/v805_capstone.py`, `python/carnot/reporting/v805_capstone_evidence.py`, `python/carnot/reporting/v805_capstone_reduction.py`, `scripts/experiments/experiment_9506_v805_capstone.py`, `results/experiment_9506_v805_capstone.json`) | Implemented (`tests/python/test_v805_capstone_9506.py`) |
+
+
+## Planned V806 contract, _YAML_CACHE leak/mutation repair, isolated V805 roots, and twenty consumer shards — 2026-11-28
+
+### REQ-REPORT-9507-V806: Repair Exp9493 _YAML_CACHE memory-leak and mutation regression, isolate V780-V805 replay roots, memoize read-only root setup, qualify twenty bounded consumer shards with compact hashed sidecars, and bind fourteen matching V806 tasks
+
+Exp9507 SHALL authenticate V805, V793, V792, V791, V790, and V789 primary
+outcomes without copying bulky inline arrays:
+- V805 Exp9493 (`results/experiment_9493_v805_contract.json`,
+  `sha256:da93b8990b9e8338b3f02e95bfd1c6f2e79d780cf25b19216dbc9059742f91ab`,
+  `honest_verdict="complete_disqualified_v805_contract"`,
+  `contract_ready_score=0`, `replay_authority_ready_score=0`,
+  `source_ready_score=0`, `static_methods_ready_score=0`,
+  `online_methods_ready_score=0`), Exp9496
+  (`results/experiment_9496_v805_victris_cfr_opponent_search.json`,
+  `sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+  `honest_verdict="complete_null_victris_cfr_search_qualified_no_arena_sim"`,
+  `victris_cfr_search_ready_score=1`), Exp9506
+  (`results/experiment_9506_v805_capstone.json`,
+  `sha256:ea5678552a306a3652c5cdaa02a3238cc673ff4ee76b3535325877cd2c9b0c42`,
+  `honest_verdict="complete_blocked_declared_gate"`,
+  `reconciliation_ready_score=1`), and
+  `results/operational_retro_2026_11_805.json`
+  (`sha256:9a3ba5f0550e805ce007e0f5237c0c56850693444a283142963f9e9b5531a144`,
+  `experiments_completed=3`).
+- V793 Exp9325 (`results/experiment_9325_v793_contract.json`,
+  `sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`,
+  `contract_ready_score=1`, `replay_authority_ready_score=1`,
+  `source_ready_score=1`, `static_methods_ready_score=1`,
+  `online_methods_ready_score=1`), Exp9326
+  (`results/experiment_9326_v793_validation_remediation.json`,
+  `sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`,
+  `honest_verdict="complete_disqualified_v793_validation_remediation"`,
+  `shard_remediation_ready_score=0`), and Exp9327
+  (`results/experiment_9327_forward_qualification.json`,
+  `sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750`,
+  `honest_verdict="blocked_gate_check_failed"`).
+- V792 Exp9311 (`sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`)
+  and Exp9314 (`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`),
+  plus V789 Exp9270 (`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`)
+  and Exp9271 (`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`).
+
+Exp9507 SHALL fix both defects in `python/carnot/reporting/historical_contract_inputs.py`
+introduced in commit `5a0cda32f1` without weakening `pytest_memory_watchdog.py`
+(`500 MB`) or any test assertion:
+1. Restore `_cached_safe_load` to bytes-only `>= 1_000_000` bytes with a strict
+   bounded LRU cap of at most 2 entries and return `copy.deepcopy()` so mutated
+   parsed YAML objects never leak across tests, and explicitly release temporary
+   large dicts and call `gc.collect()` during import and root setup so all 8
+   previously failing shards (`v788_contract_a`, `v788_contract_b`,
+   `v788_capstone`, `v789`, `v790`, `v791_contract`, `v792_contract`,
+   `v793_contract`) complete with zero `Memory leak: +5xxMB` teardown errors
+   and `test_v788_contract_9255.py::test_complete_object_mutations_and_collisions`
+   passes cleanly.
+2. Add generation `805` to `python/carnot/reporting/historical_contract_inputs.py`
+   using the preserved V805 queue
+   (`openspec/change-proposals/research-roadmap-v805-queue-preserved-20261128.yaml`,
+   `sha256:c179b01c3ec2de7d439ad290cfb2799e9068770398cc869b016fe9444940d3a0`),
+   preserved V805 design
+   (`openspec/change-proposals/research-roadmap-v805-preserved-20261128.md`,
+   `sha256:77441db3ccf25f8942b26b3165b140489389d8b12a83ff7a82810dfa8bbfbca1`),
+   `openspec/change-proposals/v805-contract-inputs.json`
+   (`sha256:ee9114435440a78cff584623dfe20ddafa4986b9ed4827abacfb2118ddcf06d9`),
+   and `openspec/change-proposals/v805-capstone-inputs.json`
+   (`sha256:c73e779012265293645480110aff3f0993e5342c93b17d3d4603ad41a3d40528`),
+   omitting post-run V805 deliverables for `suite == "contract"` on generation
+   `805`.
+
+Exp9507 SHALL partition `direct_consumers` in `python/carnot/reporting/v806_contract.py`
+into twenty bounded shards with distinct `COVERAGE_FILE` (`.coverage.<shard>`)
+paths: `direct_consumers_core`, `direct_consumers_v782` through
+`direct_consumers_v787`, `direct_consumers_v788_contract_a` (`deadline=1200`),
+`direct_consumers_v788_contract_b` (`deadline=1800`),
+`direct_consumers_v788_capstone`, `direct_consumers_v789`,
+`direct_consumers_v790`, `direct_consumers_v791_contract` (`deadline=1800`),
+`direct_consumers_v791_victris` (`deadline=1200`),
+`direct_consumers_v792_contract` (`deadline=1800`),
+`direct_consumers_v792_victris` (`deadline=1200`),
+`direct_consumers_v793_contract` (`deadline=1800`),
+`direct_consumers_v805_contract` (`tests/python/test_v805_contract_9493.py`,
+`deadline=1800`), `direct_consumers_v805_victris`
+(`tests/python/test_victris_cfr_opponent_search_9496.py`, `deadline=1200`), and
+`direct_consumers_v805_capstone` (`tests/python/test_v805_capstone_9506.py`,
+`deadline=1800`), keeping `verify_v788_contract_partition` strict and keeping
+`owned_changed_paths` coverage-list parity and compact hashed sidecars (`< 10 MB`
+primary JSON). It SHALL parse `## Full machine-readable contract` in
+`openspec/change-proposals/research-roadmap-vNEXT.md` and compare all fourteen
+complete ordered V806 task objects (`exp9507` through `exp9520`) against
+`research-roadmap.yaml`. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9507-V806: Twenty split shards, bounded LRU _YAML_CACHE with defensive copy, isolated V780-V805 roots, V794-V804 preserved lineage, compact hashed sidecars, coverage-list parity, and fourteen-task parity
+
+Owned tests and all twenty partitioned direct-consumer shards execute against
+isolated V780 through V793 and V805 historical roots in fresh private processes
+outside the checkout without `PYTHONPATH` and pass under the unchanged 500 MB
+`pytest_memory_watchdog.py` threshold. `_cached_safe_load` caches only `bytes`
+inputs `>= 1_000_000` bytes with at most 2 LRU entries and returns defensive
+deep copies so in-place test mutations never corrupt cached YAML trees. The
+measured coverage file list equals `work["scope"]["owned_changed_paths"]` and
+reaches 100 percent statement coverage with zero exclusions. Bulky
+`validation_scope_manifest`, `validation_obligations`, and
+`historical_input_roots` tables are written to hashed sidecars under `raw` and
+referenced by compact summary objects in `results/experiment_9507_v806_contract.json`
+(`< 10 MB`). When all twenty shards, owned tests, scoped Ruff check/format,
+strict mypy, spec coverage, and E2E-018/021 checks pass,
+`replay_authority_ready_score`, `source_ready_score`,
+`static_methods_ready_score`, `online_methods_ready_score`, and
+`contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9507-V806-CONTROLS: _YAML_CACHE LRU bound and mutation-isolation controls, primary-JSON compactness guard, coverage-list mismatch rejection, disjoint V788-contract partition controls, isolated V780-V805 root tamper rejection, interleaved replay, and external absence controls
+
+The bounded historical cache SHALL preserve shared serialization behavior for
+small private caches. Importing historical root support SHALL NOT disable cache
+authentication or change the public reporting helpers' private digest receipts.
+Large text streams remain uncached; LRU hits refresh recency before eviction.
+V805 Exp9493's source, static, and online readiness scores SHALL remain their
+authenticated observed zeros. Its validation failure does not revise V793's
+qualified protocol authority or confer current validation credit.
+V805 root setup SHALL preserve producer projection cache identity, so fresh
+capstone replay reads the same authenticated projection as the creating process.
+
+Mutating the dict returned by `_cached_safe_load` on a `>= 1_000_000`-byte YAML
+archive leaves subsequent `_cached_safe_load` calls unmutated, `_YAML_CACHE`
+never exceeds 2 entries, and `< 1_000_000`-byte YAML streams are never cached
+in `_YAML_CACHE`. The primary JSON deliverable
+`results/experiment_9507_v806_contract.json` remains strictly below 10 MB
+(`10_485_760` bytes), with `compact_guard` and cold replay rejecting any bloated
+inline primary or tampered compact sidecar. Any mismatch between
+`work["scope"]["owned_changed_paths"]` and `owned_statement_coverage["files"]`
+is rejected by `receipts_pass`. Any overlap or dropped test in the V788-contract
+node partition raises `v788_contract_shard_partition_drift`. Tampering with
+isolated V780-V793 or V805 historical roots or injecting post-run deliverables
+into isolated contract roots raises `historical_input_drift`. Interleaved
+replays and private CLI E2E-018/021 checks pass on authentic artifacts and fail
+on tampered or rehashed inputs.
