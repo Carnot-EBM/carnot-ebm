@@ -119207,3 +119207,180 @@ existence checks and cleanup of that same path SHALL address its private output.
 Paths that have not been redirected SHALL retain their original read behavior
 and all existing tracked-evidence deletion checks. Absolute tracked paths SHALL
 remain protected even after a relative write to the same basename.
+
+## Proposed V805 research milestone — 2026-11-28
+
+Status: planned and scoped for V805 execution. All historical V780 through V804
+outcomes, quarantines, and zero gates remain unchanged history.
+
+### REQ-REPORT-9493-V805: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pre-tests, qualify seventeen consumer shards with compact sidecars, and bind fourteen matching V805 tasks
+
+Exp9493 SHALL authenticate original Exp9097 human source custody (900 responses
+across 300 question groups, `TRAIN=150`, `CAL=50`, `TEST=100`, three lexical
+100-qid shards `0:100`, `100:200`, `200:300`), Exp9126 five-arm static protocol,
+Exp9132 six-arm delayed learning protocol (separate `TRAIN100` initialization),
+Exp9211 qualified target-identifiability and affine label-ambiguity primary
+(`sha256:00da04356c958a063793c21d85287653e38eda69c85c65ca1819426519852610`),
+Exp9225 qualified selective-deferral and spline-support primary
+(`sha256:73125a9151fc8be16793ccd1daf3e2b369c5ac0929eac5a088cea7863ed8a4af`),
+Exp9244 qualified conformal-risk, CA-OCRC, and Mycelium provenance primary
+(`sha256:36890bc36e8a84c4d91b8d8bff2d60698de061938f591dafbf7845c38fe2e693`),
+Exp9258 V788 Victris Arena state-energy harness primary
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score=1`), Exp9270 V789 corpus prefilter primary
+(`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`,
+`corpus_scan_ready_score=1`), Exp9271 V789 forward qualification primary
+(`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`,
+`forward_validation_ready_score=0`), Exp9272 V789 Victris EPO trainer primary
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score=1`), Exp9286 V790 Victris K-head ensemble self-play
+primary (`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score=1`), Exp9296 V790 capstone primary
+(`sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8`,
+`reconciliation_ready_score=1`), Exp9297 V791 contract primary
+(`sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c`,
+`contract_ready_score=0`, `replay_authority_ready_score=0`), Exp9298 V791
+pre-gate refusal artifact
+(`sha256:b7b973efc843ee1e122a948ab2daed9f82ca73a8fde3f12f1fceee74d286638c`,
+`honest_verdict="blocked_gate_check_failed"`), Exp9300 V791 Victris conformal
+belief-energy primary
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score=1`), Exp9311 V792 contract primary
+(`sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`,
+`contract_ready_score=0`, `replay_authority_ready_score=1`,
+`source_ready_score=1`, `static_methods_ready_score=1`,
+`online_methods_ready_score=1`), Exp9312 V792 pre-gate refusal artifact
+(`sha256:c7819ea84a48e67a38576eadeda00f89a37fa29c1329927c44f68c195ffe3057`,
+`honest_verdict="blocked_gate_check_failed"`), Exp9314 V792 Victris
+TD-calibrated horizon-energy primary
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score=1`), Exp9325 V793 contract primary
+(`sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`,
+`contract_ready_score=1`, `replay_authority_ready_score=1`,
+`source_ready_score=1`, `static_methods_ready_score=1`,
+`online_methods_ready_score=1`), Exp9326 V793 validation remediation primary
+(`sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`,
+`honest_verdict="complete_disqualified_v793_validation_remediation"`,
+`shard_remediation_ready_score=0`), and Exp9327 V793 pre-gate refusal artifact
+(`sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750`,
+`honest_verdict="blocked_gate_check_failed"`) without copying bulky inline
+arrays into the V805 primary JSON. It SHALL preserve V789 through V804 outcomes
+and preserved V794 through V804 queue, design, and operational retrospective
+hashes (`experiments_completed=0`) as immutable historical facts.
+
+Exp9493 SHALL extend `python/carnot/reporting/historical_contract_inputs.py`
+with isolated historical root construction for generation 793 using the preserved
+V793 active queue
+(`openspec/change-proposals/research-roadmap-v793-queue-preserved-20261123.yaml`
+`sha256:0ac9200effebb9f6211452203cf86856ad942b75a558cf2be6e8ca29521ca5cd`),
+the preserved V793 design document
+(`openspec/change-proposals/research-roadmap-v793-preserved-20261123.md`
+`sha256:ee5b626373ab752d0e61159e08d51221f4346563a1e1aacef4ee60974190570d`),
+and `openspec/change-proposals/v793-contract-inputs.json`
+(`sha256:051059dab44329f56c635ab711120eedf6f802999611cc4400b124c925b70ca4`),
+omitting post-run V793 deliverables (`experiment_9325`, `experiment_9326`,
+`experiment_9327`) when `suite == "contract"` so `test_v793_contract_9325.py`
+executes cleanly against its isolated V793 authority. It SHALL add safe
+read-only root memoization in `historical_contract_inputs.py` that preserves
+per-test tamper isolation and fresh private copies on write. It SHALL keep exact
+`owned_changed_paths` coverage-list parity in `v805_contract.py` by passing
+`work["scope"]["owned_changed_paths"]` identically to
+`legacy.lifecycle.measured(...)` and requiring exact file-set equality in
+`receipts_pass` at 100 percent statement coverage with zero exclusions. It SHALL
+store bulky `validation_scope_manifest`, `validation_obligations`, and
+`historical_input_roots` tables as hashed sidecar files under
+`results/raw/experiment_9493_v805_contract/` so
+`results/experiment_9493_v805_contract.json` stays strictly under 10 MB.
+
+Exp9493 SHALL partition `direct_consumers` into seventeen bounded shards with
+distinct `COVERAGE_FILE` (`.coverage.<shard>`) paths: `direct_consumers_core`,
+`direct_consumers_v782`, `direct_consumers_v783`, `direct_consumers_v784`,
+`direct_consumers_v785`, `direct_consumers_v786`, `direct_consumers_v787`,
+`direct_consumers_v788_contract_a` (`deadline=1200`),
+`direct_consumers_v788_contract_b` (`deadline=1800`),
+`direct_consumers_v788_capstone`, `direct_consumers_v789`,
+`direct_consumers_v790`, `direct_consumers_v791_contract` (`deadline=1800`),
+`direct_consumers_v791_victris` (`deadline=1200`),
+`direct_consumers_v792_contract` (`deadline=1800`),
+`direct_consumers_v792_victris` (`deadline=1200`), and
+`direct_consumers_v793_contract` (`tests/python/test_v793_contract_9325.py`,
+`deadline=1800`), keeping `verify_v788_contract_partition` strict.
+
+Exp9493 SHALL keep `protocol_owners` validation strict in fresh cold-replay
+processes for `entropy_reference_protocol`, `label_ambiguity_protocol`,
+`selective_deferral_protocol`, and `conformal_risk_protocol`. It SHALL parse the
+fenced YAML block under `## Full machine-readable contract` in
+`openspec/change-proposals/research-roadmap-vNEXT.md` and compare all fourteen
+complete ordered V805 task objects (`exp9493` through `exp9506`) against the
+active queue, accepting only conductor literal-brace encoding. Declare
+`no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+`generated_tokens=0`.
+
+#### SCENARIO-REPORT-9493-V805: Seventeen split shards, disjoint V788-contract node partition, isolated V780-V793 roots, V794-V804 preserved lineage, memoized root setup, compact hashed sidecars, coverage-list parity, and fourteen-task parity
+
+Owned tests and all seventeen partitioned direct-consumer shards execute against
+isolated V780 through V793 historical roots in fresh private processes outside
+the checkout without `PYTHONPATH`. Isolating `direct_consumers_v793_contract`
+(`1800` seconds) and memoizing read-only historical root setup preserves every
+test function with zero overlap and zero omissions while keeping sequential
+smart-subset pre-tests below the 1200-second cap. The measured coverage file
+list equals `work["scope"]["owned_changed_paths"]` and reaches 100 percent
+statement coverage with zero exclusions. Bulky `validation_scope_manifest`,
+`validation_obligations`, and `historical_input_roots` tables are written to
+hashed sidecars under `raw` and referenced by compact summary objects in the
+primary JSON (`< 10 MB`). Fresh cold replay validates all four protocol sidecars
+against their immutable owning configurations and verifies all compact sidecar
+hashes. When all seventeen shards, owned tests, scoped Ruff check/format, strict
+mypy, spec coverage, and E2E-018/021 checks pass,
+`replay_authority_ready_score`, `source_ready_score`,
+`static_methods_ready_score`, and `online_methods_ready_score` qualify (`1`),
+and `contract_ready_score` qualifies (`1`) when all fourteen ordered V805 task
+objects match between the embedded YAML contract and active queue.
+
+#### SCENARIO-REPORT-9493-V805-CONTROLS: Primary-JSON compactness guard, coverage-list mismatch rejection, disjoint V788-contract partition controls, isolated V780-V793 root tamper rejection, interleaved replay, and external absence controls
+
+The primary JSON deliverable `results/experiment_9493_v805_contract.json` remains
+strictly below 10 MB (`10_485_760` bytes), with `compact_guard` and cold replay
+rejecting any bloated inline primary or tampered compact sidecar. Any mismatch
+between `work["scope"]["owned_changed_paths"]` and the measured coverage file
+list in `owned_statement_coverage["files"]` is rejected by `receipts_pass`,
+setting `required_checks_passed=false`, `contract_ready_score=0`, and
+`replay_authority_ready_score=0`. Any overlap or dropped test in the
+`direct_consumers_v788_contract_a` and `direct_consumers_v788_contract_b` node
+partition raises `v788_contract_shard_partition_drift`. Tampering with isolated
+V780, V781, V789, V790, V791, V792, or V793 historical roots or injecting
+post-run deliverables into isolated contract roots raises
+`historical_input_drift`. Private CLI publication, refusal, tamper, and cold
+replay execute outside the checkout without `PYTHONPATH` under E2E-018/021.
+Interleaved V792, V793, and V805 replays pass on authentic artifacts and fail on
+rehashed tampering. Missing external inputs or omitted planner slots block with
+`blocked_no_run` and exact `gate_check_summary` operands that distinguish
+`missing_file`, `missing_field`, and observed `0`.
+
+## Implementation Status (REQ-REPORT-9493-V805)
+
+Root setup SHALL memoize authenticated source recipes per generation and authority
+root. Every reuse SHALL reauthenticate the recipe dependencies and destination
+files. Writable authority files SHALL be separate private copies; changing one
+test root SHALL neither change another root nor replace the cached authority.
+SCENARIO-REPORT-9493-V805-CONTROLS covers recipe reuse, private-copy isolation,
+and source tampering after a cache hit.
+Restored cold-replay receipts and logs SHALL also remain authenticated recipe
+dependencies after their first materialization.
+Historical V783 queue selection SHALL use its pinned `research-roadmap.yaml`
+name even when a successor `research-roadmap-next.yaml` exists in the checkout.
+Compact sidecar encoding SHALL stream canonical hashing and stored JSON, including
+inherited compact tables, without materializing a second whole-table string.
+The stored bytes and canonical digest SHALL match the existing encoding.
+Qualification SHALL bound independent shard execution to eight workers while
+retaining every frozen command, coverage path, and per-shard deadline.
+
+Complete task comparison SHALL reject shared field omissions. Each embedded and
+queued task must retain `title`, `phase`, `deliverable`, `MODEL_SPECS`,
+`inference_substrate_class`, and `prompt`. Matching hashes and matching reduced
+objects cannot replace these fields. Missing fields retain `missing_field`
+operands under SCENARIO-REPORT-9493-V805-CONTROLS.
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9493-V805 | Implemented (`python/carnot/reporting/v805_contract.py`, `python/carnot/reporting/v805_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9493_v805_contract.py`, `results/experiment_9493_v805_contract.json`) | Implemented (`tests/python/test_v805_contract_9493.py`) |

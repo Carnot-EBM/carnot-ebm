@@ -21,11 +21,7 @@ CLI, TEST = f"scripts/experiments/{NAME}.py", "tests/python/test_v783_contract_9
 CONFIG = "openspec/change-proposals/v783-contract-inputs.json"
 FROZEN = json.loads((ROOT / CONFIG).read_bytes())
 DESIGN = "openspec/change-proposals/research-roadmap-vNEXT.md"
-ACTIVE = (
-    "research-roadmap-next.yaml"
-    if (ROOT / "research-roadmap-next.yaml").exists()
-    else "research-roadmap.yaml"
-)
+ACTIVE = "research-roadmap.yaml"
 ARCHIVE = "openspec/change-proposals/research-roadmap-v782-preserved-20261117.md"
 QUEUE = "openspec/change-proposals/research-roadmap-v782-queue-preserved-20261117.yaml"
 COLLISION_INPUTS = ["research-complete.yaml", "ops/exclusion_manifest.yaml"]
