@@ -23200,3 +23200,4 @@ code |
 | 2026-11-28 19:39 UTC | Exp9531: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9529-logit-admission) |
 | 2026-11-28 19:39 UTC | Exp9532: Audit primary gains, GLCP (2607.23165), B | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9529-logit-admission) |
 | 2026-11-28 19:39 UTC | Exp9533: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9525-logit-runtime) |
+| 2026-11-28 20:06 UTC | Exp9534: Reconcile fourteen V807 outcomes and exac | OK | 89 passed, 1 warning in 76.46s (0:01:16) |
