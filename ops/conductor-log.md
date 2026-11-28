@@ -23188,3 +23188,5 @@ code |
 | 2026-11-28 16:25 UTC | Plan milestone 2026.11.807 | OK | 14 tasks proposed |
 | 2026-11-28 16:56 UTC | Milestone 2026.11.807 activated | OK | 14 tasks queued |
 | 2026-11-28 18:48 UTC | Exp9521: Run four latency-sensitive Victris shards | OK | 125 passed, 1 warning in 736.63s (0:12:16) |
+| 2026-11-28 18:51 UTC | Exp9522: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9521-contract.contract_ready_score (actual=0 == expected=1) |
+| 2026-11-28 18:53 UTC | Exp9523: Execute the complete remediated V807 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9522-validation-closure) |
