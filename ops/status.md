@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-28 (Milestone 2026.11.807 operational retrospective)
+
+## 2026-11-28 UTC — Milestone 2026.11.807 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_807.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed synthesis-only experiments (0 compute-bound) across 6.4 total wall-time minutes (6 minutes / 0.1 hours, averaging 2 minutes per experiment): synthesis-only `Exp9534: Reconcile fourteen V807 outcomes and exact continuation boundaries` (4.4 min / 4min, `compute_bound: false`), synthesis-only `Exp9521: Run four latency-sensitive Victris shards serially without coverage tra` (1.95 min / 2min, `compute_bound: false`), and synthesis-only `Exp9524: Advance Victris to v8 with Depth-Limited Matrix-Valued Counter-Strategi` (0.03 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pass cached serial latency-sensitive Victris shard receipts from `Exp9521` (1.95 min / 2min) and Victris v8 depth-limited matrix-valued counter-strategy artifacts from `Exp9524` (0.03 min / 0min) directly into fourteen-outcome V807 reconciliation in `Exp9534` (4.4 min / 4min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-28 (Milestone 2026.11.805 operational retrospective)
 
 ## 2026-11-28 UTC — Milestone 2026.11.805 operational retrospective
