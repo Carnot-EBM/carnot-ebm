@@ -23167,3 +23167,4 @@ code |
 | 2026-11-28 08:04 UTC | Exp9504: Audit primary gains, CPC/E2-LoRA/Hybrid-V | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9501-logit-admission) |
 | 2026-11-28 08:04 UTC | Exp9505: Measure complete service costs and operat | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9497-logit-runtime) |
 | 2026-11-28 08:04 UTC | Exp9506: Reconcile fourteen V805 outcomes and exac | OK | Deliverable already exists in repo |
+| 2026-11-28 09:26 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
