@@ -23138,3 +23138,4 @@ code |
 | 2026-11-28 00:22 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_moat_claim_rigor age-week 1: OPEN 7 days: REAL_BUG  |
 | 2026-11-28 03:41 UTC | Exp9493: Isolate V793-V804 historical roots, memoi | SKIP | Pre-tests failing, self-heal failed: |
 | 2026-11-28 04:53 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_classify_current_task_inference_claim age-week 9: OPEN 6 |
+| 2026-11-28 05:51 UTC | Exp9493: Isolate V793-V804 historical roots, memoi | OK | 116 passed, 1 warning in 244.24s (0:04:04) |
