@@ -23139,3 +23139,5 @@ code |
 | 2026-11-28 03:41 UTC | Exp9493: Isolate V793-V804 historical roots, memoi | SKIP | Pre-tests failing, self-heal failed: |
 | 2026-11-28 04:53 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_classify_current_task_inference_claim age-week 9: OPEN 6 |
 | 2026-11-28 05:51 UTC | Exp9493: Isolate V793-V804 historical roots, memoi | OK | 116 passed, 1 warning in 244.24s (0:04:04) |
+| 2026-11-28 05:54 UTC | Exp9494: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9493-contract.contract_ready_score (actual=0 == expected=1) |
+| 2026-11-28 05:56 UTC | Exp9495: Execute the complete remediated V805 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9494-validation-closure) |
