@@ -120129,3 +120129,130 @@ rehashed inputs.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9521-V807 | Implemented (`python/carnot/reporting/v807_contract.py`, `python/carnot/reporting/v807_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9521_v807_contract.py`, `results/experiment_9521_v807_contract.json`) | Implemented (`tests/python/test_v807_contract_9521.py`) |
+
+
+## Planned V807 Victris v8 depth-limited matrix-valued counter-strategy leaf evaluator, Gate-Localized Conformal Prediction (GLCP), corrupted-feedback OCP, and 8-generation Conformal Elo — 2026-11-28
+
+### REQ-VICTRIS-9524-V807: Depth-limited matrix-valued counter-strategy leaf evaluator (2501.10464), Gate-Localized Conformal Prediction (GLCP) regime guard (2607.23165) with corrupted-feedback OCP (2605.20515), StratFormer/CPC/Safe-Subgame envelope, vectorized matrix CFR+ parity (2605.14277), and 8-generation Conformal Elo continuity under <5ms/tick
+
+Exp9524 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`),
+`results/experiment_9510_v806_victris_consistent_exploitation.json`
+(`sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+`victris_v7_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9524 SHALL implement:
+- `python/carnot/victris/depth_limited_counter.py`: advancing the Victris Arena
+  stack from `v7_exp9510` to `v8_exp9524` inside the `< 5.0ms` per-tick GC-guarded
+  deterministic CPU budget (`time.thread_time_ns()`) by integrating five V807
+  mechanisms:
+  1. Depth-Limited Matrix-Valued Counter-Strategy Leaf Evaluator
+     (`arXiv:2501.10464`, Milec, Kovařík & Lisý): maintains a compact matrix-valued
+     leaf value table `V_leaf[state_bucket, opp_profile]` evaluated against the
+     online sequence-form consistent PGD opponent posterior (`arXiv:2508.17671`)
+     from `v7_exp9510`, benchmarked head-to-head against rational Nash-leaf
+     depth-limited CFR+ across deterministic sub-rational opponent regimes,
+     asserting strictly positive expected counter-strategy value gain
+     (`matrix_leaf_ev > nash_leaf_ev`, `counter_strategy_gain > 0`) on exploitable
+     regimes while preserving zero worst-case exploitability regression on rational
+     Nash opponents.
+  2. Gate-Localized Conformal Prediction (GLCP) Regime Guard (`arXiv:2607.23165`,
+     Ma, Jiang, López-Oriona, Sun & Ombao): implements a regime-gate similarity
+     kernel `K_gate(g_t, g_s) * gamma^(t-s)` selecting locally weighted calibration
+     residuals across abrupt opponent regime switches, benchmarked head-to-head
+     against global ACI and integrated with Corrupted-Feedback OCP active
+     compensation (`arXiv:2605.20515`) across `0%`, `10%`, and `25%` injected
+     observation corruption, asserting `glcp_coverage >= 0.80` and
+     `corrupted_ocp_coverage >= 0.80` across all regimes with tighter and
+     better-calibrated regime-switch recovery than unlocalized global ACI.
+  3. Hard Safe-Exploitation Envelope & Matrix CFR+ Parity: preserves StratFormer
+     safe-exploitation blending (`arXiv:2604.25796`) hard-clamped by CPC
+     (`arXiv:2603.02196`) likelihood-ratio bounds and Safe-Subgame
+     (`arXiv:2611.25981`) post-hoc safety certificates (`safety_certificate_passed=true`),
+     plus Vectorized Matrix CFR+ (`arXiv:2605.14277`) matching scalar CFR+ within
+     `<= 1e-12` L-inf difference (`matrix_cfr_max_diff <= 1e-12`).
+  4. Standalone JSON Bot Bundle Parity & Latency: exports a deterministic zero-LLM
+     standalone JSON bot bundle for `v8_exp9524`, verifies exact round-trip
+     decision parity (`roundtrip_exact_match=true`), and enforces `max_tick_ms < 5.0`
+     (GC-guarded `time.thread_time_ns()`).
+  5. Eight-Generation Archive Continuity Audit (`v1_exp9258` through `v8_exp9524`):
+     preserves Bradley-Terry + Conformal Elo (`arXiv:2606.13221`) and
+     conformity-shift auditing (`arXiv:2609.04445`).
+- `scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation of
+  all eight bot generations when `arena_sim` is installed, or Branch (b) offline
+  qualification on deterministic tactical fixtures (`victris_v8_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v8_depth_limited_counter_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_simulation"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9524-V807: Matrix-valued leaf counter-strategy gain vs Nash leaf, GLCP regime-switch coverage and tightness vs global ACI across 0%/10%/25% corruption, CPC/Safe-Subgame envelope, <=1e-12 matrix CFR+ parity, and 8-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`) and observation-corruption rates
+(`0.0`, `0.10`, `0.25`), `MatrixValuedLeafCounterEvaluator` achieves strictly higher
+expected counter-strategy value than rational Nash-leaf depth-limited CFR+
+(`matrix_leaf_ev > nash_leaf_ev`, `counter_strategy_gain > 0`) on exploitable
+regimes while preserving zero worst-case exploitability regression on rational Nash
+opponents. `GateLocalizedConformalGuard` maintains `glcp_coverage >= 0.80` and
+`corrupted_ocp_coverage >= 0.80` across all corruption levels (`0%`, `10%`, `25%`),
+outperforms uncompensated online conformal prediction under corrupted observations,
+and achieves tighter regime-switch calibration recovery than unlocalized global ACI.
+StratFormer blending, CPC (`arXiv:2603.02196`) likelihood-ratio bounds, Safe-Subgame
+(`arXiv:2611.25981`) post-hoc certificates (`safety_certificate_passed=true`), and
+Vectorized Matrix CFR+ (`matrix_cfr_max_diff <= 1e-12`) hold inside `< 5.0ms`
+GC-guarded per-tick latency. The 8-generation archive continuity audit ranks
+`v1_exp9258` through `v8_exp9524` with Bradley-Terry and Conformal Elo
+(`arXiv:2606.13221`) intervals and exports a standalone zero-LLM bundle with exact
+round-trip parity.
+
+#### SCENARIO-VICTRIS-9524-V807-CONTROLS: Untrusted-shout isolation, Nash-opponent zero-regression guard, GLCP/matrix-leaf hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves matrix-valued leaf counter-strategy estimates, GLCP regime-gate
+thresholds, sequence-form opponent estimates, StratFormer blend weights, CPC
+likelihood ratios, vectorized matrix CFR+ strategies, replay digests, and selected
+turns bit-identical with zero shout leakage. Tampering with official replay tick
+order, action legality, shout keys, or standalone bundle digests is rejected.
+Invalid matrix-leaf/GLCP/PGD/StratFormer/corrupted-OCP/Conformal-Elo
+hyperparameters, overlapping or out-of-split `DEV_SEEDS` / `HELDOUT_SEEDS`, or
+duplicate held-out evaluations raise a hard refusal `ValueError`. Private
+outside-checkout CLI execution without `PYTHONPATH` verifies publication, date/path
+refusal, cold replay, and rehashed aggregate-tamper rejection with 100 percent
+owned statement coverage and zero exclusions on
+`python/carnot/victris/depth_limited_counter.py` and
+`scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py`.
+
+## Implementation Status (REQ-VICTRIS-9524-V807)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9524-V807 | Implemented (`python/carnot/victris/depth_limited_counter.py`, `scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py`, `results/experiment_9524_v807_victris_depth_limited_counter.json`) | Implemented (`tests/python/test_victris_depth_limited_counter_9524.py`) |
