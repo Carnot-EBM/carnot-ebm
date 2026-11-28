@@ -23173,3 +23173,13 @@ code |
 | 2026-11-28 13:06 UTC | Exp9507: Fix Exp9493 _YAML_CACHE memory-leak and m | OK | 121 passed, 1 warning in 526.38s (0:08:46) |
 | 2026-11-28 13:09 UTC | Exp9494: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9507-contract.contract_ready_score (actual=0 == expected=1) |
 | 2026-11-28 13:11 UTC | Exp9495: Execute the complete remediated V805 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9508-validation-closure) |
+| 2026-11-28 13:43 UTC | Exp9510: Advance Victris to v7 with Sequence-Form  | OK | 84 passed, 1 warning in 52.63s |
+| 2026-11-28 13:45 UTC | Exp9497: Qualify frozen Qwen forwards and all thre | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9509-forward-qualification) |
+| 2026-11-28 13:45 UTC | Exp9498: Collect complete frozen Qwen logit shard | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9511-logit-runtime, exp9511-logit-runtime) |
+| 2026-11-28 13:45 UTC | Exp9499: Collect complete frozen Qwen logit shard | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9511-logit-runtime, exp9511-logit-runtime) |
+| 2026-11-28 13:45 UTC | Exp9500: Collect complete frozen Qwen logit shard | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9511-logit-runtime, exp9511-logit-runtime) |
+| 2026-11-28 13:45 UTC | Exp9501: Admit the exact full cohort and retain se | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9512-logits-a, exp9513-logits-b, exp9514-logits-c) |
+| 2026-11-28 13:45 UTC | Exp9502: Train the five fixed human energy decisio | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9515-logit-admission) |
+| 2026-11-28 13:45 UTC | Exp9517: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9515-logit-admission) |
+| 2026-11-28 13:45 UTC | Exp9518: Audit primary gains, Selective-CRC (2512. | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9515-logit-admission) |
+| 2026-11-28 13:45 UTC | Exp9505: Measure complete service costs and operat | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9511-logit-runtime) |
