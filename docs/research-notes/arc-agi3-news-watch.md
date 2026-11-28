@@ -1015,3 +1015,10 @@ Private standings remain unverified; the public ranks above are team-reported.
 
 **November 9 — Claude Fable 5.2:** Its evaluated checkpoint scored **81.2% Standard (xhigh)** and **97.7% Provider Adapter (high)** on ARC-AGI-3 Semi-Private, leading the current [Standard leaderboard](https://arcprize.org/leaderboard). ARC notes that the released model’s xhigh tuning differs from the tested checkpoint. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
 
+## 2026-11-28 14:10 UTC -- NEW
+
+- **November 17 — GPT-6.2 Astra:** Reached **100.0% Provider Adapter (xhigh)** on ARC-AGI-3 Semi-Private; its best Standard score is **70.3% (max)**. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+- **November 17 — GPT-6.2 Sol:** Scored **98.2% Provider Adapter** and **54.9% Standard**, both at max reasoning on Semi-Private. [Official results](https://arcprize.org/results/openai-gpt-6-2-sol)
+- **November 10 — Gemini 4 Carbon:** Scored **99.1% Provider Adapter (medium)** and **65.1% Standard (low)** on Semi-Private. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+- **Milestone #2 results:** Daniel Franzen won with **27.9% ($25K)**; Lord Han Solo placed second with **23.8% ($7.5K)**; Lohit Siriki placed third with **22.5% ($5K)**. All three open-sourced their solutions. [ARC Prize announcement, mirrored](https://site.twstalker.com/arcprize/status/2105737436450201734)
+

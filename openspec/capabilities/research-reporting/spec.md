@@ -119872,3 +119872,144 @@ exclusions on `python/carnot/victris/consistent_exploitation.py` and
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-VICTRIS-9510-V806 | Implemented (`python/carnot/victris/consistent_exploitation.py`, `scripts/experiments/experiment_9510_v806_victris_consistent_exploitation.py`, `results/experiment_9510_v806_victris_consistent_exploitation.json`) | Implemented (`tests/python/test_victris_consistent_exploitation_9510.py`) |
+
+
+### REQ-REPORT-9520-V806: Unconditional fourteen-outcome V806 reconciliation, V789-V805 lineage preservation, compact hashed sidecars, and continuation boundaries
+
+Exp9520 SHALL authenticate both complete V806 contracts (`research-roadmap.yaml` and
+`openspec/change-proposals/research-roadmap-vNEXT.md`) and account for all fourteen V806
+task outcomes in exact order (`exp9507-contract` through `exp9520-capstone`). It SHALL
+accept canonical primaries or explicitly identified scheduler skips while keeping absent
+scientific primaries absent. No positive upstream gate applies to this unconditional
+capstone.
+
+Exp9520 SHALL preserve V789 through V805 historical records explicitly:
+- V789 Exp9270 (`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`)
+  passed `corpus_scan_ready_score=1` across 775,834 recursive JSON files; Exp9271
+  (`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`) executed
+  1,226 nodes across 21 disjoint shards (`forward_validation_ready_score=0`), exposing five
+  mechanical shard defects; Exp9272 passed `victris_trainer_ready_score=1`; Exp9282 passed
+  `reconciliation_ready_score=1`.
+- V790 Exp9283 disqualified on `direct_consumers_v788` timeout (`contract_ready_score=0`,
+  `replay_authority_ready_score=0`); Exp9286 passed `victris_selfplay_ready_score=1`;
+  Exp9296 (`sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8`)
+  passed `reconciliation_ready_score=1`.
+- V791 Exp9297 (`sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c`)
+  blocked on 9-vs-14 planner truncation and `direct_consumers_v788_contract` timeout;
+  Exp9298 pre-gate skipped; Exp9300
+  (`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`) passed
+  `victris_conformal_belief_ready_score=1` offline.
+- V792 Exp9311 (`sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`)
+  passed `replay_authority_ready_score=1`, `source_ready_score=1`,
+  `static_methods_ready_score=1`, and `online_methods_ready_score=1` across all 14 consumer
+  shards and blocked solely on 4-vs-14 planner truncation (`contract_ready_score=0`);
+  Exp9312 pre-gate skipped; Exp9314
+  (`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`) passed
+  `victris_td_calibration_ready_score=1` offline (`max_tick_ms=0.7515`,
+  `arena_sim_installed=false`).
+- V793 Exp9325 (`sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`)
+  passed all six gates (`contract_ready_score=1`, `replay_authority_ready_score=1`,
+  `source_ready_score=1`, `static_methods_ready_score=1`, `online_methods_ready_score=1`,
+  `required_checks_passed=true`) across 16 of 16 shards; Exp9326
+  (`sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`) passed
+  `five_defect_controls=true` and 12 of 13 Exp9271 shards before disqualifying on four
+  mechanical residuals (`shard_remediation_ready_score=0`); Exp9327
+  (`sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750`) pre-gate
+  blocked; Exp9328 and Exp9338 skipped on pre-tests; Exp9329 through Exp9337 skipped on
+  retired upstream.
+- V794 through V804 zero-execution lineage (`results/operational_retro_2026_11_794.json`
+  through `results/operational_retro_2026_11_804.json`, each `experiments_completed=0`,
+  alongside their preserved queue and design SHA256 digests) is preserved explicitly with
+  zero fabricated primary artifacts.
+- V805 (2026.11.805) is authenticated byte-for-byte with 3 executed tasks (Exp9493
+  `sha256:da93b8990b9e8338b3f02e95bfd1c6f2e79d780cf25b19216dbc9059742f91ab` disqualified
+  on 8 historical shards from `_YAML_CACHE` leak and `v788_contract_b` mutable-cache
+  regression; Exp9496 `sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`
+  qualified `v6_exp9496` offline with `victris_cfr_search_ready_score=1`; Exp9506
+  `sha256:ea5678552a306a3652c5cdaa02a3238cc673ff4ee76b3535325877cd2c9b0c42` reconciled
+  all 14 outcomes), 1 pre-gate block (Exp9494
+  `sha256:2a1b449870c2fae22ce0ed8cd03d43a0be1302b3a4cd522b696ae4a8e199a761`), 10
+  scheduler skips (Exp9495, Exp9497 through Exp9505), preserved queue/design/input configs,
+  and `results/operational_retro_2026_11_805.json`
+  (`sha256:9a3ba5f0550e805ce007e0f5237c0c56850693444a283142963f9e9b5531a144`,
+  `experiments_completed=3`).
+
+Exp9520 SHALL reduce the two original static bounds, seven original learning bounds,
+three secondary CES ranking bounds, descriptive ambiguity, selective-deferral,
+spline-support, conformal-risk, CRC-feasibility, SCoRE e-value, CA-OCRC,
+partial-verification, stability-plasticity, and rare-error thermodynamic-floor branches,
+and the Victris v7 sequence-form consistent-opponent exploitation and held-out outcome
+(`exp9510-victris-consistent-exploitation`) from independently eligible rows only. It SHALL
+keep `missing_file`, `missing_field`, and observed `0` distinct, keep the primary JSON
+deliverable strictly below 10 MB (`10_485_760` bytes) by referencing bulky historical
+tables via hashed sidecars, recompute stable historical G1 through G4 publication gates
+via `scripts/publication_gate.py --json`, report `unmet_gates` separately from
+`current_science_paper_ready=false`, and apply repeated-verdict retirement recommendations
+only to authenticated repeated failed execution scope without editing
+`ops/exclusion_manifest.yaml` directly. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9520-V806: Fourteen ordered V806 outcomes, compact hashed sidecars, and preserved V789-V805 record
+
+All fourteen V806 slots (`exp9507-contract` through `exp9520-capstone`) are accounted in
+exact order:
+- Exp9507 isolates V780 through V805 historical roots, preserves V794 through V804
+  zero-execution lineage and V805 3-executed lineage, authenticates all fourteen ordered
+  V806 task objects, writes compact hashed sidecars (`<10 MB` primary), passes 18 of 20
+  consumer shards (clearing all 8 historical contract shards that leaked memory in V805)
+  and 100 percent owned statement coverage, and disqualifies
+  (`verdict_class="disqualified"`, `honest_verdict="complete_disqualified_v806_contract"`,
+  `contract_ready_score=0`, `replay_authority_ready_score=0`,
+  `required_checks_passed=false`) on 2 Victris consumer shards (`direct_consumers_v791_victris`
+  and `direct_consumers_v805_victris`).
+- Exp9508 records an authenticated conductor pre-gate skip artifact on
+  `exp9507-contract.contract_ready_score` and `exp9507-contract.replay_authority_ready_score`
+  (observed `0` versus expected `1`).
+- Exp9509 records an authenticated pre-emptive upstream-retired scheduler log skip on
+  `exp9508-validation-closure` (`primary_status="missing_file"`).
+- Exp9510 qualifies `victris_v7_ready_score=1` (`verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v7_consistent_exploitation_qualified_no_arena_sim"`,
+  `required_checks_passed=true`) across seven sub-5ms archive generations
+  (`v1_exp9258` through `v7_exp9510`), sequence-form consistent PGD opponent modeling
+  (`arXiv:2508.17671`), StratFormer CPC/Safe-Subgame exploitation blending
+  (`arXiv:2604.25796`, `arXiv:2603.02196`, `arXiv:2611.25981`), corrupted-feedback online
+  conformal active compensation (`arXiv:2605.20515`), and vectorized matrix-form CFR+
+  (`arXiv:2605.14277`) while reporting `arena_sim_installed=false` and
+  `heldout_matches_played=0`.
+- Exp9511 through Exp9519 record authenticated pre-emptive upstream-retired scheduler log
+  skips (`primary_status="missing_file"`).
+- Exp9520 records the capstone self slot (`reconciliation_ready_score=1`,
+  `honest_verdict="complete_blocked_declared_gate"`).
+
+Without frozen model predictions, the two static bounds, seven learning bounds, three CES
+ranking bounds, and descriptive ambiguity, selective-deferral, spline-support,
+conformal-risk, CRC-feasibility, SCoRE e-value, CA-OCRC, partial-verification,
+stability-plasticity, and rare-error branches remain terminal blocked with null metrics
+and zero denominators. Administrative completeness (`reconciliation_ready_score=1`) stays
+separate from scientific benefit (`independent_generalization_score=0`,
+`current_science_paper_ready=false`).
+
+#### SCENARIO-REPORT-9520-V806-CONTROLS: Compactness guard, strict operands, tamper rejection, and private CLI controls
+
+The Victris continuation condition SHALL retain the complete simulator-wheel SHA256
+from the authenticated Exp9510 held-out receipt; an abbreviated hash cannot identify
+the exact resource required to reopen that branch.
+
+The primary JSON deliverable `results/experiment_9520_v806_capstone.json` remains
+strictly below 10 MB (`10_485_760` bytes) by referencing bulky historical tables via
+hashed sidecars, with `compact_guard` and cold replay rejecting any oversized primary or
+tampered sidecar hash. All fourteen ordered V806 outcomes and preserved V789 through V805
+outcomes survive missing inputs and failed scientific gates. Missing file, missing field,
+observed zero, and boolean readiness remain distinct. Fresh-process cold replay rejects
+rehashed invented science, modified retained producer bytes, and task authority drift.
+Repeated-verdict retirement requires all four prior-failure fields, an authenticated
+exact repeated verdict, and matching logical execution role without mutating
+`ops/exclusion_manifest.yaml`. Owned unit and real CLI child statement coverage is 100
+percent with zero exclusions; scoped Ruff check/format, strict mypy, spec coverage, and
+outside-checkout private CLI E2E-018/021 checks pass.
+
+## Implementation Status (REQ-REPORT-9520-V806)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9520-V806 | Implemented (`python/carnot/reporting/v806_capstone.py`, `python/carnot/reporting/v806_capstone_evidence.py`, `python/carnot/reporting/v806_capstone_reduction.py`, `scripts/experiments/experiment_9520_v806_capstone.py`, `results/experiment_9520_v806_capstone.json`) | Implemented (`tests/python/test_v806_capstone_9520.py`) |

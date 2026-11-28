@@ -1,0 +1,539 @@
+"""REQ-REPORT-9520-V806: administrative closure cannot invent scientific evidence."""
+
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import pytest
+
+from carnot.reporting import v806_capstone as m
+from carnot.reporting import v806_capstone_evidence as e
+from carnot.reporting.current_work_receipt import atomic_json, validate_current_work_receipt
+from carnot.reporting.historical_contract_inputs import CAPSTONES, PRESERVED_LINEAGE, original_root
+
+
+@pytest.fixture(scope="module")
+def work(tmp_path_factory):
+    """Authenticate real retained producers once without loading a model."""
+    return m.collect(
+        tmp_path_factory.mktemp("capstone9520"),
+        "20261128",
+        (
+            original_root(tmp_path_factory.mktemp("inputs9520"), 806, suite="capstone")
+            if 806 in CAPSTONES
+            else m.ROOT
+        ),
+    )
+
+
+def test_compactness_guard():
+    """SCENARIO-REPORT-9520-V806-CONTROLS: oversized primaries fail before publication."""
+    m.compact_guard({})
+    with pytest.raises(ValueError, match="primary_size"):
+        m.compact_guard(dict(bloat="x" * m.MAX_PRIMARY_BYTES))
+
+
+def test_fourteen_terminal_outcomes(work, monkeypatch):
+    """SCENARIO-REPORT-9520-V806: fourteen V806 outcomes and preserved V789-V805 history stay distinct."""
+    monkeypatch.setattr(m.runner, "receipts_pass", lambda _: True)
+    monkeypatch.setattr(m.legacy, "verify_measured", lambda *_: True)
+    value = m.build(work)
+    assert all(r["passed"] for r in work["checks"]), [r for r in work["checks"] if not r["passed"]]
+    assert len((json.dumps(value, indent=2, sort_keys=True) + "\n").encode()) < m.MAX_PRIMARY_BYTES
+    assert value["reconciliation_ready_score"] == 1
+    assert value["verdict_class"] == "blocked"
+    assert value["honest_verdict"] == "complete_blocked_declared_gate"
+    assert value["full_task_objects"] == work["tasks"]
+    assert value["full_task_digest"] == e.TASK_PIN
+    slots = {r["experiment_id"]: r for r in value["outcome_rows"]}
+    assert list(slots) == list(range(9507, 9521))
+    assert slots[9507]["primary_status"] == "present"
+    assert slots[9507]["verdict_class"] == "disqualified" and slots[9507]["qualified"] is False
+    assert slots[9507]["honest_verdict"] == "complete_disqualified_v806_contract"
+    assert slots[9507]["readiness"]["contract_ready_score"] == 0
+    assert slots[9507]["readiness"]["replay_authority_ready_score"] == 0
+    assert slots[9507]["readiness"]["source_ready_score"] == 0
+    assert slots[9507]["readiness"]["static_methods_ready_score"] == 0
+    assert slots[9507]["readiness"]["online_methods_ready_score"] == 0
+    assert slots[9508]["primary_status"] == "missing_file"
+    assert slots[9508]["scheduler_alternative"]["sha256"]
+    assert slots[9508]["disposition"] == "authenticated_scheduler_skip"
+    assert slots[9508]["scheduler_honest_verdict"] == "blocked_gate_check_failed"
+    assert slots[9508]["gate_operands"][0]["observed"] == 0
+    assert slots[9508]["gate_operands"][1]["observed"] == 0
+    assert slots[9509]["primary_status"] == "missing_file"
+    assert slots[9509]["disposition"] == "authenticated_scheduler_log_skip"
+    assert slots[9509]["scheduler_honest_verdict"] == "blocked_upstream_retired"
+    assert slots[9509]["gate_operands"][0]["observed"] == "missing_field"
+    assert slots[9510]["primary_status"] == "present"
+    assert slots[9510]["verdict_class"] == "null" and slots[9510]["qualified"] is True
+    assert (
+        slots[9510]["honest_verdict"]
+        == "complete_null_victris_v7_consistent_exploitation_qualified_no_arena_sim"
+    )
+    assert slots[9510]["readiness"]["victris_v7_ready_score"] == 1
+    assert slots[9511]["gate_operands"][0]["observed"] == "missing_file"
+    assert slots[9511]["gate_operands"][1]["observed"] == 0
+    assert slots[9512]["gate_operands"][0]["observed"] == 0
+    assert slots[9512]["gate_operands"][1]["observed"] == "missing_file"
+    assert slots[9512]["gate_operands"][2]["observed"] == "missing_file"
+    assert all(
+        slots[i]["primary_status"] == "missing_file" for i in [9508, 9509, *range(9511, 9520)]
+    )
+    assert all(
+        slots[i]["scheduler_honest_verdict"] == "blocked_upstream_retired"
+        for i in [9509, *range(9511, 9520)]
+    )
+    assert slots[9520]["primary_status"] == "self_slot"
+    assert value["preserved_v782_accounting"] == dict(
+        executed=4, skipped=10, scientific_success_inferred=False
+    )
+    assert value["preserved_v789_accounting"] == dict(
+        executed=5,
+        skipped=9,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=8,
+        scientific_success_inferred=False,
+    )
+    assert value["preserved_v790_accounting"] == dict(
+        executed=3,
+        skipped=11,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=10,
+        scientific_success_inferred=False,
+    )
+    assert value["preserved_v791_accounting"] == dict(
+        executed=2,
+        skipped=7,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=6,
+        omitted_slots=5,
+        scientific_success_inferred=False,
+    )
+    assert value["preserved_v792_accounting"] == dict(
+        executed=2,
+        skipped=2,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=1,
+        omitted_slots=10,
+        scientific_success_inferred=False,
+    )
+    assert value["preserved_v793_accounting"] == dict(
+        executed=2,
+        skipped=12,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=11,
+        scheduler_pretest_log_skips=2,
+        scheduler_upstream_retired_log_skips=9,
+        scientific_success_inferred=False,
+    )
+    assert value["preserved_v805_accounting"] == dict(
+        executed=3,
+        skipped=11,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=10,
+        scientific_success_inferred=False,
+    )
+    assert value["current_milestone_accounting"] == dict(
+        executed=3,
+        skipped=11,
+        scheduler_artifact_skips=1,
+        scheduler_log_skips=10,
+        scientific_success_inferred=False,
+    )
+    for gen, spec in PRESERVED_LINEAGE.items():
+        lineage_row = value["preserved_v794_v804_lineage"][str(gen)]
+        assert lineage_row["experiments_completed"] == 0
+        assert lineage_row["queue"]["sha256"] == spec["queue"]["sha256"]
+        assert lineage_row["design"]["sha256"] == spec["design"]["sha256"]
+        assert lineage_row["operational_retro"]["sha256"] == spec["operational_retro"]["sha256"]
+    v805_lineage = value["preserved_v805_lineage"]
+    assert v805_lineage["operational_retro"]["experiments_completed"] == 3
+    assert (
+        v805_lineage["operational_retro"]["sha256"]
+        == "sha256:9a3ba5f0550e805ce007e0f5237c0c56850693444a283142963f9e9b5531a144"
+    )
+    assert (
+        v805_lineage["queue"]["sha256"]
+        == "sha256:c179b01c3ec2de7d439ad290cfb2799e9068770398cc869b016fe9444940d3a0"
+    )
+    assert (
+        v805_lineage["design"]["sha256"]
+        == "sha256:77441db3ccf25f8942b26b3165b140489389d8b12a83ff7a82810dfa8bbfbca1"
+    )
+    assert (
+        v805_lineage["contract_inputs"]["sha256"]
+        == "sha256:ee9114435440a78cff584623dfe20ddafa4986b9ed4827abacfb2118ddcf06d9"
+    )
+    assert (
+        v805_lineage["capstone_inputs"]["sha256"]
+        == "sha256:c73e779012265293645480110aff3f0993e5342c93b17d3d4603ad41a3d40528"
+    )
+    v805_rows = value["preserved_v805_outcomes"]
+    assert len(v805_rows) == 14
+    assert v805_rows[0]["experiment_id"] == 9493 and v805_rows[0]["verdict_class"] == "disqualified"
+    assert v805_rows[1]["experiment_id"] == 9494 and v805_rows[1]["scheduler_alternative"]["sha256"]
+    assert (
+        v805_rows[3]["experiment_id"] == 9496
+        and v805_rows[3]["readiness"]["victris_cfr_search_ready_score"] == 1
+    )
+    assert (
+        v805_rows[13]["experiment_id"] == 9506
+        and v805_rows[13]["readiness"]["reconciliation_ready_score"] == 1
+    )
+    v790_rows = value["preserved_v790_outcomes"]
+    assert len(v790_rows) == 14
+    assert v790_rows[0]["experiment_id"] == 9283 and v790_rows[0]["verdict_class"] == "disqualified"
+    assert (
+        v790_rows[3]["experiment_id"] == 9286
+        and v790_rows[3]["readiness"]["victris_selfplay_ready_score"] == 1
+    )
+    assert (
+        v790_rows[13]["experiment_id"] == 9296
+        and v790_rows[13]["readiness"]["reconciliation_ready_score"] == 1
+    )
+    v791_rows = value["preserved_v791_outcomes"]
+    assert len(v791_rows) == 14
+    assert (
+        v791_rows[0]["experiment_id"] == 9297
+        and v791_rows[0]["readiness"]["contract_ready_score"] == 0
+    )
+    assert v791_rows[1]["experiment_id"] == 9298 and v791_rows[1]["scheduler_alternative"]["sha256"]
+    assert (
+        v791_rows[3]["experiment_id"] == 9300
+        and v791_rows[3]["readiness"]["victris_conformal_belief_ready_score"] == 1
+    )
+    assert sum(r["primary_status"] == "missing_field" for r in v791_rows) == 5
+    v792_rows = value["preserved_v792_outcomes"]
+    assert len(v792_rows) == 14
+    assert (
+        v792_rows[0]["experiment_id"] == 9311
+        and v792_rows[0]["readiness"]["replay_authority_ready_score"] == 1
+    )
+    assert v792_rows[0]["readiness"]["contract_ready_score"] == 0
+    assert v792_rows[1]["experiment_id"] == 9312 and v792_rows[1]["scheduler_alternative"]["sha256"]
+    assert (
+        v792_rows[3]["experiment_id"] == 9314
+        and v792_rows[3]["readiness"]["victris_td_calibration_ready_score"] == 1
+    )
+    assert sum(r["primary_status"] == "missing_field" for r in v792_rows) == 10
+    v793_rows = value["preserved_v793_outcomes"]
+    assert len(v793_rows) == 14
+    assert (
+        v793_rows[0]["experiment_id"] == 9325
+        and v793_rows[0]["readiness"]["contract_ready_score"] == 1
+    )
+    assert v793_rows[0]["readiness"]["replay_authority_ready_score"] == 1
+    assert (
+        v793_rows[1]["experiment_id"] == 9326
+        and v793_rows[1]["readiness"]["shard_remediation_ready_score"] == 0
+    )
+    assert v793_rows[2]["experiment_id"] == 9327 and v793_rows[2]["scheduler_alternative"]["sha256"]
+    assert (
+        v793_rows[3]["experiment_id"] == 9328
+        and v793_rows[3]["scheduler_honest_verdict"] == "skipped_pretests_failing"
+    )
+    assert (
+        v793_rows[13]["experiment_id"] == 9338
+        and v793_rows[13]["scheduler_honest_verdict"] == "skipped_pretests_failing"
+    )
+    assert value["validation_obligations"]["union_count"] == 1040
+    assert value["validation_obligations"]["v789_union_count"] == 1226
+    assert value["validation_obligations"]["current_qualification_credit"] == 0
+    assert value["collection_partition"]["answer_count"] == 900
+    assert value["collection_partition"]["qid_counts"] == [100] * 3
+    assert len(value["two_bound_rows"]) == 2 and len(value["seven_bound_rows"]) == 7
+    assert len(value["ces_summary"]["ranking_bound_rows"]) == 3
+    for r in (
+        value["two_bound_rows"]
+        + value["seven_bound_rows"]
+        + value["ces_summary"]["ranking_bound_rows"]
+    ):
+        assert r["absolute_metric"] is None and r["denominator"] == 0
+    assert not value["ces_summary"]["primary_gate_rescue"]
+    for name, ref in value["compact_table_references"].items():
+        assert Path(ref["path"]).is_file(), name
+        assert m.reference(Path(ref["path"]))["sha256"] == ref["sha256"]
+        assert ref["count"] > 0
+    for summary_key in [
+        "label_ambiguity_summary",
+        "selective_deferral_summary",
+        "spline_support_summary",
+        "conformal_risk_summary",
+        "crc_feasibility_summary",
+        "score_e_value_summary",
+        "ca_ocrc_summary",
+        "partial_verification_summary",
+        "stability_plasticity_summary",
+        "rare_error_thermodynamic_summary",
+    ]:
+        summary = value[summary_key]
+        assert all(
+            b["status"] == "blocked" and b["denominator"] == 0 for b in summary["branches"].values()
+        ), summary_key
+    victris = value["victris_arena_summary"]
+    assert victris["status"] == "blocked"
+    assert victris["harness_status"] == "qualified"
+    assert victris["trainer_status"] == "qualified"
+    assert victris["selfplay_status"] == "qualified"
+    assert victris["conformal_belief_status"] == "qualified"
+    assert victris["td_calibration_status"] == "qualified"
+    assert victris["cfr_search_status"] == "qualified"
+    assert victris["consistent_exploitation_status"] == "qualified"
+    assert victris["victris_harness_ready_score"] == 1
+    assert victris["victris_trainer_ready_score"] == 1
+    assert victris["victris_selfplay_ready_score"] == 1
+    assert victris["victris_conformal_belief_ready_score"] == 1
+    assert victris["victris_td_calibration_ready_score"] == 1
+    assert victris["victris_cfr_search_ready_score"] == 1
+    assert victris["victris_v7_ready_score"] == 1
+    assert victris["arena_sim_installed"] is False and victris["heldout_matches_played"] == 0
+    assert len(victris["archive_versions"]) == 7
+    assert len(victris["cfr_convergence_rows"]) == 6
+    assert len(victris["opponent_shift_rows"]) >= 3
+    assert len(victris["replay_audit_rows"]) == 7
+    assert len(victris["regime_comparison_rows"]) == 9
+    assert value["replay_authority_summary"]["replay_authority_ready_score"] == 0
+    assert value["replay_authority_summary"]["contract_ready_score"] == 0
+    assert value["replay_authority_summary"]["v805_replay_authority_ready_score"] == 0
+    assert value["replay_authority_summary"]["v805_contract_ready_score"] == 0
+    assert value["replay_authority_summary"]["v793_replay_authority_ready_score"] == 1
+    assert value["replay_authority_summary"]["v793_contract_ready_score"] == 1
+    assert value["replay_authority_summary"]["v792_replay_authority_ready_score"] == 1
+    assert value["replay_authority_summary"]["v792_contract_ready_score"] == 0
+    assert value["replay_authority_summary"]["v791_replay_authority_ready_score"] == 0
+    assert value["replay_authority_summary"]["v791_contract_ready_score"] == 0
+    assert value["replay_authority_summary"]["v790_replay_authority_ready_score"] == 0
+    assert value["replay_authority_summary"]["v790_contract_ready_score"] == 0
+    assert value["replay_authority_summary"]["v789_replay_authority_ready_score"] == 1
+    assert value["replay_authority_summary"]["v789_contract_ready_score"] == 1
+    assert (
+        value["validation_remediation_summary"]["shard_remediation_ready_score"] == "missing_field"
+    )
+    assert value["validation_remediation_summary"]["v793_shard_remediation_ready_score"] == 0
+    assert value["validation_remediation_summary"]["v793_five_defect_controls"] is True
+    assert value["validation_remediation_summary"]["v793_remediated_shards_passed"] == 12
+    assert value["corpus_scan_summary"]["corpus_scan_ready_score"] == 1
+    assert (
+        value["forward_qualification_summary"]["forward_validation_ready_score"] == "missing_file"
+    )
+    assert value["forward_qualification_summary"]["v789_forward_validation_ready_score"] == 0
+    assert value["arc_summary"]["verdict_class"] == "disqualified"
+    assert not value["arc_summary"]["current_ARC_experiment_scheduled"]
+    assert not value["independent_human_confirmation"]["warranted_now"]
+    assert value["MODEL_SPECS"] == [] and value["random_seed"] == 806520
+    assert value["current_llm_invocations"] == value["generated_tokens"] == 0
+    assert all(v == 0 for v in value["model_invocation_counts"].values())
+    assert value["claim_scope"]["independent_generalization_score"] == 0
+    assert not value["publication_gates"]["current_science_paper_ready"]
+    assert all(r["next_reopen_condition"] for r in value["continuation_decisions"])
+    producer = json.loads(Path(work["values"][e.TASKS[3]]["reference"]["path"]).read_bytes())
+    wheel_hash = next(
+        r["check_receipt"]["wheel_expected_sha256"]
+        for r in producer["preconditions_checked"]
+        if r["resource"] == "arena_sim_simulator"
+    )
+    arena_boundary = next(
+        r
+        for r in value["continuation_decisions"]
+        if r["branch"] == "victris_arena_cfr_opponent_mixture_search"
+    )
+    assert wheel_hash in arena_boundary["next_reopen_condition"]
+    assert (
+        validate_current_work_receipt(
+            json.loads(Path(work["current_work_reference"]["path"]).read_bytes())
+        )
+        == []
+    )
+    retired = [r for r in value["retirement_recommendations"] if r["condition_met"]]
+    assert any(
+        r["task_id"] == "exp9509-forward-qualification"
+        and r["prior_task_id"] == "exp9495-forward-qualification"
+        for r in retired
+    )
+    assert any(
+        r["task_id"] == "exp9512-logits-a" and r["prior_task_id"] == "exp9498-logits-a"
+        for r in retired
+    )
+    assert not any(
+        r["task_id"]
+        in {
+            "exp9507-contract",
+            "exp9508-validation-closure",
+            "exp9510-victris-consistent-exploitation",
+            "exp9520-capstone",
+        }
+        for r in retired
+    )
+    assert all(not r["hypothesis_retired"] and not r["manifest_mutated"] for r in retired)
+    assert all(r["prior_reference"]["sha256"] for r in retired)
+
+
+def test_missing_and_owned_failure(work, tmp_path):
+    """REQ-REPORT-9520-V806: external absence blocks; affected failures disqualify."""
+    assert m.build(work)["verdict_class"] == "disqualified"
+    blocked = m.collect(tmp_path / "raw", "20261128", tmp_path / "absent")
+    value = m.build(blocked)
+    assert value["verdict_class"] == "blocked"
+    assert value["inference_substrate_class"] == "blocked_no_run"
+    assert len(value["outcome_rows"]) == 14
+    assert any(r["observed"] == "missing_file" for r in value["gate_check_summary"])
+    changed = deepcopy(work)
+    changed["tasks"][0]["prompt"] += " changed"
+    with pytest.raises(ValueError, match="task_authority"):
+        m.build(changed)
+
+
+def test_exact_operands(tmp_path):
+    """REQ-REPORT-9520-V806: boolean, zero and the two missing states differ."""
+    gate = dict(upstream=e.TASKS[0], artifact_field="ready", op="==", value=1)
+    assert e.edge(gate, {})["observed"] == "missing_file"
+    entry = dict(value={}, reference={})
+    assert e.edge(gate, {e.TASKS[0]: entry})["observed"] == "missing_field"
+    entry["value"]["ready"] = 0
+    assert e.edge(gate, {e.TASKS[0]: entry})["observed"] == 0
+    assert not e.check(tmp_path, "ready", 1, True, "strict")["passed"]
+
+
+def test_import_projection(tmp_path):
+    """SCENARIO-REPORT-9520-V806-CONTROLS: full bytes retain authority without duplicate metadata."""
+    value = dict(
+        experiment_id=9507,
+        contract_ready_score=0,
+        replay_authority_ready_score=0,
+        consumer_shard_rows=[dict(passed=True)],
+        validation_obligations=dict(union_count=1040),
+        gate_check_summary=[dict(passed=True), dict(passed=False, observed=0)],
+        work_reference=dict(path="producer", sha256="original"),
+        corpus_manifest_reference=dict(total_files=10, ordered_paths=[dict(path="a.json")]),
+        validation_scope_manifest=dict(unused="duplicate"),
+        historical_model_provenance=[dict(unused="not current work")],
+    )
+    projected = e.project(value)
+    assert "validation_scope_manifest" not in projected
+    assert "historical_model_provenance" not in projected
+    assert "ordered_paths" not in projected["corpus_manifest_reference"]
+    assert projected["corpus_manifest_reference"]["total_files"] == 10
+    assert projected["gate_check_summary"] == [dict(passed=False, observed=0)]
+    assert projected["validation_obligations"] == value["validation_obligations"]
+    assert projected["consumer_shard_rows"] == value["consumer_shard_rows"]
+    assert projected["contract_ready_score"] == 0
+    assert projected["replay_authority_ready_score"] == 0
+    assert projected["work_reference"] == value["work_reference"]
+    assert len(value["gate_check_summary"]) == 2
+    legacy = dict(experiment_id=9270, gate_check_summary=dict(failed_observed=0))
+    assert e.project(legacy)["gate_check_summary"] == legacy["gate_check_summary"]
+    legacy = dict(experiment_id=9270, gate_check_summary=["missing_inputs"])
+    assert e.project(legacy)["gate_check_summary"] == legacy["gate_check_summary"]
+    older = dict(value, experiment_id=9221)
+    assert "validation_obligations" not in e.project(older)
+    assert e.project(older)["gate_check_summary"] == []
+    older["full_task_objects"] = [dict(id="historical")]
+    assert "full_task_objects" not in e.project(older)
+    sample = tmp_path / "sample.json"
+    atomic_json(sample, value)
+    assert e.load_projected(sample) == projected
+    assert e.load_projected(sample) == projected
+
+
+def test_replay_controls(work, tmp_path):
+    """SCENARIO-REPORT-9520-V806-CONTROLS: rehashing cannot bless invented outcomes."""
+    path = tmp_path / "candidate.json"
+    value = m.build(work)
+    atomic_json(path, value)
+    report = m.replay(path)
+    assert report["passed"], report
+    oversize = tmp_path / "oversize.json"
+    oversize.write_bytes(b" " * m.MAX_PRIMARY_BYTES)
+    assert not m.replay(oversize)["passed"]
+    retained = Path(work["snapshots"]["results/experiment_9508_validation_closure.json"]["path"])
+    original = retained.read_bytes()
+    try:
+        retained.write_bytes(original + b" ")
+        assert not m.replay(path)["passed"]
+    finally:
+        retained.write_bytes(original)
+    sidecar = Path(value["compact_table_references"]["cost_rows_sidecar"]["path"])
+    sidecar_orig = sidecar.read_bytes()
+    try:
+        sidecar.write_bytes(sidecar_orig + b" ")
+        assert not m.replay(path)["passed"]
+    finally:
+        sidecar.write_bytes(sidecar_orig)
+    for key in ["outcome_rows", "conformal_risk_summary", "current_llm_invocations"]:
+        changed = dict(value, **{key: 1})
+        changed["reproducibility_checksum"] = m.checksum(changed)
+        atomic_json(path, changed)
+        assert not m.replay(path)["passed"]
+    changed = deepcopy(work)
+    changed["values"]["prior:9241"]["value"]["contract_ready_score"] = 1
+    atomic_json(tmp_path / "work.json", changed)
+    value["work_reference"] = m.reference(tmp_path / "work.json")
+    value["reproducibility_checksum"] = m.checksum(value)
+    atomic_json(path, value)
+    assert not m.replay(path)["passed"]
+
+
+def test_private_real_cli(work, tmp_path):
+    """REQ-REPORT-9520-V806: E2E-018/021 run outside checkout without PYTHONPATH."""
+    env = dict(os.environ)
+    env.pop("PYTHONPATH", None)
+    argv = [sys.executable, "-u", str(m.ROOT / m.CLI)]
+    if env.get("COVERAGE_RCFILE"):
+        argv[1:2] = ["-m", "coverage", "run"]
+
+    def call(*args):
+        print("[test9520] child_before", args, flush=True)
+        result = subprocess.run(
+            [*argv, *args], cwd=tmp_path, env=env, capture_output=True, timeout=180
+        )
+        print("[test9520] child_after", result.returncode, flush=True)
+        return result
+
+    source = tmp_path / "work.json"
+    atomic_json(source, work)
+    output = tmp_path / (m.NAME + ".json")
+    result = call("--from-work", str(source), "--output", str(output))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert call("--cold-replay", str(output)).returncode == 0
+    assert call("--date", "20261119").returncode == 2
+    assert call("--from-work", str(source)).returncode == 2
+    changed = json.loads(output.read_bytes())
+    changed["two_bound_rows"][0]["absolute_metric"] = 1
+    changed["reproducibility_checksum"] = m.checksum(changed)
+    atomic_json(output, changed)
+    assert call("--cold-replay", str(output)).returncode == 1
+
+
+def test_orchestration(tmp_path, monkeypatch):
+    """REQ-REPORT-9520-V806: orchestration retains validation and shared deadlines."""
+    work = dict(started_ns=time.monotonic_ns(), checks=[], validation_scope_manifest={})
+    monkeypatch.setattr(m, "collect", lambda raw, *_: dict(work, raw=str(raw)))
+    monkeypatch.setattr(
+        m,
+        "build",
+        lambda current: dict(
+            experiment_id=9520,
+            task_id=m.TASK,
+            honest_verdict="complete_blocked_orchestration_fixture",
+            verdict_class="blocked",
+            required_checks_passed=m.runner.receipts_pass(current),
+        ),
+    )
+    monkeypatch.setattr(m.legacy, "validate", lambda _: dict(receipts=[], coverage={}))
+    monkeypatch.setattr(m.runner, "terminal", lambda *_: dict(passed=True, receipts=[]))
+    monkeypatch.setattr(m.runner, "receipts_pass", lambda _: True)
+    monkeypatch.setattr(m.legacy, "verify_measured", lambda *_: True)
+    output = tmp_path / (m.NAME + ".json")
+    assert m.main(["--date", "20261128", "--output", str(output)]) == 0
+    monkeypatch.setattr(m.runner, "receipts_pass", lambda _: False)
+    assert m.main(["--output", str(output)]) == 1
+    assert m.main(["--from-work", str(tmp_path / "missing"), "--output", str(output)]) == 1
+    monkeypatch.setenv("CARNOT_V806_CAPSTONE_DEADLINE", "0")
+    monkeypatch.setattr(m, "_main", lambda _: m.runner.child("expired", [], tmp_path))
+    with pytest.raises(ValueError, match="shared_deadline"):
+        m.main([])
