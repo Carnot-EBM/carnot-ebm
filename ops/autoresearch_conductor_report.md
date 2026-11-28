@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-11-28T15:43:29.990411+00:00
+- started: 2026-11-28T16:27:10.514802+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 5
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8541
-- breaker_historical_tail_at_start: 8
+- breaker_invocation_start_position: 8546
+- breaker_historical_tail_at_start: 13
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 5
 - generator_exhausted: False
@@ -18,22 +18,17 @@
 
 
 ## Generator failure reasons
-- Implementation: Energy regression on: verifier_auroc
-- We optimize the model parameters (`w1`, `b1`, `w_out`, `b_out`) over 150 epochs using Adam with decoupled weight decay ($L_2$ regularization $\lambda = 10^{-3}$) on the weight matrices. The decoupled weight decay and adaptive moments prevent logit divergence, keeping probabilities well-calibrated while driving down the NCE energy metric on held-out evaluation.: Sandbox failed: TypeError: Argument '<carnot.models.gibbs.GibbsModel object at 0x7fd5bdcefd10>' of type <class 'carnot.models.gibbs.GibbsModel'> is not a valid JAX type.
 - ---: Energy regression on: verifier_auroc
-- We resolve this by:
-1. **Calibrating Target Orientation:** Evaluating baseline weights $(0.5, 0.5)$ against the training labels to determine whether the harness treats `"incorrect"` or `"correct"` as the positive class (whichever yields AUROC $> 0.5$ matches the baseline held-out score of $0.732$).
-2. **Decomposed Signal Representation:** Measuring component responses $(s_e, s_f)$ using unit-weighted probes ($[1.0, 0.0]$ and $[0.0, 1.0]$) to construct the continuous feature matrix without redundant text-processing overhead.
-3. **Stratified 5-Fold Cross-Validation:** Searching over a dense angular grid ($720$ directions) and evaluating out-of-fold generalization performance across 5 stratified folds rather than raw in-sample train AUROC.
-4. **Bayesian Prior Shrinkage & Soft-Argmax Smoothing:** Regularizing the objective with a quadratic penalty centered at the domain baseline $\theta_0 = \pi/4$ (the documented $(0.5, 0.5)$ prior), and computing the posterior mean angle over the highest-density performance basin rather than taking a noisy point $\arg\max$.
-5. **Strict Empirical Verification:** Rescoring the full training set with the instantiated `PCIBProbe` using the proposed weights and falling back to $(0.5, 0.5)$ if the candidate fails to meet or exceed the baseline metric, ensuring zero regression risk.: Energy regression on: verifier_auroc
-- Proposed Optimization Strategy
-1. **Direct Empirical Probe Evaluation:** We evaluate candidates exclusively through instantiated `Probe(entity_weight=w_e, falsifiability_weight=w_f).score(step_text, "")` calls, ensuring 100% fidelity to the probe's true scoring logic.
-2. **Scale Invariance Detection:** We test whether scaling `(0.5, 0.5)` to `(1.0, 1.0)` changes scores on sample training rows. If invariant (normalized weights), the search space simplifies cleanly to the 1D convex simplex $w_e \in [0.05, 0.95], w_f = 1 - w_e$; if scale-dependent, we explore a bounded 2D grid over positive scales.
-3. **Discrete, Low-Cardinality Grid:** Rather than searching hundreds of arbitrary angles, we evaluate a discrete grid of balanced, positive weight ratios ($w_e \in \{0.1, 0.15, \dots, 0.9\}$). A low-cardinality candidate set eliminates high-frequency overfitting.
-4. **Stratified 5-Fold Cross-Validation with Fold Dominance:** For every candidate, we evaluate generalization via stratified out-of-fold AUROC. To be considered, a candidate must:
-   - Win more individual folds against the $(0.5, 0.5)$ baseline than it loses (`folds_won > folds_lost`).
-   - Strictly improve average CV AUROC over baseline (`cv_auc >= base_cv_auc + 0.002`).
-   - Maintain stability on the worst-case fold (`min_fold_auc >= base_min_fold_auc - 0.015`).
-5. **Bayesian Prior Shrinkage:** Among eligible candidates, we select the weight pair maximizing `cv_auc - 0.02 * (|w_e - 0.5| + |w_f - 0.5|)`, shrinking toward the proven $(0.5, 0.5)$ domain baseline unless a candidate offers substantial cross-validated gain. If no candidate convincingly beats the baseline, the baseline is preserved, eliminating regression risk.: Energy regression on: verifier_auroc
+- Using Noise Contrastive Estimation (`nce_loss`), the objective naturally drives correct verification rows (treated as data) to low energy and incorrect verification rows (treated as noise) to high energy. Because a freshly initialized `GibbsModel` starts with zero-initialized output weights (which would yield degenerate constant scoring and zero gradients for the hidden layer), we break output symmetry by initializing `output_weight` with a small Gaussian perturbation. We then run bounded full-batch gradient descent updates to fit the model parameters. The final learned weights (`w1`, `b1`, `w_out`, `b_out`) are extracted and returned for independent harness rescoring.: Energy regression on: calibrated_decision
+- Because `PCIBProbe(entity_weight=..., falsifiability_weight=...)` computes a weighted combination of its underlying signals, we can:
+1. Identify the constituent signals for each row in `verifier_auroc_train_rows` via a 2-point linear basis query `(0.8, 0.2)` and `(0.2, 0.8)`.
+2. Automatically verify linearity on the training examples and align with the evaluation convention by measuring baseline separation under `(0.5, 0.5)`.
+3. Perform a fine-grained grid search over convex mixture ratios $\alpha \in [0.001, 0.999]$ using exact pairwise Mann-Whitney concordance to find the weight pair `[alpha, 1.0 - alpha]` that maximizes AUROC.
+4. Directly instantiate `Probe(entity_weight=best_w_e, falsifiability_weight=best_w_f)`, verify non-degeneracy and empirical AUROC gain on the training set, and return the optimal `[entity_weight, falsifiability_weight]` for held-out evaluation.: Energy regression on: verifier_auroc
+- Optimization Procedure: Energy regression on: verifier_auroc
+- To reliably discover weights that improve held-out AUROC without overfitting:
+1. **Direct Probe Scoring & Polarity Alignment**: We evaluate real probe candidates directly via `probe.score(step_text, "")` without making any linearity assumptions. We calibrate the metric's positive direction against `Probe(0.5, 0.5)` to strictly align with the benchmark's ground-truth class convention.
+2. **Systematic Search Space**: We evaluate a structured grid of weight combinations covering relative component ratios, opposite signs (in case one signal acts as a negative penalty), and scaling factors, strictly filtering out degenerate (constant-scoring) configurations.
+3. **Pessimistic Bootstrap Validation (Lower Confidence Bound)**: For each candidate, we generate $B = 100$ bootstrap resamples of the training set and compute the lower confidence bound $\mu_{\text{AUC}} - 0.75 \sigma_{\text{AUC}}$. Noisy single-split spikes exhibit high variance across resamples and are penalized, whereas broad, robust basins of separation are rewarded.
+4. **L2 Shrinkage towards Baseline Prior**: We apply an L2 shrinkage penalty toward the proven baseline $(0.5, 0.5)$. A candidate is chosen if and only if its conservative bootstrap metric reliably surpasses the baseline; otherwise, the baseline is safely retained, preventing energy regression.: Energy regression on: verifier_auroc
 No hypothesis both won this round and committed cleanly.
