@@ -12,77 +12,6 @@ evidence the reviewer could not have read -- do NOT act on them.
 | CHECKABLE | 2 |
 | CANNOT_DETERMINE | 6 |
 
-## experiment_9493_v805_contract.json
-
-**CANNOT_DETERMINE**
-
-## VERDICT
-CANNOT_DETERMINE
-
-## WHAT THE CLAIM IS
-The artifact's headline claim cannot be determined because the JSON document is truncated mid-object before any verdict, gate outcome, or experimental result appears.
-
-## WHAT IS MISSING
-The entire remainder of the alphabetically sorted JSON object after `ca_ocrc_protocol_reference` is cut off. The present top-level fields are only `MODEL_SPECS`, `acceptance_gates` (containing `condition` and `principle` specifications with no observed values or pass/fail outcomes), `activation_authorized` (`false`), `ambiguity_masks_reference`, `archive_lag`, `attempted_count` (`14`), and an incomplete `ca_ocrc_protocol_reference` (truncated mid-entry inside `proxy_delay_seeds` before reaching `proxy_delay_seed_count` of `150`). Missing due to truncation are any headline verdict/status fields, `gate_check_summary` (or observed gate check values/failure reasons explaining `activation_authorized: false`), comparative metrics, and per-unit outcome rows.
-
-## THE CHECK A READER CANNOT DO
-Whether this run reported a comparative claim (and if so, whether per-unit outcome rows back it) or was blocked (and if so, which check failed and what value it observed) cannot be answered from the truncated artifact.
-
-## experiment_9496_v805_victris_cfr_opponent_search.json
-
-**CANNOT_DETERMINE**
-
-## VERDICT
-CANNOT_DETERMINE
-
-## WHAT THE CLAIM IS
-From `claim_scope.allowed_claims` and `acceptance_gates`, the artifact appears to claim synthetic-fixture qualification of depth-limited CFR+ exploitability reduction, non-stationary opponent-mixture regret improvement (`adaptive_mixture_regret < fixed_prior_regret`), 6-generation replay/Conformal Elo ordering, and sub-5ms bundle latency without `arena_sim`, but the headline verdict fields themselves are cut off by truncation.
-
-## WHAT IS MISSING
-The JSON artifact is truncated mid-object inside `heldout_summary`, omitting the entire second half of the top-level keys that `field_principles` indicates belong to the file:
-- Headline verdict and claim fields: `honest_verdict`, `verdict_class`, `scientific_effect_measured`, `victris_cfr_search_ready_score`, and `required_checks_passed`.
-- Row-level evidence tables: `rows`, `opponent_shift_rows`, `replay_audit_rows`, and `tick_latency_rows` (as well as the remainder of `heldout_summary`, `site_rules_checks`, `owned_statement_coverage`, and `validation_receipts`).
-
-In the portion that IS present (`acceptance_gates`, `adaptation_round_rows`, `archive_versions`, `cfr_convergence_rows`, `claim_scope`, `conformal_shadow_summary`, `ensemble_calibration_rows`, `field_principles`, `gate_check_summary`, and partial `heldout_summary`), `cfr_convergence_rows` reports only 6 `(depth, iterations)` cell aggregates (`mean_safety_bound`, `certificate_acceptance_rate`, `max_tick_ms`) and `conformal_shadow_summary` reports only pooled scalars, while `gate_check_summary` records failing `arena_sim_module_import` and `arena_sim_wheel_sha256` checks alongside passing `victris_cfr_search_controls`; without the truncated fields, it is impossible to tell what the final verdict is or whether per-unit rows exist in `rows`, `opponent_shift_rows`, `replay_audit_rows`, and `tick_latency_rows`.
-
-## THE CHECK A READER CANNOT DO
-Do the truncated fields (`honest_verdict`, `verdict_class`, `rows`, `opponent_shift_rows`, `replay_audit_rows`, and `tick_latency_rows`) assert a comparative pass backed by per-scenario/per-match rows verifying CFR+ convergence, `adaptive_mixture_regret < fixed_prior_regret`, and 6-generation Conformal Elo ordering, or do they omit per-unit rows altogether?
-
-## experiment_9506_v805_capstone.json
-
-**CANNOT_DETERMINE**
-
-## VERDICT
-CANNOT_DETERMINE
-
-## WHAT THE CLAIM IS
-The artifact's overall headline claim cannot be determined because the JSON is truncated mid-file inside `arc_summary.rows`, leaving only a partial prefix that reports passing FoVer reproducibility gates (`G1`–`G4`), `activation_authorized: false`, and an ARC routing regression fix (`before_mismatches: 22` to `after_mismatches: 0` across `124` units with `required_checks_passed: false`).
-
-## WHAT IS MISSING
-The artifact is truncated mid-array inside the 21st entry of `arc_summary.rows` (immediately after `"object_motion_world_model",` in the `"before"` list following `unit_id: "routing-019"`), so the reader is missing:
-- Every top-level field alphabetically after `arc_summary` (we see only `G1`, `G2`, `G3`, `G4`, `MODEL_SPECS`, `acceptance_gates`, `activation_authorized`, and the truncated `arc_summary`), including any overall `verdict`, `status`, `headline`/`summary`, or `gate_check_summary` explaining the headline claim or why `activation_authorized` and `arc_summary.required_checks_passed` are `false`.
-- The remaining 104 of `arc_summary.completed` (`124`) per-unit rows in `arc_summary.rows` (only 20 complete rows, `routing-000` through `routing-019`, are present—covering only 3 `before_mismatch: true` cases and 0 of the `arc_summary.regression_result.legacy_controls: 72` units needed to audit `equality_numerator: 124`, `denominator: 124`, `before_mismatches: 22`, and `after_mismatches: 0`).
-- Any evaluated outcomes or per-unit rows for the 15 entries in `acceptance_gates` (which list only `condition` and `principle`) and for the comparative FoVer metrics in `G1`/`G2` (`condition_A` AUROC CI `[0.9027, 0.9235]` and `learning_contribution` CI `[0.0125, 0.0245]`, which point only to external file `experiment_2850_fover_dual_condition_integrity_v4.json`).
-
-## THE CHECK A READER CANNOT DO
-What is this artifact's actual headline verdict and blocking/passing status—and do the 104 truncated rows of `arc_summary.rows` actually reconcile `equality_numerator: 124`, `after_mismatches: 0`, `before_mismatches: 22`, and `legacy_controls: 72`, or does a truncated `gate_check_summary` / results section record a failure or aggregate-only claim?
-
-## experiment_9494_validation_closure.json
-
-**CHECKABLE**
-
-## VERDICT
-CHECKABLE
-
-## WHAT THE CLAIM IS
-Experiment 9494 was blocked at `conductor_pre_gate` because 2 of 2 upstream pre-gate checks on `exp9493-contract` failed (`contract_ready_score` and `replay_authority_ready_score` both had actual value `0` instead of expected `1`).
-
-## WHAT IS MISSING
-nothing (`gate_check_summary`, `gates_evaluated`, `blocked_diagnostic_contract`, `blocked_reason`, `failed_upstream`, `failed_field`, `failed_operator`, `failed_expected`, `failed_observed`, `failed_evidence_path`, `failed_evidence_sha256`, and `blocked_at_layer` are all present and specify every failed check, expected/observed values, and the upstream artifact path and SHA-256).
-
-## THE CHECK A READER CANNOT DO
-none
-
 ## experiment_9507_v806_contract.json
 
 **CANNOT_DETERMINE**
@@ -91,13 +20,13 @@ none
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The artifact's headline claim cannot be determined because the JSON payload is truncated mid-object before any verdict, status, or experimental outcome fields appear.
+The artifact's headline claim cannot be read because the JSON is truncated mid-object inside `ca_ocrc_protocol_reference.proxy_delay_seeds` before any verdict, status, summary, or results fields appear.
 
 ## WHAT IS MISSING
-The artifact contains only alphabetically ordered top-level keys from `MODEL_SPECS` through `ca_ocrc_protocol_reference` (`MODEL_SPECS`, `acceptance_gates`, `activation_authorized`, `ambiguity_masks_reference`, `archive_lag`, `attempted_count`, and `ca_ocrc_protocol_reference`), and cuts off abruptly mid-element inside `ca_ocrc_protocol_reference.proxy_delay_seeds` (after `"qid": "hotpotqa_s00894"`, `"sibling": "gemma-2-9b",`). Every top-level key alphabetically after `ca_ocrc_protocol_reference` is missing, including any headline outcome or verdict field (e.g., `verdict`, `status`, `summary`), any blocker diagnostic (e.g., `gate_check_summary` or failed-check values explaining `activation_authorized: false`), and any comparative metrics or per-unit result rows.
+The entire remainder of the JSON after `ca_ocrc_protocol_reference` (truncated mid-entry at `"qid": "hotpotqa_s00894"`, `"sibling": "gemma-2-9b",`) is missing, including any headline claim, `status`/`verdict`, `gate_check_summary` (or blocker diagnostic), and any aggregate metrics or per-unit result rows. The only top-level fields present in the snippet are `MODEL_SPECS`, `acceptance_gates`, `activation_authorized` (`false`), `ambiguity_masks_reference`, `archive_lag` (`archive_lagged: true`), `attempted_count` (`14`), and the partial `ca_ocrc_protocol_reference` (`proxy_delay_seed_count: 150` with `proxy_delay_seeds` cut off partway through).
 
 ## THE CHECK A READER CANNOT DO
-Does the truncated remainder of this artifact make a comparative claim (and provide per-unit metric rows to back it up) or record a blocked verdict (and include a diagnostic naming which check failed and what value it observed)?
+Whether the omitted portion of the artifact after `ca_ocrc_protocol_reference` makes a comparative claim backed by per-unit rows, reports a blocked verdict with a diagnostic in a field like `gate_check_summary`, or records only a non-comparative receipt.
 
 ## experiment_9508_validation_closure.json
 
@@ -107,7 +36,7 @@ Does the truncated remainder of this artifact make a comparative claim (and prov
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-Experiment 9508 was blocked at the `conductor_pre_gate` layer (`status: "blocked"`, `honest_verdict: "blocked_gate_check_failed"`) because 2 of 2 pre-gate checks on `exp9507-contract` failed (`contract_ready_score` and `replay_authority_ready_score` were both observed as `0` instead of expected `1`).
+Experiment 9508 reports `status` `"blocked"` (`honest_verdict` `"blocked_gate_check_failed"`) at `blocked_at_layer` `"conductor_pre_gate"` because both prerequisite gates in `gates_evaluated` (`contract_ready_score` and `replay_authority_ready_score` on `exp9507-contract`, summarized in `gate_check_summary` and `blocked_diagnostic_contract` with `artifact_path` and `artifact_sha256`) observed `0` when expecting `1`.
 
 ## WHAT IS MISSING
 nothing
@@ -123,13 +52,13 @@ none
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-From `acceptance_gates` and `claim_scope.allowed_claims`, the experiment targets comparative and safety claims that sequence-form PGD achieves lower L1 error than heuristic EMA across opponent regimes, StratFormer blending satisfies CPC and Safe-Subgame bounds, corrupted-feedback conformal compensation maintains >= 0.80 coverage and beats uncompensated coverage at 0%/10%/25% corruption, vectorized matrix CFR+ matches scalar CFR+ within 1e-12 under 5ms/tick, and 7-generation Bradley-Terry/Conformal Elo ordering holds (`v1_exp9258`..`v7_exp9510`), but the artifact's actual headline verdict is cut off by truncation.
+From `claim_scope.allowed_claims` and `acceptance_gates`, the artifact targets comparative and gate-level claims on `synthetic_tactical_fixture_not_arena_sim`—including that sequence-form PGD beats heuristic EMA on L1 error across all opponent regimes, corrupted-feedback conformal compensation maintains >= 0.80 coverage and exceeds uncompensated coverage under 0%/10%/25% corruption, vectorized matrix CFR+ matches scalar CFR+ within <= 1e-12 under 5 ms/tick, StratFormer blending obeys CPC/Safe-Subgame bounds, and 7-generation Bradley-Terry + Conformal Elo ordering holds—but the artifact is truncated before its actual verdict or outcome fields appear.
 
 ## WHAT IS MISSING
-The artifact JSON is truncated mid-entry inside `gate_check_summary` (after only two complete upstream hash/score checks and a partial third entry). While `acceptance_gates`, `adaptation_round_rows`, `archive_versions`, `cfr_convergence_rows`, `claim_scope`, `conformal_shadow_summary`, `ensemble_calibration_rows`, `field_principles`, and the beginning of `gate_check_summary` are present, the truncation removes all subsequent top-level fields catalogued in `field_principles`: the outcome and gate-status fields (`honest_verdict`, `verdict_class`, `scientific_effect_measured`, `required_checks_passed`, `victris_v7_ready_score`, `heldout_summary`, `heldout_matches_played`, and the rest of `gate_check_summary`) as well as all per-unit and comparison row tables (`per_unit_rows`, `rows`, `regime_comparison_rows`, `opponent_shift_rows`, `replay_audit_rows`, and `tick_latency_rows`).
+The artifact JSON cuts off mid-entry inside the third element of `gate_check_summary`. While `acceptance_gates`, `adaptation_round_rows`, `archive_versions`, `cfr_convergence_rows`, `claim_scope`, `conformal_shadow_summary`, `ensemble_calibration_rows`, and `field_principles` are present, every top-level field listed in `field_principles` alphabetically after `gate_check_summary` is missing due to truncation—specifically the verdict and gate-outcome fields (`honest_verdict`, `verdict_class`, `scientific_effect_measured`, `victris_v7_ready_score`, `required_checks_passed`, `heldout_summary`, `heldout_matches_played`, and the rest of `gate_check_summary`) and the row tables where per-unit comparative evidence would reside (`per_unit_rows`, `rows`, `regime_comparison_rows`, `opponent_shift_rows`, `replay_audit_rows`, and `tick_latency_rows`).
 
 ## THE CHECK A READER CANNOT DO
-Did this run actually pass or get blocked on its gates, and do the truncated tables (`per_unit_rows`, `rows`, `regime_comparison_rows`, `opponent_shift_rows`, `replay_audit_rows`, `tick_latency_rows`) contain per-unit results verifying the PGD-vs-EMA L1 comparison, compensated-vs-uncompensated conformal coverage under corruption, CFR+ parity, and per-match outcomes underlying `archive_versions`?
+Whether this run claimed a pass or was blocked (and with what diagnostic), and whether the cut-off tables (`per_unit_rows`, `rows`, `regime_comparison_rows`, `opponent_shift_rows`, `replay_audit_rows`, `tick_latency_rows`) actually provide non-empty per-unit rows verifying that sequence-form PGD beat heuristic EMA across each opponent regime and that compensated conformal coverage beat uncompensated coverage under 10% and 25% corruption rather than only reporting aggregates.
 
 ## experiment_9520_v806_capstone.json
 
@@ -139,10 +68,79 @@ Did this run actually pass or get blocked on its gates, and do the truncated tab
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The artifact's overall headline claim cannot be read because the JSON is truncated mid-file, with the visible prefix showing only passing ship-gate summaries (`G1`–`G4` referencing FoVer AUROC `[0.9027, 0.9235]` and `learning_contribution` `[0.0125, 0.0245]`), `acceptance_gates` definitions, `activation_authorized: false`, and a partial `arc_summary` reporting `equality_numerator: 124` of `denominator: 124`, `before_mismatches: 22` reduced to `after_mismatches: 0`, and `required_checks_passed: false`.
+The visible prefix of this truncated JSON artifact asserts that Phase-1 FoVer reproducibility gates `G1`–`G4` pass (citing `condition_A` AUROC in `[0.9027, 0.9235]` and `learning_contribution` in `[0.0125, 0.0245]`) and that ARC routing reduced `before_mismatches: 22` to `after_mismatches: 0` across 124 units while `activation_authorized` and `arc_summary.required_checks_passed` are `false`, but the artifact's overall headline claim and verdict are cut off by truncation.
 
 ## WHAT IS MISSING
-The JSON is truncated mid-token inside `arc_summary.rows[20]` (`"cast_grid_phase_fsm_`). Only the alphabetically earliest top-level keys are present (`G1`, `G2`, `G3`, `G4`, `MODEL_SPECS`, `acceptance_gates`, `activation_authorized`, and a partial `arc_summary` containing `compatibility_matrix`, `completed`, `consumer_reachability`, `current_ARC_experiment_scheduled`, `denominator`, `equality_numerator`, `historical_experiment_id`, `live_path_observed`, `regression_result`, `required_checks_passed`, and the first 20 complete entries of `rows`, `routing-000` through `routing-019`). Missing from the artifact are: (1) the remaining 104 of 124 entries in `arc_summary.rows` needed to check `equality_numerator: 124` and `regression_result.before_mismatches: 22` / `after_mismatches: 0` (only 3 `before_mismatch: true` rows appear in `routing-000`–`routing-019`); and (2) every top-level field alphabetically after `arc_summary`, including the artifact's own verdict/status, headline claim, any `gate_check_summary` or blocker diagnostic explaining `activation_authorized: false` and `arc_summary.required_checks_passed: false`, and any per-unit rows or results backing `G1`/`G2` and the 15 `acceptance_gates` domains (`CES`, `conformal`, `learning`, `victris`, etc.).
+The artifact is sorted alphabetically by top-level key and only contains `G1`, `G2`, `G3`, `G4`, `MODEL_SPECS`, `acceptance_gates` (defining 15 gates such as `CES`, `conformal`, `learning`, `remediation`, and `victris`), `activation_authorized`, and a partial `arc_summary` (`compatibility_matrix`, `completed`, `consumer_reachability`, `current_ARC_experiment_scheduled`, `denominator`, `equality_numerator`, `historical_experiment_id`, `live_path_observed`, `regression_result`, `required_checks_passed`, and `rows`) before terminating mid-string (`"cast_grid_phase_fsm_`) inside the 21st entry of `arc_summary.rows`. Because of this truncation, a reader is missing:
+- The remaining 104 of 124 entries in `arc_summary.rows` (only `routing-000` through `routing-019` are complete, accounting for only 3 of the 22 claimed `regression_result.before_mismatches` and 20 of `denominator: 124` / `equality_numerator: 124`).
+- Every top-level field alphabetically after `arc_summary`, including any overall `verdict`, `status`, `summary`/`headline_claim`, `gate_check_summary` (needed to determine whether `activation_authorized: false` and `arc_summary.required_checks_passed: false` constitute a blocked run with or without a diagnostic), and any result tables or per-unit rows for the 15 domains defined in `acceptance_gates`.
+- Any per-unit rows backing the FoVer AUROC and `learning_contribution` figures summarized in `G1`, `G2`, and `G4`, which are only referenced via external artifact `experiment_2850_fover_dual_condition_integrity_v4.json`.
 
 ## THE CHECK A READER CANNOT DO
-What is this artifact's actual top-level verdict and headline claim—and do the truncated remainder and the missing 104 entries of `arc_summary.rows` contain complete per-unit rows verifying `before_mismatches: 22` to `after_mismatches: 0` (and any other comparative claims) as well as a diagnostic explaining `activation_authorized: false` and `arc_summary.required_checks_passed: false`?
+Can a reader determine the artifact's overall verdict and whether its claims are substantiated by complete per-unit rows or blocker diagnostics when the JSON cuts off mid-token inside `arc_summary.rows[20]`, hiding 104 of the 124 `arc_summary.rows` entries and every top-level field alphabetically after `arc_summary` (including any `verdict`, `gate_check_summary`, and evaluations for the 15 `acceptance_gates`)?
+
+## experiment_9521_v807_contract.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+No headline claim can be identified because the JSON artifact is truncated mid-object inside `ca_ocrc_protocol_reference.proxy_delay_seeds` (at `"qid"`), cutting off all alphabetically subsequent top-level fields.
+
+## WHAT IS MISSING
+The visible top-level fields are only `MODEL_SPECS`, `acceptance_gates`, `activation_authorized` (`false`), `ambiguity_masks_reference`, `archive_lag`, `attempted_count` (`14`), and a truncated `ca_ocrc_protocol_reference` (which declares `proxy_delay_seed_count: 150` but cuts off before the array ends). Missing from the truncated portion are the artifact's `verdict`/`status` or headline outcome fields, any `gate_check_summary` (or diagnostic reason explaining whether/why execution was blocked), and any `results`, `metrics`, or per-unit evaluation rows corresponding to `acceptance_gates` and `attempted_count`.
+
+## THE CHECK A READER CANNOT DO
+Whether this artifact actually makes a comparative claim, reports a blocked verdict, or is merely an unexecuted protocol/manifest—and if it does report an outcome or block, whether per-unit rows or failing gate diagnostics were recorded in the cut-off fields.
+
+## experiment_9522_validation_closure.json
+
+**CHECKABLE**
+
+## VERDICT
+CHECKABLE
+
+## WHAT THE CLAIM IS
+Experiment 9522 was blocked at `conductor_pre_gate` (`honest_verdict`: `blocked_gate_check_failed`) because both upstream gates on `exp9521-contract` (`contract_ready_score` and `replay_authority_ready_score`) failed with observed value `0` against expected value `1`.
+
+## WHAT IS MISSING
+nothing (checked `status`, `honest_verdict`, `blocked_at_layer`, `gate_check_summary`, `blocked_reason`, `failed_upstream`, `failed_field`, `failed_operator`, `failed_expected`, `failed_observed`, `failed_evidence_path`, `failed_evidence_sha256`, `blocked_diagnostic_contract`, and the full per-gate entries in `gates_evaluated`).
+
+## THE CHECK A READER CANNOT DO
+none
+
+## experiment_9524_v807_victris_depth_limited_counter.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The artifact is truncated before its verdict appears, so the actual outcome is unseen, while `claim_scope.allowed_claims` and `acceptance_gates` frame comparative claims that depth-limited matrix-valued counter-strategy leaf evaluation, GLCP with corrupted-feedback OCP, and StratFormer/vectorized matrix CFR+ outperform Nash-leaf and unlocalized global ACI baselines within safety, <=1e-12 parity, and sub-5ms latency bounds on `synthetic_tactical_fixture_not_arena_sim`.
+
+## WHAT IS MISSING
+The JSON payload is truncated mid-string inside `field_principles.validation_receipts` (`"Bound by authenticated Exp9258, Exp9272, Exp9286, E`), cutting off every top-level field alphabetically after `field_principles`. Present fields inspected include `MODEL_SPECS`, `acceptance_gates`, `adaptation_round_rows`, `archive_versions`, `arena_sim_installed`, `cfr_convergence_rows`, `claim_scope`, `code_config_hashes`, `conformal_shadow_summary`, `current_llm_invocations`, `current_work_receipts`, `duration_s`, `ensemble_calibration_rows`, `experiment_id`, and the partial `field_principles`. Because of truncation, a reader cannot find any of the subsequent fields named in `field_principles` that would establish both the verdict and whether per-unit evidence exists: `honest_verdict`, `gate_check_summary`, `scientific_effect_measured`, `heldout_summary`, `per_unit_rows`, `rows`, `regime_comparison_rows`, `opponent_shift_rows`, `replay_audit_rows`, `tick_latency_rows`, `required_checks_passed`, `owned_statement_coverage`, and `validation_receipts`. None of the visible tables (`adaptation_round_rows`, `archive_versions`—which have `dev_win_rate: null` and `dev_ci95: null`—`cfr_convergence_rows`, `conformal_shadow_summary`, `ensemble_calibration_rows`) record the headline gate outcomes or the comparative per-unit metrics (`matrix_leaf_ev` vs. `nash_leaf_ev`, GLCP vs. global ACI calibration error/coverage at 0%/10%/25% corruption, or vectorized vs. scalar CFR+ L-inf error).
+
+## THE CHECK A READER CANNOT DO
+Did this run actually pass its comparative gates or get blocked, and do the truncated fields (`honest_verdict`, `gate_check_summary`, `per_unit_rows`, `regime_comparison_rows`, `opponent_shift_rows`, `rows`) provide per-unit evidence (or a blocker diagnostic) rather than aggregate-only numbers?
+
+## experiment_9534_v807_capstone.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The artifact's headline claim cannot be determined because the JSON is truncated mid-array inside `arc_summary.rows`, though the visible prefix reports passing FoVer reproduction gates (`G1`–`G4`), `activation_authorized: false`, and an ARC routing regression improvement (`after_mismatches: 0` vs `before_mismatches: 22` across `completed: 124`).
+
+## WHAT IS MISSING
+The artifact is truncated mid-entry inside the 21st element of `arc_summary.rows` (after `unit_id: "routing-019"`, inside the `before` list). Because top-level keys are ordered alphabetically, only `G1`, `G2`, `G3`, `G4`, `MODEL_SPECS`, `acceptance_gates` (`CES` through `victris`), `activation_authorized`, and the beginning of `arc_summary` (`compatibility_matrix`, `completed`, `consumer_reachability`, `current_ARC_experiment_scheduled`, `denominator`, `equality_numerator`, `historical_experiment_id`, `live_path_observed`, `regression_result`, `required_checks_passed`, and the first 20 complete `rows`) are present. Missing because of truncation:
+1. The remaining 104 rows of `arc_summary.rows` (needed to verify `equality_numerator: 124`, `before_mismatches: 22`, `after_mismatches: 0`, `legacy_controls: 72`, and `recognized_total: 52`, as only 3 `before_mismatch: true` rows appear in `routing-000` through `routing-019`).
+2. All top-level fields alphabetically after `arc_summary`, including the artifact's headline verdict/status, any diagnostic field such as `gate_check_summary` explaining why `activation_authorized` and `arc_summary.required_checks_passed` are `false`, any evaluation outcomes or per-unit rows for the 15 `acceptance_gates`, and any per-unit rows underlying `G1`/`G2` (`condition_A` AUROC `[0.9027, 0.9235]` and `learning_contribution` `[0.0125, 0.0245]`).
+
+## THE CHECK A READER CANNOT DO
+Does the truncated remainder of this JSON contain a headline verdict with a diagnostic (such as `gate_check_summary`) explaining `activation_authorized: false` and `arc_summary.required_checks_passed: false`, along with the remaining 104 rows of `arc_summary.rows` (and per-unit data for `G1`/`G2` and `acceptance_gates`) needed to verify `before_mismatches: 22` and `after_mismatches: 0`?
