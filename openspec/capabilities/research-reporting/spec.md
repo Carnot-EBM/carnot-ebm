@@ -120013,3 +120013,119 @@ outside-checkout private CLI E2E-018/021 checks pass.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9520-V806 | Implemented (`python/carnot/reporting/v806_capstone.py`, `python/carnot/reporting/v806_capstone_evidence.py`, `python/carnot/reporting/v806_capstone_reduction.py`, `scripts/experiments/experiment_9520_v806_capstone.py`, `results/experiment_9520_v806_capstone.json`) | Implemented (`tests/python/test_v806_capstone_9520.py`) |
+
+
+## Planned V807 contract, serial no-trace Victris shard scheduling, isolated V806 roots, and twenty-three consumer shards — 2026-11-28
+
+### REQ-REPORT-9521-V807: Isolate V780-V806 replay roots, schedule four latency-sensitive Victris consumer shards serially without coverage tracing after the parallel reporting pool drains, qualify twenty-three bounded consumer shards with compact hashed sidecars, and bind fourteen matching V807 tasks
+
+Exp9521 SHALL authenticate V806, V805, V793, V792, V791, V790, and V789 primary
+outcomes without copying bulky inline arrays:
+- V806 Exp9507 (`results/experiment_9507_v806_contract.json`,
+  `sha256:13b38012072031fb08a82b59f27edda10d71773cd3a50767d4dba3edf0af3a86`,
+  `honest_verdict="complete_disqualified_v806_contract"`,
+  `contract_ready_score=0`, `replay_authority_ready_score=0`,
+  `source_ready_score=0`, `static_methods_ready_score=0`,
+  `online_methods_ready_score=0`), Exp9508
+  (`results/experiment_9508_validation_closure.json`,
+  `sha256:e50a6a7c7d467e28fcc6fc6a9948933fcc1fad29c97b1f617f467d9a8b38f2b1`,
+  `honest_verdict="blocked_gate_check_failed"`), Exp9510
+  (`results/experiment_9510_v806_victris_consistent_exploitation.json`,
+  `sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+  `honest_verdict="complete_null_victris_v7_consistent_exploitation_qualified_no_arena_sim"`,
+  `victris_v7_ready_score=1`), Exp9520
+  (`results/experiment_9520_v806_capstone.json`,
+  `sha256:8986396a2daf912ba76a0903921647f00d4919210c1ce19cd23ef93a9a684938`,
+  `honest_verdict="complete_blocked_declared_gate"`,
+  `reconciliation_ready_score=1`), and
+  `results/operational_retro_2026_11_806.json`
+  (`sha256:c57bae7c64e57ef1b1f138b6444a83d90bdf96f8781db4c8c3797e4baa41f5c4`,
+  `experiments_completed=3`).
+- V805 Exp9493 (`sha256:da93b8990b9e8338b3f02e95bfd1c6f2e79d780cf25b19216dbc9059742f91ab`),
+  Exp9496 (`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`),
+  Exp9506 (`sha256:ea5678552a306a3652c5cdaa02a3238cc673ff4ee76b3535325877cd2c9b0c42`),
+  and `results/operational_retro_2026_11_805.json`
+  (`sha256:9a3ba5f0550e805ce007e0f5237c0c56850693444a283142963f9e9b5531a144`),
+  plus V793 Exp9325/Exp9326/Exp9327, V792 Exp9311/Exp9314, V791 Exp9297/Exp9300,
+  V790 Exp9296, and V789 Exp9270/Exp9271.
+
+Exp9521 SHALL add generation `806` to `python/carnot/reporting/historical_contract_inputs.py`
+using the preserved V806 queue
+(`openspec/change-proposals/research-roadmap-v806-queue-preserved-20261128.yaml`,
+`sha256:f9ee0158d2aabda7edcd312662290cfc4c5194c271259077d87fbd3587b5a1ac`),
+preserved V806 design
+(`openspec/change-proposals/research-roadmap-v806-preserved-20261128.md`,
+`sha256:555943f4feb5eee62ae435a99772f6516190964b45f77202f5826aa34c461b69`),
+`openspec/change-proposals/v806-contract-inputs.json`
+(`sha256:b18fa76b1340deca6457e4d37873682590563f52b785a969807aa4bfc6dec736`),
+and `openspec/change-proposals/v806-capstone-inputs.json`
+(`sha256:1edf1a6b78545a1dc4f9816fc6eaa16ee3c46fe111f07cdd41eadbfabfbc5df7`),
+omitting post-run V806 deliverables for `suite == "contract"` on generation `806`
+while preserving V780-V805 pins and the proven `_YAML_CACHE` bytes-only
+`>= 1_000_000` LRU cap of 2 with `deepcopy`.
+
+Exp9521 SHALL expand `SHARDS` in `python/carnot/reporting/v807_contract.py` to
+twenty-three bounded consumer shards by adding `direct_consumers_v806_contract`
+(`tests/python/test_v806_contract_9507.py`, `deadline=1800`),
+`direct_consumers_v806_victris`
+(`tests/python/test_victris_consistent_exploitation_9510.py`, `deadline=1200`),
+and `direct_consumers_v806_capstone`
+(`tests/python/test_v806_capstone_9520.py`, `deadline=1800`). It SHALL define
+`VICTRIS_LATENCY_SHARDS = frozenset(("direct_consumers_v791_victris", "direct_consumers_v792_victris", "direct_consumers_v805_victris", "direct_consumers_v806_victris"))`,
+execute `owned_tests` and the 19 non-Victris reporting/contract/capstone shards
+inside `ThreadPoolExecutor(max_workers=8)` with `coverage run --rcfile=.../coverage_shards.ini`
+measuring the exact `OWNED` reporting file list, and execute all 4
+`VICTRIS_LATENCY_SHARDS` serially (`concurrency=1`) AFTER the parallel pool exits
+and drains completely via `.venv/bin/python -m pytest -n 0 -o addopts= --no-cov -q <test_file>`
+without wrapping them in `coverage run`. It SHALL NOT weaken any Victris `<5.0ms`
+assertion or the 500 MB memory watchdog. Serial children SHALL also clear inherited
+`COVERAGE_FILE`, `COVERAGE_RCFILE`, and `COVERAGE_PROCESS_START` so an invoking
+coverage session cannot start a trace hook in a Victris child. It SHALL parse
+`## Full machine-readable contract` in
+`openspec/change-proposals/research-roadmap-vNEXT.md` and compare all fourteen
+complete ordered V807 task objects (`exp9521` through `exp9534`) against
+`research-roadmap.yaml`. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9521-V807: Twenty-three consumer shards across parallel reporting coverage and serial no-trace Victris lanes, isolated V780-V806 roots, compact hashed sidecars, coverage-list parity, and fourteen-task parity
+
+`owned_tests` and the 19 non-Victris reporting shards execute in the 8-worker
+parallel pool with `coverage run` against isolated V780 through V806 historical
+roots in fresh private processes outside the checkout without `PYTHONPATH`, and
+all 4 `VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) without
+`coverage run` tracing after the parallel pool drains completely, passing every
+`<5.0ms` tick latency assertion and the unchanged 500 MB `pytest_memory_watchdog.py`
+threshold. The measured coverage file list equals `work["scope"]["owned_changed_paths"]`
+and reaches 100 percent statement coverage with zero exclusions. Each row in
+`consumer_shard_rows` records `execution_lane` in `["parallel_coverage", "serial_no_trace"]`.
+Bulky tables are written to hashed sidecars under `raw` and referenced in
+`results/experiment_9521_v807_contract.json` (`< 10 MB`). When all 23 shards,
+owned tests, scoped Ruff check/format, strict mypy, spec coverage, and E2E-018/021
+checks pass, `replay_authority_ready_score`, `source_ready_score`,
+`static_methods_ready_score`, `online_methods_ready_score`, and
+`contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9521-V807-CONTROLS: Serial no-trace Victris scheduling controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness guard, coverage-list mismatch rejection, disjoint V788-contract partition controls, isolated V780-V806 root tamper rejection, interleaved replay, and external absence controls
+
+All 4 `VICTRIS_LATENCY_SHARDS` run strictly after `ThreadPoolExecutor(max_workers=8)`
+exits and without any `coverage run` argv prefix, while all 19 non-Victris
+reporting shards and `owned_tests` retain `coverage run` and collect 100 percent
+statement coverage across the exact `OWNED` file list with zero exclusions.
+`_cached_safe_load` preserves its bytes-only `>= 1_000_000` 2-entry LRU bound and
+defensive `deepcopy`. The primary JSON deliverable
+`results/experiment_9521_v807_contract.json` remains strictly below 10 MB
+(`10_485_760` bytes), with `compact_guard` and cold replay rejecting any oversized
+primary or tampered compact sidecar. Any mismatch between
+`work["scope"]["owned_changed_paths"]` and `owned_statement_coverage["files"]` is
+rejected by `receipts_pass`. Any overlap or dropped test in the V788-contract node
+partition raises `v788_contract_shard_partition_drift`. Tampering with isolated
+V780-V793, V805, or V806 historical roots or injecting post-run deliverables into
+isolated contract roots raises `historical_input_drift`. Interleaved replays and
+private CLI E2E-018/021 checks pass on authentic artifacts and fail on tampered or
+rehashed inputs.
+
+## Implementation Status (REQ-REPORT-9521-V807)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9521-V807 | Implemented (`python/carnot/reporting/v807_contract.py`, `python/carnot/reporting/v807_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9521_v807_contract.py`, `results/experiment_9521_v807_contract.json`) | Implemented (`tests/python/test_v807_contract_9521.py`) |
