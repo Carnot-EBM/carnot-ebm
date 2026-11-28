@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.789",
+  "generated_at": "2026-11-21T11:07:38Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 76.0,
+  "experiments_completed": 5,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9271: Execute the complete causally corrected validation revision",
+      "duration_minutes": 51.64,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp",
+      "duration_minutes": 20.5,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9282: Reconcile fourteen V789 outcomes and exact continuation boundaries",
+      "duration_minutes": 3.43,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9269: Qualify split V782-V788 consumer replay with compact sidecars and bind ",
+      "duration_minutes": 0.42,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9272: Implement offline Victris Arena EPO composite Gibbs trainer and Gymnasi",
+      "duration_minutes": 0.0,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.789 completed 5 experiments (0 compute-bound, 5 synthesis-only) in 76.0 total wall-time minutes (76 minutes / 1.3 hours, 15 minutes average per experiment) via disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits). All 5 completed tasks were synthesis-only: Exp9271: Execute the complete causally corrected validation revision (51.64 minutes / 52min), Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp (20.5 minutes / 20min), Exp9282: Reconcile fourteen V789 outcomes and exact continuation boundaries (3.43 minutes / 3min), Exp9269: Qualify split V782-V788 consumer replay with compact sidecars and bind  (0.42 minutes / 0min), and Exp9272: Implement offline Victris Arena EPO composite Gibbs trainer and Gymnasi (0.0 minutes / 0min). With 0 compute-bound tasks executed and GPU monitor not available (no data available this milestone for GPU utilization), gpu_idle_on_compute_bound_tasks is null and DualGPURunner did not apply.",
+  "bottlenecks_identified": [
+    "No compute-bound bottlenecks were observed because 0 compute-bound experiments ran (compute_bound_experiments_count: 0) and all 5 completed tasks were synthesis-only (compute_bound: false); per the GPU idle interpretation rule, 0% GPU on synthesis-only tasks is expected behavior and not a bottleneck (gpu_idle_on_compute_bound_tasks: null).",
+    "Synthesis-only execution time across 76.0 total wall-time minutes (76 minutes / 1.3 hours, 15 minutes average per experiment) was concentrated in Exp9271: Execute the complete causally corrected validation revision (51.64 minutes / 52min, compute_bound: false) and Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp (20.5 minutes / 20min, compute_bound: false), followed by Exp9282: Reconcile fourteen V789 outcomes and exact continuation boundaries (3.43 minutes / 3min, compute_bound: false), Exp9269: Qualify split V782-V788 consumer replay with compact sidecars and bind  (0.42 minutes / 0min, compute_bound: false), and Exp9272: Implement offline Victris Arena EPO composite Gibbs trainer and Gymnasi (0.0 minutes / 0min, compute_bound: false).",
+    "Live git-log timing path found 0 commits, requiring disk-mtime fallback reconstruction (retro_timing_fallback, reconstructed_from_disk_mtime: true) across the 5 completed experiments.",
+    "GPU STATE reported 'GPU monitor not available' (no data available this milestone for GPU hardware state or utilization telemetry)."
+  ],
+  "improvements_suggested": [
+    "Pre-index and cache causally corrected validation revision artifacts and scoped lossless byte prefilter hashed-sidecar checks across synthesis-only Exp9271: Execute the complete causally corrected validation revision (51.64 minutes / 52min) and Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp (20.5 minutes / 20min).",
+    "Pass cached split V782-V788 consumer replay and compact-sidecar bindings from synthesis-only Exp9269: Qualify split V782-V788 consumer replay with compact sidecars and bind  (0.42 minutes / 0min) and offline Victris Arena EPO composite Gibbs trainer outputs from synthesis-only Exp9272: Implement offline Victris Arena EPO composite Gibbs trainer and Gymnasi (0.0 minutes / 0min) directly into fourteen-outcome V789 reconciliation in synthesis-only Exp9282: Reconcile fourteen V789 outcomes and exact continuation boundaries (3.43 minutes / 3min).",
+    "Record direct per-experiment start and end timestamps in the conductor artifact ledger so milestone timing does not rely on disk-mtime fallback reconstruction (retro_timing_fallback) when the live git-log path finds 0 commits.",
+    "Restore GPU monitor telemetry availability ahead of future milestones containing compute-bound tasks while keeping DualGPURunner gated strictly on compute-bound workloads loading 2+ models in parallel."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Share pre-indexed hashed sidecars and cached byte-prefilter validation state between synthesis-only Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp (20.5 minutes / 20min) and Exp9271: Execute the complete causally corrected validation revision (51.64 minutes / 52min) across the 76.0-minute (76 minutes / 1.3 hours) milestone wall time.",
+    "Feed cached compact-sidecar consumer replay bindings from synthesis-only Exp9269 (0.42 minutes / 0min) and offline Victris Arena EPO composite Gibbs trainer receipts from Exp9272 (0.0 minutes / 0min) directly into fourteen-outcome V789 reconciliation in synthesis-only Exp9282 (3.43 minutes / 3min).",
+    "Persist direct per-experiment execution timestamps in the conductor to eliminate retro_timing_fallback when live git-log finds 0 commits and restore GPU monitor availability before compute-bound workloads execute."
+  ],
+  "estimated_time_savings_pct": 50,
+  "meta_reflection": "Timing metrics for milestone 2026.11.789 were reconstructed via disk-mtime fallback (retro_timing_fallback, live git-log found 0 commits, reconstructed_from_disk_mtime: true) across 5 completed synthesis-only experiments (0 compute-bound) totaling 76.0 wall-time minutes (76 minutes / 1.3 hours, 15 minutes average per experiment): Exp9271 (51.64 minutes / 52min), Exp9270 (20.5 minutes / 20min), Exp9282 (3.43 minutes / 3min), Exp9269 (0.42 minutes / 0min), and Exp9272 (0.0 minutes / 0min). Because 0 compute-bound tasks executed and the GPU monitor was not available (no data available this milestone for GPU state), gpu_idle_on_compute_bound_tasks remains null and DualGPURunner was not applicable."
+}

@@ -1,0 +1,1721 @@
+{
+  "MODEL_SPECS": [],
+  "acceptance_gates": {
+    "dev_heldout_split_enforcement": {
+      "condition": "DEV_SEEDS (0..999) and HELDOUT_SEEDS (10000..10999) remain strictly disjoint with hard refusal on overlap or out-of-split reset",
+      "principle": "Held-out evaluation runs once on unseen seeds with Wilson intervals."
+    },
+    "k3_bounded_selfplay_rsi_promotion": {
+      "condition": "Bounded K=3 self-play RSI tournament fits Bradley-Terry Elo ratings, mines hard negatives on DEV_SEEDS only, and promotes on improved DEV skill",
+      "principle": "Every bounded RSI round must be reproducible and auditable."
+    },
+    "k5_ensemble_uncertainty_calibration": {
+      "condition": "K=5 bootstrap EPO ensemble heads achieve distinct parameter digests, positive epistemic spread sigma_E, and calibrated pairwise Brier/NLL/ECE",
+      "principle": "Ensemble uncertainty and Boltzmann calibration must be auditable per head."
+    },
+    "owned_validation_and_coverage": {
+      "condition": "All 6 owned/affected checks pass with 100 percent owned statement coverage and zero exclusions",
+      "principle": "K-head calibrated selector, bounded self-play RSI tournament, untrusted-shout isolation, sub-5ms tick latency and split enforcement must pass 100 percent coverage."
+    },
+    "sub5ms_tick_latency": {
+      "condition": "All archive candidates verify median_ms < 5.0, max_ms < 5.0, and max_ms < 1000.0 live reply budget",
+      "principle": "Live Victris requires sub-second replies without per-tick LLM calls."
+    },
+    "untrusted_shout_isolation": {
+      "condition": "Opponent shout text is stripped before feature extraction and never executed or copied into turns",
+      "principle": "Site rules and anti-cheat boundaries are mechanically checked."
+    }
+  },
+  "archive_versions": [
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.0077,
+      "median_tick_ms": 0.0035,
+      "parent_id": null,
+      "theta_sha256": "sha256:51dfa9f2805e4c440702977eb089e40686a86b2bd86823ef7a52e66736295ab4",
+      "version_id": "v0_shoot_baseline"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.5707,
+      "median_tick_ms": 0.1653,
+      "parent_id": "v0_shoot_baseline",
+      "theta_sha256": "sha256:d23df3d87b8b8305c352fdc628310e051f21c4048baeafdfab833e3d723658a4",
+      "version_id": "v1_exp9258_gibbs_hand"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 1.3967,
+      "median_tick_ms": 0.3969,
+      "parent_id": "v1_exp9258_gibbs_hand",
+      "theta_sha256": "sha256:985e65e4814d25256e9f9c706a113660a55a3e5ff1587837d0e928d80068546b",
+      "version_id": "v2_exp9272_epo_single"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.3139,
+      "median_tick_ms": 0.107,
+      "parent_id": "v2_exp9272_epo_single",
+      "theta_sha256": "sha256:1351a2239b4cb51b37bfbe1d50a417e775ffb6ae86e988d1ce1c8361740db955",
+      "version_id": "v3_exp9286_ensemble_r0"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.2939,
+      "median_tick_ms": 0.1043,
+      "parent_id": "v3_exp9286_ensemble_r0",
+      "theta_sha256": "sha256:334ea60aff7f0ebb99d1113b8164573a28ddccad83ee0dd49ab4f96ec1c37ae2",
+      "version_id": "v4_exp9286_ensemble_r1"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.2936,
+      "median_tick_ms": 0.1036,
+      "parent_id": "v4_exp9286_ensemble_r1",
+      "theta_sha256": "sha256:f6eba47bbe7552c5f1e68bb39053d7933d3f317a1185fc12cf3f68d4a1c757cf",
+      "version_id": "v5_exp9286_ensemble_r2"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.2938,
+      "median_tick_ms": 0.1043,
+      "parent_id": "v5_exp9286_ensemble_r2",
+      "theta_sha256": "sha256:aaeb840c7aecb03e0f003b1958e12d1f194c3ec590ccc1b4c4d9a6ea13a159af",
+      "version_id": "v6_exp9286_ensemble_r3"
+    }
+  ],
+  "arena_sim_installed": false,
+  "claim_scope": {
+    "allowed_claims": [
+      "K=5 bootstrap EPO ensemble uncertainty-aware calibrated selector computing per-action E_mean(s, a), epistemic std sigma_E(s, a), and temperature-scaled Boltzmann probabilities",
+      "bounded K=3-round self-play RSI tournament with Bradley-Terry / Elo skill estimates, hard-negative mining, untrusted opponent shout stripping, sub-5ms per-tick latency, and DEV_SEEDS/HELDOUT_SEEDS disjointness",
+      "honest method qualification on synthetic_tactical_fixture_not_arena_sim with zero fabricated simulator matches"
+    ],
+    "exposure_scope": "synthetic_tactical_fixture_not_arena_sim",
+    "independent_generalization_score": 0
+  },
+  "code_config_hashes": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/calibrated_selector.py",
+      "sha256": "sha256:37c65bb4ce31a0925ed3907fcf6ce9e5e857a179ba4cf617b4ac342383d05b0d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/selfplay_arena.py",
+      "sha256": "sha256:649fc8518ecec308a0381aca4bf26c683eb59eba0eb4887c6252c4f631d65ec0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+      "sha256": "sha256:78f4e53cad876238bd2a9d973cfb8d13c49329481b61b307a3c7e2800471afb5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_ensemble_selfplay_9286.py",
+      "sha256": "sha256:48fe7ef0916929138d51275b80eb3c041f3e0a0285748125b9f933c9992c9a1a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_primary_publication_7928.py",
+      "sha256": "sha256:80b0f1f21b9267801da0ac7dfb9c225690f90ca5cfb9d378c2ce5357a5e95b9d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_current_work_receipt.py",
+      "sha256": "sha256:238540f72284baa1c8ed6a5543e0fd3c49db4842dd1945c271a9f827774f8120"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_energy_bot_9258.py",
+      "sha256": "sha256:811d02dd7e8263c6ba098993291a63d70241a9b2942a1e6a30e2840c10853cdf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_epo_trainer_9272.py",
+      "sha256": "sha256:5464a851ab6edb9118be8a042d904ffd99533d4936cc933e2157b0f477575256"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+      "sha256": "sha256:2d67e9cb874659e87788a9202b9d513c6b13e7edb2387e624a6c6dfea35dd157"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_restricted_decision_audit_8210.py",
+      "sha256": "sha256:b390da1c764ab1c83b14d2343956fc35cc02c10ae164f0a10745661f5a38d908"
+    }
+  ],
+  "current_llm_invocations": 0,
+  "current_work_receipts": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/current_work.json",
+      "sha256": "sha256:494d4bd85997d06ffbc694207fadab4f431d7d19c3a17bc8b7a0c9971f78af2a"
+    }
+  ],
+  "duration_s": 0.712030581,
+  "ensemble_calibration_rows": [
+    {
+      "head_id": "head_0",
+      "head_index": 0,
+      "lambda_risk": 0.3,
+      "mean_sigma_e": 0.081175,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.024024,
+      "pairwise_ece": 0.116863,
+      "pairwise_nll": 0.163971,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:9d239fd57062eebc0d0237e58b4eb255b499f04b03374b3645ec4abb7db502e6"
+    },
+    {
+      "head_id": "head_1",
+      "head_index": 1,
+      "lambda_risk": 0.3,
+      "mean_sigma_e": 0.081175,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.023678,
+      "pairwise_ece": 0.116863,
+      "pairwise_nll": 0.161668,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:8226f32be8c3bfd84727faa44f06c8504a660c912f990f2d71e50d150bae336c"
+    },
+    {
+      "head_id": "head_2",
+      "head_index": 2,
+      "lambda_risk": 0.3,
+      "mean_sigma_e": 0.081175,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.02485,
+      "pairwise_ece": 0.116863,
+      "pairwise_nll": 0.165678,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:353bb1a70378fc9c557615d8079120449ae69db2fcf9a7c4dad55727b0f9a76b"
+    },
+    {
+      "head_id": "head_3",
+      "head_index": 3,
+      "lambda_risk": 0.3,
+      "mean_sigma_e": 0.081175,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.024176,
+      "pairwise_ece": 0.116863,
+      "pairwise_nll": 0.162662,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:3696d62d2a28eb7c1696e5f69784b87eb23cd98bb630401e39eaaac5bd694ddf"
+    },
+    {
+      "head_id": "head_4",
+      "head_index": 4,
+      "lambda_risk": 0.3,
+      "mean_sigma_e": 0.081175,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.022349,
+      "pairwise_ece": 0.116863,
+      "pairwise_nll": 0.155307,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:fb161f650852e83eeab9f49fe8087a5321c7e53afc0d158b91f9e6b93e16535f"
+    }
+  ],
+  "experiment_id": 9286,
+  "field_principles": {
+    "MODEL_SPECS": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "acceptance_gates": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "archive_versions": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "arena_sim_installed": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "claim_scope": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "code_config_hashes": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "current_llm_invocations": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "current_work_receipts": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "duration_s": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "ensemble_calibration_rows": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "experiment_id": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "flagged_adversarial": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "gate_check_summary": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "generated_tokens": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "heldout_matches_played": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "heldout_summary": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "honest_verdict": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "independent_generalization_score": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "inference_substrate": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "inference_substrate_class": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "milestone": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "model_invocation_counts": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "model_invocation_status": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "owned_statement_coverage": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "preconditions_checked": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "random_seed": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "requested_inference_substrate_class": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "required_checks_passed": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "rows": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "run_date": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "sample_size_budget": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "schema": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "scientific_effect_measured": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "selfplay_round_rows": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "site_rules_checks": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "source_references": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "task_id": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "tick_latency_rows": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "validation_receipts": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "validation_scope_manifest": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "verdict_class": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "verifier_is_oracle": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "victris_selfplay_ready_score": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "work_reference": "Bound by authenticated Exp9258 and Exp9272 primaries and scripts/victris_offline_harness.py, K=5 bootstrap EPO ensemble uncertainty-aware calibrated selection, K=3 bounded self-play RSI tournament with Bradley-Terry Elo and hard-negative mining, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches."
+  },
+  "flagged_adversarial": false,
+  "gate_check_summary": [
+    {
+      "artifact_field": "sha256",
+      "check": "exp9258_primary_sha256",
+      "expected": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "observed": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "victris_harness_ready_score",
+      "check": "exp9258_victris_harness_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "exp9272_primary_sha256",
+      "expected": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "observed": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "upstream": "exp9272-victris-epo-trainer"
+    },
+    {
+      "artifact_field": "victris_trainer_ready_score",
+      "check": "exp9272_victris_trainer_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "upstream": "exp9272-victris-epo-trainer"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "victris_offline_harness_sha256",
+      "expected": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "observed": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "arena_sim_importable",
+      "check": "arena_sim_module_import",
+      "expected": true,
+      "observed": false,
+      "op": "==",
+      "passed": false,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+      "sha256": null,
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "arena_sim_wheel_sha256",
+      "check": "arena_sim_wheel_sha256",
+      "expected": "sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c",
+      "observed": "missing_file",
+      "op": "==",
+      "passed": false,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+      "sha256": null,
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "calibrated_ensemble_selector_selfplay_rsi_and_sub5ms_latency",
+      "check": "victris_ensemble_selfplay_controls",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "free_disk_bytes>=2GiB",
+      "check": "resource_disk",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "address_space_at_least_256MiB",
+      "check": "resource_memory",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "cpu_available",
+      "check": "resource_cpu",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "required_tools_and_float64",
+      "check": "resource_tools",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    }
+  ],
+  "generated_tokens": 0,
+  "heldout_matches_played": 0,
+  "heldout_summary": [
+    {
+      "baseline_win_rate": null,
+      "ci95": null,
+      "draws": 0,
+      "max_tick_ms": 0.2938,
+      "n": 0,
+      "opponent": "ts-starter",
+      "single_head_epo_win_rate": null,
+      "win_rate": null,
+      "wins": 0
+    },
+    {
+      "baseline_win_rate": null,
+      "ci95": null,
+      "draws": 0,
+      "max_tick_ms": 0.2938,
+      "n": 0,
+      "opponent": "random",
+      "single_head_epo_win_rate": null,
+      "win_rate": null,
+      "wins": 0
+    }
+  ],
+  "honest_verdict": "complete_null_victris_ensemble_selfplay_qualified_no_arena_sim",
+  "independent_generalization_score": 0,
+  "inference_substrate": "offline_victris_k5_epo_ensemble_selfplay_rsi_no_llm",
+  "inference_substrate_class": "no_model_load",
+  "milestone": "2026.11.790",
+  "model_invocation_counts": {
+    "current_llm_invocations": 0,
+    "forward_calls": 0,
+    "generated_tokens": 0,
+    "loads_attempted": 0,
+    "loads_completed": 0,
+    "loads_failed": 0
+  },
+  "model_invocation_status": "not_requested_empty_model_specs",
+  "owned_statement_coverage": {
+    "complete": true,
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/combined_coverage/.coverage",
+      "sha256": "sha256:8a232426ef493049a8665b1a6602bcb02e8f27041e864781ff4e51c2195c28a1"
+    },
+    "files": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/victris/calibrated_selector.py",
+        "statements": 194
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/victris/selfplay_arena.py",
+        "statements": 497
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+        "statements": 10
+      }
+    ],
+    "percent": 100.0,
+    "report_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/combined_coverage/coverage.json",
+      "sha256": "sha256:9fe794bc6c3016ac2797a152871a16f4dcb4fbecc5aa92228ff653eba11b8a35"
+    },
+    "rows": [
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 136,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 137,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 138,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 139,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 140,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 141,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 142,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 143,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 151,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 152,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 157,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 205,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 206,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 207,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      }
+    ]
+  },
+  "preconditions_checked": [
+    {
+      "available": true,
+      "check_receipt": {
+        "free_bytes": 1027565813760,
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644",
+        "required_bytes": 2147483648
+      },
+      "resource": "private_disk"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "minimum_bytes": 268435456,
+        "rlimit_as": -1
+      },
+      "resource": "memory"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cpu_count": 24
+      },
+      "resource": "cpu"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "numpy_float64_bytes": 8,
+        "tools": {
+          "coverage": true,
+          "jax": true,
+          "mypy": true,
+          "numpy": true,
+          "pytest": true,
+          "ruff": true
+        }
+      },
+      "resource": "required_tools"
+    },
+    {
+      "available": false,
+      "check_receipt": {
+        "arena_sim_installed": false,
+        "arena_sim_origin": "missing_module",
+        "wheel_env_var": "unset",
+        "wheel_expected_sha256": "sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c",
+        "wheel_observed": "missing_file",
+        "wheel_path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+        "wheel_sha256_matched": false
+      },
+      "resource": "arena_sim_simulator"
+    }
+  ],
+  "random_seed": 790286,
+  "reproducibility_checksum": "sha256:6352d0bf165308a2cf977251bc265841640df8d44f9c3c088c8fa742e64107c9",
+  "requested_inference_substrate_class": "no_model_load",
+  "required_checks_passed": true,
+  "rows": [
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.202152,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.548801,
+      "energy_score": -2.541246,
+      "epistemic_sigma_e": 0.067122,
+      "exclusion_reason": null,
+      "group": "tactical_q00",
+      "numerator": 1,
+      "pairwise_brier": 0.008001,
+      "qid": "tactical_q00",
+      "risk_adjusted_energy": -2.521109,
+      "seed": 0,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -2.180864,
+      "status": "completed",
+      "tactical_advantage": 1.972308,
+      "unit_id": "victris_synth_00"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -2.09296,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.082201,
+      "energy_score": -1.137404,
+      "epistemic_sigma_e": 0.037362,
+      "exclusion_reason": null,
+      "group": "tactical_q01",
+      "numerator": 1,
+      "pairwise_brier": 0.037793,
+      "qid": "tactical_q01",
+      "risk_adjusted_energy": -1.126196,
+      "seed": 1,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.012117,
+      "status": "completed",
+      "tactical_advantage": 1.208396,
+      "unit_id": "victris_synth_01"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.17328,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.052827,
+      "energy_score": -1.986555,
+      "epistemic_sigma_e": 0.085629,
+      "exclusion_reason": null,
+      "group": "tactical_q02",
+      "numerator": 1,
+      "pairwise_brier": 0.009178,
+      "qid": "tactical_q02",
+      "risk_adjusted_energy": -1.960867,
+      "seed": 2,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.680606,
+      "status": "completed",
+      "tactical_advantage": 1.90804,
+      "unit_id": "victris_synth_02"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -2.35632,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.04007,
+      "energy_score": -1.312037,
+      "epistemic_sigma_e": 0.036964,
+      "exclusion_reason": null,
+      "group": "tactical_q03",
+      "numerator": 1,
+      "pairwise_brier": 0.029284,
+      "qid": "tactical_q03",
+      "risk_adjusted_energy": -1.300948,
+      "seed": 3,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -1.205382,
+      "status": "completed",
+      "tactical_advantage": 1.341018,
+      "unit_id": "victris_synth_03"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.379369,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.256798,
+      "energy_score": -2.165737,
+      "epistemic_sigma_e": 0.111158,
+      "exclusion_reason": null,
+      "group": "tactical_q04",
+      "numerator": 1,
+      "pairwise_brier": 0.009833,
+      "qid": "tactical_q04",
+      "risk_adjusted_energy": -2.13239,
+      "seed": 4,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.810071,
+      "status": "completed",
+      "tactical_advantage": 1.875592,
+      "unit_id": "victris_synth_04"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.19256,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.044889,
+      "energy_score": -2.059926,
+      "epistemic_sigma_e": 0.109358,
+      "exclusion_reason": null,
+      "group": "tactical_q05",
+      "numerator": 1,
+      "pairwise_brier": 0.007833,
+      "qid": "tactical_q05",
+      "risk_adjusted_energy": -2.027119,
+      "seed": 5,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.72222,
+      "status": "completed",
+      "tactical_advantage": 1.982229,
+      "unit_id": "victris_synth_05"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.185697,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.402418,
+      "energy_score": -2.429626,
+      "epistemic_sigma_e": 0.051794,
+      "exclusion_reason": null,
+      "group": "tactical_q06",
+      "numerator": 1,
+      "pairwise_brier": 0.007353,
+      "qid": "tactical_q06",
+      "risk_adjusted_energy": -2.414088,
+      "seed": 6,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.116116,
+      "status": "completed",
+      "tactical_advantage": 2.011669,
+      "unit_id": "victris_synth_06"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -1.0566,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.546526,
+      "energy_score": -0.873244,
+      "epistemic_sigma_e": 0.041607,
+      "exclusion_reason": null,
+      "group": "tactical_q07",
+      "numerator": 1,
+      "pairwise_brier": 0.025712,
+      "qid": "tactical_q07",
+      "risk_adjusted_energy": -0.860762,
+      "seed": 7,
+      "sibling": "stunned_root",
+      "single_head_epo_energy": -0.763962,
+      "status": "completed",
+      "tactical_advantage": 1.407288,
+      "unit_id": "victris_synth_07"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.308451,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.230973,
+      "energy_score": -2.143405,
+      "epistemic_sigma_e": 0.112506,
+      "exclusion_reason": null,
+      "group": "tactical_q08",
+      "numerator": 1,
+      "pairwise_brier": 0.009769,
+      "qid": "tactical_q08",
+      "risk_adjusted_energy": -2.109653,
+      "seed": 8,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.792265,
+      "status": "completed",
+      "tactical_advantage": 1.87868,
+      "unit_id": "victris_synth_08"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.012524,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.253719,
+      "energy_score": -2.302685,
+      "epistemic_sigma_e": 0.020289,
+      "exclusion_reason": null,
+      "group": "tactical_q09",
+      "numerator": 1,
+      "pairwise_brier": 0.006875,
+      "qid": "tactical_q09",
+      "risk_adjusted_energy": -2.296599,
+      "seed": 9,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.025627,
+      "status": "completed",
+      "tactical_advantage": 2.04288,
+      "unit_id": "victris_synth_09"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.47557,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.235744,
+      "energy_score": -2.222573,
+      "epistemic_sigma_e": 0.11238,
+      "exclusion_reason": null,
+      "group": "tactical_q10",
+      "numerator": 1,
+      "pairwise_brier": 0.008337,
+      "qid": "tactical_q10",
+      "risk_adjusted_energy": -2.18886,
+      "seed": 10,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.844586,
+      "status": "completed",
+      "tactical_advantage": 1.953116,
+      "unit_id": "victris_synth_10"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -1.152963,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.277002,
+      "energy_score": -0.903564,
+      "epistemic_sigma_e": 0.040197,
+      "exclusion_reason": null,
+      "group": "tactical_q11",
+      "numerator": 1,
+      "pairwise_brier": 0.040747,
+      "qid": "tactical_q11",
+      "risk_adjusted_energy": -0.891505,
+      "seed": 11,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -0.79092,
+      "status": "completed",
+      "tactical_advantage": 1.168508,
+      "unit_id": "victris_synth_11"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.299337,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.571893,
+      "energy_score": -2.569925,
+      "epistemic_sigma_e": 0.067645,
+      "exclusion_reason": null,
+      "group": "tactical_q12",
+      "numerator": 1,
+      "pairwise_brier": 0.007909,
+      "qid": "tactical_q12",
+      "risk_adjusted_energy": -2.549632,
+      "seed": 12,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.213978,
+      "status": "completed",
+      "tactical_advantage": 1.977739,
+      "unit_id": "victris_synth_12"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -2.111127,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.078001,
+      "energy_score": -1.143158,
+      "epistemic_sigma_e": 0.042073,
+      "exclusion_reason": null,
+      "group": "tactical_q13",
+      "numerator": 1,
+      "pairwise_brier": 0.037783,
+      "qid": "tactical_q13",
+      "risk_adjusted_energy": -1.130536,
+      "seed": 13,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.018972,
+      "status": "completed",
+      "tactical_advantage": 1.208537,
+      "unit_id": "victris_synth_13"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.193692,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.056761,
+      "energy_score": -1.992381,
+      "epistemic_sigma_e": 0.088968,
+      "exclusion_reason": null,
+      "group": "tactical_q14",
+      "numerator": 1,
+      "pairwise_brier": 0.009161,
+      "qid": "tactical_q14",
+      "risk_adjusted_energy": -1.965691,
+      "seed": 14,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.68747,
+      "status": "completed",
+      "tactical_advantage": 1.90893,
+      "unit_id": "victris_synth_14"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -2.467501,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.114946,
+      "energy_score": -1.450282,
+      "epistemic_sigma_e": 0.052183,
+      "exclusion_reason": null,
+      "group": "tactical_q15",
+      "numerator": 1,
+      "pairwise_brier": 0.030526,
+      "qid": "tactical_q15",
+      "risk_adjusted_energy": -1.434627,
+      "seed": 15,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -1.294793,
+      "status": "completed",
+      "tactical_advantage": 1.319681,
+      "unit_id": "victris_synth_15"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.39967,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.26127,
+      "energy_score": -2.171451,
+      "epistemic_sigma_e": 0.112497,
+      "exclusion_reason": null,
+      "group": "tactical_q16",
+      "numerator": 1,
+      "pairwise_brier": 0.009815,
+      "qid": "tactical_q16",
+      "risk_adjusted_energy": -2.137702,
+      "seed": 16,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.816789,
+      "status": "completed",
+      "tactical_advantage": 1.876432,
+      "unit_id": "victris_synth_16"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -2.024536,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.105567,
+      "energy_score": -1.118509,
+      "epistemic_sigma_e": 0.044637,
+      "exclusion_reason": null,
+      "group": "tactical_q17",
+      "numerator": 1,
+      "pairwise_brier": 0.037629,
+      "qid": "tactical_q17",
+      "risk_adjusted_energy": -1.105118,
+      "seed": 17,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -0.998992,
+      "status": "completed",
+      "tactical_advantage": 1.210685,
+      "unit_id": "victris_synth_17"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.206423,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.406064,
+      "energy_score": -2.435319,
+      "epistemic_sigma_e": 0.056235,
+      "exclusion_reason": null,
+      "group": "tactical_q18",
+      "numerator": 1,
+      "pairwise_brier": 0.007342,
+      "qid": "tactical_q18",
+      "risk_adjusted_energy": -2.418449,
+      "seed": 18,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.12287,
+      "status": "completed",
+      "tactical_advantage": 2.012385,
+      "unit_id": "victris_synth_18"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -1.072371,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.542919,
+      "energy_score": -0.87868,
+      "epistemic_sigma_e": 0.047724,
+      "exclusion_reason": null,
+      "group": "tactical_q19",
+      "numerator": 1,
+      "pairwise_brier": 0.025712,
+      "qid": "tactical_q19",
+      "risk_adjusted_energy": -0.864363,
+      "seed": 19,
+      "sibling": "stunned_root",
+      "single_head_epo_energy": -0.770546,
+      "status": "completed",
+      "tactical_advantage": 1.407282,
+      "unit_id": "victris_synth_19"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.398041,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.208312,
+      "energy_score": -2.198363,
+      "epistemic_sigma_e": 0.113346,
+      "exclusion_reason": null,
+      "group": "tactical_q20",
+      "numerator": 1,
+      "pairwise_brier": 0.008285,
+      "qid": "tactical_q20",
+      "risk_adjusted_energy": -2.16436,
+      "seed": 20,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.824546,
+      "status": "completed",
+      "tactical_advantage": 1.956047,
+      "unit_id": "victris_synth_20"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -5.032537,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.257626,
+      "energy_score": -2.30818,
+      "epistemic_sigma_e": 0.024583,
+      "exclusion_reason": null,
+      "group": "tactical_q21",
+      "numerator": 1,
+      "pairwise_brier": 0.00687,
+      "qid": "tactical_q21",
+      "risk_adjusted_energy": -2.300805,
+      "seed": 21,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.032229,
+      "status": "completed",
+      "tactical_advantage": 2.043179,
+      "unit_id": "victris_synth_21"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -4.285586,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": -0.086535,
+      "energy_score": -2.020627,
+      "epistemic_sigma_e": 0.09129,
+      "exclusion_reason": null,
+      "group": "tactical_q22",
+      "numerator": 1,
+      "pairwise_brier": 0.009204,
+      "qid": "tactical_q22",
+      "risk_adjusted_energy": -1.99324,
+      "seed": 22,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.712157,
+      "status": "completed",
+      "tactical_advantage": 1.906705,
+      "unit_id": "victris_synth_22"
+    },
+    {
+      "arm": "v6_exp9286_ensemble_r3",
+      "baseline_energy": -1.167988,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "denominator": 1,
+      "dominated_energy": 0.273636,
+      "energy_score": -0.908785,
+      "epistemic_sigma_e": 0.046363,
+      "exclusion_reason": null,
+      "group": "tactical_q23",
+      "numerator": 1,
+      "pairwise_brier": 0.040747,
+      "qid": "tactical_q23",
+      "risk_adjusted_energy": -0.894876,
+      "seed": 23,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -0.797275,
+      "status": "completed",
+      "tactical_advantage": 1.168512,
+      "unit_id": "victris_synth_23"
+    }
+  ],
+  "run_date": "20261121",
+  "sample_size_budget": {
+    "archive_candidates": 7,
+    "attempted": 24,
+    "censored": 200,
+    "completed": 24,
+    "dev_seeds": 40,
+    "effective_independent_groups": 24,
+    "ensemble_heads": 5,
+    "failed": 0,
+    "heldout_seeds": 100,
+    "intended": 24,
+    "opponents": 2,
+    "selfplay_rounds": 3,
+    "training_pairs": 60
+  },
+  "schema": "carnot.v790_victris_ensemble_selfplay.v1",
+  "scientific_effect_measured": false,
+  "selfplay_round_rows": [
+    {
+      "bt_ci95": [
+        2037.7503,
+        2445.6379
+      ],
+      "bt_elo": 2241.6941,
+      "candidate_id": "v4_exp9286_ensemble_r1",
+      "hard_negatives_mined": 12,
+      "max_tick_ms": 0.2985,
+      "pairwise_brier": 0.047554,
+      "parent_id": "v3_exp9286_ensemble_r0",
+      "promoted": true,
+      "round_idx": 1,
+      "theta_sha256": "sha256:334ea60aff7f0ebb99d1113b8164573a28ddccad83ee0dd49ab4f96ec1c37ae2"
+    },
+    {
+      "bt_ci95": [
+        2112.9958,
+        2464.0298
+      ],
+      "bt_elo": 2288.5128,
+      "candidate_id": "v5_exp9286_ensemble_r2",
+      "hard_negatives_mined": 12,
+      "max_tick_ms": 0.2911,
+      "pairwise_brier": 0.02904,
+      "parent_id": "v4_exp9286_ensemble_r1",
+      "promoted": true,
+      "round_idx": 2,
+      "theta_sha256": "sha256:f6eba47bbe7552c5f1e68bb39053d7933d3f317a1185fc12cf3f68d4a1c757cf"
+    },
+    {
+      "bt_ci95": [
+        2164.6319,
+        2476.7861
+      ],
+      "bt_elo": 2320.709,
+      "candidate_id": "v6_exp9286_ensemble_r3",
+      "hard_negatives_mined": 12,
+      "max_tick_ms": 0.2923,
+      "pairwise_brier": 0.017987,
+      "parent_id": "v5_exp9286_ensemble_r2",
+      "promoted": true,
+      "round_idx": 3,
+      "theta_sha256": "sha256:aaeb840c7aecb03e0f003b1958e12d1f194c3ec590ccc1b4c4d9a6ea13a159af"
+    }
+  ],
+  "site_rules_checks": {
+    "dev_heldout_disjoint": true,
+    "game_repo_modified": false,
+    "live_ladder_contacted": false,
+    "opponent_shout_ignored": true
+  },
+  "source_references": [
+    {
+      "imported_fields": [
+        "victris_harness_ready_score",
+        "archive_versions",
+        "tick_latency_rows"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "producer_path": "results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640"
+    },
+    {
+      "imported_fields": [
+        "victris_trainer_ready_score",
+        "training_convergence_rows",
+        "archive_versions",
+        "tick_latency_rows"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "producer_path": "results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f"
+    },
+    {
+      "imported_fields": [
+        "DEV_SEEDS",
+        "HELDOUT_SEEDS",
+        "shoot_bot",
+        "wilson"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "producer_path": "scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002"
+    }
+  ],
+  "task_id": "exp9286-victris-ensemble-selfplay",
+  "tick_latency_rows": [
+    {
+      "candidate_id": "v0_shoot_baseline",
+      "max_ms": 0.0077,
+      "median_ms": 0.0035,
+      "n_ticks": 24,
+      "p99_ms": 0.0069,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v1_exp9258_gibbs_hand",
+      "max_ms": 0.5707,
+      "median_ms": 0.1653,
+      "n_ticks": 24,
+      "p99_ms": 0.5682,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v2_exp9272_epo_single",
+      "max_ms": 1.3967,
+      "median_ms": 0.3969,
+      "n_ticks": 24,
+      "p99_ms": 1.3943,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v3_exp9286_ensemble_r0",
+      "max_ms": 0.3139,
+      "median_ms": 0.107,
+      "n_ticks": 24,
+      "p99_ms": 0.3084,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v4_exp9286_ensemble_r1",
+      "max_ms": 0.2939,
+      "median_ms": 0.1043,
+      "n_ticks": 24,
+      "p99_ms": 0.2929,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v5_exp9286_ensemble_r2",
+      "max_ms": 0.2936,
+      "median_ms": 0.1036,
+      "n_ticks": 24,
+      "p99_ms": 0.2921,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v6_exp9286_ensemble_r3",
+      "max_ms": 0.2938,
+      "median_ms": 0.1043,
+      "n_ticks": 24,
+      "p99_ms": 0.2927,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    }
+  ],
+  "validation_receipts": [
+    {
+      "actual_exit": 0,
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/.coverage",
+        "COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini",
+        "-m",
+        "pytest",
+        "-n",
+        "0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_victris_ensemble_selfplay_9286.py"
+      ],
+      "command": "env COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/.coverage COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini /home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m coverage run --rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini -m pytest -n 0 -o addopts= --no-cov -q tests/python/test_victris_ensemble_selfplay_9286.py",
+      "deadline_s": 600,
+      "duration_s": 118.765994447,
+      "ended_monotonic_ns": 580720278274565,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/owned_tests.stdout",
+      "log_sha256": "sha256:3ec4f43fca35f8ba2bc859cf61246ffe4a3f500bc428f66e4390dc73d16f98ac",
+      "name": "owned_tests",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580601512280118,
+      "started_wall_ns": 1795280691746729545,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/owned_tests.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/owned_tests.stdout",
+      "stdout_sha256": "sha256:3ec4f43fca35f8ba2bc859cf61246ffe4a3f500bc428f66e4390dc73d16f98ac",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-n",
+        "0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_primary_publication_7928.py",
+        "tests/python/test_current_work_receipt.py",
+        "tests/python/test_victris_energy_bot_9258.py",
+        "tests/python/test_victris_epo_trainer_9272.py",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m pytest -n 0 -o addopts= --no-cov -q tests/python/test_primary_publication_7928.py tests/python/test_current_work_receipt.py tests/python/test_victris_energy_bot_9258.py tests/python/test_victris_epo_trainer_9272.py tests/python/test_experiment_7891_v685_authority_lifecycle.py tests/python/test_restricted_decision_audit_8210.py",
+      "deadline_s": 600,
+      "duration_s": 132.094318089,
+      "ended_monotonic_ns": 580852553648189,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/direct_consumers.stdout",
+      "log_sha256": "sha256:8d53482b7de11d3b0dfa4b904db3f79131c9eb1175c63ee4c52a5b6b3b7f94ad",
+      "name": "direct_consumers",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580720459330100,
+      "started_wall_ns": 1795280810693780249,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/direct_consumers.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/direct_consumers.stdout",
+      "stdout_sha256": "sha256:8d53482b7de11d3b0dfa4b904db3f79131c9eb1175c63ee4c52a5b6b3b7f94ad",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/victris/calibrated_selector.py",
+        "python/carnot/victris/selfplay_arena.py",
+        "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+        "tests/python/test_victris_ensemble_selfplay_9286.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m ruff check python/carnot/victris/calibrated_selector.py python/carnot/victris/selfplay_arena.py scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py tests/python/test_victris_ensemble_selfplay_9286.py",
+      "deadline_s": 600,
+      "duration_s": 0.06424137,
+      "ended_monotonic_ns": 580852620444385,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_check.stdout",
+      "log_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "ruff_check",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580852556203015,
+      "started_wall_ns": 1795280942790652733,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_check.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_check.stdout",
+      "stdout_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/victris/calibrated_selector.py",
+        "python/carnot/victris/selfplay_arena.py",
+        "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+        "tests/python/test_victris_ensemble_selfplay_9286.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m ruff format --check python/carnot/victris/calibrated_selector.py python/carnot/victris/selfplay_arena.py scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py tests/python/test_victris_ensemble_selfplay_9286.py",
+      "deadline_s": 600,
+      "duration_s": 0.064611996,
+      "ended_monotonic_ns": 580852692174765,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_format.stdout",
+      "log_sha256": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+      "name": "ruff_format",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580852627562769,
+      "started_wall_ns": 1795280942862012707,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_format.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/ruff_format.stdout",
+      "stdout_sha256": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--strict",
+        "--follow-imports=silent",
+        "python/carnot/victris/calibrated_selector.py",
+        "python/carnot/victris/selfplay_arena.py",
+        "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m mypy --strict --follow-imports=silent python/carnot/victris/calibrated_selector.py python/carnot/victris/selfplay_arena.py scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+      "deadline_s": 600,
+      "duration_s": 0.114467716,
+      "ended_monotonic_ns": 580852807253949,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/strict_mypy.stdout",
+      "log_sha256": "sha256:d0af0623182d2fa945889ffba2047ba7ad4247947b7eaca7bd8093aa00e1721b",
+      "name": "strict_mypy",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580852692786233,
+      "started_wall_ns": 1795280942927235329,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/strict_mypy.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/strict_mypy.stdout",
+      "stdout_sha256": "sha256:d0af0623182d2fa945889ffba2047ba7ad4247947b7eaca7bd8093aa00e1721b",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_victris_ensemble_selfplay_9286.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python scripts/check_spec_coverage.py tests/python/test_victris_ensemble_selfplay_9286.py",
+      "deadline_s": 600,
+      "duration_s": 0.032617908,
+      "ended_monotonic_ns": 580852841330166,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/spec_coverage.stdout",
+      "log_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "name": "spec_coverage",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5d0afc3456f5fbca1aeb80e1fce3db257ddb65efbbc8e68123310243776f6df1",
+      "started_monotonic_ns": 580852808712258,
+      "started_wall_ns": 1795280943043162206,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/spec_coverage.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/validation/spec_coverage.stdout",
+      "stdout_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "timed_out": false
+    }
+  ],
+  "validation_scope_manifest": {
+    "code_test_hashes": [
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/calibrated_selector.py",
+        "sha256": "sha256:37c65bb4ce31a0925ed3907fcf6ce9e5e857a179ba4cf617b4ac342383d05b0d"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/selfplay_arena.py",
+        "sha256": "sha256:649fc8518ecec308a0381aca4bf26c683eb59eba0eb4887c6252c4f631d65ec0"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+        "sha256": "sha256:78f4e53cad876238bd2a9d973cfb8d13c49329481b61b307a3c7e2800471afb5"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_ensemble_selfplay_9286.py",
+        "sha256": "sha256:48fe7ef0916929138d51275b80eb3c041f3e0a0285748125b9f933c9992c9a1a"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_primary_publication_7928.py",
+        "sha256": "sha256:80b0f1f21b9267801da0ac7dfb9c225690f90ca5cfb9d378c2ce5357a5e95b9d"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_current_work_receipt.py",
+        "sha256": "sha256:238540f72284baa1c8ed6a5543e0fd3c49db4842dd1945c271a9f827774f8120"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_energy_bot_9258.py",
+        "sha256": "sha256:811d02dd7e8263c6ba098993291a63d70241a9b2942a1e6a30e2840c10853cdf"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_epo_trainer_9272.py",
+        "sha256": "sha256:5464a851ab6edb9118be8a042d904ffd99533d4936cc933e2157b0f477575256"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "sha256": "sha256:2d67e9cb874659e87788a9202b9d513c6b13e7edb2387e624a6c6dfea35dd157"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_restricted_decision_audit_8210.py",
+        "sha256": "sha256:b390da1c764ab1c83b14d2343956fc35cc02c10ae164f0a10745661f5a38d908"
+      }
+    ],
+    "commands": [
+      {
+        "argv": [
+          "env",
+          "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/.coverage",
+          "COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini",
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini",
+          "-m",
+          "pytest",
+          "-n",
+          "0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_victris_ensemble_selfplay_9286.py"
+        ],
+        "name": "owned_tests"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n",
+          "0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_primary_publication_7928.py",
+          "tests/python/test_current_work_receipt.py",
+          "tests/python/test_victris_energy_bot_9258.py",
+          "tests/python/test_victris_epo_trainer_9272.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "name": "direct_consumers"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "python/carnot/victris/calibrated_selector.py",
+          "python/carnot/victris/selfplay_arena.py",
+          "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+          "tests/python/test_victris_ensemble_selfplay_9286.py"
+        ],
+        "name": "ruff_check"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "python/carnot/victris/calibrated_selector.py",
+          "python/carnot/victris/selfplay_arena.py",
+          "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py",
+          "tests/python/test_victris_ensemble_selfplay_9286.py"
+        ],
+        "name": "ruff_format"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "mypy",
+          "--strict",
+          "--follow-imports=silent",
+          "python/carnot/victris/calibrated_selector.py",
+          "python/carnot/victris/selfplay_arena.py",
+          "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py"
+        ],
+        "name": "strict_mypy"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "scripts/check_spec_coverage.py",
+          "tests/python/test_victris_ensemble_selfplay_9286.py"
+        ],
+        "name": "spec_coverage"
+      }
+    ],
+    "coverage_config_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/coverage.ini",
+      "sha256": "sha256:fd5d46c467de5b4fe948055798713b39efbde7b92ee477f7c629990aa5c69090"
+    },
+    "e2e_scope": "E2E-018/021 private actual CLI success/refusal/tamper/cold replay in owned tests; E2E-020 not applicable: no learning or recovery changes",
+    "excluded_statements": 0,
+    "exclusions": [],
+    "frozen_ns": 580600797832670,
+    "hard_cap_s": 4800,
+    "measurement_cap_s": 3300,
+    "owned_paths": [
+      "python/carnot/victris/calibrated_selector.py",
+      "python/carnot/victris/selfplay_arena.py",
+      "scripts/experiments/experiment_9286_v790_victris_ensemble_selfplay.py"
+    ],
+    "random_seed": 790286,
+    "required_check_names": [
+      "owned_tests",
+      "direct_consumers",
+      "ruff_check",
+      "ruff_format",
+      "strict_mypy",
+      "spec_coverage"
+    ],
+    "statement_percent": 100,
+    "validation_reserve_s": 1200
+  },
+  "verdict_class": "null",
+  "verifier_is_oracle": false,
+  "victris_selfplay_ready_score": 1,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9286_v790_victris_ensemble_selfplay/invocations/1795280691031838644/work.json",
+    "sha256": "sha256:0d234350e303ce52aee0c7ec94b6f2ae3816e2eb6167ebc6ec57c3a1a5531eb9"
+  }
+}

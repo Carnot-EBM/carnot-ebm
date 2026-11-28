@@ -21,6 +21,7 @@
 **Acceptance criteria:**
 - Exp 1762 runs the validation and produces `results/experiment_1762_stability.json`.
 - The artifact reports `forgetting_rate` and `reasoning_stability_score`.
+- An explicitly configured `CARNOT_REPO_ROOT` selects the template's private output root.
 
 ## SCENARIO-LEARN-1762: Stability Metrics Recorded
 **Given** an EBFT-trained model and LTLZinc spatial dataset

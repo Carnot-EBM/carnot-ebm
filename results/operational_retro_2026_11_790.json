@@ -1,0 +1,47 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.790",
+  "generated_at": "2026-11-21T20:21:53Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 3.5,
+  "experiments_completed": 3,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9296: Reconcile fourteen V790 outcomes and exact continuation boundaries",
+      "duration_minutes": 2.91,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9283: Isolate V780/V781/V789 historical roots, qualify nine consumer shards w",
+      "duration_minutes": 0.57,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9286: Build uncertainty-aware K-head Victris EPO calibrated selector and boun",
+      "duration_minutes": 0.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.790 completed 3 experiments (0 compute-bound, 3 synthesis-only) in 3.5 total wall-time minutes (3 minutes / 0.1 hours, averaging 1 minute per experiment) under disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits). All 3 completed tasks were synthesis-only: Exp9296 (2.91 minutes / 3min), Exp9283 (0.57 minutes / 1min), and Exp9286 (0.01 minutes / 0min). With 0 compute-bound tasks executed and GPU monitor not available, gpu_idle_on_compute_bound_tasks is null and no data is available this milestone for compute-bound durations or GPU telemetry.",
+  "bottlenecks_identified": [
+    "Synthesis-only Exp9296 (Reconcile fourteen V790 outcomes and exact continuation boundaries) accounted for 2.91 minutes (3min) of the 3.5 total wall-time minutes (3 minutes / 0.1 hours), while synthesis-only Exp9283 (Isolate V780/V781/V789 historical roots, qualify nine consumer shards w) took 0.57 minutes (1min) and synthesis-only Exp9286 (Build uncertainty-aware K-head Victris EPO calibrated selector and boun) took 0.01 minutes (0min).",
+    "Timing telemetry required disk-mtime reconstruction (retro_timing_fallback, reconstructed_from_disk_mtime: true) because the live git-log path found 0 commits.",
+    "No data available this milestone for GPU utilization or hardware state because GPU STATE reported 'GPU monitor not available' and 0 compute-bound experiments ran (compute_bound_experiments_count: 0, gpu_idle_on_compute_bound_tasks: null; 0% GPU on synthesis-only tasks is expected behavior and not a GPU idle bottleneck)."
+  ],
+  "improvements_suggested": [
+    "Pass pre-indexed isolated V780/V781/V789 historical roots and nine-consumer-shard qualification outputs from synthesis-only Exp9283 (0.57 minutes / 1min) and uncertainty-aware K-head Victris EPO calibrated selector artifacts from synthesis-only Exp9286 (0.01 minutes / 0min) directly into fourteen-outcome V790 reconciliation and exact continuation-boundary checks in synthesis-only Exp9296 (2.91 minutes / 3min).",
+    "Persist direct per-experiment start and completion timestamps in the conductor execution ledger so milestone timing does not fall back to disk-mtime reconstruction (retro_timing_fallback) when live git-log finds 0 commits.",
+    "Restore GPU monitor availability before future compute-bound experiments run while keeping DualGPURunner gated strictly on compute-bound tasks that load 2+ models in parallel (0 compute-bound tasks ran in 2026.11.790)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Cache and forward isolated V780/V781/V789 historical root and nine-consumer-shard qualification receipts from Exp9283 (0.57 minutes / 1min) alongside uncertainty-aware K-head Victris EPO selector outputs from Exp9286 (0.01 minutes / 0min) into fourteen-outcome V790 reconciliation in Exp9296 (2.91 minutes / 3min).",
+    "Record authoritative per-experiment start and end timestamps directly during execution to eliminate retro_timing_fallback when the live git-log path finds 0 commits.",
+    "Re-enable GPU monitor telemetry ahead of upcoming compute-bound milestones without enforcing DualGPURunner on synthesis-only or single-model tasks."
+  ],
+  "estimated_time_savings_pct": 35,
+  "meta_reflection": "Execution across the 3 synthesis-only experiments totaled 3.5 wall-time minutes (3 minutes / 0.1 hours, 1 minute average per experiment), dominated by fourteen-outcome V790 reconciliation in Exp9296 (2.91 minutes / 3min) following historical root isolation and nine-consumer-shard qualification in Exp9283 (0.57 minutes / 1min) and K-head Victris EPO selector construction in Exp9286 (0.01 minutes / 0min). Because 0 compute-bound experiments executed and the GPU monitor was not available, GPU idle and DualGPURunner checks did not apply (gpu_idle_on_compute_bound_tasks: null), making cached outcome-reconciliation inputs and direct conductor timestamp logging the primary operational improvements for the next milestone."
+}

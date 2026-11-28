@@ -20,7 +20,12 @@ ConstraintSpec = Constraint | LinearConstraint | Sequence[Constraint | LinearCon
 
 
 def _is_linear_pair(candidate: object) -> bool:
-    return isinstance(candidate, Sequence) and len(candidate) == 2 and not callable(candidate[0])
+    return (
+        isinstance(candidate, Sequence)
+        and len(candidate) == 2
+        and not callable(candidate[0])
+        and not callable(candidate[1])
+    )
 
 
 @dataclass
@@ -245,7 +250,7 @@ def casal_sample(
     def step_fn(state, k):
         # 1. Unconstrained Langevin step
         grad_energy = jax.grad(energy_fn)(state)
-        noise = jax.random.normal(k, state.shape)
+        noise = jax.random.normal(k, state.shape, dtype=state.dtype)
         proposed_state = state - step_size * grad_energy + jnp.sqrt(2 * step_size) * noise
 
         # 2. Projection step: use DR PiNet layer when available, else gradient descent.
@@ -253,7 +258,9 @@ def casal_sample(
         # linear constraints — it finds the nearest feasible point in O(max_steps)
         # iterations rather than relying on a small fixed proj_lr.
         if pinet_layer is not None:
-            projected_state = pinet_layer.project_vector(proposed_state)
+            projected_state = jnp.asarray(
+                pinet_layer.project_vector(proposed_state), dtype=state.dtype
+            )
         else:
             # Gradient descent on constraint_fn to push violation to 0
             def proj_body_fn(i, s):

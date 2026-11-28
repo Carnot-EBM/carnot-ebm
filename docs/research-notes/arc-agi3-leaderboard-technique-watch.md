@@ -807,3 +807,58 @@ These mechanisms require neither game-source access nor fixed per-game rules. Me
 
 These mechanisms require neither game-source access nor fixed per-game rules. Measurements were not independently reproduced; complete submissions remain unaudited for exploits.
 
+## 2026-11-21 14:33 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose animation timing.** The deployed toolkit reports frame intervals when small color regions move, change shape, appear, disappear, or return to their starting state. Disconnected same-colored pieces are explicitly treated as ambiguous rather than assigned a fabricated trajectory. This exposes event ordering beyond settled-frame differences, without game-source access or per-game rules. No isolated score gain is established. [Implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/src/arcforge/arc_code/act_client.py#L1524), [enabled configuration](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/work/arc_code/configs/kaggle-competition-v14tk5an-c110-p8-dyn-v512r2-review9-cards-click-final.json).  
+  **POSSIBLE CARNOT LEVER:** Feed frame-indexed event sequences into transition verification to distinguish incorrect update ordering from incorrect mechanics.
+
+- **Tufa Labs — (b), general-purpose perception-pipeline optimization.** Its FIFO image-processor cache thrashed even at **32 GiB**, leaving requests waiting while GPU capacity remained available. In a **180-game cluster run**, disabling that cache and using four preprocessing workers reduced median pre-engine waiting from **20–35 seconds to 1 second**, while freeing 32 GiB of shared memory. Kaggle uses two workers; this is pipeline evidence, not an isolated leaderboard gain. No game-source access or per-game rules are involved. [Measurements](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/evidence.md#the-engine-columns).  
+  **POSSIBLE CARNOT LEVER:** Profile image-preprocessing queues and cache thrashing before allocating more memory to perception caches.
+
+Live Kaggle standings remained unreadable. Measurements were not independently reproduced; complete submissions remain unaudited for exploits.
+
+## 2026-11-22 14:38 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose adaptive context budgeting.** The final configuration sets compaction to `clamp(0.9 × KV-pool tokens / active games, 100K, 150K)`, recalculating when concurrency changes. The reminder to save notes moves with that threshold. No isolated score gain is established. This uses serving state, without game-source access or per-game rules. [Implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/work/arc_code/run_arm.py#L1272), [enabled configuration](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/work/arc_code/configs/kaggle-competition-v14tk5an-c110-p8-dyn-v512r2-review9-cards-click-final.json).  
+  **POSSIBLE CARNOT LEVER:** Adjust generator compaction to available KV capacity, preserving longer verifier histories as concurrent searches finish.
+
+- **Tufa Labs — (b), general-purpose partial-render verification.** World models can render unknown cells as `-1`; verification checks the remaining cells and reports how much rendering was declined. Replay, live-action checks and search share the same matching rules. This requires observations, without game-source access or fixed game rules; no isolated gain is established. [Contract](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/design.md#the-contract), [verification implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/harness/test.py#L603).  
+  **POSSIBLE CARNOT LEVER:** Let induction explicitly leave visual regions unmodeled while verifying—and reporting coverage of—its concrete predictions.
+
+- **Tufa Labs — (a), newly documented source-access issue.** Its Landlock implementation states that models in long runs bypassed Python-level guards through lower-level access to read game source. The Kaggle preset explicitly disables Landlock confinement. Whether source-reading affected the final Kaggle score remains unverified. [Documented bypass](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/landlock.py#L2), [Kaggle setting](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/presets.py#L316).
+
+- **Grigoriy Zatravkin & co — (b), general-purpose reasoning intervention, benefit unresolved.** Both selected submissions prefill the next reasoning block with “Let me reconsider” after 80K tokens and 20 actions without clearing, repeating every 20K tokens. Tests using a different trigger cleared **9 and 9 levels versus 11 without it**, within reported noise. No game-source access or per-game rules are required. [Mechanism and evaluation](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/WRITEUP.md#9a-what-we-changed-in-the-agent).
+
+## 2026-11-23 14:34 UTC -- NEW
+
+- **Tufa Labs — (b), general-purpose action-efficient search.** Its planner retains non-dominated combinations of **action count and remaining game energy**, reopening states when a better route appears. After finding a win, it continues searching for shorter solutions, with a default **60-second additional limit**. Shortest-path status requires exhausting cheaper alternatives. These mechanisms use the induced model, without game-source access or per-game rules; no isolated score gain is established. [Planner implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/planner.py).  
+  **POSSIBLE CARNOT LEVER:** Replace first-seen deduplication and first-win termination with cost-aware reopening and bounded plan shortening to improve action efficiency.
+
+- **Grigoriy Zatravkin & co — (b), general-purpose embedding compression.** Scored submissions compress Flash-Next’s approximately **95-GiB per-layer embedding table into six-bit codes**, with one scale per 64 values and a **1,048,576-row GPU cache**. Separately, ordinary token embeddings remain in pinned host RAM with **8,192 hot rows** on GPU; those lookups preserve exact results. The six-bit table’s isolated numerical drift was not measured. Neither serving mechanism requires game-source access or per-game logic. [Writeup, §4.4](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/WRITEUP.md#44-embeddings-vocabulary-and-weights-compress-what-is-rarely-read), [implementation](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/serving/ple_hot.py).
+
+## 2026-11-24 14:34 UTC -- NEW
+
+- **Tufa Labs — (b), general-purpose energy-mismatch diagnosis.** When a predicted frame differs, verification re-renders copied states with alternative **in-game energy values**. By default, a matching alternative permits a qualified pass; strict mode instead reports the energy correction as a diagnostic. This mechanism requires neither game-source access nor per-game rules. No isolated score gain is established. [Implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/harness/test.py#L689).  
+  **POSSIBLE CARNOT LEVER:** Test counterfactual energy values to distinguish incorrect timer modeling from incorrect mechanics, beyond Carnot’s existing HUD masking.
+
+- **Grigoriy Zatravkin & co — (b), general-purpose speculative block verification.** The selected serving configuration samples draft tokens and verifies their block jointly. Across **31,696 verifications**, this produced **3.2304 tokens/step versus 3.1953** for token-by-token verification on the same draws—approximately **1.1% more**. This measures acceptance efficiency, without establishing overall throughput or gameplay improvement; no game-source access or per-game rules are required. [Writeup, §7](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/WRITEUP.md#7-speculative-decoding-tuned-to-the-workload), [implementation](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/serving/block_verify.py).
+
+## 2026-11-25 14:34 UTC -- NEW
+
+- **Tufa Labs — (b), general-purpose world-model purity checks.** Replays recorded history twice in the same loaded module, starting each pass from a copied initial state, and fingerprints globals before/after. This catches hidden counters or mutable caches that let a model pass once but break during reuse. No game-source access or per-game rules are required; no isolated score gain is established. [Implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/harness/test.py#L1156).  
+  **POSSIBLE CARNOT LEVER:** Add repeatability and global-mutation checks before admitting induced models into search, beyond transition-fit scoring.
+
+- **Grigoriy Zatravkin & co — (b), general-purpose multimodal-cache reliability.** Keeps processed-image caching solely in the API process; every request carries image data, eliminating reliance on a synchronized engine-side receiver cache. Reports cache-desynchronization failures in **0/212 runs with the change versus 5/62 without**—observational reliability evidence, without an isolated gameplay gain. No game-source access or per-game rules are involved. [Writeup, §6](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/WRITEUP.md#6-scheduling-for-agent-traffic), [implementation](https://github.com/gzatravkin/pathbreaker-arc-agi-3/blob/main/serving/mm_processor_only.py).
+
+## 2026-11-26 14:31 UTC -- NEW
+
+**Yi-Chia Chen — newly discovered restart diagnostic; (b), general-purpose.** Its final toolkit flags non-RESET returns to within **16 changed cells of the opening board**, after at least three actions and a substantial reduction in distance from that board. It lists residual differences, preserving life-counter clues, and explicitly distinguishes a *possible* respawn from simply walking back. The detector uses observations, without game-source access or per-game branches; no isolated score gain is established. [Implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/src/arcforge/arc_code/act_client.py#L1705), [enabled final configuration](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/agi3/work/arc_code/configs/kaggle-competition-v14tk5an-c110-p8-dyn-v512r2-review9-cards-click-final.json).
+
+**POSSIBLE CARNOT LEVER:** Feed suspected respawns and residual counter changes into induction, providing explicit evidence for life-loss/reset hypotheses alongside transition mismatches.
+
+## 2026-11-27 14:35 UTC -- NEW
+
+**Tufa Labs — newly discovered plan-validity checks; (b), general-purpose.** Its released harness revalidates the induced model in the search subprocess, then replays the proposed path in the player’s REPL, requiring matching predicted boards and outcomes. SHA-256 hashes bind suggestions to the workspace files; editing those files invalidates the suggestion. This mechanism requires neither game-source access nor per-game hardcoding. No isolated score gain is established. [Implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/harness/_repl_state.py#L1407), [mismatch tests](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/tests/test_seal_search_chain.py#L197).
+
+**POSSIBLE CARNOT LEVER:** Bind plans to model/dependency hashes and replay them in the execution context before spending actions, catching stale helpers and differences between search and execution.
+

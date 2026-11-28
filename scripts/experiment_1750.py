@@ -92,7 +92,7 @@ This is a test upload for the Carnot-EBM project. No emojis here.
         "artifact_uploaded": artifact_path.name,
     }
 
-    out_dir = Path("results")
+    out_dir = Path("results").resolve()
     out_dir.mkdir(exist_ok=True)
     out_path = out_dir / "experiment_1750_huggingface_retry.json"
     with open(out_path, "w") as f:

@@ -1,0 +1,29 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.800",
+  "generated_at": "2026-11-24T20:55:42Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0,
+  "experiments_completed": 0,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": false,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.800 recorded 0 completed experiments (0 compute-bound) and 0 total wall-time minutes because no experiment commits were found since milestone activation in either live git-log or disk-mtime reconstruction. With 0 compute-bound tasks executed (gpu_idle_on_compute_bound_tasks: null) and GPU monitor not available, no experiment duration or GPU utilization bottlenecks occurred.",
+  "bottlenecks_identified": [
+    "No data available this milestone for experiment wall-time or GPU utilization bottlenecks: 0 experiments completed (0 compute-bound) in 0 total wall-time minutes since activation of 2026.11.800 across live git-log and disk-mtime reconstruction, with gpu_idle_on_compute_bound_tasks set to null and GPU monitor not available."
+  ],
+  "improvements_suggested": [
+    "Gate operational retrospective execution on at least one completed experiment commit since milestone activation so zero-experiment intervals do not consume retrospective turns.",
+    "Emit an activation-boundary diagnostic when both live git-log and disk-mtime reconstruction report 0 completed experiments for the active milestone.",
+    "Verify GPU monitor availability prior to launching compute-bound tasks in the next milestone so telemetry is captured when GPU workloads run."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Require at least 1 completed experiment commit after milestone activation before triggering an operational retrospective turn.",
+    "Record an explicit milestone activation boundary check when live git-log and disk-mtime reconstruction both find 0 experiment commits.",
+    "Pre-check GPU monitor readiness before scheduling compute-bound tasks while leaving DualGPURunner scoped exclusively to compute-bound tasks loading 2+ models in parallel."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "All four operational questions resolve to 'no data available this milestone' because TIMING DATA shows 0 completed experiments, 0 compute-bound experiments, and 0 total wall-time minutes (reconstructed_from_disk_mtime: false, timing_integrity_mismatch: false), while GPU STATE reports 'GPU monitor not available'. Reporting the empty measurement window directly adheres to the anti-hallucination guard without inventing experiment IDs or durations."
+}

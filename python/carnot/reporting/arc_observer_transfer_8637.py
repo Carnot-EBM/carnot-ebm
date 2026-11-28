@@ -9,6 +9,7 @@ from typing import Any
 from carnot.reporting.arc_observer_8624 import checked, checked_bytes, reduce_stream
 from carnot.reporting.current_work_receipt import canonical_hash, sha256_file
 from carnot.reporting.primary_publication import read_bound_sidecar
+from carnot.reporting.transaction_attribution_8436 import historical_guard
 
 Json = dict[str, Any]
 ROOT = Path(__file__).resolve().parents[3]
@@ -51,7 +52,7 @@ def authenticate(root: Path) -> Json:
         if not bound["report"]["passed"]:
             raise ValueError("original_publication")
     for path, digest in observer["code_config_hashes"].items():
-        checked_bytes(Path(path), digest)
+        checked_bytes(historical_guard(dict(path=path, sha256=digest)), digest)
     ref = methods["methods_protocol_reference"]
     protocol = checked(Path(ref["path"]), ref["sha256"])["arc_observer_protocol"]
     if protocol != methods["arc_observer_protocol"]:

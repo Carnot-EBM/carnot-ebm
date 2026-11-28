@@ -36,6 +36,10 @@ HF_ID = "unsloth/Qwen3.6-35B-A3B-GGUF"
 REVISION = "a483e9e6cbd595906af30beda3187c2663a1118c"
 FILENAME = "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
 RESULT_RELATIVE_PATH = Path("results/experiment_7030_arc_gguf_model_identity_bridge.json")
+INCIDENT_ARCHIVE_PIN = "sha256:1cdc2ec1b5d329f5ce12cc3f82c11a7eef75df2b009328a7445f388e60810929"
+INCIDENT_ARCHIVE_PATH = Path(
+    "results/raw/experiment_7030_arc_gguf_model_identity_bridge/baseline/incident.json"
+)
 
 REQUIRED_ARTIFACT_FIELDS = (
     "field_principles",
@@ -119,6 +123,7 @@ SOURCE_PATHS = (
     Path("tests/python/test_arc_model_identity_bridge_20260905.py"),
     Path("openspec/capabilities/arc-agi/spec.md"),
     Path("openspec/capabilities/research-reporting/spec.md"),
+    INCIDENT_ARCHIVE_PATH,
 )
 
 
@@ -195,20 +200,44 @@ def _exp7025_snapshot_path(artifact: Mapping[str, Any]) -> Path | None:
         return None
     for candidate in sorted((model_root / "snapshots").glob("*/*.gguf")):
         try:
-            if candidate.is_symlink() and candidate.resolve(strict=True) == observed.resolve(strict=True):
+            if candidate.is_symlink() and candidate.resolve(strict=True) == observed.resolve(
+                strict=True
+            ):
                 return candidate
         except OSError:
             continue
     return None
 
 
-def collect_preconditions(root: Path, output_path: Path, work_dir: Path) -> tuple[list[JsonDict], JsonDict]:
+def _archived_exp7025_snapshot_path(root: Path) -> Path | None:
+    """Read historical topology only from the sealed incident and its exact source."""
+    archive_path = root / INCIDENT_ARCHIVE_PATH
+    if not archive_path.exists():
+        archive_path = root / RESULT_RELATIVE_PATH
+    source_path = root / SOURCE_PATHS[0]
+    if not archive_path.is_file() or sha256_file(archive_path) != INCIDENT_ARCHIVE_PIN:
+        return None
+    archive = _load_json(archive_path)
+    if (
+        not source_path.is_file()
+        or sha256_file(source_path) != archive["source_artifact_hashes"][SOURCE_PATHS[0].as_posix()]
+    ):
+        return None
+    return Path(archive["exp7025_reproduction_rows"][0]["requested_model_path"])
+
+
+def collect_preconditions(
+    root: Path, output_path: Path, work_dir: Path
+) -> tuple[list[JsonDict], JsonDict]:
     """Check all required sources and writable targets before fixture work."""
 
     checks = [gate_row(path.as_posix(), True, (root / path).is_file()) for path in SOURCE_PATHS]
     exp7025 = _load_json(root / SOURCE_PATHS[0])
     snapshot = _exp7025_snapshot_path(exp7025)
-    checks.append(gate_row("exp7025_named_cached_model_path", True, snapshot is not None))
+    cached_model_available = snapshot is not None
+    if snapshot is None:
+        snapshot = _archived_exp7025_snapshot_path(root)
+    checks.append(gate_row("exp7025_authenticated_snapshot_path", True, snapshot is not None))
     for label, path in (
         ("code_path_writable", root / "python/carnot/agentic/arc_eval_provenance.py"),
         ("test_path_writable", root / "tests/python/test_arc_model_identity_bridge_20260905.py"),
@@ -220,6 +249,12 @@ def collect_preconditions(root: Path, output_path: Path, work_dir: Path) -> tupl
     evidence = {
         "exp7025": exp7025,
         "snapshot_path": None if snapshot is None else str(snapshot),
+        "cached_model_available": cached_model_available,
+        "snapshot_source": "live_cache"
+        if cached_model_available
+        else "authenticated_historical_incident"
+        if snapshot is not None
+        else "unavailable",
     }
     return checks, evidence
 
@@ -389,7 +424,9 @@ def build_artifact(root: Path, *, execution_date: str, work_dir: Path) -> JsonDi
     work_dir.mkdir(parents=True, exist_ok=True)
     checks, evidence = collect_preconditions(root, output_path, work_dir)
     source_hashes = {
-        path.as_posix(): sha256_file(root / path) for path in SOURCE_PATHS if (root / path).is_file()
+        path.as_posix(): sha256_file(root / path)
+        for path in SOURCE_PATHS
+        if (root / path).is_file()
     }
     if any(row["passed"] is not True for row in checks):
         return _blocked_artifact(
@@ -456,6 +493,8 @@ def build_artifact(root: Path, *, execution_date: str, work_dir: Path) -> JsonDi
         {
             "artifact": SOURCE_PATHS[0].as_posix(),
             "requested_model_path": evidence["snapshot_path"],
+            "snapshot_source": evidence["snapshot_source"],
+            "cached_model_available": evidence["cached_model_available"],
             "observed_server_model_path": exp_spec["model_path"],
             "model_file_hash": exp_spec["model_file_hash"],
             "observed_blob_extensionless": Path(exp_spec["model_path"]).suffix == "",
@@ -499,12 +538,17 @@ def build_artifact(root: Path, *, execution_date: str, work_dir: Path) -> JsonDi
     readiness_checks = [
         *checks,
         gate_row("positive_fixture", True, all(row["accepted"] for row in positive_rows)),
-        gate_row("negative_fixtures_fail_closed", True, all(not row["accepted"] for row in negative_rows)),
+        gate_row(
+            "negative_fixtures_fail_closed", True, all(not row["accepted"] for row in negative_rows)
+        ),
         gate_row("legacy_valid_rows_readable", True, legacy_valid),
         gate_row(
             "producer_wiring",
             True,
-            all(row.get("shared_bridge_called", row.get("canonical_builder_called")) is True for row in producer_rows),
+            all(
+                row.get("shared_bridge_called", row.get("canonical_builder_called")) is True
+                for row in producer_rows
+            ),
         ),
         gate_row(
             "consumer_wiring",
@@ -530,18 +574,44 @@ def build_artifact(root: Path, *, execution_date: str, work_dir: Path) -> JsonDi
         "duration_s": time.perf_counter() - started,
         "source_artifact_hashes": source_hashes,
         "rows": [
-            {"check": "positive", "row_count": len(positive_rows), "passed": current_valid, "terminal": True},
-            {"check": "negative", "row_count": len(negative_rows), "passed": all(not row["accepted"] for row in negative_rows), "terminal": True},
+            {
+                "check": "positive",
+                "row_count": len(positive_rows),
+                "passed": current_valid,
+                "terminal": True,
+            },
+            {
+                "check": "negative",
+                "row_count": len(negative_rows),
+                "passed": all(not row["accepted"] for row in negative_rows),
+                "terminal": True,
+            },
             {"check": "legacy", "row_count": 1, "passed": legacy_valid, "terminal": True},
-            {"check": "wiring", "row_count": len(producer_rows) + len(consumer_rows), "passed": ready, "terminal": True},
+            {
+                "check": "wiring",
+                "row_count": len(producer_rows) + len(consumer_rows),
+                "passed": ready,
+                "terminal": True,
+            },
         ],
         "identity_schema_version": ARC_EVAL_PROVENANCE_SCHEMA_VERSION_V2,
         "exp7025_reproduction_rows": exp7025_rows,
         "requested_identity_rows": [
-            {key: identity[key] for key in ("requested_model_path", "requested_model_filename", "requested_hf_id", "requested_revision")}
+            {
+                key: identity[key]
+                for key in (
+                    "requested_model_path",
+                    "requested_model_filename",
+                    "requested_hf_id",
+                    "requested_revision",
+                )
+            }
         ],
         "observed_identity_rows": [
-            {key: identity[key] for key in ("observed_server_model_path", "resolved_model_path", "model_file_hash")}
+            {
+                key: identity[key]
+                for key in ("observed_server_model_path", "resolved_model_path", "model_file_hash")
+            }
         ],
         "hash_join_rows": hash_rows,
         "hub_revision_rows": hub_rows,
@@ -551,7 +621,9 @@ def build_artifact(root: Path, *, execution_date: str, work_dir: Path) -> JsonDi
             {
                 "schema_version": legacy["schema_version"],
                 "accepted": legacy_valid,
-                "current_fields_inferred": any(key in legacy for key in provenance.ARC_MODEL_IDENTITY_KEYS),
+                "current_fields_inferred": any(
+                    key in legacy for key in provenance.ARC_MODEL_IDENTITY_KEYS
+                ),
                 "terminal": True,
             }
         ],
@@ -603,7 +675,10 @@ def validate_artifact(artifact: Any) -> list[str]:
         errors.append("field_principles_invalid")
     if artifact.get("inference_substrate") != "aggregation_from_upstream_artifacts":
         errors.append("inference_substrate_invalid")
-    if not isinstance(artifact.get("duration_s"), (int, float)) or artifact.get("duration_s", -1) < 0:
+    if (
+        not isinstance(artifact.get("duration_s"), (int, float))
+        or artifact.get("duration_s", -1) < 0
+    ):
         errors.append("duration_s_invalid")
     if artifact.get("identity_schema_version") != ARC_EVAL_PROVENANCE_SCHEMA_VERSION_V2:
         errors.append("identity_schema_version_invalid")
@@ -634,28 +709,58 @@ def validate_artifact(artifact: Any) -> list[str]:
     consumers = artifact.get("consumer_wiring_rows")
     hash_rows = artifact.get("hash_join_rows")
     hub_rows = artifact.get("hub_revision_rows")
-    if not isinstance(positive, list) or not positive or any(row.get("accepted") is not True for row in positive):
+    if (
+        not isinstance(positive, list)
+        or not positive
+        or any(row.get("accepted") is not True for row in positive)
+    ):
         errors.append("positive_fixture_missing")
-    if not isinstance(negative, list) or len(negative) != 8 or any(row.get("accepted") is not False for row in negative):
+    if (
+        not isinstance(negative, list)
+        or len(negative) != 8
+        or any(row.get("accepted") is not False for row in negative)
+    ):
         errors.append("negative_fixture_accepted")
-    if not isinstance(legacy, list) or not legacy or any(
-        row.get("accepted") is not True or row.get("current_fields_inferred") is not False for row in legacy
+    if (
+        not isinstance(legacy, list)
+        or not legacy
+        or any(
+            row.get("accepted") is not True or row.get("current_fields_inferred") is not False
+            for row in legacy
+        )
     ):
         errors.append("legacy_compatibility_invalid")
-    if not isinstance(producers, list) or len(producers) != 3 or any(
-        row.get("shared_bridge_called", row.get("canonical_builder_called")) is not True for row in producers
+    if (
+        not isinstance(producers, list)
+        or len(producers) != 3
+        or any(
+            row.get("shared_bridge_called", row.get("canonical_builder_called")) is not True
+            for row in producers
+        )
     ):
         errors.append("producer_wiring_invalid")
-    if not isinstance(consumers, list) or not consumers or any(
-        row.get("shared_bridge_recomputed") is not True
-        or row.get("legacy_version_explicit") is not True
-        or row.get("current_version_explicit") is not True
-        for row in consumers
+    if (
+        not isinstance(consumers, list)
+        or not consumers
+        or any(
+            row.get("shared_bridge_recomputed") is not True
+            or row.get("legacy_version_explicit") is not True
+            or row.get("current_version_explicit") is not True
+            for row in consumers
+        )
     ):
         errors.append("consumer_wiring_invalid")
-    if not isinstance(hash_rows, list) or not hash_rows or any(row.get("passed") is not True for row in hash_rows):
+    if (
+        not isinstance(hash_rows, list)
+        or not hash_rows
+        or any(row.get("passed") is not True for row in hash_rows)
+    ):
         errors.append("hash_join_invalid")
-    if not isinstance(hub_rows, list) or not hub_rows or any(row.get("passed") is not True for row in hub_rows):
+    if (
+        not isinstance(hub_rows, list)
+        or not hub_rows
+        or any(row.get("passed") is not True for row in hub_rows)
+    ):
         errors.append("hub_revision_invalid")
 
     ready_evidence = not any(

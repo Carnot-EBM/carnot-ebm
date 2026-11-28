@@ -35,8 +35,54 @@ HISTORICAL_READER = ROOT / (
     "8e3c488160956714a0a77136c619b298cc210835382d4853faddbaf120920041/"
     "forward_evidence_runner_9111.py"
 )
+HISTORICAL_BASELINES = {
+    (
+        ROOT / "python/carnot/reporting/validation_schedule_runner_9139.py",
+        "sha256:6c7dbcbcf95329a6c03f22538b7ac9c4f8575fabed71d9b68b8c082edf2ac5bb",
+    ): ROOT / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/"
+    "validation_schedule_runner_9139.py",
+    (
+        ROOT / "python/carnot/reporting/forward_evidence_runner_9111.py",
+        "sha256:8e3c488160956714a0a77136c619b298cc210835382d4853faddbaf120920041",
+    ): HISTORICAL_READER,
+    (
+        ROOT / "tests/python/test_adversarial_verify_arc_no_llm_floor_2026_07_30.py",
+        "sha256:30dde5c4fd63097d24010d781f45441f9fca9db4cb6d3c126882a18d94d5d845",
+    ): ROOT / "results/raw/experiment_9256_v788_corpus_prefilter/baseline/"
+    "test_adversarial_verify_arc_no_llm_floor_2026_07_30.py",
+    (
+        ROOT / "scripts/adversarial_verify.py",
+        "sha256:232a887591efdb1f2b3e39e8f2c3b199bb10a9458ec713f7191ef33827f22a1f",
+    ): ROOT / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/"
+    "adversarial_verify.py",
+    (
+        ROOT / "scripts/experiments/experiment_9111_v777_forward_evidence.py",
+        "sha256:df472898780fb30373596f5b5cbba225202900f0b051119f44ff799147ff5458",
+    ): ROOT / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/"
+    "experiment_9111_v777_forward_evidence.py",
+    (
+        ROOT / "python/carnot/reporting/validation_schedule_9139.py",
+        "sha256:818f12ad06625bcea1f1279047aefbea8e2944752120730d0a52a9b5fab0a814",
+    ): ROOT / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/"
+    "validation_schedule_9139.py",
+    (
+        ROOT / "python/carnot/reporting/forward_evidence_runner_9111.py",
+        "sha256:cb082c5d7263286b23a1b1f0f6a9a3b50fe7e57e6c67050e565da62640df0f25",
+    ): ROOT / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/"
+    "forward_evidence_runner_9111.py",
+}
 MODEL_SPECS: list[Json] = []
 SEED = 7799139
+
+
+def resolve_historical_source(path: Path, expected_sha256: str) -> Path:
+    """Resolve an immutable historical baseline snapshot when checkout bytes have moved on."""
+    if path.name == "forward_evidence_runner_9111.py" and (
+        expected_sha256 == "sha256:8e3c488160956714a0a77136c619b298cc210835382d4853faddbaf120920041"
+    ):
+        return HISTORICAL_READER
+    candidate = HISTORICAL_BASELINES.get((path, expected_sha256))
+    return candidate if candidate is not None and candidate.exists() else path
 
 
 def progress(phase: str) -> None:
@@ -79,21 +125,8 @@ def authenticate(root: Path, raw: Path) -> Json:
         ]
     references += [h["historical_work"]["diagnostic_input_reference"]]
     work["original_source_pins"] = references
-    hist_floor = (
-        ROOT / "results/raw/experiment_9256_v788_corpus_prefilter/baseline/"
-        "test_adversarial_verify_arc_no_llm_floor_2026_07_30.py"
-    )
     for reference in references:
-        source = Path(reference["path"])
-        if source.name == "forward_evidence_runner_9111.py":
-            source = HISTORICAL_READER
-        elif (
-            source == ROOT / "tests/python/test_adversarial_verify_arc_no_llm_floor_2026_07_30.py"
-            and reference["sha256"]
-            == "sha256:30dde5c4fd63097d24010d781f45441f9fca9db4cb6d3c126882a18d94d5d845"
-            and hist_floor.exists()
-        ):
-            source = hist_floor
+        source = resolve_historical_source(Path(reference["path"]), reference["sha256"])
         observed = ref(source)["sha256"] or "missing_file"
         work["checks"].append(
             gate(source, "sha256", reference["sha256"], observed, "original_bytes", "exp9125")
@@ -324,7 +357,8 @@ def consume(bundle: Json, invocation: str) -> Json:
         raise ValueError("foreign_invocation")
     plan = bundle["schedule"]
     for reference in plan["original_assertion_hashes"] + bundle["code_config_hashes"]:
-        prior.old.bound(reference)
+        resolved = resolve_historical_source(Path(reference["path"]), reference["sha256"])
+        prior.old.bound(dict(reference, path=str(resolved)))
     expected = plan["execution_graph"]
     parts = bundle["partitions"]
     if [p["partition_id"] for p in parts] != [p["partition_id"] for p in expected]:

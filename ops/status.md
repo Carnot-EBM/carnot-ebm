@@ -1,5 +1,238 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-26 (Milestone 2026.11.804 operational retrospective)
+
+## 2026-11-26 UTC — Milestone 2026.11.804 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_804.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.804 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` was not applicable, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: log explicit milestone-activation and experiment-dispatch diagnostics in the conductor before invoking the operational retrospective step when `experiments_completed` is 0, persist direct per-experiment lifecycle timestamps in the conductor runtime alongside git-log and disk-mtime checks, and restore GPU monitor availability ahead of upcoming compute-bound tasks.
+
+**Last Updated:** 2026-11-25 (Milestone 2026.11.803 operational retrospective)
+
+## 2026-11-25 UTC — Milestone 2026.11.803 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_803.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.803 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: persist explicit milestone-activation and task-dispatch status records in an append-only conductor execution ledger, add a pre-retrospective queue-execution gate when `experiments_completed` is 0, and restore GPU monitor telemetry collection ahead of upcoming compute-bound tasks.
+
+**Last Updated:** 2026-11-25 (Milestone 2026.11.802 operational retrospective)
+
+## 2026-11-25 UTC — Milestone 2026.11.802 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_802.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.802 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` was not applicable, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: write explicit milestone-activation and task-dispatch timestamps into an append-only conductor execution log, add a pre-retrospective dispatch check when `experiments_completed` is 0, and restore GPU monitor telemetry collection ahead of upcoming compute-bound tasks.
+
+**Last Updated:** 2026-11-25 (Milestone 2026.11.801 operational retrospective)
+
+## 2026-11-25 UTC — Milestone 2026.11.801 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_801.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.801 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: log milestone-activation and per-task launch events in a conductor ledger independent of git commits and file mtimes, gate retrospective invocation on a queue-dispatch check when `experiments_completed` is 0, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-24 (Milestone 2026.11.799 operational retrospective)
+
+## 2026-11-24 UTC — Milestone 2026.11.799 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_799.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.799 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` was not applicable, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: emit structured milestone-activation and per-experiment dispatch status records from the conductor, run a pre-retrospective queue-state check when `experiments_completed` is 0, and restore GPU monitor availability ahead of future compute-bound tasks.
+
+**Last Updated:** 2026-11-24 (Milestone 2026.11.798 operational retrospective)
+
+## 2026-11-24 UTC — Milestone 2026.11.798 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_798.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.798 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` was not applicable, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: persist structured milestone-activation and task-dispatch records in the conductor, validate queue execution state before retrospective invocation, and restore GPU monitor availability ahead of future compute-bound tasks.
+
+**Last Updated:** 2026-11-24 (Milestone 2026.11.797 operational retrospective)
+
+## 2026-11-24 UTC — Milestone 2026.11.797 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_797.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.797 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: record explicit milestone-activation and per-experiment dispatch ledger events, gate retrospective generation on a pre-flight check confirming task dispatch, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-23 (Milestone 2026.11.795 operational retrospective)
+
+## 2026-11-23 UTC — Milestone 2026.11.795 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_795.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: neither live git-log nor disk-mtime reconstruction found any experiment commits since activation of 2026.11.795 (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: write structured milestone-activation and per-task start/end ledger records so retrospectives have direct diagnostics when 0 commits/artifacts are found, add a pre-retrospective queue-completion check, and restore GPU monitor availability ahead of future compute-bound tasks.
+
+**Last Updated:** 2026-11-23 (Milestone 2026.11.794 operational retrospective)
+
+## 2026-11-23 UTC — Milestone 2026.11.794 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_794.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. No data available this milestone: no experiment commits were found since activation of 2026.11.794 across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`). With 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` was not applicable, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: emit structured milestone-activation and task-dispatch ledger timestamps so operational retrospectives have direct diagnostics when 0 commits/artifacts are present, verify task queue completion status prior to retrospective generation, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-22 (reporting session isolation and bounded hashing)
+
+## 2026-11-22 UTC — Reporting session isolation and bounded hashing
+
+Running schedule and ARC tests together reproduced a leaked `COVERAGE_RCFILE`
+pointing at an already deleted private directory. The schedule runner now scopes
+that setting and stops/saves its tracer on measurement exceptions. Obligation
+cache authentication hashes incremental canonical JSON without another complete
+table buffer. Seven added regression cases failed before repair; all twelve
+new isolation and existing serialization-cache cases now pass. Scoped Ruff,
+format, strict mypy and spec-reference checks pass.
+
+Exp1762 now passes its explicit root through the template, and its deliverable
+guard keeps that same destination without reapplying the global override.
+Its return value includes persisted invariant results. Exp1806 and Exp1911
+resolve their private CWD outputs before opening them. All original assertions
+remain, with additional default-root, explicit-root and actual CLI controls.
+
+Final reporting/ARC verification passes 97 tests; output/template/guard checks
+pass 135; private E2E-018/021 passes 25. Six repaired files cover all 390
+statements with zero exclusions, and the template's changed statement is also
+measured. The original V793 memory-watchdog regression passes separately.
+Template verification preloads Torch before pytest, matching the broad suite's
+dependency startup and preserving the unchanged per-test memory threshold.
+
+Whole-repository completion remains unqualified. The interrupted broad diagnostic
+reported seven failures, 2,260 passes and six existing skips. The three private
+output failures are repaired; missing Exp7025 GGUF evidence and unqualified
+Exp8436/V726 authority remain. Global tracing reports 1,142 existing missing
+references, and reconciliation also reports stale architecture documentation.
+Filesystem flush stalls interrupted two older historical diagnostic runs.
+The conductor checksum remains
+`8af429226e559cce237973c151529b28ebc719ecc8d6ca1bbd33d37cca954ef3`.
+
+## 2026-11-22 UTC — Reporting cache and private output repair
+
+The V793 fixture reproduced a 775 MB watchdog error while copying a 451 MB
+pickle into memory. Reporting now loads that cache through a binary stream and
+authenticates complete input objects using incremental canonical JSON chunks.
+Metadata collisions cannot reuse stale bytes. Missing caches fall back to the
+ordinary serializer, and list publication works before historical-input imports.
+Exp1750 now resolves its private CWD result destination before writing, preserving
+the existing operator README and model-card staging controls.
+
+Tracked-result wrappers also reject absolute attempts before inherited child
+redirects can consume them. Unlink protects link names without mistaking safe
+private-link cleanup for deletion of its tracked target; writes and truncation
+still protect the followed target. The two original forbidden-write controls
+pass under four workers, together with six new worker controls.
+
+All 52 focused and guard tests pass with 249/249 statements covered in the three
+repaired files and zero exclusions. The related core run passes 150 tests;
+99 predecessor and 30 V793 tests pass. The serial guard/child run passes 45;
+the private E2E-018/021, receipt and fix-gate run passes 51. The final combined
+four-worker regression run passes all 354 tests, including reporting consumers,
+artifact isolation, Victris and private E2E checks. Scoped Ruff, format, strict mypy
+and spec tracing pass. No existing test assertions or conductor bytes changed.
+
+The broad diagnostic run stopped with three failures, 2,310 passes and six
+existing skips. The Exp1750 failure is repaired and all four original tests
+pass. The missing archived Exp7025 GGUF blob and V726 authority/producer failures
+remain; no repository-wide test or coverage pass is established. Global spec
+tracing still reports 1,142 missing references, and reconciliation reports that
+gap plus the unchanged 2026-10-11 architecture date.
+
+**Last Updated:** 2026-11-22 (Milestone 2026.11.792 operational retrospective)
+
+## 2026-11-22 UTC — Milestone 2026.11.792 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_792.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 2 completed synthesis-only experiments (0 compute-bound) across 0.3 total wall-time minutes (0 minutes / 0.0 hours, averaging 0 minutes per experiment): synthesis-only `Exp9311: Split V788-contract shard, isolate V791 historical root, qualify fourte` (0.3 min / 0min, `compute_bound: false`) and synthesis-only `Exp9314: Build Victris multi-step TD-calibrated horizon-energy critic, continual` (0.01 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pre-index and cache split V788-contract shard, isolated V791 historical root, and fourteen-item qualification outputs from `Exp9311` (0.3 min / 0min) alongside Victris multi-step TD-calibrated horizon-energy critic and continual artifacts from `Exp9314` (0.01 min / 0min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-22 (Victris sub-5ms per-tick latency GC-pause guard)
+
+## 2026-11-22 UTC — Victris sub-5ms per-tick latency GC-pause guard
+
+When `tests/python/test_victris_td_calibration_9314.py` ran at the end of the
+single-process (`-n 0`) 249-test smart subset after V789–V792 contract and
+capstone tests populated `historical_contract_inputs.py` in-memory caches
+(370,201+ GC-tracked container objects), an automatic Generation-2 cyclic GC
+collection (~143.57 ms of `time.thread_time_ns()`) triggered during a timed tick
+inside `runner_a.run_live_sim_tournament`, causing `within_5ms_target` to fail on
+that single tick. Per-tick `time.thread_time_ns()` measurement windows in
+`python/carnot/victris/td_calibration.py`, `python/carnot/victris/replay_auditor.py`,
+`python/carnot/victris/conformal_policy.py`, `python/carnot/victris/calibrated_selector.py`,
+and `python/carnot/victris/selfplay_arena.py` now suspend automatic cyclic GC for
+the duration of the timed tick and restore prior `gc.isenabled()` state afterward.
+All 36 sequential single-process tests across `test_v792_contract_9311.py`,
+`test_victris_conformal_belief_9300.py`, `test_victris_ensemble_selfplay_9286.py`,
+and `test_victris_td_calibration_9314.py` pass with 100% statement coverage on all
+six Victris modules (`calibrated_selector.py`, `selfplay_arena.py`,
+`belief_tracker.py`, `conformal_policy.py`, `td_calibration.py`,
+`replay_auditor.py`), and `results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`) passes
+full cold replay, adversarial verification, and strict row lint.
+
+**Last Updated:** 2026-11-22 (bounded tracked-result enumeration repair)
+
+## 2026-11-22 UTC — Bounded tracked-result enumeration repair
+
+The artifact-isolation guard now streams each fresh Git listing through a
+private temporary file instead of capturing and splitting the full listing.
+The real index contains 1,904,463 result paths (332,643,259 listing bytes).
+The original guard helper test reproduced an 816 MB watchdog failure before
+the repair; all 53 isolation/sampler tests now pass under the unchanged
+watchdog. Isolation source coverage is 270/270 statements with zero exclusions.
+The newest Victris tests also pass, with 945/945 unit/CLI statements covered.
+The final reporting/consumer run passes all 248 tests, including private
+E2E-018/021 and all ten fix-gate tests (304 targeted tests total).
+Scoped Ruff, formatting, mypy and spec tracing pass. Existing implementation
+changes and assertions remain; `scripts/research_conductor.py` is unchanged.
+
+A broad diagnostic run was interrupted after 29 failures, 2,881 passes and six
+pre-existing skips. Failures include historical V726 authority and validator
+hash drift, legacy artifact-output expectations, model-identity fixtures and a
+JAX scan dtype mismatch. No full repository test or coverage pass is established.
+Global spec tracing retains 1,142 missing requirement references. Final
+repository reconciliation reports two issues: that traceability gap and the
+unchanged architecture reconciliation date of 2026-10-11.
+
+## 2026-11-22 UTC — Milestone 2026.11.791 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_791.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 2 completed synthesis-only experiments (0 compute-bound) across 0.4 total wall-time minutes (0 minutes / 0.0 hours, averaging 0 minutes per experiment): synthesis-only `Exp9297: Split V788 consumer shard, isolate V790 historical root, qualify eleven` (0.38 min / 0min, `compute_bound: false`) and synthesis-only `Exp9300: Build Victris fog-of-war belief tracker, online conformal risk-controll` (0.01 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pre-index and cache split V788 consumer shard, isolated V790 historical root, and eleven-item qualification outputs from `Exp9297` (0.38 min / 0min) alongside Victris fog-of-war belief tracker and online conformal risk-control artifacts from `Exp9300` (0.01 min / 0min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-21 (Milestone 2026.11.790 operational retrospective)
+
+## 2026-11-21 UTC — Milestone 2026.11.790 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_790.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed synthesis-only experiments (0 compute-bound) across 3.5 total wall-time minutes (3 minutes / 0.1 hours, averaging 1 minute per experiment): synthesis-only `Exp9296: Reconcile fourteen V790 outcomes and exact continuation boundaries` (2.91 min / 3min, `compute_bound: false`), synthesis-only `Exp9283: Isolate V780/V781/V789 historical roots, qualify nine consumer shards w` (0.57 min / 1min, `compute_bound: false`), and synthesis-only `Exp9286: Build uncertainty-aware K-head Victris EPO calibrated selector and boun` (0.01 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pass cached isolated V780/V781/V789 historical root and nine-consumer-shard qualification outputs from `Exp9283` (0.57 min / 1min) and uncertainty-aware K-head Victris EPO calibrated selector artifacts from `Exp9286` (0.01 min / 0min) into fourteen-outcome V790 reconciliation in `Exp9296` (2.91 min / 3min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+**Last Updated:** 2026-11-21 (historical authority and replay cache repairs)
+
+## 2026-11-21 UTC — Historical authority and replay cache repairs
+
+V733 protocol loading now authenticates its frozen activation independently of
+the successor active queue, retaining all snapshot and preserved-design hash
+checks. This removes both V733 test collection errors. Historical V788 inspection
+caching now marks a successful first publication saved, avoiding repeated large
+cache writes while still checking private roots on every inspection.
+
+The shared artifact resolver accepts private `/tmp` and `/var/tmp` directories
+across child-process temp selection while retaining broad-root and escape
+rejection. Tracked-path enumeration interns identical strings without skipping
+git queries or path resolution, eliminating the reproduced +641 MB watchdog
+failure. All 42 artifact-isolation/sampler tests pass; artifact resolver coverage
+is 128/128 statements.
+
+The 45 current reporting/Victris tests, 36 instrumented historical contract/cache
+tests, three historical pollution controls, and the final 116 E2E-018/021,
+repair-gate, pipeline and documentation tests pass. The four repaired source
+files reach 573/573 statements with zero exclusions. The two isolation modules
+reach 266/266 statements in their passing 32-test coverage run; the historical
+contract modules reach 707/707. Victris reaches 701/701 owned unit/CLI statements
+with zero exclusions. Full Python collection succeeded (85,913 tests before
+additional cache/artifact controls). Scoped
+Ruff, formatting, strict mypy and spec tracing pass; the global spec audit still
+reports 1,142 pre-existing missing requirement references. Collection does not
+establish a full repository test or coverage pass.
+Repository reconciliation also reports the architecture document's unchanged
+2026-10-11 reconciliation date as stale; no architectural change is part of this repair.
+The expanded V733 replay/fitting run reports 19 failures and 55 passes, including
+historical authority and required-collection failures. Those failures remain
+visible; no frozen primary, pin or failing assertion was weakened.
+The subsequent full-suite run passes the original sampler failure and stops at
+`test_acceleration_ceiling_8437.py::test_actual_reduction` after 1,871 passes and
+six pre-existing skips. Its V726 activation/producer qualification fails against
+the current V790 queue. No complete full-suite pass is established.
+
+**Last Updated:** 2026-11-21 (Exp9286 / V790 contract isolated root repair)
+
+## 2026-11-21 UTC — Exp9286 / V790 contract isolated root repair
+
+Added generation `790` to `CAPSTONES` in `python/carnot/reporting/historical_contract_inputs.py` so `tests/python/test_v790_contract_9283.py` resolves its isolated pre-run V790 root when subsequent V790 deliverables (`results/experiment_9284_validation_remediation.json`, `results/experiment_9286_v790_victris_ensemble_selfplay.json`) exist in `results/`. All 126 smart-subset tests (`test_v790_contract_9283.py`, `test_v789_contract_9269.py`, `test_v789_capstone_9282.py`, `test_victris_ensemble_selfplay_9286.py`, `test_pipeline_extract.py`, `test_docs.py`), Ruff, mypy, spec coverage, and cold replay pass.
+
+**Last Updated:** 2026-11-21 (Milestone 2026.11.789 operational retrospective)
+
+## 2026-11-21 UTC — Milestone 2026.11.789 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_789.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 5 completed synthesis-only experiments (0 compute-bound) across 76.0 total wall-time minutes (76 minutes / 1.3 hours, averaging 15 minutes per experiment): synthesis-only `Exp9271: Execute the complete causally corrected validation revision` (51.64 min / 52min, `compute_bound: false`), synthesis-only `Exp9270: Qualify scoped lossless byte prefilter with hashed sidecars and zero sp` (20.5 min / 20min, `compute_bound: false`), synthesis-only `Exp9282: Reconcile fourteen V789 outcomes and exact continuation boundaries` (3.43 min / 3min, `compute_bound: false`), synthesis-only `Exp9269: Qualify split V782-V788 consumer replay with compact sidecars and bind ` (0.42 min / 0min, `compute_bound: false`), and synthesis-only `Exp9272: Implement offline Victris Arena EPO composite Gibbs trainer and Gymnasi` (0.0 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: share pre-indexed hashed sidecars and cached byte-prefilter validation state between `Exp9270` (20.5 min / 20min) and `Exp9271` (51.64 min / 52min), pass cached split V782-V788 consumer replay and compact-sidecar bindings from `Exp9269` (0.42 min / 0min) and offline Victris Arena EPO composite Gibbs trainer outputs from `Exp9272` (0.0 min / 0min) into fourteen-outcome V789 reconciliation in `Exp9282` (3.43 min / 3min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-20 (Milestone 2026.11.788 operational retrospective)
 
 ## 2026-11-20 UTC — Milestone 2026.11.788 operational retrospective

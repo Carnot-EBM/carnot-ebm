@@ -88,9 +88,9 @@ def protocol() -> Json:
         raise ValueError("sealed_task_map")
     for key in ["preserved_v732_design_reference", "v733_activation_reference"]:
         ref = p[key]
-        if (
-            sha256_file(Path(ref["path"])) != ref["sha256"]
-            or sha256_file(Path(ref["source_path"])) != ref["sha256"]
+        if sha256_file(Path(ref["path"])) != ref["sha256"] or (
+            key == "preserved_v732_design_reference"
+            and sha256_file(Path(ref["source_path"])) != ref["sha256"]
         ):
             raise ValueError("original_authority_hash")
     if any(canonical_hash(p[k]) != pin for k, pin in SECTION_PINS.items()):

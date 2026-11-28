@@ -62,16 +62,18 @@ class DeliverableGuard:
     Spec: REQ-INFRA-033, SCENARIO-INFRA-041, SCENARIO-INFRA-042
     """
 
-    def __init__(self, path: str) -> None:
-        resolved = self._resolve_guard_path(path)
+    def __init__(self, path: str, *, allow_override: bool = True) -> None:
+        resolved = self._resolve_guard_path(path, allow_override=allow_override)
         self._path = str(resolved)
         self._fallback_path = self._resolve_production_fallback(path, resolved)
 
     @staticmethod
-    def _resolve_guard_path(path: str) -> Path:
+    def _resolve_guard_path(path: str, *, allow_override: bool = True) -> Path:
         raw = Path(path)
         try:
-            return resolve_experiment_artifact_path(path, allow_external_absolute=True)
+            return resolve_experiment_artifact_path(
+                path, allow_external_absolute=True, allow_override=allow_override
+            )
         except ArtifactPathError:
             if raw.is_absolute():
                 return raw

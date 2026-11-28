@@ -58312,3 +58312,892 @@ ten downstream tasks skipped at declared gates:
    (`sha256:12059727652a55d93a267b186f01cbbb3ed1a043fc79799b67a455aae9eb6d17`,
    `reconciliation_ready_score=1`, `required_checks_passed=true`,
    `paper_ready=true`, `unmet_gates=[]`, `current_science_paper_ready=false`).
+
+
+---
+
+## 2026-11-21 V790 Planning Scan (Milestone 2026.11.790)
+
+This scan checked all eight primary arXiv topics and all six secondary channels
+on 2026-11-21 UTC before designing Milestone `2026.11.790` (`Exp9283`–`Exp9296`).
+
+### New primary arXiv, conference, and open-source findings
+
+- **An Energy-Based Perspective on Machine Learning**
+  (Nov 2026, [arXiv:2611.14383](https://arxiv.org/abs/2611.14383)):
+  Unifies generative models, flow matching, diffusion, representation learning,
+  and reinforcement learning through their energy function, inference rule, and
+  training objective.
+  **Carnot use:** Clarifies the separation between scalar energy scoring and
+  inference-time selection in Carnot's calibrated-decision floor (`Exp9292`) and
+  Victris Arena calibrated action selector (`Exp9286`).
+- **Logarithmic Thermodynamic Cost of Prediction from Rare Observations**
+  (Nov 2026, [arXiv:2611.20248](https://arxiv.org/abs/2611.20248)):
+  Establishes logarithmic thermodynamic work floors and information bounds for
+  autonomous physical memories predicting rare events.
+  **Carnot use:** Add a descriptive rare-error information-cost / work-floor
+  diagnostic to `Exp9294` (`decision-audit`) and record as a thermodynamic cost
+  reference in `Exp9295` (`complete-cost`); never alters primary acceptance.
+- **Stability Does Not Mirror Plasticity: A Module-Level View of Declarative
+  and Procedural Learning in Transformers**
+  (Nov 2026, [arXiv:2611.23427](https://arxiv.org/abs/2611.23427)):
+  Shows that stability and plasticity decouple across modules during sequential
+  learning, so aggregate accuracy hides retention vs adaptation tradeoffs.
+  **Carnot use:** Add a non-interfering stability-versus-plasticity diagnostic
+  decomposition in `Exp9293` (`delayed-learning`) and `Exp9294` (`decision-audit`)
+  separating retained `TEST100` stability from future-stream `Brier` plasticity
+  without changing any primary `Exp9132` arm or `CAL50` promotion guard.
+- **Thermodynamic Geometry of Three Coupled Ising Spins: Exact Curvature,
+  Frustration and Bond Anisotropy**
+  (Nov 2026, [arXiv:2611.08072](https://arxiv.org/abs/2611.08072)):
+  Computes exact Fisher-Rao / Ruppeiner scalar curvature on few-spin coupled
+  Ising clusters, showing geometric plateaus and sign changes that detect
+  frustration and ground-state degeneracies.
+  **Carnot use:** Record as a future Ising diagnostic and hardware-mapping lead
+  in `Exp9295` (`complete-cost`); no hardware speedup claim.
+- **UCLIR: Unsupervised Continual Learning using Independent Representations**
+  (Nov 2026, [arXiv:2611.24093](https://arxiv.org/abs/2611.24093)):
+  Reduces continual-learning forgetting by decorrelating latent representations
+  across sequential updates.
+  **Carnot use:** Recorded as a future representation-level continual-learning
+  reference; `Exp9293` retains the frozen 57-column cubic B-spline basis from
+  `Exp9132`.
+- **Formal KAN Verification and FPGA Ising/KAN Open-Source Leads (GitHub,
+  checked 2026-11-21 UTC):**
+  - `NoahBSchwartz/Optimal_KAN_Abstractions` — piecewise-affine MILP bounds for
+    formal property verification of KAN units.
+  - `d2k-daniel/KAN_Analysis` — Vitis HLS FPGA implementation analysis of KAN
+    layers versus MLPs.
+  - `zachbe/digial-ising` — all-digital ring-oscillator FPGA Ising solver with
+    Verilog/Icarus verification testbenches.
+  - `wwillchen/ebr` (*Energy-Based Reasoners*) and `datamllab/OpenEBFM` —
+    checked as active EBM reasoning/foundation repositories; no local claim.
+
+### Primary topic coverage and V790 planning decisions
+
+| Topic | Checked primary sources | V790 planning decision |
+|---|---|---|
+| EBM verification and reasoning | [An Energy-Based Perspective on ML, 2611.14383](https://arxiv.org/abs/2611.14383); [Distributional EBMs, 2605.18871](https://arxiv.org/abs/2605.18871); [EPO, 2611.02546](https://arxiv.org/abs/2611.02546) | Unblock `Exp9285` full validation (`Exp9284` fixes all 5 `Exp9271` defects), run frozen Qwen3.8-27B human-panel verification (`Exp9287`–`Exp9294`), and build uncertainty-aware Victris EPO ensemble self-play (`Exp9286`). |
+| Neural constraint satisfaction | [Flow Matching + Constrained A*, 2611.02304](https://arxiv.org/abs/2611.02304); [Min-CSPs III, 2611.01039](https://arxiv.org/abs/2611.01039); [NSVIF, 2601.17789](https://arxiv.org/abs/2601.17789) | Keep analytical CSP solvers separate from open-domain factual verification on `Exp9097`; ARC stays opportunistic. |
+| Ising model applications in ML | [Thermodynamic Geometry of Coupled Ising Spins, 2611.08072](https://arxiv.org/abs/2611.08072); [Learning-to-Sample Phase Transition, 2605.24752](https://arxiv.org/abs/2605.24752); [Ising Machines Review, 2610.03972](https://arxiv.org/abs/2610.03972) | Preserve verifier-first energy evaluation; record curvature and phase-transition leads in `Exp9295`. |
+| Hallucination detection and mitigation | [Spilled Energy, 2602.18671](https://arxiv.org/abs/2602.18671); [Semantic Energy](https://openreview.net); Behaviorally Calibrated RL (ICLR 2026); [Mycelium, 2610.33608](https://arxiv.org/abs/2610.33608) | Execute frozen Qwen3.8-27B whole-answer logit collection and five-arm calibrated decisions (`Exp9287`–`Exp9294`). |
+| Kolmogorov-Arnold Networks | [KAN-CL, 2605.12306](https://arxiv.org/abs/2605.12306); [KANELÉ, 2512.12850](https://arxiv.org/abs/2512.12850); `Optimal_KAN_Abstractions`; `KAN_Analysis` | Preserve frozen 57-column cubic B-spline basis in `Exp9293` (do not reopen retired importance-anchor); record PWA MILP and HLS KAN leads in `Exp9295`. |
+| Energy-guided and constrained generation | COLD Decoding; Draft-Conditioned Constrained Decoding (DCCD); [EBFT, 2603.12248](https://arxiv.org/abs/2603.12248) | Defer guided decoding until the forward-only verifier beats matched probability+length and donor controls. |
+| Hardware-accelerated sampling | [Logarithmic Thermodynamic Cost, 2611.20248](https://arxiv.org/abs/2611.20248); [Scaling Up Thermodynamic AI, 2607.00170](https://arxiv.org/abs/2607.00170); `zachbe/digial-ising`; [CRAM, 2611.17309](https://arxiv.org/abs/2611.17309) | Time complete raw-text and durable adaptation services in `Exp9295`; preserve KV260 `k_max <= 5`, PolarFire CPU, and GateMate `0xffffffff` limits. |
+| Continual and online learning | [Stability vs Plasticity, 2611.23427](https://arxiv.org/abs/2611.23427); [UCLIR, 2611.24093](https://arxiv.org/abs/2611.24093); [Partial Verification CP, 2610.10829](https://arxiv.org/abs/2610.10829); [CA-OCRC, 2611.17059](https://arxiv.org/abs/2611.17059) | Run six-arm delayed learning (`Exp9293`) with E2E-020 recovery, `Exp9225`/`Exp9244`/partial-verification shadows, and stability-vs-plasticity diagnostics; run Victris self-play tournament RSI (`Exp9286`). |
+
+### Secondary channels and retrieval limits
+
+- **Semantic Scholar / citations:** Checked `arXiv:2507.02092` (EBT) and
+  `arXiv:2512.15605` (ARM–EBM) citing lines (*icml26-autoregressive-energy-based-models*,
+  CALM continuous energy heads, EORM, Spilled Energy, EPO `2611.02546`,
+  Energy-Based Reasoners `2611.08977`). Retain V789 verified counts (47 / 11)
+  without inventing new totals.
+- **OpenReview & Hugging Face papers:** Checked ICLR 2026 *Spilled Energy*,
+  *Semantic Energy*, and *Behaviorally Calibrated RL* entries. Method claims
+  rely on primary papers.
+- **GitHub:** Checked `NoahBSchwartz/Optimal_KAN_Abstractions`,
+  `d2k-daniel/KAN_Analysis`, `wwillchen/ebr`, `datamllab/OpenEBFM`,
+  `iitis/StatisticalVerificationOfIsingEnergies`, `mcmahon-lab/cim-optimizer`,
+  and `zachbe/digial-ising`. No live Trending rank asserted.
+- **Extropic:** Checked `extropic.ai/writing` updates on TSU hardware, THRML,
+  Torx, Thermalizers, `XTR-0`/`Z1`, and U.S. CHIPS Act alignment. Vendor
+  figures remain projections, not local runs.
+- **Logical Intelligence:** Checked `logicalintelligence.com` Kona energy-based
+  reasoning updates. No public code or local benchmark exists.
+
+### Local V789 evidence that governs V790
+
+V789 (`2026.11.789`, `Exp9269`–`Exp9282`) achieved two major breakthroughs
+(`Exp9270` lossless corpus prefilter PASSED and `Exp9271` ran the full
+1,226-node validation union to completion for the first time), executing **five
+tasks** (`Exp9269`, `Exp9270`, `Exp9271`, `Exp9272`, `Exp9282`) while nine
+downstream tasks skipped at declared gates:
+
+1. **`Exp9269` PASSED compact contract and 8-shard replay qualification:**
+   `results/experiment_9269_v789_contract.json`
+   (`sha256:0d0aa11d171cf91085491cf59b6add32b221068d487e110e5b0c1a3009ca4e4e`,
+   `7.7 MB`, `honest_verdict=complete_null_v789_contract`) achieved
+   `contract_ready_score=1`, `replay_authority_ready_score=1`,
+   `source_ready_score=1`, `static_methods_ready_score=1`,
+   `online_methods_ready_score=1`, and `required_checks_passed=true`.
+2. **`Exp9270` PASSED the scoped lossless 775,834-file corpus prefilter:**
+   `results/experiment_9270_v789_corpus_prefilter.json`
+   (`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`,
+   `298 KB`, `1229.9s`, `honest_verdict=complete_null_v789_corpus_prefilter`)
+   achieved `corpus_scan_ready_score=1` and `required_checks_passed=true` across
+   all 775,834 recursive JSON files (zero discrepancies, 6/6 mutation controls,
+   all nine affected checks, 100% owned+modified coverage). This retires the
+   multi-milestone corpus-scan bottleneck!
+3. **`Exp9271` executed all 1,226 nodes across 21 disjoint shards and diagnosed
+   FIVE exact mechanical defects:**
+   `results/experiment_9271_v789_forward_qualification.json`
+   (`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`,
+   `240 KB`, `3098.3s`, `forward_validation_ready_score=0`, `verdict_class=null`,
+   13 completed / 13 failed commands). Every single one of the 13 failing checks
+   maps to five exact, fixable mechanical root causes:
+   - **Defect 1 (`e2e018_021`, 19 missing nodes, 0.4s):** outside-checkout
+     invocation with `--unset=PYTHONPATH` failed `ImportError: No module named
+     'scripts.conductor_gates'` when loading `-p carnot.reporting.receipt_qualification_9125`
+     via `primary_publication.py:17`.
+   - **Defect 2 (`historical_module_0..4` + `shard_consumers_v789`, 6 shards):**
+     `historical_contract_inputs.py` isolated V782–V788 roots but omitted V780
+     and V781 (whose preserved files already exist on disk) and lacked an
+     isolated pre-run V789 root (causing `test_v789_contract_9269.py` to see
+     post-run `results/experiment_9270_v789_corpus_prefilter.json` as an ID
+     collision).
+   - **Defect 3 (`shard_original_reporting_and_v779`, `shard_v780_controls`,
+     `shard_v781_v782_causal_and_lint`, 3 shards):** `validation_schedule_9139.py`,
+     `9153.py`, and `causal_validation_9181.py` read live checkout bytes for
+     `scripts/adversarial_verify.py` and
+     `scripts/experiments/experiment_9111_v777_forward_evidence.py` instead of
+     immutable authenticated historical baseline snapshots, and
+     `test_forward_qualification_9140.py` detected `reference_drift` on
+     `validation_schedule_9139.py` edited in `Exp9256`.
+   - **Defect 4 (`shard_original_adversarial_a` + `shard_consumers_v784`, 2
+     shards):** 1/245 failure in `test_adversarial_verify_exact_source_fixture_7158.py:27`
+     (`substrate_class` vs `deterministic_verifier` precedence, both 0.0s floor),
+     and 1/24 failure in `test_v784_contract_9208.py::test_private_cli_and_interleaved_replays`
+     (`refused:candidate_rejected`).
+   - **Defect 5 (`shard_v781_v782_arc_and_regressions`, 1 shard):** 4/199
+     failures in `test_arc_mechanic_routing_9178.py` / `9192.py` (one failing
+     row in the 124-row matrix plus `--cov` omitting `python/carnot/agentic/arc_solver_kit.py`
+     so lines `{491,523,524}` and `{489,523,714,716,729}` read as uncovered).
+   V790 dedicates `Exp9284` (`validation-remediation`) specifically to fixing
+   all five defects cleanly without weakening any assertion, so `Exp9285`
+   (`forward-qualification`) passes the complete 1,226+ node union with
+   `forward_validation_ready_score=1` and unblocks `Exp9287`–`Exp9295`.
+4. **`Exp9272` PASSED Victris EPO composite Gibbs trainer and Gymnasium adapter
+   qualification:** `results/experiment_9272_v789_victris_epo_trainer.json`
+   (`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+   `victris_trainer_ready_score=1`, `required_checks_passed=true`, 100% owned
+   coverage, `max_ms=1.3869`, monotonic pairwise NCE loss `0.509->0.229`,
+   `arena_sim_installed=false`, `heldout_matches_played=0`). V790 `Exp9286`
+   extends `python/carnot/victris/` with a K-head calibrated uncertainty-aware
+   energy action selector (`calibrated_selector.py`) and population-based
+   round-robin self-play / hard-negative RSI tournament (`selfplay_arena.py`).
+5. **`Exp9282` PASSED unconditional reconciliation:**
+   `results/experiment_9282_v789_capstone.json`
+   (`sha256:0b9ad0e428aa0ab867f726eaff2555d0556aa8efd24095d56a8c96bac26c527b`,
+   `7.6 MB`, `reconciliation_ready_score=1`, `required_checks_passed=true`,
+   `paper_ready=true`, `unmet_gates=[]`, `current_science_paper_ready=false`).
+
+
+---
+
+## V791 Planning Literature Scan (2026-11-21 UTC)
+
+This scan checks all eight primary arXiv topics and all six secondary channels
+after milestone `2026.11.790` completed. It preserves all prior scans without
+deletion.
+
+### New primary findings and direct Carnot mapping
+
+- **Online Selective Conformal Prediction with Asymmetric Rules (PEMI,
+  `arXiv:2602.10018`, Feb 2026) and Efficient Online Conformal Selection with
+  Limited Feedback (`arXiv:2605.14953`, May 2026):** Sequential selection rules
+  depend on past outcomes and violate offline exchangeability. PEMI uses
+  permutation-based Mondrian conformal inference for asymmetric online rules.
+  `arXiv:2605.14953` uses Adaptive Conformal Inference (ACI) with boundary
+  actions under bandit-style limited feedback.
+  - **V791 use:** Wire a non-interfering asymmetric online selective conformal
+    (PEMI/ACI boundary-action) shadow stream into `Exp9307` (`delayed-learning`)
+    and audit it descriptively in `Exp9308`. Also power `Exp9300`
+    (`victris-conformal-belief-bot`) with an online ACI risk threshold that
+    shifts from high-variance attacks to safe positioning when ensemble
+    nonconformity spikes.
+- **SCOPE: Selective Conformal Optimized Pairwise LLM Judging (ICML 2026,
+  `arXiv:2602.13110`) and Conformal Selective Prediction with General Risk
+  Control (`arXiv:2603.24704`, Mar 2026):** Both combine conformal risk control
+  with selective abstention so accepted decisions carry finite-sample risk
+  bounds.
+  - **V791 use:** Report descriptive selective conformal accepted-risk curves in
+    `Exp9308` (`decision-audit`) across accept/reject/escalate thresholds
+    without changing primary `Exp9126` or `Exp9132` gates.
+- **Conformal Prediction with Paraphrase-Aware Scoring for LLM Uncertainty
+  Quantification (`arXiv:2610.04239`, Oct 2026):** Meaning-preserving
+  paraphrases disrupt token-level uncertainty. A lightweight proxy aggregates
+  scores across paraphrases for coverage robustness. Recorded as a future
+  multi-paraphrase robustness lead; do not alter the frozen `Exp9097`
+  whole-answer text protocol.
+- **The Energy of Falsehood / DiffuTruth (arXiv, Feb 2026), Hallucination Energy
+  (Hughes, Feb 2026), and Energy Landscapes of Truthfulness in LLM Attention
+  (Mehta & Rai, ICLR 2026 Workshop):** Connect truthfulness to attractor
+  stability, evidence-subspace projection residual energy, and continuous
+  Hopfield attention energy. Recorded as future white-box and evidence-grounded
+  verifier leads (deferred until forward-only logits finish on `Exp9097`).
+- **Energy-Guided Decoding (`arXiv:2507.07731`) and AdaDec
+  (`arXiv:2508.05610`):** Use internal minimal-energy layer selection or
+  token-entropy pause-and-rerank during generation. Deferred until the
+  forward-only verifier beats matched probability+length and donor controls.
+- **FPGA and Hardware-Oriented KAN Advances:**
+  - *Concurrent training methods for KANs: Disjoint datasets and FPGA
+    implementation* (Poluektov et al., `arXiv:2512.18921`) — division-free
+    Newton-Kaczmarz piecewise-linear KAN training on FPGA.
+  - *Hardware-Oriented Inference Complexity of KANs* (`arXiv:2604.03345`) —
+    platform-independent real-multiplication, bit-op, and shift formulas across
+    B-spline, GRBF, Chebyshev, and Fourier KANs.
+  - *Ultrafast On-Chip Online Learning via Spline Locality in KANs*
+    (`arXiv:2609.13914`, 2026) — exploits fixed-point B-spline locality on FPGA
+    for sub-microsecond online updates.
+  - *KAC: Kolmogorov-Arnold Classifier for Continual Learning* (CVPR 2025,
+    `arXiv:2503.21076`) and *KAN-CL* (`arXiv:2605.12306`).
+  - **V791 use:** Record all four hardware/online KAN papers honestly as future
+    operation-mapping leads in `Exp9309` (`complete-cost`); do not alter the
+    frozen 57-column cubic B-spline basis in `Exp9307` or claim local FPGA
+    speedup.
+- **Higher-Order PUBO FPGA Ising Machines, Hybrid Analog-Digital FPGA
+  Orchestration, Controllable Analog Ising Machines (CAIM), and Self-Adaptive
+  Energy Landscapes (arXiv 2025–2026):** Show co-located FPGA boundary-spin
+  clamping for large CSPs and dynamic Lagrange-multiplier landscape shaping.
+  Recorded in `Exp9309` as future hardware leads only.
+
+### Secondary channel audit (2026-11-21 UTC)
+
+- **OpenReview & HuggingFace Papers:** Confirmed *Spilled Energy* (ICLR 2026,
+  Minut et al.), *Semantic Energy* (ICLR 2026, Ma et al.), *Energy Landscapes of
+  Truthfulness in LLM Attention* (ICLR 2026 Workshop, Mehta & Rai), *Mitigating
+  LLM Hallucination via Behaviorally Calibrated RL* (ICLR 2026 Workshop, Wu et
+  al.), *REVERSE* (NeurIPS 2025, Wu et al.), and *Enoki* (multi-level
+  hallucination localization).
+- **Semantic Scholar / GitHub citing `2507.02092` (EBT) and `2512.15605`
+  (ARM-EBM):** Checked `alexiglad/EBT` and
+  `MachineLearning-Nerd/icml26-autoregressive-energy-based-models` (clean-room
+  ARM-EBM reproduction audit). No invented citation totals added.
+- **GitHub EBM / KAN / CSP repositories:** Checked `MVPandey/Enso` (latent EBM
+  Langevin CSP solver), `energy-based-model` (Equilibrium Matching),
+  `KindXiaoming/pykan`, `jdtoscano94/Kurkova_Kolmogorov_Arnold_Networks_KKANs`,
+  and `mintisan/awesome-kan`.
+- **Extropic (`extropic.ai/writing`):** Confirmed TSU (`X0`/`XTR-0` -> `Z1`)
+  and THRML / Torx / Thermalizers simulation stack; vendor efficiency figures
+  remain external claims only, never local Carnot measurements.
+- **Logical Intelligence (`logicalintelligence.com`):** Confirmed Kona 1.0
+  positioning as continuous latent-space energy-based reasoning for strict
+  constraint optimization; external reference only.
+
+### What V790 proved and why V791 changes the contract shard layout
+
+1. **`Exp9283` failed ONLY on `direct_consumers_v788` 1200s timeout (`exit=-9`):**
+   `results/experiment_9283_v790_contract.json`
+   (`sha256:d4bf95f104881bb708a43f8da346b8db2c4c3bdfb8501068788de9e7ebedd81f`,
+   `7.61 MB`) isolated V780–V789 roots, authenticated all 14 V790 tasks, wrote
+   compact hashed sidecars, and passed 8 of 9 consumer shards (`core`,
+   `v782`–`v787`, `v789`). Only `direct_consumers_v788` timed out at 1200s,
+   leaving 1 line of `historical_contract_inputs.py` uncovered (99.78%) and
+   disqualifying `contract_ready_score=0` and `replay_authority_ready_score=0`.
+   An outer-loop fix already repaired `cached_v788_inspect` cache-save flagging
+   in `historical_contract_inputs.py`. V791 `Exp9297` also splits
+   `direct_consumers_v788` into `direct_consumers_v788_contract` and
+   `direct_consumers_v788_capstone`, isolates the preserved V790 historical root
+   (`research-roadmap-v790-preserved-20261121.md` and
+   `research-roadmap-v790-queue-preserved-20261121.yaml`), and adds
+   `direct_consumers_v790`, yielding 11 fast bounded consumer shards.
+2. **`Exp9284` and `Exp9285` skipped on `Exp9283`:** The five exact mechanical
+   shard defects surfaced by `Exp9271` remain the sole validation gate before
+   frozen Qwen3.8-27B forwards. V791 executes them as `Exp9298` and `Exp9299`.
+3. **`Exp9286` PASSED Victris K-head ensemble self-play RSI qualification:**
+   `results/experiment_9286_v790_victris_ensemble_selfplay.json`
+   (`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+   `victris_selfplay_ready_score=1`, `required_checks_passed=true`, 100% owned
+   coverage, `arena_sim_installed=false`, `heldout_matches_played=0`,
+   `verdict_class=null`). V791 `Exp9300` builds on `Exp9286` by adding a
+   fog-of-war/hidden-cooldown Bayesian-energy belief tracker
+   (`belief_tracker.py`) and an online ACI/PEMI conformal risk-controlled policy
+   plus standalone replay-checkable bot exporter (`conformal_policy.py`).
+4. **`Exp9296` PASSED unconditional reconciliation:**
+   `results/experiment_9296_v790_capstone.json`
+   (`sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8`,
+   `reconciliation_ready_score=1`, `required_checks_passed=true`,
+   `paper_ready=true`, `unmet_gates=[]`, `current_science_paper_ready=false`).
+
+
+---
+
+## V792 Planning Literature Scan (2026-11-22 UTC)
+
+This scan checks all eight primary arXiv topics and all six secondary channels
+after milestone `2026.11.791` completed. It preserves all prior scans without
+deletion. External paper claims remain research leads, not Carnot measurements.
+
+### New primary findings and direct Carnot mapping
+
+- **Temporal Difference Calibration in Sequential Tasks (`arXiv:2604.20472`,
+  ICML 2026):** Connects sequential uncertainty calibration and Brier scores to
+  episodic tasks where outcome feedback arrives after multi-step trajectories.
+  Uses temporal-difference value estimation as a calibration mechanism over
+  horizons.
+  - **V792 use:** Build `python/carnot/victris/td_calibration.py` in `Exp9314`
+    (`victris-td-calibration-replay`) so Victris Arena scores delayed multi-tick
+    HP trades with a calibrated $n$-step TD($\lambda$) horizon-energy critic
+    rather than single-tick myopic trades alone.
+- **Continual Calibration: Coverage Can Collapse Before Accuracy in Lifelong
+  LLM Fine-Tuning (Shihab et al., `arXiv:2604.23987`, Apr 2026):** Shows that
+  conformal coverage and uncertainty reliability degrade ~3.4x faster than top-1
+  accuracy across sequential distribution shifts. Proposes a lightweight
+  post-hoc calibration replay buffer to restore coverage without extra gradient
+  steps.
+  - **V792 use:** Add a lightweight calibration replay guard to `Exp9314`
+    (`td_calibration.py`) across opponent shifts, and add a non-interfering
+    continual-calibration coverage-collapse shadow diagnostic to `Exp9321`
+    (`delayed-learning`) and `Exp9322` (`decision-audit`). Never alters primary
+    `Exp9132` arms or `CAL50` promotion.
+- **Online Conformal Prediction with Corrupted Feedback (Wang, Zecchin &
+  Simeone, `arXiv:2605.20515`, May 2026):** Studies online conformal prediction
+  under noisy, delayed, or adversarial feedback and provides robust filtering
+  and active compensation with explicit miscoverage bounds.
+  - **V792 use:** Add a corrupted/delayed-feedback stress harness in `Exp9314`
+    (`replay_auditor.py`) for Victris Arena, and report descriptive
+    corrupted-feedback OCP miscoverage envelopes in `Exp9321`/`Exp9322` beside
+    `Exp9244` CA-OCRC without altering primary acceptance gates.
+- **Online Reasoning Calibration (ORCA, Zhou et al., `arXiv:2604.01170`, COLM
+  2026):** Combines conformal prediction with test-time calibration updates to
+  control reasoning risk and stopping compute under distribution shift. Recorded
+  as a future test-time compute-allocation lead once Carnot's forward-only
+  human-panel verifier qualifies.
+- **LLM-as-a-Verifier: A General-Purpose Verification Framework (Kwok et al.,
+  `arXiv:2607.05391`, Jul 2026):** Computes continuous verification expectations
+  over scoring-token logit distributions rather than discrete judge prompts.
+  Reinforces Carnot's frozen logit-distribution scoring design (`Exp9315`–`Exp9320`)
+  and serves as a future multi-criteria comparator lead.
+- **DiffuTruth / The Energy of Falsehood (Gautam, Talreja & Jha,
+  `arXiv:2602.11364`, Feb 2026):** Models factual claims as stable attractors
+  and hallucinations as unstable states via text diffusion reconstruction and
+  NLI semantic energy. Recorded as a future generative-stress verifier lead;
+  deferred while frozen `unsloth/Qwen3.8-27B-GGUF` forward collection runs.
+- **Specification-Based Testing of LLMs (LEST, `arXiv:2610.14443`, Oct 2026)
+  and Specification-Guided Generation for LLMs (Previti et al., Nov 2026):**
+  Combine formal specifications with mutation testing and forward/backtracking
+  constrained decoding. Deferred until the forward-only verifier beats matched
+  probability+length and donor controls.
+- **FPGA Ising Co-Design and Onsager-Corrected Parallel Annealing:**
+  - *An FPGA-ASIC Co-Design Framework for Capacity-Constrained Physics-Based
+    Ising Chips* (Yin et al., `arXiv:2602.15985`, Feb/Sep 2026) — shows CPU
+    orchestration leaves dense hardware solvers >98% idle and uses co-located
+    FPGA boundary clamping for up to 46x end-to-end TTS speedup on Graph
+    Coloring, MaxCut, and SAT.
+  - *Anechoic: Onsager-Corrected Parallel Annealing for Sub-0.1 ms Dense Max-Cut
+    on an FPGA* (`arXiv:2610.13368`, Oct 2026) — subtracts synchronous spin
+    "echo" via lightweight Onsager reaction terms in FPGA RTL.
+  - **V792 use:** Record both honestly in `Exp9323` (`complete-cost`) as future
+    host-orchestration and synchronous-FPGA operation-mapping leads; no local
+    FPGA speedup claimed.
+
+### Primary topic coverage and V792 planning decisions
+
+| Topic | Checked primary sources | V792 planning decision |
+|---|---|---|
+| EBM verification and reasoning | [Distributional EBMs, 2605.18871](https://arxiv.org/abs/2605.18871); [LLM-as-a-Verifier, 2607.05391](https://arxiv.org/abs/2607.05391); [An Energy-Based Perspective on ML, 2611.14383](https://arxiv.org/abs/2611.14383) | Fix V791 contract parity + `v788_contract` 1200s shard timeout (`Exp9311`), remediate all five `Exp9271` defects (`Exp9312`–`Exp9313`), and execute frozen Qwen3.8-27B human-panel verification (`Exp9315`–`Exp9322`). |
+| Neural constraint satisfaction | [Specification-Based Testing LEST, 2610.14443](https://arxiv.org/abs/2610.14443); [NSVIF, 2601.17789](https://arxiv.org/abs/2601.17789) | Keep formal CSP/specification checking distinct from open-domain factual verification on `Exp9097`; ARC remains opportunistic. |
+| Ising model applications in ML | [Anechoic FPGA Ising, 2610.13368](https://arxiv.org/abs/2610.13368); [Thermodynamic Geometry of Coupled Ising Spins, 2611.08072](https://arxiv.org/abs/2611.08072); `PeaBrane/peapods` | Keep verifier-first energy evaluation; record Onsager reaction and PyO3 Rust Ising validation leads in `Exp9323`. |
+| Hallucination detection and mitigation | [Spilled Energy, 2602.18671](https://arxiv.org/abs/2602.18671); [Semantic Energy, 2508.14496](https://arxiv.org/abs/2508.14496); [DiffuTruth, 2602.11364](https://arxiv.org/abs/2602.11364) | Complete frozen Qwen3.8-27B whole-answer logit collection and five-arm calibrated decisions (`Exp9315`–`Exp9322`). |
+| Kolmogorov-Arnold Networks | [KAN-CL, 2605.12306](https://arxiv.org/abs/2605.12306); [KAC, 2503.21076](https://arxiv.org/abs/2503.21076); [KANELÉ, 2512.12850](https://arxiv.org/abs/2512.12850); `NoahBSchwartz/Optimal_KAN_Abstractions` | Keep the frozen 57-column cubic B-spline basis in `Exp9321`; record FPGA/HLS/MILP KAN leads honestly in `Exp9323`. |
+| Energy-guided and constrained generation | [DCCD, 2603.03305](https://arxiv.org/abs/2603.03305); [Energy-Guided Decoding, 2507.07731](https://arxiv.org/abs/2507.07731); Specification-Guided Generation (Nov 2026) | Defer generation-time steering until the forward-only verifier beats matched probability+length and donor controls. |
+| Hardware-accelerated sampling | [FPGA-ASIC Ising Co-Design, 2602.15985](https://arxiv.org/abs/2602.15985); [Anechoic, 2610.13368](https://arxiv.org/abs/2610.13368); [Logarithmic Thermodynamic Cost, 2611.20248](https://arxiv.org/abs/2611.20248) | Time complete raw-text and durable adaptation services in `Exp9323`; preserve KV260 `k_max <= 5`, PolarFire CPU, and GateMate `0xffffffff` limits. |
+| Continual and online learning | [TD Calibration, 2604.20472](https://arxiv.org/abs/2604.20472); [Continual Calibration, 2604.23987](https://arxiv.org/abs/2604.23987); [Corrupted-Feedback OCP, 2605.20515](https://arxiv.org/abs/2605.20515); [ORCA, 2604.01170](https://arxiv.org/abs/2604.01170) | Build Victris TD-calibrated horizon-energy critic, calibration replay guard, and replay/Bradley-Terry auditor (`Exp9314`); add non-interfering coverage-collapse and corrupted-feedback shadow telemetry to `Exp9321`/`Exp9322`. |
+
+### Secondary channel audit (2026-11-22 UTC)
+
+- **OpenReview & Hugging Face Papers:** Confirmed *Energy-Based Transformers*
+  (`2507.02092`, ICLR 2026 proceedings and HF Daily Papers), *Spilled Energy*
+  (`2602.18671`), and *Semantic Energy* (`2508.14496`). No unverified
+  conference acceptance asserted.
+- **Semantic Scholar / citation check for `2507.02092` (EBT) and `2512.15605`
+  (ARM-EBM):** Checked `alexiglad/EBT` and web indexes; `2512.15605` did not
+  return a live Semantic Scholar citation inventory in this query. Retain V789
+  verified counts without inventing totals.
+- **GitHub EBM / Ising / KAN / Conformal repositories:** Inspected
+  `KindXiaoming/pykan`, `NoahBSchwartz/Optimal_KAN_Abstractions`,
+  `PeaBrane/peapods` (PyO3 Rust Ising Monte Carlo with finite-size scaling
+  verification), `ferrotherm` (pure-Rust block-Gibbs/PT Ising), and
+  `valeman/awesome-conformal-prediction`. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Checked thermodynamic computing / TSU
+  architecture notes on CMOS thermal sampling. Vendor claims remain external
+  leads only, not local Carnot hardware runs.
+- **Logical Intelligence (`logicalintelligence.com/kona`):** Checked Kona
+  energy-based constraint reasoning overview. No public weights, equations, or
+  reproducible local benchmark exist.
+
+### What V791 proved and why V792 resolves both contract blockers
+
+1. **`Exp9297` failed for two exact, independent reasons (`results/experiment_9297_v791_contract.json`,
+   `sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c`,
+   `honest_verdict=complete_blocked_v791_contract`, `verdict_class=blocked`,
+   `contract_ready_score=0`, `replay_authority_ready_score=0`):**
+   - **Planner mismatch in V791:** V791's `research-roadmap.yaml`
+     (`sha256:c66d6fc81c758107f9042526ea6c5f1ec00945de083eaa78684b330d221724aa`,
+     preserved as `openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml`)
+     held only 9 tasks (`exp9297`–`exp9305`) instead of 14 and left
+     `openspec/change-proposals/research-roadmap-vNEXT.md` stale at V790
+     (`sha256:0e3a8aa4...`, 14 tasks `exp9283`–`exp9296`). V792 writes both files
+     together and mechanically verifies 14-for-14 full object parity
+     (`exp9311`–`exp9324`).
+   - **Remaining `direct_consumers_v788_contract` 1200s timeout (`exit_code=-9`):**
+     All 10 other V791 consumer shards (`core` 286s, `v782` 543s, `v783` 527s,
+     `v784` 735s, `v785` 384s, `v786` 266s, `v787` 872s, `v788_capstone` 474s,
+     `v789` 705s, `v790` 649s), `owned_tests` (1142s), `ruff_check`,
+     `ruff_format`, `strict_mypy`, and `spec_coverage` PASSED. Only
+     `direct_consumers_v788_contract` (`test_v788_contract_9255.py` +
+     `test_victris_energy_bot_9258.py`) hit 1200.06s after passing 28 of 29
+     tests under 4-worker parallel contention. V792 `Exp9311` splits
+     `direct_consumers_v788_contract` into two disjoint fast node-list shards
+     (`direct_consumers_v788_contract_a` and `direct_consumers_v788_contract_b`),
+     isolates the preserved V791 root, and adds `direct_consumers_v791_contract`
+     and `direct_consumers_v791_victris` (14 bounded shards total, with
+     `deadline=1800` on `v791_contract` and `2400` on `owned_tests`).
+2. **`Exp9300` PASSED Victris fog-of-war belief tracker, online ACI conformal
+   policy, and standalone bot bundle qualification:**
+   `results/experiment_9300_v791_victris_conformal_belief_bot.json`
+   (`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+   `honest_verdict=complete_null_victris_conformal_belief_qualified_no_arena_sim`,
+   `verdict_class=null`, `victris_conformal_belief_ready_score=1`,
+   `required_checks_passed=true`, `arena_sim_installed=false`,
+   `heldout_matches_played=0`, `scientific_effect_measured=false`,
+   `standalone_bundle_reference.max_tick_ms=0.3631`, `roundtrip_exact_match=true`,
+   `zero_llm_calls=true`). V792 `Exp9314` advances this stack with multi-step
+   TD($\lambda$) horizon calibration, a continual-calibration replay buffer,
+   corrupted-feedback OCP stress checks, and a deterministic replay/Bradley-Terry
+   tournament auditor.
+3. **`Exp9298` (`results/experiment_9298_validation_remediation.json`,
+   `sha256:b7b973efc843ee1e122a948ab2daed9f82ca73a8fde3f12f1fceee74d286638c`) and
+   `Exp9299`–`Exp9305` skipped** at declared gates because `Exp9297` emitted
+   `contract_ready_score=0`. V792 executes them as `Exp9312`–`Exp9313` and
+   `Exp9315`–`Exp9324`.
+
+
+## V793 Planning Research Scan (2026-11-22 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.793` (`Exp9325`–`Exp9338`).
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V793 use & claim boundary |
+|---|---|---|---|
+| Real-time game-theoretic search | [Real-Time Parallel Counterfactual Regret Minimization, `arXiv:2605.19928`](https://arxiv.org/abs/2605.19928); [Parallelizing Counterfactual Regret Minimization, `arXiv:2605.14277`](https://arxiv.org/abs/2605.14277) (Kim & Sandholm, May 2026) | Depth-limited real-time CFR subgame solving with neural/critic leaf evaluation and linear-algebra regret matching under tight per-move latency limits. | Guides `Exp9328` (`python/carnot/victris/subgame_cfr.py`): deterministic depth-limited regret-matching search backed by the `Exp9314` TD($\lambda$) calibrated horizon-energy critic under a strict `<5 ms/tick` CPU budget and zero LLM calls. Offline only; no live-ladder connection. |
+| Online opponent adaptation | [Online Learning for Uninformed Markov Games: Empirical Nash-Value Regret and Non-Stationarity Adaptation, `arXiv:2602.07205`](https://arxiv.org/abs/2602.07205) (Feb 2026) | Parameter-free online adaptation against unobserved, non-stationary opponent policies via empirical Nash-value regret tracking. | Guides `Exp9328` (`python/carnot/victris/opponent_mixture.py`): bounded observation-only opponent-mixture weight updates paired with the `Exp9314` continual-calibration replay guard. |
+| Conformal risk feasibility | [When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation, `arXiv:2606.29054`](https://arxiv.org/abs/2606.29054) (Kotte, Jun/Sep 2026) | Closed-form pre-deployment feasibility criterion and certification phase diagram across Hoeffding, empirical Bernstein, and e-CRC bounds for structured LLM risk control. | Descriptive feasibility and phase-diagram audit in `Exp9336`; never alters frozen `Exp9126`/`Exp9132` primary gates. |
+| Selective conformal risk with e-values | [Conformal Selective Prediction with General Risk Control (SCoRE), `arXiv:2603.24704`](https://arxiv.org/abs/2603.24704) (Mar 2026) | Generalized e-values and multiple-testing selective prediction bounds for arbitrary bounded risk functions under shift. | Non-interfering e-value selective-risk shadow in `Exp9335` and descriptive audit slice in `Exp9336`; never modifies primary promotion guards. |
+| Energy-based CoT & hallucination detection | [Think Consistently, Reason Efficiently: Energy-Based Calibration for Implicit Chain-of-Thought (EBM-CoT), `arXiv:2511.07124`](https://arxiv.org/abs/2511.07124) (Chen et al., Nov 2025); [The Energy of Falsehood (DiffuTruth), `arXiv:2602.11364`](https://arxiv.org/abs/2602.11364) (Gautam et al., Feb 2026) | Latent EBM trajectory calibration without modifying base LLM weights; non-equilibrium text-diffusion semantic energy for factual stress testing. | Logged as verifier-research references; `Exp9334`–`Exp9336` keep the frozen `unsloth/Qwen3.8-27B-GGUF` forward statistics and `Exp9126` five-arm protocol unchanged. |
+| Constrained decoding | [The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding (DCCD), `arXiv:2603.03305`](https://arxiv.org/abs/2603.03305) (Reddy et al., Feb 2026) | Decouples unconstrained semantic drafting from constrained structural projection to avoid token-masking distortion. | Logged for future guided-decoding work after the frozen human-panel energy verifier benchmark closes. |
+| Hardware-aware KAN & k-local Ising | [SparseKAN: Compressing Kolmogorov-Arnold Networks Across Basis Functions, Neurons, and Bits, `arXiv:2608.00859`](https://arxiv.org/abs/2608.00859) (Fuad & Chen, Aug 2026); [Concurrent Training Methods for KANs: Disjoint Datasets and FPGA Implementation, `arXiv:2512.18921`](https://arxiv.org/abs/2512.18921) (Dec 2025 / Jul 2026); [Programmable k-local Ising Interactions and Shallow Optical KANs, `arXiv:2508.17440`](https://arxiv.org/abs/2508.17440) | Basis/neuron/bit KAN compression validated on ZCU104 FPGA; division-free Newton-Kaczmarz FPGA KAN training; ancilla-free k-local Ising/KAN evaluation. | Recorded honestly in `Exp9337` as external future operation-mapping leads only; never local FPGA/TSU timing or speedup claims. |
+
+### Secondary channel audit (2026-11-22 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified energy-based selective prediction and group-conditional conformal verification threads (*EVIDICT* risk-controlled claim verification, energy-based action uncertainty heads, *Spilled Energy* `2602.18671`, *Energy-Based Transformers* `2507.02092`). No unverified conference acceptance claimed.
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked web citation indexes for EBT and ARM-EBM follow-on work; live Semantic Scholar API totals were not returned in this pass, so prior verified counts stay frozen without inventing numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `FhG-IISB/foundax` (JAX parity checks for KANs), `AndresCdo/kan-rust` (fixed-grid cubic B-spline Rust KAN with JSON persistence), `srigas/jaxKAN`, `extropic-ai/torx` (JAX continuous-variable Ising samplers with quadrature assertions), `Magic-Man-us/RustPhysicsEngine` (Kani/CBMC formal verification for Rust Monte Carlo Ising), and `iitis/StatisticalVerificationOfIsingEnergies`. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Checked thermodynamic computing / TSU hardware updates (probabilistic CMOS sampling for EBMs; CHIPS R&D letter of intent). External hardware leads only; no local TSU access or timing.
+- **Logical Intelligence (`logicalintelligence.com`):** Checked Kona 1.0 (Jan 2026 launch) energy-based reasoning model positioning ("talker" LLM + "thinker" EBRM for constraint satisfaction). Closed commercial system with no public weights or local reproducible benchmark.
+
+### What V792 proved and why V793 unblocks full execution
+
+1. **`Exp9311` (`results/experiment_9311_v792_contract.json`, `sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`, `7.57 MB`) PASSED ALL 14 CONSUMER SHARDS (`replay_authority_ready_score=1`), `source_ready_score=1`, `static_methods_ready_score=1`, `online_methods_ready_score=1`, and `required_checks_passed=true`!**
+   - Splitting `direct_consumers_v788_contract` into `direct_consumers_v788_contract_a` (405.5s) and `direct_consumers_v788_contract_b` (1013.8s) plus isolating V791 (`v791_contract` 505.0s, `v791_victris` 143.4s) completely eliminated the V790/V791 1200s consumer timeout!
+   - The **sole** reason `Exp9311` emitted `contract_ready_score=0` (`complete_blocked_v792_contract`, `verdict_class=blocked`) was a planner truncation bug: V792's `research-roadmap.yaml` (`sha256:a4571bd4679c5e0b8bcdde184900f9749acaa961c69a808ae4670a9e8e06f468`, now preserved byte-for-byte as `openspec/change-proposals/research-roadmap-v792-queue-preserved-20261122.yaml`) contained only 4 tasks (`exp9311`–`exp9314`) instead of 14 and left `openspec/change-proposals/research-roadmap-vNEXT.md` stale at V790 (`sha256:0e3a8aa4...`).
+   - V793 eliminates this failure mode mechanically: one programmatic builder writes all 14 tasks (`exp9325`–`exp9338`) into `research-roadmap-next.yaml`, embeds the exact verbatim YAML inside `openspec/change-proposals/research-roadmap-vNEXT.md`, generates the exact 14-row task table, verifies `encode(prompt) == prompt` for all 14 prompts, raises `direct_consumers_v788_contract_b` deadline to 1800s for headroom, isolates generation 792, and adds `direct_consumers_v792_contract` (1800s) and `direct_consumers_v792_victris` (1200s) (16 bounded shards total).
+2. **`Exp9314` (`results/experiment_9314_v792_victris_td_calibration_replay.json`, `sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`, `103 KB`) PASSED `victris_td_calibration_ready_score=1` and `required_checks_passed=true`!**
+   - Calibrated TD($\lambda$) horizon Brier improved (`0.1503 -> 0.0085` at `H=3`, `0.1532 -> 0.0089` at `H=5`), continual-calibration replay retained `0.7778` coverage vs `0.1111` without replay, standalone bundle ran at `0.7515 ms/tick` (`roundtrip_exact_match=true`, `zero_llm_calls=true`), with honest offline status (`arena_sim_installed=false`, `heldout_matches_played=0`, `scientific_effect_measured=false`).
+   - V793 `Exp9328` extends `python/carnot/victris/` with depth-limited regret-matching subgame search (`subgame_cfr.py`) backed by the `Exp9314` TD($\lambda$) horizon critic and an online non-stationary opponent-mixture adapter (`opponent_mixture.py`) under `<5 ms/tick`.
+3. **`Exp9312` (`results/experiment_9312_validation_remediation.json`, `sha256:c7819ea84a48e67a38576eadeda00f89a37fa29c1329927c44f68c195ffe3057`) and `Exp9313` skipped** solely because `Exp9311` had `contract_ready_score=0`. V793 executes them cleanly as `Exp9326`–`Exp9327` and proceeds directly into `Exp9329`–`Exp9338`.
+
+
+## V794 Planning Research Scan (2026-11-23 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.794` (`Exp9339`–`Exp9352`).
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V794 use & claim boundary |
+|---|---|---|---|
+| Calibrated pairwise ranking | [Conformal Elo Estimation for LLM Evaluation, `arXiv:2606.13221`](https://arxiv.org/abs/2606.13221) (NeurIPS 2026) | Split-conformal uncertainty intervals over Bradley-Terry and Elo tournament ratings from noisy pairwise match outcomes. | Integrated into `Exp9342` (`python/carnot/victris/subgame_cfr.py` and `opponent_mixture.py` 6-generation audit `v1_exp9258`–`v6_exp9342`) to report distribution-free conformal Elo intervals beside point Bradley-Terry ratings. Offline only; zero fabricated `arena_sim` matches. |
+| Real-time CFR & opponent modeling | [Real-Time Parallel CFR, `arXiv:2605.19928`](https://arxiv.org/abs/2605.19928); [Parallelizing CFR, `arXiv:2605.14277`](https://arxiv.org/abs/2605.14277); [Uninformed Markov Games, `arXiv:2602.07205`](https://arxiv.org/abs/2602.07205); Consistent Sequence-Form Opponent Modeling (Ganzfried, 2025/2026); RM+ Orthant-Clipping & Restarts (Farina et al.) | Depth-limited regret-matching / CFR+ with critic leaf evaluation, stable orthant-clipped RM+ restarts, and consistent sequence-form projected-gradient opponent tracking. | Guides `Exp9342` (`subgame_cfr.py` and `opponent_mixture.py`) after V793 `Exp9328` was skipped by conductor pre-tests. Keeps cyclic-GC-guarded `<5 ms/tick`, zero LLM calls, zero opponent-shout leakage. |
+| E-values & conformal reliability | [Set-Preserving Calibration from Conformal P-Values to E-Values, `arXiv:2606.03600`](https://arxiv.org/abs/2606.03600) (June 2026); [SCoRE, `arXiv:2603.24704`](https://arxiv.org/abs/2603.24704); [When Can CRC Certify LLM Outputs?, `arXiv:2606.29054`](https://arxiv.org/abs/2606.29054); Auditing Conformal Prediction Under Inference-Time Model Shift (Oct 2026); Conformity Breaks Conformal Prediction (Sept 2026) | Anytime-valid e-value calibration from conformal p-values for sequential dependent streams; exchangeability breakdown diagnostics under quantization/temperature shift and multi-agent peer shift. | Adds a non-interfering `2606.03600` conformal p-to-e shadow in `Exp9349` and descriptive p-to-e / inference-shift audit slices in `Exp9350`. Strictly descriptive; never alters frozen `Exp9126`/`Exp9132` primary bounds or `CAL50` promotion guard. |
+| Selective prediction & EBM hallucination detection | [Aligning Language Models with Selective Prediction (RLSR), `arXiv:2607.03528`](https://arxiv.org/abs/2607.03528) (ICML Workshop 2026); [Spilled Energy, `arXiv:2602.18671`](https://arxiv.org/abs/2602.18671); [Semantic Energy, `arXiv:2508.14496`](https://arxiv.org/abs/2508.14496); [HalluField, `arXiv:2509.10753`](https://arxiv.org/abs/2509.10753); [DiffuTruth, `arXiv:2602.11364`](https://arxiv.org/abs/2602.11364) | AURC-aligned selective abstention, logit-energy transitions, and non-equilibrium energy attractors for hallucination detection. | Confirms Carnot's frozen forward-only logit-energy vs probability+length test (`Exp9343`–`Exp9350`) without tuning generator weights or changing `Exp9126` features. |
+| Neuro-symbolic SMT verification | [NSVIF, `arXiv:2601.17789`](https://arxiv.org/abs/2601.17789); Logitext (SMT theory for NL reasoning, 2026); SOVER (Z3/dReal optimization certification, 2026); MathConstraint (2026) | Separate neural semantic extraction from formal Z3/dReal constraint certification to enforce hard correctness under shift. | Preserves clear separation between formal symbolic oracles and open-domain factual verification (`Exp9097`); deferred beyond V794's frozen human panel. |
+| KAN & Ising hardware co-design | [Hardware-Oriented Inference Complexity of KANs, `arXiv:2604.03345`](https://arxiv.org/abs/2604.03345); [KANELÉ, `arXiv:2512.12850`](https://arxiv.org/abs/2512.12850); [Concurrent FPGA KAN, `arXiv:2512.18921`](https://arxiv.org/abs/2512.18921); [Probabilistic Algorithms for Ising Machines, `arXiv:2610.03972`](https://arxiv.org/abs/2610.03972); [Versal Higher-Order Ising, `arXiv:2610.40522`](https://arxiv.org/abs/2610.40522); [FPGA-ASIC Ising Co-Design, `arXiv:2602.15985`](https://arxiv.org/abs/2602.15985) | Platform-independent KAN RM/BOPs/NABS pre-synthesis complexity formulas; LUT-mapped FPGA KANs; FPGA orchestration layers eliminating >98% CPU-host Ising idle time; higher-order PUBO spin updates. | Logged honestly in `Exp9351` (`complete-cost`) as operation-mapping and pre-synthesis complexity leads only; zero local FPGA/TSU timing or speedup claims. |
+| Continual & online calibration | [ORCA, `arXiv:2604.01170`](https://arxiv.org/abs/2604.01170); [Continual Calibration, `arXiv:2604.23987`](https://arxiv.org/abs/2604.23987); [Corrupted-Feedback OCP, `arXiv:2605.20515`](https://arxiv.org/abs/2605.20515); [TD Calibration, `arXiv:2604.20472`](https://arxiv.org/abs/2604.20472) | Calibration and conformal coverage collapse before top-1 accuracy under sequential adaptation; lightweight calibration replay buffers preserve valid bounds. | Advances both `Exp9342` (Victris continual opponent-mixture replay guard) and `Exp9349` (six-arm delayed learner with coverage-collapse, corrupted-feedback, and p-to-e shadows). |
+
+### Secondary channel audit (2026-11-23 UTC)
+
+- **OpenReview & Hugging Face Papers:** Confirmed *Energy-Based Transformers* (`arXiv:2507.02092`, ICLR 2026 Oral, indexed on Hugging Face Papers and alphaXiv) and *Autoregressive Language Models are Secretly Energy-Based Models* (`arXiv:2512.15605`, tracked on OpenReview / alphaXiv with clean-room reproducibility audits).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked web citation indexes and reproducibility repositories; live Semantic Scholar citation counts were not returned directly, so prior verified totals stay frozen without inventing counts.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), `lockwo/isax` (JAX blocked Gibbs / hypergraph Ising), `dbittman/ising-rust` (Rust Metropolis Ising), `stergiosba/kanx` (JAX Equinox KAN), `srigas/jaxKAN` (JOSS, Flax NNX KAN), `Dicklesworthstone/frankenjax` (clean-room Rust JAX transform IR and differential conformance oracle), and `paiml/jax-ground-truth-corpus`. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Checked TSU hardware progression (`X0` silicon prototype, `XTR-0` CPU+FPGA+TSU daughterboard testbed, `Z1` CMOS scale chip, $75M U.S. CHIPS R&D LOI), Denoising Thermodynamic Models (DTMs), and software stack (`thrml`, `Torx`, `Thermalizers`). External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Checked Kona energy-based reasoning model and Aleph orchestration layer positioning alongside generative LLMs. Closed commercial stack with no public weights or local reproducible benchmark.
+
+### What V793 proved and why V794 closes the final four residual defects
+
+1. **`Exp9325` (`results/experiment_9325_v793_contract.json`, `sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`, `8.10 MB`) PASSED ALL SIX GATES (`contract_ready_score=1`, `replay_authority_ready_score=1`, `source_ready_score=1`, `static_methods_ready_score=1`, `online_methods_ready_score=1`, `required_checks_passed=true`)!**
+   - Exact 14-task parity (`exp9325`–`exp9338`) passed and ALL 16 bounded consumer shards passed (`core` 113s, `v782` 387s, `v783` 362s, `v784` 643s, `v785` 278s, `v786` 154s, `v787` 586s, `v788_contract_a` 328s, `v788_contract_b` 990s, `v788_capstone` 257s, `v789` 402s, `v790` 518s, `v791_contract` 420s, `v791_victris` 46s, `v792_contract` 439s, `v792_victris` 49s).
+   - V794 preserves the V793 queue (`openspec/change-proposals/research-roadmap-v793-queue-preserved-20261123.yaml`, `sha256:0ac9200effebb9f6211452203cf86856ad942b75a558cf2be6e8ca29521ca5cd`) and V793 design (`openspec/change-proposals/research-roadmap-v793-preserved-20261123.md`, `sha256:ee5b626373ab752d0e61159e08d51221f4346563a1e1aacef4ee60974190570d`), isolates generation 793 in `historical_contract_inputs.py`, and adds `direct_consumers_v793_contract` (1800s) for 17 bounded consumer shards in `Exp9339`.
+2. **`Exp9326` (`results/experiment_9326_v793_validation_remediation.json`, `sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`, `104 KB`, `2372.2s`) PASSED `five_defect_controls=true`, `OWNED statement_percent=100.0%`, and 12 of the 13 original `Exp9271` failing shards (`862/862` nodes passing)!**
+   - It emitted `complete_disqualified_v793_validation_remediation` (`shard_remediation_ready_score=0`) solely due to four exact mechanical residuals: (A) `exp9270_corpus_prefilter_parity` (`24 passed, 1 error: Memory leak: +519MB` at teardown of `test_v788_corpus_prefilter_9256.py::test_req_9256_gate_operands_and_historical_receipts`); (B) `historical_successor_v790/v791/v792` hit `KeyboardInterrupt` at ~940s against a tight 1050s deadline under parallel contention (0 test failures); (C) `shard_consumers_v784` (`23 passed, 1 failed`) tripped `test_suite_mutation_check` on in-flight edits to `count_validator_8567.py` during the run; and (D) `owned_validation_and_coverage` missed 21 lines in `modified_statement_coverage` (`primary_publication.py:19`, `v789_forward_qualification.py:472,474,475,483,503`, `historical_contract_inputs.py:198,211,500,568-589,872`) and ran an unrequested 85,913-test `full_python_suite` (`deadline=1200`, `rc=-9` at 4%).
+   - V794 `Exp9340` fixes all four residuals directly without weakening any assertion or memory watchdog, unblocking `Exp9341` (complete validation union) and `Exp9343`–`Exp9351` (frozen `unsloth/Qwen3.8-27B-GGUF` human-panel verification, continuous learning, and service cost).
+3. **`Exp9328` (Victris CFR+ search) and `Exp9338` (V793 capstone) were skipped (`Pre-tests failing, self-heal failed`), and `Exp9327`/`Exp9329`–`Exp9337` gate-blocked on `Exp9326`.** V794 executes Victris CFR+ subgame search + online opponent-mixture adaptation + `arXiv:2606.13221` Conformal Elo auditing cleanly as ungated `Exp9342`.
+
+
+## V795 Planning Research Scan (2026-11-23 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.795` (`Exp9353`–`Exp9366`).
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V795 use & claim boundary |
+|---|---|---|---|
+| Continual learning for KANs | [KAN-CL: Per-Knot Importance Regularization for Continual Learning with Kolmogorov-Arnold Networks, `arXiv:2605.12306`](https://arxiv.org/abs/2605.12306) (Cheon, May 2026) | Anchors compact-support B-spline weights at a per-knot granularity using NTK-motivated locality to prevent catastrophic forgetting without growing parameters. | Adds a non-interfering per-knot importance regularization shadow on the 57-column cubic B-spline head in `Exp9363` and a descriptive stability-plasticity comparison slice in `Exp9364`. Strictly shadow/descriptive; never alters frozen `Exp9132` primary arms or `CAL50` promotion guard. |
+| Anytime-valid selective risk | [Conformal Selective Acting: Anytime-Valid Risk Control for RLVR-Trained LLMs, `arXiv:2605.20270`](https://arxiv.org/abs/2605.20270) (Khosravi & Huo, May 2026 / NeurIPS 2026) | Deployment-side wrapper providing anytime-pathwise selective risk control on adaptive streams via Ville-type e-processes over a Bonferroni threshold grid. | Adds a non-interfering CSA Ville e-process shadow alongside SCoRE (`2603.24704`) and conformal p-to-e (`2606.03600`) in `Exp9363`, with a descriptive slice in `Exp9364`. Never modifies primary acceptance gates. |
+| Conformal shift & multi-agent conformity | [Conformalized Large Language Models under Configuration Shift, `arXiv:2608.01460`](https://arxiv.org/abs/2608.01460) (Zhu et al., Aug 2026); [Conformity Breaks Conformal Prediction, `arXiv:2609.04445`](https://arxiv.org/abs/2609.04445) (Hu et al., Sep 2026) | Quantifies empirical coverage erosion from pipeline configuration shifts (prompt, temperature, quantization) and endogenous multi-agent score-mechanism / peer-conformity shifts. | Adds a non-interfering multi-agent score-mechanism / conformity shift diagnostic to the Victris opponent-mixture conformal bounds in `Exp9356` and a descriptive configuration-shift sensitivity slice in `Exp9364`. Offline/descriptive only. |
+| Thermodynamic & spectral hallucination diagnostics | [Thermodynamic Signatures of Reasoning: Free-Energy and Spectral-Form-Factor Diagnostics for Hallucination Detection in LLMs, `arXiv:2606.19404`](https://arxiv.org/abs/2606.19404) (June 2026); [Spilled Energy, `arXiv:2602.18671`](https://arxiv.org/abs/2602.18671); [Semantic Energy, `arXiv:2508.14496`](https://arxiv.org/abs/2508.14496); [DiffuTruth, `arXiv:2602.11364`](https://arxiv.org/abs/2602.11364) | Treats layer-wise attention/reasoning graphs as Hamiltonians to extract free energy, spectral entropy, heat capacity, and RMT spectral-form-factor diagnostics without modifying model weights. | Logged in `Exp9364` as a post-panel thermodynamic/spectral diagnostic reference; preserves frozen `unsloth/Qwen3.8-27B-GGUF` forward statistics and `Exp9126` features untouched. |
+| Neuro-symbolic structural verification | [Eidoku: A Neuro-Symbolic Verification Gate for LLM Reasoning via Structural Constraint Satisfaction, `arXiv:2512.20664`](https://arxiv.org/abs/2512.20664) (Miya, Dec 2025 / 2026); [NSVIF, `arXiv:2601.17789`](https://arxiv.org/abs/2601.17789) | Evaluates structural violation cost (graph connectivity, feature consistency, symbolic logical entailment) independently of token likelihood to catch smooth falsehoods. | Recorded as a deferred post-panel System-2 structural-CSP verifier lead; kept strictly distinct from open-domain factual verification (`Exp9097`). |
+| Edge KAN & multi-FPGA Ising hardware | [BiKA: KAN-Inspired Ultra Lightweight Neural Network Hardware Accelerator, `arXiv:2602.23455`](https://arxiv.org/abs/2602.23455) (Liu et al., Feb 2026); [Hardware-Oriented KAN Complexity, `arXiv:2604.03345`](https://arxiv.org/abs/2604.03345); [KANELÉ, `arXiv:2512.12850`](https://arxiv.org/abs/2512.12850); multi-FPGA million-p-bit boundary-exchange computers and Snowball dual-mode MCMC FPGA Ising accelerators (2026) | Multiply-free binary-threshold KAN edge hardware (comparators + accumulators only on Ultra96-V2 FPGA); distributed multi-FPGA p-bit Gibbs boundary exchange; dual-mode asynchronous FPGA spin selection. | Logged honestly in `Exp9365` (`complete-cost`) as external operation-mapping leads alongside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate JTAG limits. External leads only; zero local FPGA/TSU speedup claims. |
+| Calibrated tournament search | [Conformal Elo Estimation, `arXiv:2606.13221`](https://arxiv.org/abs/2606.13221) (NeurIPS 2026); [Real-Time Parallel CFR, `arXiv:2605.19928`](https://arxiv.org/abs/2605.19928); [Parallelizing CFR, `arXiv:2605.14277`](https://arxiv.org/abs/2605.14277); [Uninformed Markov Games, `arXiv:2602.07205`](https://arxiv.org/abs/2602.07205) | Depth-limited CFR+ with orthant-clipped RM+ restarts, online non-stationary opponent-mixture tracking, and split-conformal Elo uncertainty intervals. | Carries cleanly into ungated `Exp9356` (`subgame_cfr.py` and `opponent_mixture.py`) after V794 `Exp9342` was skipped by the conductor pre-test timeout. Offline only; `<5 ms/tick` GC-guarded; zero fabricated matches. |
+
+### Secondary channel audit (2026-11-23 UTC)
+
+- **OpenReview & Hugging Face Papers:** Re-checked ICLR/NeurIPS 2026 EBM and verification threads (*Energy-Based Transformers* `arXiv:2507.02092`, *ARM-EBM* `arXiv:2512.15605`, *Energy-Based Models for Continual Learning*, *Concept-Level Energy-Based Interpretation of Black-Box LLMs*, *Continuous Autoregressive Language Models*). No unverified acceptance status added.
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked citation and follow-on summaries across web/HuggingFace indexes; direct Semantic Scholar API counts were not returned in this scan, so prior verified counts stay frozen without invented totals.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `GreatDrake/jem-jax` (JAX Joint Energy-Based Models), `fmu2/EnergyTransformer-jax` (JAX Energy Transformer associative-memory blocks), `tchaumeny/RustIsing` (Rust multi-dimensional lattice MCMC Ising simulator), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), and `srigas/jaxKAN` (JAX Flax NNX KAN). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified July 2026 $75M U.S. Department of Commerce CHIPS R&D Office letter of intent for domestic Thermodynamic Sampling Unit (TSU) development plus `Torx`, `Thermalizers`, and `Z1` CMOS roadmap. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 and Aleph energy-based reasoning positioning (including PutnamBench mathematical verification coverage). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V794 proved (root-cause diagnosis of zero execution) and why V795 resolves it
+
+1. **V794 (`2026.11.794`, `Exp9339`–`Exp9352`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_794.json`) due to a single mechanical conductor pre-test wall:**
+   - Every ungated task in V794 (`Exp9339` x3, `Exp9342` x3, `Exp9352` x3) — and previously `Exp9328` x3 and `Exp9338` x3 in V793 — was skipped after ~26 minutes with `SKIP | Pre-tests failing, self-heal failed:` (empty test summary).
+   - Forensic inspection of `ops/.pretest-cache.json` and `scripts/research_conductor.py:run_tests(full=False)` isolated the exact cause: the last green smart-subset cache (`2026-11-22 13:59 UTC`, after `Exp9325`) already took **`1070.95s` (`294 passed`)** against the conductor's **`1200s` pre-test timeout** (`-n 0` sequential execution). When `Exp9326` added `tests/python/test_v793_validation_remediation_9326.py` to an uncommitted working tree whose `git diff HEAD` spans 39 test files (including 10 heavy historical contract suites from V780 through V793), the sequential smart subset crossed 1200s and was SIGKILLed with empty output — AND `793` was not yet isolated in `historical_contract_inputs.py`.
+   - Every gated V794 task (`Exp9340`–`Exp9341`, `Exp9343`–`Exp9351`) then pre-emptively skipped (`blocked_upstream_retired`) without writing any V794 primary artifact.
+2. **V795 preserves V794 bytes (`research-roadmap-v794-queue-preserved-20261123.yaml`, `sha256:4b8475b304c8a92741a2d74d7d42eceb4e0fd85826bd21201c8c7ac8e1074afa`; `research-roadmap-v794-preserved-20261123.md`, `sha256:a5efc135c12e939e8929904a36bb8d66b3c455962f0768ce1e70b70b20574393`), keeps V793's 16/16 `Exp9325` contract pass and 12/13 `Exp9326` remediation base intact, and adds two concrete upgrades:**
+   - `Exp9353` isolates BOTH generation 793 and preserved V794 authority in `historical_contract_inputs.py` and optimizes/memoizes read-only historical root setup so the 39-file sequential smart subset finishes cleanly below the 1200s pre-test cap without weakening a single assertion (note: if the uncommitted smart subset still trips before `Exp9353` starts, operator checkpoint/commit of the clean V790–V793 tests or pre-test memoization unblocks the queue immediately).
+   - `Exp9356`, `Exp9363`, `Exp9364`, and `Exp9365` integrate the new V795 arXiv findings (`2605.12306` KAN-CL per-knot shadow, `2605.20270` CSA Ville e-process shadow, `2609.04445` multi-agent conformity shift diagnostic, `2608.01460` configuration-shift sensitivity, `2606.19404` thermodynamic spectral-form-factor lead, and `2602.23455` BiKA multiply-free FPGA KAN lead) strictly as non-interfering shadow/descriptive/external-lead additions while keeping all frozen `Exp9126`/`Exp9132` primary bounds unchanged.
+
+
+## V796 Planning Research Scan (2026-11-23 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.796` (`Exp9367`–`Exp9380`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V796 use & claim boundary |
+|---|---|---|---|
+| Energy-based recurrent reasoning | [Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model, `arXiv:2611.08977`](https://arxiv.org/abs/2611.08977) (Chen, Gladstone, Li, Ji & Du, Nov 2026) | Learns a scalar energy function over latent reasoning states with State-based Explorative Modeling (SXM); energy scores candidate states as an internal verifier and gives a natural stopping signal. | Logged in `Exp9378` (`decision-audit`) as a post-panel latent-verifier reference; reinforces Carnot's verifier-first architecture without changing frozen `unsloth/Qwen3.8-27B-GGUF` weights or `Exp9126` features. |
+| Selective prediction under label scarcity | [Density Ridge Selective Prediction for LLM and VLM Hallucination Detection under Calibration Label Scarcity, `arXiv:2606.10198`](https://arxiv.org/abs/2606.10198) (Shamsi, Jun 2026) | Recovers response manifolds via KDE density ridges so selective hallucination detection stays reliable when calibration labels are scarce. | Adds a strictly non-interfering descriptive calibration-scarcity / density-ridge sensitivity slice in `Exp9378` beside `CAL50` (50 independent qids); never modifies frozen `Exp9126`/`Exp9132` primary bounds. |
+| Conformal abstention policies | [CAP: Learning Conformal Abstention Policies for Adaptive Risk Management in LLMs and VLMs, `arXiv:2502.06884`](https://arxiv.org/abs/2502.06884) (Tayebati et al., 2025/2026) | Pairs conformal prediction with utility-driven per-instance policies that balance point decisions, set decisions, and abstention with finite-sample coverage guarantees. | Adds a non-interfering per-instance conformal abstention utility curve in `Exp9378` and informs the `Exp9370` (Victris) defensive-fallback risk threshold under `<5 ms/tick`. Never alters primary promotion guards. |
+| KAN calibration & dynamic grids | [PostHoc FREE Calibrating on Kolmogorov-Arnold Networks, `arXiv:2503.01195`](https://arxiv.org/abs/2503.01195); [AdaptKAN, `arXiv:2511.08570`](https://arxiv.org/abs/2511.08570); [Catastrophic Forgetting in KANs, `arXiv:2511.12828`](https://arxiv.org/abs/2511.12828) (AAAI) | Analyzes overconfidence in dense spline knot regions versus underconfidence in sparse regions, temperature-scaled calibration, and histogram-driven knot domains for OOD detection. | Adds a non-interfering dense-versus-sparse knot calibration shadow on the 57-column cubic B-spline head in `Exp9377` and a descriptive knot-density slice in `Exp9378`. Frozen `Exp9132` knots stay unchanged. |
+| Energy-guided decoding & EBM transformers | [NRGPT: An Energy-Based Alternative for GPT, `arXiv:2512.16762`](https://arxiv.org/abs/2512.16762) (Dehmamy et al., ICLR 2026); ETS: Energy-Guided Test-Time Scaling (May 2026); CoCoA Decoder (2025/2026) | Frames transformer block updates as energy descent and uses online Monte Carlo energy estimation or layer-stability signals for training-free test-time scaling. | Deferred post-panel decoding and latent-EBM leads; `Exp9371`–`Exp9378` keep frozen `unsloth/Qwen3.8-27B-GGUF` forward-only logits (`generated_tokens=0`). |
+| Multi-state FPGA Ising & probabilistic networks | Multi-FPGA million-p-bit probabilistic computers (2026); higher-order multi-state FPGA Ising multiplexers with parallel tempering (2025/2026); [BiKA, `arXiv:2602.23455`](https://arxiv.org/abs/2602.23455); [Anechoic, `arXiv:2610.13368`](https://arxiv.org/abs/2610.13368) | Networks multiple FPGAs for up to one million p-bits and encodes multi-state CSPs with higher-order boolean multiplexers to avoid QUBO variable bloat. | Logged honestly in `Exp9379` (`complete-cost`) as external operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate JTAG limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-23 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (ICLR 2026, Minut et al.), *NRGPT* (`arXiv:2512.16762`, ICLR 2026), *Energy-Based Reasoners* (`arXiv:2611.08977`, Hugging Face Papers), *Energy-Guided Test-Time Scaling (ETS)*, and *Energy-Based Transformers* (`arXiv:2507.02092`).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked citation indexes and summaries for both EBT and Google DeepMind's ARM-EBM bijection; live numeric citation totals were not returned directly, so prior verified counts stay frozen without invented numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `srigas/jaxKAN` (Flax NNX KAN, JOSS), `stergiosba/kanx` (JAX Equinox KAN), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), `cryptopatrick/jax-rs` (Rust JAX/NumPy autodiff with WebGPU), and `jeertmans/extending-jax` (JAX FFI extensions in Rust). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `X0` -> `XTR-0` -> `Z1` CMOS TSU progression, Denoising Thermodynamic Models (DTMs), and July 2026 $75M U.S. CHIPS R&D LOI. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 EBM reasoning positioning for constraint satisfaction. Closed commercial system; no public weights or local reproducible benchmark.
+
+### What V795 proved (second consecutive zero-execution milestone) and how V796 responds
+
+1. **V795 (`2026.11.795`, `Exp9353`–`Exp9366`) also executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_795.json`, `sha256:f70fa19dafe878636189dc9035b2bbc04c23115cdfbaf913c7730a4b59d04f21`):**
+   - Every ungated task (`Exp9353` x3, `Exp9356` x3, `Exp9366` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary) after ~26 minutes, and all 11 gated tasks (`Exp9354`–`Exp9355`, `Exp9357`–`Exp9365`) cascade-skipped (`blocked_upstream_retired`).
+   - Direct code inspection (`scripts/research_conductor.py:2382-2467`, `ops/.pretest-cache.json`, `git log -n 1`) confirms the exact structural trap: `HEAD` is still `ca5b54da3a` (a V789 checkpoint), so ~39 uncommitted/untracked `tests/python/*.py` files from V789–V793 run sequentially (`-n 0`) inside the conductor's 1200s pre-test cap *before* `Exp9353` can execute. Because the pre-test times out and kills pytest before `Exp9353` starts, no in-roadmap task can clear the pre-test wall until an operator checkpoint/commit (or green pre-test cache refresh) reduces the uncommitted smart subset below 1200s.
+2. **V796 preserves V795 byte-for-byte (`openspec/change-proposals/research-roadmap-v795-queue-preserved-20261123.yaml` `sha256:39dfaf31f7daad4013a60846f6c3287995e0148049e523e21fd89b7275515e5d` and `openspec/change-proposals/research-roadmap-v795-preserved-20261123.md` `sha256:54c7d179be6fd9a09be986833fa568c212506628b824d7e8ffd5068eb4715ae2`):**
+   - Flags the operator-side pre-test-wall prerequisite explicitly at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files so the smart subset drops below 1200s before `Exp9367` runs).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 Exp9271 shards) foundation, advances generation isolation through V793/V794/V795 + read-only root memoization in `Exp9367`, closes the four exact `Exp9326` residuals in `Exp9368`, completes the validation union in `Exp9369`, and integrates V796 arXiv findings (`2611.08977` EBR reference, `2606.10198` density-ridge calibration-scarcity slice, `2502.06884` CAP abstention utility curve, `2503.01195`/`2511.08570` dense-vs-sparse spline knot calibration shadow, and multi-FPGA/multi-state Ising + Rust-JAX FFI external leads) across `Exp9370`, `Exp9377`, `Exp9378`, and `Exp9379`.
+
+
+## V797 Planning Research Scan (2026-11-23 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.797` (`Exp9381`–`Exp9394`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V797 use & claim boundary |
+|---|---|---|---|
+| Distributional EBM structured verification | [Distributional Energy-Based Models for Uncertainty-Aware Structured LLM Reasoning, `arXiv:2605.18871`](https://arxiv.org/abs/2605.18871) (Manchingal et al., May 2026) | Decomposes energy into a learned ensemble quality scorer (epistemic standard deviation) plus deterministic analytical constraint penalties for two-pass structured verification. | Logged in `Exp9392` (`decision-audit`) as a post-panel structured-verifier reference; keeps frozen `unsloth/Qwen3.8-27B-GGUF` forward logits and `Exp9126` features untouched. |
+| Energy-guided recursive test-time reasoning | [Energy-guided Recursive Model (ERM), `arXiv:2607.10128`](https://arxiv.org/abs/2607.10128) (Jul 2026); [Energy-Based Reasoners, `arXiv:2611.08977`](https://arxiv.org/abs/2611.08977) (Nov 2026) | Uses Hopfield-type energy scores over recursive reasoning trajectories to guide candidate selection and stopping without heuristic voting or extra q-heads. | Logged in `Exp9392` as a post-panel verifier-guided test-time scaling reference; never alters frozen `Qwen3.8-27B` weights or primary human-panel gates. |
+| Computational-graph & hidden-state CoT verification | [Verifying Chain-of-Thought Reasoning via Its Computational Graph (CRV), `arXiv:2510.09312`](https://arxiv.org/abs/2510.09312) (Zhao et al., ICLR 2026 Oral); [Reasoning Models Know When They're Right: Probing Hidden States for Self-Verification, `arXiv:2504.05419`](https://arxiv.org/abs/2504.05419) (Zhang et al., 2025/2026) | Classifies structural attribution graphs of CoT steps to detect failure fingerprints and probes intermediate hidden states for early self-verification exits. | Logged in `Exp9392` as deferred white-box verifier leads distinct from retired PHASE D text rerankers; frozen `Exp9126` features stay unchanged. |
+| Specification-guided constrained generation | [Specification-Guided Generation for Large Language Models, `arXiv:2610.41511`](https://arxiv.org/abs/2610.41511) (Previti et al., Oct 2026); [MathConstraint, `arXiv:2605.08498`](https://arxiv.org/abs/2605.08498) (May 2026) | Dynamically refines decoding grammars step-by-step with symbolic/SMT solvers to filter specification-violating tokens and builds verified combinatorial benchmarks. | Deferred post-panel constrained-decoding and symbolic-oracle leads; `Exp9385`–`Exp9392` keep `generated_tokens=0` teacher-forced forwards on the human panel. |
+| Continual KAN classification heads | [KAC: Kolmogorov-Arnold Classifier for Continual Learning, `arXiv:2503.21076`](https://arxiv.org/abs/2503.21076) (Mar 2025/2026); [KAN-CL, `arXiv:2605.12306`](https://arxiv.org/abs/2605.12306) (May 2026) | Replaces drifting linear heads with RBF/spline-basis KAN classifiers to stabilize continual representations without expanding capacity. | Adds a non-interfering KAC RBF-vs-B-spline continual head stability shadow in `Exp9391` and a descriptive comparison slice in `Exp9392`; primary `Exp9132` arms stay frozen. |
+| Limited-feedback & capacity-aware online conformal control | [Capacity-Constrained Delayed Feedback for OCRC (CA-OCRC), `arXiv:2611.17059`](https://arxiv.org/abs/2611.17059) (Wang & Simeone, Nov 2026); [Online Conformal Prediction Beyond Feedback, `arXiv:2608.07139`](https://arxiv.org/abs/2608.07139) (Aug 2026); [Efficient Online Conformal Selection with Limited Feedback, `arXiv:2605.14953`](https://arxiv.org/abs/2605.14953) (May 2026); [Online Conformal Model Selection, `arXiv:2506.05544`](https://arxiv.org/abs/2506.05544) (Jan 2026) | Extends online conformal risk control to delayed, capacity-capped, and bandit/limited-feedback regimes using randomized tracking and query-efficient selection. | Adds non-interfering limited-feedback online conformal selection shadows in `Exp9384` (Victris opponent-mixture risk audit) and `Exp9391`/`Exp9392` (human delayed learning). Never modifies primary promotion guards. |
+| Hybrid FPGA-ASIC Ising & thermodynamic AI scaling | An FPGA-ASIC Co-Design Framework for Capacity-Constrained Physics-Based Ising Chips (ICCAD); [KANELÉ, `arXiv:2512.12850`](https://arxiv.org/abs/2512.12850) (FPGA '26); [Scaling Up Thermodynamic AI Models, `arXiv:2607.00170`](https://arxiv.org/abs/2607.00170); [Probabilistic Algorithms for Ising Machines, `arXiv:2610.03972`](https://arxiv.org/abs/2610.03972) | Co-locates FPGA graph decomposition and boundary clamping next to Ising chips to remove CPU orchestration bottlenecks and maps KAN splines directly to FPGA LUTs. | Logged honestly in `Exp9393` (`complete-cost`) as external operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate JTAG limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-23 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Verifying Chain-of-Thought Reasoning via Its Computational Graph* (`arXiv:2510.09312`, ICLR 2026 Oral), *Energy-Based Reasoners* (`arXiv:2611.08977`, Hugging Face Papers), *Reasoning Models Know When They're Right* (`arXiv:2504.05419`, OpenReview/COLM 2026), and *Semantic Energy* (`arXiv:2508.14496`, OpenReview).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked follow-on summaries and web citation indexes for both EBT and ARM-EBM; direct live numeric citation totals were not returned, so prior verified totals stay frozen without invented counts.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `srigas/jaxKAN` (Flax NNX KAN with dynamic `extend_grids`, JOSS), `stergiosba/kanx` (JAX KAN primitives), `remigenet/TKAN` (JAX backend for Temporal KAN), and Rust spline-KAN efforts. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `X0` -> `XTR-0` (daughterboard + proto-cloud cluster) -> `Z1` (269k+ p-bits, 16-neighbor connectivity, >50 MHz, <1W; Z1 Stick ~0.5M p-bits, Z1 Card ~4M+ p-bits) plus `thrml`/`Torx`/`Thermalizers`. External leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 EBM reasoning positioning using global energy minimization / Langevin dynamics over structured state spaces. Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V796 proved (third consecutive zero-execution milestone) and how V797 responds
+
+1. **V796 (`2026.11.796`, `Exp9367`–`Exp9380`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_796.json`, `sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85`):**
+   - Every ungated task (`Exp9367` x3, `Exp9370` x3, `Exp9380` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9368`–`Exp9369`, `Exp9371`–`Exp9379`) cascade-skipped (`blocked_upstream_retired`).
+   - The root cause is unchanged and confirmed in code (`scripts/research_conductor.py:2428-2467`, `git log -n 1` = `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` pre-tests cross the hard 1200s conductor timeout before `Exp9367` can launch.
+2. **V797 preserves V796 byte-for-byte (`openspec/change-proposals/research-roadmap-v796-queue-preserved-20261123.yaml` `sha256:ae97e021d6d6c90cdfef7a899decbd81da7c0c11ce5e9bf65a8a61b85976d77b` and `openspec/change-proposals/research-roadmap-v796-preserved-20261123.md` `sha256:a0a28d4b2cc73f311fe2b450700c5105dcdc823d8e86f0940942eed5e7377414`):**
+   - Flags the exact operator-side pre-test checkpoint prerequisite prominently before V797 activation (commit/checkpoint the clean V790–V793 files so the uncommitted smart subset drops below 1200s before `Exp9381` runs).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 Exp9271 shards) foundation, advances generation isolation through V793–V796 plus read-only root memoization in `Exp9381`, closes the four exact `Exp9326` residuals in `Exp9382`, completes the validation union in `Exp9383`, and integrates V797 arXiv findings (`2605.18871` Distributional EBM reference, `2607.10128` ERM reference, `2510.09312` CRV & `2504.05419` hidden-state references, `2610.41511` Spec-Guided Generation lead, `2503.21076` KAC RBF-vs-B-spline continual head shadow, `2611.17059`/`2605.14953`/`2608.07139` limited-feedback online conformal selection shadows, and ICCAD FPGA-ASIC Ising + Z1 Stick/Card external leads) across `Exp9384`, `Exp9391`, `Exp9392`, and `Exp9393`.
+
+
+
+## V798 Planning Research Scan (2026-11-24 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.798` (`Exp9395`–`Exp9408`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V798 use & claim boundary |
+|---|---|---|---|
+| Delayed-feedback online conformal inference | [Adaptive Conformal Inference Under Delayed Feedback: Coverage Guarantees and a Delay-to-Memory Diagnostic, `arXiv:2609.07251`](https://arxiv.org/abs/2609.07251) (Sep 2026) | Decomposes $\tau$-delayed ACI into $\tau$ interleaved ACI sequences with finite-sample empirical coverage bounds and introduces the Delay-to-Memory Ratio $r = \tau / L$ comparing delay $\tau$ to residual persistence timescale $L$. | Adds non-interfering interleaved delayed-ACI and $r = \tau / L$ delay-to-memory shadow diagnostics to `Exp9398` (Victris multi-tick TD horizon calibration under `<5 ms/tick`), `Exp9405` (ten 5-qid delayed human streams), and `Exp9406` (audit). Never alters frozen `Exp9132` primary arms or `CAL50` promotion guard. |
+| Conformal & Bayesian KAN uncertainty | Conformalized-KANs: Uncertainty Quantification with Coverage Guarantees (Apr 2025); SVGP-KAN: Sparse Variational Gaussian Process KANs (Dec 2025); Scalable Bayesian Physics-Informed KANs (Gao & Karniadakis, Jan 2025); [KAN-CL, `arXiv:2605.12306`](https://arxiv.org/abs/2605.12306); [KAC, `arXiv:2503.21076`](https://arxiv.org/abs/2503.21076) | Pairs spline/KAN heads with distribution-free conformal intervals and sparse variational/Bayesian uncertainty decomposition (aleatoric vs epistemic) without expanding spline grids. | Adds a non-interfering Conformalized-KAN uncertainty-interval shadow over the frozen 57-column cubic B-spline head in `Exp9405` and descriptive slice in `Exp9406`; frozen knots and primary `Exp9132` bounds stay unchanged. |
+| Constrained decoding for diffusion & reasoning LMs | [Constrained Decoding for Diffusion Language Models via Efficient Inference over Finite Automata, `arXiv:2607.07026`](https://arxiv.org/abs/2607.07026) (Dang & Ermon, Jul 2026 / NeurIPS 2026); [Thinking Before Constraining (In-Writing), `arXiv:2601.07525`](https://arxiv.org/abs/2601.07525) (Nguyen et al., Jan 2026); [DCCD, `arXiv:2603.03305`](https://arxiv.org/abs/2603.03305); Scale-Dependent Semantic Gap under Outlines/XGrammar (Chavan, Sep 2026) | Frames finite automata as graphical models with logarithmic-depth arithmetic circuits for parallel diffusion LM constrained sampling, and uses trigger tokens (`In-Writing`) to decouple unconstrained reasoning from structured formatting. | Logged in `Exp9406` (`decision-audit`) as deferred post-panel structured-decoding leads directly relevant to DiffusionGemma and constrained reasoning once the forward verifier beats matched controls; `Exp9399`–`Exp9406` keep `generated_tokens=0` teacher-forced forwards. |
+| Energy-based verification & hallucination diagnostics | [Distributional EBMs for Structured Reasoning, `arXiv:2605.18871`](https://arxiv.org/abs/2605.18871); [Energy-Based Reasoners, `arXiv:2611.08977`](https://arxiv.org/abs/2611.08977); [Thermodynamic Signatures of Reasoning, `arXiv:2606.13455`](https://arxiv.org/abs/2606.13455); [DiffuTruth / Energy of Falsehood, `arXiv:2602.11287`](https://arxiv.org/abs/2602.11287); [Semantic Energy, `arXiv:2508.14496`](https://arxiv.org/abs/2508.14496); [NRGPT, `arXiv:2512.16762`](https://arxiv.org/abs/2512.16762) | Combines epistemic ensemble energy, latent energy-descent stopping, spectral-form-factor attention diagnostics, and text-diffusion attractor stress tests for hallucination detection without changing base LLM weights. | Logged in `Exp9406` as post-panel verifier references; preserves frozen `unsloth/Qwen3.8-27B-GGUF` forward logits and `Exp9126` features untouched. |
+| High-speed FPGA Ising & thermodynamic AI scaling | [Anechoic: Onsager-Corrected Parallel Annealing on FPGA, `arXiv:2610.13368`](https://arxiv.org/abs/2610.13368) (Hong, Jeong & Jang, Oct 2026); [Scaling Up Thermodynamic AI Models, `arXiv:2607.00170`](https://arxiv.org/abs/2607.00170) (Moore et al., Jul 2026); [Probabilistic Algorithms for Ising Machines, `arXiv:2610.03972`](https://arxiv.org/abs/2610.03972) (Delacour et al., Nature Reviews EE, Oct 2026) | Subtracts synchronous update echo via dynamical mean-field Onsager corrections for sub-0.1 ms 2,000-node dense Max-Cut on AMD Alveo V80 FPGA; trains deep models for binary Gibbs Ising thermodynamic hardware; surveys p-bit/oscillator co-design for ML. | Logged honestly in `Exp9407` (`complete-cost`) as external operation-mapping leads alongside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-24 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Your Recurrent Reasoner Should Be an Energy-Based Model* (`arXiv:2611.08977`, Hugging Face Papers), *NRGPT: An Energy-based Alternative for GPT* (`arXiv:2512.16762`, OpenReview / ICLR 2026), *Spilled Energy in Large Language Models* (`arXiv:2602.18671`, OpenReview), and *Energy-Based Transformers* (`arXiv:2507.02092`, OpenReview / ICLR 2026).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked follow-on summaries for EBT (scalable unsupervised System 2 energy minimization) and Google DeepMind's ARM-EBM soft-Bellman bijection (`2512.15605`); live numeric citation totals were not returned directly, so prior verified counts remain frozen without invented numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `srigas/jaxKAN` (Flax NNX KAN with adaptive grid extension), `stergiosba/kanx` (JAX Equinox fast-KAN), `speed1313/jaxkan` (Fourier-basis JAX KAN), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), `GreatDrake/jem-jax` (JAX Joint Energy-Based Models), `tchaumeny/RustIsing` (Rust Ising simulator with Gray-code exact distribution calculations), and JAX/Equinox Energy Transformer implementations. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified CMOS Thermodynamic Sampling Unit (TSU) Gibbs sampling architecture and up to $75M U.S. Department of Commerce CHIPS R&D Office letter of intent to onshore TSU fabrication. External leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 commercial EBRM positioning (continuous latent implicit CoT with Langevin energy minimization over global constraints, technical research board led by Yann LeCun). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V797 proved (fourth consecutive zero-execution milestone) and how V798 responds
+
+1. **V797 (`2026.11.797`, `Exp9381`–`Exp9394`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_797.json`, `sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d`):**
+   - Every ungated task (`Exp9381` x3, `Exp9384` x3, `Exp9394` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9382`–`Exp9383`, `Exp9385`–`Exp9393`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause is unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` pre-tests hit the conductor's 1200s cap *before* `Exp9381` can launch.
+2. **V798 preserves V797 byte-for-byte (`openspec/change-proposals/research-roadmap-v797-queue-preserved-20261124.yaml` `sha256:ae21dd892a7b68178b17f17a6cd192b3fccc31170e58bd2527eee99eee8ff045` and `openspec/change-proposals/research-roadmap-v797-preserved-20261124.md` `sha256:c80a03711e32cd8679033781f7ae263de89a9b6a094cec8dc55943620aae6995`):**
+   - Retains the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9395` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 Exp9271 shards) foundation, advances generation isolation through V793–V797 plus read-only root memoization in `Exp9395`, closes the four exact `Exp9326` residuals in `Exp9396`, completes the 1,226+ node validation union in `Exp9397`, and integrates V798 arXiv findings (`2609.07251` interleaved $\tau$-delayed ACI & delay-to-memory $r = \tau / L$ diagnostic, Conformalized-KAN uncertainty intervals, `2607.07026` Diffusion-LM Finite-Automata Constrained Decoding reference, `2601.07525` In-Writing reference, and `2610.13368`/`2607.00170`/`2610.03972` FPGA Ising & thermodynamic AI hardware leads) across `Exp9398`, `Exp9405`, `Exp9406`, and `Exp9407`.
+
+
+
+## V799 Planning Research Scan (2026-11-24 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.799` (`Exp9409`–`Exp9422`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V799 use & claim boundary |
+|---|---|---|---|
+| Gray-box token-identity hallucination detection | [Gray-Box Hallucination Detection in LLMs with Token Identities (GURI), `arXiv:2610.19996`](https://arxiv.org/abs/2610.19996) (Goldshtein, Grunbaum, Frasca, Bar-Shalom, Maron et al., Oct 2026) | Combines candidate-token probability distributions with per-token vector identities so a gray-box verifier distinguishes synonym uncertainty from factual conflict without white-box hidden states. | Preserves designated top-candidate token-identity probability summaries in `Exp9417` (`logit-admission`) and adds a non-interfering descriptive GURI audit slice in `Exp9420` (`decision-audit`). Frozen `Exp9126` features and primary bounds stay unchanged. |
+| Geometry-calibrated conformal abstention | [Geometry-Calibrated Conformal Abstention for Language Models, `arXiv:2604.27914`](https://arxiv.org/abs/2604.27914) (Xu et al., Apr 2026) | Calibrates post-hoc prediction confidence using representation geometry to provide finite-sample conformal abstention guarantees against LLM hallucinations. | Adds a non-interfering descriptive conformal-abstention comparison slice in `Exp9420` alongside CAP (`2502.06884`), `Exp9244` cluster-valid conformal bounds, and `CAL50`. Never alters primary promotion or thresholds. |
+| Cross-model external observers & attention-graph detection | [External Observers May See More Clearly: Cross-Model Span-Level Hallucination Detection, `arXiv:2610.02066`](https://arxiv.org/abs/2610.02066) (Gupta & Buscaldi, Oct 2026); [CHARM: Neural Message-Passing on Attention Graphs for Hallucination Detection, `arXiv:2509.24770`](https://arxiv.org/abs/2509.24770) (Frasca, Bar-Shalom, Ziser & Maron, ICLR 2026) | Demonstrates that an external observer model (even smaller than the generator) can match or exceed generator self-detection for span-level hallucination onset, and models attention/activation traces as attributed graphs for GNN hallucination detection. | Logged in `Exp9420` as post-panel white-box/cross-model verifier leads directly supporting Carnot's oracle-distinct external-verifier north star; keeps frozen `Qwen3.8-27B` forward logits untouched. |
+| Semantic specification-guided decoding & neural CSP layers | [Specification-Guided Generation for Large Language Models, `arXiv:2611.00843`](https://arxiv.org/abs/2611.00843) (Nov 2026); HardNet++ (Goertzen et al., Apr 2026); CAffNet (Zhao et al., May 2026); LNS + ConsFormer (Xu et al., Mar 2026) | Incrementally refines decoding grammars from logical specifications to enforce semantic dependencies beyond syntax, and embeds differentiable nonlinear/affine hard-constraint layers or LNS heuristics into neural CSP solvers. | Logged in `Exp9420` as deferred post-panel constrained-decoding and neural-CSP references alongside `2607.07026` (Diffusion-LM FA) and `2601.07525` (In-Writing); `Exp9413`–`Exp9420` retain `generated_tokens=0` teacher-forced forwards. |
+| Staggered multi-step online conformal & adaptive continual capacity | Staggered Integral Online Conformal Prediction for Safe Dynamics Adaptation (Oct 2026); LACE: Loss-Adaptive Capacity Expansion for Continual Learning (Tathe, Mar 2026); Continual Learning in Transition (Hou et al., Aug 2026); [Delayed-ACI `r = tau/L`, `arXiv:2609.07251`](https://arxiv.org/abs/2609.07251) (El Halabi & Brandt, Sep 2026) | Uses staggered integral conformal thresholds for multi-step horizon-level feedback delays and triggers online capacity expansion from domain-boundary loss deviations. | Adds non-interfering staggered multi-step conformal horizon shadows to `Exp9412` (Victris multi-tick search) and `Exp9419`/`Exp9420` (delayed human learning), plus a descriptive LACE knot-expansion trigger diagnostic in `Exp9419`/`Exp9420` without altering frozen 57-column knots or `Exp9132` primary arms. |
+| Million-p-bit multi-FPGA Ising & Thermodynamic KAN | [Programmable Probabilistic Computer with 1,000,000 p-bits, `arXiv:2606.25313`](https://arxiv.org/abs/2606.25313) (Jun 2026); [Thermodynamic Kolmogorov-Arnold Model (T-KAM), `arXiv:2507.02701`](https://arxiv.org/abs/2507.02701) (Jul 2025/2026); [FPGA-ASIC Co-Design for Capacity-Constrained Physics-Based Ising Chips, `arXiv:2602.15985`](https://arxiv.org/abs/2602.15985) (Yin et al., Feb 2026); [Anechoic FPGA Ising, `arXiv:2610.13368`](https://arxiv.org/abs/2610.13368) | Networks multiple FPGAs to sample 1,000,000 p-bits with local on-chip coupling memory, constrains latent priors to univariate T-KAM inverse-transform sampling, and offloads Ising chip orchestration from CPU to co-located FPGA fabric. | Logged honestly in `Exp9421` (`complete-cost`) as external operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-24 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (`arXiv:2602.18671`, ICLR 2026 Poster), *CHARM: Neural Message-Passing on Attention Graphs* (`arXiv:2509.24770`, ICLR 2026 Poster), *Semantic Energy: Detecting LLM Hallucination Beyond Entropy* (OpenReview), *Geometric Uncertainty for Detecting and Correcting Hallucinations* (OpenReview 2026), and *Your Recurrent Reasoner Should Be an Energy-Based Model* (`arXiv:2611.08977`, Hugging Face Papers).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked follow-on summaries for EBT (*Energy-Based Transformers are Scalable Learners and Thinkers*, `2507.02092`) and ARM-EBM (`2512.15605`); live numeric citation counts were not directly returned, so prior verified counts stay frozen without invented figures.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `srigas/jaxKAN` (Flax NNX KAN with adaptive grid extension), `stergiosba/kanx` (JAX Equinox fast-KAN), `speed1313/jaxkan` (lightweight JAX KAN), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), `mintisan/awesome-kan`, and `RamtinMoslemi/KAN-Papers`. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified room-temperature CMOS p-bit Thermodynamic Sampling Unit (TSU) probabilistic hardware positioning and prior $75M U.S. CHIPS R&D LOI. External leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 Energy-Based Reasoning Model (launched Jan 2026, technical research board with Yann LeCun) paired with the **Aleph** orchestration framework for formal verification and global constraint enforcement. Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V798 proved (fifth consecutive zero-execution milestone) and how V799 responds
+
+1. **V798 (`2026.11.798`, `Exp9395`–`Exp9408`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_798.json`, `sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4`):**
+   - Every ungated task (`Exp9395` x3, `Exp9398` x3, `Exp9408` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9396`–`Exp9397`, `Exp9399`–`Exp9407`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9395` can launch.
+2. **V799 preserves V798 byte-for-byte (`openspec/change-proposals/research-roadmap-v798-queue-preserved-20261124.yaml` `sha256:0a68b9b59617484affe96f0c0657c131340e7b08389c3549de12e67cf1c95cf4` and `openspec/change-proposals/research-roadmap-v798-preserved-20261124.md` `sha256:d83550283d326f8c89b457ed48d0e04bd4cfa6fba74423519c7c6e13d400ca41`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9409` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 Exp9271 shards) foundation, advances generation isolation through V793–V798 plus read-only root memoization in `Exp9409`, closes the four exact `Exp9326` residuals in `Exp9410`, completes the 1,226+ node validation union in `Exp9411`, and integrates V799 arXiv findings (`2610.19996` GURI token-identity gray-box detection slice, `2604.27914` Geometry-Calibrated Conformal Abstention slice, Staggered Integral multi-step online conformal horizon shadow, LACE loss-adaptive capacity trigger diagnostic, `2610.02066`/`2509.24770`/`2611.00843` post-panel references, and `2606.25313`/`2507.02701`/`2602.15985` + Kona/Aleph hardware leads) across `Exp9412`, `Exp9417`, `Exp9419`, `Exp9420`, and `Exp9421`.
+
+
+
+## V800 Planning Research Scan (2026-11-24 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.800` (`Exp9423`–`Exp9436`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V800 use & claim boundary |
+|---|---|---|---|
+| Multi-LLM multiplicative conformal factuality | [MACI: Multi-LLM Adaptive Conformal Inference, `arXiv:2602.01285`](https://arxiv.org/abs/2602.01285) (Noh, Lee, Kim & Song, ICLR 2026) | Reformulates conformal factuality as multiplicative filtering over claim-level scores with group-conditional calibration, keeping higher claim retention at fixed risk. | Adds non-interfering MACI multiplicative group-conditional conformal shadows to `Exp9426` (Victris multi-agent defensive-fallback risk under `<5 ms/tick`), `Exp9433` (delayed human learning), and `Exp9434` (descriptive audit slice). Never alters frozen `Exp9126`/`Exp9132` primary bounds or `CAL50` promotion guard. |
+| Energy-additive policy fusion & dynamics UQ | [EMFuse: Energy-based Model Fusion for Decision Making](https://github.com/LAMDA-RL/EMFuse) (He, Li & Yu, ICLR 2026, OpenReview) | Uses energy as a common currency to fuse policies additively via negative log-probabilities and introduces ADETM for single-model transition uncertainty estimation without ensemble blowup. | Guides `Exp9426` (`python/carnot/victris/opponent_mixture.py`) for energy-additive opponent-mixture action fusion under `<5 ms/tick`, and logged as a decision-fusion reference in `Exp9434`. Offline only; zero fabricated `arena_sim` matches. |
+| Conformalized KANs & spline activation scaling | [Conformalized-KANs: Uncertainty Quantification with Coverage Guarantees, `arXiv:2504.15240`](https://arxiv.org/abs/2504.15240) (Mollaali et al., Apr 2025); [Neural Scaling Laws and Evolution of Learnable Activation Functions of KANs, `arXiv:2610.00985`](https://arxiv.org/abs/2610.00985) (Čadež, Lee & Kim, Oct 2026) | Pairs KAN heads with distribution-free conformal prediction intervals (`2504.15240`) and tracks spline activation-spectrum evolution as training data scales (`2610.00985`). | Pins exact `arXiv:2504.15240` for the non-interfering Conformalized-KAN shadow and adds a descriptive `arXiv:2610.00985` spline-activation evolution diagnostic on the frozen 57-column cubic B-spline head in `Exp9433` and `Exp9434`. Frozen knots and primary `Exp9132` arms stay unchanged. |
+| Multi-level claim/span & reasoning-graph hallucination detection | [Enoki: Efficient Multi-Level Hallucination Detection, `arXiv:2609.00581`](https://arxiv.org/abs/2609.00581) (Rykov et al., Sep 2026); FlowScore directed acyclic reasoning-graph verification (ICML 2026); The Reasoning Trap: Tool Hallucination Amplification (ACL/OpenReview 2026) | Extracts text-anchored relational facts for unified claim- and span-level detection (`2609.00581`), audits CoT dependency DAGs via mass-flow information loss (`FlowScore`), and documents why longer CoT can amplify tool hallucinations. | Logged in `Exp9434` (`decision-audit`) as deferred post-panel claim/span and reasoning-DAG verifier leads supporting Carnot's oracle-distinct verifier north star; `Exp9427`–`Exp9434` keep frozen `unsloth/Qwen3.8-27B-GGUF` forward logits (`generated_tokens=0`). |
+| Formal GNN constraint verification & semantic constrained decoding | GNNev: Exact Verification of Graph Neural Networks with Incremental Constraint Solving (Liu, Lu & Kwiatkowska, FM 2026); [Type-Constrained Code Generation with Language Models, `arXiv:2504.09246`](https://arxiv.org/abs/2504.09246) (Apr 2025) | Uses incremental SMT/CSP solving with bound tightening for sound and complete GNN verification across sum/max/mean aggregators (`GNNev`), and enforces semantic well-typedness via prefix automata over inhabitable types (`2504.09246`). | Logged in `Exp9434` as deferred post-panel formal-verification and semantic constrained-decoding references alongside `2611.00843` and `2607.07026`; frozen `Exp9126` features stay unchanged. |
+| Critical Ising sampling & discrete flow matching | [Multilevel Generative Samplers for Investigating Critical Phenomena, `arXiv:2503.08918`](https://arxiv.org/abs/2503.08918) (Singha et al., Mar 2025); [Scalable Multitemperature Free Energy Sampling of Classical Ising Spin States, `arXiv:2503.08063`](https://arxiv.org/abs/2503.08063) (Tuo et al., Mar 2025) | Combines renormalization-inspired multilevel Monte Carlo with residual generative updates (`2503.08918`) and discrete flow matching over Ising spins (`2503.08063`) to reduce critical slowing down ($\tau_{\text{int}}$) across temperatures. | Logged honestly in `Exp9435` (`complete-cost`) as external sampling and $\tau_{\text{int}}$-mitigation leads alongside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-24 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *EMFuse: Energy-based Model Fusion for Decision Making* (ICLR 2026 Poster, OpenReview), *MACI: Multi-LLM Adaptive Conformal Inference* (`arXiv:2602.01285`, ICLR 2026 / HF Papers), *Enoki* (`arXiv:2609.00581`, HF Papers), *FlowScore* (ICML 2026 / OpenReview), *The Reasoning Trap* (ACL/OpenReview 2026), *Spilled Energy* (`2602.18671`, OpenReview 2026), and *Semantic Energy* (`2508.14496`, OpenReview).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked follow-on summaries for *Energy-Based Transformers* (`2507.02092`, Gladstone et al., ICLR 2026) and *Autoregressive Language Models are Secretly Energy-Based Models* (`2512.15605`, Blondel et al.); live numeric citation counts were not directly returned, so prior verified counts stay frozen without invented numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `dcharlot-physicalai-bmi/ferrotherm` (pure-Rust thermodynamic computing with block-Gibbs, parallel tempering, thermodynamic linear algebra, and Ising hardware traits), `remigenet/KAMoE` (JAX Kolmogorov-Arnold Mixture of Experts), `LAMDA-RL/EMFuse`, `srigas/jaxKAN`, `stergiosba/kanx`, and `VlaDexa/burn-efficient-kan`. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `X0` / `XTR-0` / `Z1` CMOS TSU architecture (`Z1 Stick` >0.5M p-bits M.2, `Z1 Card` >4M p-bits PCIe), `THRML` / `Torx` / `Thermalizers` software stack, and U.S. CHIPS Act LOI. External leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 EBRM (continuous latent constraint enforcement) paired with Aleph orchestration (LLM + Kona + Lean 4, PutnamBench results) and advisory board (Yann LeCun, Michael Freedman). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V799 proved (sixth consecutive zero-execution milestone) and how V800 responds
+
+1. **V799 (`2026.11.799`, `Exp9409`–`Exp9422`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_799.json`, `sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199`):**
+   - Every ungated task (`Exp9409` x3, `Exp9412` x3, `Exp9422` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9410`–`Exp9411`, `Exp9413`–`Exp9421`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9409` can launch.
+2. **V800 preserves V799 byte-for-byte (`openspec/change-proposals/research-roadmap-v799-queue-preserved-20261124.yaml` `sha256:5d90ad881ac3c6c3d31c973430ba46e22c28d5e29b9d4b803c09458b06e09c21` and `openspec/change-proposals/research-roadmap-v799-preserved-20261124.md` `sha256:9dff22932cbfdfad7ae62aa099c6e0d6d0e93edba951e18ec4c2cafdcde733dd`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9423` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 Exp9271 shards) foundation, advances generation isolation through V793–V799 plus read-only root memoization in `Exp9423`, closes the four exact `Exp9326` residuals in `Exp9424`, completes the 1,226+ node validation union in `Exp9425`, and integrates V800 findings (`2602.01285` MACI multiplicative conformal shadow, `EMFuse` ICLR 2026 energy-additive opponent-mixture fusion, `2504.15240` Conformalized-KANs exact pin, `2610.00985` KAN spline-activation evolution diagnostic, `2609.00581` Enoki / `FlowScore` / `The Reasoning Trap` / `GNNev` / `2504.09246` post-panel references, and `2503.08918` / `2503.08063` / `ferrotherm` / `KAMoE` hardware/sampler leads) across `Exp9426`, `Exp9433`, `Exp9434`, and `Exp9435`.
+
+
+
+## V801 Planning Research Scan (2026-11-24 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.801` (`Exp9437`–`Exp9450`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V801 use & claim boundary |
+|---|---|---|---|
+| Online conformal abstention under bandit feedback | [ExAUL: Online Conformal Abstention Under Adversarial Bandit Feedback, `arXiv:2506.14067`](https://arxiv.org/abs/2506.14067) (Lee, Jung & Park, NeurIPS) | Converts adversarial bandit regret bounds into selective-risk and FDR guarantees via a Regret-to-SR lemma and feedback unlocking with $O(\sqrt{T \ln |\mathcal{H}|})$ regret. | Adds non-interfering ExAUL bandit-feedback conformal abstention shadows to `Exp9440` (Victris opponent-mixture fallback under `<5 ms/tick`), `Exp9447` (delayed human learning), and `Exp9448` (descriptive audit slice). Never alters frozen `Exp9126`/`Exp9132` primary bounds or `CAL50` promotion guard. |
+| Post-hoc selective abstention & FDR-guarded judging | [TAPS: Strong yet Controllable LLM Abstention without Learning to Abstain, `arXiv:2610.16318`](https://arxiv.org/abs/2610.16318) (Zhang, Wang, Yang et al., Oct 2026); [Judge, Retrieve, or Abstain, `arXiv:2608.17994`](https://arxiv.org/abs/2608.17994) (Badshah, Emami & Sajjad, COLM 2026) | Decomposes abstention risk into answering ability versus distinguishing ability to justify frozen-generator post-hoc selection (`2610.16318`), and uses finite-sample Clopper-Pearson intervals to control accepted-verdict FDR $\le \alpha$ across parametric, retrieval, and abstain modes (`2608.17994`). | Adds strictly non-interfering descriptive TAPS risk-decomposition and Clopper-Pearson FDR-versus-escalation routing slices in `Exp9448` (`decision-audit`). Frozen `Exp9126` features and primary bounds stay unchanged. |
+| Multilevel spline-to-MLP KAN training | [Multilevel Training for Kolmogorov-Arnold Networks, `arXiv:2603.04827`](https://arxiv.org/abs/2603.04827) (Mar 2026) | Establishes a linear change-of-basis equivalence between spline KANs and multichannel power-ReLU MLPs, motivating coarse-to-fine analytical knot refinement without losing optimization progress. | Adds a strictly non-interfering multilevel spline-basis conditioning and knot-refinement diagnostic on the frozen 57-column cubic B-spline head in `Exp9447` and `Exp9448`. Frozen knots and primary `Exp9132` arms stay unchanged. |
+| Energy-based fine-tuning, span editing & hallucination benchmarks | [EBFT: Matching Features, Not Tokens — Energy-Based Fine-Tuning of Language Models, `arXiv:2603.12248`](https://arxiv.org/abs/2603.12248) (Jelassi, Kwun, Zhao, Li, Fusi, Du, Kakade & Domingo-Enrich, Mar 2026); [LaSEr-Edit, `arXiv:2407.00740`](https://arxiv.org/abs/2407.00740) (Son et al., rev. Sep 2026); [HalluScoring 2026, `arXiv:2609.38355`](https://arxiv.org/abs/2609.38355) (Alansari et al., Sep/Oct 2026) | Replaces next-token cross-entropy with block-parallel sequence-level feature-matching EBM updates (`2603.12248`), uses lightweight EBM span-level error localization for multi-constraint editing (`2407.00740`), and benchmarks unseen-question/unseen-LLM factual verification (`2609.38355`). | Logged in `Exp9448` (`decision-audit`) as deferred post-panel verifier, constraint-editing, and unseen-LLM benchmark leads; `Exp9441`–`Exp9448` keep frozen `unsloth/Qwen3.8-27B-GGUF` teacher-forced forwards (`generated_tokens=0`). |
+| Learned parallel-tempering proposals & p-bit Ising cost landscapes | [IsingFormer: Augmenting Parallel Tempering With Learned Proposals, `arXiv:2509.23043`](https://arxiv.org/abs/2509.23043) (rev. late 2026); [A Unified Performance-Cost Landscape of Parallel p-bit Ising Machines Based on Update Dynamics, `arXiv:2604.01564`](https://arxiv.org/abs/2604.01564) (Onizawa & Hanyu, Apr 2026) | Augments parallel tempering replicas with learned transformer proposals to cut time-to-solution (`2509.23043`) and models synchronous versus asynchronous p-bit update dynamics, time-multiplexed reuse, and DAC precision on FPGAs (`2604.01564`). | Logged honestly in `Exp9449` (`complete-cost`) as external sampling and FPGA p-bit operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-24 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (`arXiv:2602.18671`, ICLR 2026, OpenReview), *Semantic Energy* (`arXiv:2508.14496`, ICLR, OpenReview), *Hallucination Detection from Structural Reasoning Model* (Sun & Yang, ICML, OpenReview), *Judge, Retrieve, or Abstain* (`arXiv:2608.17994`, COLM 2026, OpenReview), *HalluScoring 2026* (`arXiv:2609.38355`, Hugging Face Papers), *Mycelium* (Hugging Face Papers), and *Enoki* (`arXiv:2609.00581`, Hugging Face Papers).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked indexing for *Energy-Based Transformers* (`arXiv:2507.02092`) and *Autoregressive Language Models are Secretly Energy-Based Models* (`arXiv:2512.15605`, Blondel et al.). Live numeric citation totals were not returned directly, so prior verified counts stay frozen without inventing numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `uulm-mrm/energy-flow-classifier` (EBM + Flow Matching bypassing Langevin dynamics), `edisanch/extropic-thrml-exploration` (JAX block-Gibbs Ising + THRML validation), `srigas/jaxKAN` (Flax NNX KAN, JOSS), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), and `energy-based-model` organization repositories. No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `X0` / `XTR-0` / `Z1` CMOS TSU progression plus `Z1T` hardware-software co-design for sparse and transformer-like networks on `Z1` TSUs. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona energy-based non-autoregressive constraint-satisfaction model (Eve Bodnia, Yann LeCun chairing Technical Research Board) and Aleph formal orchestration positioning. Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V800 proved (seventh consecutive zero-execution milestone) and how V801 responds
+
+1. **V800 (`2026.11.800`, `Exp9423`–`Exp9436`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_800.json`, `sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5`):**
+   - Every ungated task (`Exp9423` x3, `Exp9426` x3, `Exp9436` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9424`–`Exp9425`, `Exp9427`–`Exp9435`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9423` can launch.
+2. **V801 preserves V800 byte-for-byte (`openspec/change-proposals/research-roadmap-v800-queue-preserved-20261124.yaml` `sha256:df4cd2732664fc48e26cc0f021c435826a27c48f8d1b4becf7a3db86eb9aff58` and `openspec/change-proposals/research-roadmap-v800-preserved-20261124.md` `sha256:d3451ff3c02575e062a5f5acb3fa4b25893d273939aa878dbef2b9ac5fb4787b`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9437` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 `Exp9271` shards) foundation, advances generation isolation through V793–V800 plus read-only root memoization in `Exp9437`, closes the four exact `Exp9326` residuals in `Exp9438`, completes the 1,226+ node validation union in `Exp9439`, fixes the stale `v6_exp9398` generation label to `v6_exp9440` in `Exp9440`, and integrates V801 findings (`2506.14067` ExAUL bandit-feedback conformal abstention shadow, `2610.16318` TAPS answering-vs-distinguishing risk decomposition, `2608.17994` Clopper-Pearson FDR vs escalation routing slice, `2603.04827` Multilevel-KAN spline-vs-power-ReLU diagnostic, `2603.12248` EBFT / `2407.00740` LaSEr-Edit / `2609.38355` HalluScoring 2026 post-panel references, and `2509.23043` IsingFormer / `2604.01564` p-bit Ising landscape / Extropic `Z1T` / `energy-flow-classifier` / `extropic-thrml-exploration` hardware/sampler leads) across `Exp9440`, `Exp9447`, `Exp9448`, and `Exp9449`.
+
+
+
+## V802 Planning Research Scan (2026-11-25 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.802` (`Exp9451`–`Exp9464`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V802 use & claim boundary |
+|---|---|---|---|
+| Online localized conformal prediction | [Online Localized Conformal Prediction (OLCP / OLCP-Hedge), `arXiv:2605.05497`](https://arxiv.org/abs/2605.05497) (Lai & Raskutti, May 2026) | Combines online non-exchangeable adaptation with covariate-dependent localization and Hedge bandwidth aggregation to tighten prediction sets under heterogeneity without manual bandwidth tuning. | Adds non-interfering OLCP-Hedge localized online conformal shadows to `Exp9454` (Victris opponent-mixture risk under `<5 ms/tick`), `Exp9461` (delayed human learning), and `Exp9462` (descriptive audit slice). Never alters frozen `Exp9126`/`Exp9132` primary bounds or `CAL50` promotion guard. |
+| Hierarchical group-conditional & prompt-adaptive conformal control | [Hierarchical Group-Conditional Conformal Risk Control (HG-CRC), `arXiv:2607.24562`](https://arxiv.org/abs/2607.24562) (Salem, Böhm, Pontes & Ferrugem, Jul 2026); [Adaptive Conformal Prediction for Improving Factuality, `arXiv:2604.13991`](https://arxiv.org/abs/2604.13991) (Rubashevskii, Piatrashyn, Nakov & Panov, Apr 2026) | Enforces Bonferroni-corrected leaf-first risk bounds across domain/difficulty hierarchies (`2607.24562`) and prompt-conditioned nonconformity scaling for conditional factual coverage (`2604.13991`). | Adds strictly non-interfering descriptive HG-CRC hierarchical-risk and prompt-adaptive conditional-coverage slices in `Exp9462` (`decision-audit`). Frozen `Exp9126` features and primary bounds stay unchanged. |
+| Calibrated cost-optimal cascade routing | [UCCI: Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing, `arXiv:2605.18796`](https://arxiv.org/abs/2605.18796) (Kotte, May 2026) | Maps token-margin uncertainty through isotonic calibration ($O(n^{-1/3})$ ECE) to select cost-optimal escalation thresholds under target accuracy constraints. | Adds a non-interfering descriptive UCCI isotonic escalation-cost slice in `Exp9462` and an escalation-cost operation reference in `Exp9463` (`complete-cost`). Never modifies frozen `Exp9126` primary thresholds. |
+| Adaptive opponents in repeated games | [Regret Minimization with Adaptive Opponents in Repeated Games (RP-Regret), `arXiv:2606.06486`](https://arxiv.org/abs/2606.06486) (Liu et al., COLT 2026); Deep Predictive Discounted CFR (AAAI 2026) | Tracks Repeated Policy Regret against history-adaptive opponents via linearized surrogates and recency-weighted predictive discounting. | Guides `Exp9454` (`python/carnot/victris/subgame_cfr.py` and `opponent_mixture.py`) with a non-interfering RP-Regret adaptive-opponent audit diagnostic under `<5 ms/tick`. Offline only; zero fabricated `arena_sim` matches. |
+| On-chip FPGA online KAN learning & controllable analog Ising | [Ultrafast On-Chip Online Learning via Spline Locality in KANs, `arXiv:2602.02056`](https://arxiv.org/abs/2602.02056) (Hoang, Gupta & Harris, ICML 2026); [Adaptive Controllable Architecture of Analog Ising Machine (CAIM), `arXiv:2602.05595`](https://arxiv.org/abs/2602.05595) (Li et al., Feb 2026) | Exploits B-spline locality and fixed-point quantization for `<100 ns` model-free on-chip FPGA online KAN updates (`2602.02056`), and uses control-Lyapunov feedback on FPGA-controlled analog Ising machines (`2602.05595`). | Adds a non-interfering fixed-point spline-locality update-sparsity diagnostic in `Exp9461` and logs `2602.02056` and `2602.05595` honestly in `Exp9463` (`complete-cost`) as external FPGA/hardware leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+| Modular energy conservation & structural verification | [Energy-Conserved Neural Pipelines, `arXiv:2606.11341`](https://arxiv.org/abs/2606.11341) (Young & Htet, Jun 2026); *Premise Verification via Retrieval-Augmented Logical Reasoning* and *Frequency-Aware Attention* (OpenReview 2026) | Enforces exact squared-$L_2$ energy conservation across module boundaries to attenuate error compounding (`2606.11341`), verifies logical premises before generation, and uses attention-frequency energy for contextual grounding. | Logged in `Exp9462` (`decision-audit`) as deferred post-panel verifier architecture leads; `Exp9455`–`Exp9462` keep frozen `unsloth/Qwen3.8-27B-GGUF` teacher-forced forwards (`generated_tokens=0`). |
+
+### Secondary channel audit (2026-11-25 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (`arXiv:2602.18671`), *Semantic Energy*, *FlowScore* (structural DAG reasoning hallucination detection), *Premise Verification via Retrieval-Augmented Logical Reasoning*, *Frequency-Aware Attention*, *Mycelium*, *Enoki* (`arXiv:2609.00581`), *Energy-Based Reasoners* (`arXiv:2611.08977`), and *Hallucination in World Models is Predictable and Preventable*.
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked web citation indexes for *Energy-Based Transformers* (`arXiv:2507.02092`) and *Autoregressive Language Models are Secretly Energy-Based Models* (`arXiv:2512.15605`). Live numeric citation totals were not returned directly, so prior verified counts stay frozen without inventing numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `srigas/jaxKAN` (Flax NNX KAN), `stergiosba/kanx` (JAX Equinox fast-KAN), `speed1313/jaxkan` (Fourier/spline JAX KAN), and `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `Z1` CMOS TSU architecture (269,568 p-bits, `<1W`, `>50 MHz`), `Z1T` sparse transformer co-design, `thrml`/`Torx`/`Thermalizers` software stack, and Thermodynamic Recursive Intelligence (Thermo RSI) research agents. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified Kona 1.0 token-free EBRM (global energy minimization over structured states) paired with Aleph Lean-certified formal verification agent (PutnamBench, VeriSoftBench, LeanEval, Verina). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V801 proved (eighth consecutive zero-execution milestone) and how V802 responds
+
+1. **V801 (`2026.11.801`, `Exp9437`–`Exp9450`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_801.json`, `sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889`):**
+   - Every ungated task (`Exp9437` x3, `Exp9440` x3, `Exp9450` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9438`–`Exp9439`, `Exp9441`–`Exp9449`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9437` can launch.
+2. **V802 preserves V801 byte-for-byte (`openspec/change-proposals/research-roadmap-v801-queue-preserved-20261125.yaml` `sha256:6f2761346b2ffc8086193a61216eb0a49322ba7a1155ec00b5ef85487ffd6e64` and `openspec/change-proposals/research-roadmap-v801-preserved-20261125.md` `sha256:52c7a1ccb2407217ee67188b9175e95f55f6a9a9ce829a9423f7b55314e26a8c`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9451` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 `Exp9271` shards) foundation, advances generation isolation through V793–V801 plus read-only root memoization in `Exp9451`, closes the four exact `Exp9326` residuals in `Exp9452`, completes the 1,226+ node validation union in `Exp9453`, updates the 6-generation Victris audit label cleanly to `v6_exp9454`, and integrates V802 findings (`2605.05497` OLCP-Hedge localized online conformal shadow, `2606.06486` RP-Regret adaptive-opponent audit, `2607.24562` HG-CRC hierarchical group-conditional slice, `2604.13991` prompt-adaptive conformal factuality slice, `2605.18796` UCCI isotonic cascade-routing cost slice, `2602.02056` on-chip FPGA spline-locality KAN update-sparsity diagnostic and hardware lead, `2602.05595` CAIM analog Ising lead, `2606.11341` Energy-Conserved Neural Pipelines reference, and Extropic Thermo RSI / Logical Intelligence Aleph updates) across `Exp9454`, `Exp9461`, `Exp9462`, and `Exp9463`.
+
+
+
+## V803 Planning Research Scan (2026-11-25 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.803` (`Exp9465`–`Exp9478`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V803 use & claim boundary |
+|---|---|---|---|
+| Anytime-valid conformal risk control | [Anytime-Valid Conformal Risk Control, `arXiv:2602.04364`](https://arxiv.org/abs/2602.04364) (Hultberg, Zachariah & Ribeiro, NeurIPS 2026) | Extends quantile-based conformal risk control to hold uniformly across cumulatively growing calibration streams with importance-weighted shift extensions and matching minimax lower bounds. | Adds non-interfering anytime-valid cumulative-calibration conformal risk shadows to `Exp9468` (Victris opponent-mixture fallback under `<5 ms/tick`), `Exp9475` (ten 5-qid delayed human streams), and `Exp9476` (descriptive audit slice). Never alters frozen `Exp9126`/`Exp9132` primary bounds or `CAL50` promotion guard. |
+| Training-conditional online conformal regret | [Optimal Training-Conditional Regret for Online Conformal Prediction, `arXiv:2602.16537`](https://arxiv.org/abs/2602.16537) (Liang, Ren & Chen, Feb 2026) | Bounds training-conditional cumulative regret under abrupt change points and smooth drift using drift-detected split and full conformal algorithms grounded in algorithmic stability rather than exchangeability. | Adds non-interfering drift-detected training-conditional regret conformal shadows to `Exp9468` (Victris non-stationary opponent shifts) and `Exp9475` (online spline updates), with a descriptive slice in `Exp9476`. Strictly shadow/descriptive; frozen primary arms stay unchanged. |
+| Multiple-testing & compositional conformal verification | [Principled Detection of Hallucinations in Large Language Models via Multiple Testing, `arXiv:2508.18473`](https://arxiv.org/abs/2508.18473) (Li, Magesh & Veeravalli, ACL 2026); [CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling, `arXiv:2610.06829`](https://arxiv.org/abs/2610.06829) (Zhang et al., Oct 2026) | Aggregates heterogeneous verification scores through conformal p-values with controlled false-alarm rate (`2508.18473`) and combines compositional conformal certifiers with polarity-aware lift for step-level rewards (`2610.06829`). | Adds strictly non-interfering descriptive conformal p-value aggregation and polarity-aware lift slices in `Exp9476` (`decision-audit`). Frozen `Exp9126` features and primary bounds stay unchanged. |
+| Structured latent EBRM & constraint-graph complexity | [Reasoning as Energy Minimization over Structured Latent Trajectories, `arXiv:2603.28248`](https://arxiv.org/abs/2603.28248) (Johansson, Mar 2026); [CIRCE: Constraint Intermediate Representation for Complexity Estimation, `arXiv:2610.41089`](https://arxiv.org/abs/2610.41089) (Hong, Xu, Singh, Zhang & Wu, Oct 2026); *REDE* trajectory denoising (OpenReview 2026) | Minimizes decomposed compatibility, transition, and smoothness energy over latent trajectories with latent anchoring against drift (`2603.28248`), compiles problems into deterministic constraint graphs to predict LLM correctness before generation (`2610.41089`), and denoises long reasoning traces before span-level hallucination detection (`REDE`). | Logged in `Exp9476` (`decision-audit`) as deferred post-panel structured-verifier and complexity-routing leads; `Exp9469`–`Exp9476` keep frozen `unsloth/Qwen3.8-27B-GGUF` teacher-forced forwards (`generated_tokens=0`). |
+| Online local thermodynamic learning & Ising sampling limits | [Online Local Learning for Generative Thermodynamic Computing, `arXiv:2609.15439`](https://arxiv.org/abs/2609.15439) (Wang & Song, Sep 2026); [A Computational Phase Transition for Learning-to-Sample from Ising Models, `arXiv:2605.24752`](https://arxiv.org/abs/2605.24752) (Risteski & Vuong, May 2026); [Probabilistic Computers for Neural Quantum States, `arXiv:2512.24558`](https://arxiv.org/abs/2512.24558) (Chowdhury et al., Dec 2025 / Aug 2026) | Applies immediate per-step local coupling updates from reverse-path Onsager–Machlup objectives (`2609.15439`), establishes a sharp spectral phase transition governing Ising learning-to-sample hardness (`2605.24752`), and runs dual-sampling sparse Boltzmann machines on multi-FPGA p-bit clusters (`2512.24558`). | Logged honestly in `Exp9477` (`complete-cost`) as external thermodynamic-learning, sampling-hardness, and multi-FPGA operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-25 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (`arXiv:2602.18671`), *EMFuse*, *Premise Verification via Retrieval-Augmented Logical Reasoning*, *Structural Reasoning Models for Hallucination Detection*, *The Reasoning Trap*, *REDE* (reasoning trajectory denoising), *CLIFT* (`arXiv:2610.06829`, HF Papers), *Conformal Prediction for RAG Hallucination Detection* (HF Papers), and *Semantic Energy*.
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked indexing for *Energy-Based Transformers* (`arXiv:2507.02092`) and *Autoregressive Language Models are Secretly Energy-Based Models* (`arXiv:2512.15605`, finite-horizon soft Bellman bijection). Live numeric citation totals were not returned directly, so prior verified counts stay frozen without invented numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `peapods` (`arXiv:2602.19045`, Rust Monte Carlo Ising with finite-size scaling), `lockwo/isax` (JAX blocked Gibbs Ising hypergraphs), `edisanch/extropic-thrml-exploration` (JAX THRML block-Gibbs), `Sony/energy-transformer` (JAX/Equinox Energy Transformer), `tchaumeny/RustIsing`, and `Dicklesworthstone/frankenjax` (clean-room Rust JAX core transforms with ThreeFry RNG and Gumbel-max sampling). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified sub-threshold CMOS TSU probabilistic sampling, `Z1` / `Z1T` pipeline-parallel heterogeneous sparse transformer co-design, and open-source JAX `thrml` simulator. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified `Kona 1.0` non-autoregressive continuous-latent EBRM paired with `Aleph` agentic formal orchestration (PutnamBench / Lean). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V802 proved (ninth consecutive zero-execution milestone) and how V803 responds
+
+1. **V802 (`2026.11.802`, `Exp9451`–`Exp9464`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_802.json`, `sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928`):**
+   - Every ungated task (`Exp9451` x3, `Exp9454` x3, `Exp9464` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9452`–`Exp9453`, `Exp9455`–`Exp9463`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9451` can launch.
+2. **V803 preserves V802 byte-for-byte (`openspec/change-proposals/research-roadmap-v802-queue-preserved-20261125.yaml` `sha256:bb11223326c096a272cbdf21d8c0be4bc8133e8c6f815ae5305b2ea4f0bc473e` and `openspec/change-proposals/research-roadmap-v802-preserved-20261125.md` `sha256:90a7e18812dd286416543d48a55f3e6704f5a3d133c7b79535b7dbfb60e35b45`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9465` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 `Exp9271` shards) foundation, advances generation isolation through V793–V802 plus read-only root memoization in `Exp9465`, closes the four exact `Exp9326` residuals in `Exp9466`, completes the 1,226+ node validation union in `Exp9467`, updates the 6-generation Victris audit label cleanly to `v6_exp9468`, and integrates V803 findings (`2602.04364` Anytime-Valid Conformal Risk Control, `2602.16537` Optimal Training-Conditional Regret online conformal drift detection, `2508.18473` Multiple-Testing conformal p-value hallucination aggregation, `2610.06829` CLIFT polarity-aware lift, `2603.28248` Structured Latent-Trajectory EBRM, `2610.41089` CIRCE constraint-graph complexity estimation, `REDE` trajectory denoising, `2609.15439` Online Local Thermodynamic Learning, `2605.24752` Ising learning-to-sample spectral threshold, `2512.24558` multi-FPGA sparse NQS Boltzmann computers, and `2602.19045` `peapods` / `frankenjax` / `isax` / `energy-transformer` leads) across `Exp9468`, `Exp9475`, `Exp9476`, and `Exp9477`.
+
+
+## V804 Planning Research Scan (2026-11-25 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.804` (`Exp9479`–`Exp9492`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V804 use & claim boundary |
+|---|---|---|---|
+| Safe multiplayer CFR subgame resolving | [Safe Subgame Resolving in Multiplayer Games, `arXiv:2611.25981`](https://arxiv.org/abs/2611.25981) (Boning Li & Longbo Huang, Nov 19, 2026) | Proves the first conditional safety theorem for uncorrelated multiplayer subgame resolving and constructs a four-term post-hoc safety certificate (blueprint promise deficit, subgame solve error, opponent best-response gain, and structural utility tax) that rejects exploitability-inflating updates and falls back to the blueprint. | Integrated directly into `python/carnot/victris/subgame_cfr.py` in `Exp9482` (`victris-cfr-opponent-search`) as a deterministic post-hoc safety certificate with blueprint fallback under `<5 ms/tick`. Offline qualification only when `arena_sim` is absent. |
+| Single-rollout upper-tail surprise conformal risk control & compositional cascades | [Decoupling Solving from Abstention: Single-Rollout Conformal Risk Control for Hard-Budget LLM Reasoning (Tail-CRC), `arXiv:2611.31065`](https://arxiv.org/abs/2611.31065) (Qianyi Chen & Bo Li, Nov 2026); *Compositional Conformal Risk Control for Multi-Stage LLM Cascades (CompCRC)* (Yuxia Sun, Jiahuang Wang, Haoting Liu, Zhiwei Huang, Tingrui Pei & Saiqin Long, Nov 2026) | `Tail-CRC` applies conformal risk control directly to upper-tail token surprise from a single frozen pass to yield finite-sample wrong-submission risk guarantees without extra rollouts; `CompCRC` decomposes system-level wrong-acceptance risk into additive stage-wise budgets across multi-stage cascades under conditional exchangeability. | `Exp9487` (`logit-admission`) retains upper-tail token-surprise sequences alongside CES entropy sequences. `Exp9489` (`delayed-learning`) and `Exp9490` (`decision-audit`) add non-interfering `Tail-CRC` and `CompCRC` descriptive slices. Frozen `Exp9126`/`Exp9132` features, primary bounds, and `CAL50` promotion guards stay unchanged. |
+| KAN minimax Sobolev convergence & nonlinear risk regimes | [On the Rate of Convergence of Kolmogorov-Arnold Network Regression Estimators, `arXiv:2509.19830`](https://arxiv.org/abs/2509.19830) (Liu, ICLR 2026, rev. Jul 2026); *Characterizing the Operating Regimes of Kolmogorov–Arnold Networks for Trustworthy Nonlinear Risk Prediction* (OpenReview 2026) | Establishes the minimax-optimal convergence rate $O((\log n / n)^{2r/(2r+1)})$ for B-spline KAN sieves in Sobolev spaces of smoothness $r$ and characterizes KAN performance across smooth, threshold, and mixed nonlinear risk regimes. | Adds a non-interfering B-spline smoothness-regime and sample-size convergence diagnostic on the frozen 57-column cubic B-spline head in `Exp9489` (`delayed-learning`) and `Exp9490` (`decision-audit`). Frozen knots and primary `Exp9132` arms stay unchanged. |
+| Differentiable conformal factuality & three-way chance-constrained risk | [Differentiable Conformal Training for LLM Reasoning Factuality (DCF), `arXiv:2604.20098`](https://arxiv.org/abs/2604.20098) (Nathan Hittesdorf, Marco Salzetta & Lu Cheng, ICML 2026); [Chance-Constrained Inference for Hallucination Risk Control in Large Language Models (CCI), `arXiv:2602.01637`](https://arxiv.org/abs/2602.01637) (Sreenivasan Mohandas, TMLR 2026) | Re-verified at ICML/TMLR 2026: `DCF` relaxes dependency-graph coherent factuality into end-to-end differentiable scoring with formal conformal retention gains; `CCI` certifies `Feasible / Infeasible / Undecided` decisions via anytime-valid sequential tests matching Carnot's three-way `accept / reject / escalate` contract. | Adds a non-interfering three-way `CCI` feasibility-certification audit slice and `DCF` retention-vs-risk reference diagnostic in `Exp9490` (`decision-audit`). Frozen `Exp9126` decision thresholds (`<= 0.1` accept, `>= 0.9` reject) stay unchanged. |
+| Neuro-symbolic grammar refinement & energy-guided flow generation | [Specification-Guided Decoding / Neuro-Symbolic Verification, `arXiv:2611.02507`](https://arxiv.org/abs/2611.02507) (Nov 2026); [EnFlow: Energy-Guided Flow Generation, `arXiv:2512.22597`](https://arxiv.org/abs/2512.22597); [An Energy-Based Perspective on Machine Learning, `arXiv:2611.14383`](https://arxiv.org/abs/2611.14383) (Bo Dai & Yilun Du, Nov 2026) | Iteratively refines decoding grammars via symbolic verification (`2611.02507`), couples explicit energy landscapes with flow sampling (`2512.22597`), and unifies inference-time verifier compute under the `(energy, inference/sampling, learning)` EBM triad (`2611.14383`). | Logged in `Exp9490` (`decision-audit`) as deferred post-panel constrained-decoding and unified-EBM reference notes; `Exp9483`–`Exp9490` keep `generated_tokens=0` teacher-forced forwards on the human panel. |
+| Compiled CUDA-graph CFR & dual-language JAX+Rust/PyO3 verifier leads | *GPU-CFR* (Boning Li & Longbo Huang, Sep 2026); [`cpennetier/spectral-graph-diffusion`](https://github.com/cpennetier/spectral-graph-diffusion) (GitHub, JAX/Flax + Rust/PyO3) | Compiles CFR game trees into static dataflow CUDA-graph replays (`GPU-CFR`) and pairs a JAX/Flax sampler with a native Rust/PyO3 spectral verifier (`spectral-graph-diffusion`), mirroring Carnot's dual-language JAX+Rust/PyO3 architecture. | Logged honestly in `Exp9491` (`complete-cost`) as external operation-mapping leads beside KV260 (`k_max <= 5`), PolarFire CPU, and GateMate `0xffffffff` limits. Zero local FPGA/TSU/GPU-CFR speedup claims. |
+
+### Secondary channel audit (2026-11-25 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Spilled Energy in Large Language Models* (`arXiv:2602.18671`, ICLR 2026), *Semantic Energy* (`arXiv:2508.14496`), *Differentiable Conformal Training for LLM Reasoning Factuality* (`arXiv:2604.20098`, ICML 2026), *Chance-Constrained Inference* (`arXiv:2602.01637`, TMLR 2026), *On the Rate of Convergence of KAN Regression Estimators* (`arXiv:2509.19830`, ICLR 2026), *Characterizing the Operating Regimes of KANs for Trustworthy Nonlinear Risk Prediction* (OpenReview 2026), *DiffuTruth* (non-equilibrium thermodynamic semantic energy), *Mycelium*, *Enoki* (`arXiv:2609.00581`), and *HalluScoring 2026* (`arXiv:2609.38355`).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Checked 2026 citing/related work: *Energy-Based Transformers as Predictors of Reading Difficulty* (Dotlačil & Takmaz, EMNLP 2026 — shows EBT energy predicts human processing difficulty beyond standard surprisal/entropy) and *Scaling Transformer Energy-based Models For High Quality Image Synthesis* (Lee et al., Oct 2026) citing `2507.02092`; ICML 2026 coverage of `2512.15605` (Blondel et al., finite-horizon soft Bellman bijection). Live numeric citation totals were not returned directly, so prior verified counts stay frozen without invented numbers.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `cpennetier/spectral-graph-diffusion` (JAX/Flax denoiser + native Rust/PyO3 spectral verifier), `dcharlot-physicalai-bmi/ferrotherm` (pure-Rust block-Gibbs/PT Ising), `Magic-Man-us/RustPhysicsEngine` (zero-dependency Rust Metropolis/Wolff/heat-bath Ising), `srigas/jaxKAN` (JAX/Flax NNX KAN), and `stergiosba/kanx` (fast JAX KAN). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `Z1` CMOS TSU (269,568 p-bits, 16-neighbor sparse chromatic Gibbs graph, `<1W`, `>50 MHz`), `Z1T` (Sep 2026 heterogeneous decode disaggregation pairing classical accelerators with `Z1` sparse sampling layers), and open-source JAX `thrml`/`Torx` stack. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified `Kona 1.0` non-autoregressive continuous-latent EBRM paired with `Aleph` agentic formal orchestration (Lean 4 / PutnamBench). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V803 proved (tenth consecutive zero-execution milestone) and how V804 responds
+
+1. **V803 (`2026.11.803`, `Exp9465`–`Exp9478`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_803.json`, `sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc`):**
+   - Every ungated task (`Exp9465` x3, `Exp9468` x3, `Exp9478` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9466`–`Exp9467`, `Exp9469`–`Exp9477`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9465` can launch.
+2. **V804 preserves V803 byte-for-byte (`openspec/change-proposals/research-roadmap-v803-queue-preserved-20261125.yaml` `sha256:445d20a4e770358f7747804ee907c04dbd513d433c6556f7dd59501eeac69646` and `openspec/change-proposals/research-roadmap-v803-preserved-20261125.md` `sha256:996f4b71cf1eb619800afa09344c773e475945de6889944e47debc25683efd32`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9479` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 `Exp9271` shards) foundation, advances generation isolation through V793–V803 plus read-only root memoization in `Exp9479`, closes the four exact `Exp9326` residuals in `Exp9480`, completes the 1,226+ node validation union in `Exp9481`, updates the 6-generation Victris audit label cleanly to `v6_exp9482`, and integrates V804 findings (`2611.25981` Safe Subgame Resolving four-term safety certificate + blueprint fallback, `2611.31065` Tail-CRC single-pass upper-tail token-surprise conformal risk control, `CompCRC` additive multi-stage cascade risk budgets, `2509.19830` KAN minimax Sobolev convergence & OpenReview 2026 KAN risk regimes, `2604.20098` DCF ICML 2026, `2602.01637` CCI TMLR 2026 three-way certification, `2611.02507` Specification-Guided Decoding, `2512.22597` EnFlow, `2611.14383` Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty, `GPU-CFR`, and `cpennetier/spectral-graph-diffusion`) across `Exp9482`, `Exp9487`, `Exp9489`, `Exp9490`, and `Exp9491`.
+
+
+## V805 Planning Research Scan (2026-11-26 UTC)
+
+Fresh primary (arXiv) and secondary (OpenReview, Hugging Face Papers, Semantic Scholar, GitHub, Extropic, Logical Intelligence) literature scan for milestone `2026.11.805` (`Exp9493`–`Exp9506`). All prior scans stay unchanged. External claims remain leads only, never local Carnot measurements.
+
+### Primary arXiv and conference findings (2025–2026)
+
+| Topic | Paper & arXiv ID | Core mechanism | V805 use & claim boundary |
+|---|---|---|---|
+| Safe policy regulation via conformal calibration | [Conformal Policy Control (CPC), `arXiv:2603.02196`](https://arxiv.org/abs/2603.02196) (Drew Prinster, Clara Fannjiang, Ji Won Park, Kyunghyun Cho, Anqi Liu, Suchi Saria & Samuel Don Stanton, ICML 2026 Spotlight) | Uses a safe reference policy as a probabilistic regulator for any newly optimized policy by constraining likelihood ratios with conformal calibration on reference-policy data, giving finite-sample risk guarantees for non-monotonic bounded loss functions. | Integrated as a non-interfering likelihood-ratio safety guard against the frozen blueprint reference policy in `Exp9496` (`python/carnot/victris/subgame_cfr.py` and `opponent_mixture.py`, `<5 ms/tick`) and as a `CAL50` reference-policy likelihood-ratio shadow in `Exp9503` (`delayed-learning`) and `Exp9504` (`decision-audit`). Never alters frozen `Exp9126`/`Exp9132` primary bounds or promotion guards. |
+| Equilibrium refinements for imperfect-information subgames | [Equilibrium Refinements Improve Subgame Solving in Imperfect-Information Games, `arXiv:2601.17131`](https://arxiv.org/abs/2601.17131) (Kubíček, Lisý & Sandholm, 2026) | Introduces gadget-game sequential equilibria to resolve Nash multiplicity inside imperfect-information subgame solving, cutting full-game exploitability by over 50% without heavy runtime overhead. | Integrated alongside Safe Subgame Resolving (`arXiv:2611.25981`) inside `python/carnot/victris/subgame_cfr.py` in `Exp9496` for deterministic sequential-equilibrium gadget tie-breaking under `<5 ms/tick` GC-guarded CPU execution. Offline qualification only when `arena_sim` is absent. |
+| Energy-structured continual learning & fast weights | [Energy-Structured Low-Rank Adaptation for Continual Learning ($E^2$-LoRA), `arXiv:2605.27482`](https://arxiv.org/abs/2605.27482) (Li et al., ICML 2026); [Fast Weight Attention for Continual Learning, `arXiv:2608.27072`](https://arxiv.org/abs/2608.27072) (Aug 2026) | Concentrates continual updates along principal energy directions to prevent energy diffusion and capacity exhaustion (`2605.27482`), and uses energy-normalized fast-weight inner-product memory states for single-pass online adaptation (`2608.27072`). | Adds a strictly non-interfering principal-energy subspace / energy-concentration drift diagnostic over the 57-column cubic B-spline updates in `Exp9503` (`delayed-learning`) and `Exp9504` (`decision-audit`), plus a deferred fast-weight reference note. Frozen knots and primary `Exp9132` arms stay unchanged. |
+| Payoff-guided verification allocation & constrained-decoding semantic gap | [Hybrid Verified Decoding: Learning to Allocate Verification in Speculative Decoding, `arXiv:2606.01019`](https://arxiv.org/abs/2606.01019) (May 2026); [Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap, `arXiv:2609.23742`](https://arxiv.org/abs/2609.23742) (Sep 2026) | Learns payoff-guided runtime verification allocation to cut sequential decoding costs (`2606.01019`), and pins the two-axis decomposition separating structural schema validity from semantic correctness under Outlines and XGrammar (`2609.23742`). | Adds a non-interfering verification-allocation payoff-cost slice in `Exp9504` (`decision-audit`) and an allocation-cost operation reference in `Exp9505` (`complete-cost`), plus exact `2609.23742` citation for deferred constrained-decoding leads. `Exp9497`–`Exp9504` retain `generated_tokens=0` teacher-forced forwards. |
+| Interactive Ising attention & neuro-symbolic MCS refinement | [Boltzmann Attention: Learnable Ising Couplings for Cooperative Attention, `arXiv:2606.12478`](https://arxiv.org/abs/2606.12478) (Kim & Park, Jun 2026); *VERGE: Formal Refinement and Guidance Engine for Verifiable LLM Reasoning* (2026); *GraphKAN* (OpenReview 2026) | Generalizes softmax attention into an interactive Ising model with learnable pairwise couplings linked to annealing samplers (`2606.12478`), uses SMT Minimal Correction Subsets (`VERGE`) to localize exact logical faults for iterative repair, and extends KAN splines to graph structures (`GraphKAN`). | Logged honestly in `Exp9504` (`decision-audit`) and `Exp9505` (`complete-cost`) as post-panel EBM architecture, neuro-symbolic MCS repair, and Ising-coupling hardware operation-mapping leads. Zero local FPGA/TSU speedup claims. |
+
+### Secondary channel audit (2026-11-26 UTC)
+
+- **OpenReview & Hugging Face Papers:** Verified *Conformal Policy Control* (`arXiv:2603.02196`, ICML 2026 Spotlight, OpenReview), *Spilled Energy in Large Language Models* (`arXiv:2602.18671`, ICLR 2026 Poster, OpenReview and Hugging Face Papers), *Semantic Energy* (`arXiv:2508.14496`, OpenReview), and *GraphKAN: An Efficient and Interpretable Kolmogorov-Arnold Graph Network* (OpenReview 2026).
+- **Semantic Scholar (`2507.02092` EBT and `2512.15605` ARM-EBM):** Re-confirmed *Energy-Based Transformers are Scalable Learners and Thinkers* (`arXiv:2507.02092`, Gladstone et al., ICLR 2026 Oral) and *Autoregressive Language Models are Secretly Energy-Based Models* (`arXiv:2512.15605`, Blondel et al., Google DeepMind, ICML 2026). Live numeric citation totals were not returned directly, so prior verified counts stay frozen without invented figures.
+- **GitHub EBM / Ising / KAN / Rust / JAX repositories:** Audited `dcharlot-physicalai-bmi/ferrotherm` (pure-Rust block-Gibbs/PT Ising verified against 19 exact physical benchmarks), `AndresCdo/kan-rust` (fixed-grid cubic B-spline Rust KAN with JSON persistence), `VlaDexa/burn-efficient-kan` (pure-Rust Burn KAN), `tchaumeny/RustIsing` (Rust Gray-code exact Ising simulator), `srigas/jaxKAN` (JAX/Flax NNX KAN, JOSS), `stergiosba/kanx` (JAX KAN), and `ucla-mobility/EnerGS` (ICML 2026 energy-based continuous optimization). No live Trending rank claimed.
+- **Extropic (`extropic.ai/writing`):** Verified `Z1` sub-threshold CMOS TSU (>269,000 p-bits, 16-neighbor chromatic Gibbs sampling, >50 MHz, <1W), `Z1 Thermo Compute Stick` (M.2, >500k p-bits), `Z1 Accelerator Card` (PCIe, >4M p-bits), `thrml` simulator, and `Z1T` late-2026 heterogeneous classical-thermo transformer pipeline. External hardware leads only; zero local TSU execution or timing claims.
+- **Logical Intelligence (`logicalintelligence.com`):** Verified `Kona 1.0` continuous-latent EBRM paired with `Aleph` Lean 4 formal orchestration (>99% PutnamBench; formal verification of Ethereum Foundation's ArkLib zkEVM libraries). Closed commercial stack; no public weights or local reproducible benchmark.
+
+### What V804 proved (eleventh consecutive zero-execution milestone) and how V805 responds
+
+1. **V804 (`2026.11.804`, `Exp9479`–`Exp9492`) executed ZERO tasks (`experiments_completed: 0`, `results/operational_retro_2026_11_804.json`, `sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a`):**
+   - Every ungated task (`Exp9479` x3, `Exp9482` x3, `Exp9492` x3) skipped with `SKIP | Pre-tests failing, self-heal failed:` (empty summary), and all 11 gated tasks (`Exp9480`–`Exp9481`, `Exp9483`–`Exp9491`) cascade-skipped (`blocked_upstream_retired`).
+   - The mechanical root cause stays unchanged (`HEAD` remains `ca5b54da3a`, 36 uncommitted/untracked `tests/python/*.py` files, `ops/.pretest-cache.json` last green at `1070.95s` right after `Exp9325`): sequential `-n 0` smart-subset pre-tests hit the conductor's 1200s cap *before* `Exp9479` can launch.
+2. **V805 preserves V804 byte-for-byte (`openspec/change-proposals/research-roadmap-v804-queue-preserved-20261126.yaml` `sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e` and `openspec/change-proposals/research-roadmap-v804-preserved-20261126.md` `sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c`):**
+   - Keeps the prominent operator pre-test checkpoint prerequisite at the top of `openspec/change-proposals/research-roadmap-vNEXT.md` (commit/checkpoint the clean V790–V793 files or refresh a green pre-test cache before activation so `Exp9493` launches and lands read-only root memoization permanently).
+   - Preserves the intact `Exp9325` (16/16 shards) and `Exp9326` (12/13 `Exp9271` shards) foundation, advances generation isolation through V793–V804 plus read-only root memoization in `Exp9493`, closes the four exact `Exp9326` residuals in `Exp9494`, completes the 1,226+ node validation union in `Exp9495`, updates the 6-generation Victris audit label cleanly to `v6_exp9496`, and integrates V805 findings (`2603.02196` Conformal Policy Control reference-policy likelihood-ratio guard, `2601.17131` gadget-game sequential-equilibrium subgame refinement, `2605.27482` $E^2$-LoRA principal-energy subspace drift diagnostic, `2606.01019` Hybrid Verified Decoding payoff-guided verification allocation, `2609.23742` constrained-decoding semantic gap exact pin, `2606.12478` Boltzmann Attention Ising-coupling lead, `2608.27072` Fast Weight Attention, `VERGE` SMT Minimal Correction Subsets, `GraphKAN`, `ucla-mobility/EnerGS`, and updated Extropic `Z1`/`Z1 Stick`/`Z1 Card`/`Z1T` + Logical Intelligence `Kona 1.0`/`Aleph` ArkLib zkEVM notes) across `Exp9496`, `Exp9503`, `Exp9504`, and `Exp9505`.

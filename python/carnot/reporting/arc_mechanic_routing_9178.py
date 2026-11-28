@@ -75,11 +75,12 @@ def routing_rows(baseline: list[Json]) -> list[Json]:
     rows = []
     for source in baseline:
         mechanic, action = source["mechanic"], source["action_model"]
-        reference = next(
-            r["before"]
-            for r in baseline
-            if r["mechanic"] == mechanic and r["action_model"] == action and not r["game_name"]
-        )
+        reference = [
+            o.operator
+            for o in kit.select_primitive_operators(
+                mechanic_class=mechanic, action_model=action, game=""
+            )
+        ]
         after = [
             o.operator
             for o in kit.select_primitive_operators(

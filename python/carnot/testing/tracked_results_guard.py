@@ -9,6 +9,7 @@ import subprocess
 import sys
 import traceback
 from pathlib import Path
+from tempfile import TemporaryFile
 from typing import Any
 
 from carnot.experiment_artifacts import (
@@ -23,11 +24,15 @@ _installed = False
 _legacy_compat_installed = False
 _violations: list[dict[str, str]] = []
 _legacy_compat_redirects: list[dict[str, str]] = []
+_legacy_read_targets: dict[tuple[str, str, str], str] = {}
 _ORIGINAL_BUILTIN_OPEN = builtins.open
 _ORIGINAL_IO_OPEN = io.open
 _ORIGINAL_OS_OPEN = os.open
 _ORIGINAL_OS_RENAME = os.rename
 _ORIGINAL_OS_REPLACE = os.replace
+_ORIGINAL_OS_STAT = os.stat
+_ORIGINAL_OS_UNLINK = os.unlink
+_ORIGINAL_OS_REMOVE = os.remove
 
 
 class TrackedResultWriteError(RuntimeError):
@@ -36,16 +41,24 @@ class TrackedResultWriteError(RuntimeError):
 
 def _tracked_result_paths() -> frozenset[str]:
     try:
-        proc = subprocess.run(
-            ["git", "ls-files", "results"],
-            cwd=_REPO_ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        )
+        with TemporaryFile(mode="w+", encoding="utf-8") as listing:
+            subprocess.run(
+                ["git", "ls-files", "results"],
+                cwd=_REPO_ROOT,
+                stdout=listing,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=True,
+            )
+            listing.seek(0)
+            repo_prefix = f"{_REPO_ROOT.resolve()}{os.sep}"
+            return frozenset(
+                sys.intern(f"{repo_prefix}{rel}")
+                for rel in (line.removesuffix("\n") for line in listing)
+                if rel
+            )
     except Exception:
         return frozenset()
-    return frozenset(str((_REPO_ROOT / rel).resolve()) for rel in proc.stdout.splitlines() if rel)
 
 
 _TRACKED_RESULTS = _tracked_result_paths()
@@ -73,6 +86,7 @@ def recorded_legacy_compat_redirects() -> list[dict[str, str]]:
 
 def clear_legacy_compat_redirects() -> None:
     _legacy_compat_redirects.clear()
+    _legacy_read_targets.clear()
 
 
 def _is_write_intent(mode: object, flags: object) -> bool:
@@ -90,13 +104,20 @@ def _looks_like_results_path(path: str) -> bool:
     return path == "results" or path.startswith(f"results{os.sep}") or path.startswith("results/")
 
 
-def _violation_for(path: object) -> str | None:
+def _violation_for(path: object, *, follow_symlinks: bool = True) -> str | None:
     if isinstance(path, bytes):
         path = path.decode("utf-8", "surrogateescape")
-    if not isinstance(path, str) or not path or not _looks_like_results_path(path):
+    if not isinstance(path, str) or not path:
+        return None
+    if not os.path.isabs(path) and not _looks_like_results_path(path):
         return None
     try:
-        resolved = Path(path).resolve(strict=False)
+        candidate = Path(path)
+        resolved = (
+            candidate.resolve(strict=False)
+            if follow_symlinks
+            else candidate.parent.resolve(strict=False) / candidate.name
+        )
     except (OSError, RuntimeError, ValueError):
         return None
     resolved_str = str(resolved)
@@ -115,11 +136,19 @@ def _path_text(path: object) -> str:
 
 
 def _redirect_legacy_write_path(path: object, event: str, *, ensure_parent: bool) -> object:
-    if os.environ.get(ARTIFACT_ROOT_ENV) is None or not is_legacy_results_path(path):
+    if not is_legacy_results_path(path):
+        hit = _violation_for(_path_text(path))
+        if hit is not None:
+            _record_and_raise(hit, event)
+        return path
+    if os.environ.get(ARTIFACT_ROOT_ENV) is None:
         return path
     redirected = resolve_legacy_results_write_path(
         path, ensure_parent=ensure_parent, allow_override=True
     )
+    _legacy_read_targets[
+        (os.getcwd(), os.environ[ARTIFACT_ROOT_ENV], str(Path(_path_text(path))))
+    ] = os.fspath(redirected)
     _legacy_compat_redirects.append(
         {
             "event": event,
@@ -128,6 +157,18 @@ def _redirect_legacy_write_path(path: object, event: str, *, ensure_parent: bool
         }
     )
     return os.fspath(redirected)
+
+
+def _redirect_legacy_read_path(path: object) -> object:
+    if not _legacy_read_targets:
+        return path
+    raw = _path_text(path)
+    if os.path.isabs(raw):
+        return path
+    override = os.environ.get(ARTIFACT_ROOT_ENV)
+    if override is None or not is_legacy_results_path(path):
+        return path
+    return _legacy_read_targets.get((os.getcwd(), override, str(Path(raw))), path)
 
 
 def _compat_builtin_open(
@@ -143,7 +184,7 @@ def _compat_builtin_open(
     target = (
         _redirect_legacy_write_path(file, "open", ensure_parent=True)
         if _is_write_intent(mode, None)
-        else file
+        else _redirect_legacy_read_path(file)
     )
     return _ORIGINAL_BUILTIN_OPEN(
         target,
@@ -170,7 +211,7 @@ def _compat_io_open(
     target = (
         _redirect_legacy_write_path(file, "io.open", ensure_parent=True)
         if _is_write_intent(mode, None)
-        else file
+        else _redirect_legacy_read_path(file)
     )
     return _ORIGINAL_IO_OPEN(
         target,
@@ -190,11 +231,26 @@ def _compat_os_open(
     target = (
         _redirect_legacy_write_path(path, "os.open", ensure_parent=True)
         if _is_write_intent(None, flags)
-        else path
+        else _redirect_legacy_read_path(path)
     )
     if dir_fd is None:
         return _ORIGINAL_OS_OPEN(target, flags, mode)
     return _ORIGINAL_OS_OPEN(target, flags, mode, dir_fd=dir_fd)
+
+
+def _compat_os_stat(path: object, *args: Any, **kwargs: Any) -> Any:
+    target = path if kwargs.get("dir_fd") is not None else _redirect_legacy_read_path(path)
+    return _ORIGINAL_OS_STAT(target, *args, **kwargs)
+
+
+def _compat_os_unlink(path: object, *args: Any, **kwargs: Any) -> None:
+    target = path if kwargs.get("dir_fd") is not None else _redirect_legacy_read_path(path)
+    return _ORIGINAL_OS_UNLINK(target, *args, **kwargs)
+
+
+def _compat_os_remove(path: object, *args: Any, **kwargs: Any) -> None:
+    target = path if kwargs.get("dir_fd") is not None else _redirect_legacy_read_path(path)
+    return _ORIGINAL_OS_REMOVE(target, *args, **kwargs)
 
 
 def _compat_os_rename(src: object, dst: object, *args: Any, **kwargs: Any) -> None:
@@ -244,7 +300,7 @@ def _audit_hook(event: str, args: tuple) -> None:
     if event in ("os.remove", "os.unlink", "os.truncate"):
         if not args:
             return
-        hit = _violation_for(args[0])
+        hit = _violation_for(args[0], follow_symlinks=event == "os.truncate")
         if hit is not None:
             _record_and_raise(hit, event.rpartition(".")[2])
 
@@ -274,5 +330,8 @@ def install_legacy_results_write_compat() -> bool:
     os.open = _compat_os_open
     os.rename = _compat_os_rename
     os.replace = _compat_os_replace
+    os.stat = _compat_os_stat
+    os.unlink = _compat_os_unlink
+    os.remove = _compat_os_remove
     _legacy_compat_installed = True
     return True

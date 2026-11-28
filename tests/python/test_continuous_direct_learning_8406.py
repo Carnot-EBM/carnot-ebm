@@ -13,6 +13,40 @@ from carnot.reporting.current_work_receipt import atomic_json, canonical_hash
 from carnot.reporting.v709_execution import child
 
 
+@pytest.fixture(scope="module", autouse=True)
+def original_v724_root(tmp_path_factory):
+    """SCENARIO-REPORT-8406-RETAINED-INPUTS: validate the original complete authority."""
+    production = e.ROOT
+    before = (production / e.authority.ACTIVE).read_bytes()
+    root = tmp_path_factory.mktemp("original-v724")
+    reference = production / (
+        "results/raw/experiment_8402_v724_historical_consumer_roots/"
+        "invocations/1791693561388694586/measurement.json"
+    )
+    original = json.loads(
+        e.authority.checked(
+            reference,
+            "sha256:ac37bf3752e89cadb7f80273045c9e27268af2c1557135356f53f159afc9a81a",
+        ).read_bytes()
+    )
+    for ref in original["refs"]:
+        if ref["path"] in [str(production / e.authority.DESIGN), str(production / e.authority.ACTIVE)]:
+            target = root / Path(ref["path"]).relative_to(production)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(e.authority.checked(Path(ref["snapshot_path"]), ref["sha256"]).read_bytes())
+    proposals = root / "openspec/change-proposals"
+    for source in (production / "openspec/change-proposals").iterdir():
+        target = proposals / source.name
+        if not target.exists():
+            target.symlink_to(source, target_is_directory=source.is_dir())
+    for name in ("results", "scripts", "python", ".venv", "ops", "docs", "_bmad"):
+        (root / name).symlink_to(production / name, target_is_directory=True)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(e, "ROOT", root)
+        yield root
+    assert (production / e.authority.ACTIVE).read_bytes() == before
+
+
 @pytest.fixture
 def bundle(tmp_path):
     """SCENARIO-VERIFY-8406-CAUSAL: constructed data qualifies mechanics only."""

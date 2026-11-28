@@ -1,0 +1,42 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.792",
+  "generated_at": "2026-11-22T07:57:03Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0.3,
+  "experiments_completed": 2,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9311: Split V788-contract shard, isolate V791 historical root, qualify fourte",
+      "duration_minutes": 0.3,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9314: Build Victris multi-step TD-calibrated horizon-energy critic, continual",
+      "duration_minutes": 0.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.792 completed 2 experiments (0 compute-bound, 2 synthesis-only) in 0.3 total wall-time minutes (0 minutes / 0.0 hours, averaging 0 minutes per experiment) via disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits). Both completed tasks were synthesis-only: Exp9311: Split V788-contract shard, isolate V791 historical root, qualify fourte (0.3 minutes / 0min, compute_bound: false) and Exp9314: Build Victris multi-step TD-calibrated horizon-energy critic, continual (0.01 minutes / 0min, compute_bound: false). No data is available this milestone for compute-bound experiment durations or GPU telemetry (GPU monitor not available), leaving gpu_idle_on_compute_bound_tasks as null.",
+  "bottlenecks_identified": [
+    "Synthesis-only Exp9311: Split V788-contract shard, isolate V791 historical root, qualify fourte accounted for 0.3 minutes (0min) of the 0.3 total wall-time minutes across the 2 completed experiments, while synthesis-only Exp9314: Build Victris multi-step TD-calibrated horizon-energy critic, continual took 0.01 minutes (0min).",
+    "Milestone timing metrics required disk-mtime reconstruction (retro_timing_fallback) because the live git-log path found 0 commits.",
+    "GPU STATE reported GPU monitor not available (no data available this milestone for GPU utilization); with 0 compute-bound tasks executed, gpu_idle_on_compute_bound_tasks is null and synthesis-only execution is not flagged as a GPU bottleneck."
+  ],
+  "improvements_suggested": [
+    "Pre-index and cache split V788-contract shard, isolated V791 historical root, and fourteen-item qualification artifacts in synthesis-only Exp9311 (0.3 minutes / 0min) alongside Victris multi-step TD-calibrated horizon-energy critic and continual synthesis outputs in Exp9314 (0.01 minutes / 0min).",
+    "Persist direct per-experiment start and end timestamps in the conductor ledger so milestone retrospectives do not fall back to disk-mtime reconstruction (retro_timing_fallback) when the live git-log path finds 0 commits.",
+    "Restore GPU monitor telemetry ahead of future milestones that schedule compute-bound tasks (0 compute-bound tasks ran in 2026.11.792)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Cache split V788-contract shard, isolated V791 historical root, and fourteen-item qualification outputs from synthesis-only Exp9311 (0.3 minutes / 0min) to reduce repeated contract-shard and root-isolation overhead.",
+    "Record per-experiment execution timestamps directly in conductor metadata to eliminate retro_timing_fallback when live git-log finds 0 commits across the 2 completed experiments.",
+    "Re-enable GPU state monitoring before future milestones with compute-bound experiments so GPU utilization can be audited when compute_bound_experiments_count exceeds 0."
+  ],
+  "estimated_time_savings_pct": 25,
+  "meta_reflection": "All 2 completed experiments in milestone 2026.11.792 were synthesis-only tasks finishing in 0.3 total wall-time minutes (0.3 minutes for Exp9311 and 0.01 minutes for Exp9314), so 0 compute-bound workloads or multi-model DualGPURunner paths were exercised. Replacing disk-mtime fallback (0 git-log commits) with direct conductor timestamps and caching historical root-isolation inputs in Exp9311 will tighten measurement fidelity and synthesis throughput in subsequent milestones."
+}

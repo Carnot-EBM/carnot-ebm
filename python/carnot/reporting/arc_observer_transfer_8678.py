@@ -11,6 +11,7 @@ from carnot.agentic.arc_trajectory_supervisor import ARM_ORDER
 from carnot.reporting import arc_observation_8677 as qualified
 from carnot.reporting.current_work_receipt import atomic_json, canonical_hash, sha256_file
 from carnot.reporting.primary_publication import read_bound_sidecar
+from carnot.reporting.transaction_attribution_8436 import historical_guard
 
 Json = dict[str, Any]
 ROOT = qualified.ROOT
@@ -104,7 +105,9 @@ def authenticate() -> Json:
     work = read(upstream["work_reference"])
     for name, digest in work["source_artifact_hashes"].items():
         if "/source_closure/python/" in name:
-            current = ROOT / name.split("/source_closure/", 1)[1]
+            current = historical_guard(
+                dict(path=str(ROOT / name.split("/source_closure/", 1)[1]), sha256=digest)
+            )
             if sha256_file(Path(name)) != digest or sha256_file(current) != digest:
                 raise ValueError("qualified_source_closure:" + name)
     protocol: Json = dict(qualified.authenticate())

@@ -469,6 +469,26 @@ def inspect_v789(root: Path = ROOT, raw: Path = RAW) -> dict[str, Any]:
     }
 
 
+def write_shard_coverage_config(raw: Path, root: Path = ROOT) -> list[str]:
+    """Write coverage_shards.ini and return --cov flags including arc_solver_kit.py."""
+    shard_ini = raw / "coverage_shards.ini"
+    shard_ini.write_text(
+        "[run]\nbranch = False\nparallel = True\ninclude =\n    "
+        + "\n    ".join(
+            str(root / rel) for rel in (*OWNED, "python/carnot/agentic/arc_solver_kit.py")
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return [
+        f"--cov={root / 'python' / 'carnot' / 'reporting'}",
+        f"--cov={root / 'python' / 'carnot' / 'agentic'}",
+        f"--cov={root / 'scripts' / 'experiments'}",
+        f"--cov-config={shard_ini}",
+        "--cov-report=",
+    ]
+
+
 def build_scope(root: Path, raw: Path, obligation_manifest: dict[str, Any]) -> dict[str, Any]:
     """Build disjoint whole-module shards, per-shard coverage paths, and tail checks."""
     raw.mkdir(parents=True, exist_ok=True)
@@ -480,13 +500,8 @@ def build_scope(root: Path, raw: Path, obligation_manifest: dict[str, Any]) -> d
         + "\n",
         encoding="utf-8",
     )
+    write_shard_coverage_config(raw, root)
     shard_ini = raw / "coverage_shards.ini"
-    shard_ini.write_text(
-        "[run]\nbranch = False\nparallel = True\ninclude =\n    "
-        + "\n    ".join(str(root / rel) for rel in OWNED)
-        + "\n",
-        encoding="utf-8",
-    )
     orig_files = sorted({nid.split("::")[0] for nid in obligation_manifest["original_node_ids"]})
     v780_shared = {
         "tests/python/test_primary_publication_7928.py",
@@ -643,6 +658,7 @@ def build_scope(root: Path, raw: Path, obligation_manifest: dict[str, Any]) -> d
             "-p",
             "carnot.reporting.receipt_qualification_9125",
             f"--cov={root / 'python' / 'carnot' / 'reporting'}",
+            f"--cov={root / 'python' / 'carnot' / 'agentic'}",
             f"--cov={root / 'scripts' / 'experiments'}",
             f"--cov-config={ini_path}",
             "--cov-report=",

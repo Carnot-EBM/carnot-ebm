@@ -964,3 +964,54 @@ Live Kaggle standings and the full discussion feed remained unreadable, limiting
 
 Live Kaggle standings and the full discussion feed remained inaccessible, limiting coverage.
 
+## 2026-11-21 14:10 UTC -- NEW
+
+- **Compute rules changed:** Kaggle replaced H100s with RTX 6000 accelerators and extended notebook runtime from **6 to 9 hours**. [Staff announcement](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/697944).
+- **November 9 writeups reveal public leaderboard progress:** Tufa Labs reported **70.2%, second place**, using Qwen3.8-Flash-Next with its “seal” harness. [Tufa writeup](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/general-approaches-now-beat-domain-specific-tricks). Turducken reported **56.02%, fifth place**. [Turducken writeup](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-5th-stuffing-the-turducken).
+
+Private standings remain unverified; the public ranks above are team-reported.
+
+## 2026-11-22 14:12 UTC -- NEW
+
+- **Milestone #2 winners, announced October 1:** Daniel Franzen — **27.9%, $25,000**; Lord Han Solo — **23.8%, $7,500**; Lohit Siriki — **22.5%, $5,000**. All three open-sourced their solutions. [ARC Prize announcement](https://x.com/arcprize/status/2105737436450201734)
+
+- **September 3: benchmark reporting changed.** ARC Prize now separates Standard and Provider Adapter harness results. GPT-6 Astra scored **62.7%** and **99.9%**, respectively, on ARC-AGI-3 Semi-Private. [Official blog](https://arcprize.org/blog/astra)
+
+- **November 17: GPT-6.2 Astra reached 100.0%** with the Provider Adapter harness at xhigh reasoning; its best Standard harness score was **70.3%** at max reasoning. These are verified benchmark results, separate from Kaggle competition standings. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+
+## 2026-11-23 14:13 UTC -- NEW
+
+- **Final public leaderboard:** Yi-Chia Chen announced first place with **75.56%** on November 4. [Announcement](https://x.com/YiChiaChentw/status/2118030083214688454)
+
+- **November 9:** Tufa Labs reported **second place publicly, 70.2%**, and released its final “seal” harness using Qwen3.8-Flash-Next. [Kaggle writeup](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/general-approaches-now-beat-domain-specific-tricks)
+
+- **November 9:** Official verified results show Claude Fable 5.2 reaching **81.2% Standard** and **97.7% Provider Adapter** on ARC-AGI-3 Semi-Private, separate from Kaggle standings. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+
+## 2026-11-24 14:12 UTC -- NEW
+
+- **November 17:** Official ARC-AGI-3 Semi-Private results: GPT-6.2 Astra reached **100.0% Provider Adapter** (xhigh) and **70.3% Standard** (max); Sol reached **98.2% Provider Adapter** and **54.9% Standard** (max). These are separate from Kaggle standings. [Official results](https://arcprize.org/results/openai-gpt-6-2)
+
+- **November 10:** Gemini 4 Carbon’s verified Semi-Private results reached **99.1% Provider Adapter** (medium) and **65.1% Standard** (low). [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+
+- **October 1 — Milestone #2 results, absent from your supplied findings:** Daniel Franzen won **$25K** at **27.9%**; Lord Han Solo **$7.5K** at **23.8%**; Lohit Siriki **$5K** at **22.5%**. [Official announcement](https://x.com/arcprize/status/2105737436450201734)
+
+## 2026-11-25 14:13 UTC -- NEW
+
+- **November 9 — previously unreported official results:** Claude Fable 5.2 reached **81.2% Standard** (xhigh) and **97.7% Provider Adapter** (high) on ARC-AGI-3 Semi-Private. ARC notes that the evaluated xhigh checkpoint differs from the released model’s tuning. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+
+- **Closing Kaggle public standings:** Yi-Chia Chen @ Fields Model led with **75.56**, followed by **Tufa Labs (70.24)** and **NVARC3 (60.95)**. These are provisional public scores, separate from final private results. [Dated leaderboard snapshot](https://arc.markbarney.net/news/2026-11-03-closing-bell)
+
+## 2026-11-26 14:12 UTC -- NEW
+
+- **November 17:** GPT-6.2 Astra reached **100.0% Provider Adapter** (xhigh) and **70.3% Standard** (max) on ARC-AGI-3 Semi-Private. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+
+- **November 10:** Gemini 4 Carbon reached **99.1% Provider Adapter** (medium) and **65.1% Standard** (low) on ARC-AGI-3 Semi-Private. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+
+- **October 1 — Milestone #2 winners:** Daniel Franzen placed first (**27.9%, $25K**), Lord Han Solo second (**23.8%, $7.5K**), and Lohit Siriki third (**22.5%, $5K**). All three open-sourced their solutions. [Official announcement](https://x.com/arcprize/status/2105737436450201734)
+
+- **September 3:** ARC announced GPT-6 Astra’s **62.7% Standard** and **99.9% Provider Adapter** Semi-Private scores, costing approximately **$26K** and **$19K**, respectively. [Official blog](https://arcprize.org/blog/astra)
+
+## 2026-11-27 14:12 UTC -- NEW
+
+**November 9 — Claude Fable 5.2:** Its evaluated checkpoint scored **81.2% Standard (xhigh)** and **97.7% Provider Adapter (high)** on ARC-AGI-3 Semi-Private, leading the current [Standard leaderboard](https://arcprize.org/leaderboard). ARC notes that the released model’s xhigh tuning differs from the tested checkpoint. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+

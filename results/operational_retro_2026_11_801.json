@@ -1,0 +1,30 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.801",
+  "generated_at": "2026-11-25T03:39:15Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0,
+  "experiments_completed": 0,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": false,
+  "timing_integrity_mismatch": false,
+  "summary": "No data available this milestone: 0 experiments completed (0 compute-bound) and 0 total wall-time minutes were recorded for 2026.11.801 after checking both live git-log and disk-mtime reconstruction. Because 0 compute-bound tasks ran (slowest_experiments: [], gpu_idle_on_compute_bound_tasks: null), DualGPURunner did not apply and GPU STATE reported GPU monitor not available.",
+  "bottlenecks_identified": [
+    "No data available this milestone for compute-bound or synthesis experiment wall-time bottlenecks: live git-log and disk-mtime reconstruction both found 0 experiment commits since activation of 2026.11.801 (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: []).",
+    "No data available this milestone for GPU utilization or DualGPURunner engagement: GPU STATE reported GPU monitor not available while 0 compute-bound tasks executed (gpu_idle_on_compute_bound_tasks: null; GPU idle is not flagged as a bottleneck)."
+  ],
+  "improvements_suggested": [
+    "Write an explicit conductor dispatch manifest at milestone activation and task launch so operational retrospectives have direct execution state when git-log and disk-mtime reconstruction both return 0 commits.",
+    "Gate operational retrospective invocation on a pre-check of the active milestone queue when experiments_completed is 0.",
+    "Verify GPU monitor availability prior to dispatching compute-bound tasks in the next milestone while keeping DualGPURunner scoped only to tasks loading 2+ models in parallel."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Log milestone-activation and per-task launch events in a conductor ledger independent of git commits and file mtimes.",
+    "Run a pre-retrospective queue-dispatch check whenever both live git-log and disk-mtime reconstruction report 0 completed experiments.",
+    "Restore GPU monitor telemetry ahead of future compute-bound workloads without applying DualGPURunner to single-model tasks."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Because TIMING DATA reports no experiment commits found since activation of 2026.11.801 across live git-log and disk-mtime reconstruction (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0) and GPU STATE reports GPU monitor not available, every timing and GPU question resolves to no data available this milestone. Recording this zero-experiment state directly satisfies the anti-hallucination guard without extrapolating from prior runs."
+}

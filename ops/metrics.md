@@ -1,5 +1,155 @@
 # Carnot — Session Metrics
 
+## Session: 2026-11-26 Milestone 2026.11.804 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-26T00:06:41Z | 2026-11-26T00:07:26Z | Wrote operational retro for milestone 2026.11.804 (`results/operational_retro_2026_11_804.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-25 Milestone 2026.11.803 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-25T17:23:34Z | 2026-11-25T17:24:29Z | Wrote operational retro for milestone 2026.11.803 (`results/operational_retro_2026_11_803.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-25 Milestone 2026.11.802 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-25T10:39:36Z | 2026-11-25T10:40:55Z | Wrote operational retro for milestone 2026.11.802 (`results/operational_retro_2026_11_802.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-25 Milestone 2026.11.801 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-25T03:39:28Z | 2026-11-25T03:40:19Z | Wrote operational retro for milestone 2026.11.801 (`results/operational_retro_2026_11_801.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-24 Milestone 2026.11.799 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-24T14:04:09Z | 2026-11-24T14:05:30Z | Wrote operational retro for milestone 2026.11.799 (`results/operational_retro_2026_11_799.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-24 Milestone 2026.11.798 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-24T07:19:01Z | 2026-11-24T07:20:38Z | Wrote operational retro for milestone 2026.11.798 (`results/operational_retro_2026_11_798.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-24 Milestone 2026.11.798 Research Planning
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-24T02:31:38Z | 2026-11-24T02:41:26Z | Planned milestone `2026.11.798` (`Exp9395`–`Exp9408`), preserved V797 files, appended V798 literature scan to `research-references.md`, wrote matching `openspec/change-proposals/research-roadmap-vNEXT.md` and `research-roadmap-next.yaml`, passed all roadmap linters | ~35k |
+
+---
+
+## Session: 2026-11-24 Milestone 2026.11.797 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-24T00:44:33Z | 2026-11-24T00:45:40Z | Wrote operational retro for milestone 2026.11.797 (`results/operational_retro_2026_11_797.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-23 Milestone 2026.11.795 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-23T11:24:25Z | 2026-11-23T11:25:45Z | Wrote operational retro for milestone 2026.11.795 (`results/operational_retro_2026_11_795.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
+## Session: 2026-11-23 Milestone 2026.11.794 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-23T04:57:50Z | 2026-11-23T04:59:00Z | Wrote operational retro for milestone 2026.11.794 (`results/operational_retro_2026_11_794.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
+## Session: 2026-11-22 Milestone 2026.11.792 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-22T07:57:15Z | 2026-11-22T07:58:29Z | Wrote operational retro for milestone 2026.11.792 (`results/operational_retro_2026_11_792.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
+## Session: 2026-11-22 Milestone 2026.11.791 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-22T01:29:06Z | 2026-11-22T01:30:25Z | Wrote operational retro for milestone 2026.11.791 (`results/operational_retro_2026_11_791.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
+## Session: 2026-11-21 Milestone 2026.11.790 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-21T20:22:04Z | 2026-11-21T20:23:45Z | Wrote operational retro for milestone 2026.11.790 (`results/operational_retro_2026_11_790.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
+## Session: 2026-11-21 Exp9286 / V790 Contract Isolated Root Repair
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-21T17:23:16Z | 2026-11-21T17:45:16Z | Isolate pre-run V790 contract root (`790` in `CAPSTONES`) in `python/carnot/reporting/historical_contract_inputs.py` so `test_v790_contract_9283.py` passes alongside post-run V790 deliverables (`experiment_9284`, `experiment_9286`) | ~35k |
+
+---
+
+## Session: 2026-11-21 Milestone 2026.11.789 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-21T11:07:52Z | 2026-11-21T11:09:15Z | Wrote operational retro for milestone 2026.11.789 (`results/operational_retro_2026_11_789.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~15k |
+
+---
+
 ## Session: 2026-11-20 Milestone 2026.11.788 Operational Retrospective
 
 ### Turn Log
@@ -4807,3 +4957,45 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 
 | 2 | 2026-11-05T23:49:12Z | 2026-11-06T02:45:24Z | Outer loop: read Nature Comms paper on pruning random resistive memory; answered in chat, then wrote reading note `docs/research-notes/pruning-random-resistive-memory-2026-11-05.md`. | unavailable |
 | 3 | 2026-11-06T13:30:15Z | 2026-11-06T16:28:32Z | Outer loop: read arXiv 2610.41169 (ImplicitHop); answered in chat, then wrote reading note `docs/research-notes/implicithop-knowledge-integration-2026-11-06.md`. | unavailable |
+
+
+## Session: 2026-11-22 Victris sub-5ms per-tick latency GC-pause guard
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-22T07:11:04Z | 2026-11-22T07:38:15Z | Fix failing smart-subset test `test_victris_td_calibration_9314.py::test_td_calibration_replay_arena_both_branches_and_private_cli_controls` by suspending automatic cyclic GC during per-tick `time.thread_time_ns()` latency windows in Victris modules (`td_calibration.py`, `replay_auditor.py`, `conformal_policy.py`, `calibrated_selector.py`, `selfplay_arena.py`), regenerate `results/experiment_9314_v792_victris_td_calibration_replay.json`, and verify 100% statement coverage and sequential single-process execution. | ~85k |
+
+
+## Session: 2026-11-22 Milestone 2026.11.793 Operational Retrospective
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-22T22:21:40Z | 2026-11-22T22:22:48Z | Write operational retrospective for milestone 2026.11.793 (`results/operational_retro_2026_11_793.json`) preserving locked fields and appending `ops/changelog.md` and `docs/research-log.md`. | unavailable |
+
+
+## Session: 2026-11-23 Milestone 2026.11.796 Operational Retrospective
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-23T17:57:01Z | 2026-11-23T17:58:04Z | Write operational retrospective for milestone 2026.11.796 (`results/operational_retro_2026_11_796.json`) preserving locked fields and appending `ops/changelog.md` and `docs/research-log.md`. | unavailable |
+
+
+## Session: 2026-11-23 Milestone 2026.11.797 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-23T20:06:33Z | 2026-11-23T20:13:55Z | Plan milestone 2026.11.797 (Exp9381-Exp9394): scan arXiv and secondary sources, append `research-references.md`, preserve V796 queue and design byte-for-byte, emit matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md`, and pass all roadmap parity and lint checks. | unavailable |
+
+
+## Session: 2026-11-24 Milestone 2026.11.800 Operational Retrospective
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-24T20:55:54Z | 2026-11-24T20:56:36Z | Write operational retrospective for milestone 2026.11.800 (`results/operational_retro_2026_11_800.json`) preserving locked fields and appending `ops/changelog.md` and `docs/research-log.md`. | unavailable |
+
+
+## Session: 2026-11-25 Milestone 2026.11.804 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-25T19:12:49Z | 2026-11-25T19:23:26Z | Plan milestone 2026.11.804 (Exp9479-Exp9492): scan arXiv and secondary sources, append `research-references.md`, preserve V803 queue and design byte-for-byte, emit matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md`, and pass all parity, gate, schema, and exclusion-manifest linters. | unavailable |

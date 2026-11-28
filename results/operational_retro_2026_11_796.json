@@ -1,0 +1,31 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.796",
+  "generated_at": "2026-11-23T17:56:41Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0,
+  "experiments_completed": 0,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": false,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.796 recorded 0 experiments completed (0 compute-bound) and 0 minutes of total wall time, as neither live git-log nor disk-mtime reconstruction found experiment commits since milestone activation. GPU state reported that the GPU monitor was not available.",
+  "bottlenecks_identified": [
+    "no data available this milestone: 0 experiments completed and 0 minutes of wall time recorded since activation of 2026.11.796",
+    "Operational retrospective triggered on an empty milestone window with 0 completed experiments",
+    "GPU monitor was not available during milestone state collection"
+  ],
+  "improvements_suggested": [
+    "Short-circuit or bypass full agentic retrospective runs when experiments_completed is 0",
+    "Audit milestone activation to retrospective trigger sequencing so retrospectives run only after scheduled experiments execute",
+    "Restore GPU monitor availability before dispatching compute-bound tasks in the next milestone"
+  ],
+  "top_3_highest_leverage_actions": [
+    "Gate operational retrospective execution on experiments_completed > 0 or emit a deterministic zero-data artifact directly from the conductor",
+    "Verify milestone experiment dispatch scheduling when 0 experiment commits are detected after activation",
+    "Ensure GPU monitoring hook is active prior to compute-bound task scheduling"
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "With 0 experiments completed and 0 compute-bound tasks recorded in milestone 2026.11.796, gpu_idle_on_compute_bound_tasks is null and no experiment runtime or multi-model GPU utilization bottlenecks existed to measure. Avoiding agent turns on zero-experiment milestones is the main operational efficiency gain available from this observation."
+}

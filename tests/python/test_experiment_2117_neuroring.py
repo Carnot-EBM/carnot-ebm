@@ -12,14 +12,21 @@ from experiment_2117_neuroring import main
 
 RESULT_PATH = REPO_ROOT / "results" / "experiment_2117_neuroring.json"
 
+
 def test_experiment_2117(tmp_path, monkeypatch):
-    """Test that the experiment script runs and generates valid JSON."""
+    """REQ-SAMPLE-2117: the experiment generates valid private JSON."""
+    production = RESULT_PATH
+    original = production.read_bytes()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        sys.modules[__name__], "RESULT_PATH", tmp_path / "results" / production.name
+    )
     # Run the experiment
     exit_code = main()
     assert exit_code == 0
 
     assert RESULT_PATH.exists()
-    
+
     with open(RESULT_PATH) as f:
         artifact = json.load(f)
 
@@ -30,3 +37,4 @@ def test_experiment_2117(tmp_path, monkeypatch):
     assert metrics["ring_size"] == 8
     assert metrics["total_sweeps"] == 2000
     assert metrics["latency_cycles_per_sweep"] == 4  # ring_size // 2
+    assert production.read_bytes() == original

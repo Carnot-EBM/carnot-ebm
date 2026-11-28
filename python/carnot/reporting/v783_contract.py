@@ -140,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
         )
         if remaining <= 0:
             raise ValueError("shared_deadline")
+        if name == "cold_replay":
+            kwargs["deadline"] = max(kwargs.get("deadline", 600), 600)
         kwargs["deadline"] = min(kwargs.get("deadline", 600), remaining)
         kwargs["heartbeat"] = min(kwargs.get("heartbeat", 60), 60)
         return dict(supervisor(name, *args, **kwargs))

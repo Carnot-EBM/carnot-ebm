@@ -211,7 +211,7 @@ def _template_for_output(output_path: Path) -> ExperimentTemplate:
         return ExperimentTemplate(
             exp_id=2044,
             title="AIA Gumbel Sampler Simulator",
-            deliverable=output_path.name,
+            deliverable=str(output_path),
             requires_gpu=False,
             repo_root=output_path.parent,
             seed=2044,

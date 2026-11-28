@@ -60,16 +60,22 @@ def validate_artifact_output_root(raw: str | Path) -> Path:
 
     repo = _canonical_repo_root()
     prod = production_artifact_root()
-    temp_root = Path(tempfile.gettempdir()).resolve()
+    temp_roots = {
+        Path(tempfile.gettempdir()).resolve(),
+        Path("/tmp").resolve(),
+        Path("/var/tmp").resolve(),
+    }
 
     if resolved in (repo, prod) or _is_relative_to(resolved, repo):
         raise ArtifactPathError(
             f"{ARTIFACT_ROOT_ENV} may not point inside the repository: {resolved}"
         )
-    if resolved == temp_root:
+    if resolved in temp_roots:
         raise ArtifactPathError(f"{ARTIFACT_ROOT_ENV} may not be the broad temp root: {resolved}")
-    if not _is_relative_to(resolved, temp_root):
-        raise ArtifactPathError(f"{ARTIFACT_ROOT_ENV} must resolve inside {temp_root}: {resolved}")
+    if not any(_is_relative_to(resolved, temp_root) for temp_root in temp_roots):
+        raise ArtifactPathError(
+            f"{ARTIFACT_ROOT_ENV} must resolve inside a temporary directory: {resolved}"
+        )
     return resolved
 
 
@@ -191,6 +197,10 @@ def resolve_legacy_results_write_path(
     candidate = Path(raw).expanduser()
     prod = production_artifact_root(root=root)
     if is_legacy_results_path(candidate):
+        if root is None and not _is_relative_to(Path.cwd().resolve(), _canonical_repo_root()):
+            return resolve_experiment_artifact_path(
+                candidate, root=Path.cwd(), ensure_parent=ensure_parent, allow_override=False
+            )
         return resolve_experiment_artifact_path(
             candidate,
             root=root,

@@ -2397,6 +2397,13 @@ verdict, `reproduced_auroc_mean == null`, `per_seed_aurocs == []`, and
 ### REQ-PUBLISH-026: HuggingFace Publish Retry
 The experiment 1750 huggingface retry runner MUST attempt to upload the smallest model in models/ with a no-emoji model card. If credentials pass, it MUST upload and record hf_upload_succeeded = True. If blocked, it MUST emit an honest verdict of "blocked_credentials".
 
+#### SCENARIO-PUBLISH-1750-PRIVATE-OUTPUT
+
+Exp1750 SHALL resolve its CWD-relative `results/` destination before opening the
+deliverable. A caller's private working directory SHALL retain its result beside
+its private model inputs while the tracked-result guard continues to protect
+repository evidence. Model cards SHALL remain in separate temporary staging.
+
 ### REQ-PUBLISH-027: Position Paper Nexus
 The experiment 1913 architecture paper workflow MUST draft the position paper nexus and update the architecture document. It MUST produce an artifact at `results/experiment_1913_arch_paper.json` with the schema `carnot.arch_paper.v1` and record the status and an honest verdict indicating readiness.
 

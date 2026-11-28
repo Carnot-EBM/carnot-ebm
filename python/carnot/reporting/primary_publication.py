@@ -11,11 +11,16 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 from typing import Any
 
-from carnot.reporting.current_work_receipt import atomic_json, sha256_file
-from scripts.conductor_gates import _find_artifact_by_task_id, evaluate_gates
-from scripts.in_process_doc_reconcile import classify_artifact, find_artifact
+_REPO_ROOT = str(Path(__file__).resolve().parents[3])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from carnot.reporting.current_work_receipt import atomic_json, sha256_file  # noqa: E402
+from scripts.conductor_gates import _find_artifact_by_task_id, evaluate_gates  # noqa: E402
+from scripts.in_process_doc_reconcile import classify_artifact, find_artifact  # noqa: E402
 
 
 def validate_primary(value: Any, output: Path) -> None:

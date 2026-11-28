@@ -67,19 +67,20 @@ def authenticate(root: Path, raw: Path) -> Json:
     ]
     for reference in [*snapshots.values(), *value["code_config_hashes"]]:
         source = Path(reference["path"])
+        resolved = s.resolve_historical_source(source, reference["sha256"])
         work["checks"].append(
             s.gate(
                 source,
                 "sha256",
                 reference["sha256"],
-                s.ref(source)["sha256"] or "missing_file",
+                s.ref(resolved)["sha256"] or "missing_file",
                 "authority_bytes",
                 "original_authority",
             )
         )
         if not work["checks"][-1]["passed"]:
             return work
-        work["references"].append(reference)
+        work["references"].append(dict(reference, path=str(resolved), producer_path=str(source)))
     target = raw / "inputs" / path.name
     target.write_bytes(path.read_bytes())
     work["schedule_primary_reference"] = dict(
@@ -336,7 +337,8 @@ def replay(path: Path) -> Json:
     if value["reproducibility_checksum"] != s.canonical_hash(saved):
         raise ValueError("replay_hash")
     for reference in value["source_references"] + value["code_config_hashes"]:
-        s.prior.old.bound(reference)
+        resolved = s.resolve_historical_source(Path(reference["path"]), reference["sha256"])
+        s.prior.old.bound(dict(reference, path=str(resolved)))
     if "schedule_primary_reference" in work:
         primary = s.prior.old.bound(work["schedule_primary_reference"])
         if s.ref(primary)["sha256"] != PIN:

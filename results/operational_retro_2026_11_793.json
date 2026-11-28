@@ -1,0 +1,42 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.793",
+  "generated_at": "2026-11-22T22:21:27Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 39.9,
+  "experiments_completed": 2,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9326: Remediate all five measured Exp9271 validation shard defects without we",
+      "duration_minutes": 39.54,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9325: Isolate V792 historical root, qualify sixteen consumer shards with comp",
+      "duration_minutes": 0.35,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.793 completed 2 synthesis-only experiments (0 compute-bound) in 39.9 wall-time minutes (40 minutes / 0.7 hours, averaging 20 minutes per experiment) via disk-mtime reconstruction (retro_timing_fallback, as the live git-log path found 0 commits). Exp9326 took 39.54 minutes (40min) and Exp9325 took 0.35 minutes (0min), while gpu_idle_on_compute_bound_tasks is null with 0 compute-bound tasks and GPU STATE reporting GPU monitor not available.",
+  "bottlenecks_identified": [
+    "Synthesis-only task Exp9326 (Exp9326: Remediate all five measured Exp9271 validation shard defects without we, compute_bound: false) accounted for 39.54 minutes (40min) of the 39.9 total wall-time minutes (40 minutes / 0.7 hours), compared to 0.35 minutes (0min) for Exp9325 (Exp9325: Isolate V792 historical root, qualify sixteen consumer shards with comp, compute_bound: false).",
+    "Live git-log timing attribution found 0 commits for milestone 2026.11.793, forcing retro_timing_fallback to reconstruct the 39.9 wall-time minutes across the 2 completed experiments from disk mtime.",
+    "GPU STATE reported GPU monitor not available (no data available this milestone for GPU telemetry); because 0 compute-bound experiments ran (all 2 completed experiments were synthesis-only), gpu_idle_on_compute_bound_tasks is null and 0% GPU on synthesis-only work is not a GPU bottleneck."
+  ],
+  "improvements_suggested": [
+    "Scope validation shard defect remediation and verification runs incrementally during synthesis-only experiments like Exp9326 (39.54 minutes / 40min) so single-experiment duration approaches the 20-minute milestone average or Exp9325 (0.35 minutes / 0min).",
+    "Ensure experiment commits are recorded on the live git-log path during milestone execution so timing extraction does not find 0 commits and fall back to disk-mtime reconstruction (retro_timing_fallback).",
+    "Restore GPU monitor availability before future milestones with compute-bound (GGUF/CUDA/requires_gpu) tasks execute; retain DualGPURunner solely for compute-bound tasks loading 2+ models in parallel (not applicable here with 0 compute-bound experiments)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Incrementalize shard defect verification in synthesis-only tasks like Exp9326 (39.54 minutes of 39.9 total wall-time minutes) to reduce synthesis wall time toward the 20-minute per-experiment average.",
+    "Fix live git-log commit recording so milestone timing does not find 0 commits and rely on retro_timing_fallback disk-mtime reconstruction.",
+    "Restore the GPU monitor daemon (currently reporting GPU monitor not available) ahead of future milestones containing compute-bound tasks."
+  ],
+  "estimated_time_savings_pct": 20,
+  "meta_reflection": "All 2 completed experiments in milestone 2026.11.793 (Exp9326 at 39.54 minutes and Exp9325 at 0.35 minutes, totaling 39.9 wall-time minutes / 40 minutes / 0.7 hours, averaging 20 minutes per experiment) were synthesis-only (0 compute-bound), so gpu_idle_on_compute_bound_tasks is null and DualGPURunner was not applicable. Execution efficiency was dominated by Exp9326 (39.54 minutes) and observability was limited by 0 commits on the live git-log path (requiring disk-mtime reconstruction) and GPU monitor not available."
+}

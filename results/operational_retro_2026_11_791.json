@@ -1,0 +1,42 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.791",
+  "generated_at": "2026-11-22T01:28:54Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0.4,
+  "experiments_completed": 2,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9297: Split V788 consumer shard, isolate V790 historical root, qualify eleven",
+      "duration_minutes": 0.38,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9300: Build Victris fog-of-war belief tracker, online conformal risk-controll",
+      "duration_minutes": 0.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.791 completed 2 experiments (0 compute-bound, 2 synthesis-only) in 0.4 total wall-time minutes (0 minutes / 0.0 hours, averaging 0 minutes per experiment) under disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits). Both completed tasks were synthesis-only: Exp9297 (0.38 minutes / 0min) and Exp9300 (0.01 minutes / 0min). With 0 compute-bound tasks executed and GPU monitor not available, gpu_idle_on_compute_bound_tasks is null and no data is available this milestone for compute-bound durations or GPU telemetry.",
+  "bottlenecks_identified": [
+    "Synthesis-only Exp9297 (Split V788 consumer shard, isolate V790 historical root, qualify eleven) accounted for 0.38 minutes (0min) of the 0.4 total wall-time minutes (0 minutes / 0.0 hours), while synthesis-only Exp9300 (Build Victris fog-of-war belief tracker, online conformal risk-controll) took 0.01 minutes (0min).",
+    "Timing telemetry required disk-mtime reconstruction (retro_timing_fallback, reconstructed_from_disk_mtime: true) because the live git-log path found 0 commits.",
+    "No data available this milestone for GPU utilization or hardware state because GPU STATE reported 'GPU monitor not available' and 0 compute-bound experiments ran (compute_bound_experiments_count: 0, gpu_idle_on_compute_bound_tasks: null; 0% GPU on synthesis-only tasks is expected behavior and not a GPU idle bottleneck)."
+  ],
+  "improvements_suggested": [
+    "Pre-index and cache split V788 consumer shard, isolated V790 historical root, and eleven-item qualification inputs in synthesis-only Exp9297 (0.38 minutes / 0min) alongside Victris fog-of-war belief tracker and online conformal risk-control outputs in synthesis-only Exp9300 (0.01 minutes / 0min).",
+    "Persist direct per-experiment start and completion timestamps in the conductor execution ledger so milestone timing does not fall back to disk-mtime reconstruction (retro_timing_fallback) when live git-log finds 0 commits.",
+    "Restore GPU monitor availability before future compute-bound experiments run while keeping DualGPURunner gated strictly on compute-bound tasks that load 2+ models in parallel (0 compute-bound tasks ran in 2026.11.791)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Cache split V788 consumer shard, isolated V790 historical root, and eleven-item qualification receipts from Exp9297 (0.38 minutes / 0min) alongside Victris fog-of-war belief tracker and online conformal risk-control outputs from Exp9300 (0.01 minutes / 0min) for downstream synthesis tasks.",
+    "Record authoritative per-experiment start and end timestamps directly during execution to eliminate retro_timing_fallback when the live git-log path finds 0 commits.",
+    "Re-enable GPU monitor telemetry ahead of upcoming compute-bound milestones without enforcing DualGPURunner on synthesis-only or single-model tasks."
+  ],
+  "estimated_time_savings_pct": 25,
+  "meta_reflection": "Execution across the 2 synthesis-only experiments totaled 0.4 wall-time minutes (0 minutes / 0.0 hours, 0 minutes average per experiment), led by splitting the V788 consumer shard, isolating the V790 historical root, and qualifying eleven items in Exp9297 (0.38 minutes / 0min) followed by building the Victris fog-of-war belief tracker and online conformal risk control in Exp9300 (0.01 minutes / 0min). Because 0 compute-bound experiments executed and the GPU monitor was not available, GPU idle and DualGPURunner checks did not apply (gpu_idle_on_compute_bound_tasks: null), making cached historical-root and shard qualification artifacts and direct conductor timestamp logging the primary operational improvements for the next milestone."
+}

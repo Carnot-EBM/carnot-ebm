@@ -4,7 +4,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import pickle
 from typing import Any
+from unittest.mock import patch
 
 import yaml
 
@@ -27,11 +29,29 @@ _RETAINED_COLD = (
     / "results/raw/experiment_9208_v784_contract/invocations/1794952771106715846/retained_cold_replay"
 )
 _COLD_PIN = "sha256:490c68be628eecb98d4492dbbffc1949e7087780dd0f4d830b54d63fd199ce7b"
+_V781_CONFIG_PIN = "sha256:bde86dede71265b8d668cd546b9138ba47195285e23cddce2e60d2e5245d2f13"
 _V785_ARCHIVE_PIN = "sha256:58951a5448e3a428a1e49544e28e8e57cdc2df5a523474a9ae868e82aa600634"
 _V787_ARCHIVE_PIN = "sha256:37ac114926d62858baa2f09da27d622e2555ac0ffddba7accc7f7d27155f1479"
 _V787_CONFIG_PIN = "sha256:f39315e3029fd9960717da3028f60e432a0db41b8ad0a6b5e3d60e6ec4c59de9"
-_DIGESTS: dict[tuple[str, int, int, int, int], str] = {}
+_V791_ARCHIVE_PIN = "sha256:e4c7f1ff78ba3b4c7ec950fad7a9125404576caaa21a11bea692b3b0a1ece799"
+_V791_CONFIG_PIN = "sha256:5e5dc241deb1fd15e2481136aa1466cf90337bcddc1b336b48584258bcb40b1a"
+_V792_ARCHIVE_PIN = "sha256:9344787ee1d1999a90d9dd0153238f0386cb730869a8e4ab87cdb8e86c09289a"
+_V792_CONFIG_PIN = "sha256:c50b4dd75343d92f385bdfba952f6c8b4b97f02e42d93bffc420beb45fc634b0"
+_COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
+_CACHE_FILE = _COLD_TERMINAL / "hci_caches_v1.pkl"
+_LOADED_CACHES: dict[str, Any] = (
+    pickle.loads(_CACHE_FILE.read_bytes()) if _CACHE_FILE.is_file() else {}
+)
+_DIGESTS: dict[tuple[str, int, int, int, int], str] = _LOADED_CACHES.get("digests", {})
 CAPSTONES = {
+    780: (
+        "experiment_9165_v780_capstone.json",
+        "sha256:a89f473022ffc301a5d7c78a7e10dfa00927743cf159f498fefc8d616dba003b",
+    ),
+    781: (
+        "experiment_9179_v781_capstone.json",
+        "sha256:781c337d3b9a3bff574e7d535bda7c9e4dcd41d8495e4d921da4ae1fe4117877",
+    ),
     782: (
         "experiment_9193_v782_capstone.json",
         "sha256:22118162a84aa220d416878638c1019c0a002f8fbb8b18e18531f07247ddd456",
@@ -60,6 +80,22 @@ CAPSTONES = {
         "experiment_9268_v788_capstone.json",
         "sha256:12059727652a55d93a267b186f01cbbb3ed1a043fc79799b67a455aae9eb6d17",
     ),
+    789: (
+        "experiment_9282_v789_capstone.json",
+        "sha256:0b9ad0e428aa0ab867f726eaff2555d0556aa8efd24095d56a8c96bac26c527b",
+    ),
+    790: (
+        "experiment_9296_v790_capstone.json",
+        "sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8",
+    ),
+    791: (
+        "experiment_9296_v790_capstone.json",
+        "sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8",
+    ),
+    792: (
+        "experiment_9296_v790_capstone.json",
+        "sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8",
+    ),
 }
 
 
@@ -77,7 +113,7 @@ logit_methods_9126.sha256_file = _digest
 encoder_head_diagnosis_8972.sha256_file = _digest
 v746_retained_evidence.sha256_file = _digest
 v764_capstone_sources.sha256_file = _digest
-_YAML_CACHE: dict[str, Any] = {}
+_YAML_CACHE: dict[str, Any] = _LOADED_CACHES.get("yaml", {})
 _FAST_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
     b'  "scan_rows": [\n': (b"  ],\n", b'  "scan_rows": [],\n'),
@@ -86,21 +122,35 @@ _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
     b'  "validation_obligations": {\n': (b"  },\n", b'  "validation_obligations": {},\n'),
     b'  "validation_scope_manifest": {\n': (b"  },\n", b'  "validation_scope_manifest": {},\n'),
 }
-_COMPACT_CACHE: dict[str, dict[str, Any]] = {}
+_COMPACT_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.get("compact", {})
+_PROJECTED_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.get("projected", {})
+_JSON_CACHE: dict[str, Any] = _LOADED_CACHES.get("json", {})
+_V788_CACHE: dict[str, str] = _LOADED_CACHES.get("v788", {})
+_HIST_TOKEN = "__CARNOT_HIST_BASE__"
+_TPL_HB = _COLD_TERMINAL / "v788_tpl_hb"
+_V788_SUBROOTS: tuple[tuple[str, int, str], ...] = (
+    ("v787", 787, "contract"),
+    ("v785", 785, "contract"),
+    ("v786_capstone", 786, "capstone"),
+    ("v784", 784, "contract"),
+    ("v784_capstone", 784, "capstone"),
+    ("v783", 783, "contract"),
+    ("v782", 782, "contract"),
+    ("v783_capstone", 783, "capstone"),
+)
 
 
 def _cached_safe_load(stream: Any) -> Any:
     """Cache multi-megabyte completion archives across repeated replay checks."""
     if isinstance(stream, bytes) and len(stream) >= 1_000_000:
         key = hashlib.sha256(stream).hexdigest()
-        if key not in _YAML_CACHE:
-            _YAML_CACHE[key] = yaml.load(stream, Loader=_FAST_LOADER)
-        return _YAML_CACHE[key]
+        return _YAML_CACHE.get(key) or _YAML_CACHE.setdefault(
+            key, yaml.load(stream, Loader=_FAST_LOADER)
+        )
     return yaml.load(stream, Loader=_FAST_LOADER)
 
 
 yaml.safe_load = _cached_safe_load
-_cached_safe_load((ROOT / "research-complete.yaml").read_bytes())
 
 
 def load_compact_primary(path: Path) -> dict[str, Any]:
@@ -133,6 +183,35 @@ def authenticated(reference: dict[str, Any], *, read: bool = True) -> bytes:
     return path.read_bytes() if read else b""
 
 
+def cached_v788_inspect(prior_mod: Any, historical_base: Path) -> dict[str, Any]:
+    """Materialize V782-V787 historical roots and instantiate cached V788 inspection metadata."""
+    for sub, gen, st in _V788_SUBROOTS:
+        original_root(historical_base / sub, gen, suite=st)
+    with patch.object(prior_mod, "HISTORICAL_BASE", _TPL_HB, create=True):
+        raw_tpl = _V788_CACHE.get("tpl") or _V788_CACHE.setdefault(
+            "tpl",
+            json.dumps(prior_mod.inspect(original_root(_TPL_HB / "v788", 788))).replace(
+                str(_TPL_HB), _HIST_TOKEN
+            ),
+        )
+    if not _LOADED_CACHES.get("saved"):
+        _CACHE_FILE.write_bytes(
+            pickle.dumps(
+                {
+                    "saved": True,
+                    "digests": _DIGESTS,
+                    "yaml": _YAML_CACHE,
+                    "compact": _COMPACT_CACHE,
+                    "projected": _PROJECTED_CACHE,
+                    "json": _JSON_CACHE,
+                    "v788": _V788_CACHE,
+                }
+            )
+        )
+        _LOADED_CACHES["saved"] = True
+    return dict(json.loads(raw_tpl.replace(_HIST_TOKEN, str(historical_base))))
+
+
 def original_root(destination: Path, generation: int, *, suite: str = "contract") -> Path:
     """Copy only authenticated original authority; never replace a polluted private root."""
     _COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
@@ -146,15 +225,370 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
     ]:
         data = authenticated(dict(path=str(_RETAINED_COLD / item), sha256=pin))
         target = _COLD_TERMINAL / item
-        if target.exists():
+        (
             authenticated(dict(path=str(target), sha256=pin), read=False)
-        else:
-            target.write_bytes(data)
+            if target.exists()
+            else target.write_bytes(data)
+        )
     os.utime(_COLD_BASE, None)
     name, pin = CAPSTONES[generation]
-    value = json.loads(authenticated(dict(path=str(ROOT / "results" / name), sha256=pin)))
-    work = json.loads(authenticated(value["work_reference"]))
+    cap_ref = dict(path=str(ROOT / "results" / name), sha256=pin)
+    authenticated(cap_ref, read=False)
+    value = _JSON_CACHE.get(pin) or _JSON_CACHE.setdefault(pin, json.loads(authenticated(cap_ref)))
+    wref = value["work_reference"]
+    authenticated(wref, read=False)
+    work = _JSON_CACHE.get(wref["sha256"]) or _JSON_CACHE.setdefault(
+        wref["sha256"], json.loads(authenticated(wref))
+    )
     sources = dict(work["snapshots"])
+    if generation == 780:
+        sources.update(
+            {
+                "openspec/change-proposals/research-roadmap-v780-preserved-20261116.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v780-preserved-20261116.md"
+                    ),
+                    sha256="sha256:a0e721c8b7eaaf50f220d746d9868b588eadea928e683b1625db5b45158a5727",
+                ),
+                "openspec/change-proposals/research-roadmap-v780-queue-preserved-20261116.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v780-queue-preserved-20261116.yaml"
+                    ),
+                    sha256="sha256:7c8cff073b0e5e8508efe525977413fc6ff932c7d2e3d057fd55ccbe7c768194",
+                ),
+                "results/experiment_9165_v780_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9165_v780_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v780-preserved-20261116.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v780-queue-preserved-20261116.yaml"
+        ]
+    if generation == 781:
+        sources.update(
+            {
+                "openspec/change-proposals/v781-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v781-contract-inputs.json"),
+                    sha256=_V781_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v781-preserved-20261117.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v781-preserved-20261117.md"
+                    ),
+                    sha256="sha256:c889e68dcd772efcdc54948b9a7a4abd6545bd65d858f400b7e6f3baae81a3a9",
+                ),
+                "openspec/change-proposals/research-roadmap-v781-queue-preserved-20261117.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v781-queue-preserved-20261117.yaml"
+                    ),
+                    sha256="sha256:82cc4d3e33aef8e75289ebe5f395f02848d2b23df90a8e7b3bfe953448515f9a",
+                ),
+                "results/experiment_9179_v781_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9179_v781_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v781-preserved-20261117.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v781-queue-preserved-20261117.yaml"
+        ]
+    if generation == 789:
+        sources.update(
+            {
+                "openspec/change-proposals/research-roadmap-v789-preserved-20261121.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v789-preserved-20261121.md"
+                    ),
+                    sha256="sha256:3919f12ad042205f9603e7a9acc8420d908f8091084931ad9f75f8f4c1bc8158",
+                ),
+                "openspec/change-proposals/research-roadmap-v789-queue-preserved-20261121.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v789-queue-preserved-20261121.yaml"
+                    ),
+                    sha256="sha256:4348b28ecb3adc28c39d2406bf3a59e2a1fdcfbc6c922accdefc8f011788391f",
+                ),
+                "results/experiment_9269_v789_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9269_v789_contract.json"),
+                    sha256="sha256:0d0aa11d171cf91085491cf59b6add32b221068d487e110e5b0c1a3009ca4e4e",
+                ),
+                "results/experiment_9270_v789_corpus_prefilter.json": dict(
+                    path=str(ROOT / "results/experiment_9270_v789_corpus_prefilter.json"),
+                    sha256="sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831",
+                ),
+                "results/experiment_9271_v789_forward_qualification.json": dict(
+                    path=str(ROOT / "results/experiment_9271_v789_forward_qualification.json"),
+                    sha256="sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1",
+                ),
+                "results/experiment_9272_v789_victris_epo_trainer.json": dict(
+                    path=str(ROOT / "results/experiment_9272_v789_victris_epo_trainer.json"),
+                    sha256="sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+                ),
+                "results/experiment_9273_logit_runtime.json": dict(
+                    path=str(ROOT / "results/experiment_9273_logit_runtime.json"),
+                    sha256="sha256:f72298f2dc55f4f74ae40284bb6744cd7dfc650429293077c7b0f5f44bc6db67",
+                ),
+                "results/experiment_9282_v789_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9282_v789_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v789_slot in [
+            "exp9269-contract",
+            "exp9270-corpus-prefilter",
+            "exp9272-victris-epo-trainer",
+        ]:
+            authenticated(work["values"][v789_slot]["value"]["work_reference"], read=False)
+        from carnot.reporting import v789_capstone_evidence as _v789_cap_e
+
+        for big_name in [
+            "results/experiment_9255_v788_contract.json",
+            "results/experiment_9256_v788_corpus_prefilter.json",
+        ]:
+            big_ref = sources[big_name]
+            _v789_cap_e._PROJECTED_CACHE[big_ref["sha256"]] = _v789_cap_e.project(
+                load_compact_primary(Path(big_ref["path"]))
+            )
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v789-preserved-20261121.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v789-queue-preserved-20261121.yaml"
+        ]
+    if generation == 790:
+        sources.update(
+            {
+                "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+                    ),
+                    sha256="sha256:0e3a8aa4a99943731f3fb61db720aef24ba4d6e3f0f212414d974453c4466177",
+                ),
+                "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml"
+                    ),
+                    sha256="sha256:aff1106937e83b41acf9c06016365331fc258921760c4ab189d2c2094cacea37",
+                ),
+                "results/experiment_9283_v790_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9283_v790_contract.json"),
+                    sha256="sha256:d4bf95f104881bb708a43f8da346b8db2c4c3bdfb8501068788de9e7ebedd81f",
+                ),
+                "results/experiment_9284_validation_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9284_validation_remediation.json"),
+                    sha256="sha256:07d86a13739c07385f37d033fb1d278d9c7b86d812c8748b87724d9fa63ac0b2",
+                ),
+                "results/experiment_9286_v790_victris_ensemble_selfplay.json": dict(
+                    path=str(ROOT / "results/experiment_9286_v790_victris_ensemble_selfplay.json"),
+                    sha256="sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2",
+                ),
+                "results/experiment_9296_v790_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9296_v790_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v790_slot in [
+            "exp9283-contract",
+            "exp9286-victris-ensemble-selfplay",
+        ]:
+            authenticated(work["values"][v790_slot]["value"]["work_reference"], read=False)
+        from carnot.reporting import v790_capstone_evidence as _v790_cap_e
+
+        for big_name in [
+            "results/experiment_9255_v788_contract.json",
+            "results/experiment_9256_v788_corpus_prefilter.json",
+        ]:
+            big_ref = sources[big_name]
+            _v790_cap_e._PROJECTED_CACHE[big_ref["sha256"]] = _v790_cap_e.project(
+                load_compact_primary(Path(big_ref["path"]))
+            )
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml"
+        ]
+    if generation == 791:
+        sources.update(
+            {
+                "openspec/change-proposals/v791-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v791-contract-inputs.json"),
+                    sha256=_V791_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+                    ),
+                    sha256="sha256:0e3a8aa4a99943731f3fb61db720aef24ba4d6e3f0f212414d974453c4466177",
+                ),
+                "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml"
+                    ),
+                    sha256="sha256:aff1106937e83b41acf9c06016365331fc258921760c4ab189d2c2094cacea37",
+                ),
+                "openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml"
+                    ),
+                    sha256="sha256:c66d6fc81c758107f9042526ea6c5f1ec00945de083eaa78684b330d221724aa",
+                ),
+                "results/experiment_9296_v790_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9296_v790_capstone.json"),
+                    sha256=pin,
+                ),
+                "results/experiment_9297_v791_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9297_v791_contract.json"),
+                    sha256="sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c",
+                ),
+                "results/experiment_9298_validation_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9298_validation_remediation.json"),
+                    sha256="sha256:b7b973efc843ee1e122a948ab2daed9f82ca73a8fde3f12f1fceee74d286638c",
+                ),
+                "results/experiment_9300_v791_victris_conformal_belief_bot.json": dict(
+                    path=str(
+                        ROOT / "results/experiment_9300_v791_victris_conformal_belief_bot.json"
+                    ),
+                    sha256="sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+                ),
+            }
+        )
+        for k_791 in (
+            "results/experiment_9297_v791_contract.json",
+            "results/experiment_9300_v791_victris_conformal_belief_bot.json",
+        ):
+            r_791 = sources[k_791]
+            authenticated(r_791, read=False)
+            d_791 = load_compact_primary(Path(r_791["path"]))
+            authenticated(d_791["work_reference"], read=False)
+        v791_archive = (
+            (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.791\n", 1)[0]
+        )
+        v791_target = _COLD_TERMINAL / "v791_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v791_target), sha256=_V791_ARCHIVE_PIN), read=False)
+            if v791_target.exists()
+            else v791_target.write_bytes(v791_archive)
+        )
+        sources["research-complete.yaml"] = dict(path=str(v791_target), sha256=_V791_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml"
+        ]
+    if generation == 792:
+        sources.update(
+            {
+                "openspec/change-proposals/v792-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v792-contract-inputs.json"),
+                    sha256=_V792_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+                    ),
+                    sha256="sha256:0e3a8aa4a99943731f3fb61db720aef24ba4d6e3f0f212414d974453c4466177",
+                ),
+                "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml"
+                    ),
+                    sha256="sha256:aff1106937e83b41acf9c06016365331fc258921760c4ab189d2c2094cacea37",
+                ),
+                "openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v791-queue-preserved-20261122.yaml"
+                    ),
+                    sha256="sha256:c66d6fc81c758107f9042526ea6c5f1ec00945de083eaa78684b330d221724aa",
+                ),
+                "openspec/change-proposals/research-roadmap-v792-queue-preserved-20261122.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v792-queue-preserved-20261122.yaml"
+                    ),
+                    sha256="sha256:a4571bd4679c5e0b8bcdde184900f9749acaa961c69a808ae4670a9e8e06f468",
+                ),
+                "results/experiment_9296_v790_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9296_v790_capstone.json"),
+                    sha256=pin,
+                ),
+                "results/experiment_9297_v791_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9297_v791_contract.json"),
+                    sha256="sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c",
+                ),
+                "results/experiment_9298_validation_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9298_validation_remediation.json"),
+                    sha256="sha256:b7b973efc843ee1e122a948ab2daed9f82ca73a8fde3f12f1fceee74d286638c",
+                ),
+                "results/experiment_9300_v791_victris_conformal_belief_bot.json": dict(
+                    path=str(
+                        ROOT / "results/experiment_9300_v791_victris_conformal_belief_bot.json"
+                    ),
+                    sha256="sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+                ),
+                "results/experiment_9311_v792_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9311_v792_contract.json"),
+                    sha256="sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee",
+                ),
+                "results/experiment_9312_validation_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9312_validation_remediation.json"),
+                    sha256="sha256:c7819ea84a48e67a38576eadeda00f89a37fa29c1329927c44f68c195ffe3057",
+                ),
+                "results/experiment_9314_v792_victris_td_calibration_replay.json": dict(
+                    path=str(
+                        ROOT / "results/experiment_9314_v792_victris_td_calibration_replay.json"
+                    ),
+                    sha256="sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9",
+                ),
+            }
+        )
+        for k_792 in (
+            "results/experiment_9311_v792_contract.json",
+            "results/experiment_9314_v792_victris_td_calibration_replay.json",
+        ):
+            r_792 = sources[k_792]
+            authenticated(r_792, read=False)
+            d_792 = load_compact_primary(Path(r_792["path"]))
+            authenticated(d_792["work_reference"], read=False)
+        v792_archive = (
+            (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.792\n", 1)[0]
+        )
+        v792_target = _COLD_TERMINAL / "v792_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v792_target), sha256=_V792_ARCHIVE_PIN), read=False)
+            if v792_target.exists()
+            else v792_target.write_bytes(v792_archive)
+        )
+        sources["research-complete.yaml"] = dict(path=str(v792_target), sha256=_V792_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v790-preserved-20261121.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v792-queue-preserved-20261122.yaml"
+        ]
     if generation in {785, 786, 787}:
         sources.update(
             {
@@ -213,24 +647,25 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
                 ),
             }
         )
-        authenticated(
-            json.loads(authenticated(sources["results/experiment_9241_v787_contract.json"]))[
-                "work_reference"
-            ]
-        )
-        authenticated(
-            json.loads(
-                authenticated(sources["results/experiment_9244_v787_conformal_risk_protocol.json"])
-            )["work_reference"]
-        )
+        for k_787 in (
+            "results/experiment_9241_v787_contract.json",
+            "results/experiment_9244_v787_conformal_risk_protocol.json",
+        ):
+            r_787 = sources[k_787]
+            authenticated(r_787, read=False)
+            d_787 = _JSON_CACHE.get(r_787["sha256"]) or _JSON_CACHE.setdefault(
+                r_787["sha256"], json.loads(authenticated(r_787))
+            )
+            authenticated(d_787["work_reference"], read=False)
         v787_archive = (
             (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.787\n", 1)[0]
         )
         v787_target = _COLD_TERMINAL / "v787_research_complete.yaml"
-        if v787_target.exists():
+        (
             authenticated(dict(path=str(v787_target), sha256=_V787_ARCHIVE_PIN), read=False)
-        else:
-            v787_target.write_bytes(v787_archive)
+            if v787_target.exists()
+            else v787_target.write_bytes(v787_archive)
+        )
         sources["research-complete.yaml"] = dict(path=str(v787_target), sha256=_V787_ARCHIVE_PIN)
         sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
             "openspec/change-proposals/research-roadmap-v787-preserved-20261120.md"
@@ -305,19 +740,21 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
             "openspec/change-proposals/research-roadmap-v786-queue-preserved-20261120.yaml"
         ]
     if generation == 785:
-        authenticated(
-            json.loads(authenticated(sources["results/experiment_9222_v785_contract.json"]))[
-                "work_reference"
-            ]
+        r_9222 = sources["results/experiment_9222_v785_contract.json"]
+        authenticated(r_9222, read=False)
+        d_9222 = _JSON_CACHE.get(r_9222["sha256"]) or _JSON_CACHE.setdefault(
+            r_9222["sha256"], json.loads(authenticated(r_9222))
         )
+        authenticated(d_9222["work_reference"], read=False)
         v785_archive = authenticated(sources["research-complete.yaml"]).split(
             b"- id: 2026.11.785\n", 1
         )[0]
         v785_target = _COLD_TERMINAL / "v785_research_complete.yaml"
-        if v785_target.exists():
+        (
             authenticated(dict(path=str(v785_target), sha256=_V785_ARCHIVE_PIN), read=False)
-        else:
-            v785_target.write_bytes(v785_archive)
+            if v785_target.exists()
+            else v785_target.write_bytes(v785_archive)
+        )
         sources["research-complete.yaml"] = dict(path=str(v785_target), sha256=_V785_ARCHIVE_PIN)
         sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
             "openspec/change-proposals/research-roadmap-v784-preserved-20261118.md"
@@ -363,11 +800,24 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
     reference = sources[config]
     frozen = json.loads(authenticated(reference))
     for name, pin in frozen["pins"].items():
-        sources.setdefault(name, dict(path=str(ROOT / name), sha256=pin))
+        sources[name] = sources.get(name, dict(path=str(ROOT / name), sha256=pin))
     destination.mkdir(parents=True, exist_ok=True, mode=0o700)
     rows = []
     for name, reference in sources.items():
         if suite == "contract" and name in {
+            780: {
+                "results/experiment_9152_v780_contract.json",
+                "results/experiment_9153_v780_validation_schedule.json",
+                "results/experiment_9154_forward_qualification.json",
+                "results/experiment_9165_v780_capstone.json",
+            },
+            781: {
+                "results/experiment_9166_v781_contract.json",
+                "results/experiment_9167_v781_causal_validation.json",
+                "results/experiment_9168_forward_qualification.json",
+                "results/experiment_9178_v781_arc_mechanic_routing.json",
+                "results/experiment_9179_v781_capstone.json",
+            },
             783: {
                 "results/experiment_9195_corpus_prefilter.json",
                 "results/experiment_9197_label_ambiguity.json",
@@ -392,7 +842,34 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
                 "results/experiment_9258_v788_victris_energy_bot.json",
                 "results/experiment_9268_v788_capstone.json",
             },
+            789: {
+                "results/experiment_9269_v789_contract.json",
+                "results/experiment_9270_v789_corpus_prefilter.json",
+                "results/experiment_9271_v789_forward_qualification.json",
+                "results/experiment_9272_v789_victris_epo_trainer.json",
+                "results/experiment_9273_logit_runtime.json",
+                "results/experiment_9282_v789_capstone.json",
+            },
+            790: {
+                "results/experiment_9283_v790_contract.json",
+                "results/experiment_9284_validation_remediation.json",
+                "results/experiment_9286_v790_victris_ensemble_selfplay.json",
+                "results/experiment_9296_v790_capstone.json",
+            },
+            791: {
+                "results/experiment_9297_v791_contract.json",
+                "results/experiment_9298_validation_remediation.json",
+                "results/experiment_9300_v791_victris_conformal_belief_bot.json",
+            },
+            792: {
+                "results/experiment_9311_v792_contract.json",
+                "results/experiment_9312_validation_remediation.json",
+                "results/experiment_9314_v792_victris_td_calibration_replay.json",
+            },
         }.get(generation, set()):
+            target = destination / name
+            if target.exists() or target.is_symlink():
+                raise ValueError("historical_input_drift:" + str(target))
             continue
         source = Path(reference["path"])
         large = name.startswith("results/") and source.is_file() and source.stat().st_size >= 65536

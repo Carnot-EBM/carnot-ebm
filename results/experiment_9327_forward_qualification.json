@@ -1,0 +1,51 @@
+{
+  "experiment": 9327,
+  "schema": "blocked_gate_check_v1",
+  "run_date": "2026-11-22",
+  "started_at": "2026-11-22T19:35:58.235145+00:00",
+  "finished_at": "2026-11-22T19:35:58.235145+00:00",
+  "duration_s": 0.0,
+  "status": "blocked",
+  "title": "Exp9327: Execute the complete remediated V793 validation union once across disjoint shards",
+  "honest_verdict": "blocked_gate_check_failed",
+  "blocked_reason": "actual=0 == expected=1",
+  "failed_upstream": "exp9326-validation-remediation",
+  "failed_field": "shard_remediation_ready_score",
+  "failed_operator": "==",
+  "failed_expected": 1,
+  "failed_expected_type": "int",
+  "failed_observed": 0,
+  "failed_observed_type": "int",
+  "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9326_v793_validation_remediation.json",
+  "failed_evidence_sha256": "sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6",
+  "blocked_diagnostic_contract": {
+    "version": "blocked_gate_diagnostic_v1",
+    "blocked_reason": "actual=0 == expected=1",
+    "failed_upstream": "exp9326-validation-remediation",
+    "failed_field": "shard_remediation_ready_score",
+    "failed_operator": "==",
+    "failed_expected": 1,
+    "failed_expected_type": "int",
+    "failed_observed": 0,
+    "failed_observed_type": "int",
+    "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9326_v793_validation_remediation.json",
+    "failed_evidence_sha256": "sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6"
+  },
+  "gate_check_summary": "gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9326-validation-remediation.shard_remediation_ready_score (actual=0 == expected=1)",
+  "gates_evaluated": [
+    {
+      "upstream": "exp9326-validation-remediation",
+      "artifact_field": "shard_remediation_ready_score",
+      "op": "==",
+      "expected": 1,
+      "expected_type": "int",
+      "actual": 0,
+      "actual_type": "int",
+      "passed": false,
+      "reason": "actual=0 == expected=1",
+      "artifact_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9326_v793_validation_remediation.json",
+      "artifact_sha256": "sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6"
+    }
+  ],
+  "blocked_at_layer": "conductor_pre_gate"
+}

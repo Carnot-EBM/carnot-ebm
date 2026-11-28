@@ -81,6 +81,12 @@ def reduce(root: Path, operands: list[Json]) -> list[Json]:
     return rows
 
 
+def historical_authority(root: Path, raw: Path) -> Json:
+    """Recheck the producer-bound V726 snapshots after successor queues take over."""
+    producer(root)
+    return upstream.historical_authority(root, raw)
+
+
 def measure(root: Path, raw: Path, private: Path) -> Json:
     """Check current authority and host resources before admitting cached primitives."""
     progress("preconditions_before")
@@ -112,6 +118,11 @@ def measure(root: Path, raw: Path, private: Path) -> Json:
         optional_cuda_board_V722="not required; no device commands",
     )
     active = authority.authority(root, raw / "authority")
+    if not active["activated"]:
+        try:
+            active = historical_authority(root, raw / "historical_authority")
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     gates = (
         []
         if active["activated"]
@@ -347,7 +358,7 @@ def replay(path: Path) -> bool:
             *value["unchanged_guard_hashes"],
             *value["raw_shard_hashes"],
         ]:
-            if sha256_file(Path(ref["path"])) != ref["sha256"]:
+            if sha256_file(upstream.historical_guard(ref)) != ref["sha256"]:
                 return False
         if (
             any(row["status"] == "completed" for row in work["rows"])

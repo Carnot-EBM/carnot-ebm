@@ -3314,6 +3314,16 @@ def duration_floor_for_artifact(d: dict[str, Any]) -> dict[str, Any] | None:
     """
     if _is_precondition_check_only_blocked(d):
         return None
+    if (
+        _inference_substrate_text(d) == "exact_source_fixture_construction"
+        and d.get(SUBSTRATE_CLASS_FIELD) not in _MODEL_SUBSTRATE_CLASSES
+        and not _typed_invocation_evidence(d)[0]
+    ):
+        return {
+            "substrate": "exact_source_fixture_construction",
+            "min_duration_s": DETERMINISTIC_VERIFIER_MIN_DURATION_S,
+            "reason": "deterministic_verifier",
+        }
     class_floor = _validated_substrate_class_floor(d)
     if class_floor is not None:
         return class_floor

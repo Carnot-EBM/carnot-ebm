@@ -12,12 +12,19 @@ import yaml
 
 from carnot.reporting import v780_contract as c
 from carnot.reporting import v780_contract_evidence as e
+from carnot.reporting.historical_contract_inputs import original_root
 
 
 @pytest.fixture(scope="module")
-def work(tmp_path_factory):
+def v780_root(tmp_path_factory):
+    """Isolate V780 contract inputs from later roadmap migrations."""
+    return original_root(tmp_path_factory.mktemp("inputs9152"), 780)
+
+
+@pytest.fixture(scope="module")
+def work(tmp_path_factory, v780_root):
     """Retain real authenticated operands once; fixtures grant no scientific benefit."""
-    return c.measure(e.ROOT, tmp_path_factory.mktemp("contract9152"), "20261116")
+    return c.measure(v780_root, tmp_path_factory.mktemp("contract9152"), "20261116")
 
 
 def test_authority_and_partition(work):
@@ -53,12 +60,12 @@ def test_authority_and_partition(work):
     assert i["diagnostic_protocol"]["scale_ranking"]["one_class_auroc"] == "unavailable"
 
 
-def test_authority_mutations(tmp_path):
+def test_authority_mutations(tmp_path, v780_root):
     """SCENARIO-REPORT-9152-V780: prompt, metadata, order and gates all bind bytes."""
     for name in [e.DESIGN, e.ACTIVE]:
         p = tmp_path / name
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes((e.ROOT / name).read_bytes())
+        p.write_bytes((v780_root / name).read_bytes())
     assert e.authority(tmp_path)["ready"]
     original = yaml.safe_load((tmp_path / e.ACTIVE).read_bytes())
     for key in ["prompt", "MODEL_SPECS", "deliverable", "gated_on", "order", "count"]:
@@ -151,7 +158,7 @@ def test_private_cli(work, tmp_path):
     )
 
 
-def test_producer_refusal(work, monkeypatch):
+def test_producer_refusal(work, monkeypatch, v780_root):
     """SCENARIO-REPORT-9152-V780: tampering fails before any dependent label access."""
     original = e.ref
     for suffix in ["experiment_9141_v779_human_contrast_audit.json", "diagnostic_protocol.json"]:
@@ -163,7 +170,7 @@ def test_producer_refusal(work, monkeypatch):
             return r
 
         monkeypatch.setattr(e, "ref", forged)
-        assert not e.inspect(e.ROOT)["source_ready"]
+        assert not e.inspect(v780_root)["source_ready"]
 
 
 def test_adapter_lifecycle(work, tmp_path, monkeypatch):
@@ -193,7 +200,7 @@ def test_sidecar_tamper(work, tmp_path):
         c.replay(output)
 
 
-def test_authenticate_before_labels(monkeypatch):
+def test_authenticate_before_labels(monkeypatch, v780_root):
     """SCENARIO-REPORT-9152-V780: failed new authority stops before historical label access."""
     original = e.ref
 
@@ -208,4 +215,4 @@ def test_authenticate_before_labels(monkeypatch):
 
     monkeypatch.setattr(e, "ref", absent)
     monkeypatch.setattr(e.prior, "inspect", forbidden)
-    assert not e.inspect(e.ROOT)["source_ready"]
+    assert not e.inspect(v780_root)["source_ready"]

@@ -11,14 +11,12 @@ Spec: REQ-SAMPLE-2044
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
 
 import jax
 import jax.numpy as jnp
 import jax.random as jrandom
 
-if TYPE_CHECKING:
-    from carnot.core.energy import EnergyFunction
+from carnot.core.energy import EnergyFunction
 
 
 @dataclass
@@ -63,7 +61,7 @@ class ContinuousGumbelSampler:
         if self.gumbel_scale == 0.0:
             return jnp.zeros(shape, dtype=jnp.float32)
         eps = jnp.asarray(1e-6, dtype=jnp.float32)
-        uniform = jrandom.uniform(key, shape, minval=eps, maxval=1.0 - eps)
+        uniform = jrandom.uniform(key, shape, dtype=eps.dtype, minval=eps, maxval=1.0 - eps)
         return -jnp.log(-jnp.log(uniform)) * self.gumbel_scale
 
     def _categorical_delta(
@@ -106,7 +104,7 @@ class ContinuousGumbelSampler:
             x, current_key = carry
             current_key, subkey = jrandom.split(current_key)
             delta = self._categorical_delta(energy_fn.grad_energy(x), subkey, step_index)
-            x_new = x + delta
+            x_new = (x + delta).astype(x.dtype)
             return (x_new, current_key), x_new
 
         (x_final, _), chain = jax.lax.scan(step, (init, key), jnp.arange(n_steps))

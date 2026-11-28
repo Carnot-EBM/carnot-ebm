@@ -110,6 +110,20 @@ def test_protocol():
     assert len(p["v732_scheduling_dispositions"]) == 14
 
 
+def test_frozen_activation_survives_successor_queue(monkeypatch):
+    """SCENARIO-REPORT-8526-METHODS: later activation cannot invalidate sealed history."""
+    original_hash = e.sha256_file
+    monkeypatch.setattr(
+        e,
+        "sha256_file",
+        lambda path: "successor_queue" if path == e.ROOT / e.ACTIVE else original_hash(path),
+    )
+    protocol = e.protocol()
+    reference = protocol["v733_activation_reference"]
+    assert original_hash(Path(reference["path"])) == reference["sha256"]
+    assert reference["source_path"] == str(e.ROOT / e.ACTIVE)
+
+
 @pytest.mark.parametrize(
     "mode", ["note", "inherit", "native", "arc", "tasks", "preserved", "activation"]
 )

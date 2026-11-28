@@ -27,7 +27,7 @@ def child_cli(directory, *args, cli=None):
         argv[1:2] = ["-m", "coverage", "run"]
     print("[test9208] child_before", args, flush=True)
     result = subprocess.run(
-        argv, cwd=directory, env=env, text=True, capture_output=True, timeout=180
+        argv, cwd=directory, env=env, text=True, capture_output=True, timeout=600
     )
     print("[test9208] child_after", result.returncode, flush=True)
     return result

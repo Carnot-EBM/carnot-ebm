@@ -99,6 +99,19 @@ def test_invalid_override_targets_fail_closed(
     assert artifact_output_root() == valid.resolve()
 
 
+@pytest.mark.parametrize("scratch_root", ["/tmp", "/var/tmp"])
+def test_system_scratch_override_survives_different_temp_selection(
+    monkeypatch: pytest.MonkeyPatch, scratch_root: str
+) -> None:
+    """SCENARIO-REPORT-6143-PYTEST-TEMP-ROOT: children accept private system scratch."""
+    with tempfile.TemporaryDirectory(dir=scratch_root) as directory:
+        monkeypatch.setattr(tempfile, "gettempdir", lambda: "/different/temp/selection")
+        assert validate_artifact_output_root(directory) == Path(directory).resolve()
+        for broad in ["/tmp", "/var/tmp", "/different/temp/selection"]:
+            with pytest.raises(ArtifactPathError):
+                validate_artifact_output_root(broad)
+
+
 def test_missing_and_non_temp_override_targets_fail_closed(tmp_path: Path) -> None:
     """SCENARIO-REPORT-6143-INVALID-OVERRIDE: missing and non-temp dirs are rejected."""
     missing = tmp_path / "missing"
@@ -282,6 +295,57 @@ def test_tracked_results_guard_observes_real_forbidden_attempt() -> None:
         assert _sha256(target) == before
     finally:
         tracked_results_guard.clear_violations()
+
+
+def test_tracked_result_enumeration_reuses_path_strings(monkeypatch: pytest.MonkeyPatch) -> None:
+    """REQ-REPORT-6143: refreshing the guard must not duplicate its resident path strings."""
+    from types import SimpleNamespace
+
+    def git_listing(*args, **kwargs):
+        kwargs["stdout"].write("results/memory-control.json\n")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(
+        tracked_results_guard.subprocess,
+        "run",
+        git_listing,
+    )
+    first = tracked_results_guard._tracked_result_paths()
+    second = tracked_results_guard._tracked_result_paths()
+    assert first == second == frozenset({str(repo_root() / "results/memory-control.json")})
+    assert next(iter(first)) is next(iter(second))
+
+
+def test_tracked_result_enumeration_streams_and_refreshes(monkeypatch: pytest.MonkeyPatch) -> None:
+    """SCENARIO-REPORT-6143-BOUNDED-TRACKED-ENUMERATION: Git output stays on disk."""
+    from types import SimpleNamespace
+
+    streams = []
+    listings = iter(
+        ["\nresults/first.json\nresults/with space.json\n", "results/second.json\n", ""]
+    )
+
+    def git_listing(argv, **kwargs):
+        assert argv == ["git", "ls-files", "results"]
+        assert kwargs["cwd"] == tracked_results_guard._REPO_ROOT
+        assert kwargs["check"] is True
+        assert "capture_output" not in kwargs
+        stream = kwargs["stdout"]
+        assert stream.fileno() >= 0
+        streams.append(stream)
+        stream.write(next(listings))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(tracked_results_guard.subprocess, "run", git_listing)
+    assert tracked_results_guard._tracked_result_paths() == frozenset(
+        str(repo_root() / path) for path in ["results/first.json", "results/with space.json"]
+    )
+    assert tracked_results_guard._tracked_result_paths() == frozenset(
+        {str(repo_root() / "results/second.json")}
+    )
+    assert tracked_results_guard._tracked_result_paths() == frozenset()
+    assert len(streams) == 3
+    assert all(stream.closed for stream in streams)
 
 
 def test_tracked_results_guard_helper_and_event_branches(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -638,9 +702,12 @@ def test_exp6157_low_level_census_snapshot_and_fallback_paths(
     assert exp6157._snapshot_quarantine_fields(tmp_path, [Path("results/good.json")]) == {
         "results/good.json": {"flagged_adversarial": True, "corrigendum_note": "kept"}
     }
-    assert "_unreadable" in exp6157._snapshot_quarantine_fields(
-        tmp_path, [Path("results/bad.json")]
-    )["results/bad.json"]
+    assert (
+        "_unreadable"
+        in exp6157._snapshot_quarantine_fields(tmp_path, [Path("results/bad.json")])[
+            "results/bad.json"
+        ]
+    )
 
     assert exp6157._call_name(ast.Constant(1)) == ""
     assert exp6157._interesting_call_name("pathlib.Path.write_text") == "write_text"
@@ -828,19 +895,22 @@ def test_legacy_results_helper_and_guard_edge_cases(
     assert artifact_mod.is_legacy_results_path(b"results/bytes.json") is True
     assert artifact_mod.is_legacy_results_path("") is False
     assert artifact_mod.is_legacy_results_path(object()) is False
-    assert artifact_mod.resolve_legacy_results_write_path(
-        b"results/bytes.json", env=env
-    ) == override / "bytes.json"
+    assert (
+        artifact_mod.resolve_legacy_results_write_path(b"results/bytes.json", env=env)
+        == override / "bytes.json"
+    )
 
     production_target = repo_root() / "results" / "experiment_6157_absolute_helper.json"
-    assert artifact_mod.resolve_legacy_results_write_path(
-        production_target, env=env
-    ) == override / "experiment_6157_absolute_helper.json"
+    assert (
+        artifact_mod.resolve_legacy_results_write_path(production_target, env=env)
+        == override / "experiment_6157_absolute_helper.json"
+    )
 
     external_target = tmp_path / "external" / "result.json"
-    assert artifact_mod.resolve_legacy_results_write_path(
-        external_target, ensure_parent=True
-    ) == external_target
+    assert (
+        artifact_mod.resolve_legacy_results_write_path(external_target, ensure_parent=True)
+        == external_target
+    )
     assert external_target.parent.exists()
 
     monkeypatch.chdir(tmp_path)
@@ -852,9 +922,12 @@ def test_legacy_results_helper_and_guard_edge_cases(
     assert tracked_results_guard.is_legacy_compat_installed() is True
     assert tracked_results_guard._path_text(b"results/bytes.json") == "results/bytes.json"
     assert tracked_results_guard._path_text(object()).startswith("<object object")
-    assert tracked_results_guard._redirect_legacy_write_path(
-        "results/no-env.json", "open", ensure_parent=True
-    ) != "results/no-env.json"
+    assert (
+        tracked_results_guard._redirect_legacy_write_path(
+            "results/no-env.json", "open", ensure_parent=True
+        )
+        != "results/no-env.json"
+    )
 
 
 def test_atomic_result_writer_failure_preserves_tmp_diagnostic(
@@ -873,9 +946,7 @@ def test_atomic_result_writer_failure_preserves_tmp_diagnostic(
 
     original_write_text = Path.write_text
 
-    def _raise_for_historical_tmp(
-        self: Path, data: str, *args: object, **kwargs: object
-    ) -> int:
+    def _raise_for_historical_tmp(self: Path, data: str, *args: object, **kwargs: object) -> int:
         if self == writer._tmp:
             raise OSError("diagnostic tmp unavailable")
         return original_write_text(self, data, *args, **kwargs)
@@ -902,8 +973,7 @@ def test_deliverable_guard_and_doc_only_classifier_edge_cases(
     assert DeliverableGuard._resolve_production_fallback("results/../bad.json", external) is None
     production_path = repo_root() / "results" / "experiment_1938_nrgpt_loss_probe.json"
     assert (
-        DeliverableGuard._resolve_production_fallback(str(production_path), production_path)
-        is None
+        DeliverableGuard._resolve_production_fallback(str(production_path), production_path) is None
     )
 
     partial = tmp_path / "partial.json"

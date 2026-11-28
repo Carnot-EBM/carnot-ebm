@@ -2404,6 +2404,16 @@ misleading suffix, and unreachable observed blob all fail closed.
 **Then** both paths call the shared current-schema identity bridge
 **And** neither path constructs identity from a server basename or alias.
 
+### SCENARIO-ARC-7030-ARCHIVED-INCIDENT-REPLAY
+
+The deterministic Exp7030 fixture runner SHALL remain reproducible after the
+Exp7025 model cache is evicted. When the live snapshot is absent, it MAY read
+the recorded snapshot path from the original, SHA-256-pinned Exp7030 artifact,
+only after authenticating that artifact and its Exp7025 source digest. It SHALL
+record this historical source separately from current cache availability.
+Changed or missing historical evidence SHALL block the fixture run. All live
+identity checks SHALL continue to require existing files and exact model bytes.
+
 ## REQ-ARC-7031: A cold process audits the model identity boundary
 
 Before a live ARC model can receive credit, an independent process SHALL test

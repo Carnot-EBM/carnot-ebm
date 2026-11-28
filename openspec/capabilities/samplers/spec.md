@@ -2562,6 +2562,29 @@ the same constraint as the constraint_fn
 **And** the violation rate across 100 independent trials is 0.0
 **And** the artifact is written to `results/experiment_2110_casal_pinet.json`.
 
+### SCENARIO-SAMPLE-2110-DTYPE-STABILITY
+
+Under either JAX precision setting, CASAL SHALL retain the initial state's
+floating dtype across Langevin proposals, PiNet projection and acceptance.
+Projection layers returning a different floating dtype SHALL be converted to
+the state dtype before the conditional acceptance and scan boundaries.
+Mixed equality-constraint sequences SHALL distinguish a callable from a linear
+target, including a two-item sequence containing one linear pair and one callable.
+
+### REQ-SAMPLE-2117: NeuroRing experiment hardware accounting
+
+Exp2117 SHALL publish experiment identity 2117 and hardware accounting for 729
+spins, an eight-node ring and 2,000 sweeps, including four cycles per sweep.
+Its callable entry point SHALL return exit status zero after publication.
+Tests SHALL read the newly generated private artifact and retain every existing
+metric assertion while verifying that tracked production evidence is unchanged.
+
+### SCENARIO-SAMPLE-2044-DTYPE-STABILITY
+
+Continuous Gumbel sampling SHALL preserve the initial state's floating dtype
+in hard and relaxed chains when JAX 64-bit mode is enabled. Random noise SHALL
+use an explicit dtype so ambient precision settings cannot invalidate scan carry.
+
 ### REQ-SAMPLE-2245: CASAL Primal-Dual Equality Sampler
 
 Carnot MUST provide a `CASALSampler` class in `python/carnot/samplers/casal.py`

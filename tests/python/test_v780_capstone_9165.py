@@ -12,12 +12,17 @@ import pytest
 from carnot.reporting import v780_capstone as m
 from carnot.reporting import v780_capstone_evidence as e
 from carnot.reporting.current_work_receipt import atomic_json
+from carnot.reporting.historical_contract_inputs import original_root
 
 
 @pytest.fixture(scope="module")
 def work(tmp_path_factory):
     """Use the original pinned producers; do not rerun historical measurements."""
-    return m.collect(tmp_path_factory.mktemp("capstone9165"), "20261116")
+    return m.collect(
+        tmp_path_factory.mktemp("capstone9165"),
+        "20261116",
+        original_root(tmp_path_factory.mktemp("inputs9165"), 780, suite="capstone"),
+    )
 
 
 def test_fourteen_slots_and_science(work, monkeypatch):

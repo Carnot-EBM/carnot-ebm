@@ -12,12 +12,17 @@ import pytest
 from carnot.reporting import v789_contract as c
 from carnot.reporting import v789_contract_evidence as e
 from carnot.reporting.current_work_receipt import atomic_json
+from carnot.reporting.historical_contract_inputs import original_root
 
 
 @pytest.fixture(scope="module")
 def work(tmp_path_factory):
     """Authenticate original producers once; fixtures never perform model work."""
-    return c.measure(e.ROOT, tmp_path_factory.mktemp("contract9269"), "20261121")
+    return c.measure(
+        original_root(tmp_path_factory.mktemp("inputs9269"), 789),
+        tmp_path_factory.mktemp("contract9269"),
+        "20261121",
+    )
 
 
 def test_compactness_guard():
@@ -174,11 +179,12 @@ def test_complete_task_mutations(tmp_path, monkeypatch):
     """REQ-REPORT-9269-V789: hashes alone cannot bless reordered or edited objects."""
     import yaml
 
+    source = original_root(tmp_path / "v789", 789)
     root = tmp_path / "authority"
     for name in [e.DESIGN, e.ACTIVE, *e.COLLISION_INPUTS]:
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((e.ROOT / name).read_bytes())
+        target.write_bytes((source / name).read_bytes())
     frozen = deepcopy(e.FROZEN)
     monkeypatch.setattr(e, "FROZEN", frozen)
     queue = yaml.safe_load((root / e.ACTIVE).read_bytes())

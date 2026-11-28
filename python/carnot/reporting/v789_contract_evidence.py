@@ -11,7 +11,11 @@ import yaml
 
 from carnot.reporting import v788_contract_evidence as prior
 from carnot.reporting.current_work_receipt import atomic_json, canonical_hash
-from carnot.reporting.historical_contract_inputs import authenticated, original_root
+from carnot.reporting.historical_contract_inputs import (
+    authenticated,
+    cached_v788_inspect,
+    original_root,
+)
 from carnot.reporting.logit_methods_9126 import ref as ref
 from carnot.reporting.v749_contract_methods import encode
 
@@ -263,7 +267,11 @@ def _inspect(root: Path) -> Json:
         historical_root = (
             original_root(HISTORICAL_BASE / "v788", 788) if root.is_dir() else root / "absent"
         )
-        inherited = prior.inspect(historical_root)
+        inherited = (
+            cached_v788_inspect(prior, HISTORICAL_BASE)
+            if root.is_dir()
+            else prior.inspect(historical_root)
+        )
     inherited_checks = [c for c in inherited["checks"] if c not in inherited["contract"]["checks"]]
     checks = list(contract["checks"]) + inherited_checks
     values = {}
@@ -280,7 +288,15 @@ def _inspect(root: Path) -> Json:
                 imported_fields=["original_authority"],
             )
         )
-        if row["passed"] and name.startswith("results/experiment_92"):
+        if row["passed"] and name.startswith(
+            (
+                "results/experiment_9255_",
+                "results/experiment_9256_",
+                "results/experiment_9257_",
+                "results/experiment_9258_",
+                "results/experiment_9268_",
+            )
+        ):
             values[Path(name).name.split("_")[1]] = load_compact_primary(path)
     outcomes = {}
     fields = {

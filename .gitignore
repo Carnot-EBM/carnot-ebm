@@ -423,4 +423,8 @@ ops/.autoresearch_experiment_log.json
 results/raw/**/validation/original_checkout/
 results/raw/**/validation/original_v738/
 
+# 2026-11-27 (operator decision): new raw evidence stays on local disk only. It reached
+# 100,000+ files and stalled the conductor checkpoint for days. Tracked files stay tracked.
+results/raw/
+
 .env

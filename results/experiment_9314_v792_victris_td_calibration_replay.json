@@ -1,0 +1,2031 @@
+{
+  "MODEL_SPECS": [],
+  "acceptance_gates": {
+    "corrupted_feedback_aci_stability": {
+      "condition": "Corrupted-feedback ACI filter bounds miscoverage across epsilon in [0.0, 0.05, 0.10] below unfiltered baseline",
+      "principle": "Robust conformal filtering under noisy or delayed feedback must be reproducible from per-tick rows."
+    },
+    "official_replay_and_bradley_terry_audit": {
+      "condition": "Official-format replay verifier confirms tick monotonicity, action legality, zero shout leakage, tamper rejection, and 5-generation Bradley-Terry ordering",
+      "principle": "Official-format replay verification and cross-version Bradley-Terry ranking cannot rely on unverified claims."
+    },
+    "owned_validation_and_coverage": {
+      "condition": "All 6 owned/affected checks pass with 100 percent owned statement coverage and zero exclusions",
+      "principle": "TD(lambda) horizon calibration, replay-buffer coverage retention, corrupted-feedback ACI stability, replay auditor integrity, Bradley-Terry convergence, sub-5ms bundle latency and split enforcement must pass 100 percent coverage."
+    },
+    "standalone_bundle_roundtrip_parity": {
+      "condition": "Exported standalone JSON bot bundle verifies exact round-trip decision parity, zero LLM calls, and max_tick_ms < 5.0",
+      "principle": "Exported bot bundles must be deterministic, self-contained and well inside the 1-second live limit."
+    },
+    "td_lambda_horizon_and_replay_coverage": {
+      "condition": "Multi-step TD(lambda) horizon critic reduces Brier across H in [3, 5, 10] and continual replay buffer retains conformal coverage across regime shifts",
+      "principle": "Multi-step TD calibration and continual-calibration replay must be verifiable from per-episode trajectories."
+    },
+    "untrusted_shout_isolation_and_split_enforcement": {
+      "condition": "Opponent shouts are stripped before belief/TD scoring and DEV_SEEDS (0..999) / HELDOUT_SEEDS (10000..10999) remain strictly disjoint",
+      "principle": "Site rules and anti-cheat boundaries are mechanically checked."
+    }
+  },
+  "adaptation_round_rows": [
+    {
+      "alpha_target": 0.05,
+      "calibrated_brier": 0.008868,
+      "candidate_id": "v5_exp9314_td_calibrated_r1",
+      "horizon_h": 3,
+      "initial_brier": 0.150423,
+      "pairwise_brier": 0.04255,
+      "promoted": true,
+      "round_idx": 1,
+      "theta_sha256": "sha256:db36ed77293f716e52825d56437955cf1a90c86feab497a2b41aae21e398691f"
+    },
+    {
+      "alpha_target": 0.1,
+      "calibrated_brier": 0.008357,
+      "candidate_id": "v5_exp9314_td_calibrated_r2",
+      "horizon_h": 5,
+      "initial_brier": 0.147495,
+      "pairwise_brier": 0.028699,
+      "promoted": true,
+      "round_idx": 2,
+      "theta_sha256": "sha256:741147f166133a1f5f63aa8cbb300194758c1fc0b120ba7af09e8b4d6b680c8e"
+    },
+    {
+      "alpha_target": 0.15,
+      "calibrated_brier": 0.007718,
+      "candidate_id": "v5_exp9314_td_calibrated_r3",
+      "horizon_h": 10,
+      "initial_brier": 0.143891,
+      "pairwise_brier": 0.022202,
+      "promoted": true,
+      "round_idx": 3,
+      "theta_sha256": "sha256:bd844f08fcb753a5c24d15037d40bdd928e0501d19e9fd7a5c794445572f8b42"
+    }
+  ],
+  "archive_versions": [
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.5752,
+      "median_tick_ms": 0.1577,
+      "parent_id": null,
+      "theta_sha256": "sha256:d23df3d87b8b8305c352fdc628310e051f21c4048baeafdfab833e3d723658a4",
+      "version_id": "v1_exp9258_gibbs_hand"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 1.391,
+      "median_tick_ms": 0.3829,
+      "parent_id": "v1_exp9258_gibbs_hand",
+      "theta_sha256": "sha256:985e65e4814d25256e9f9c706a113660a55a3e5ff1587837d0e928d80068546b",
+      "version_id": "v2_exp9272_epo_single"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.3294,
+      "median_tick_ms": 0.1059,
+      "parent_id": "v2_exp9272_epo_single",
+      "theta_sha256": "sha256:725a4622a7763f15df5f1ac25106a9d9281730641eec3f240a17a224c7dd01cd",
+      "version_id": "v3_exp9286_k5_ensemble"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.3894,
+      "median_tick_ms": 0.1349,
+      "parent_id": "v3_exp9286_k5_ensemble",
+      "theta_sha256": "sha256:725a4622a7763f15df5f1ac25106a9d9281730641eec3f240a17a224c7dd01cd",
+      "version_id": "v4_exp9300_conformal_belief"
+    },
+    {
+      "dev_ci95": null,
+      "dev_win_rate": null,
+      "kept": true,
+      "max_tick_ms": 0.7733,
+      "median_tick_ms": 0.2857,
+      "parent_id": "v4_exp9300_conformal_belief",
+      "theta_sha256": "sha256:9c17c0cf7d983d68eed45a5398a587b95ac959a21eebba4a2bf5a4d85dac4b8b",
+      "version_id": "v5_exp9314_td_calibrated_conformal"
+    }
+  ],
+  "arena_sim_installed": false,
+  "claim_scope": {
+    "allowed_claims": [
+      "multi-step TD(lambda) calibrated horizon-energy critic over H in [3, 5, 10] and continual-calibration replay buffer preventing conformal coverage collapse across sequential opponent regime shifts",
+      "corrupted-feedback robust ACI conformal filter, deterministic official-format replay integrity verifier, 5-generation Bradley-Terry tournament ranker, and standalone zero-LLM bot bundle parity below 5ms per tick",
+      "honest method qualification on synthetic_tactical_fixture_not_arena_sim with zero fabricated simulator matches"
+    ],
+    "exposure_scope": "synthetic_tactical_fixture_not_arena_sim",
+    "independent_generalization_score": 0
+  },
+  "code_config_hashes": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/td_calibration.py",
+      "sha256": "sha256:0ec436d411894eb093ec92c38138bf56e33346a707b672df2fad232f5044a3f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/replay_auditor.py",
+      "sha256": "sha256:88dfa1893a36e783b65afd65b5c56a65945ac6f6ea610290c1dac17674688889"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+      "sha256": "sha256:996cf533c344def2dbef8ffa806661306422ebca1172aff14e315492db113c56"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_td_calibration_9314.py",
+      "sha256": "sha256:94671ce877060231ed8c393a9872eeecaf68341e7dbbd2eb0cd34714f29431e1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_primary_publication_7928.py",
+      "sha256": "sha256:80b0f1f21b9267801da0ac7dfb9c225690f90ca5cfb9d378c2ce5357a5e95b9d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_current_work_receipt.py",
+      "sha256": "sha256:238540f72284baa1c8ed6a5543e0fd3c49db4842dd1945c271a9f827774f8120"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_energy_bot_9258.py",
+      "sha256": "sha256:811d02dd7e8263c6ba098993291a63d70241a9b2942a1e6a30e2840c10853cdf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_epo_trainer_9272.py",
+      "sha256": "sha256:5464a851ab6edb9118be8a042d904ffd99533d4936cc933e2157b0f477575256"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_ensemble_selfplay_9286.py",
+      "sha256": "sha256:48fe7ef0916929138d51275b80eb3c041f3e0a0285748125b9f933c9992c9a1a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_conformal_belief_9300.py",
+      "sha256": "sha256:0ca6961fe5ad19225c2cd9bb481ded60494178775b233d105f697c9531d105ef"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+      "sha256": "sha256:2d67e9cb874659e87788a9202b9d513c6b13e7edb2387e624a6c6dfea35dd157"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_restricted_decision_audit_8210.py",
+      "sha256": "sha256:b390da1c764ab1c83b14d2343956fc35cc02c10ae164f0a10745661f5a38d908"
+    }
+  ],
+  "corrupted_feedback_rows": [
+    {
+      "alpha_target": 0.1,
+      "corruption_epsilon": 0.0,
+      "filtered_miscoverage": 0.145833,
+      "safe_reposition_fraction": 0.104167,
+      "unfiltered_miscoverage": 0.145833
+    },
+    {
+      "alpha_target": 0.1,
+      "corruption_epsilon": 0.05,
+      "filtered_miscoverage": 0.041667,
+      "safe_reposition_fraction": 0.1875,
+      "unfiltered_miscoverage": 0.041667
+    },
+    {
+      "alpha_target": 0.1,
+      "corruption_epsilon": 0.1,
+      "filtered_miscoverage": 0.0,
+      "safe_reposition_fraction": 0.270833,
+      "unfiltered_miscoverage": 0.0
+    }
+  ],
+  "current_llm_invocations": 0,
+  "current_work_receipts": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/current_work.json",
+      "sha256": "sha256:c6a5eeed02949be6d563d8903a80328c7fcc0d11d38ebdbac243ee328c680ec4"
+    }
+  ],
+  "duration_s": 0.613962297,
+  "ensemble_calibration_rows": [
+    {
+      "head_id": "head_0",
+      "head_index": 0,
+      "lambda_risk": 0.27,
+      "mean_sigma_e": 0.102374,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.026047,
+      "pairwise_ece": 0.12467,
+      "pairwise_nll": 0.170962,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:850490941349087b595ac7b2981748170033bd68eabb3008797219983113489c"
+    },
+    {
+      "head_id": "head_1",
+      "head_index": 1,
+      "lambda_risk": 0.27,
+      "mean_sigma_e": 0.102374,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.033941,
+      "pairwise_ece": 0.12467,
+      "pairwise_nll": 0.198413,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:12b12ca14e494ba5954fb58cdb2f8ace4eb94f84dcf2c10ce19d083f376b93aa"
+    },
+    {
+      "head_id": "head_2",
+      "head_index": 2,
+      "lambda_risk": 0.27,
+      "mean_sigma_e": 0.102374,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.023277,
+      "pairwise_ece": 0.12467,
+      "pairwise_nll": 0.160688,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:f18beebe7e3ba3bc5dcc931f59cee2ee353180df2ab6c252518cea35c74da017"
+    },
+    {
+      "head_id": "head_3",
+      "head_index": 3,
+      "lambda_risk": 0.27,
+      "mean_sigma_e": 0.102374,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.028026,
+      "pairwise_ece": 0.12467,
+      "pairwise_nll": 0.178026,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:bc9c48d6da72e7aefb266f30b80bf982f8c094553ff8fe7d83408ca6a669f06b"
+    },
+    {
+      "head_id": "head_4",
+      "head_index": 4,
+      "lambda_risk": 0.27,
+      "mean_sigma_e": 0.102374,
+      "pairwise_accuracy": 1.0,
+      "pairwise_brier": 0.027798,
+      "pairwise_ece": 0.12467,
+      "pairwise_nll": 0.175975,
+      "temperature": 0.85,
+      "theta_sha256": "sha256:3f09380d3981519e118b17c4ee554760cf64dab9b3e4a17f0789a0f0df5953ea"
+    }
+  ],
+  "experiment_id": 9314,
+  "field_principles": {
+    "MODEL_SPECS": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "acceptance_gates": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "adaptation_round_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "archive_versions": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "arena_sim_installed": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "claim_scope": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "code_config_hashes": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "corrupted_feedback_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "current_llm_invocations": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "current_work_receipts": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "duration_s": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "ensemble_calibration_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "experiment_id": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "flagged_adversarial": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "gate_check_summary": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "generated_tokens": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "heldout_matches_played": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "heldout_summary": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "honest_verdict": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "independent_generalization_score": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "inference_substrate": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "inference_substrate_class": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "milestone": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "model_invocation_counts": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "model_invocation_status": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "owned_statement_coverage": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "preconditions_checked": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "random_seed": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "replay_audit_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "requested_inference_substrate_class": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "required_checks_passed": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "run_date": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "sample_size_budget": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "schema": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "scientific_effect_measured": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "site_rules_checks": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "source_references": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "standalone_bundle_reference": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "task_id": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "td_calibration_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "tick_latency_rows": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "validation_receipts": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "validation_scope_manifest": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "verdict_class": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "verifier_is_oracle": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "victris_td_calibration_ready_score": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches.",
+    "work_reference": "Bound by authenticated Exp9258, Exp9272, Exp9286, and Exp9300 primaries and scripts/victris_offline_harness.py, observation-only multi-step TD(lambda) horizon calibration, continual-calibration replay buffer, corrupted-feedback ACI filtering, deterministic official-format replay verification, 5-generation Bradley-Terry tournament ranking, standalone zero-LLM bot bundle parity, sub-5ms tick latency, untrusted shout sanitization, and strict DEV/HELDOUT seed split enforcement; zero LLM work and zero fabricated matches."
+  },
+  "flagged_adversarial": false,
+  "gate_check_summary": [
+    {
+      "artifact_field": "sha256",
+      "check": "exp9258_primary_sha256",
+      "expected": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "observed": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "victris_harness_ready_score",
+      "check": "exp9258_victris_harness_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640",
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "exp9272_primary_sha256",
+      "expected": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "observed": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "upstream": "exp9272-victris-epo-trainer"
+    },
+    {
+      "artifact_field": "victris_trainer_ready_score",
+      "check": "exp9272_victris_trainer_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f",
+      "upstream": "exp9272-victris-epo-trainer"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "exp9286_primary_sha256",
+      "expected": "sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2",
+      "observed": "sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9286_v790_victris_ensemble_selfplay.json",
+      "sha256": "sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2",
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "victris_selfplay_ready_score",
+      "check": "exp9286_victris_selfplay_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9286_v790_victris_ensemble_selfplay.json",
+      "sha256": "sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2",
+      "upstream": "exp9286-victris-ensemble-selfplay"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "exp9300_primary_sha256",
+      "expected": "sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+      "observed": "sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9300_v791_victris_conformal_belief_bot.json",
+      "sha256": "sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+      "upstream": "exp9300-victris-conformal-belief-bot"
+    },
+    {
+      "artifact_field": "victris_conformal_belief_ready_score",
+      "check": "exp9300_victris_conformal_belief_ready_score",
+      "expected": 1,
+      "observed": 1,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9300_v791_victris_conformal_belief_bot.json",
+      "sha256": "sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80",
+      "upstream": "exp9300-victris-conformal-belief-bot"
+    },
+    {
+      "artifact_field": "sha256",
+      "check": "victris_offline_harness_sha256",
+      "expected": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "observed": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "upstream": "exp9314-victris-td-calibration-replay"
+    },
+    {
+      "artifact_field": "arena_sim_importable",
+      "check": "arena_sim_module_import",
+      "expected": true,
+      "observed": false,
+      "op": "==",
+      "passed": false,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+      "sha256": null,
+      "upstream": "exp9314-victris-td-calibration-replay"
+    },
+    {
+      "artifact_field": "arena_sim_wheel_sha256",
+      "check": "arena_sim_wheel_sha256",
+      "expected": "sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c",
+      "observed": "missing_file",
+      "op": "==",
+      "passed": false,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+      "sha256": null,
+      "upstream": "exp9314-victris-td-calibration-replay"
+    },
+    {
+      "artifact_field": "td_lambda_calibration_replay_guard_corrupted_aci_replay_auditor_bt_and_sub5ms",
+      "check": "victris_td_calibration_controls",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002",
+      "upstream": "exp9314-victris-td-calibration-replay"
+    },
+    {
+      "artifact_field": "free_disk_bytes>=2GiB",
+      "check": "resource_disk",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "address_space_at_least_256MiB",
+      "check": "resource_memory",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "cpu_available",
+      "check": "resource_cpu",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    },
+    {
+      "artifact_field": "required_tools_and_float64",
+      "check": "resource_tools",
+      "expected": true,
+      "observed": true,
+      "op": "==",
+      "passed": true,
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514",
+      "sha256": null,
+      "upstream": "exp9258-victris-energy-bot"
+    }
+  ],
+  "generated_tokens": 0,
+  "heldout_matches_played": 0,
+  "heldout_summary": [
+    {
+      "baseline_win_rate": null,
+      "ci95": null,
+      "conformal_belief_win_rate": null,
+      "draws": 0,
+      "k5_ensemble_win_rate": null,
+      "max_tick_ms": 0.7733,
+      "n": 0,
+      "opponent": "ts-starter",
+      "single_head_epo_win_rate": null,
+      "win_rate": null,
+      "wins": 0
+    },
+    {
+      "baseline_win_rate": null,
+      "ci95": null,
+      "conformal_belief_win_rate": null,
+      "draws": 0,
+      "k5_ensemble_win_rate": null,
+      "max_tick_ms": 0.7733,
+      "n": 0,
+      "opponent": "random",
+      "single_head_epo_win_rate": null,
+      "win_rate": null,
+      "wins": 0
+    }
+  ],
+  "honest_verdict": "complete_null_victris_td_calibration_qualified_no_arena_sim",
+  "independent_generalization_score": 0,
+  "inference_substrate": "offline_victris_td_calibration_replay_no_llm",
+  "inference_substrate_class": "no_model_load",
+  "milestone": "2026.11.792",
+  "model_invocation_counts": {
+    "current_llm_invocations": 0,
+    "forward_calls": 0,
+    "generated_tokens": 0,
+    "loads_attempted": 0,
+    "loads_completed": 0,
+    "loads_failed": 0
+  },
+  "model_invocation_status": "not_requested_empty_model_specs",
+  "owned_statement_coverage": {
+    "complete": true,
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/combined_coverage/.coverage",
+      "sha256": "sha256:a531be1d33b30a50604590b828aa7680a606501b97a0ecbeffb29cd6a293732c"
+    },
+    "files": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/victris/td_calibration.py",
+        "statements": 338
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/victris/replay_auditor.py",
+        "statements": 608
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+        "statements": 10
+      }
+    ],
+    "percent": 100.0,
+    "report_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/combined_coverage/coverage.json",
+      "sha256": "sha256:48d9c87aadb81c85c48ac3807d747cf1cdac8e6321db4e3bd8703aad9861fe3c"
+    },
+    "rows": [
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 136,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 137,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 138,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 139,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 140,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 141,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 142,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 143,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 151,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 152,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 157,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 205,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 206,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      },
+      {
+        "excluded": false,
+        "executed": false,
+        "line": 207,
+        "path": "python/carnot/reporting/v755_branch_runner.py"
+      }
+    ]
+  },
+  "preconditions_checked": [
+    {
+      "available": true,
+      "check_receipt": {
+        "free_bytes": 737191882752,
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514",
+        "required_bytes": 2147483648
+      },
+      "resource": "private_disk"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "minimum_bytes": 268435456,
+        "rlimit_as": -1
+      },
+      "resource": "memory"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cpu_count": 24
+      },
+      "resource": "cpu"
+    },
+    {
+      "available": true,
+      "check_receipt": {
+        "numpy_float64_bytes": 8,
+        "tools": {
+          "coverage": true,
+          "jax": true,
+          "mypy": true,
+          "numpy": true,
+          "pytest": true,
+          "ruff": true
+        }
+      },
+      "resource": "required_tools"
+    },
+    {
+      "available": false,
+      "check_receipt": {
+        "arena_sim_installed": false,
+        "arena_sim_origin": "missing_module",
+        "wheel_env_var": "unset",
+        "wheel_expected_sha256": "sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c",
+        "wheel_observed": "missing_file",
+        "wheel_path": "/home/ianblenke/github.com/ianblenke/carnot/arena_sim-0.83.0.whl",
+        "wheel_sha256_matched": false
+      },
+      "resource": "arena_sim_simulator"
+    }
+  ],
+  "random_seed": 792314,
+  "replay_audit_rows": [
+    {
+      "bradley_terry_rating": 976.764,
+      "bt_ci95": [
+        656.6357,
+        1296.8923
+      ],
+      "deterministic_match": true,
+      "max_tick_ms": 0.5752,
+      "replay_digest": "sha256:5d4ab217d5a74c92e5b30b654e73467f561f60dbd483e134ceaec761e867761d",
+      "tamper_rejected": true,
+      "version_id": "v1_exp9258_gibbs_hand"
+    },
+    {
+      "bradley_terry_rating": 1288.9019,
+      "bt_ci95": [
+        1014.7554,
+        1563.0484
+      ],
+      "deterministic_match": true,
+      "max_tick_ms": 1.391,
+      "replay_digest": "sha256:5c1475b3c183cefd6e51d5f572e8938d3e615ed070d4d73c093edef32008a7df",
+      "tamper_rejected": true,
+      "version_id": "v2_exp9272_epo_single"
+    },
+    {
+      "bradley_terry_rating": 1534.7164,
+      "bt_ci95": [
+        1202.6885,
+        1866.7443
+      ],
+      "deterministic_match": true,
+      "max_tick_ms": 0.3294,
+      "replay_digest": "sha256:3d61175ec26d4c2db684e9d19c05a9324eb5bc9714cccdb4a1839591b3d1180a",
+      "tamper_rejected": true,
+      "version_id": "v3_exp9286_k5_ensemble"
+    },
+    {
+      "bradley_terry_rating": 1684.1639,
+      "bt_ci95": [
+        1349.3485,
+        2018.9793
+      ],
+      "deterministic_match": true,
+      "max_tick_ms": 0.3894,
+      "replay_digest": "sha256:608c32e985944c843931afc6a807cab3298c8ebaab9df4666e4228cee3ae4cb4",
+      "tamper_rejected": true,
+      "version_id": "v4_exp9300_conformal_belief"
+    },
+    {
+      "bradley_terry_rating": 2015.4537,
+      "bt_ci95": [
+        1790.1969,
+        2240.7105
+      ],
+      "deterministic_match": true,
+      "max_tick_ms": 0.7733,
+      "replay_digest": "sha256:8bfa0da367717fd097f751ebe26041fdde44e582256c50b79067e3c666af64a3",
+      "tamper_rejected": true,
+      "version_id": "v5_exp9314_td_calibrated_conformal"
+    }
+  ],
+  "reproducibility_checksum": "sha256:62595a5927158784b0eff4d9e8dd518d745b02eca138f25a72dcc36ddf1841d5",
+  "requested_inference_substrate_class": "no_model_load",
+  "required_checks_passed": true,
+  "rows": [
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.202152,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.238192,
+      "conformal_tau": 0.339,
+      "denominator": 1,
+      "dominated_energy": -0.566011,
+      "energy_score": -2.466832,
+      "epistemic_sigma_e": 0.145363,
+      "exclusion_reason": null,
+      "group": "tactical_q00",
+      "horizon_advantage_prob": 0.96739,
+      "k5_ensemble_energy": -1.634507,
+      "numerator": 1,
+      "pairwise_brier": 0.010129,
+      "qid": "tactical_q00",
+      "risk_adjusted_energy": -2.427584,
+      "seed": 0,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -2.180864,
+      "status": "completed",
+      "tactical_advantage": 1.861573,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_00"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -2.09296,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.159315,
+      "conformal_tau": 0.348,
+      "denominator": 1,
+      "dominated_energy": -0.002464,
+      "energy_score": -1.128714,
+      "epistemic_sigma_e": 0.095902,
+      "exclusion_reason": null,
+      "group": "tactical_q01",
+      "horizon_advantage_prob": 0.895133,
+      "k5_ensemble_energy": -0.66885,
+      "numerator": 1,
+      "pairwise_brier": 0.046262,
+      "qid": "tactical_q01",
+      "risk_adjusted_energy": -1.102821,
+      "seed": 1,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.012117,
+      "status": "completed",
+      "tactical_advantage": 1.100357,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_01"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.17328,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.155993,
+      "conformal_tau": 0.357,
+      "denominator": 1,
+      "dominated_energy": -0.072054,
+      "energy_score": -1.897248,
+      "epistemic_sigma_e": 0.111729,
+      "exclusion_reason": null,
+      "group": "tactical_q02",
+      "horizon_advantage_prob": 0.959406,
+      "k5_ensemble_energy": -1.176414,
+      "numerator": 1,
+      "pairwise_brier": 0.011654,
+      "qid": "tactical_q02",
+      "risk_adjusted_energy": -1.867082,
+      "seed": 2,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.680606,
+      "status": "completed",
+      "tactical_advantage": 1.795028,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_02"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -2.35632,
+      "belief_position_entropy": 2.754821,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.451526,
+      "conformal_tau": 0.36105,
+      "denominator": 1,
+      "dominated_energy": -0.086741,
+      "energy_score": -1.367231,
+      "epistemic_sigma_e": 0.134007,
+      "exclusion_reason": null,
+      "group": "tactical_q03",
+      "horizon_advantage_prob": 0.89386,
+      "k5_ensemble_energy": -0.857399,
+      "numerator": 1,
+      "pairwise_brier": 0.035296,
+      "qid": "tactical_q03",
+      "risk_adjusted_energy": -1.331049,
+      "seed": 3,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -1.205382,
+      "status": "completed",
+      "tactical_advantage": 1.244308,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_03"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.379369,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.161335,
+      "conformal_tau": 0.37005,
+      "denominator": 1,
+      "dominated_energy": -0.239471,
+      "energy_score": -2.036983,
+      "epistemic_sigma_e": 0.115064,
+      "exclusion_reason": null,
+      "group": "tactical_q04",
+      "horizon_advantage_prob": 0.962954,
+      "k5_ensemble_energy": -1.301151,
+      "numerator": 1,
+      "pairwise_brier": 0.012374,
+      "qid": "tactical_q04",
+      "risk_adjusted_energy": -2.005916,
+      "seed": 4,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.810071,
+      "status": "completed",
+      "tactical_advantage": 1.766445,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_04"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.19256,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.119833,
+      "conformal_tau": 0.37905,
+      "denominator": 1,
+      "dominated_energy": -0.090977,
+      "energy_score": -1.991959,
+      "epistemic_sigma_e": 0.103166,
+      "exclusion_reason": null,
+      "group": "tactical_q05",
+      "horizon_advantage_prob": 0.940892,
+      "k5_ensemble_energy": -1.231776,
+      "numerator": 1,
+      "pairwise_brier": 0.009884,
+      "qid": "tactical_q05",
+      "risk_adjusted_energy": -1.964104,
+      "seed": 5,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.72222,
+      "status": "completed",
+      "tactical_advantage": 1.873127,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_05"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.185697,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.306726,
+      "conformal_tau": 0.38805,
+      "denominator": 1,
+      "dominated_energy": -0.473153,
+      "energy_score": -2.403379,
+      "epistemic_sigma_e": 0.154443,
+      "exclusion_reason": null,
+      "group": "tactical_q06",
+      "horizon_advantage_prob": 0.970993,
+      "k5_ensemble_energy": -1.562357,
+      "numerator": 1,
+      "pairwise_brier": 0.009567,
+      "qid": "tactical_q06",
+      "risk_adjusted_energy": -2.361679,
+      "seed": 6,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.116116,
+      "status": "completed",
+      "tactical_advantage": 1.888526,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_06"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -1.0566,
+      "belief_position_entropy": 2.692549,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.479473,
+      "conformal_tau": 0.3921,
+      "denominator": 1,
+      "dominated_energy": 0.453216,
+      "energy_score": -0.852993,
+      "epistemic_sigma_e": 0.068953,
+      "exclusion_reason": null,
+      "group": "tactical_q07",
+      "horizon_advantage_prob": 0.87259,
+      "k5_ensemble_energy": -0.468947,
+      "numerator": 1,
+      "pairwise_brier": 0.032482,
+      "qid": "tactical_q07",
+      "risk_adjusted_energy": -0.834375,
+      "seed": 7,
+      "sibling": "stunned_root",
+      "single_head_epo_energy": -0.763962,
+      "status": "completed",
+      "tactical_advantage": 1.287591,
+      "typed_decision": "hold_guard",
+      "unit_id": "victris_synth_07"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.308451,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.158204,
+      "conformal_tau": 0.4011,
+      "denominator": 1,
+      "dominated_energy": -0.218713,
+      "energy_score": -2.018803,
+      "epistemic_sigma_e": 0.11439,
+      "exclusion_reason": null,
+      "group": "tactical_q08",
+      "horizon_advantage_prob": 0.963156,
+      "k5_ensemble_energy": -1.285512,
+      "numerator": 1,
+      "pairwise_brier": 0.012302,
+      "qid": "tactical_q08",
+      "risk_adjusted_energy": -1.987918,
+      "seed": 8,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.792265,
+      "status": "completed",
+      "tactical_advantage": 1.769205,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_08"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.012524,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.291361,
+      "conformal_tau": 0.4101,
+      "denominator": 1,
+      "dominated_energy": -0.397216,
+      "energy_score": -2.350257,
+      "epistemic_sigma_e": 0.144326,
+      "exclusion_reason": null,
+      "group": "tactical_q09",
+      "horizon_advantage_prob": 0.959635,
+      "k5_ensemble_energy": -1.496958,
+      "numerator": 1,
+      "pairwise_brier": 0.009061,
+      "qid": "tactical_q09",
+      "risk_adjusted_energy": -2.311289,
+      "seed": 9,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.025627,
+      "status": "completed",
+      "tactical_advantage": 1.914073,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_09"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.47557,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.129407,
+      "conformal_tau": 0.4191,
+      "denominator": 1,
+      "dominated_energy": -0.203726,
+      "energy_score": -2.079016,
+      "epistemic_sigma_e": 0.111837,
+      "exclusion_reason": null,
+      "group": "tactical_q10",
+      "horizon_advantage_prob": 0.95879,
+      "k5_ensemble_energy": -1.324889,
+      "numerator": 1,
+      "pairwise_brier": 0.010488,
+      "qid": "tactical_q10",
+      "risk_adjusted_energy": -2.04882,
+      "seed": 10,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.844586,
+      "status": "completed",
+      "tactical_advantage": 1.845094,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_10"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -1.152963,
+      "belief_position_entropy": 2.754821,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.389021,
+      "conformal_tau": 0.4281,
+      "denominator": 1,
+      "dominated_energy": 0.211615,
+      "energy_score": -0.881481,
+      "epistemic_sigma_e": 0.070139,
+      "exclusion_reason": null,
+      "group": "tactical_q11",
+      "horizon_advantage_prob": 0.879697,
+      "k5_ensemble_energy": -0.491699,
+      "numerator": 1,
+      "pairwise_brier": 0.048547,
+      "qid": "tactical_q11",
+      "risk_adjusted_energy": -0.862544,
+      "seed": 11,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -0.79092,
+      "status": "completed",
+      "tactical_advantage": 1.074159,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_11"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.299337,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.302334,
+      "conformal_tau": 0.4371,
+      "denominator": 1,
+      "dominated_energy": -0.608266,
+      "energy_score": -2.510922,
+      "epistemic_sigma_e": 0.150355,
+      "exclusion_reason": null,
+      "group": "tactical_q12",
+      "horizon_advantage_prob": 0.973526,
+      "k5_ensemble_energy": -1.66129,
+      "numerator": 1,
+      "pairwise_brier": 0.010119,
+      "qid": "tactical_q12",
+      "risk_adjusted_energy": -2.470326,
+      "seed": 12,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.213978,
+      "status": "completed",
+      "tactical_advantage": 1.86206,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_12"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -2.111127,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.160454,
+      "conformal_tau": 0.4461,
+      "denominator": 1,
+      "dominated_energy": -0.011488,
+      "energy_score": -1.138016,
+      "epistemic_sigma_e": 0.097595,
+      "exclusion_reason": null,
+      "group": "tactical_q13",
+      "horizon_advantage_prob": 0.89976,
+      "k5_ensemble_energy": -0.674364,
+      "numerator": 1,
+      "pairwise_brier": 0.046277,
+      "qid": "tactical_q13",
+      "risk_adjusted_energy": -1.111665,
+      "seed": 13,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.018972,
+      "status": "completed",
+      "tactical_advantage": 1.100178,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_13"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.193692,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.157315,
+      "conformal_tau": 0.4551,
+      "denominator": 1,
+      "dominated_energy": -0.081011,
+      "energy_score": -1.906684,
+      "epistemic_sigma_e": 0.113282,
+      "exclusion_reason": null,
+      "group": "tactical_q14",
+      "horizon_advantage_prob": 0.961325,
+      "k5_ensemble_energy": -1.181899,
+      "numerator": 1,
+      "pairwise_brier": 0.011653,
+      "qid": "tactical_q14",
+      "risk_adjusted_energy": -1.876098,
+      "seed": 14,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.68747,
+      "status": "completed",
+      "tactical_advantage": 1.795087,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_14"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -2.467501,
+      "belief_position_entropy": 2.754821,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.435137,
+      "conformal_tau": 0.4641,
+      "denominator": 1,
+      "dominated_energy": -0.195886,
+      "energy_score": -1.45804,
+      "epistemic_sigma_e": 0.124316,
+      "exclusion_reason": null,
+      "group": "tactical_q15",
+      "horizon_advantage_prob": 0.901431,
+      "k5_ensemble_energy": -0.949168,
+      "numerator": 1,
+      "pairwise_brier": 0.036371,
+      "qid": "tactical_q15",
+      "risk_adjusted_energy": -1.424474,
+      "seed": 15,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -1.294793,
+      "status": "completed",
+      "tactical_advantage": 1.228588,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_15"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.39967,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.162682,
+      "conformal_tau": 0.4731,
+      "denominator": 1,
+      "dominated_energy": -0.248224,
+      "energy_score": -2.046291,
+      "epistemic_sigma_e": 0.116622,
+      "exclusion_reason": null,
+      "group": "tactical_q16",
+      "horizon_advantage_prob": 0.964708,
+      "k5_ensemble_energy": -1.306467,
+      "numerator": 1,
+      "pairwise_brier": 0.01237,
+      "qid": "tactical_q16",
+      "risk_adjusted_energy": -2.014803,
+      "seed": 16,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.816789,
+      "status": "completed",
+      "tactical_advantage": 1.766579,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_16"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -2.024536,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.160016,
+      "conformal_tau": 0.4821,
+      "denominator": 1,
+      "dominated_energy": 0.010589,
+      "energy_score": -1.117511,
+      "epistemic_sigma_e": 0.097196,
+      "exclusion_reason": null,
+      "group": "tactical_q17",
+      "horizon_advantage_prob": 0.900078,
+      "k5_ensemble_energy": -0.65684,
+      "numerator": 1,
+      "pairwise_brier": 0.046134,
+      "qid": "tactical_q17",
+      "risk_adjusted_energy": -1.091269,
+      "seed": 17,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -0.998992,
+      "status": "completed",
+      "tactical_advantage": 1.101858,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_17"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.206423,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.308052,
+      "conformal_tau": 0.4911,
+      "denominator": 1,
+      "dominated_energy": -0.482039,
+      "energy_score": -2.412781,
+      "epistemic_sigma_e": 0.155935,
+      "exclusion_reason": null,
+      "group": "tactical_q18",
+      "horizon_advantage_prob": 0.97238,
+      "k5_ensemble_energy": -1.567907,
+      "numerator": 1,
+      "pairwise_brier": 0.009565,
+      "qid": "tactical_q18",
+      "risk_adjusted_energy": -2.370678,
+      "seed": 18,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.12287,
+      "status": "completed",
+      "tactical_advantage": 1.88864,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_18"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -1.072371,
+      "belief_position_entropy": 2.692549,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.481211,
+      "conformal_tau": 0.49515,
+      "denominator": 1,
+      "dominated_energy": 0.444283,
+      "energy_score": -0.861911,
+      "epistemic_sigma_e": 0.071343,
+      "exclusion_reason": null,
+      "group": "tactical_q19",
+      "horizon_advantage_prob": 0.878024,
+      "k5_ensemble_energy": -0.474529,
+      "numerator": 1,
+      "pairwise_brier": 0.032523,
+      "qid": "tactical_q19",
+      "risk_adjusted_energy": -0.842649,
+      "seed": 19,
+      "sibling": "stunned_root",
+      "single_head_epo_energy": -0.770546,
+      "status": "completed",
+      "tactical_advantage": 1.286932,
+      "typed_decision": "hold_guard",
+      "unit_id": "victris_synth_19"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.398041,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.126404,
+      "conformal_tau": 0.50415,
+      "denominator": 1,
+      "dominated_energy": -0.180001,
+      "energy_score": -2.057754,
+      "epistemic_sigma_e": 0.110493,
+      "exclusion_reason": null,
+      "group": "tactical_q20",
+      "horizon_advantage_prob": 0.958323,
+      "k5_ensemble_energy": -1.307479,
+      "numerator": 1,
+      "pairwise_brier": 0.010426,
+      "qid": "tactical_q20",
+      "risk_adjusted_energy": -2.027921,
+      "seed": 20,
+      "sibling": "low_hp_defense",
+      "single_head_epo_energy": -1.824546,
+      "status": "completed",
+      "tactical_advantage": 1.84792,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_20"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -5.032537,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.2927,
+      "conformal_tau": 0.51315,
+      "denominator": 1,
+      "dominated_energy": -0.405891,
+      "energy_score": -2.359467,
+      "epistemic_sigma_e": 0.145893,
+      "exclusion_reason": null,
+      "group": "tactical_q21",
+      "horizon_advantage_prob": 0.961538,
+      "k5_ensemble_energy": -1.502356,
+      "numerator": 1,
+      "pairwise_brier": 0.009059,
+      "qid": "tactical_q21",
+      "risk_adjusted_energy": -2.320076,
+      "seed": 21,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -2.032229,
+      "status": "completed",
+      "tactical_advantage": 1.914184,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_21"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -4.285586,
+      "belief_position_entropy": 0.0,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.161775,
+      "conformal_tau": 0.52215,
+      "denominator": 1,
+      "dominated_energy": -0.11077,
+      "energy_score": -1.93431,
+      "epistemic_sigma_e": 0.115505,
+      "exclusion_reason": null,
+      "group": "tactical_q22",
+      "horizon_advantage_prob": 0.962955,
+      "k5_ensemble_energy": -1.203036,
+      "numerator": 1,
+      "pairwise_brier": 0.01172,
+      "qid": "tactical_q22",
+      "risk_adjusted_energy": -1.903123,
+      "seed": 22,
+      "sibling": "combat_engage",
+      "single_head_epo_energy": -1.712157,
+      "status": "completed",
+      "tactical_advantage": 1.792354,
+      "typed_decision": "commit_attack",
+      "unit_id": "victris_synth_22"
+    },
+    {
+      "arm": "v5_exp9314_td_calibrated_conformal",
+      "baseline_energy": -1.167988,
+      "belief_position_entropy": 2.754821,
+      "censor_reason": "arena_sim_wheel_missing",
+      "condition": "synthetic_tactical_fixture_not_arena_sim",
+      "conformal_nonconformity": 0.390865,
+      "conformal_tau": 0.53115,
+      "denominator": 1,
+      "dominated_energy": 0.203129,
+      "energy_score": -0.890167,
+      "epistemic_sigma_e": 0.0726,
+      "exclusion_reason": null,
+      "group": "tactical_q23",
+      "horizon_advantage_prob": 0.88485,
+      "k5_ensemble_energy": -0.497068,
+      "numerator": 1,
+      "pairwise_brier": 0.048589,
+      "qid": "tactical_q23",
+      "risk_adjusted_energy": -0.870565,
+      "seed": 23,
+      "sibling": "fog_zone_seek",
+      "single_head_epo_energy": -0.797275,
+      "status": "completed",
+      "tactical_advantage": 1.073694,
+      "typed_decision": "safe_reposition",
+      "unit_id": "victris_synth_23"
+    }
+  ],
+  "run_date": "20261122",
+  "sample_size_budget": {
+    "adaptation_rounds": 3,
+    "archive_candidates": 5,
+    "attempted": 24,
+    "censored": 200,
+    "completed": 24,
+    "dev_seeds": 40,
+    "effective_independent_groups": 24,
+    "ensemble_heads": 5,
+    "failed": 0,
+    "heldout_seeds": 100,
+    "intended": 24,
+    "opponents": 2,
+    "training_pairs": 54
+  },
+  "schema": "carnot.v792_victris_td_calibration_replay.v1",
+  "scientific_effect_measured": false,
+  "site_rules_checks": {
+    "dev_heldout_disjoint": true,
+    "game_repo_modified": false,
+    "live_ladder_contacted": false,
+    "opponent_shout_ignored": true
+  },
+  "source_references": [
+    {
+      "imported_fields": [
+        "victris_harness_ready_score",
+        "archive_versions",
+        "tick_latency_rows"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9258_v788_victris_energy_bot.json",
+      "producer_path": "results/experiment_9258_v788_victris_energy_bot.json",
+      "sha256": "sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640"
+    },
+    {
+      "imported_fields": [
+        "victris_trainer_ready_score",
+        "training_convergence_rows",
+        "archive_versions",
+        "tick_latency_rows"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9272_v789_victris_epo_trainer.json",
+      "producer_path": "results/experiment_9272_v789_victris_epo_trainer.json",
+      "sha256": "sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f"
+    },
+    {
+      "imported_fields": [
+        "victris_selfplay_ready_score",
+        "ensemble_calibration_rows",
+        "selfplay_round_rows",
+        "archive_versions",
+        "tick_latency_rows"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9286_v790_victris_ensemble_selfplay.json",
+      "producer_path": "results/experiment_9286_v790_victris_ensemble_selfplay.json",
+      "sha256": "sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2"
+    },
+    {
+      "imported_fields": [
+        "victris_conformal_belief_ready_score",
+        "belief_tracking_rows",
+        "conformal_risk_rows",
+        "standalone_bundle_reference"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9300_v791_victris_conformal_belief_bot.json",
+      "producer_path": "results/experiment_9300_v791_victris_conformal_belief_bot.json",
+      "sha256": "sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80"
+    },
+    {
+      "imported_fields": [
+        "DEV_SEEDS",
+        "HELDOUT_SEEDS",
+        "shoot_bot",
+        "wilson"
+      ],
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/victris_offline_harness.py",
+      "producer_path": "scripts/victris_offline_harness.py",
+      "sha256": "sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002"
+    }
+  ],
+  "standalone_bundle_reference": {
+    "max_tick_ms": 0.7515,
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/bundle/victris_td_calibrated_conformal_bot_bundle.json",
+    "roundtrip_exact_match": true,
+    "sha256": "sha256:2c8563260efe742d1280c586c72d1f02594654d2ab012377c78d0a1c39f921f8",
+    "zero_llm_calls": true
+  },
+  "task_id": "exp9314-victris-td-calibration-replay",
+  "td_calibration_rows": [
+    {
+      "calibrated_brier": 0.008519,
+      "coverage_collapse_ratio": 0.25,
+      "coverage_with_replay": 0.777778,
+      "coverage_without_replay": 0.111111,
+      "horizon_h": 3,
+      "initial_brier": 0.150283,
+      "td_lambda": 0.8
+    },
+    {
+      "calibrated_brier": 0.008878,
+      "coverage_collapse_ratio": 0.25,
+      "coverage_with_replay": 0.777778,
+      "coverage_without_replay": 0.111111,
+      "horizon_h": 5,
+      "initial_brier": 0.153174,
+      "td_lambda": 0.8
+    },
+    {
+      "calibrated_brier": 0.008952,
+      "coverage_collapse_ratio": 0.231884,
+      "coverage_with_replay": 0.777778,
+      "coverage_without_replay": 0.041667,
+      "horizon_h": 10,
+      "initial_brier": 0.153719,
+      "td_lambda": 0.8
+    }
+  ],
+  "tick_latency_rows": [
+    {
+      "candidate_id": "v1_exp9258_gibbs_hand",
+      "max_ms": 0.5752,
+      "median_ms": 0.1577,
+      "n_ticks": 24,
+      "p99_ms": 0.5694,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v2_exp9272_epo_single",
+      "max_ms": 1.391,
+      "median_ms": 0.3829,
+      "n_ticks": 24,
+      "p99_ms": 1.3836,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v3_exp9286_k5_ensemble",
+      "max_ms": 0.3294,
+      "median_ms": 0.1059,
+      "n_ticks": 24,
+      "p99_ms": 0.3193,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v4_exp9300_conformal_belief",
+      "max_ms": 0.3894,
+      "median_ms": 0.1349,
+      "n_ticks": 24,
+      "p99_ms": 0.3797,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    },
+    {
+      "candidate_id": "v5_exp9314_td_calibrated_conformal",
+      "max_ms": 0.7733,
+      "median_ms": 0.2857,
+      "n_ticks": 24,
+      "p99_ms": 0.7667,
+      "within_1000ms_budget": true,
+      "within_5ms_target": true
+    }
+  ],
+  "validation_receipts": [
+    {
+      "actual_exit": 0,
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/.coverage",
+        "COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini",
+        "-m",
+        "pytest",
+        "-n",
+        "0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_victris_td_calibration_9314.py"
+      ],
+      "command": "env COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/.coverage COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini /home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m coverage run --rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini -m pytest -n 0 -o addopts= --no-cov -q tests/python/test_victris_td_calibration_9314.py",
+      "deadline_s": 600,
+      "duration_s": 42.485528467,
+      "ended_monotonic_ns": 632133906484023,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/owned_tests.stdout",
+      "log_sha256": "sha256:b9b6c4e7bf6d44fdaf399e5fe1b106db3180fc2991f4ab3b6457bd3818559de4",
+      "name": "owned_tests",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632091420955556,
+      "started_wall_ns": 1795332181655404803,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/owned_tests.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/owned_tests.stdout",
+      "stdout_sha256": "sha256:b9b6c4e7bf6d44fdaf399e5fe1b106db3180fc2991f4ab3b6457bd3818559de4",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-n",
+        "0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_primary_publication_7928.py",
+        "tests/python/test_current_work_receipt.py",
+        "tests/python/test_victris_energy_bot_9258.py",
+        "tests/python/test_victris_epo_trainer_9272.py",
+        "tests/python/test_victris_ensemble_selfplay_9286.py",
+        "tests/python/test_victris_conformal_belief_9300.py",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m pytest -n 0 -o addopts= --no-cov -q tests/python/test_primary_publication_7928.py tests/python/test_current_work_receipt.py tests/python/test_victris_energy_bot_9258.py tests/python/test_victris_epo_trainer_9272.py tests/python/test_victris_ensemble_selfplay_9286.py tests/python/test_victris_conformal_belief_9300.py tests/python/test_experiment_7891_v685_authority_lifecycle.py tests/python/test_restricted_decision_audit_8210.py",
+      "deadline_s": 600,
+      "duration_s": 124.673589938,
+      "ended_monotonic_ns": 632258582250448,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/direct_consumers.stdout",
+      "log_sha256": "sha256:6cd973f9363e2533e85576b6bfc3fe55471f448d766e933689e30f068ad08108",
+      "name": "direct_consumers",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632133908660510,
+      "started_wall_ns": 1795332224143109998,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/direct_consumers.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/direct_consumers.stdout",
+      "stdout_sha256": "sha256:6cd973f9363e2533e85576b6bfc3fe55471f448d766e933689e30f068ad08108",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/victris/td_calibration.py",
+        "python/carnot/victris/replay_auditor.py",
+        "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+        "tests/python/test_victris_td_calibration_9314.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m ruff check python/carnot/victris/td_calibration.py python/carnot/victris/replay_auditor.py scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py tests/python/test_victris_td_calibration_9314.py",
+      "deadline_s": 600,
+      "duration_s": 0.03195698,
+      "ended_monotonic_ns": 632258616712983,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_check.stdout",
+      "log_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "ruff_check",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632258584756003,
+      "started_wall_ns": 1795332348819205791,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_check.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_check.stdout",
+      "stdout_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/victris/td_calibration.py",
+        "python/carnot/victris/replay_auditor.py",
+        "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+        "tests/python/test_victris_td_calibration_9314.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m ruff format --check python/carnot/victris/td_calibration.py python/carnot/victris/replay_auditor.py scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py tests/python/test_victris_td_calibration_9314.py",
+      "deadline_s": 600,
+      "duration_s": 0.03167996,
+      "ended_monotonic_ns": 632258649059224,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_format.stdout",
+      "log_sha256": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+      "name": "ruff_format",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632258617379264,
+      "started_wall_ns": 1795332348851828411,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_format.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/ruff_format.stdout",
+      "stdout_sha256": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--strict",
+        "--follow-imports=silent",
+        "python/carnot/victris/td_calibration.py",
+        "python/carnot/victris/replay_auditor.py",
+        "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python -m mypy --strict --follow-imports=silent python/carnot/victris/td_calibration.py python/carnot/victris/replay_auditor.py scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+      "deadline_s": 600,
+      "duration_s": 0.114076126,
+      "ended_monotonic_ns": 632258763980076,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/strict_mypy.stdout",
+      "log_sha256": "sha256:d0af0623182d2fa945889ffba2047ba7ad4247947b7eaca7bd8093aa00e1721b",
+      "name": "strict_mypy",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632258649903950,
+      "started_wall_ns": 1795332348884353377,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/strict_mypy.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/strict_mypy.stdout",
+      "stdout_sha256": "sha256:d0af0623182d2fa945889ffba2047ba7ad4247947b7eaca7bd8093aa00e1721b",
+      "timed_out": false
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_victris_td_calibration_9314.py"
+      ],
+      "command": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python scripts/check_spec_coverage.py tests/python/test_victris_td_calibration_9314.py",
+      "deadline_s": 600,
+      "duration_s": 0.033425458,
+      "ended_monotonic_ns": 632258934216793,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/spec_coverage.stdout",
+      "log_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "name": "spec_coverage",
+      "normal_exit": true,
+      "passed": true,
+      "scope": "owned",
+      "scope_sha256": "sha256:5f67501af160a6b1ab07ce631636a8eab4a6315c42abf6b2f02501de1e77d10c",
+      "started_monotonic_ns": 632258900791335,
+      "started_wall_ns": 1795332349135241394,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/spec_coverage.stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/validation/spec_coverage.stdout",
+      "stdout_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "timed_out": false
+    }
+  ],
+  "validation_scope_manifest": {
+    "code_test_hashes": [
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/td_calibration.py",
+        "sha256": "sha256:0ec436d411894eb093ec92c38138bf56e33346a707b672df2fad232f5044a3f0"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/replay_auditor.py",
+        "sha256": "sha256:88dfa1893a36e783b65afd65b5c56a65945ac6f6ea610290c1dac17674688889"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+        "sha256": "sha256:996cf533c344def2dbef8ffa806661306422ebca1172aff14e315492db113c56"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_td_calibration_9314.py",
+        "sha256": "sha256:94671ce877060231ed8c393a9872eeecaf68341e7dbbd2eb0cd34714f29431e1"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_primary_publication_7928.py",
+        "sha256": "sha256:80b0f1f21b9267801da0ac7dfb9c225690f90ca5cfb9d378c2ce5357a5e95b9d"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_current_work_receipt.py",
+        "sha256": "sha256:238540f72284baa1c8ed6a5543e0fd3c49db4842dd1945c271a9f827774f8120"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_energy_bot_9258.py",
+        "sha256": "sha256:811d02dd7e8263c6ba098993291a63d70241a9b2942a1e6a30e2840c10853cdf"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_epo_trainer_9272.py",
+        "sha256": "sha256:5464a851ab6edb9118be8a042d904ffd99533d4936cc933e2157b0f477575256"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_ensemble_selfplay_9286.py",
+        "sha256": "sha256:48fe7ef0916929138d51275b80eb3c041f3e0a0285748125b9f933c9992c9a1a"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_conformal_belief_9300.py",
+        "sha256": "sha256:0ca6961fe5ad19225c2cd9bb481ded60494178775b233d105f697c9531d105ef"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "sha256": "sha256:2d67e9cb874659e87788a9202b9d513c6b13e7edb2387e624a6c6dfea35dd157"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_restricted_decision_audit_8210.py",
+        "sha256": "sha256:b390da1c764ab1c83b14d2343956fc35cc02c10ae164f0a10745661f5a38d908"
+      }
+    ],
+    "commands": [
+      {
+        "argv": [
+          "env",
+          "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/.coverage",
+          "COVERAGE_RCFILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini",
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini",
+          "-m",
+          "pytest",
+          "-n",
+          "0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_victris_td_calibration_9314.py"
+        ],
+        "name": "owned_tests"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n",
+          "0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_primary_publication_7928.py",
+          "tests/python/test_current_work_receipt.py",
+          "tests/python/test_victris_energy_bot_9258.py",
+          "tests/python/test_victris_epo_trainer_9272.py",
+          "tests/python/test_victris_ensemble_selfplay_9286.py",
+          "tests/python/test_victris_conformal_belief_9300.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "name": "direct_consumers"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "python/carnot/victris/td_calibration.py",
+          "python/carnot/victris/replay_auditor.py",
+          "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+          "tests/python/test_victris_td_calibration_9314.py"
+        ],
+        "name": "ruff_check"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "python/carnot/victris/td_calibration.py",
+          "python/carnot/victris/replay_auditor.py",
+          "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py",
+          "tests/python/test_victris_td_calibration_9314.py"
+        ],
+        "name": "ruff_format"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "mypy",
+          "--strict",
+          "--follow-imports=silent",
+          "python/carnot/victris/td_calibration.py",
+          "python/carnot/victris/replay_auditor.py",
+          "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py"
+        ],
+        "name": "strict_mypy"
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "scripts/check_spec_coverage.py",
+          "tests/python/test_victris_td_calibration_9314.py"
+        ],
+        "name": "spec_coverage"
+      }
+    ],
+    "coverage_config_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/coverage.ini",
+      "sha256": "sha256:932af78bdd328701239cf62ca73f1115a88ac6339da514178d75b29fbcabac24"
+    },
+    "e2e_scope": "E2E-018/021 private actual CLI success/refusal/tamper/cold replay in owned tests; E2E-020 not applicable: no learning or recovery changes",
+    "excluded_statements": 0,
+    "exclusions": [],
+    "frozen_ns": 632090805860312,
+    "hard_cap_s": 4800,
+    "measurement_cap_s": 3300,
+    "owned_paths": [
+      "python/carnot/victris/td_calibration.py",
+      "python/carnot/victris/replay_auditor.py",
+      "scripts/experiments/experiment_9314_v792_victris_td_calibration_replay.py"
+    ],
+    "random_seed": 792314,
+    "required_check_names": [
+      "owned_tests",
+      "direct_consumers",
+      "ruff_check",
+      "ruff_format",
+      "strict_mypy",
+      "spec_coverage"
+    ],
+    "statement_percent": 100,
+    "validation_reserve_s": 1200
+  },
+  "verdict_class": "null",
+  "verifier_is_oracle": false,
+  "victris_td_calibration_ready_score": 1,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9314_v792_victris_td_calibration_replay/invocations/1795332181039790514/work.json",
+    "sha256": "sha256:106a87384b9170f84c3f8aec9fc4903a266d5a3ad7a407ecfda4cf2ec0fb9e91"
+  }
+}

@@ -12,12 +12,19 @@ import yaml
 
 from carnot.reporting import v781_contract as c
 from carnot.reporting import v781_contract_evidence as e
+from carnot.reporting.historical_contract_inputs import original_root
 
 
 @pytest.fixture(scope="module")
-def work(tmp_path_factory):
+def v781_root(tmp_path_factory):
+    """Isolate V781 contract inputs from later roadmap migrations."""
+    return original_root(tmp_path_factory.mktemp("inputs9166"), 781)
+
+
+@pytest.fixture(scope="module")
+def work(tmp_path_factory, v781_root):
     """Freeze real inputs once; a fixture cannot establish scientific benefit."""
-    return c.measure(e.ROOT, tmp_path_factory.mktemp("contract9166"), "20261117")
+    return c.measure(v781_root, tmp_path_factory.mktemp("contract9166"), "20261117")
 
 
 def test_original_authority(work):
@@ -51,12 +58,12 @@ def test_original_authority(work):
     assert i["diagnostic_protocol"]["scale_ranking"]["one_class_auroc"] == "unavailable"
 
 
-def test_mutations_and_absence(tmp_path):
+def test_mutations_and_absence(tmp_path, v781_root):
     """SCENARIO-REPORT-9166-V781: prompt, metadata, gates, order and count all bind."""
     for name in [e.DESIGN, e.ACTIVE]:
         p = tmp_path / name
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes((e.ROOT / name).read_bytes())
+        p.write_bytes((v781_root / name).read_bytes())
     assert e.authority(tmp_path)["ready"]
     original = yaml.safe_load((tmp_path / e.ACTIVE).read_bytes())
     for key in [
@@ -143,7 +150,7 @@ def test_build_readiness_and_block(work, tmp_path, monkeypatch):
     assert c.qualify(work) == dict(delegated=True)
 
 
-def test_authenticate_before_labels(monkeypatch):
+def test_authenticate_before_labels(monkeypatch, v781_root):
     """SCENARIO-REPORT-9166-V781: failed producer bytes prevent dependent label reads."""
     original = e.ref
 
@@ -158,7 +165,7 @@ def test_authenticate_before_labels(monkeypatch):
 
     monkeypatch.setattr(e, "ref", absent)
     monkeypatch.setattr(e.prior, "inspect", forbidden)
-    assert not e.inspect(e.ROOT)["source_ready"]
+    assert not e.inspect(v781_root)["source_ready"]
 
 
 def child(tmp_path, *args):

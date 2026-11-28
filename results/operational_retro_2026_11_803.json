@@ -1,0 +1,30 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.803",
+  "generated_at": "2026-11-25T17:23:19Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0,
+  "experiments_completed": 0,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": false,
+  "timing_integrity_mismatch": false,
+  "summary": "No data available this milestone: checking both live git-log and disk-mtime reconstruction found 0 experiment commits since activation of milestone 2026.11.803 (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: []). Because 0 compute-bound tasks executed, gpu_idle_on_compute_bound_tasks is null, DualGPURunner did not apply, and GPU STATE reported GPU monitor not available.",
+  "bottlenecks_identified": [
+    "No data available this milestone for experiment durations or wall-time execution bottlenecks: 0 experiment commits were found since activation of 2026.11.803 across both live git-log and disk-mtime reconstruction (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: [], reconstructed_from_disk_mtime: false, timing_integrity_mismatch: false).",
+    "No data available this milestone for GPU utilization or hardware telemetry because GPU STATE reported 'GPU monitor not available'; with compute_bound_experiments_count: 0 and gpu_idle_on_compute_bound_tasks: null, GPU idle is not flagged as a bottleneck and DualGPURunner applicability was not triggered."
+  ],
+  "improvements_suggested": [
+    "Persist explicit milestone-activation and task-dispatch status records in an append-only conductor execution ledger so retrospectives can distinguish why 0 experiment commits exist when both live git-log and disk-mtime reconstruction return empty.",
+    "Add a pre-retrospective queue-execution gate in the milestone lifecycle when experiments_completed is 0 so empty milestones emit an explicit diagnostic code before retrospective invocation.",
+    "Restore GPU monitor telemetry collection prior to executing future milestones that schedule compute-bound tasks."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Emit structured milestone-activation and per-task dispatch events to a persistent conductor log independent of git history and file mtimes.",
+    "Run a pre-retrospective queue-completion check whenever experiments_completed is 0 to surface why no tasks executed.",
+    "Re-enable GPU monitor telemetry before launching future compute-bound experiments."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Because TIMING DATA reported 0 experiment commits since activation of 2026.11.803 across both live git-log and disk-mtime reconstruction and GPU STATE reported GPU monitor not available, all quantitative fields remain at 0 or null (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, gpu_idle_on_compute_bound_tasks: null, estimated_time_savings_pct: 0). Reporting 'no data available this milestone' directly from the authoritative blocks prevents hallucinated metrics and preserves retrospective integrity."
+}

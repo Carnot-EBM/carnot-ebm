@@ -51,6 +51,33 @@ GUARDS = [
     "scripts/adversarial_verify.py",
     "scripts/verdict_row_consistency_lint.py",
 ]
+HISTORICAL_GUARDS = {
+    (
+        ROOT / "python/carnot/agentic/arc_competition_agent.py",
+        "sha256:8b90bb770f971493ab081280abf6608541f6cab73db6cd525f21a4d295832d08",
+    ): ROOT
+    / "results/raw/experiment_8637_v741_arc_observer_transfer/baseline/arc_competition_agent.py",
+    (
+        ROOT / "python/carnot/reporting/transaction_attribution_8436.py",
+        "sha256:575b2ebb1a868b104c15f8a8281dc7fb88b3d84cb5f2f3d86fe0df4e3e9e87a7",
+    ): ROOT
+    / "results/raw/experiment_8436_v726_transaction_attribution/baseline/transaction_attribution_8436.py",
+    (
+        ROOT / "python/carnot/reporting/primary_publication.py",
+        "sha256:7fe8c6caa2725d68eeae612d2f4a17146b08afc29ff5a8003a4f1ad5f21d1310",
+    ): ROOT
+    / "results/raw/experiment_9326_v793_validation_remediation/historical_baselines/primary_publication.py",
+    (
+        ROOT / "scripts/adversarial_verify.py",
+        "sha256:16ad1fa750f505182dd996fdd500663d0c777a55a4cd080f377db9ff18cec43c",
+    ): ROOT
+    / "results/raw/experiment_8567_v736_count_validator_correction/old_adversarial_verify.py",
+    (
+        ROOT / "scripts/verdict_row_consistency_lint.py",
+        "sha256:74df9c4e62692c2c1f37b5772856676f0cb2af404bc77d5627b6bc509fe03698",
+    ): ROOT
+    / "results/raw/experiment_9181_v782_causal_validation/baseline/verdict_row_consistency_lint.py",
+}
 REQUIRED = {
     "owned_tests",
     "private_E2E018_consumers",
@@ -64,6 +91,38 @@ REQUIRED = {
     "spec_coverage",
 }
 reference = authority.reference
+
+
+def historical_guard(ref: Json) -> Path:
+    """Resolve only original guard path/digest pairs; callers still verify their bytes."""
+    path = Path(ref["path"])
+    return HISTORICAL_GUARDS.get((path, ref["sha256"]), path)
+
+
+def historical_authority(root: Path, raw: Path) -> Json:
+    """Recheck the original producer-bound V726 snapshots after queues move on."""
+    original = read(
+        dict(
+            path=str(root / "results" / (NAME + ".json")),
+            sha256="sha256:4cf40daca5cf3dd1bc27d5e3159e52d8887d2fa6f65e7b2ae144e039df14ac7b",
+        )
+    )
+    work = read(original["work_reference"])
+    private_root = raw / "root"
+    for role, relative in (
+        ("design", authority.DESIGN),
+        ("staged", authority.STAGED),
+        ("active", authority.ACTIVE),
+    ):
+        snapshot = work["authority"]["authority_snapshots"][role]
+        if snapshot["exists"]:
+            source = Path(snapshot["snapshot_path"])
+            if sha256_file(source) != snapshot["sha256"]:
+                raise ValueError("historical_authority_hash")
+            target = private_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source.read_bytes())
+    return dict(authority.authority(private_root, raw / "authenticated"))
 
 
 def progress(phase: str, completed: int = 0, pending: int = 0) -> None:
@@ -220,6 +279,11 @@ def measure(root: Path, raw: Path, private: Path) -> Json:
         },
     )
     active = authority.authority(root, raw / "authority")
+    if not active["activated"]:
+        try:
+            active = historical_authority(root, raw / "historical_authority")
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     gates = (
         [
             gate(
@@ -504,7 +568,7 @@ def replay(path: Path) -> bool:
             *value["unchanged_guard_hashes"],
             *value["raw_shard_hashes"],
         ]:
-            if sha256_file(Path(ref["path"])) != ref["sha256"]:
+            if sha256_file(historical_guard(ref)) != ref["sha256"]:
                 return False
         if work["operands"]:
             rows, warmups, _ = reduce(Path(work["root"]), work["operands"])

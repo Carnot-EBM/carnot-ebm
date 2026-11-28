@@ -1,0 +1,30 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.797",
+  "generated_at": "2026-11-24T00:44:22Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 0,
+  "experiments_completed": 0,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": false,
+  "timing_integrity_mismatch": false,
+  "summary": "No data available this milestone: both live git-log and disk-mtime reconstruction found 0 experiment commits since activation of milestone 2026.11.797, recording 0 completed experiments (0 compute-bound) and 0 total wall-time minutes. Because 0 compute-bound tasks ran, gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported 'GPU monitor not available'.",
+  "bottlenecks_identified": [
+    "no data available this milestone: 0 experiment commits were found since activation of milestone 2026.11.797 across both live git-log and disk-mtime reconstruction (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: [], reconstructed_from_disk_mtime: false, timing_integrity_mismatch: false)",
+    "no data available this milestone for GPU utilization or hardware state because GPU STATE reported 'GPU monitor not available' and 0 compute-bound tasks executed (gpu_idle_on_compute_bound_tasks: null; DualGPURunner was not applicable because 0 tasks loaded 2+ models in parallel)"
+  ],
+  "improvements_suggested": [
+    "Record explicit milestone-activation and per-experiment dispatch ledger events so operational retrospectives can distinguish an unexecuted queue from missing git commits or artifact mtimes when experiments_completed is 0",
+    "Add a pre-retrospective conductor check that verifies whether queued milestone tasks have been dispatched before launching the operational retrospective turn",
+    "Restore GPU monitor telemetry collection ahead of upcoming compute-bound milestones so GPU STATE provides utilization metrics when compute-bound tasks run"
+  ],
+  "top_3_highest_leverage_actions": [
+    "Emit structured milestone-activation and experiment start/completion events to an operational timing ledger independent of git-log and disk-mtime scanning",
+    "Gate operational retrospective execution on a pre-flight check confirming task dispatch or recording an explicit empty-execution reason for the active milestone",
+    "Re-enable the GPU state monitor before executing future compute-bound experiments requiring hardware telemetry"
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Milestone 2026.11.797 recorded 0 completed experiments, 0 compute-bound experiments, and 0 wall-time minutes across both live git-log and disk-mtime checks, with GPU monitoring unavailable. Reporting 'no data available this milestone' without extrapolating from prior milestones preserves retrospective integrity while highlighting the need for direct conductor dispatch telemetry."
+}

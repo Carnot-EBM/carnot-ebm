@@ -16,6 +16,7 @@ import resource
 import shutil
 import time
 from typing import Any
+from unittest.mock import patch
 
 from coverage import Coverage
 
@@ -151,17 +152,28 @@ def probe_rows(bundle: Json) -> list[Json]:
     return s.reduce_nodes(bundle["schedule"]["original_node_manifest"], events)
 
 
-def coverage_rows(tracer: Coverage) -> list[Json]:
+def coverage_rows(tracer: Coverage, sources: dict[str, Path] | None = None) -> list[Json]:
     """Count all new statements; only the small changed seam is owned in the old runner."""
     import difflib
 
+    if sources:
+        memory_tracer = Coverage(config_file=False, data_file=None)
+        memory_tracer.set_option("report:exclude_lines", [])
+        memory_tracer.get_data().update(tracer.get_data())
+        tracer = memory_tracer
     files = []
     for name in [*OWNED, SEAM]:
-        _, statements, excluded, missing, _ = tracer.analysis2(str(ROOT / name))
+        source = (sources or {}).get(name, ROOT / name)
+        if source != ROOT / name:
+            # Archived line numbers must be interpreted against the same archived source bytes.
+            tracer.get_data().add_lines(
+                {str(source): tracer.get_data().lines(str(ROOT / name)) or []}
+            )
+        _, statements, excluded, missing, _ = tracer.analysis2(str(source))
         selected = set(statements)
         if name == SEAM:
             before = s.HISTORICAL_READER.read_text().splitlines()
-            after = (ROOT / name).read_text().splitlines()
+            after = source.read_text().splitlines()
             added = {
                 i + 1
                 for tag, _, _, start, end in difflib.SequenceMatcher(
@@ -232,7 +244,14 @@ def qualified(work: Json) -> bool:
         )
         tracer.set_option("report:exclude_lines", [])
         tracer.load()
-        rows = coverage_rows(tracer)
+        sources = {}
+        for reference in work.get("code_config_hashes", []):
+            path = Path(reference["path"])
+            resolved = s.resolve_historical_source(path, reference["sha256"])
+            if resolved != path:
+                s.prior.old.bound(dict(reference, path=str(resolved)))
+                sources[str(path.relative_to(ROOT))] = resolved
+        rows = coverage_rows(tracer, sources) if sources else coverage_rows(tracer)
         if rows != work["coverage"]["files"] or any(r["missing"] or r["excluded"] for r in rows):
             return False
         result = s.consume(work["bundle"], work["bundle"]["invocation_id"])
@@ -395,7 +414,8 @@ def replay(path: Path) -> Json:
     if value["reproducibility_checksum"] != canonical_hash(saved):
         raise ValueError("replay_hash")
     for reference in value["source_references"] + value["code_config_hashes"]:
-        s.prior.old.bound(reference)
+        resolved = s.resolve_historical_source(Path(reference["path"]), reference["sha256"])
+        s.prior.old.bound(dict(reference, path=str(resolved)))
     if "historical" in work:
         source = next(
             r for r in work["references"] if Path(r["path"]).name == Path(s.PREVIOUS).name
@@ -499,21 +519,23 @@ def main(argv: list[str] | None = None) -> int:
             work["references"].append(s.ref(config))
             atomic_json(raw / "checks.json", dict(commands=commands(raw)))
             work["references"].append(s.ref(raw / "checks.json"))
-            os.environ["COVERAGE_RCFILE"] = str(config)
-            tracer = Coverage(config_file=str(config), data_suffix=True)
-            tracer.start()
-            s.progress("measurement_before")
-            measure(work, raw / "private")
-            work["repository_health"] = s.prior.run_check(
-                "repository_health",
-                [str(ROOT / ".venv/bin/pytest"), "tests/python", "-q"],
-                raw / "health",
-                min(120, max(1, start / 1e9 + 3300 - time.monotonic())),
-            )
-            s.progress("measurement_after")
-            tracer.stop()
-            tracer.save()
-            verification(work, raw)
+            with patch.dict(os.environ, COVERAGE_RCFILE=str(config)):
+                tracer = Coverage(config_file=str(config), data_suffix=True)
+                tracer.start()
+                try:
+                    s.progress("measurement_before")
+                    measure(work, raw / "private")
+                    work["repository_health"] = s.prior.run_check(
+                        "repository_health",
+                        [str(ROOT / ".venv/bin/pytest"), "tests/python", "-q"],
+                        raw / "health",
+                        min(120, max(1, start / 1e9 + 3300 - time.monotonic())),
+                    )
+                    s.progress("measurement_after")
+                finally:
+                    tracer.stop()
+                    tracer.save()
+                verification(work, raw)
         value = build(work, args.date, start, time.monotonic_ns())
         s.progress("publication_before")
         publish_primary(args.output, value, lambda p: terminal(p, raw / "terminal"))

@@ -1,0 +1,983 @@
+milestone: 2026.11.791
+milestone_title: Split V788/V790 Replay Qualification, Five-Defect Validation Remediation, Victris Conformal Belief-Energy Policy, and Human Energy Decisions
+milestone_doc: openspec/change-proposals/research-roadmap-vNEXT.md
+tasks:
+- id: exp9297-contract
+  title: 'Exp9297: Split V788 consumer shard, isolate V790 historical root, qualify eleven consumer shards with compact sidecars, and bind fourteen V791 tasks'
+  phase: 1
+  track: infrastructure
+  priority: high
+  requires_gpu: false
+  max_turns: 100
+  estimated_wall_time_min: 75
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9297_v791_contract.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: opus
+  agent_type: claude
+  prior_failures:
+  - experiment_id: exp9283-contract
+    verdict: complete_disqualified_v790_contract
+    addressed_by: Exp9283 passed 8 of 9 consumer shards and compact sidecar parity (7.61 MB), failing solely on direct_consumers_v788 1200s timeout (exit=-9). Outer-loop repair fixed cached_v788_inspect cache-save flagging in historical_contract_inputs.py, and Exp9297 splits direct_consumers_v788 into contract and capstone shards plus adds direct_consumers_v790 with an isolated V790 root (11 fast shards total).
+    retire_if_same_verdict: true
+  - experiment_id: exp9241-contract
+    verdict: complete_blocked_v787_contract
+    addressed_by: Retain prior failure. Exp9255 and Exp9269 passed all contract and replay readiness scores; Exp9297 fixes the V788 shard timeout and binds 14 V791 tasks.
+    retire_if_same_verdict: true
+  - experiment_id: exp9227-contract
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Commit 5930e6195a cleared smart pre-test skips and V791 embeds all 14 tasks verbatim.
+    retire_if_same_verdict: true
+  - experiment_id: exp9222-contract
+    verdict: complete_blocked_v785_contract
+    addressed_by: Retain prior failure. V791 mechanically verifies exact 14-task object and table parity across both contract files.
+    retire_if_same_verdict: true
+  - experiment_id: exp9208-contract
+    verdict: complete_disqualified_v784_contract
+    addressed_by: Retain prior failure. Exp9297 splits V788 into two shards and isolates V780-V790 historical roots.
+    retire_if_same_verdict: true
+  - experiment_id: exp9194-contract
+    verdict: complete_disqualified_v783_contract
+    addressed_by: Retain prior failure. Protocol-owner cold replay and isolated roots hold across V780-V790.
+    retire_if_same_verdict: true
+  - experiment_id: exp7329-contract
+    verdict: complete_disqualified_v644_contract_mismatched_or_invalid
+    addressed_by: Retain prior failure. V791 verifies all 14 ordered task objects across research-roadmap-vNEXT.md and research-roadmap.yaml.
+    retire_if_same_verdict: true
+  - experiment_id: exp7421-contract-ingestion
+    verdict: complete_disqualified_stale_markdown_contract_with_method_ingestion
+    addressed_by: Retain prior failure. V791 preserves V790 bytes and embeds research-roadmap-next.yaml verbatim inside research-roadmap-vNEXT.md.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation after Exp9283 disqualified solely on direct_consumers_v788 1200s timeout; cached_v788_inspect save bug is now fixed and Exp9297 splits direct_consumers_v788 into contract and capstone shards while isolating the preserved V790 root.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. In V790, Exp9283 isolated V780-V789 roots, wrote compact hashed sidecars (7.61 MB primary), and passed 8 of 9 consumer shards. It failed solely because direct_consumers_v788 timed out at 1200s (exit=-9), leaving line 373 of historical_contract_inputs.py uncovered (99.78 percent). Since then, an outer-loop repair fixed cached_v788_inspect cache-save flagging in historical_contract_inputs.py. Exp9297 splits direct_consumers_v788 into two fast shards (direct_consumers_v788_contract and direct_consumers_v788_capstone), isolates the preserved V790 historical root (research-roadmap-v790-preserved-20261121.md and research-roadmap-v790-queue-preserved-20261121.yaml), adds direct_consumers_v790 (11 bounded shards total), keeps bulky tables in hashed sidecars (<10 MB primary), and binds all fourteen V791 tasks (Exp9297-Exp9310). No independent generalization is claimed.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); openspec/change-proposals/research-roadmap-v790-preserved-20261121.md; openspec/change-proposals/research-roadmap-v790-queue-preserved-20261121.yaml; openspec/change-proposals/research-roadmap-v789-preserved-20261121.md; openspec/change-proposals/research-roadmap-v789-queue-preserved-20261121.yaml; CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/protocol_owners.py; python/carnot/reporting/historical_contract_inputs.py; python/carnot/reporting/v790_contract.py; python/carnot/reporting/v790_contract_evidence.py; results/experiment_9283_v790_contract.json; results/experiment_9286_v790_victris_ensemble_selfplay.json; results/experiment_9296_v790_capstone.json; results/experiment_9270_v789_corpus_prefilter.json; results/experiment_9271_v789_forward_qualification.json; tests/python/test_v790_contract_9283.py; tests/python/test_v790_capstone_9296.py; tests/python/test_victris_ensemble_selfplay_9286.py; research-roadmap.yaml
+    TASK:
+    Exp9297: Split V788 consumer shard, isolate V790 historical root, qualify eleven consumer shards with compact sidecars, and bind fourteen V791 tasks. Deliver results/experiment_9297_v791_contract.json. Implement scripts/experiments/experiment_9297_v791_contract.py using existing seams. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. No current LLM load or generation; current_llm_invocations=0, generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact inputs, immutable producer hashes and named gate operands. Check CPU, memory, private free disk and required tools. Record missing_file, missing_field and observed zero separately in gate_check_summary. External absence is terminal blocked, never partial. Do not repin historical evidence to mutable checkout bytes.
+    3. Before implementation use rg to inspect every caller. Confirm REQ-REPORT-9297-V791 and SCENARIO-REPORT-9297-V791 in openspec/capabilities/research-reporting/spec.md, extend the spec first, then add failing controls before code (including primary-JSON compactness <10 MB, owned_changed_paths coverage-list parity, split V788 shards, and isolated V790 historical root controls).
+    4. Authenticate V790 primaries without copying bulky inline arrays: Exp9283 (sha256:d4bf95f104881bb708a43f8da346b8db2c4c3bdfb8501068788de9e7ebedd81f, contract_ready_score=0, replay_authority_ready_score=0), Exp9286 (sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2, victris_selfplay_ready_score=1), and Exp9296 (sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8, reconciliation_ready_score=1). Also preserve V789 Exp9270 (sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831, corpus_scan_ready_score=1) and Exp9271 (sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1, forward_validation_ready_score=0) as immutable historical facts.
+    5. Update python/carnot/reporting/historical_contract_inputs.py generation 790 to use experiment_9296_v790_capstone.json (sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8) and the preserved V790 design/queue bytes (research-roadmap-v790-preserved-20261121.md sha256:0e3a8aa4a99943731f3fb61db720aef24ba4d6e3f0f212414d974453c4466177, research-roadmap-v790-queue-preserved-20261121.yaml sha256:aff1106937e83b41acf9c06016365331fc258921760c4ab189d2c2094cacea37). For suite == contract on generation 790, omit post-run V790 deliverables (experiment_9283, experiment_9284, experiment_9286, experiment_9296) so test_v790_contract_9283.py id_availability passes without weakening any assertion. Update fixture root resolution in test_v790_contract_9283.py and test_v790_capstone_9296.py only where needed to read the isolated V790 root when research-roadmap-vNEXT.md or research-roadmap.yaml moves to V791.
+    6. Keep exact owned_changed_paths coverage-list parity in v791_contract.py (pass work['scope']['owned_changed_paths'] identically to legacy.lifecycle.measured) and store bulky validation_scope_manifest, validation_obligations, and historical_input_roots tables as hashed sidecars under results/raw/experiment_9297_v791_contract/ so results/experiment_9297_v791_contract.json stays strictly under 10 MB.
+    7. Partition direct_consumers in v791_contract.py into eleven bounded shards with distinct COVERAGE_FILE (.coverage.<shard>) paths: direct_consumers_core, direct_consumers_v782, direct_consumers_v783, direct_consumers_v784, direct_consumers_v785, direct_consumers_v786, direct_consumers_v787, direct_consumers_v788_contract (test_v788_contract_9255.py, test_victris_energy_bot_9258.py), direct_consumers_v788_capstone (test_v788_capstone_9268.py), direct_consumers_v789, and direct_consumers_v790 (test_v790_contract_9283.py, test_v790_capstone_9296.py, test_victris_ensemble_selfplay_9286.py). Keep corpus_prefilter and forward_qualification tests in Exp9298/Exp9299 obligation manifests so every shard finishes well below 1200 seconds.
+    8. Keep protocol_owners validation strict in fresh cold-replay processes for entropy_reference_protocol, label_ambiguity_protocol, selective_deferral_protocol, and conformal_risk_protocol. Parse the fenced YAML block under Full machine-readable contract in openspec/change-proposals/research-roadmap-vNEXT.md and compare all fourteen complete ordered V791 task objects (exp9297 through exp9310) against the active queue, accepting only conductor literal-brace encoding. Verify V790 preserved design and queue hashes.
+    9. Authenticate original Exp9097 human source (300 qids/900 siblings, TRAIN150/CAL50/TEST100, shards 0:100, 100:200, 200:300), Exp9126 static five-arm protocol, Exp9132 online six-arm protocol, Exp9211 target/ambiguity, Exp9225 selective-deferral/spline-support, Exp9244 conformal/CA-OCRC/Mycelium, Exp9258/Exp9272/Exp9286 Victris stack, and Exp9270 lossless corpus prefilter artifacts. Inventory all original 674 validation units plus affected V780-V791 obligations in a hashed sidecar for Exp9298/Exp9299.
+    10. Require owned tests, all eleven partitioned direct-consumer shards (core, V782-V787, V788 contract, V788 capstone, V789, V790), and rejecting tamper/interleaved-replay controls to pass in fresh private processes outside the checkout without PYTHONPATH. Set contract_ready_score=1 and replay_authority_ready_score=1 only when every shard, 100 percent owned statement coverage with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and E2E-018/021 checks pass.
+    11. Stop measurement by 3300 seconds using one monotonic deadline for descendants and cleanup. Reserve 1200 seconds for final verification and 300 for publication within the 4800-second cap. Recompute every claim from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication only after actual checker receipts pass. Reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue, change the exclusion manifest, publish externally or modify historical results.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - protocol_references: source, evaluator labels, static, online, diagnostic, qualified Exp9211/Exp9225/Exp9244/Exp9258/Exp9270/Exp9272/Exp9286 authorities and three shard rosters; principle: Consumers share immutable inputs with exact names.
+    - replay_authority_ready_score: integer 0/1; principle: Split consumer shards, isolated V780-V790 roots, exact coverage file-set parity and fresh-process cold replay must all pass.
+    - contract_ready_score: integer 0/1; principle: Exact fourteen-object agreement and passing affected checks establish administrative readiness.
+    - source_ready_score: integer 0/1; principle: Original authenticated roles and labels cannot be replaced with mutable bytes.
+    - static_methods_ready_score: integer 0/1; principle: Exp9126 five arms and both original bounds remain fixed.
+    - online_methods_ready_score: integer 0/1; principle: Exp9132 six arms, recovery and seven bounds remain fixed.
+    - historical_input_roots: hashed sidecar reference plus per-suite isolated V780-V790 root summaries; principle: Successor queues cannot contaminate historical test authority or bloat primary JSON.
+    - consumer_shard_rows: shard name, test files, coverage shard path, duration_s, exit_code and passed; principle: Splitting V788 into contract and capstone shards eliminates timeout contention without dropping any test.
+    - protocol_owner_rows: protocol, owning configuration, original hash, sidecar and cold-replay outcome; principle: Inherited replay reads its own immutable protocol authority.
+    - full_task_objects: fourteen ordered complete objects; principle: A short aspirational task list is not an execution contract.
+    - validation_scope_manifest: hashed sidecar reference plus unit counts and code/test hashes for original plus V780-V791 obligations; principle: Contract checks grant no omitted-test credit for Exp9299.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9297_v791_contract.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9298-validation-remediation
+  title: 'Exp9298: Remediate all five measured Exp9271 validation shard defects without weakening any assertion'
+  phase: 1
+  track: infrastructure
+  priority: high
+  requires_gpu: false
+  max_turns: 100
+  estimated_wall_time_min: 75
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9298_v791_validation_remediation.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: opus
+  agent_type: claude
+  gated_on:
+  - upstream: exp9297-contract
+    artifact_field: contract_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9297-contract
+    artifact_field: replay_authority_ready_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9284-validation-remediation
+    verdict: blocked_gate_check_failed
+    addressed_by: Exp9284 skipped in V790 solely because Exp9283 timed out on direct_consumers_v788. Exp9297 splits direct_consumers_v788 and uses fixed cached_v788_inspect so Exp9298 executes all five Exp9271 shard remediations cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9271-forward-qualification
+    verdict: complete_null_v789_forward_qualification
+    addressed_by: Exp9271 executed the full 1,226-node union and isolated five exact mechanical shard defects across its 13 failing commands. Exp9298 fixes all five defects cleanly and verifies all 13 previously-failing shards pass individually before Exp9299 runs the full union.
+    retire_if_same_verdict: true
+  - experiment_id: exp9256-corpus-prefilter
+    verdict: complete_disqualified_v788_corpus_prefilter
+    addressed_by: Retain prior failure. Exp9270 already achieved corpus_scan_ready_score=1 across all 775,834 files; Exp9298 preserves Exp9270 lossless prefilter parity intact.
+    retire_if_same_verdict: true
+  - experiment_id: exp9181-validation-loop-repair
+    verdict: complete_disqualified_causal_validation
+    addressed_by: Retain prior failure. Exp9298 supplies authenticated historical baseline snapshots for Exp9125/Exp9139/Exp9181 pins without relaxing any original SHA256 assertion.
+    retire_if_same_verdict: true
+  - experiment_id: exp9167-causal-validation
+    verdict: complete_disqualified_causal_validation
+    addressed_by: Retain prior failure. Exp9298 targets the exact five measured shard failures from Exp9271 rather than repeating an unmeasured validation repair.
+    retire_if_same_verdict: true
+  - experiment_id: exp9153-measured-validation
+    verdict: complete_blocked_validation_prerequisite
+    addressed_by: Retain prior failure. Exp9298 resolves the exact 9153 historical byte pin drift via immutable authenticated snapshots.
+    retire_if_same_verdict: true
+  - experiment_id: exp9125-receipt-qualification
+    verdict: complete_disqualified_bounded_receipt_qualification
+    addressed_by: Retain prior failure. Exp9298 fixes outside-checkout plugin import of scripts.conductor_gates and preserves all original receipt assertions.
+    retire_if_same_verdict: true
+  - experiment_id: exp9140-forward-qualification
+    verdict: complete_blocked_infeasible_forward_schedule
+    addressed_by: Retain prior failure. Exp9298 fixes the validation_schedule_9139 reference_drift that caused all 12 Exp9140 setup errors in Exp9271.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9284-validation-remediation; Exp9284 never ran because Exp9283 timed out on direct_consumers_v788, which Exp9297 now splits and fixes.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Exp9284 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297 now splits direct_consumers_v788 and isolates V780-V790 roots. In V789, Exp9270 passed corpus_scan_ready_score=1 across all 775,834 JSON files, and Exp9271 ran the entire 1,226-node validation union for the first time (3098.3s, 13 passed / 13 failed commands). Forensic inspection of Exp9271 logs reduced all 13 failing checks to FIVE exact mechanical defects: (1) e2e018_021 outside-checkout ImportError: No module named 'scripts.conductor_gates' via primary_publication.py:17; (2) missing isolated historical roots for V780/V781 (5 historical_module shards) and post-run V789 deliverable collision in test_v789_contract_9269.py; (3) live-checkout SHA drift on scripts/adversarial_verify.py, scripts/experiments/experiment_9111_v777_forward_evidence.py, and validation_schedule_9139.py affecting 9139/9140/9153/9181; (4) one substrate-precedence mismatch in test_adversarial_verify_exact_source_fixture_7158.py:27 and candidate_rejected in test_v784_contract_9208.py::test_private_cli_and_interleaved_replays; (5) four failures in shard_v781_v782_arc_and_regressions (one matrix row in test_arc_mechanic_routing_9178.py plus missing arc_solver_kit.py coverage scope for 9178/9192). Exp9298 fixes all five defects cleanly without weakening any assertion and proves all 13 previously-failing shards pass before Exp9299 executes the complete 1,226+ node union.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/receipt_qualification_9125.py; python/carnot/reporting/historical_contract_inputs.py; python/carnot/reporting/v789_forward_qualification.py; python/carnot/reporting/validation_schedule_9139.py; python/carnot/reporting/validation_schedule_9153.py; python/carnot/reporting/causal_validation_9181.py; python/carnot/reporting/arc_mechanic_routing_9178.py; tests/python/test_adversarial_verify_exact_source_fixture_7158.py; tests/python/test_v784_contract_9208.py; tests/python/test_v780_contract_9152.py; tests/python/test_v780_capstone_9165.py; tests/python/test_v781_contract_9166.py; tests/python/test_v781_capstone_9179.py; tests/python/test_v781_queue_binding.py; tests/python/test_arc_mechanic_routing_9178.py; tests/python/test_arc_mechanic_routing_9192.py; results/experiment_9270_v789_corpus_prefilter.json; results/experiment_9271_v789_forward_qualification.json
+    TASK:
+    Exp9298: Remediate all five measured Exp9271 validation shard defects without weakening any assertion. Deliver results/experiment_9298_v791_validation_remediation.json. Implement scripts/experiments/experiment_9298_v791_validation_remediation.py and targeted module fixes. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. No current LLM load or generation; current_llm_invocations=0, generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate Exp9297 (contract_ready_score==1 and replay_authority_ready_score==1), Exp9270 (sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831, corpus_scan_ready_score==1), and Exp9271 (sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1). Check CPU, memory, git history access, and private free disk. Missing external inputs write terminal blocked with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9298-V791 and SCENARIO-REPORT-9298-V791 in openspec/capabilities/research-reporting/spec.md, extend the spec first, then write failing reproduction controls for all five Exp9271 defect buckets before editing production code.
+    4. Fix Defect 1 (e2e018_021 outside-checkout ImportError): in python/carnot/reporting/primary_publication.py ensure repo ROOT (Path(__file__).resolve().parents[3]) is inserted on sys.path before importing scripts.conductor_gates (without requiring PYTHONPATH or checkout cwd). Verify e2e018_021 runs cleanly outside the checkout with --unset=PYTHONPATH and completes all 19 nodes.
+    5. Fix Defect 2 (V780/V781/V789/V790 historical root isolation): wire tests/python/test_v780_capstone_9165.py, test_v780_contract_9152.py, test_v781_capstone_9179.py, test_v781_contract_9166.py, and test_v781_queue_binding.py to read the isolated V780 and V781 roots from historical_contract_inputs.py when research-roadmap-vNEXT.md or research-roadmap.yaml moves past V780/V781, and confirm test_v789_contract_9269.py and test_v790_contract_9283.py pass against their isolated pre-run roots. Preserve every original assertion, hash check, and tamper control.
+    6. Fix Defect 3 (historical Exp9125/Exp9139/Exp9153/Exp9181/Exp9140 byte-pin drift): extract the exact historical bytes matching the original pinned SHA256s from git history into immutable authenticated baseline files under results/raw/experiment_9298_v791_validation_remediation/historical_baselines/ (verifying exact SHA256 match for scripts/adversarial_verify.py sha256:232a887591efdb1f2b3e39e8f2c3b199bb10a9458ec713f7191ef33827f22a1f, scripts/experiments/experiment_9111_v777_forward_evidence.py sha256:df472898780fb30373596f5b5cbba225202900f0b051119f44ff799147ff5458, and the original validation_schedule_9139.py hash expected by test_forward_qualification_9140.py). Wire historical-baseline resolution cleanly using the existing hist_floor pattern without changing any expected SHA256 constant.
+    7. Fix Defect 4 (7158 substrate precedence + v784 private CLI rejection): inspect scripts/adversarial_verify.py and test_adversarial_verify_exact_source_fixture_7158.py to reconcile deterministic exact_source_fixture_construction precedence without weakening any duration floor; inspect why test_v784_contract_9208.py::test_private_cli_and_interleaved_replays returned refused:candidate_rejected and fix the root cause while keeping every refusal and tamper test strict.
+    8. Fix Defect 5 (shard_v781_v782_arc_and_regressions): inspect the exact failing row in arc_mechanic_routing_9178 124-row matrix and fix its root cause without weakening any ordering/mechanic assertion; confirm test_arc_mechanic_routing_9178.py and test_arc_mechanic_routing_9192.py pass with --cov including python/carnot/agentic/arc_solver_kit.py so all selector statements report 100 percent covered.
+    9. Verify all 13 previously-failing Exp9271 shards pass individually in fresh subprocesses (with per-shard .coverage.<shard> files and 0 failures/errors/missing/censored nodes) AND confirm Exp9270 lossless corpus prefilter parity tests remain 100 percent green. Keep primary JSON strictly under 10 MB using hashed sidecars under results/raw/experiment_9298_v791_validation_remediation/.
+    10. Set shard_remediation_ready_score=1 only when all five defect controls, all 13 previously-failing shards, 100 percent owned and modified statement coverage with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and outside-checkout private CLI E2E-018/021 checks pass.
+    11. Stop measurement by 3300 seconds using one monotonic deadline; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue, edit the exclusion manifest or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - shard_remediation_ready_score: integer 0/1; principle: All five measured Exp9271 defects and all 13 previously-failing shards must pass without weakening any assertion.
+    - defect_remediation_rows: defect_id, target_shards, root_cause, fix_files, before_failures, after_failures, passed; principle: Every remediated failure must map one-to-one to a verified root cause and passing re-check.
+    - historical_baseline_pins: relative_path, git_commit, expected_sha256, materialized_path, observed_sha256, matched; principle: Historical byte pins must match exact original git bytes, never relaxed hashes.
+    - remediated_shard_rows: shard_name, module_count, completed, failed, missing, censored, duration_s, exit_code, passed; principle: Every previously-failing Exp9271 shard must pass cleanly before Exp9299 runs the full union.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9298_v791_validation_remediation.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9299-forward-qualification
+  title: 'Exp9299: Execute the complete remediated V791 validation union once across disjoint shards'
+  phase: 1
+  track: infrastructure
+  priority: high
+  requires_gpu: false
+  max_turns: 100
+  estimated_wall_time_min: 75
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9299_v791_forward_qualification.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: opus
+  agent_type: claude
+  gated_on:
+  - upstream: exp9298-validation-remediation
+    artifact_field: shard_remediation_ready_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9285-forward-qualification
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9285 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297 splits V788 shards and Exp9298 remediates all five Exp9271 shard defects so Exp9299 executes the complete union once.
+    retire_if_same_verdict: true
+  - experiment_id: exp9271-forward-qualification
+    verdict: complete_null_v789_forward_qualification
+    addressed_by: Exp9271 ran all 1,226 nodes in 3098.3s and isolated five exact mechanical shard defects. Exp9298 fixes and verifies all five defects and all 13 previously-failing shards before Exp9299 executes the full union.
+    retire_if_same_verdict: true
+  - experiment_id: exp9257-forward-qualification
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9270 cleared corpus_scan_ready_score=1 and Exp9298 clears all five Exp9271 shard defects.
+    retire_if_same_verdict: true
+  - experiment_id: exp9243-forward-qualification
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9243 skipped in V787.
+    retire_if_same_verdict: true
+  - experiment_id: exp9229-forward-qualification
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9229 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9224-forward-qualification
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9224 skipped in V785.
+    retire_if_same_verdict: true
+  - experiment_id: exp9210-forward-qualification
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9297 isolates V780-V790 roots and Exp9298 remediates all 13 failing shards before Exp9299 executes.
+    retire_if_same_verdict: true
+  - experiment_id: exp9196-forward-qualification
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9297 and Exp9298 supply verified replay and shard-remediation prerequisites.
+    retire_if_same_verdict: true
+  - experiment_id: exp9182-forward-qualification
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9299 gates on Exp9298 shard_remediation_ready_score==1 rather than retired Exp9181/9182.
+    retire_if_same_verdict: true
+  - experiment_id: exp9168-forward-qualification
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9299 runs only after Exp9298 qualifies all remediated shards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9154-forward-qualification
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9299 uses measured-cost parallel single-pass orchestration.
+    retire_if_same_verdict: true
+  - experiment_id: exp9140-v779-forward-qualification
+    verdict: complete_blocked_infeasible_forward_schedule
+    addressed_by: Retain prior failure. Exp9299 executes each obligation once with measured elapsed clocks and lossless corpus traversal.
+    retire_if_same_verdict: true
+  - experiment_id: exp9125-receipt-qualification
+    verdict: complete_disqualified_bounded_receipt_qualification
+    addressed_by: Retain prior failure. Exp9299 preserves every original assertion and real CLI receipt check.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9285-forward-qualification; Exp9285 never ran because Exp9283 timed out on direct_consumers_v788, which Exp9297 fixes before Exp9298 remediates all five Exp9271 defects.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Exp9285 skipped in V790 after Exp9283 timed out on direct_consumers_v788. Exp9297 now splits V788 shards and passes replay authority, and Exp9298 has fixed and verified all five measured Exp9271 defects. Exp9299 executes the complete original 621 plus 53 V779 nodes and every affected V780-V791 obligation (including Exp9270 lossless corpus traversal, Exp9272/Exp9286 Victris modules, Exp9297 contract, and Exp9298 remediation controls) once under the current revision in parallel disjoint whole-module shards before any frozen Qwen3.8-27B forward task runs.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/v789_forward_qualification.py; python/carnot/reporting/forward_qualification_9140.py; python/carnot/reporting/receipt_qualification_9125.py; tests/python/test_v789_forward_qualification_9271.py; results/experiment_9270_v789_corpus_prefilter.json; results/experiment_9271_v789_forward_qualification.json; results/experiment_9296_v790_capstone.json
+    TASK:
+    Exp9299: Execute the complete remediated V791 validation union once across disjoint shards. Deliver results/experiment_9299_v791_forward_qualification.json. Implement scripts/experiments/experiment_9299_v791_forward_qualification.py reusing v789_forward_qualification.py seams. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9298 shard_remediation_ready_score==1, Exp9297 contract_ready_score==1, Exp9270 corpus_scan_ready_score==1) before dependent work. Check imports, CPU/memory limits and private free disk. Distinguish missing_file, missing_field and observed zero. Missing external inputs produce terminal blocked evidence with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9299-V791 and SCENARIO-REPORT-9299-V791. Extend specs first, then write failing controls before code. Freeze units, exclusions, formulas and the complete obligation union before outcomes.
+    4. Freeze the complete union of all 621 original nodes, 53 V779 additions, and all affected V780-V791 obligations (explicitly including test_causal_validation_9181.py, isolated V780-V790 contract/capstone suites, Exp9211, Exp9225, Exp9244, Exp9258, Exp9270, Exp9272, Exp9286, Exp9297, Exp9298, and Exp9299 controls). Store large per-node lists in a hashed sidecar under results/raw/experiment_9299_v791_forward_qualification/ so primary JSON stays strictly under 10 MB. Past completions grant zero current execution credit; no retired task ID is a dependency.
+    5. Execute the complete normal orchestration once under the current code revision across balanced parallel disjoint whole-module shards with distinct COVERAGE_FILE (.coverage.<shard>) paths, ensuring shard_v781_v782_arc_and_regressions includes python/carnot/agentic/arc_solver_kit.py in its coverage scope and e2e018_021 runs cleanly with zero missing nodes. Preserve whole-module fixture lifetimes and measured setup/call/teardown clocks. Count each obligation once in this invocation and consume same-invocation authenticated receipts in final verification rather than running the suite twice.
+    6. Emit forward_validation_ready_score=1 only when the entire node and command union (0 failed, 0 missing, 0 duplicate, 0 censored), exact code/config revision, 100 percent owned statement coverage with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and outside-checkout private CLI E2E-018/021 checks pass within budget. Any missing, failed or censored obligation leaves forward_validation_ready_score=0.
+    7. Stop measurement by 3300 seconds using one monotonic deadline for all descendants; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Preserve historical primaries, quarantines and exclusions. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - forward_validation_ready_score: integer 0/1; principle: Only complete normal-path execution authorizes current model evidence.
+    - node_completion_rows: per-shard summary rows plus hashed sidecar reference for all original and added node IDs, phase exits and actual durations; principle: No duplicated or absent node can satisfy the full union.
+    - qualified_revision_reference: exact code and configuration plus full validation receipts; principle: Downstream work uses only the revision actually tested.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9299_v791_forward_qualification.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9300-victris-conformal-belief-bot
+  title: 'Exp9300: Build Victris fog-of-war belief tracker, online conformal risk-controlled energy policy, and standalone bot bundle'
+  phase: 1
+  track: research
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 50
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9300_v791_victris_conformal_belief_bot.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: sonnet
+  agent_type: claude
+  prior_failures:
+  - experiment_id: exp9258-victris-energy-bot
+    verdict: complete_blocked_arena_sim_wheel_missing
+    addressed_by: Exp9258 qualified the baseline Gibbs scorer, Exp9272 qualified the 4-module EPO trainer and Gym adapter (victris_trainer_ready_score=1), and Exp9286 qualified the K=5 bootstrap calibrated selector and K=3 self-play RSI tournament (victris_selfplay_ready_score=1). Exp9300 advances further by adding a fog-of-war/hidden-cooldown Bayesian-energy belief tracker (belief_tracker.py) and an online ACI/PEMI conformal risk-controlled energy policy plus standalone zero-LLM bot bundle exporter (conformal_policy.py).
+    retire_if_same_verdict: true
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. This ungated Phase 1 CPU research slot advances CLAUDE.md Victris Arena Self-Improvement Floor (MANDATORY — 2026-11-19), Energy-Based Calibrated-Decision Training Floor (MANDATORY — 2026-09-18), and Continuous Self-Learning (FR-11). In V790, Exp9286 (sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2) passed victris_selfplay_ready_score=1 by building the K=5 bootstrap EPO ensemble calibrated selector (calibrated_selector.py) and K=3 round-robin self-play RSI tournament (selfplay_arena.py). Victris Arena has fog of war and hidden enemy cooldowns, plus non-stationary opponent behavior. Inspired by our V791 arXiv scan — PEMI online selective conformal prediction with asymmetric rules (arXiv:2602.10018), online conformal selection with limited feedback (arXiv:2605.14953), and conformal selective prediction with general risk control (arXiv:2603.24704) — Exp9300 extends python/carnot/victris/ with two new modules: (1) belief_tracker.py, a deterministic fog-of-war and hidden-cooldown Bayesian-energy belief tracker that updates enemy position and attack-cooldown posteriors across ticks (stripping untrusted opponent shouts and never inspecting simulator internals); and (2) conformal_policy.py, an online Adaptive Conformal Inference (ACI) risk-controlled energy policy that wraps CalibratedEPOEnsemble with a dynamically updated nonconformity threshold tau_t (shifting from aggressive high-variance attacks to safe positioning when ensemble nonconformity exceeds tau_t), runs a bounded K=3 cross-opponent online adaptation round on DEV_SEEDS, and exports a deterministic, zero-LLM standalone bot artifact verified below 5ms per tick (well under the 1-second live limit). Never connect to the live ladder, never create accounts or tokens, never modify the game repository, and never fabricate arena_sim matches when the wheel is absent.
+    EXISTING CODE TO READ FIRST:
+    CLAUDE.md (Victris Arena Self-Improvement Floor); docs/research-notes/victris-arena-rsi-challenge-2026-11-19.md; research-references.md (V790 and V791 planning scans); scripts/victris_offline_harness.py; python/carnot/victris/energy_bot.py; python/carnot/victris/rsi_loop.py; python/carnot/victris/epo_trainer.py; python/carnot/victris/gym_adapter.py; python/carnot/victris/calibrated_selector.py; python/carnot/victris/selfplay_arena.py; tests/python/test_victris_energy_bot_9258.py; tests/python/test_victris_epo_trainer_9272.py; tests/python/test_victris_ensemble_selfplay_9286.py; results/experiment_9258_v788_victris_energy_bot.json; results/experiment_9272_v789_victris_epo_trainer.json; results/experiment_9286_v790_victris_ensemble_selfplay.json; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; openspec/capabilities/research-reporting/spec.md; ops/e2e-test-plan.md; scripts/experiment_template.py
+    TASK:
+    Exp9300: Build Victris fog-of-war belief tracker, online conformal risk-controlled energy policy, and standalone bot bundle. Deliver results/experiment_9300_v791_victris_conformal_belief_bot.json. Implement python/carnot/victris/belief_tracker.py, python/carnot/victris/conformal_policy.py, and scripts/experiments/experiment_9300_v791_victris_conformal_belief_bot.py. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. No current LLM load or generation; current_llm_invocations=0, generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: check Python, JAX/NumPy, CPU/memory, private free disk, Exp9258 SHA256 (sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640), Exp9272 SHA256 (sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f), Exp9286 SHA256 (sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2), and whether arena_sim is importable in .venv (checking CARNOT_ARENA_SIM_WHEEL sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c if set). Never download wheels, touch live ladder URLs, or fabricate arena_sim matches. Do not gate on Exp9297 or any GPU task.
+    3. Before implementation inspect callers with rg. Add REQ-VICTRIS-9300-V791 and SCENARIO-VICTRIS-9300-V791 in openspec/capabilities/research-reporting/spec.md, extend the spec first, then write failing unit and CLI controls before code.
+    4. Implement python/carnot/victris/belief_tracker.py: maintain a deterministic, observation-only belief state across match ticks tracking (a) last-seen enemy coordinates and fog-of-war diffusion entropy when enemy is occluded, and (b) hidden cooldown occupancy posteriors for frostburst, ranged, and repulsor from observed attack events. Compute belief-augmented tactical risk terms and strictly strip untrusted opponent shouts before any state update.
+    5. Implement python/carnot/victris/conformal_policy.py: wrap CalibratedEPOEnsemble (Exp9286) and BeliefTracker with an online Adaptive Conformal Inference (ACI / arXiv:2602.10018 & arXiv:2605.14953) risk controller that updates quantile threshold tau_t after each observed HP-trade outcome under target risk alpha in [0.05, 0.15]. When an aggressive action's ensemble nonconformity exceeds tau_t, route to the lowest-energy safe positioning/defensive action (typed decision: commit_attack | safe_reposition | hold_guard). Implement a deterministic standalone bot bundle exporter (JSON weights + SHA256 digest + replayable tick adapter) that runs strictly under 5ms per tick with zero external LLM calls.
+    6. Execute cleanly under two honest branches: (a) If arena_sim is importable in .venv, run a bounded K=3 cross-opponent adaptation round on DEV_SEEDS (0..999), then evaluate Exp9258 baseline vs Exp9272 single-head EPO vs Exp9286 K=5 ensemble vs Exp9300 conformal belief-energy policy ONCE on n=100 HELDOUT_SEEDS (10000..10999) with Wilson CI95, per-match rows, empirical catastrophic-trade risk vs alpha, and measured tick latency. (b) If arena_sim is absent in .venv, qualify the complete belief tracker (fog-of-war occlusion/re-acquisition and cooldown recovery controls), online ACI threshold adaptation and empirical risk convergence, typed commit/reposition/guard calibration, untrusted-shout isolation, standalone bundle round-trip hash parity, sub-5ms tick latency, and DEV/HELDOUT split enforcement on deterministic tactical fixtures (explicitly labeled exposure_scope=synthetic_tactical_fixture_not_arena_sim); set victris_conformal_belief_ready_score=1, arena_sim_installed=false, heldout_matches_played=0, scientific_effect_measured=false, verdict_class=null, honest_verdict=complete_null_victris_conformal_belief_qualified_no_arena_sim, and record the absent arena_sim wheel explicitly in gate_check_summary without claiming real simulator wins.
+    7. Run 100 percent owned statement coverage with zero exclusions on python/carnot/victris/belief_tracker.py, python/carnot/victris/conformal_policy.py, and scripts/experiments/experiment_9300_v791_victris_conformal_belief_bot.py, plus existing test_victris_energy_bot_9258.py, test_victris_epo_trainer_9272.py, and test_victris_ensemble_selfplay_9286.py, scoped Ruff check/format, strict mypy, spec coverage, and private outside-checkout CLI checks (verifying success/refusal/tamper controls).
+    8. Stop measurement by 3300 seconds using one monotonic deadline; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute all summary metrics and CIs from per-unit rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not connect to the live ladder, activate a queue, or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - victris_conformal_belief_ready_score: integer 0/1; principle: Belief tracker, online ACI conformal risk policy, standalone bot bundle parity, untrusted-shout isolation, sub-5ms latency and split enforcement must pass 100 percent coverage.
+    - arena_sim_installed: boolean; principle: Real simulator availability must be attested by an actual import receipt, never mocked as live play.
+    - heldout_matches_played: integer; principle: Held-out win rates require real arena-sim replays on HELDOUT_SEEDS; zero when simulator wheel is absent.
+    - scientific_effect_measured: boolean; principle: True only when real held-out arena-sim matches ran against unseen opponents; false on method qualification without arena-sim.
+    - belief_tracking_rows: tick_window, occluded_ticks, mean_position_entropy, cooldown_calibration_brier, shout_stripped; principle: Fog-of-war belief inference must rely on observations alone without simulator inspection.
+    - conformal_risk_rows: alpha_target, step_size_gamma, final_tau, empirical_bad_trade_rate, safe_reposition_fraction, commit_attack_fraction; principle: Online conformal risk adaptation must be reproducible from per-tick outcomes.
+    - standalone_bundle_reference: path, sha256, roundtrip_exact_match, zero_llm_calls, max_tick_ms; principle: Exported bot bundles must be deterministic, self-contained and well inside the 1-second live limit.
+    - heldout_summary: opponent, n, wins, draws, win_rate, ci95, baseline_win_rate, max_tick_ms; principle: Held-out evaluation runs once on unseen seeds with Wilson intervals.
+    - site_rules_checks: live_ladder_contacted=false, game_repo_modified=false, opponent_shout_ignored=true, dev_heldout_disjoint=true; principle: Site rules and anti-cheat boundaries are mechanically checked.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9300_v791_victris_conformal_belief_bot.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9301-logit-runtime
+  title: 'Exp9301: Qualify frozen Qwen forwards and all three shard budgets'
+  phase: 2
+  track: research
+  priority: high
+  requires_gpu: true
+  max_turns: 50
+  estimated_wall_time_min: 65
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9301_v791_logit_runtime.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - hf_id: unsloth/Qwen3.8-27B-GGUF
+    quantization: Q4_K_M
+  agent_type: codex
+  model: gpt-6.1-sol
+  gated_on:
+  - upstream: exp9299-forward-qualification
+    artifact_field: forward_validation_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9297-contract
+    artifact_field: static_methods_ready_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9287-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9287 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297 splits V788 shards and Exp9298/Exp9299 fix and verify all five Exp9271 defects so Exp9301 runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9273-logit-runtime
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9273 skipped in V789 because Exp9271 emitted forward_validation_ready_score=0 due to five mechanical shard defects. Exp9298 fixes and verifies all five defects so Exp9299 qualifies forward_validation_ready_score=1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9259-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9259 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9245-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9245 skipped in V787.
+    retire_if_same_verdict: true
+  - experiment_id: exp9231-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9231 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9226-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9226 skipped in V785.
+    retire_if_same_verdict: true
+  - experiment_id: exp9212-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9212 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9198-logit-runtime
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9297-Exp9299 resolve contract, five measured shard defects, and complete validation before Exp9301 loads Qwen3.8-27B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9183-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9301 gates on Exp9299 forward_validation_ready_score==1 and Exp9297 static_methods_ready_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9169-logit-runtime
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9301 runs only after the complete validation chain passes.
+    retire_if_same_verdict: true
+  - experiment_id: exp9155-logit-runtime
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9301 budgets three 100-qid/300-answer shards from measured per-token forward clocks.
+    retire_if_same_verdict: true
+  - experiment_id: exp9142-logit-runtime
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9299 uses measured single-pass qualification.
+    retire_if_same_verdict: true
+  - experiment_id: exp9127-logit-runtime
+    verdict: blocked_gate_check_failed
+    addressed_by: Retain prior failure. Exp9301 uses teacher-forced serial and chunk128 forwards with operation-accurate model_load_no_generation receipts.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9287-logit-runtime; Exp9287 skipped in V790 because Exp9283 timed out on direct_consumers_v788, which Exp9297 splits before Exp9298/Exp9299 unblock Exp9301.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Exp9287 skipped in V790 because Exp9283 timed out on direct_consumers_v788. After Exp9297-Exp9299 qualify split V788/V790 consumer shards, five remediated Exp9271 shard defects, and the complete validation union, Exp9301 qualifies frozen unsloth/Qwen3.8-27B-GGUF teacher-forced forwards on GPU0 and projects all three 100-qid shard budgets. The original human panel remains exposed development; no independent generalization is claimed.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/embedding_runtime_9098.py; python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; results/experiment_9098_v776_embedding_runtime.json; results/experiment_9126_v778_logit_methods.json
+    TASK:
+    Exp9301: Qualify frozen Qwen forwards and all three shard budgets. Deliver results/experiment_9301_v791_logit_runtime.json. Implement scripts/experiments/experiment_9301_v791_logit_runtime.py using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0. model_load_no_generation has a 2-second floor; do not add token generation or duration padding.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9299 forward_validation_ready_score==1 and Exp9297 static_methods_ready_score==1). Check imports, CPU/memory limits and private free disk (>=2 GiB). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M; verify GGUF embedded tokenizer via llama.cpp (never AutoTokenizer), GPU0 lease, free VRAM and llama_supports_gpu_offload()==True. Pin GGUF and llama.cpp build hashes. Leave GPU1 untouched. Any missing resource writes terminal blocked_no_run with gate_check_summary; no download or small-model fallback.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9301-V791 and SCENARIO-REPORT-9301-V791, extend specs first, and write failing controls before code.
+    4. Bind the frozen Exp9126 tokenization, Question/Answer prefix bytes, caps 256/768, full vocabulary and chunk128 protocol. Freeze a six-text pilot selected by text-length quantiles from the label-blind roster before model access.
+    5. Verify serial versus chunk128 logit parity within atol 1e-5 / rtol 1e-4, identical token IDs, exact first-answer alignment, context reset, one-token answers, adjacent chunk boundaries and nonfinite-output refusal.
+    6. Measure load, forward, float64 reduction, serialization, checkpoint and memory/disk costs. Project each of the three 300-answer shards from its capped token lengths and worst observed per-token rate plus load/checkpoint overhead. Require each full shard projection <= 3300 seconds and free disk >= 2 GiB plus measured storage. Emit logit_runtime_ready_score and shard_feasible_score separately; generated_tokens remains 0.
+    7. Run owned unit and real child-process coverage with 100 percent owned statements and zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and outside-checkout private CLI E2E-018/021 checks.
+    8. Stop measurement by 3300 seconds; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - logit_runtime_ready_score: integer 0/1; principle: Correct supported forwards and actual receipts precede collection.
+    - shard_feasible_score: integer 0/1; principle: The complete planned populations must fit measured budgets.
+    - runtime_reference: model/build/tokenizer hashes, prefix and role-blind pilot roster, full-vocabulary parity rows and actual counters; principle: A forward-only canary must be reproducible.
+    - shard_budget_rows: load, tokens, worst observed rate, overhead, memory, disk and per-shard upper projection; principle: Feasibility includes the whole intended workload.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9301_v791_logit_runtime.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9302-logits-a
+  title: 'Exp9302: Collect complete frozen Qwen logit shard A'
+  phase: 2
+  track: research
+  priority: high
+  requires_gpu: true
+  max_turns: 50
+  estimated_wall_time_min: 65
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9302_v791_logits_a.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - hf_id: unsloth/Qwen3.8-27B-GGUF
+    quantization: Q4_K_M
+  agent_type: codex
+  model: gpt-6.1-sol
+  gated_on:
+  - upstream: exp9297-contract
+    artifact_field: source_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: logit_runtime_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: shard_feasible_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9288-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9288 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297-Exp9301 unblock shard A.
+    retire_if_same_verdict: true
+  - experiment_id: exp9274-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9274 skipped in V789.
+    retire_if_same_verdict: true
+  - experiment_id: exp9260-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9260 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9246-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9302 collects all 100 lexical qids 0:100 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards after Exp9297-Exp9301 pass.
+    retire_if_same_verdict: true
+  - experiment_id: exp9232-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9232 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9213-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9213 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9199-logits-a
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9302 executes only after Exp9297 source_ready_score==1 and Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9184-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. V791 resolves the V788 timeout and five Exp9271 defects before shard A collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9170-logits-a
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9302 collects all 100 lexical qids 0:100 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9156-logits-a
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9302 uses measured shard budgets from Exp9301 with per-qid checkpointing.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9288-logits-a; shard A never executed because Exp9283 timed out on direct_consumers_v788, which Exp9297 fixes.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Shard A skipped in V790 after Exp9283 timed out on direct_consumers_v788. After Exp9297-Exp9301 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9302 collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 0:100 (100 qids, 300 answers). The human panel remains exposed development; no independent generalization is claimed.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py; results/experiment_9126_v778_logit_methods.json
+    TASK:
+    Exp9302: Collect complete frozen Qwen logit shard A. Deliver results/experiment_9302_v791_logits_a.json. Implement scripts/experiments/experiment_9302_v791_logits_a.py using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9297 source_ready_score==1, Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0 lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources write terminal blocked_no_run with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9302-V791 and SCENARIO-REPORT-9302-V791, extend specs first, and write failing controls before code.
+    4. Authenticate shard A from Exp9297: lexical qid indices 0:100, 100 qids and all three siblings (300 answers). Preserve original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator tags and annotation metadata as model features.
+    5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Retain designated raw full-vocabulary vectors for the global first 20 lexical qids, all siblings, first 8 answer positions. Keep per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9302_v791_logits_a/.
+    6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve cross-chunk adjacent pairs and reset context between answers.
+    7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty forwards, exact model custody and all required fields for logits_a_ready_score=1. Share one collector module across Exp9302, Exp9303 and Exp9304.
+    8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
+    9. Stop measurement by 3300 seconds; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - logits_a_ready_score: integer 0/1; principle: An incomplete shard cannot authorize a smaller favorable corpus.
+    - feature_shard_reference: token/statistic sidecar rows, model receipts, role and roster hashes; principle: Every feature traces to actual frozen Qwen work.
+    - raw_vector_reference: selected full-vocabulary arrays with positions and hashes; principle: Aggregate energy statistics remain independently checkable.
+    - checkpoint_reference: completed IDs and exact resume ledger; principle: Resume cannot silently duplicate or replace evidence.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9302_v791_logits_a.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9303-logits-b
+  title: 'Exp9303: Collect complete frozen Qwen logit shard B'
+  phase: 2
+  track: research
+  priority: high
+  requires_gpu: true
+  max_turns: 50
+  estimated_wall_time_min: 65
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9303_v791_logits_b.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - hf_id: unsloth/Qwen3.8-27B-GGUF
+    quantization: Q4_K_M
+  agent_type: codex
+  model: gpt-6.1-sol
+  gated_on:
+  - upstream: exp9297-contract
+    artifact_field: source_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: logit_runtime_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: shard_feasible_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9289-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9289 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297-Exp9301 unblock shard B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9275-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9275 skipped in V789.
+    retire_if_same_verdict: true
+  - experiment_id: exp9261-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9261 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9247-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9303 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards after Exp9297-Exp9301 pass.
+    retire_if_same_verdict: true
+  - experiment_id: exp9233-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9233 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9214-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9214 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9200-logits-b
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9303 executes only after Exp9297 source_ready_score==1 and Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9185-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. V791 resolves the V788 timeout and five Exp9271 defects before shard B collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9171-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9303 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9157-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9303 uses measured shard budgets from Exp9301 with per-qid checkpointing.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9289-logits-b; shard B never executed because Exp9283 timed out on direct_consumers_v788, which Exp9297 fixes.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Shard B skipped in V790 after Exp9283 timed out on direct_consumers_v788. After Exp9297-Exp9301 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9303 collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 100:200 (100 qids, 300 answers). The human panel remains exposed development; no independent generalization is claimed.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py; results/experiment_9126_v778_logit_methods.json
+    TASK:
+    Exp9303: Collect complete frozen Qwen logit shard B. Deliver results/experiment_9303_v791_logits_b.json. Implement scripts/experiments/experiment_9303_v791_logits_b.py using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9297 source_ready_score==1, Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0 lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources write terminal blocked_no_run with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9303-V791 and SCENARIO-REPORT-9303-V791, extend specs first, and write failing controls before code.
+    4. Authenticate shard B from Exp9297: lexical qid indices 100:200, 100 qids and all three siblings (300 answers). Preserve original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator tags and annotation metadata as model features.
+    5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Keep per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9303_v791_logits_b/.
+    6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve cross-chunk adjacent pairs and reset context between answers.
+    7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty forwards, exact model custody and all required fields for logits_b_ready_score=1. Reuse the shared collector module from Exp9302.
+    8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
+    9. Stop measurement by 3300 seconds; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - logits_b_ready_score: integer 0/1; principle: An incomplete shard cannot authorize a smaller favorable corpus.
+    - feature_shard_reference: token/statistic sidecar rows, model receipts, role and roster hashes; principle: Every feature traces to actual frozen Qwen work.
+    - raw_vector_reference: selected full-vocabulary arrays with positions and hashes; principle: Aggregate energy statistics remain independently checkable.
+    - checkpoint_reference: completed IDs and exact resume ledger; principle: Resume cannot silently duplicate or replace evidence.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9303_v791_logits_b.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9304-logits-c
+  title: 'Exp9304: Collect complete frozen Qwen logit shard C'
+  phase: 2
+  track: research
+  priority: high
+  requires_gpu: true
+  max_turns: 50
+  estimated_wall_time_min: 65
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9304_v791_logits_c.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - hf_id: unsloth/Qwen3.8-27B-GGUF
+    quantization: Q4_K_M
+  agent_type: codex
+  model: gpt-6.1-sol
+  gated_on:
+  - upstream: exp9297-contract
+    artifact_field: source_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: logit_runtime_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9301-logit-runtime
+    artifact_field: shard_feasible_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9290-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9290 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297-Exp9301 unblock shard C.
+    retire_if_same_verdict: true
+  - experiment_id: exp9276-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9276 skipped in V789.
+    retire_if_same_verdict: true
+  - experiment_id: exp9262-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9262 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9248-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9304 collects all 100 lexical qids 200:300 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards after Exp9297-Exp9301 pass.
+    retire_if_same_verdict: true
+  - experiment_id: exp9234-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9234 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9215-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9215 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9201-logits-c
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9304 executes only after Exp9297 source_ready_score==1 and Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9186-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. V791 resolves the V788 timeout and five Exp9271 defects before shard C collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9172-logits-c
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9304 collects all 100 lexical qids 200:300 (300 answers) using frozen Qwen3.8-27B teacher-forced forwards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9158-logits-c
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9304 uses measured shard budgets from Exp9301 with per-qid checkpointing.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9290-logits-c; shard C never executed because Exp9283 timed out on direct_consumers_v788, which Exp9297 fixes.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Shard C skipped in V790 after Exp9283 timed out on direct_consumers_v788. After Exp9297-Exp9301 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9304 collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 200:300 (100 qids, 300 answers). The human panel remains exposed development; no independent generalization is claimed.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py; results/experiment_9126_v778_logit_methods.json
+    TASK:
+    Exp9304: Collect complete frozen Qwen logit shard C. Deliver results/experiment_9304_v791_logits_c.json. Implement scripts/experiments/experiment_9304_v791_logits_c.py using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9297 source_ready_score==1, Exp9301 logit_runtime_ready_score==1 and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0 lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources write terminal blocked_no_run with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9304-V791 and SCENARIO-REPORT-9304-V791, extend specs first, and write failing controls before code.
+    4. Authenticate shard C from Exp9297: lexical qid indices 200:300, 100 qids and all three siblings (300 answers). Preserve original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator tags and annotation metadata as model features.
+    5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Keep per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9304_v791_logits_c/.
+    6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve cross-chunk adjacent pairs and reset context between answers.
+    7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty forwards, exact model custody and all required fields for logits_c_ready_score=1. Reuse the shared collector module from Exp9302.
+    8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
+    9. Stop measurement by 3300 seconds; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - logits_c_ready_score: integer 0/1; principle: An incomplete shard cannot authorize a smaller favorable corpus.
+    - feature_shard_reference: token/statistic sidecar rows, model receipts, role and roster hashes; principle: Every feature traces to actual frozen Qwen work.
+    - raw_vector_reference: selected full-vocabulary arrays with positions and hashes; principle: Aggregate energy statistics remain independently checkable.
+    - checkpoint_reference: completed IDs and exact resume ledger; principle: Resume cannot silently duplicate or replace evidence.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9304_v791_logits_c.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.
+- id: exp9305-logit-admission
+  title: 'Exp9305: Admit the exact full cohort and retain separate fit views'
+  phase: 2
+  track: research
+  priority: high
+  requires_gpu: false
+  max_turns: 30
+  estimated_wall_time_min: 45
+  per_unit_rows: true
+  milestone: 2026.11.791
+  deliverable: results/experiment_9305_v791_logit_admission.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  agent_type: codex
+  model: gpt-6.1-sol
+  gated_on:
+  - upstream: exp9302-logits-a
+    artifact_field: logits_a_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9303-logits-b
+    artifact_field: logits_b_ready_score
+    op: ==
+    value: 1
+  - upstream: exp9304-logits-c
+    artifact_field: logits_c_ready_score
+    op: ==
+    value: 1
+  prior_failures:
+  - experiment_id: exp9291-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9291 skipped in V790 because Exp9283 timed out on direct_consumers_v788. Exp9297-Exp9304 feed Exp9305.
+    retire_if_same_verdict: true
+  - experiment_id: exp9277-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9277 skipped in V789.
+    retire_if_same_verdict: true
+  - experiment_id: exp9263-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9263 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9235-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9235 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9216-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9216 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9202-logit-admission
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9305 gates on all three V791 shard readiness scores.
+    retire_if_same_verdict: true
+  - experiment_id: exp9187-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9305 admits exactly 900 answers / 300 qids without dropping or substituting rows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9173-logit-admission
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9305 retains separate static TRAIN150 and online TRAIN100 views plus token-entropy sequences for CES.
+    retire_if_same_verdict: true
+  - experiment_id: exp9159-logit-admission
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9305 cold-recomputes raw-vector statistics and verifies exact model custody hashes.
+    retire_if_same_verdict: true
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9291-logit-admission; admission never ran because Exp9283 timed out on direct_consumers_v788, which Exp9297 fixes.'
+  prompt: |-
+    CONTEXT:
+    Work in {project_root} on {date}. Logit admission skipped in V790 after Exp9283 timed out on direct_consumers_v788. After Exp9302-Exp9304 collect all three 100-qid shards, Exp9305 joins the exact 900-answer / 300-qid human cohort, verifies raw-vector recomputation, and emits separate static and online feature views without model calls.
+    EXISTING CODE TO READ FIRST:
+    research-references.md (V791 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/online_methods_9132.py; results/experiment_9126_v778_logit_methods.json; results/experiment_9132_v778_online_methods.json
+    TASK:
+    Exp9305: Admit the exact full cohort and retain separate fit views. Deliver results/experiment_9305_v791_logit_admission.json. Implement scripts/experiments/experiment_9305_v791_logit_admission.py using existing library seams. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
+    CONCRETE STEPS:
+    1. Emit a flushed progress line at each phase boundary and before and after every model load, generation, benchmark or subprocess that can take minutes. Print inside long loops and supervise blocking calls with flushed heartbeats every 60 seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most 200 lines; send a progress message between calls. Never use one huge tool call.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9302 logits_a_ready_score==1, Exp9303 logits_b_ready_score==1, Exp9304 logits_c_ready_score==1). Distinguish missing_file, missing_field and observed zero. Missing external inputs produce terminal blocked evidence with gate_check_summary.
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9305-V791 and SCENARIO-REPORT-9305-V791, extend specs first, and write failing controls before code.
+    4. Join exactly 900 answers / 300 qids from the three disjoint 100-qid shards. Verify original TRAIN150/CAL50/TEST100 membership, sibling order and exact model/tokenizer/build hashes. Prove equality to the original Exp9097 population. Retain every failed or empty slot; never select a favorable subset.
+    5. Cold-recompute all retained raw-vector statistics and token indexing. Check full-vocabulary dimensions, prefix/answer boundary, clipping/cap accounting and chunk adjacency. Reject model-input label fields and opaque aggregate-only evidence.
+    6. Emit separate static and online feature views in hashed sidecars. Static preprocessing fits TRAIN150 only; online initialization fits only its prescribed 100 TRAIN groups. Keep evaluator labels outside both scoring views. Retain token-entropy sequences in the admitted view for the frozen CES diagnostic without extra model calls.
+    7. Emit admission_ready_score=1 from complete custody and parity only, independently of downstream scientific gain. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
+    8. Stop measurement by 3300 seconds; reserve 1200 seconds for verification and 300 for publication within 4800 seconds. Recompute claims from rows. Run scripts/adversarial_verify.py and scripts/verdict_row_consistency_lint.py --strict with heartbeats; publish through primary_publication; reconcile openspec/, _bmad/traceability.md, ops/status.md and ops/changelog.md. Do not activate a queue or publish externally.
+    REQUIRED ARTIFACT FIELDS:
+    - honest_verdict: complete_* for terminal outcomes; partial_* only for retryable owned work; principle: A terminal prefix must agree with its verdict class.
+    - verdict_class: positive | circular_positive | null | blocked | disqualified | partial; principle: External absence, retirement or gate failure is blocked. Only unfinished owned work is partial.
+    - gate_check_summary: check, upstream, path, sha256, artifact_field, op, expected, observed, passed; principle: Every blocked result names its failed operand; missing evidence differs from an observed zero.
+    - preconditions_checked: resource, available and actual check receipt; principle: Unavailable resources cannot produce invented measurements.
+    - rows: unit_id, qid/group, sibling, arm/condition, seed, absolute metrics, numerator, denominator, status, exclusion_reason, censor_reason; principle: All comparative headlines must be reproducible from their independent units.
+    - sample_size_budget: intended, attempted, completed, failed, censored, effective_independent_groups; principle: Siblings and repeated retention do not multiply independent sample size.
+    - verifier_is_oracle: boolean; principle: Reusing executable truth as the verifier requires circular_positive, not an independent verifier win.
+    - claim_scope: exposure_scope, independent_generalization_score=0 and allowed claims; principle: Exposed development and fixtures cannot close the independent-verifier gaps.
+    - MODEL_SPECS: actual requested list and invocation status; principle: An upstream model reference is not current model work.
+    - inference_substrate_class: actual class and requested_inference_substrate_class; principle: Use blocked_no_run for refusal before loading; attempted loads remain attempted loads.
+    - inference_substrate: operation-accurate work description; principle: Forward work, generation and cached CPU reduction have different evidence requirements.
+    - model_invocation_counts: current_llm_invocations, loads attempted/completed/failed, forward calls, generated_tokens; principle: Counters must agree with actual operation-specific receipts.
+    - duration_s: measured wall time; principle: No artificial sleeping or duration padding may satisfy a substrate floor.
+    - random_seed: fixed before outcomes; principle: A frozen seed permits replay without favorable seed selection.
+    - reproducibility_checksum: inputs and configuration digest; principle: Changed inputs cannot pass as the original experiment.
+    - source_references: original producer paths, SHA256 and imported fields; principle: Historical evidence retains its original authority.
+    - code_config_hashes: owned implementation, tests and configuration; principle: Validation qualifies the executed revision.
+    - current_work_receipts: operation-specific records; principle: Historical receipts cannot certify current inference.
+    - validation_receipts: commands, logs, exit codes and coverage references; principle: Self-reported passing checks do not establish readiness.
+    - required_checks_passed: boolean; principle: Readiness requires every affected check.
+    - acceptance_gates: fixed conditions, each with a principle annotation; principle: Outcome-dependent thresholds cannot manufacture success.
+    - admission_ready_score: integer 0/1; principle: Complete custody is not scientific benefit.
+    - static_features_reference: all role-bound feature records; principle: Static fitting cannot silently alter the population.
+    - online_features_reference: initial100 and stream50 roles; principle: Static150 information cannot leak into online initialization.
+    - evaluator_reference: private labels plus original authority; principle: Scoring cannot observe TEST truth.
+    - raw_reduction_rows: per-token parity, joins, exclusions and exact support; principle: The admission decision can be recomputed.
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9305_v791_logit_admission.py --date {date}
+    Do NOT push. Do NOT modify scripts/research_conductor.py.

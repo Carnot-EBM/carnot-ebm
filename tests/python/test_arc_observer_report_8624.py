@@ -211,17 +211,37 @@ def test_current_authority_refuses_drift_and_preserves_gate_rows(tmp_path, monke
     from carnot.reporting import arc_observer_runner_8624 as runner
     import yaml
 
-    valid = runner.authority(e.ROOT)
+    original_root = tmp_path / "original"
+    original_design = original_root / "openspec/change-proposals/research-roadmap-vNEXT.md"
+    original_design.parent.mkdir(parents=True)
+    retained = e.ROOT / (
+        "results/raw/experiment_8615_v740_contract_methods/"
+        "invocations/1792263502839976994/authority"
+    )
+    original_design.write_bytes(
+        e.checked_bytes(
+            retained / "openspec/change-proposals/research-roadmap-vNEXT.md",
+            "sha256:e2acfd40afa5a83b23efa0d6b386604d2eb65d18e70b820e22ed3240c6e45d4a",
+        )
+    )
+    (original_root / "research-roadmap.yaml").write_bytes(
+        e.checked_bytes(
+            retained / "research-roadmap-next.yaml",
+            "sha256:420434d8e080097ef94ef6d6d6f6ac48c1aa166e93aa773b784b5c23c73d2101",
+        )
+    )
+    (original_root / "results").symlink_to(e.ROOT / "results", target_is_directory=True)
+    current_bytes = (e.ROOT / "research-roadmap.yaml").read_bytes()
+    valid = runner.authority(original_root)
     assert valid["passed"] and valid["task_sha256"] == e.TASK_PIN
-    plan = yaml.safe_load((e.ROOT / "research-roadmap.yaml").read_text())
+    plan = yaml.safe_load((original_root / "research-roadmap.yaml").read_text())
     (tmp_path / "research-roadmap.yaml").write_text(yaml.safe_dump(dict(plan, milestone="foreign")))
     design = tmp_path / "openspec/change-proposals/research-roadmap-vNEXT.md"
     design.parent.mkdir(parents=True)
-    design.write_bytes(
-        (e.ROOT / "openspec/change-proposals/research-roadmap-vNEXT.md").read_bytes()
-    )
+    design.write_bytes(original_design.read_bytes())
     with pytest.raises(ValueError, match="current_design_authority"):
         runner.authority(tmp_path)
+    assert (e.ROOT / "research-roadmap.yaml").read_bytes() == current_bytes
 
 
 def test_validation_adapter_retains_hook_scope(tmp_path, monkeypatch):

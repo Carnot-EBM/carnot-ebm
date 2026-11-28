@@ -1,6 +1,76 @@
 # Carnot — Traceability Matrix
 
-**Last Updated:** 2026-11-17 (Exp9166 activated queue binding repair only)
+**Last Updated:** 2026-11-22 (reporting cache and private output repair)
+
+## Reporting cache and private output repair — 2026-11-22 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9325-V793 / SCENARIO-REPORT-9325-V793-CONTROLS | Stream pickle loading and full canonical-content hashing; preserve cache misses, optional-cache fallback, exact bytes and independent digest-cache import order | Five serialization regressions cover streaming, Unicode, stale-content rejection, absent cache and publication before/after historical imports |
+| REQ-PUBLISH-026 / SCENARIO-PUBLISH-1750-PRIVATE-OUTPUT | Resolve Exp1750's private CWD output before opening it; retain separate model-card staging | Four unchanged tests and three additional fallback, empty-model and CLI controls pass |
+| REQ-REPORT-6157 / SCENARIO-REPORT-6157-WORKER-GUARD-ORDER | Reject tracked writes before inherited redirects; distinguish unlink names from followed write/truncate targets | Original forbidden-write tests pass under four workers; new controls retain tracked link names and truncation protection while allowing safe private-link cleanup |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve prior changes and every existing assertion; leave conductor untouched | All ten fix-gate tests pass in the 51-test private E2E/receipt run; conductor SHA-256 remains `8af429226e559cce237973c151529b28ebc719ecc8d6ca1bbd33d37cca954ef3` |
+
+The three repaired files have 249/249 statements covered, with zero exclusions,
+in the passing 52-test instrumented run. The related core run passes 150 tests;
+99 predecessor and 30 V793 tests also pass. The serial guard/child tests pass
+45 cases, and all eight worker negative controls pass.
+The final combined four-worker reporting, isolation, Victris and private E2E
+run passes all 354 tests. No test skips or weakened assertions were introduced.
+Repository-wide testing remains unqualified: the broad diagnostic run stopped
+with 2,310 passes, six existing skips and three failures. Exp1750 is now fixed;
+the other failures require the missing Exp7025 model blob and authentic V726
+authority/producer evidence. Global spec tracing retains 1,142 missing references;
+reconciliation also reports the unchanged architecture date as stale.
+
+## Victris sub-5ms per-tick latency GC-pause guard — 2026-11-22 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-VICTRIS-9314-V792 / SCENARIO-VICTRIS-9314-V792 / SCENARIO-VICTRIS-9314-V792-CONTROLS | Suspend automatic cyclic GC during per-tick `time.thread_time_ns()` latency windows in `td_calibration.py`, `replay_auditor.py`, `conformal_policy.py`, `calibrated_selector.py`, and `selfplay_arena.py`, restoring prior GC state and preventing 143 ms Gen-2 GC pauses over cached historical contract objects from contaminating sub-5ms tick measurements | Sequential single-process (`-n 0`) run of `test_v792_contract_9311.py` + `test_victris_conformal_belief_9300.py` + `test_victris_ensemble_selfplay_9286.py` + `test_victris_td_calibration_9314.py` passes (36/36); 100% statement coverage across all six Victris modules; `results/experiment_9314_v792_victris_td_calibration_replay.json` republished and verified via cold replay and `adversarial_verify.py` |
+
+## Bounded tracked-result enumeration repair — 2026-11-22 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-6143 / SCENARIO-REPORT-6143-BOUNDED-TRACKED-ENUMERATION | Stream each fresh Git listing through a private temporary file; retain interned absolute path strings and all write checks | New streaming, refresh, empty-listing and file-closure control; original 816 MB watchdog failure now passes; 53 isolation/sampler tests pass |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve previous implementation, existing assertions and conductor bytes | All ten fix-gate tests pass; all 29 committed artifact-isolation test functions retain every assertion; conductor SHA-256 matches the repair-start snapshot |
+
+Isolation source coverage is 270/270 statements with zero exclusions. The
+newest Victris unit/CLI run separately covers 945/945 statements with zero
+exclusions and passes all three tests. The final reporting/consumer run passes
+248 tests, including private E2E-018/021 and all ten fix-gate tests. Scoped Ruff,
+formatting, mypy and spec
+tracing pass. The interrupted broad diagnostic run found 29 failures, 2,881
+passes and six pre-existing skips; full repository health and coverage remain
+unqualified. Global spec tracing still reports 1,142 missing references.
+Repository reconciliation also reports the unchanged 2026-10-11 architecture
+reconciliation date as stale; this repair changes no architecture.
+
+## Historical authority and replay cache repairs — 2026-11-21 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-8526 / SCENARIO-REPORT-8526-METHODS | Authenticate the frozen V733 activation after successor queues replace its mutable source path; preserve snapshot and V732 design hash rejection | Added successor-queue regression alongside unchanged protocol mutation controls; full Python collection succeeds |
+| REQ-REPORT-9283-V790 / SCENARIO-REPORT-9283-V790-CONTROLS | Mark the historical inspection cache saved only after its first successful publication | New cold-cache regression checks one write, repeated private root authentication, independent results and compact-primary byte invalidation |
+| REQ-REPORT-6143 / SCENARIO-REPORT-6143-PYTEST-TEMP-ROOT | Accept private `/tmp` and `/var/tmp` roots across subprocess temp selection; reject broad roots and escapes | Original Exp3105 child experiment and all 42 artifact-isolation/sampler tests pass; resolver coverage is 128/128 statements |
+| REQ-REPORT-6143 / SCENARIO-REPORT-6143-ATTEMPTED-TRACKED-WRITE-DETECTION | Intern tracked absolute paths so repeated git enumeration reuses strings without bypassing resolution | New identity control and unchanged event/error controls pass; the former +641 MB watchdog error is resolved |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve prior implementation and all failing tests; conductor unchanged | Ten repair-gate tests pass within the 116-test E2E-018/021 and consumer run |
+
+The 45 current reporting/Victris tests pass. Victris unit/real-CLI coverage is
+701/701 statements with zero exclusions. The global spec audit separately
+reports 1,142 pre-existing tests without requirement references; scoped tracing
+passes. Full Python collection contains 85,913 tests after repairing the two
+V733 import errors; this is collection evidence, not a full-suite pass.
+Expanded V733 replay/fitting checks remain red (19 failures, 55 passes in the
+recorded run), including old-authority and collection qualification failures.
+Their sealed evidence and assertions remain unchanged.
+Final verification adds 36 passing instrumented historical contract/cache tests,
+three passing historical pollution controls and 116 passing E2E/consumer tests.
+The four repaired source files measure 573/573 statements with zero exclusions;
+historical contract modules measure 707/707 and the isolation modules 266/266.
+The broad suite now reaches 1,871 passes before its unchanged V726 authority
+failure in `test_acceleration_ceiling_8437.py::test_actual_reduction`.
 
 ## Exp9166 activated queue binding repair — 2026-11-17 UTC
 
@@ -5225,3 +5295,11 @@ Planning only; no new implementation or scientific result.
 | REQ-REPORT-9219-V784 / SCENARIO-REPORT-9219-V784 | FR-12 | `results/experiment_9219_v784_decision_audit.json` | Proposed |
 | REQ-REPORT-9220-V784 / SCENARIO-REPORT-9220-V784 | FR-05, FR-08, NFR-01 | `results/experiment_9220_v784_complete_cost.json` | Proposed |
 | REQ-REPORT-9221-V784 / SCENARIO-REPORT-9221-V784 | FR-12 | `results/experiment_9221_v784_capstone.json` | Proposed |
+
+## 2026-11-22 — Reporting session isolation
+
+| Requirement / Scenario | FR | Implementation | Verification |
+|---|---|---|---|
+| REQ-REPORT-9326-V793 / SCENARIO-REPORT-9326-V793-SESSION-ISOLATION | FR-09 | `python/carnot/reporting/validation_schedule_runner_9139.py` | Implemented; `tests/python/test_reporting_session_isolation.py` covers successful and exceptional coverage-environment restoration and tracer cleanup |
+| REQ-REPORT-9325-V793 / SCENARIO-REPORT-9325-V793-BOUNDED-HASHING | FR-09 | `python/carnot/reporting/__init__.py` | Implemented; `tests/python/test_reporting_session_isolation.py` checks complete nested canonical identity without a full serialization buffer |
+| REQ-REPORT-6143 / SCENARIO-REPORT-6143-PRIVATE-LEGACY-OUTPUT; REQ-INFRA-033; REQ-LEARN-1762; REQ-KONA-040; REQ-1911-E2E | FR-09 | `python/carnot/pipeline/deliverable_guard.py`, `scripts/experiment_template.py`, `scripts/experiment_1762_stability.py`, `scripts/experiment_1806_kona_ebrm.py`, `scripts/experiment_1911_e2e.py` | Implemented; unchanged original experiment tests plus `tests/python/test_legacy_experiment_private_outputs.py` verify private outputs, exact guard selection, default override and direct CLI entries |
