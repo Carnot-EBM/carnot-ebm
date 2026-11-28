@@ -1,5 +1,12 @@
 # Carnot — Changelog
 
+## 2026-11-28 UTC — Operational retrospective for milestone 2026.11.805
+
+- Triggered by user instruction to write the operational retrospective for milestone `2026.11.805`: populated interpretive fields in `results/operational_retro_2026_11_805.json` (`carnot.operational_retro.v64`). Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed experiments (0 compute-bound, 3 synthesis-only) in 4.8 total wall-time minutes (5 minutes / 0.1 hours, 2 minutes average per experiment).
+- All 3 completed experiments in `slowest_experiments` were synthesis-only (`compute_bound: false`): `Exp9506: Reconcile fourteen V805 outcomes and exact continuation boundaries` (4.5 minutes / 4min), `Exp9493: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pr` (0.28 minutes / 0min), and `Exp9496: Build Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ ` (0.01 minutes / 0min); no data is available this milestone for compute-bound experiment durations (`compute_bound_experiments_count: 0`).
+- GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU utilization or hardware telemetry); with 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null` (0% GPU on synthesis-only tasks is expected behavior and not flagged as a bottleneck), and `DualGPURunner` did not apply (0 tasks loaded 2+ models in parallel).
+- Suggested tooling improvements (`estimated_time_savings_pct: 35`): pass cached isolated V793-V804 historical roots and memoized root setup outputs from synthesis-only `Exp9493` (0.28 minutes / 0min) and Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ artifacts from synthesis-only `Exp9496` (0.01 minutes / 0min) directly into fourteen-outcome V805 reconciliation in synthesis-only `Exp9506` (4.5 minutes / 4min), record direct per-experiment start and end timestamps in the conductor to avoid `retro_timing_fallback` when live git-log finds 0 commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 ## 2026-11-22 UTC — Isolate reporting coverage sessions and bound cache hashing
 
 - Restore the caller's coverage configuration after schedule execution, including

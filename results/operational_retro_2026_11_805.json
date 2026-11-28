@@ -1,0 +1,47 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.805",
+  "generated_at": "2026-11-28T08:07:08Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 4.8,
+  "experiments_completed": 3,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9506: Reconcile fourteen V805 outcomes and exact continuation boundaries",
+      "duration_minutes": 4.5,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9493: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pr",
+      "duration_minutes": 0.28,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9496: Build Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ ",
+      "duration_minutes": 0.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.805 completed 3 experiments (0 compute-bound, 3 synthesis-only) in 4.8 total wall-time minutes (5 minutes / 0.1 hours, averaging 2 minutes per experiment) via disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits). All 3 completed tasks were synthesis-only: Exp9506: Reconcile fourteen V805 outcomes and exact continuation boundaries (4.5 minutes / 4min, compute_bound: false), Exp9493: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pr (0.28 minutes / 0min, compute_bound: false), and Exp9496: Build Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+  (0.01 minutes / 0min, compute_bound: false). No data is available this milestone for compute-bound experiment durations or GPU telemetry (GPU monitor not available), leaving gpu_idle_on_compute_bound_tasks as null.",
+  "bottlenecks_identified": [
+    "Synthesis-only Exp9506: Reconcile fourteen V805 outcomes and exact continuation boundaries accounted for 4.5 minutes (4min) of the 4.8 total wall-time minutes (5 minutes / 0.1 hours) across the 3 completed experiments, while synthesis-only Exp9493: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pr took 0.28 minutes (0min) and synthesis-only Exp9496: Build Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+  took 0.01 minutes (0min).",
+    "Milestone timing metrics required disk-mtime reconstruction (retro_timing_fallback) because the live git-log path found 0 commits.",
+    "GPU STATE reported GPU monitor not available (no data available this milestone for GPU utilization); with 0 compute-bound tasks executed, gpu_idle_on_compute_bound_tasks is null and synthesis-only execution is not flagged as a GPU bottleneck."
+  ],
+  "improvements_suggested": [
+    "Pass cached isolated V793-V804 historical roots and memoized root setup outputs from synthesis-only Exp9493 (0.28 minutes / 0min) alongside Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ artifacts from synthesis-only Exp9496 (0.01 minutes / 0min) directly into fourteen-outcome V805 reconciliation in synthesis-only Exp9506 (4.5 minutes / 4min).",
+    "Persist direct per-experiment start and end timestamps in the conductor ledger so milestone retrospectives do not fall back to disk-mtime reconstruction (retro_timing_fallback) when the live git-log path finds 0 commits.",
+    "Restore GPU monitor telemetry ahead of future milestones that schedule compute-bound tasks (0 compute-bound tasks ran in 2026.11.805)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Pre-index and feed memoized root setup outputs from synthesis-only Exp9493 (0.28 minutes / 0min) and CFR+ synthesis artifacts from Exp9496 (0.01 minutes / 0min) into synthesis-only Exp9506 (4.5 minutes / 4min) to reduce fourteen-outcome V805 reconciliation wall time.",
+    "Record per-experiment execution timestamps directly in conductor metadata to eliminate retro_timing_fallback when live git-log finds 0 commits across the 3 completed experiments.",
+    "Re-enable GPU state monitoring before future milestones with compute-bound experiments so GPU utilization can be audited when compute_bound_experiments_count exceeds 0."
+  ],
+  "estimated_time_savings_pct": 35,
+  "meta_reflection": "All 3 completed experiments in milestone 2026.11.805 were synthesis-only tasks finishing in 4.8 total wall-time minutes (4.5 minutes for Exp9506, 0.28 minutes for Exp9493, and 0.01 minutes for Exp9496), so 0 compute-bound workloads or multi-model DualGPURunner paths were exercised. Propagating memoized root setup and synthesis artifacts directly into Exp9506 reconciliation while replacing disk-mtime fallback (0 git-log commits) with direct conductor timestamps will improve both synthesis turnaround and timing telemetry in the next milestone."
+}

@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-28 (Milestone 2026.11.805 operational retrospective)
+
+## 2026-11-28 UTC — Milestone 2026.11.805 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_805.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed synthesis-only experiments (0 compute-bound) across 4.8 total wall-time minutes (5 minutes / 0.1 hours, averaging 2 minutes per experiment): synthesis-only `Exp9506: Reconcile fourteen V805 outcomes and exact continuation boundaries` (4.5 min / 4min, `compute_bound: false`), synthesis-only `Exp9493: Isolate V793-V804 historical roots, memoize root setup for sub-1200s pr` (0.28 min / 0min, `compute_bound: false`), and synthesis-only `Exp9496: Build Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ ` (0.01 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pass cached isolated V793-V804 historical roots and memoized root setup outputs from `Exp9493` (0.28 min / 0min) and Victris Sequential-Equilibrium & CPC Safe-Subgame-Resolving CFR+ artifacts from `Exp9496` (0.01 min / 0min) directly into fourteen-outcome V805 reconciliation in `Exp9506` (4.5 min / 4min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-26 (Milestone 2026.11.804 operational retrospective)
 
 ## 2026-11-26 UTC — Milestone 2026.11.804 operational retrospective
