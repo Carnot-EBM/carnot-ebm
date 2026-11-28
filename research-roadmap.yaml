@@ -1,12 +1,11 @@
-milestone: 2026.11.807
-milestone_title: Isolate Serial No-Trace Victris Consumer Shards & V806 Replay Roots, Four-Item Residual Validation Closure,
-  Victris v8 Depth-Limited Matrix Counter-Strategies & GLCP Guard, and GLCP/Behavioral-Calibration/CRC-Feasibility Human Energy
-  Decisions
+milestone: 2026.11.808
+milestone_title: Complete Victris Serial No-Trace Extraction (29 Shards) & Compact Sidecar Guard, Four-Item Residual Validation
+  Closure, Victris v9 Imperfect-Recall Regret Matching & CompCRC, and MKAN/CompCRC/Randomized-CRC Human Energy Decisions
 milestone_doc: openspec/change-proposals/research-roadmap-vNEXT.md
 tasks:
-- id: exp9521-contract
-  title: 'Exp9521: Run four latency-sensitive Victris shards serially without coverage tracing, isolate V806 roots, qualify
-    twenty-three consumer shards, and bind fourteen matching V807 tasks'
+- id: exp9535-contract
+  title: 'Exp9535: Extract all three legacy Victris test files into serial no-trace shards, isolate V807 roots, qualify twenty-nine
+    consumer shards under 10 MB primary cap, and bind fourteen matching V808 tasks'
   phase: 1
   track: infrastructure
   priority: high
@@ -14,13 +13,26 @@ tasks:
   max_turns: 100
   estimated_wall_time_min: 75
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9521_v807_contract.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9535_v808_contract.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: opus
   agent_type: claude
   prior_failures:
+  - experiment_id: exp9521-contract
+    verdict: complete_disqualified_v807_contract
+    addressed_by: In V807, Exp9521 (results/experiment_9521_v807_contract.json, sha256:d13cd7dc2c3c6c68c51319e29a27cb03f0452eacb761a7dbc5b2867845a44431)
+      passed 22 of 23 consumer shards (including all 4 serial_no_trace Victris shards v791_victris/v792_victris/v805_victris/v806_victris,
+      100 percent owned statement coverage, and exact 14-task parity). It disqualified solely on direct_consumers_v790 (test_victris_ensemble_selfplay_9286.py:269,
+      691.1s) because three legacy Victris test files (test_victris_energy_bot_9258.py in v788_contract_b, test_victris_epo_trainer_9272.py
+      in v789, and test_victris_ensemble_selfplay_9286.py in v790) remained bundled inside parallel_coverage shards under
+      8-worker contention and coverage run tracing. Exp9535 extracts all three legacy Victris test files into dedicated serial_no_trace
+      shards alongside v791/v792/v805/v806/v807 (21 parallel_coverage reporting shards + 8 serial_no_trace Victris shards
+      = 29 consumer shards), adds a permanent regression check forbidding any Victris test in parallel_coverage, offloads
+      bulky tables to hashed sidecars so primary JSONs stay strictly under 10 MB, and qualifies contract_ready_score=1 and
+      replay_authority_ready_score=1.
+    retire_if_same_verdict: true
   - experiment_id: exp9507-contract
     verdict: complete_disqualified_v806_contract
     addressed_by: In V806, Exp9507 (sha256:13b38012072031fb08a82b59f27edda10d71773cd3a50767d4dba3edf0af3a86) completely fixed
@@ -225,186 +237,113 @@ tasks:
     addressed_by: Retain prior failure. V792 preserves V791 queue bytes and embeds research-roadmap-next.yaml verbatim inside
       research-roadmap-vNEXT.md.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9507-contract; V806 cleared
-    all 18/20 reporting shards (proving _YAML_CACHE fixed) and pinpointed the exact 2-shard Victris contention+coverage-tracing
-    failure (direct_consumers_v791_victris and direct_consumers_v805_victris); Exp9521 runs the 4 Victris shards serially
-    without coverage tracing, isolates V806 byte-for-byte, and qualifies all 23 consumer shards.'
-  prompt: 'CONTEXT:
-
-
-    Work in {project_root} on {date}.
-
-    In V806 (2026.11.806), Exp9507 (results/experiment_9507_v806_contract.json, sha256:13b38012072031fb08a82b59f27edda10d71773cd3a50767d4dba3edf0af3a86)
-    COMPLETELY FIXED the V805 _YAML_CACHE memory-leak and mutation regression: all 18 reporting/contract/capstone consumer
-    shards PASSED (including all 8 historical shards that leaked +541..+957MB in V805, plus v805_contract and v805_capstone),
-    owned statement coverage reached 100.0 percent with zero exclusions, and exact 14-task parity passed.
-
-    Exp9507 disqualified (contract_ready_score=0, replay_authority_ready_score=0) SOLELY on two latency-sensitive Victris
-    consumer shards:
-
-    1. direct_consumers_v791_victris (tests/python/test_victris_conformal_belief_9300.py:313, rc=1, 26.4s): assert all(r["within_5ms_target"]
-    and r["within_1000ms_budget"] for r in res_b["tick_latency_rows"]) failed.
-
-    2. direct_consumers_v805_victris (tests/python/test_victris_cfr_opponent_search_9496.py:409, rc=1, 40.2s): om.measure()
-    flipped honest_verdict to complete_disqualified_v805_victris_cfr_opponent_search because a tick crossed 5.0ms.
-
-
-    Direct root-cause trace in python/carnot/reporting/v806_contract.py line 213 and coverage_shards.ini:
-
-    - Both Victris shards were dispatched inside ThreadPoolExecutor(max_workers=8) alongside 7 heavy YAML-parsing contract
-    shards AND wrapped in coverage run --rcfile=.../coverage_shards.ini.
-
-    - None of the Victris test or source files import any owned carnot.reporting file, so coverage run contributed zero statements
-    to owned reporting coverage while imposing per-line trace-hook CPU overhead inside time.thread_time_ns() <5.0ms tick windows.
-
-    - Combined 8-worker L3-cache/SMT contention plus coverage tracing pushed individual Victris ticks above 5.0ms.
-
-
-    In V806, Exp9510 (results/experiment_9510_v806_victris_consistent_exploitation.json, sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f)
-    qualified v7_exp9510 cleanly offline (victris_v7_ready_score=1, verdict_class=null), and Exp9520 (results/experiment_9520_v806_capstone.json,
-    sha256:8986396a2daf912ba76a0903921647f00d4919210c1ce19cd23ef93a9a684938) passed reconciliation_ready_score=1. V806 is
-    preserved byte-for-byte in openspec/change-proposals/research-roadmap-v806-preserved-20261128.md (sha256:555943f4feb5eee62ae435a99772f6516190964b45f77202f5826aa34c461b69)
-    and openspec/change-proposals/research-roadmap-v806-queue-preserved-20261128.yaml (sha256:f9ee0158d2aabda7edcd312662290cfc4c5194c271259077d87fbd3587b5a1ac),
-    alongside openspec/change-proposals/v806-contract-inputs.json (sha256:b18fa76b1340deca6457e4d37873682590563f52b785a969807aa4bfc6dec736),
-    openspec/change-proposals/v806-capstone-inputs.json (sha256:1edf1a6b78545a1dc4f9816fc6eaa16ee3c46fe111f07cdd41eadbfabfbc5df7),
-    and results/operational_retro_2026_11_806.json (sha256:c57bae7c64e57ef1b1f138b6444a83d90bdf96f8781db4c8c3797e4baa41f5c4).
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/v806_contract.py (parallel pool at line 213 and 20-shard layout)
-
-    - python/carnot/reporting/v806_contract_evidence.py (authority and input pinning)
-
-    - python/carnot/reporting/historical_contract_inputs.py (isolated roots V780-V805, bounded LRU _YAML_CACHE, PRESERVED_LINEAGE)
-
-    - openspec/change-proposals/v806-contract-inputs.json
-
-    - openspec/change-proposals/research-roadmap-vNEXT.md and research-roadmap.yaml (activated V807 queue)
-
-    - openspec/capabilities/research-reporting/spec.md
-
-
-    TASK:
-
-
-    Exp9521: Isolate V806 replay roots, fix the Victris shard parallel-contention and coverage-tracing defect without weakening
-    any Victris <5.0ms assertion or 500 MB watchdog, qualify all 23 bounded consumer shards (v782-v806), and bind all 14 matching
-    V807 tasks (exp9521-exp9534).
-
-    Deliver results/experiment_9521_v807_contract.json (strictly < 10 MB, bulky tables in hashed sidecars).
-
-    Implement:
-
-    - openspec/capabilities/research-reporting/spec.md (REQ-REPORT-9521-V807, SCENARIO-REPORT-9521-V807)
-
-    - openspec/change-proposals/v807-contract-inputs.json (frozen pins for V807 design, active queue, research-complete.yaml,
-    exclusion_manifest.yaml, and V806 preserved files)
-
-    - python/carnot/reporting/historical_contract_inputs.py (add generation 806 isolated pre-run root pin + V806 lineage preserving
-    V780-V805 intact and keeping the proven _YAML_CACHE bytes-only >=1MB LRU cap of 2 + deepcopy)
-
-    - python/carnot/reporting/v807_contract_evidence.py
-
-    - python/carnot/reporting/v807_contract.py (23 consumer shards = previous 20 + direct_consumers_v806_contract, direct_consumers_v806_victris,
-    direct_consumers_v806_capstone)
-
-    - scripts/experiments/experiment_9521_v807_contract.py
-
-    - tests/python/test_v807_contract_9521.py (100 percent owned statement coverage, zero exclusions)
-
-
-    CRITICAL ARCHITECTURAL FIX IN python/carnot/reporting/v807_contract.py:
-
-    - Keep the 19 non-Victris reporting/contract/capstone shards + owned_tests inside ThreadPoolExecutor(max_workers=8) with
-    coverage run --rcfile=.../coverage_shards.ini measuring the exact owned reporting file list.
-
-    - Define VICTRIS_LATENCY_SHARDS = frozenset(("direct_consumers_v791_victris", "direct_consumers_v792_victris", "direct_consumers_v805_victris",
-    "direct_consumers_v806_victris")).
-
-    - Execute VICTRIS_LATENCY_SHARDS SERIALLY (concurrency=1) AFTER the ThreadPoolExecutor(max_workers=8) pool exits and drains
-    completely, AND invoke them directly via .venv/bin/python -m pytest -n 0 -o addopts= --no-cov -q <test_file> WITHOUT wrapping
-    them in coverage run (no sys.settrace/sys.monitoring overhead on Victris <5.0ms tick loops, since Victris imports zero
-    owned reporting files).
-
-    - Do NOT weaken ANY Victris assertion, do NOT weaken the 500 MB memory watchdog, and do NOT drop any shard from the 23-shard
-    union.
-
-    - Include unit/regression controls in test_v807_contract_9521.py verifying: (1) all 4 VICTRIS_LATENCY_SHARDS run after
-    the parallel pool drains and without coverage run argv prefix, (2) all 19 reporting shards + owned_tests still collect
-    100 percent statement coverage across the exact OWNED file list with zero exclusions, and (3) exact 14-task parity (exp9521-exp9534)
-    between research-roadmap-vNEXT.md and research-roadmap.yaml.
-
-
-    MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load any LLM; current_llm_invocations=0, generated_tokens=0.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print(..., flush=True)`) at each phase boundary, before and after every test run, shard
-    execution, coverage combine, lint check, or subprocess that can take minutes, and inside loops with 30-60s heartbeats
-    so no silence gap ever exceeds 600 seconds.
-
-    2. Write any new or edited file exceeding 200 lines in multiple tool calls of at most 200 lines each, emitting a short
-    progress message between file chunks.
-
-    3. Update openspec/capabilities/research-reporting/spec.md first with REQ-REPORT-9521-V807 and SCENARIO-REPORT-9521-V807
-    requirements (spec-first workflow).
-
-    4. Add generation 806 isolated pre-run root support and V806 preserved pins to python/carnot/reporting/historical_contract_inputs.py
-    without altering any V780-V805 pin or the bounded _YAML_CACHE repair.
-
-    5. Create openspec/change-proposals/v807-contract-inputs.json, python/carnot/reporting/v807_contract_evidence.py, python/carnot/reporting/v807_contract.py
-    (with serial no-trace VICTRIS_LATENCY_SHARDS scheduling), and scripts/experiments/experiment_9521_v807_contract.py.
-
-    6. Write tests/python/test_v807_contract_9521.py covering all owned statements, serial no-trace Victris scheduling controls,
-    V806 root isolation, mutation/tamper controls, and private CLI cold replay.
-
-    7. Run scripts/experiments/experiment_9521_v807_contract.py --date {date} to execute all 23 consumer shards (19 parallel
-    reporting shards + 4 serial no-trace Victris shards), owned_tests, ruff check/format, strict mypy, spec_coverage, and
-    combined 100 percent owned coverage, writing results/experiment_9521_v807_contract.json (< 10 MB) plus hashed sidecars.
-
-    8. Verify cold replay (`--cold-replay`), scripts/adversarial_verify.py, and scripts/verdict_row_consistency_lint.py --strict
-    on results/experiment_9521_v807_contract.json, stopping measurement by 3300s to reserve 1200s for validation and 300s
-    for publication.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    - experiment_id (9521), milestone (2026.11.807), task_id (exp9521-contract), run_date, duration_s, random_seed, reproducibility_checksum,
-    MODEL_SPECS ([]), inference_substrate (cpu_deterministic_contract), inference_substrate_class (no_model_load), generated_tokens
-    (0), verifier_is_oracle (false).
-
-    - honest_verdict: complete_positive_v807_contract (iff all 23 consumer shards, owned checks, 100 percent owned coverage,
-    exact 14-task parity, and <10 MB primary size pass) or complete_disqualified_v807_contract.
-
-    - verdict_class: positive | disqualified | blocked | null | partial (closed enum; terminal matches verdict).
-
-    - contract_ready_score: integer 0/1 (1 iff all 14 matching V807 tasks, exact parity, and all 23 shards pass).
-
-    - replay_authority_ready_score: integer 0/1 (1 iff all 19 parallel reporting shards + 4 serial no-trace Victris shards,
-    V780-V806 root isolation, 100 percent owned coverage, and cold replay pass).
-
-    - source_ready_score: integer 0/1 (1 iff authenticated Exp9097 human source hashes match frozen pins).
-
-    - static_methods_ready_score: integer 0/1 (1 iff frozen Exp9126 static energy methods authenticate).
-
-    - online_methods_ready_score: integer 0/1 (1 iff frozen Exp9132 online delayed-learning methods authenticate).
-
-    - consumer_shard_rows (all 23 shards with shard_name, execution_lane in ["parallel_coverage", "serial_no_trace"], passed,
-    exit_code, duration_s), per_unit_rows / rows, owned_statement_coverage, required_checks_passed, gate_check_summary, validation_receipts,
-    full_task_digest, historical_input_roots, compact_table_references.
-
-
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9521_v807_contract.py
-    --date {date}
-
-
-    Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9522-validation-closure
-  title: 'Exp9522: Close the four exact residual Exp9326 validation defects without weakening any assertion'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9521-contract; V807 passed
+    22/23 shards (proving 4/4 serial_no_trace Victris shards pass) and pinpointed the sole remaining failure in direct_consumers_v790
+    (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage); Exp9535 extracts all 3 legacy Victris
+    files (9258, 9272, 9286) into serial_no_trace (21 parallel reporting + 8 serial Victris = 29 shards), isolates V807 byte-for-byte,
+    keeps primary JSON < 10 MB via hashed sidecars, and qualifies all 29 shards.'
+  prompt: "CONTEXT:\n\nWork in {project_root} on {date}.\n\nIn V807 (2026.11.807), Exp9521 (results/experiment_9521_v807_contract.json,\
+    \ sha256:d13cd7dc2c3c6c68c51319e29a27cb03f0452eacb761a7dbc5b2867845a44431, 9,312,344 bytes) PROVED that serial no-trace\
+    \ Victris scheduling works 100 percent: 22 OF 23 consumer shards PASSED, including ALL FOUR isolated Victris shards (direct_consumers_v791_victris\
+    \ in 31.9s, direct_consumers_v792_victris in 36.9s, direct_consumers_v805_victris in 43.6s, direct_consumers_v806_victris\
+    \ in 56.2s), all 18 other reporting shards, 100.0 percent owned statement coverage (886/886 statements, zero exclusions),\
+    \ and exact 14-task parity.\n\nExp9521 disqualified (contract_ready_score=0, replay_authority_ready_score=0) SOLELY on\
+    \ ONE shard:\n- direct_consumers_v790 (tests/python/test_victris_ensemble_selfplay_9286.py:269, rc=1, 691.1s): assert\
+    \ all(r[\"within_5ms_target\"] and r[\"within_1000ms_budget\"] for r in res_b[\"tick_latency_rows\"]) failed.\n\nDirect\
+    \ root-cause trace in python/carnot/reporting/v807_contract.py:\n- THREE older Victris test files were STILL bundled inside\
+    \ parallel_coverage shards wrapped in coverage run under ThreadPoolExecutor(max_workers=8):\n  1. tests/python/test_victris_energy_bot_9258.py\
+    \ (inside direct_consumers_v788_contract_b)\n  2. tests/python/test_victris_epo_trainer_9272.py (inside direct_consumers_v789)\n\
+    \  3. tests/python/test_victris_ensemble_selfplay_9286.py (inside direct_consumers_v790)\n- None of those Victris files\
+    \ import any owned carnot.reporting file, so coverage run added zero owned coverage statements while injecting Python\
+    \ trace overhead and 8-worker SMT/L3 contention into <5.0ms tick windows.\n- Also note two secondary mechanical hazards\
+    \ spotted during V807 inspection:\n  (a) v807_contract.py line 257 used a hardcoded slice commands[:24]; V808 must slice\
+    \ dynamically using shard_end = 1 + len(SHARDS).\n  (b) results/experiment_9521_v807_contract.json reached 9,312,344 bytes\
+    \ (near MAX_PRIMARY_BYTES = 10,485,760) because previous_outcome_rows (2.35 MB), full-object expected/observed entries\
+    \ inside gate_check_summary (2.33 MB), and source_references (1.55 MB) were embedded inline. V808 must offload bulky tables\
+    \ to hashed compact sidecars referenced in compact_table_references while preserving all required summaries, hashes, and\
+    \ verdict fields in the primary JSON strictly below 10 MB.\n\nIn V807, Exp9524 (results/experiment_9524_v807_victris_depth_limited_counter.json,\
+    \ sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d) qualified v8_exp9524 cleanly offline (victris_v8_ready_score=1,\
+    \ verdict_class=null), and Exp9534 (results/experiment_9534_v807_capstone.json, sha256:661fecbc14f388b24187aa4474b00b17d4f4c10d0b74c090ee88f8b1e1202d3a)\
+    \ passed reconciliation_ready_score=1. V807 is preserved byte-for-byte in openspec/change-proposals/research-roadmap-v807-preserved-20261128.md\
+    \ (sha256:42c54d7f274d3128a380635d3c44247628267845f33c6d7a89b3656b5bb605c9) and openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml\
+    \ (sha256:6dbce6f97477e7b66470aa8c753b690b39bc8e7727046d52a3c0c8205fc15b5d), alongside openspec/change-proposals/v807-contract-inputs.json\
+    \ (sha256:c4680bac9e86cb61fd5321ff87ecb4b8e52fe72962a2ce539a24d3799a1ef923), openspec/change-proposals/v807-capstone-inputs.json\
+    \ (sha256:cc24afeaf85509818d8303aa59873de9daa0edd12e547a4c88855327fde7cb8d), and results/operational_retro_2026_11_807.json\
+    \ (sha256:fa421b7c8d1c82bf5b95d67621f12f4327d9157a75a2e2ef7940d4667c3bb5bb).\n\nEXISTING CODE TO READ FIRST:\n\n- python/carnot/reporting/v807_contract.py\
+    \ (23-shard layout, verify_v788_contract_partition, VICTRIS_LATENCY_SHARDS, qualify)\n- python/carnot/reporting/v807_contract_evidence.py\
+    \ (authority, input pinning, compact sidecars)\n- python/carnot/reporting/historical_contract_inputs.py (isolated roots\
+    \ V780-V806, bounded LRU _YAML_CACHE, PRESERVED_LINEAGE)\n- openspec/change-proposals/v807-contract-inputs.json\n- openspec/change-proposals/research-roadmap-vNEXT.md\
+    \ and research-roadmap.yaml (activated V808 queue)\n- openspec/capabilities/research-reporting/spec.md\n\nTASK:\n\nExp9535:\
+    \ Isolate V807 replay roots, extract ALL THREE remaining legacy Victris test files out of parallel_coverage into dedicated\
+    \ serial_no_trace shards, add V807 consumer shards, keep primary JSON well under 10 MB via hashed compact sidecars, qualify\
+    \ all 29 bounded consumer shards (v782-v807), and bind all 14 matching V808 tasks (exp9535-exp9548).\n\nDeliver results/experiment_9535_v808_contract.json\
+    \ (strictly < 10 MB, target < 6 MB, bulky tables in hashed sidecars).\n\nImplement:\n- openspec/capabilities/research-reporting/spec.md\
+    \ (REQ-REPORT-9535-V808, SCENARIO-REPORT-9535-V808)\n- openspec/change-proposals/v808-contract-inputs.json (frozen pins\
+    \ for V808 design, active queue, research-complete.yaml, exclusion_manifest.yaml, and V807 preserved files)\n- python/carnot/reporting/historical_contract_inputs.py\
+    \ (add generation 807 isolated pre-run root pin + V807 lineage preserving V780-V806 intact and keeping the proven _YAML_CACHE\
+    \ bytes-only >=1MB LRU cap of 2 + deepcopy)\n- python/carnot/reporting/v808_contract_evidence.py\n- python/carnot/reporting/v808_contract.py\
+    \ (29 consumer shards = 21 parallel_coverage reporting shards + 8 serial_no_trace Victris shards)\n- scripts/experiments/experiment_9535_v808_contract.py\n\
+    - tests/python/test_v808_contract_9535.py (100 percent owned statement coverage, zero exclusions)\n\nCRITICAL ARCHITECTURAL\
+    \ FIX IN python/carnot/reporting/v808_contract.py:\n\n1. Complete Victris extraction (ZERO Victris files in parallel_coverage):\n\
+    \   - In SHARDS, remove tests/python/test_victris_energy_bot_9258.py from direct_consumers_v788_contract_b and move it\
+    \ into direct_consumers_v788_victris.\n   - Remove tests/python/test_victris_epo_trainer_9272.py from direct_consumers_v789\
+    \ and move it into direct_consumers_v789_victris.\n   - Remove tests/python/test_victris_ensemble_selfplay_9286.py from\
+    \ direct_consumers_v790 and move it into direct_consumers_v790_victris.\n   - Add direct_consumers_v807_contract (tests/python/test_v807_contract_9521.py),\
+    \ direct_consumers_v807_victris (tests/python/test_victris_depth_limited_counter_9524.py), and direct_consumers_v807_capstone\
+    \ (tests/python/test_v807_capstone_9534.py).\n   - Define VICTRIS_LATENCY_SHARDS = frozenset((\"direct_consumers_v788_victris\"\
+    , \"direct_consumers_v789_victris\", \"direct_consumers_v790_victris\", \"direct_consumers_v791_victris\", \"direct_consumers_v792_victris\"\
+    , \"direct_consumers_v805_victris\", \"direct_consumers_v806_victris\", \"direct_consumers_v807_victris\")).\n   - Update\
+    \ verify_v788_contract_partition() to verify exact disjoint cover across direct_consumers_v788_contract_a (11 nodes) +\
+    \ direct_consumers_v788_contract_b (10 nodes) + direct_consumers_v788_victris (4 nodes) == all 25 nodes of test_v788_contract_9255.py\
+    \ + test_victris_energy_bot_9258.py.\n   - In qualify(), replace the hardcoded commands[:24] slice with shard_end = 1\
+    \ + len(SHARDS) so all 21 parallel reporting shards + owned_tests run inside ThreadPoolExecutor(max_workers=8) with coverage\
+    \ run, then all 8 VICTRIS_LATENCY_SHARDS run SERIALLY (concurrency=1) after the pool drains WITHOUT coverage run tracing\
+    \ (unset COVERAGE_FILE, COVERAGE_RCFILE, COVERAGE_PROCESS_START), then tail_commands run. Set deadline=1800 on direct_consumers_v807_contract\
+    \ and direct_consumers_v807_capstone (matching v805/v806), and deadline=1200 on all 8 serial Victris shards.\n2. Primary\
+    \ JSON compactness (< 10 MB hard guard):\n   - Offload bulky tables (previous_outcome_rows, bulky full-object gate payload\
+    \ details, verbose source_references) into hashed sidecar JSON files under compact_table_references while retaining exact\
+    \ counts, SHA-256 hashes, and compact per-check gate_check_summary rows in results/experiment_9535_v808_contract.json\
+    \ so primary size stays strictly below MAX_PRIMARY_BYTES (10,485,760 bytes) with > 4 MB headroom.\n3. Permanent mechanical\
+    \ regression controls in tests/python/test_v808_contract_9535.py:\n   - Assert NO test path containing \"victris\" (case-insensitive)\
+    \ appears in ANY parallel_coverage shard.\n   - Assert ALL 8 VICTRIS_LATENCY_SHARDS run after the parallel pool drains\
+    \ and without coverage run in argv.\n   - Assert exact 25-node disjoint cover in verify_v788_contract_partition().\n \
+    \  - Assert 100 percent owned statement coverage with zero exclusions, primary JSON < 10 MB, and exact 14-task parity\
+    \ (exp9535-exp9548) between research-roadmap-vNEXT.md and research-roadmap.yaml.\n   - Do NOT weaken ANY Victris <5.0ms\
+    \ assertion, do NOT weaken the 500 MB memory watchdog, and do NOT drop any test node from the 29-shard union.\n\nMODEL_SPECS:\
+    \ []. Requested inference_substrate_class: no_model_load. Do not load any LLM; current_llm_invocations=0, generated_tokens=0.\n\
+    \nCONCRETE STEPS:\n\n1. Emit a flushed progress line (`print(..., flush=True)`) at each phase boundary, before and after\
+    \ every test run, shard execution, coverage combine, lint check, or subprocess that can take minutes, and inside loops\
+    \ with 30-60s heartbeats so no silence gap ever exceeds 600 seconds.\n2. Write any new or edited file exceeding 200 lines\
+    \ in multiple tool calls of at most 200 lines each, emitting a short progress message between file chunks.\n3. Update\
+    \ openspec/capabilities/research-reporting/spec.md first with REQ-REPORT-9535-V808 and SCENARIO-REPORT-9535-V808 requirements\
+    \ (spec-first workflow).\n4. Add generation 807 isolated pre-run root support and V807 preserved pins to python/carnot/reporting/historical_contract_inputs.py\
+    \ without altering any V780-V806 pin or the bounded _YAML_CACHE repair.\n5. Create openspec/change-proposals/v808-contract-inputs.json,\
+    \ python/carnot/reporting/v808_contract_evidence.py, python/carnot/reporting/v808_contract.py (29 shards = 21 parallel_coverage\
+    \ + 8 serial_no_trace Victris shards, dynamic shard_end = 1 + len(SHARDS), compact sidecar offload), and scripts/experiments/experiment_9535_v808_contract.py.\n\
+    6. Write tests/python/test_v808_contract_9535.py covering 100 percent owned statements, zero-Victris-in-parallel_coverage\
+    \ invariant, serial no-trace scheduling controls, V807 root isolation, compactness guard, tamper controls, and private\
+    \ CLI cold replay.\n7. Run scripts/experiments/experiment_9535_v808_contract.py --date {date} to execute all 29 consumer\
+    \ shards (21 parallel reporting shards + 8 serial no-trace Victris shards), owned_tests, ruff check/format, strict mypy,\
+    \ spec_coverage, and combined 100 percent owned coverage, writing results/experiment_9535_v808_contract.json (< 10 MB)\
+    \ plus hashed sidecars.\n8. Verify cold replay (`--cold-replay`), scripts/adversarial_verify.py, and scripts/verdict_row_consistency_lint.py\
+    \ --strict on results/experiment_9535_v808_contract.json, stopping measurement by 3300s to reserve 1200s for validation\
+    \ and 300s for publication.\n\nREQUIRED ARTIFACT FIELDS:\n- experiment_id (9535), milestone (2026.11.808), task_id (exp9535-contract),\
+    \ run_date, duration_s, random_seed, reproducibility_checksum, MODEL_SPECS ([]), inference_substrate (cpu_deterministic_contract),\
+    \ inference_substrate_class (no_model_load), generated_tokens (0), verifier_is_oracle (false).\n- honest_verdict: complete_positive_v808_contract\
+    \ (iff all 29 consumer shards, owned checks, 100 percent owned coverage, exact 14-task parity, and <10 MB primary size\
+    \ pass) or complete_disqualified_v808_contract.\n- verdict_class: positive | disqualified | blocked | null | partial (closed\
+    \ enum; terminal matches verdict).\n- contract_ready_score: integer 0/1 (1 iff all 14 matching V808 tasks, exact parity,\
+    \ and all 29 shards pass).\n- replay_authority_ready_score: integer 0/1 (1 iff all 21 parallel reporting shards + 8 serial\
+    \ no-trace Victris shards, V780-V807 root isolation, 100 percent owned coverage, and cold replay pass).\n- source_ready_score:\
+    \ integer 0/1 (1 iff authenticated Exp9097 human source hashes match frozen pins).\n- static_methods_ready_score: integer\
+    \ 0/1 (1 iff frozen Exp9126 static energy methods authenticate).\n- online_methods_ready_score: integer 0/1 (1 iff frozen\
+    \ Exp9132 online delayed-learning methods authenticate).\n- consumer_shard_rows (all 29 shards with shard_name, execution_lane\
+    \ in [\"parallel_coverage\", \"serial_no_trace\"], passed, exit_code, duration_s), per_unit_rows / rows, owned_statement_coverage,\
+    \ required_checks_passed, gate_check_summary, validation_receipts, full_task_digest, historical_input_roots, compact_table_references.\n\
+    \nRun command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9535_v808_contract.py\
+    \ --date {date}\n\nDo NOT push. Do NOT modify scripts/research_conductor.py."
+- id: exp9536-validation-closure
+  title: 'Exp9536: Close the four exact residual Exp9326 validation defects without weakening any assertion'
   phase: 1
   track: infrastructure
   priority: high
@@ -412,22 +351,29 @@ tasks:
   max_turns: 100
   estimated_wall_time_min: 75
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9522_v807_validation_closure.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9536_v808_validation_closure.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: opus
   agent_type: claude
   gated_on:
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: contract_ready_score
     op: ==
     value: 1
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: replay_authority_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9522-validation-closure
+    verdict: blocked_gate_check_failed
+    addressed_by: In V807, exp9522-validation-closure (results/experiment_9522_validation_closure.json, sha256:99dd6baadb88ec7d035e34b3cb79ff485ec862c0294268be4db4b616dbf6207e)
+      was refused at conductor pre-gate solely because exp9521-contract disqualified on direct_consumers_v790 (test_victris_ensemble_selfplay_9286.py:269
+      still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris files (9258, 9272, 9286) into serial_no_trace
+      (29 shards total) to qualify contract_ready_score=1 and replay_authority_ready_score=1 before Exp9536 launches.
+    retire_if_same_verdict: true
   - experiment_id: exp9508-validation-closure
     verdict: blocked_gate_check_failed
     addressed_by: In V806, exp9508-validation-closure was refused at conductor pre-gate solely because exp9507-contract disqualified
@@ -631,9 +577,9 @@ tasks:
     addressed_by: Retain prior failure. Exp9312 fixes the validation_schedule_9139 reference_drift that caused all 12 Exp9140
       setup errors in Exp9271.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9508-validation-closure;
-    V806 cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves
-    by running the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9522-validation-closure;
+    V807 pre-gate blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all 3 legacy Victris files into serial_no_trace to clear the gate before Exp9536 closes the four exact Exp9326 residuals.'
   prompt: 'CONTEXT:
 
 
@@ -651,14 +597,14 @@ tasks:
     because test_suite_mutation_check saw in-flight edits to python/carnot/reporting/count_validator_8567.py during the run;
     and (D) owned_validation_and_coverage missed 21 lines in modified_statement_coverage (primary_publication.py:19, v789_forward_qualification.py:472,474,475,483,503,
     historical_contract_inputs.py:198,211,500,568-589,872) and invoked an unrequested 85,913-test full_python_suite with deadline=1200
-    (rc=-9 at 4 percent). Exp9522 closes all four residuals cleanly without weakening any assertion or memory watchdog and
-    verifies every shard passes before Exp9523 runs the complete validation union.
+    (rc=-9 at 4 percent). Exp9536 closes all four residuals cleanly without weakening any assertion or memory watchdog and
+    verifies every shard passes before Exp9537 runs the complete validation union.
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    research-references.md (V807 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
+    research-references.md (V808 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
     openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py;
     python/carnot/reporting/primary_publication.py; python/carnot/reporting/historical_contract_inputs.py; python/carnot/reporting/v788_corpus_prefilter.py;
     python/carnot/reporting/v789_forward_qualification.py; python/carnot/reporting/v793_validation_remediation.py; python/carnot/reporting/count_validator_8567.py;
@@ -671,8 +617,8 @@ tasks:
     TASK:
 
 
-    Exp9522: Close the four exact residual Exp9326 validation defects without weakening any assertion. Deliver results/experiment_9522_v807_validation_closure.json.
-    Implement scripts/experiments/experiment_9522_v807_validation_closure.py, python/carnot/reporting/v807_validation_closure.py,
+    Exp9536: Close the four exact residual Exp9326 validation defects without weakening any assertion. Deliver results/experiment_9536_v808_validation_closure.json.
+    Implement scripts/experiments/experiment_9536_v808_validation_closure.py, python/carnot/reporting/v808_validation_closure.py,
     and targeted module fixes. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. No current LLM load or
     generation; current_llm_invocations=0, generated_tokens=0.
 
@@ -686,13 +632,13 @@ tasks:
     200 lines; send a progress message between calls. Never use one huge tool call.
 
 
-    2. PRECONDITIONS: authenticate Exp9521 (contract_ready_score==1 and replay_authority_ready_score==1), Exp9326 (sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6),
+    2. PRECONDITIONS: authenticate Exp9535 (contract_ready_score==1 and replay_authority_ready_score==1), Exp9326 (sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6),
     Exp9270 (sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831, corpus_scan_ready_score==1), and Exp9271
     (sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1). Check CPU, memory, git history access, and
     private free disk. Missing external inputs write terminal blocked with gate_check_summary.
 
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9508-V807 and SCENARIO-REPORT-9508-V807 in openspec/capabilities/research-reporting/spec.md,
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9508-V808 and SCENARIO-REPORT-9508-V808 in openspec/capabilities/research-reporting/spec.md,
     extend the spec first, then write failing reproduction controls for all four residual Exp9326 defect buckets before editing
     production code.
 
@@ -704,7 +650,7 @@ tasks:
     and tests/python/test_v789_corpus_prefilter_9270.py pass 100 percent under the unchanged memory watchdog.
 
 
-    5. Fix Residual Defect B (historical_successor_v790/v791/v792 KeyboardInterrupt at ~940s): in python/carnot/reporting/v807_validation_closure.py
+    5. Fix Residual Defect B (historical_successor_v790/v791/v792 KeyboardInterrupt at ~940s): in python/carnot/reporting/v808_validation_closure.py
     schedule heavy cold-replay successor shards (historical_successor_v790, historical_successor_v791, historical_successor_v792,
     historical_successor_v793) with explicit per-shard deadline=1800 and bounded concurrency max_workers=2 (instead of saturating
     CPU against a shared 1050s cap), and verify all four successor shards pass with zero failures, errors, missing, or censored
@@ -720,13 +666,13 @@ tasks:
     covering all 21 previously-uncovered statements in primary_publication.py (line 19), v789_forward_qualification.py (lines
     472, 474, 475, 483, 503), and historical_contract_inputs.py (lines 198, 211, 500, 568, 572-576, 579-580, 585-586, 589,
     872) plus any newly modified statements so both owned_statement_coverage and modified_statement_coverage reach 100.0 percent
-    with zero exclusions. Remove the unrequested 85,913-test full_python_suite subprocess from Exp9522 validation_receipts
-    (full disjoint obligation execution belongs to Exp9523).
+    with zero exclusions. Remove the unrequested 85,913-test full_python_suite subprocess from Exp9536 validation_receipts
+    (full disjoint obligation execution belongs to Exp9537).
 
 
     8. Re-verify all 13 previously-failing Exp9271 shards, all 4 historical successor shards (v790-v793), and exp9270_corpus_prefilter_parity
     in fresh private subprocesses with distinct .coverage.<shard> files and 0 failures/errors/missing/censored nodes. Keep
-    primary JSON strictly under 10 MB using hashed sidecars under results/raw/experiment_9522_v807_validation_closure/.
+    primary JSON strictly under 10 MB using hashed sidecars under results/raw/experiment_9536_v808_validation_closure/.
 
 
     9. Set shard_remediation_ready_score=1 only when all four residual defect controls, all 18 shards (13 Exp9271 + 4 historical
@@ -806,22 +752,23 @@ tasks:
     Every closed residual defect must map one-to-one to a verified root cause and passing re-check.
 
     - remediated_shard_rows: shard_name, module_count, completed, failed, missing, censored, duration_s, exit_code, passed;
-    principle: Every verification shard must pass cleanly with zero censored nodes before Exp9523 runs the full union.
+    principle: Every verification shard must pass cleanly with zero censored nodes before Exp9537 runs the full union.
 
 
-    V807 note: include tests/python/test_v805_contract_9493.py, tests/python/test_victris_cfr_opponent_search_9496.py, and
-    tests/python/test_v805_capstone_9506.py cleanly in the disjoint shard inventory with deadline=1800 and max_workers=2 on
-    heavy cold-replay shards, emitting flushed progress lines before/after every shard and writing any file over 200 lines
-    in <=200-line chunks.
+    V808 note: include tests/python/test_v805_contract_9493.py, tests/python/test_v805_capstone_9506.py, tests/python/test_v806_contract_9507.py,
+    tests/python/test_v806_capstone_9520.py, tests/python/test_v807_contract_9521.py, and tests/python/test_v807_capstone_9534.py
+    cleanly in the disjoint reporting shard inventory, and run all Victris test files (9258, 9272, 9286, 9300, 9314, 9496,
+    9510, 9524) serially without coverage tracing with deadline=1800 and max_workers=2 on heavy cold-replay shards, emitting
+    flushed progress lines before/after every shard and writing any file over 200 lines in <=200-line chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9522_v807_validation_closure.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9536_v808_validation_closure.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9523-forward-qualification
-  title: 'Exp9523: Execute the complete remediated V807 validation union once across disjoint shards'
+- id: exp9537-forward-qualification
+  title: 'Exp9537: Execute the complete remediated V808 validation union once across disjoint shards'
   phase: 1
   track: infrastructure
   priority: high
@@ -829,18 +776,24 @@ tasks:
   max_turns: 100
   estimated_wall_time_min: 75
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9523_v807_forward_qualification.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9537_v808_forward_qualification.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: opus
   agent_type: claude
   gated_on:
-  - upstream: exp9522-validation-closure
+  - upstream: exp9536-validation-closure
     artifact_field: shard_remediation_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9523-forward-qualification
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9523-forward-qualification cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files into serial_no_trace so Exp9536 closes the four Exp9326 residuals and Exp9537 completes the full validation union.
+    retire_if_same_verdict: true
   - experiment_id: exp9509-forward-qualification
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9509-forward-qualification cascade-skipped after exp9508-validation-closure was pre-gate blocked
@@ -1055,23 +1008,23 @@ tasks:
     verdict: complete_disqualified_bounded_receipt_qualification
     addressed_by: Retain prior failure. Exp9313 preserves every original assertion and real CLI receipt check.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9509-forward-qualification;
-    V806 cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves
-    by running the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9523-forward-qualification;
+    V807 cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 clears
+    all 29 shards and Exp9536 closes the four residuals first.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. In V793, Exp9325 (sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9)
     passed contract_ready_score=1 and replay_authority_ready_score=1 across 16/16 shards, Exp9326 (sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6)
     passed 12/13 original Exp9271 shards, and Exp9327 (sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750)
-    skipped at its gate. Exp9521 now isolates V793 across 17 bounded consumer shards, and Exp9522 has closed all four residual
-    Exp9326 defects with 18/18 shards passing. Exp9523 executes the complete original 621 plus 53 V779 nodes and every affected
-    V780-V807 obligation (including Exp9270 lossless corpus traversal, Exp9272/Exp9286/Exp9300/Exp9314 Victris modules, Exp9521
-    contract, and Exp9522 remediation controls) once under the current revision in parallel disjoint whole-module shards before
+    skipped at its gate. Exp9535 now isolates V793 across 17 bounded consumer shards, and Exp9536 has closed all four residual
+    Exp9326 defects with 18/18 shards passing. Exp9537 executes the complete original 621 plus 53 V779 nodes and every affected
+    V780-V807 obligation (including Exp9270 lossless corpus traversal, Exp9272/Exp9286/Exp9300/Exp9314 Victris modules, Exp9535
+    contract, and Exp9536 remediation controls) once under the current revision in parallel disjoint whole-module shards before
     any frozen Qwen3.8-27B forward task runs.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
+    research-references.md (V808 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
     openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py;
     python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/v789_forward_qualification.py;
     python/carnot/reporting/forward_qualification_9140.py; python/carnot/reporting/receipt_qualification_9125.py; tests/python/test_v789_forward_qualification_9271.py;
@@ -1080,8 +1033,8 @@ tasks:
 
     TASK:
 
-    Exp9523: Execute the complete remediated V807 validation union once across disjoint shards. Deliver results/experiment_9523_v807_forward_qualification.json.
-    Implement scripts/experiments/experiment_9523_v807_forward_qualification.py reusing v789_forward_qualification.py seams.
+    Exp9537: Execute the complete remediated V808 validation union once across disjoint shards. Deliver results/experiment_9537_v808_forward_qualification.json.
+    Implement scripts/experiments/experiment_9537_v808_forward_qualification.py reusing v789_forward_qualification.py seams.
     MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
 
     CONCRETE STEPS:
@@ -1091,20 +1044,20 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9522 shard_remediation_ready_score==1,
-    Exp9521 contract_ready_score==1, Exp9270 corpus_scan_ready_score==1) before dependent work. Check imports, CPU/memory
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9536 shard_remediation_ready_score==1,
+    Exp9535 contract_ready_score==1, Exp9270 corpus_scan_ready_score==1) before dependent work. Check imports, CPU/memory
     limits and private free disk. Distinguish missing_file, missing_field and observed zero. Missing external inputs produce
     terminal blocked evidence with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9509-V807 and SCENARIO-REPORT-9509-V807. Extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9509-V808 and SCENARIO-REPORT-9509-V808. Extend specs
     first, then write failing controls before code. Freeze units, exclusions, formulas and the complete obligation union before
     outcomes.
 
     4. Freeze the complete union of all 621 original nodes, 53 V779 additions, and all affected V780-V807 obligations (explicitly
     including test_causal_validation_9181.py, isolated V780-V793 contract/capstone suites, Exp9211, Exp9225, Exp9244, Exp9258,
-    Exp9270, Exp9272, Exp9286, Exp9300, Exp9314, Exp9325, Exp9326, Exp9521, Exp9522, and Exp9523 controls, using per-shard
+    Exp9270, Exp9272, Exp9286, Exp9300, Exp9314, Exp9325, Exp9326, Exp9535, Exp9536, and Exp9537 controls, using per-shard
     deadline=1800 and bounded max_workers=2 for heavy cold-replay contract shards). Store large per-node lists in a hashed
-    sidecar under results/raw/experiment_9523_v807_forward_qualification/ so primary JSON stays strictly under 10 MB. Past
+    sidecar under results/raw/experiment_9537_v808_forward_qualification/ so primary JSON stays strictly under 10 MB. Past
     completions grant zero current execution credit; no retired task ID is a dependency.
 
     5. Execute the complete normal orchestration once under the current code revision across balanced parallel disjoint whole-module
@@ -1192,18 +1145,18 @@ tasks:
     uses only the revision actually tested.
 
 
-    V807 note: run every disjoint whole-module shard once with flushed progress lines before/after each shard and <=200-line
+    V808 note: run every disjoint whole-module shard once with flushed progress lines before/after each shard and <=200-line
     chunked writes for any file over 200 lines.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9523_v807_forward_qualification.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9537_v808_forward_qualification.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9524-victris-depth-limited-counter
-  title: 'Exp9524: Advance Victris to v8 with Depth-Limited Matrix-Valued Counter-Strategies (2501.10464), Gate-Localized
-    Conformal Prediction (2607.23165), Corrupted-Feedback OCP (2605.20515), and 8-Generation Conformal Elo'
+- id: exp9538-victris-imperfect-recall-rm
+  title: 'Exp9538: Advance Victris to v9 with Imperfect-Recall Regret Matching (2602.15252), CompCRC Multi-Stage Cascade Risk
+    Budgets (2611.11114), Randomized/Bootstrapped CRC (2509.21404), and 9-Generation Conformal Elo'
   phase: 1
   track: research
   priority: high
@@ -1211,8 +1164,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 50
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9524_v807_victris_depth_limited_counter.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9538_v808_victris_imperfect_recall_rm.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
@@ -1368,135 +1321,161 @@ tasks:
     Work in {project_root} on {date}. This task advances continuous self-learning (FR-11), the Victris Arena Self-Improvement
     Floor, and the Energy-Based Calibrated-Decision Training Floor independently of the human-panel contract chain.
 
-    In V806, Exp9510 (results/experiment_9510_v806_victris_consistent_exploitation.json, sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f)
-    qualified Victris v7 (v7_exp9510, python/carnot/victris/consistent_exploitation.py) offline with victris_v7_ready_score=1,
-    100 percent owned statement coverage, sub-5ms GC-guarded per-tick latency, and 7-generation Conformal Elo continuity (v1_exp9258
-    through v7_exp9510).
 
-    Two fresh 2025-2026 arXiv findings recorded in research-references.md (V807 scan) directly strengthen Victris beyond v7:
+    In V807, Exp9524 (results/experiment_9524_v807_victris_depth_limited_counter.json, sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d)
+    qualified v8_exp9524 cleanly offline (victris_v8_ready_score=1, verdict_class=null, arena_sim_installed=false, heldout_matches_played=0,
+    100 percent owned statement coverage, all ticks <5.0 ms GC-guarded). Exp9524 built python/carnot/victris/depth_limited_counter.py
+    with Depth-Limited Matrix-Valued Counter-Strategies (arXiv:2501.10464), Gate-Localized Conformal Prediction (GLCP, arXiv:2607.23165),
+    Corrupted-Feedback Conformal Filtering (arXiv:2605.20515), Vectorized Matrix CFR+ (arXiv:2605.14277), and 8-generation
+    Conformal Elo continuity (v1_exp9258 through v8_exp9524).
 
-    1. Adapting Beyond the Depth Limit: Counter Strategies in Large Imperfect Information Games (Milec, Kovařík & Lisý, arXiv:2501.10464):
-    replaces rational Nash leaf-value assumptions past the search depth limit with matrix-valued opponent-strategy leaf evaluators,
-    enabling online exploitation of sub-rational opponents without full-tree expansion.
 
-    2. Adaptive Multi-Scale Forecasting and Gate-Localized Conformal Prediction (GLCP) (Ma, Jiang, López-Oriona, Sun & Ombao,
-    arXiv:2607.23165, Jul 2026): pairs a learned regime-gate similarity kernel with temporal recency weights to select locally
-    relevant calibration residuals under non-stationary regime shifts.
+    Three newly audited 2026 papers directly strengthen continuous tactical self-learning under bounded per-tick memory and
+    multi-stage uncertainty:
+
+    1. Tewolde, Zhang, Anagnostides, Sandholm & Conitzer (Feb 2026), Decision Making under Imperfect Recall: Algorithms and
+    Benchmarks (arXiv:2602.15252): proves Regret Matching (RM) for constrained imperfect-recall decision problems outperforms
+    first-order optimizers when an agent acts on bounded state summaries under partial observability. In Victris fog-of-war
+    play under a strict <5.0 ms/tick CPU budget, the agent operates with bounded memory abstraction (imperfect recall); integrating
+    Imperfect-Recall Regret Matching (IR-RM) with v8_exp9524 matrix-valued leaf evaluators prevents cyclic drift across aliased
+    observation states.
+
+    2. Sun, Wang, Liu, Huang, Pei & Long (Nov 2026), Compositional Conformal Risk Control for Multi-Stage LLM Cascades (CompCRC,
+    arXiv:2611.11114): decomposes a system-level risk budget alpha into additive stage-wise risk allocations (alpha_belief
+    + alpha_counter + alpha_exec <= alpha) under conditional exchangeability, preventing downstream execution overrides from
+    silently blowing the end-to-end risk cap.
+
+    3. Taming Variability: Randomized and Bootstrapped Conformal Risk Control (arXiv:2509.21404): reduces finite-sample threshold
+    variance in conformal ship/abstain/escalate (deploy/fallback/defend) actuators via randomized tie-breaking and bootstrap
+    quantile stabilization.
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/victris/consistent_exploitation.py (qualified v7_exp9510 stack: sequence-form consistent PGD 2508.17671,
-    StratFormer blending 2604.25796, Corrupted-Feedback OCP 2605.20515, Vectorized Matrix CFR+ 2605.14277)
+    - python/carnot/victris/depth_limited_counter.py (qualified v8_exp9524 stack, GC-guarded tick measurement, 8-gen archive)
 
-    - python/carnot/victris/subgame_cfr.py and python/carnot/victris/opponent_mixture.py (v6_exp9496 CPC 2603.02196 + Safe-Subgame
-    2611.25981)
+    - python/carnot/victris/consistent_exploitation.py (v7_exp9510 stack)
 
-    - tests/python/test_victris_consistent_exploitation_9510.py
+    - python/carnot/victris/cfr_opponent_search.py (v6_exp9496 stack)
 
-    - openspec/capabilities/research-reporting/spec.md
+    - tests/python/test_victris_depth_limited_counter_9524.py (v8 unit, GC-guard, both-branch, and private CLI controls)
+
+    - openspec/capabilities/victris-arena/spec.md (if present; else openspec/capabilities/research-reporting/spec.md)
 
 
     TASK:
 
 
-    Exp9524: Advance Victris from v7_exp9510 to v8_exp9524 in python/carnot/victris/depth_limited_counter.py and deliver results/experiment_9524_v807_victris_depth_limited_counter.json.
+    Exp9538: Advance Victris continuous self-learning to v9_exp9538 in python/carnot/victris/imperfect_recall_rm.py by integrating:
 
-    Implement and verify five concrete mechanisms under strict <5.0ms/tick GC-guarded CPU timing (time.thread_time_ns()):
+    1. Imperfect-Recall Regret Matching (IR-RM, arXiv:2602.15252) over bounded-memory fog-of-war tactical abstractions (comparing
+    IR-RM vs first-order projected gradient baseline on aliased imperfect-recall tactical regimes), paired with v8_exp9524
+    Depth-Limited Matrix-Valued Counter-Strategies (2501.10464) and Vectorized Matrix CFR+ (2605.14277).
 
-    1. Depth-Limited Matrix-Valued Counter-Strategy Leaf Evaluator (arXiv:2501.10464): maintain a compact matrix-valued leaf
-    value table V_leaf[state_bucket, opp_profile] evaluated against the online sequence-form consistent PGD opponent posterior
-    (2508.17671) from v7_exp9510. Benchmark head-to-head against rational Nash-leaf depth-limited CFR+ across deterministic
-    sub-rational opponent regimes, asserting strictly positive expected counter-strategy value gain on exploitable regimes
-    while preserving zero worst-case exploitability regression on rational Nash opponents.
+    2. Compositional Conformal Risk Control (CompCRC, arXiv:2611.11114) enforcing explicit additive stage-wise risk budgets
+    across Stage 1 (fog-of-war belief tracker), Stage 2 (matrix counter-strategy selection), and Stage 3 (safety-certified
+    action execution) so sum(stage_risks) <= alpha_total.
 
-    2. Gate-Localized Conformal Prediction (GLCP) Regime Guard (arXiv:2607.23165): implement a regime-gate similarity kernel
-    K_gate(g_t, g_s) * gamma^(t-s) selecting locally weighted calibration residuals across abrupt opponent regime switches.
-    Benchmark head-to-head against global ACI and integrate with Corrupted-Feedback OCP active compensation (2605.20515) across
-    0 percent, 10 percent, and 25 percent injected observation corruption, asserting coverage >= 0.80 across all regimes and
-    tighter/better-calibrated regime-switch recovery than unlocalized ACI.
+    3. Randomized and Bootstrapped Conformal Risk Control (arXiv:2509.21404) variance-reduced safety actuator alongside GLCP
+    (2607.23165) and Corrupted-Feedback OCP (2605.20515), comparing threshold variance and empirical risk against unrandomized
+    deterministic thresholds on synthetic non-stationary regimes.
 
-    3. Hard Safe-Exploitation Envelope & Matrix CFR+ Parity: preserve StratFormer safe-exploitation blending (2604.25796)
-    hard-clamped by CPC (2603.02196) likelihood-ratio bounds and Safe-Subgame (2611.25981) post-hoc safety certificates, plus
-    Vectorized Matrix CFR+ (2605.14277) matching scalar CFR+ within <=1e-12 L-inf difference.
+    4. Full 9-generation Conformal Elo archive continuity (v1_exp9258 through v9_exp9538) with theta_sha256, median_tick_ms,
+    max_tick_ms, and strict <5.0 ms/tick GC-guarded CPU timing (suspending cyclic GC only during timed tick windows and restoring
+    prior gc.isenabled() state cleanly).
 
-    4. Standalone JSON Bot Bundle Parity & Latency: export a deterministic zero-LLM standalone JSON bot bundle for v8_exp9524,
-    verify exact round-trip decision parity, and measure max_tick_ms < 5.0 ms (GC-guarded time.thread_time_ns()).
-
-    5. Eight-Generation Archive Continuity Audit (v1_exp9258 through v8_exp9524): preserve Bradley-Terry + Conformal Elo (2606.13221)
-    and conformity-shift auditing (2609.04445), plus honest arena_sim wheel detection (branch (a) live sim only if authenticated
-    arena_sim wheel is installed; otherwise branch (b) offline qualification with arena_sim_installed=false, heldout_matches_played=0,
-    verdict_class=null, zero fabricated matches).
+    5. Honest wheel-detection boundary: check for the authenticated local arena-sim wheel (sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c).
+    If absent, run deterministic offline verification across synthetic regimes and emit arena_sim_installed=false, heldout_matches_played=0,
+    scientific_effect_measured=false, victris_v9_ready_score=1, verdict_class="null", honest_verdict="complete_null_victris_v9_imperfect_recall_rm_qualified_no_arena_sim"
+    (ZERO fabricated live matches). If installed, run live held-out tournament with one-shot evaluation guard.
 
 
-    MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Zero LLM invocations, generated_tokens=0.
+    Implement:
+
+    - Spec update (REQ-VICTRIS-9538-V9, SCENARIO-VICTRIS-9538-V9)
+
+    - python/carnot/victris/imperfect_recall_rm.py
+
+    - scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py
+
+    - tests/python/test_victris_imperfect_recall_rm_9538.py (100 percent owned statement coverage, zero exclusions, both live-stub
+    and offline branches, GC-state preservation, CompCRC budget-sum invariant, IR-RM vs PGD control, Randomized/Bootstrapped
+    CRC variance control, and private CLI cold replay)
+
+
+    Deliver results/experiment_9538_v808_victris_imperfect_recall_rm.json.
+
+
+    MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load any LLM; current_llm_invocations=0, generated_tokens=0.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print(..., flush=True)`) at every phase boundary, before and after every benchmark/test/subprocess
-    call, and every 50 ticks/rounds inside long loops so no silence gap ever exceeds 600s.
+    1. Emit a flushed progress line (`print(..., flush=True)`) at each phase boundary, before and after every benchmark sweep,
+    test run, coverage check, lint check, or subprocess, and inside loops so no silence gap ever exceeds 600 seconds.
 
     2. Write any new or edited file exceeding 200 lines in multiple tool calls of at most 200 lines each, emitting a short
-    progress message between file chunks.
+    progress message between chunks.
 
-    3. Update openspec/capabilities/research-reporting/spec.md first with REQ-VICTRIS-9524-V807 and SCENARIO-VICTRIS-9524-V807
-    requirements (spec-first workflow).
+    3. Update the Victris OpenSpec file first with REQ-VICTRIS-9538-V9 and SCENARIO-VICTRIS-9538-V9 (spec-first workflow).
 
-    4. Implement python/carnot/victris/depth_limited_counter.py with clean typed interfaces, GC-guarded per-tick time.thread_time_ns()
-    measurement windows, deterministic seeding, and private-root CLI support (--from-work, --output, --cold-replay).
+    4. Implement python/carnot/victris/imperfect_recall_rm.py (reusing v8_exp9524 components cleanly; keeping per-tick latency
+    strictly <5.0 ms with GC-pause bracketing) and scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py.
 
-    5. Implement scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py and comprehensive unit/CLI tests
-    in tests/python/test_victris_depth_limited_counter_9524.py tracing every test to REQ-VICTRIS-9524-V807 / SCENARIO-VICTRIS-9524-V807,
-    achieving 100 percent statement coverage on python/carnot/victris/depth_limited_counter.py and scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py
-    with zero exclusions.
+    5. Write tests/python/test_victris_imperfect_recall_rm_9538.py covering 100 percent of owned statements with zero exclusions,
+    including stubbed live-sim branch, offline no-wheel branch, CompCRC additive risk budget check, IR-RM vs PGD comparison,
+    Randomized/Bootstrapped CRC stability check, 9-generation archive continuity, and private CLI cold replay.
 
-    6. Run the experiment script to produce results/experiment_9524_v807_victris_depth_limited_counter.json, then run pytest
-    (including tests/python/test_victris_consistent_exploitation_9510.py and tests/python/test_victris_depth_limited_counter_9524.py),
-    ruff check/format, mypy strict, scripts/check_spec_coverage.py on touched tests, --cold-replay, scripts/adversarial_verify.py,
-    and scripts/verdict_row_consistency_lint.py --strict on the artifact.
+    6. Run scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py --date {date} to emit results/experiment_9538_v808_victris_imperfect_recall_rm.json,
+    keeping measurement under 3300s.
+
+    7. Run pytest with 100 percent coverage on owned files (serially without trace contamination inside timed ticks via unit
+    tests), ruff check/format, strict mypy, spec_coverage, cold replay, scripts/adversarial_verify.py, and scripts/verdict_row_consistency_lint.py
+    --strict.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    - experiment_id (9524), milestone (2026.11.807), task_id (exp9524-victris-depth-limited-counter), run_date, duration_s,
-    random_seed, reproducibility_checksum, MODEL_SPECS ([]), inference_substrate (cpu_deterministic_simulation), inference_substrate_class
+    - experiment_id (9538), milestone (2026.11.808), task_id (exp9538-victris-imperfect-recall-rm), run_date, duration_s,
+    random_seed, reproducibility_checksum, MODEL_SPECS ([]), inference_substrate (cpu_deterministic_victris_v9), inference_substrate_class
     (no_model_load), generated_tokens (0), verifier_is_oracle (false).
 
-    - honest_verdict: complete_null_victris_v8_depth_limited_counter_qualified_no_arena_sim (when arena_sim absent) or complete_positive_victris_v8_depth_limited_counter_arena_sim
-    (only if authenticated arena_sim wheel runs live matches).
+    - honest_verdict: complete_null_victris_v9_imperfect_recall_rm_qualified_no_arena_sim (when arena_sim absent and all offline
+    checks pass) or complete_positive_victris_v9_imperfect_recall_rm (iff authenticated arena_sim wheel runs real held-out
+    matches meeting acceptance bounds) or complete_disqualified_v808_victris_imperfect_recall_rm.
 
-    - verdict_class: closed enum (null when arena_sim absent; positive only on live authenticated arena_sim win).
+    - verdict_class: null | positive | disqualified | blocked | partial (closed enum; use "null" when arena_sim is absent
+    and offline qualification passes).
 
-    - victris_v8_ready_score: integer 0/1 (1 iff matrix-valued leaf counter-strategy gain, GLCP + corrupted-feedback OCP coverage
-    >= 0.80, CPC/Safe-Subgame envelope, matrix CFR+ <=1e-12 parity, 8-generation Conformal Elo continuity, <5.0ms/tick GC-guarded
-    latency, and 100 percent owned coverage all pass).
+    - victris_v9_ready_score: integer 0/1 (1 iff all offline/live checks, <5.0 ms/tick target, CompCRC budget sum <= alpha,
+    9-gen continuity, and 100 percent owned coverage pass).
 
     - arena_sim_installed (bool), heldout_matches_played (int, 0 if wheel absent), scientific_effect_measured (bool, false
     if wheel absent).
 
-    - per_unit_rows / rows: per-regime comparison rows (regime_id, opponent_type, corruption_rate, matrix_leaf_ev, nash_leaf_ev,
-    counter_strategy_gain, glcp_coverage, global_aci_coverage, corrupted_ocp_coverage, uncompensated_ocp_coverage, safety_certificate_passed,
-    matrix_cfr_max_diff, max_tick_ms, within_5ms_target).
+    - per_unit_rows / rows: per-regime comparison rows (regime_id, opponent_type, recall_aliasing_level, corruption_rate,
+    ir_rm_ev, pgd_baseline_ev, ir_rm_gain, comp_crc_stage_risk_sum, comp_crc_budget_alpha, comp_crc_budget_met, rand_boot_crc_var,
+    det_crc_var, glcp_coverage, max_tick_ms, within_5ms_target).
 
-    - archive_versions: 8-generation continuity list (v1_exp9258 through v8_exp9524) with theta_sha256, median_tick_ms, max_tick_ms,
+    - archive_versions: 9-generation continuity list (v1_exp9258 through v9_exp9538) with theta_sha256, median_tick_ms, max_tick_ms,
     and Conformal Elo intervals.
 
     - standalone_bundle_reference, owned_statement_coverage, required_checks_passed, gate_check_summary.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9524_v807_victris_depth_limited_counter.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-  operator_override: '2026-05-29 operator directive (standing): forward v8_exp9524 advance on top of qualified Exp9510 (victris_v7_ready_score=1,
-    v7_exp9510, sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f); adds Depth-Limited Matrix-Valued
-    Counter-Strategies (2501.10464) and Gate-Localized Conformal Prediction (2607.23165) under <5 ms/tick GC-guarded CPU timing.'
-- id: exp9525-logit-runtime
-  title: 'Exp9525: Qualify frozen Qwen3.8-27B forwards and all three shard budgets'
+  operator_override: '2026-05-29 operator directive (standing): forward v9_exp9538 advance on top of qualified Exp9524 (victris_v8_ready_score=1,
+    v8_exp9524, sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d); adds Imperfect-Recall Regret Matching
+    (arXiv:2602.15252), Compositional Conformal Risk Control (CompCRC, arXiv:2611.11114), Randomized/Bootstrapped CRC (arXiv:2509.21404),
+    and 9-generation Conformal Elo continuity under <5 ms/tick GC-guarded CPU timing.'
+- id: exp9539-logit-runtime
+  title: 'Exp9539: Qualify frozen Qwen3.8-27B forwards and all three shard budgets'
   phase: 2
   track: research
   priority: high
@@ -1504,8 +1483,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 65
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9525_v807_logit_runtime.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9539_v808_logit_runtime.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - hf_id: unsloth/Qwen3.8-27B-GGUF
@@ -1513,15 +1492,22 @@ tasks:
   agent_type: codex
   model: gpt-6.1-sol
   gated_on:
-  - upstream: exp9523-forward-qualification
+  - upstream: exp9537-forward-qualification
     artifact_field: forward_validation_ready_score
     op: ==
     value: 1
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: static_methods_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9525-logit-runtime
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9525-logit-runtime cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9511-logit-runtime
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9511-logit-runtime cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -1729,20 +1715,20 @@ tasks:
     addressed_by: Retain prior failure. Exp9287 uses teacher-forced serial and chunk128 forwards with operation-accurate model_load_no_generation
       receipts.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9511-logit-runtime; V806
-    cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running
-    the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9525-logit-runtime; V807
+    cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Exp9301 skipped in V791 and V792 did not reach Phase 2 due to planner truncation despite
-    Exp9311 passing replay_authority_ready_score=1 (14/14 shards). After Exp9521-Exp9523 qualify matching 14-task parity,
-    isolated V780-V807 roots, five remediated shard defects, and the complete validation union, Exp9525 qualifies frozen unsloth/Qwen3.8-27B-GGUF
+    Exp9311 passing replay_authority_ready_score=1 (14/14 shards). After Exp9535-Exp9537 qualify matching 14-task parity,
+    isolated V780-V807 roots, five remediated shard defects, and the complete validation union, Exp9539 qualifies frozen unsloth/Qwen3.8-27B-GGUF
     teacher-forced forwards on GPU0 and projects all three 100-qid shard budgets. The original human panel remains exposed
     development; no independent generalization is claimed.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
+    research-references.md (V808 planning scan); CLAUDE.md; CODEX.md; ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml;
     openspec/change-proposals/research-roadmap-vNEXT.md; openspec/capabilities/research-reporting/spec.md; scripts/experiment_template.py;
     python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py; python/carnot/reporting/embedding_runtime_9098.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; results/experiment_9098_v776_embedding_runtime.json;
@@ -1750,8 +1736,8 @@ tasks:
 
     TASK:
 
-    Exp9525: Qualify frozen Qwen forwards and all three shard budgets. Deliver results/experiment_9525_v807_logit_runtime.json.
-    Implement scripts/experiments/experiment_9525_v807_logit_runtime.py using existing library seams. MODEL_SPECS: [{{"hf_id":
+    Exp9539: Qualify frozen Qwen forwards and all three shard budgets. Deliver results/experiment_9539_v808_logit_runtime.json.
+    Implement scripts/experiments/experiment_9539_v808_logit_runtime.py using existing library seams. MODEL_SPECS: [{{"hf_id":
     "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation.
     Use frozen Qwen teacher-forced forwards only; generated_tokens=0. model_load_no_generation has a 2-second floor; do not
     add token generation or duration padding.
@@ -1763,14 +1749,14 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9523 forward_validation_ready_score==1
-    and Exp9521 static_methods_ready_score==1). Check imports, CPU/memory limits and private free disk (>=2 GiB). Resolve
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9537 forward_validation_ready_score==1
+    and Exp9535 static_methods_ready_score==1). Check imports, CPU/memory limits and private free disk (>=2 GiB). Resolve
     cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M; verify GGUF embedded tokenizer via llama.cpp (never
     AutoTokenizer), GPU0 lease, free VRAM and llama_supports_gpu_offload()==True. Pin GGUF and llama.cpp build hashes. Leave
     GPU1 untouched. Any missing resource writes terminal blocked_no_run with gate_check_summary; no download or small-model
     fallback.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9511-V807 and SCENARIO-REPORT-9511-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9511-V808 and SCENARIO-REPORT-9511-V808, extend specs
     first, and write failing controls before code.
 
     4. Bind the frozen Exp9126 tokenization, Question/Answer prefix bytes, caps 256/768, full vocabulary and chunk128 protocol.
@@ -1862,17 +1848,17 @@ tasks:
     Feasibility includes the whole intended workload.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9525_v807_logit_runtime.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9539_v808_logit_runtime.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9526-logits-a
-  title: 'Exp9526: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100)'
+- id: exp9540-logits-a
+  title: 'Exp9540: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100)'
   phase: 2
   track: research
   priority: high
@@ -1880,8 +1866,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 65
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9526_v807_logits_a.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9540_v808_logits_a.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - hf_id: unsloth/Qwen3.8-27B-GGUF
@@ -1889,19 +1875,26 @@ tasks:
   agent_type: codex
   model: gpt-6.1-sol
   gated_on:
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: source_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: logit_runtime_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: shard_feasible_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9526-logits-a
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9526-logits-a cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9512-logits-a
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9512-logits-a cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -2095,19 +2088,19 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9288 uses measured shard budgets from Exp9287 with per-qid checkpointing.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9512-logits-a; V806 cascade-blocked
-    solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running the 4 Victris
-    shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9526-logits-a; V807 cascade-blocked
+    solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts all three legacy
+    Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Shard A skipped in V789 after Exp9271 failed on five mechanical shard defects. After
-    Exp9521-Exp9525 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9526
+    Exp9535-Exp9539 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9540
     collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 0:100 (100 qids, 300 answers).
     The human panel remains exposed development; no independent generalization is claimed.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py;
@@ -2115,7 +2108,7 @@ tasks:
 
     TASK:
 
-    Exp9526: Collect complete frozen Qwen logit shard A. Deliver results/experiment_9526_v807_logits_a.json. Implement scripts/experiments/experiment_9526_v807_logits_a.py
+    Exp9540: Collect complete frozen Qwen logit shard A. Deliver results/experiment_9540_v808_logits_a.json. Implement scripts/experiments/experiment_9540_v808_logits_a.py
     using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested
     inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
 
@@ -2126,30 +2119,30 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9521 source_ready_score==1, Exp9525 logit_runtime_ready_score==1
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9535 source_ready_score==1, Exp9539 logit_runtime_ready_score==1
     and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0
     lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources
     write terminal blocked_no_run with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9512-V807 and SCENARIO-REPORT-9512-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9512-V808 and SCENARIO-REPORT-9512-V808, extend specs
     first, and write failing controls before code.
 
-    4. Authenticate shard A from Exp9521: lexical qid indices 0:100, 100 qids and all three siblings (300 answers). Preserve
+    4. Authenticate shard A from Exp9535: lexical qid indices 0:100, 100 qids and all three siblings (300 answers). Preserve
     original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator
     tags and annotation metadata as model features.
 
     5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix
     bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Retain
     designated raw full-vocabulary vectors for the global first 20 lexical qids, all siblings, first 8 answer positions. Keep
-    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9526_v807_logits_a/.
+    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9540_v808_logits_a/.
 
     6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished
     units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve
     cross-chunk adjacent pairs and reset context between answers.
 
     7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty
-    forwards, exact model custody and all required fields for logits_a_ready_score=1. Share one collector module across Exp9526,
-    Exp9527 and Exp9528.
+    forwards, exact model custody and all required fields for logits_a_ready_score=1. Share one collector module across Exp9540,
+    Exp9541 and Exp9542.
 
     8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format,
     strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
@@ -2230,17 +2223,17 @@ tasks:
     evidence.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9526_v807_logits_a.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9540_v808_logits_a.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9527-logits-b
-  title: 'Exp9527: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200)'
+- id: exp9541-logits-b
+  title: 'Exp9541: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200)'
   phase: 2
   track: research
   priority: high
@@ -2248,8 +2241,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 65
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9527_v807_logits_b.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9541_v808_logits_b.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - hf_id: unsloth/Qwen3.8-27B-GGUF
@@ -2257,19 +2250,26 @@ tasks:
   agent_type: codex
   model: gpt-6.1-sol
   gated_on:
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: source_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: logit_runtime_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: shard_feasible_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9527-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9527-logits-b cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9513-logits-b
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9513-logits-b cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -2463,19 +2463,19 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9289 uses measured shard budgets from Exp9287 with per-qid checkpointing.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9513-logits-b; V806 cascade-blocked
-    solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running the 4 Victris
-    shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9527-logits-b; V807 cascade-blocked
+    solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts all three legacy
+    Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Shard B skipped in V789 after Exp9271 failed on five mechanical shard defects. After
-    Exp9521-Exp9525 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9527
+    Exp9535-Exp9539 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9541
     collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 100:200 (100 qids, 300 answers).
     The human panel remains exposed development; no independent generalization is claimed.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py;
@@ -2483,7 +2483,7 @@ tasks:
 
     TASK:
 
-    Exp9527: Collect complete frozen Qwen logit shard B. Deliver results/experiment_9527_v807_logits_b.json. Implement scripts/experiments/experiment_9527_v807_logits_b.py
+    Exp9541: Collect complete frozen Qwen logit shard B. Deliver results/experiment_9541_v808_logits_b.json. Implement scripts/experiments/experiment_9541_v808_logits_b.py
     using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested
     inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
 
@@ -2494,21 +2494,21 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9521 source_ready_score==1, Exp9525 logit_runtime_ready_score==1
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9535 source_ready_score==1, Exp9539 logit_runtime_ready_score==1
     and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0
     lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources
     write terminal blocked_no_run with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9513-V807 and SCENARIO-REPORT-9513-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9513-V808 and SCENARIO-REPORT-9513-V808, extend specs
     first, and write failing controls before code.
 
-    4. Authenticate shard B from Exp9521: lexical qid indices 100:200, 100 qids and all three siblings (300 answers). Preserve
+    4. Authenticate shard B from Exp9535: lexical qid indices 100:200, 100 qids and all three siblings (300 answers). Preserve
     original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator
     tags and annotation metadata as model features.
 
     5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix
     bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Keep
-    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9527_v807_logits_b/.
+    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9541_v808_logits_b/.
 
     6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished
     units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve
@@ -2516,7 +2516,7 @@ tasks:
 
     7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty
     forwards, exact model custody and all required fields for logits_b_ready_score=1. Reuse the shared collector module from
-    Exp9526.
+    Exp9540.
 
     8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format,
     strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
@@ -2597,17 +2597,17 @@ tasks:
     evidence.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9527_v807_logits_b.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9541_v808_logits_b.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9528-logits-c
-  title: 'Exp9528: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300)'
+- id: exp9542-logits-c
+  title: 'Exp9542: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300)'
   phase: 2
   track: research
   priority: high
@@ -2615,8 +2615,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 65
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9528_v807_logits_c.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9542_v808_logits_c.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - hf_id: unsloth/Qwen3.8-27B-GGUF
@@ -2624,19 +2624,26 @@ tasks:
   agent_type: codex
   model: gpt-6.1-sol
   gated_on:
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: source_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: logit_runtime_ready_score
     op: ==
     value: 1
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: shard_feasible_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9528-logits-c
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9528-logits-c cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9514-logits-c
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9514-logits-c cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -2830,19 +2837,19 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9290 uses measured shard budgets from Exp9287 with per-qid checkpointing.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9514-logits-c; V806 cascade-blocked
-    solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running the 4 Victris
-    shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9528-logits-c; V807 cascade-blocked
+    solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts all three legacy
+    Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Shard C skipped in V789 after Exp9271 failed on five mechanical shard defects. After
-    Exp9521-Exp9525 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9528
+    Exp9535-Exp9539 pass contract parity, five-defect shard remediation, full validation, and runtime qualification, Exp9542
     collects frozen unsloth/Qwen3.8-27B-GGUF teacher-forced logits for lexical qid indices 200:300 (100 qids, 300 answers).
     The human panel remains exposed development; no independent generalization is claimed.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; python/carnot/reporting/embedding_runtime_9098.py;
@@ -2850,7 +2857,7 @@ tasks:
 
     TASK:
 
-    Exp9528: Collect complete frozen Qwen logit shard C. Deliver results/experiment_9528_v807_logits_c.json. Implement scripts/experiments/experiment_9528_v807_logits_c.py
+    Exp9542: Collect complete frozen Qwen logit shard C. Deliver results/experiment_9542_v808_logits_c.json. Implement scripts/experiments/experiment_9542_v808_logits_c.py
     using existing library seams. MODEL_SPECS: [{{"hf_id": "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested
     inference_substrate_class: model_load_no_generation. Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
 
@@ -2861,21 +2868,21 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9521 source_ready_score==1, Exp9525 logit_runtime_ready_score==1
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9535 source_ready_score==1, Exp9539 logit_runtime_ready_score==1
     and shard_feasible_score==1). Resolve cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0
     lease, free VRAM, embedded tokenizer and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources
     write terminal blocked_no_run with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9514-V807 and SCENARIO-REPORT-9514-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9514-V808 and SCENARIO-REPORT-9514-V808, extend specs
     first, and write failing controls before code.
 
-    4. Authenticate shard C from Exp9521: lexical qid indices 200:300, 100 qids and all three siblings (300 answers). Preserve
+    4. Authenticate shard C from Exp9535: lexical qid indices 200:300, 100 qids and all three siblings (300 answers). Preserve
     original TRAIN/CAL/TEST roles and source identities. Pass question and answer text only; forbid labels, references, generator
     tags and annotation metadata as model features.
 
     5. Run the frozen Exp9126 forward/statistic protocol: question cap 256, answer cap 768, literal Question/Answer prefix
     bytes, no BOS or chat template, chunk128 streaming, and float64 sufficient statistics (L_i, NLL_i, H_i, M_i, D_i). Keep
-    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9528_v807_logits_c/.
+    per-token IDs, offsets, selected logits, logsumexp, entropy and hashes in hashed sidecars under results/raw/experiment_9542_v808_logits_c/.
 
     6. Checkpoint after each qid and print progress inside every answer/chunk loop. Resume only matching hashes and unfinished
     units. Keep failed and empty answers in their intended slots with reasons; never replace or skip difficult answers. Preserve
@@ -2883,7 +2890,7 @@ tasks:
 
     7. Independently verify shard completeness and recompute sampled statistics. Require all 300 intended records, valid nonempty
     forwards, exact model custody and all required fields for logits_c_ready_score=1. Reuse the shared collector module from
-    Exp9526.
+    Exp9540.
 
     8. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format,
     strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
@@ -2964,17 +2971,17 @@ tasks:
     evidence.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9528_v807_logits_c.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9542_v808_logits_c.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9529-logit-admission
-  title: 'Exp9529: Admit the exact 900-answer full cohort and retain separate static/online fit views'
+- id: exp9543-logit-admission
+  title: 'Exp9543: Admit the exact 900-answer full cohort and retain separate static/online fit views'
   phase: 2
   track: research
   priority: high
@@ -2982,26 +2989,33 @@ tasks:
   max_turns: 30
   estimated_wall_time_min: 45
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9529_v807_logit_admission.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9543_v808_logit_admission.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   agent_type: codex
   model: gpt-6.1-sol
   gated_on:
-  - upstream: exp9526-logits-a
+  - upstream: exp9540-logits-a
     artifact_field: logits_a_ready_score
     op: ==
     value: 1
-  - upstream: exp9527-logits-b
+  - upstream: exp9541-logits-b
     artifact_field: logits_b_ready_score
     op: ==
     value: 1
-  - upstream: exp9528-logits-c
+  - upstream: exp9542-logits-c
     artifact_field: logits_c_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9529-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9529-logit-admission cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9515-logit-admission
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9515-logit-admission cascade-skipped after exp9507-contract disqualified solely on 2 Victris
@@ -3191,18 +3205,18 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9291 cold-recomputes raw-vector statistics and verifies exact model custody hashes.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9515-logit-admission;
-    V806 cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves
-    by running the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9529-logit-admission;
+    V807 cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Logit admission skipped in V789 after Exp9271 failed on five mechanical shard defects.
-    After Exp9526-Exp9528 collect all three 100-qid shards, Exp9529 joins the exact 900-answer / 300-qid human cohort, verifies
+    After Exp9540-Exp9542 collect all three 100-qid shards, Exp9543 joins the exact 900-answer / 300-qid human cohort, verifies
     raw-vector recomputation, and emits separate static and online feature views without model calls.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/online_methods_9132.py; results/experiment_9126_v778_logit_methods.json;
@@ -3210,8 +3224,8 @@ tasks:
 
     TASK:
 
-    Exp9529: Admit the exact full cohort and retain separate fit views. Deliver results/experiment_9529_v807_logit_admission.json.
-    Implement scripts/experiments/experiment_9529_v807_logit_admission.py using existing library seams. MODEL_SPECS: []. Requested
+    Exp9543: Admit the exact full cohort and retain separate fit views. Deliver results/experiment_9543_v808_logit_admission.json.
+    Implement scripts/experiments/experiment_9543_v808_logit_admission.py using existing library seams. MODEL_SPECS: []. Requested
     inference_substrate_class: no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
 
     CONCRETE STEPS:
@@ -3221,11 +3235,11 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9526 logits_a_ready_score==1, Exp9527
-    logits_b_ready_score==1, Exp9528 logits_c_ready_score==1). Distinguish missing_file, missing_field and observed zero.
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9540 logits_a_ready_score==1, Exp9541
+    logits_b_ready_score==1, Exp9542 logits_c_ready_score==1). Distinguish missing_file, missing_field and observed zero.
     Missing external inputs produce terminal blocked evidence with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9515-V807 and SCENARIO-REPORT-9515-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9515-V808 and SCENARIO-REPORT-9515-V808, extend specs
     first, and write failing controls before code.
 
     4. Join exactly 900 answers / 300 qids from the three disjoint 100-qid shards. Verify original TRAIN150/CAL50/TEST100
@@ -3319,22 +3333,22 @@ tasks:
     recomputed.
 
 
-    V807 addition (non-interfering metadata): retain per-answer upper-tail token-surprise summaries from the teacher-forced
-    NLL_i sequences alongside CES token-entropy sequences and GURI top-candidate token-identity summaries so Exp9531 and Exp9532
+    V808 addition (non-interfering metadata): retain per-answer upper-tail token-surprise summaries from the teacher-forced
+    NLL_i sequences alongside CES token-entropy sequences and GURI top-candidate token-identity summaries so Exp9545 and Exp9546
     can audit Tail-CRC (arXiv:2611.31065) without modifying frozen Exp9126 or Exp9132 primary features.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9529_v807_logit_admission.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9543_v808_logit_admission.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9530-static-energy
-  title: 'Exp9530: Train the five fixed calibrated binary-energy human decision arms'
+- id: exp9544-static-energy
+  title: 'Exp9544: Train the five fixed calibrated binary-energy human decision arms'
   phase: 3
   track: research
   priority: high
@@ -3342,22 +3356,29 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 60
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9530_v807_static_energy.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9544_v808_static_energy.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp9529-logit-admission
+  - upstream: exp9543-logit-admission
     artifact_field: admission_ready_score
     op: ==
     value: 1
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: static_methods_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9530-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9530-static-energy cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9516-static-energy
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9516-static-energy cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -3543,27 +3564,27 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9292 runs on CPU without LLM calls once admitted features exist.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9516-static-energy; V806
-    cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running
-    the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9530-static-energy; V807
+    cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Static calibrated-decision energy training (CLAUDE.md Energy-Based Calibrated-Decision
-    Training Floor) skipped in V789 after Exp9271 failed on five mechanical shard defects. Once Exp9529 admits the exact 900-answer
-    feature views, Exp9530 fits the five frozen binary Gibbs energy arms from Exp9126 on TRAIN150, calibrates temperature
+    Training Floor) skipped in V789 after Exp9271 failed on five mechanical shard defects. Once Exp9543 admits the exact 900-answer
+    feature views, Exp9544 fits the five frozen binary Gibbs energy arms from Exp9126 on TRAIN150, calibrates temperature
     on CAL50, and seals all TEST100 typed decisions (accept/reject/escalate) before evaluator access.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/logit_methods_runner_9126.py; results/experiment_9126_v778_logit_methods.json
 
     TASK:
 
-    Exp9530: Train the five fixed human energy decision arms. Deliver results/experiment_9530_v807_static_energy.json. Implement
-    scripts/experiments/experiment_9530_v807_static_energy.py using existing library seams. MODEL_SPECS: []. Requested inference_substrate_class:
+    Exp9544: Train the five fixed human energy decision arms. Deliver results/experiment_9544_v808_static_energy.json. Implement
+    scripts/experiments/experiment_9544_v808_static_energy.py using existing library seams. MODEL_SPECS: []. Requested inference_substrate_class:
     no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
 
     CONCRETE STEPS:
@@ -3573,11 +3594,11 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9529 admission_ready_score==1 and Exp9521
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9543 admission_ready_score==1 and Exp9535
     static_methods_ready_score==1). Distinguish missing_file, missing_field and observed zero. Missing external inputs produce
     terminal blocked evidence with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9516-V807 and SCENARIO-REPORT-9516-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9516-V808 and SCENARIO-REPORT-9516-V808, extend specs
     first, and write failing controls before code.
 
     4. Use the frozen seven features and five arms: prevalence, probability+length logistic, raw-energy logistic, combined
@@ -3591,7 +3612,7 @@ tasks:
 
     6. Seal all per-answer TEST probabilities, raw logits and typed decisions before evaluator access. Record actual changed
     donor-label counts rather than assuming every label changed. Emit static_predictions_ready_score=1 from completeness,
-    convergence and provenance only; retain fitted parameters and transforms for Exp9533 service replay.
+    convergence and provenance only; retain fitted parameters and transforms for Exp9547 service replay.
 
     7. Run owned unit and child-process coverage at 100 percent statements with zero exclusions, scoped Ruff check/format,
     strict mypy, spec coverage, and private outside-checkout CLI E2E-018/021 checks.
@@ -3672,18 +3693,19 @@ tasks:
     control.
 
 
-    V807 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
+    V808 execution discipline: emit flushed progress lines at every phase boundary, before/after minute-scale calls, and inside
     loops, and write any file over 200 lines in <=200-line chunks with a progress message between chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9530_v807_static_energy.py
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9544_v808_static_energy.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9531-delayed-learning
-  title: 'Exp9531: Measure continuous small-energy learning with E2E-020 recovery, GLCP (2607.23165), CRC Feasibility Frontier
-    (2606.29054), Corrupted-Feedback OCP (2605.20515), Selective-CRC (2512.12844), CPC, E2-LoRA, and KAN/conformal shadows'
+- id: exp9545-delayed-learning
+  title: 'Exp9545: Measure continuous small-energy learning with E2E-020 recovery, MKAN (2606.17886), CompCRC (2611.11114),
+    Randomized/Bootstrapped CRC (2509.21404), GLCP (2607.23165), CRC Feasibility (2606.29054), Corrupted-Feedback OCP, SCRC,
+    CPC, E2-LoRA, and KAN/conformal shadows'
   phase: 3
   track: research
   priority: high
@@ -3691,22 +3713,29 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 70
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9531_v807_delayed_learning.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9545_v808_delayed_learning.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp9529-logit-admission
+  - upstream: exp9543-logit-admission
     artifact_field: admission_ready_score
     op: ==
     value: 1
-  - upstream: exp9521-contract
+  - upstream: exp9535-contract
     artifact_field: online_methods_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9531-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9531-delayed-learning cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9517-delayed-learning
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9517-delayed-learning cascade-skipped after exp9507-contract disqualified solely on 2 Victris
@@ -3896,21 +3925,21 @@ tasks:
     addressed_by: Retain prior failure. Exp9293 preserves exact TRAIN100 initialization, CAL50 guard and untouched TEST100
       retention.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9517-delayed-learning;
-    V806 cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves
-    by running the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9531-delayed-learning;
+    V807 cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Continuous self-learning (FR-11) skipped in V789 after Exp9271 failed on five mechanical
     shard defects. Both Exp9225 (sha256:73125a9151fc8be16793ccd1daf3e2b369c5ac0929eac5a088cea7863ed8a4af) and Exp9244 (sha256:36890bc36e8a84c4d91b8d8bff2d60698de061938f591dafbf7845c38fe2e693)
-    are qualified. Once Exp9529 admits the exact 900-answer online feature view, Exp9531 executes the unchanged six frozen
+    are qualified. Once Exp9543 admits the exact 900-answer online feature view, Exp9545 executes the unchanged six frozen
     delayed-learning arms from Exp9132 with genuine E2E-020 hard-exit recovery, plus non-interfering Exp9225 selective-deferral,
     Exp9244 CA-OCRC capacity-constrained, arXiv:2610.10829 partial-verification label-cost, and arXiv:2611.23427 stability-versus-plasticity
     shadow streams.
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/online_methods_9132.py; python/carnot/reporting/online_methods_runner_9132.py; python/carnot/memory/human_online_9099.py;
@@ -3919,13 +3948,13 @@ tasks:
 
     TASK:
 
-    Exp9531: Measure continuous small-energy learning with recovery, selective-deferral, CA-OCRC, partial-verification and
-    stability-plasticity shadows. Deliver results/experiment_9531_v807_delayed_learning.json. Implement scripts/experiments/experiment_9531_v807_delayed_learning.py
+    Exp9545: Measure continuous small-energy learning with recovery, selective-deferral, CA-OCRC, partial-verification and
+    stability-plasticity shadows. Deliver results/experiment_9545_v808_delayed_learning.json. Implement scripts/experiments/experiment_9545_v808_delayed_learning.py
     using existing library seams. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load an LLM;
     current_llm_invocations=0, generated_tokens=0.
 
 
-    V807 NON-INTERFERING SHADOW ADDITIONS (never alter frozen Exp9132 primary six-arm updates or CAL50 guard): (1) Gate-Localized
+    V808 NON-INTERFERING SHADOW ADDITIONS (never alter frozen Exp9132 primary six-arm updates or CAL50 guard): (1) Gate-Localized
     Conformal Prediction (GLCP, arXiv:2607.23165) shadow weighting calibration residuals by domain/regime-gate similarity
     and recency across the ten 5-qid delayed streams; (2) CRC Feasibility Frontier (arXiv:2606.29054) shadow logging exact
     minimum-abstention floor when base risk exceeds target alpha alongside Corrupted-Feedback OCP (2605.20515) and Selective-CRC
@@ -3939,12 +3968,12 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9529 admission_ready_score==1 and Exp9521
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9543 admission_ready_score==1 and Exp9535
     online_methods_ready_score==1). Independently authenticate Exp9225 (sha256:73125a9151fc8be16793ccd1daf3e2b369c5ac0929eac5a088cea7863ed8a4af)
     and Exp9244 (sha256:36890bc36e8a84c4d91b8d8bff2d60698de061938f591dafbf7845c38fe2e693) for shadow streams; missing shadow
     authority blocks only its own shadow branch, not the primary six arms.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9517-V807 and SCENARIO-REPORT-9517-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9517-V808 and SCENARIO-REPORT-9517-V808, extend specs
     first, and write failing controls before code.
 
     4. Reuse Exp9132 exactly: original 100-group initialization, ten disjoint five-qid streams from the other 50 TRAIN groups,
@@ -3968,7 +3997,7 @@ tasks:
     recording exact fraction of labels queried vs preserved conformal sets, and (d) descriptive stability-versus-plasticity
     update telemetry (arXiv:2611.23427) logging per-update L2 parameter shift on spline vs bias/temperature blocks paired
     with label-free retained-TEST prediction drift without inspecting TEST labels. Seal all shadow streams separately for
-    Exp9532.
+    Exp9546.
 
     8. Seal complete primary online and retention predictions including raw pre-sigmoid logits before and after every update,
     plus label-free probability-change (>=0.05) and 0.5-crossing memberships. Emit online_predictions_ready_score=1 from valid
@@ -4064,7 +4093,7 @@ tasks:
     - recovery_rows: actual exit codes, state hashes and prediction equality; principle: A simulated exception is not hard-exit
     recovery.
 
-    Also record two strictly non-interfering V807 shadow telemetry streams alongside the existing Exp9225/Exp9244/SCoRE/p-to-e
+    Also record two strictly non-interfering V808 shadow telemetry streams alongside the existing Exp9225/Exp9244/SCoRE/p-to-e
     shadows without altering the six frozen Exp9132 primary arms or the CAL50 promotion guard: (a) a KAN-CL per-knot importance
     regularization shadow (arXiv:2605.12306) anchoring active knots of the 57-column cubic B-spline basis against catastrophic
     forgetting, and (b) a Conformal Selective Acting (CSA, arXiv:2605.20270) Ville-type e-process shadow over a fixed Bonferroni
@@ -4080,13 +4109,13 @@ tasks:
     Exp9132 arms.
 
 
-    Also record three strictly non-interfering V807 shadow diagnostics without altering frozen 57-column cubic B-spline knots
+    Also record three strictly non-interfering V808 shadow diagnostics without altering frozen 57-column cubic B-spline knots
     or Exp9132 primary arms: (i) pin Conformalized-KANs to exact arXiv:2504.15240 coverage intervals over the frozen spline
     head, (j) log a descriptive arXiv:2610.00985 spline-activation evolution spectrum across the ten 5-qid delayed streams,
     and (k) compute a non-interfering MACI multiplicative group-conditional conformal shadow (arXiv:2602.01285, ICLR 2026).
 
 
-    Also record two strictly non-interfering V807 shadow diagnostics without altering frozen 57-column cubic B-spline knots
+    Also record two strictly non-interfering V808 shadow diagnostics without altering frozen 57-column cubic B-spline knots
     or Exp9132 primary arms: (l) an ExAUL adversarial-bandit conformal abstention shadow (arXiv:2506.14067, NeurIPS) applying
     feedback unlocking and Regret-to-SR bounds across the ten 5-qid delayed streams, (m) a descriptive Multilevel-KAN (arXiv:2603.04827)
     spline-to-power-ReLU basis conditioning and analytical knot-refinement diagnostic, (n) a non-interfering OLCP-Hedge localized
@@ -4101,21 +4130,21 @@ tasks:
     online conformal shadow evaluating stability-based regret under stream shift.
 
 
-    ___PROT_V807_ADD___strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
+    ___PROT_V808_ADD___strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
     add (r) a Tail-CRC (arXiv:2611.31065, Nov 2026) single-pass upper-tail token-surprise conformal risk shadow across the
     ten 5-qid delayed streams, and (s) a KAN minimax Sobolev convergence-rate (arXiv:2509.19830, ICLR 2026) and nonlinear
     risk operating-regime (OpenReview 2026) smoothness-vs-threshold diagnostic on the frozen 57-column cubic B-spline head
     without altering knots or update rules.
 
 
-    V807 additions (strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
+    V808 additions (strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
     add (t) a Conformal Policy Control (CPC, arXiv:2603.02196, ICML 2026 Spotlight) reference-policy likelihood-ratio guard
     shadow calibrated on CAL50 over the ten 5-qid delayed streams, and (u) an Energy-Structured Low-Rank Adaptation (E2-LoRA,
     arXiv:2605.27482, ICML 2026) principal-energy subspace concentration and drift diagnostic over the 57-column cubic B-spline
     updates without altering frozen knots or update rules.
 
 
-    V807 additions (strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
+    V808 additions (strictly non-interfering shadows; frozen Exp9132 six primary arms and CAL50 promotion guard stay unchanged):
     add (v) an Online Conformal Prediction with Corrupted Feedback (arXiv:2605.20515, Wang, Zecchin & Simeone 2026) residual-filter
     + active-compensation shadow across the ten 5-qid delayed streams under injected label-delay/noise masks, and (w) a Selective
     Conformal Risk Control (SCRC, arXiv:2512.12844, Xu et al. v2 2026) accepted-subset risk-control shadow paired with the
@@ -4123,14 +4152,23 @@ tasks:
     lines in <=200-line chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9531_v807_delayed_learning.py
+    V808 additions (strictly non-interfering diagnostic shadows; NEVER alter frozen Exp9132 primary arms, CAL50 promotion
+    guard, or the seven primary acceptance bounds): add (x) a Monotonic Kolmogorov-Arnold Network (MKAN, arXiv:2606.17886,
+    Krasnov et al. Jun 2026) exponential B-spline coefficient monotonicity shadow on the frozen 57-column basis comparing
+    monotone-constrained vs unconstrained delayed updates, (y) a Compositional Conformal Risk Control (CompCRC, arXiv:2611.11114,
+    Sun et al. Nov 2026) additive two-stage cascade risk-budget shadow (screening + delayed spline head), and (z) a Randomized
+    and Bootstrapped Conformal Risk Control (arXiv:2509.21404) finite-sample threshold variance shadow alongside GLCP (2607.23165)
+    and CRC Feasibility (2606.29054).
+
+
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9545_v808_delayed_learning.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9532-decision-audit
-  title: 'Exp9532: Audit primary gains, GLCP (2607.23165), Behavioral Calibration (2512.19920/2609.14839), CRC Feasibility
-    (2606.29054), SCRC, Verify-When-Uncertain, Corrupted-Feedback OCP slices, and post-panel EBM leads'
+- id: exp9546-decision-audit
+  title: 'Exp9546: Audit primary gains, MKAN (2606.17886), CompCRC (2611.11114), Randomized CRC (2509.21404), D-CEM premature-agreement,
+    GLCP, Behavioral Calibration, CRC Feasibility, SCRC, Verify-When-Uncertain slices, and post-panel EBD/EBM leads'
   phase: 3
   track: research
   priority: high
@@ -4138,18 +4176,25 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 65
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9532_v807_decision_audit.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9546_v808_decision_audit.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp9529-logit-admission
+  - upstream: exp9543-logit-admission
     artifact_field: admission_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9532-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9532-decision-audit cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9518-decision-audit
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9518-decision-audit cascade-skipped after exp9507-contract disqualified solely on 2 Victris
@@ -4347,13 +4392,13 @@ tasks:
     addressed_by: Retain prior failure. Exp9294 scores frozen whole-answer Qwen3.8-27B forward logits on authenticated human
       responses with matched probability+length and donor controls.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9518-decision-audit;
-    V806 cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves
-    by running the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9532-decision-audit;
+    V807 cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. The decision audit skipped in V789 after Exp9271 failed on five mechanical shard defects.
-    Once Exp9529 admits the exact 900-answer feature views, Exp9532 independently audits Exp9530 static predictions, Exp9531
+    Once Exp9543 admits the exact 900-answer feature views, Exp9546 independently audits Exp9544 static predictions, Exp9545
     primary and shadow online predictions, exact Brier moments, secondary CES ranking, qualified Exp9211 target-identifiability
     and label-ambiguity envelopes, qualified Exp9225 selective-deferral IPW risk and B-spline support-density calibration
     slices, qualified Exp9244 cluster-valid conformal accepted-risk bounds, CA-OCRC IPW risk, and Mycelium provenance slices,
@@ -4363,7 +4408,7 @@ tasks:
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/logit_methods_9126.py; python/carnot/reporting/online_methods_9132.py; python/carnot/reporting/human_contrast_9141.py;
@@ -4372,13 +4417,13 @@ tasks:
 
     TASK:
 
-    Exp9532: Audit primary gains, entropy, ambiguity, deferral, spline support, conformal risk, CA-OCRC, partial verification
-    and rare-error bounds. Deliver results/experiment_9532_v807_decision_audit.json. Implement scripts/experiments/experiment_9532_v807_decision_audit.py
+    Exp9546: Audit primary gains, entropy, ambiguity, deferral, spline support, conformal risk, CA-OCRC, partial verification
+    and rare-error bounds. Deliver results/experiment_9546_v808_decision_audit.json. Implement scripts/experiments/experiment_9546_v808_decision_audit.py
     using existing library seams. MODEL_SPECS: []. Requested inference_substrate_class: no_model_load. Do not load an LLM;
     current_llm_invocations=0, generated_tokens=0.
 
 
-    V807 NON-INTERFERING DIAGNOSTIC SLICES AND POST-PANEL LEADS (never alter primary two-bound or seven-bound gates): (1)
+    V808 NON-INTERFERING DIAGNOSTIC SLICES AND POST-PANEL LEADS (never alter primary two-bound or seven-bound gates): (1)
     GLCP (arXiv:2607.23165) localized regime-calibration diagnostic slice; (2) Behavioral Calibration proper-scoring abstention
     curve and threshold-compliance audit (arXiv:2512.19920 / arXiv:2609.14839); (3) CRC Feasibility & Impossibility phase
     diagram (arXiv:2606.29054: empirical Bernstein vs. e-CRC tail bounds and minimum-abstention floor); (4) Deferred post-panel
@@ -4393,12 +4438,12 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9529 admission_ready_score==1). Check
-    Exp9530 static_predictions_ready_score and Exp9531 online_predictions_ready_score independently; audit either complete
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9543 admission_ready_score==1). Check
+    Exp9544 static_predictions_ready_score and Exp9545 online_predictions_ready_score independently; audit either complete
     branch even if the other is absent or blocked. Independently authenticate Exp9211, Exp9225 and Exp9244 authorities; missing
     secondary authority blocks only its own secondary branch.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9518-V807 and SCENARIO-REPORT-9518-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9518-V808 and SCENARIO-REPORT-9518-V808, extend specs
     first, and write failing controls before code.
 
     4. Recompute the original two static Brier bounds using 10000 paired TEST-qid bootstrap draws, seed 777121, tail 0.05/2,
@@ -4543,20 +4588,20 @@ tasks:
     stability_plasticity_ratio, rare_error_info_floor_nats; principle: Descriptive tracking and thermodynamic bounds never
     override primary learning bounds.
 
-    Include descriptive V807 audit slices (strictly non-gating; never modifying frozen Exp9126/Exp9132 primary bounds) for:
+    Include descriptive V808 audit slices (strictly non-gating; never modifying frozen Exp9126/Exp9132 primary bounds) for:
     KAN-CL per-knot stability-plasticity (arXiv:2605.12306), CSA Ville e-process anytime-valid risk (arXiv:2605.20270), configuration-shift
     coverage sensitivity (arXiv:2608.01460), Density Ridge calibration-scarcity sensitivity beside CAL50 (arXiv:2606.10198),
     CAP per-instance conformal abstention utility curve across accept/reject/escalate thresholds (arXiv:2502.06884), dense-versus-sparse
     spline knot calibration audit (arXiv:2503.01195, arXiv:2511.08570), and documented post-panel Energy-Based Reasoners (arXiv:2611.08977)
-    and thermodynamic free-energy / spectral-form-factor (arXiv:2606.19404) reference notes, plus descriptive V807 slices
+    and thermodynamic free-energy / spectral-form-factor (arXiv:2606.19404) reference notes, plus descriptive V808 slices
     for KAC RBF-vs-B-spline continual head stability (arXiv:2503.21076) and limited-feedback online conformal selection (arXiv:2605.14953,
     arXiv:2608.07139), and documented post-panel reference notes for Distributional EBM structured verification (arXiv:2605.18871),
     Energy-guided Recursive Models (arXiv:2607.10128), CRV computational-graph CoT verification (arXiv:2510.09312), hidden-state
     self-verification probes (arXiv:2504.05419), Specification-Guided Generation (arXiv:2610.41511), MathConstraint (arXiv:2605.08498),
-    plus descriptive V807 slices for interleaved tau-delayed ACI and Delay-to-Memory Ratio r = tau / L (arXiv:2609.07251)
+    plus descriptive V808 slices for interleaved tau-delayed ACI and Delay-to-Memory Ratio r = tau / L (arXiv:2609.07251)
     and Conformalized-KAN / SVGP-KAN uncertainty intervals, and documented post-panel reference notes for Diffusion-LM Finite-Automata
     Constrained Decoding (arXiv:2607.07026, NeurIPS 2026), Thinking Before Constraining In-Writing (arXiv:2601.07525), Thermodynamic
-    Signatures of Reasoning (arXiv:2606.13455), and DiffuTruth (arXiv:2602.11287), plus V807 non-interfering descriptive slices
+    Signatures of Reasoning (arXiv:2606.13455), and DiffuTruth (arXiv:2602.11287), plus V808 non-interfering descriptive slices
     for GURI gray-box token-identity hallucination detection (arXiv:2610.19996) over designated raw-vector candidate tokens,
     Geometry-Calibrated Conformal Abstention (arXiv:2604.27914), Staggered Integral multi-step online conformal horizon coverage
     (Oct 2026), and LACE loss-adaptive capacity triggers (Mar 2026), plus documented post-panel reference notes for External
@@ -4564,7 +4609,7 @@ tasks:
     Specification-Guided Generation (arXiv:2611.00843), and HardNet++/CAffNet/LNS+ConsFormer neural CSP layers.
 
 
-    Also emit non-interfering V807 descriptive audit slices for MACI multiplicative group-conditional conformal calibration
+    Also emit non-interfering V808 descriptive audit slices for MACI multiplicative group-conditional conformal calibration
     (arXiv:2602.01285, ICLR 2026), exact Conformalized-KAN intervals (arXiv:2504.15240), and KAN spline-activation evolution
     (arXiv:2610.00985), plus documented post-panel reference notes for Enoki claim/span verification (arXiv:2609.00581), EMFuse
     energy-additive policy fusion (ICLR 2026), FlowScore directed acyclic reasoning-graph auditing (ICML 2026), The Reasoning
@@ -4572,13 +4617,13 @@ tasks:
     Code Generation (arXiv:2504.09246).
 
 
-    Also emit non-interfering V807 descriptive audit slices (never altering frozen Exp9126/Exp9132 primary bounds) for ExAUL
+    Also emit non-interfering V808 descriptive audit slices (never altering frozen Exp9126/Exp9132 primary bounds) for ExAUL
     adversarial-bandit conformal abstention (arXiv:2506.14067, NeurIPS), TAPS answering-ability versus distinguishing-ability
     risk decomposition (arXiv:2610.16318), Judge-Retrieve-or-Abstain finite-sample Clopper-Pearson FDR versus escalation routing
     (arXiv:2608.17994, COLM 2026), and Multilevel-KAN spline-vs-power-ReLU conditioning (arXiv:2603.04827), plus documented
     post-panel reference notes for EBFT feature-matching energy fine-tuning (arXiv:2603.12248), LaSEr-Edit EBM span-level
     error localization (arXiv:2407.00740), and HalluScoring 2026 unseen-LLM verification (arXiv:2609.38355). Also add strictly
-    non-interfering V807 descriptive slices for OLCP-Hedge localized online conformal coverage (arXiv:2605.05497), HG-CRC
+    non-interfering V808 descriptive slices for OLCP-Hedge localized online conformal coverage (arXiv:2605.05497), HG-CRC
     Bonferroni leaf-first hierarchical group-conditional risk control (arXiv:2607.24562), Prompt-Adaptive Conformal Factuality
     conditional coverage (arXiv:2604.13991), and UCCI isotonic calibration cost-optimal cascade routing (arXiv:2605.18796),
     plus deferred post-panel reference notes for Energy-Conserved Neural Pipelines (arXiv:2606.11341), Premise Verification
@@ -4594,7 +4639,7 @@ tasks:
     (OpenReview 2026).
 
 
-    ___PROT_V807_ADD___strictly descriptive slices and deferred reference notes; frozen Exp9126 features and primary bounds
+    ___PROT_V808_ADD___strictly descriptive slices and deferred reference notes; frozen Exp9126 features and primary bounds
     stay unchanged): add descriptive audit slices for Tail-CRC (arXiv:2611.31065, Nov 2026) single-pass upper-tail surprise
     risk control, CompCRC (Sun et al., Nov 2026) additive multi-stage cascade risk-budget decomposition, KAN Sobolev convergence
     and nonlinear risk regimes (arXiv:2509.19830, ICLR 2026; OpenReview 2026), Differentiable Coherent Factuality retention-vs-risk
@@ -4604,7 +4649,7 @@ tasks:
     and EBT Reading Difficulty (Dotlacil & Takmaz, EMNLP 2026, citing 2507.02092).
 
 
-    V807 additions (strictly descriptive slices and deferred reference notes; frozen Exp9126 features and primary bounds stay
+    V808 additions (strictly descriptive slices and deferred reference notes; frozen Exp9126 features and primary bounds stay
     unchanged): add descriptive audit slices for Conformal Policy Control (arXiv:2603.02196, ICML 2026 Spotlight) reference-policy
     likelihood-ratio risk control, E2-LoRA (arXiv:2605.27482, ICML 2026) principal-energy drift concentration, and Hybrid
     Verified Decoding (arXiv:2606.01019) payoff-guided verification-allocation cost curves, plus exact arXiv:2609.23742 constrained-decoding
@@ -4613,7 +4658,7 @@ tasks:
     and GraphKAN (OpenReview 2026).
 
 
-    V807 additions (strictly non-interfering descriptive audit slices; frozen primary Exp9126/Exp9132 acceptance bounds stay
+    V808 additions (strictly non-interfering descriptive audit slices; frozen primary Exp9126/Exp9132 acceptance bounds stay
     unchanged): add descriptive slices for (1) Selective Conformal Risk Control (arXiv:2512.12844) accepted-subset coverage
     and risk bounds on TEST100, (2) Verify when Uncertain (arXiv:2502.15845, Xue et al. 2026) two-stage uncertainty-triggered
     escalation accuracy-vs-verification-fraction curve alongside Hybrid Verified Decoding (2606.01019), and (3) Corrupted-Feedback
@@ -4623,14 +4668,23 @@ tasks:
     chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9532_v807_decision_audit.py
+    V808 additions (strictly descriptive / non-interfering slices; never alter primary static or online acceptance bounds):
+    compute (1) MKAN (arXiv:2606.17886) energy-to-error monotonicity violation rate on TEST100, (2) CompCRC (arXiv:2611.11114)
+    additive multi-stage cascade risk decomposition, (3) Randomized and Bootstrapped CRC (arXiv:2509.21404) threshold-variance
+    reduction summary, and (4) OpenReview 2026 Diagnostic Consensus Energy Minimization (D-CEM / CEM) premature-agreement
+    harm diagnostic on sibling clusters; record deferred post-panel reference notes for Energy-Based Decoding (EBD, arXiv:2605.28020),
+    Constrained Decoding: Harmful or Beneficial? (arXiv:2610.35328), NeurIPS 2026 Verify-Agents persistent constraint compliance,
+    and ICLR 2026 Verifying CoT via Computational Graph (preserving generated_tokens=0 on the current human panel).
+
+
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9546_v808_decision_audit.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9533-complete-cost
-  title: 'Exp9533: Measure complete raw-text and durable adaptation service costs and operation-matched hardware limits (with
-    KARC 2606.19984, bbhamux, dwave_vmc, and KANELÉ leads)'
+- id: exp9547-complete-cost
+  title: 'Exp9547: Measure complete raw-text and durable adaptation service costs and operation-matched hardware limits (with
+    CompCRC 2611.11114, PT-SNN CSP 2607.08897, CIM-EBM 2606.09117, burn-efficient-kan, and KARC leads)'
   phase: 4
   track: hardware
   priority: high
@@ -4638,8 +4692,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 70
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9533_v807_complete_cost.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9547_v808_complete_cost.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - hf_id: unsloth/Qwen3.8-27B-GGUF
@@ -4647,11 +4701,18 @@ tasks:
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp9525-logit-runtime
+  - upstream: exp9539-logit-runtime
     artifact_field: logit_runtime_ready_score
     op: ==
     value: 1
   prior_failures:
+  - experiment_id: exp9533-complete-cost
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9533-complete-cost cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
   - experiment_id: exp9519-complete-cost
     verdict: blocked_upstream_retired
     addressed_by: In V806, exp9519-complete-cost cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
@@ -4840,23 +4901,23 @@ tasks:
     addressed_by: Retain prior failure. Exp9295 maps measured component fractions against CPU, GPU and future KAN/Ising/thermodynamic/FPGA/TSU
       kernels.
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9519-complete-cost; V806
-    cascade-blocked solely on Exp9507''s 2-shard Victris parallel-coverage contention defect, which Exp9521 resolves by running
-    the 4 Victris shards serially without coverage tracing.'
+  operator_override: '2026-05-29 operator directive (standing): versioned lineage continuation vs exp9533-complete-cost; V807
+    cascade-blocked solely on Exp9521''s single-shard Victris bundling failure in direct_consumers_v790; Exp9535 extracts
+    all three legacy Victris files into serial_no_trace to clear all 29 shards.'
   prompt: 'CONTEXT:
 
     Work in {project_root} on {date}. Complete-service cost measurement skipped in V789 after Exp9271 failed on five mechanical
-    shard defects. After Exp9525 qualifies frozen unsloth/Qwen3.8-27B-GGUF forwards on GPU0, Exp9533 times every eligible
+    shard defects. After Exp9539 qualifies frozen unsloth/Qwen3.8-27B-GGUF forwards on GPU0, Exp9547 times every eligible
     raw-text verification and durable continuous-learning service end-to-end and maps measured nonoverlapping component fractions
     to actual supported hardware operations (preserving KV260 k_max<=5, PolarFire CPU, GateMate JTAG blocker, and V789/V793
     literature leads: 2611.20248 Logarithmic Thermodynamic Cost, 2611.08072 Coupled Ising Curvature, NoahBSchwartz/Optimal_KAN_Abstractions,
     d2k-daniel/KAN_Analysis, zachbe/digial-ising, 2512.12850 KANELÉ LUT-KAN FPGA, 2607.00170 Scaling Up Thermodynamic AI,
     2610.03972 Ising Machines Review, 2609.15439 Online Local Thermodynamic Learning, 2611.17309 CRAM, Extropic Z1/XTR-0/CHIPS
-    LOI, and ___PROT_V807_HW_LEADS___ 2602.23455 BiKA multiply-free comparator+accumulator FPGA KAN, 2604.03345 KAN RM/BOPs/NABS
+    LOI, and ___PROT_V808_HW_LEADS___ 2602.23455 BiKA multiply-free comparator+accumulator FPGA KAN, 2604.03345 KAN RM/BOPs/NABS
     complexity, multi-FPGA million-p-bit boundary exchange, Snowball dual-mode MCMC FPGA Ising, VlaDexa/burn-efficient-kan,
     tchaumeny/RustIsing, GreatDrake/jem-jax, higher-order multi-state FPGA Ising multiplexers with parallel tempering, multi-FPGA
     million-p-bit networks, cryptopatrick/jax-rs, and jeertmans/extending-jax — ICCAD FPGA-ASIC Ising orchestration co-design,
-    KANELÉ FPGA ''26 LUT-KAN (arXiv:2512.12850), remigenet/TKAN JAX backend, and Extropic Z1 Stick/Card specs — plus ___PROT_V807_HW_LEADS___
+    KANELÉ FPGA ''26 LUT-KAN (arXiv:2512.12850), remigenet/TKAN JAX backend, and Extropic Z1 Stick/Card specs — plus ___PROT_V808_HW_LEADS___
     Anechoic Onsager-corrected sub-0.1 ms Alveo V80 FPGA dense Max-Cut (arXiv:2610.13368), Scaling Up Thermodynamic AI Models
     (arXiv:2607.00170), Probabilistic Algorithms for Ising Machines (arXiv:2610.03972, Nature Reviews EE), speed1313/jaxkan,
     and Extropic $75M CHIPS R&D LOI CMOS TSU fabrication — plus V799 hardware leads: Programmable Probabilistic Computer with
@@ -4866,7 +4927,7 @@ tasks:
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-vNEXT.md; CLAUDE.md; CODEX.md;
     ops/north-star.md; ops/e2e-test-plan.md; ops/exclusion_manifest.yaml; openspec/capabilities/research-reporting/spec.md;
     scripts/experiment_template.py; python/carnot/reporting/primary_publication.py; python/carnot/reporting/current_work_receipt.py;
     python/carnot/reporting/complete_cost_9150.py; python/carnot/reporting/online_methods_9132.py; research-hardware-wishlist.md;
@@ -4874,13 +4935,13 @@ tasks:
 
     TASK:
 
-    Exp9533: Measure complete service costs and operation-matched hardware limits. Deliver results/experiment_9533_v807_complete_cost.json.
-    Implement scripts/experiments/experiment_9533_v807_complete_cost.py using existing library seams. MODEL_SPECS: [{{"hf_id":
+    Exp9547: Measure complete service costs and operation-matched hardware limits. Deliver results/experiment_9547_v808_complete_cost.json.
+    Implement scripts/experiments/experiment_9547_v808_complete_cost.py using existing library seams. MODEL_SPECS: [{{"hf_id":
     "unsloth/Qwen3.8-27B-GGUF", "quantization": "Q4_K_M"}}]. Requested inference_substrate_class: model_load_no_generation.
     Use frozen Qwen teacher-forced forwards only; generated_tokens=0.
 
 
-    V807 EXTERNAL HARDWARE OPERATION-MAPPING LEADS (honest reference-only boundary; zero local FPGA/TSU/GPU-CFR speedup claims):
+    V808 EXTERNAL HARDWARE OPERATION-MAPPING LEADS (honest reference-only boundary; zero local FPGA/TSU/GPU-CFR speedup claims):
     log Kolmogorov-Arnold Reservoir Computing (KARC, arXiv:2606.19984), KANELÉ FPGA LUT spline evaluation (2512.12850), concurrent
     FPGA KAN Newton-Kaczmarz training (2512.18921), 1M p-bit networked multi-FPGA Ising (2606.25313), Scaling Up Thermodynamic
     AI (2607.00170), Probabilistic Algorithms for Ising Machines (2610.03972), and GitHub JAX EBM/Ising repos bhoov/barebones-hamux
@@ -4894,15 +4955,15 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9525 logit_runtime_ready_score==1). Resolve
+    2. PRECONDITIONS: authenticate exact required paths, hashes and gate fields (Exp9539 logit_runtime_ready_score==1). Resolve
     cached_current_model(gpu_index=0) for unsloth/Qwen3.8-27B-GGUF Q4_K_M, verify GPU0 lease, free VRAM, embedded tokenizer
     and CUDA offload. Pin model and llama.cpp hashes; leave GPU1 untouched. Missing resources write terminal blocked_no_run
     with gate_check_summary.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9519-V807 and SCENARIO-REPORT-9519-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9519-V808 and SCENARIO-REPORT-9519-V808, extend specs
     first, and write failing controls before code.
 
-    4. Inventory exact source, admission, static (Exp9530) and online (Exp9531) readiness. Measure each eligible service independently;
+    4. Inventory exact source, admission, static (Exp9544) and online (Exp9545) readiness. Measure each eligible service independently;
     scientific benefit is not a timing prerequisite. If no service is eligible, write terminal blocked evidence with exact
     gate_check_summary.
 
@@ -5031,13 +5092,13 @@ tasks:
     PolarFire CPU, and GateMate 0xffffffff.
 
 
-    ___PROT_V807_EXT_HW___ (strictly external leads; zero local FPGA/TSU/GPU-CFR speedup claims): log GPU-CFR (Boning Li &
+    ___PROT_V808_EXT_HW___ (strictly external leads; zero local FPGA/TSU/GPU-CFR speedup claims): log GPU-CFR (Boning Li &
     Longbo Huang, Sep 2026, static-dataflow CUDA-graph compiled CFR) and cpennetier/spectral-graph-diffusion (GitHub, JAX/Flax
     denoiser paired with native Rust/PyO3 spectral verifier) alongside Extropic Z1/Z1T (269,568 p-bits, 16-neighbor chromatic
     Gibbs, heterogeneous decode disaggregation) and Logical Intelligence Kona 1.0 + Aleph.
 
 
-    V807 external hardware and architecture leads (strictly external leads; zero local FPGA/TSU/GPU-CFR speedup claims): log
+    V808 external hardware and architecture leads (strictly external leads; zero local FPGA/TSU/GPU-CFR speedup claims): log
     Hybrid Verified Decoding (arXiv:2606.01019) payoff-guided verification-allocation cost model, Boltzmann Attention (arXiv:2606.12478)
     learnable Ising-coupling hardware mapping, ucla-mobility/EnerGS (ICML 2026), Extropic Z1/Z1 Thermo Compute Stick (>500k
     p-bits M.2)/Z1 Accelerator Card (>4M p-bits PCIe)/Z1T heterogeneous classical-thermo transformer pipeline, and Logical
@@ -5045,20 +5106,28 @@ tasks:
     PolarFire CPU, and GateMate 0xffffffff.
 
 
-    V807 additions (strictly external hardware/cost reference leads; zero local FPGA, TSU, or GPU-CFR speedup claims): compute
+    V808 additions (strictly external hardware/cost reference leads; zero local FPGA, TSU, or GPU-CFR speedup claims): compute
     non-interfering two-stage escalation amortized cost from Verify when Uncertain (arXiv:2502.15845) alongside Hybrid Verified
     Decoding (2606.01019), and log Parallelizing CFR (arXiv:2605.14277, Kim & Sandholm 2026) matrix-CFR, GreatDrake/jem-jax,
     Extropic Z1/Z1T, and Logical Intelligence Kona 1.0/Aleph strictly as external operation-mapping leads. Emit flushed progress
     lines before/after every process timing run and write any file >200 lines in <=200-line chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9533_v807_complete_cost.py
+    V808 additions (strictly external hardware/cost reference leads; zero local FPGA, TSU, CIM, or GPU-CFR speedup claims):
+    pair CompCRC (arXiv:2611.11114) additive stage-wise risk allocation with Verify when Uncertain (arXiv:2502.15845) in the
+    non-interfering two-stage escalation amortized cost table, and log Parallel-Tempering SNN CSP Solvers (arXiv:2607.08897),
+    Coherent Ising Machine EBM Training (arXiv:2606.09117), VlaDexa/burn-efficient-kan (pure-Rust Burn KAN), srigas/jaxKAN,
+    bhoov/barebones-hamux, therooler/dwave_vmc, Extropic Z1/Z1T/Torx/Thermalizers, and Logical Intelligence Kona 1.0/Aleph
+    strictly as external operation-mapping leads.
+
+
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu CARNOT_FORCE_LIVE=1 .venv/bin/python -u scripts/experiments/experiment_9547_v808_complete_cost.py
     --date {date}
 
 
     Do NOT push. Do NOT modify scripts/research_conductor.py.'
-- id: exp9534-capstone
-  title: 'Exp9534: Reconcile fourteen V807 outcomes and exact continuation boundaries'
+- id: exp9548-capstone
+  title: 'Exp9548: Reconcile fourteen V808 outcomes, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries'
   phase: 4
   track: research
   priority: high
@@ -5066,13 +5135,22 @@ tasks:
   max_turns: 30
   estimated_wall_time_min: 45
   per_unit_rows: true
-  milestone: 2026.11.807
-  deliverable: results/experiment_9534_v807_capstone.json
+  milestone: 2026.11.808
+  deliverable: results/experiment_9548_v808_capstone.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   prior_failures:
+  - experiment_id: exp9534-capstone
+    verdict: complete_blocked_declared_gate
+    addressed_by: In V807, Exp9534 (results/experiment_9534_v807_capstone.json, sha256:661fecbc14f388b24187aa4474b00b17d4f4c10d0b74c090ee88f8b1e1202d3a,
+      10,112,203 bytes) reconciled cleanly (reconciliation_ready_score=1) with verdict_class=blocked because Exp9521 disqualified
+      solely on direct_consumers_v790 (test_victris_ensemble_selfplay_9286.py:269 still in parallel_coverage) and Exp9522-Exp9523/Exp9525-Exp9533
+      stayed blocked. Exp9535 extracts all three legacy Victris files into serial_no_trace (29 shards total), and Exp9548
+      additionally offloads bulky historical retirement/outcome tables into hashed sidecars so primary JSON stays well below
+      the 10,485,760-byte compact_guard ceiling.
+    retire_if_same_verdict: true
   - experiment_id: exp9520-capstone
     verdict: complete_blocked_declared_gate
     addressed_by: In V806, Exp9520 (sha256:8986396a2daf912ba76a0903921647f00d4919210c1ce19cd23ef93a9a684938) passed reconciliation_ready_score=1
@@ -5257,11 +5335,12 @@ tasks:
     verdict: complete_blocked_declared_gate
     addressed_by: Retain prior failure. Exp9296 reconciles all fourteen V790 outcomes compactly (<10 MB primary JSON).
     retire_if_same_verdict: true
-  operator_override: '2026-05-29 operator directive (standing): routine milestone-transition capstone task for 2026.11.807
-    reconciling Exp9521-Exp9534 and preserving V789-V806 lineage.'
+  operator_override: '2026-05-29 operator directive (standing): routine milestone-transition capstone task for 2026.11.808
+    reconciling Exp9535-Exp9548, preserving V789-V807 lineage, and offloading bulky preserved tables to hashed sidecars so
+    primary JSON stays strictly below 10 MB.'
   prompt: 'CONTEXT:
 
-    Work in {project_root} on {date}. Unconditionally reconcile all fourteen V807 tasks (Exp9521 through Exp9534) and preserve
+    Work in {project_root} on {date}. Unconditionally reconcile all fourteen V808 tasks (Exp9535 through Exp9548) and preserve
     the authenticated V790-V792 record: V790 Exp9296 (sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8)
     passed reconciliation_ready_score=1; V791 Exp9297 (sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c)
     blocked on planner mismatch and v788 timeout while Exp9300 (sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80)
@@ -5286,7 +5365,7 @@ tasks:
 
     EXISTING CODE TO READ FIRST:
 
-    research-references.md (V807 planning scan); openspec/change-proposals/research-roadmap-v804-queue-preserved-20261126.yaml;
+    research-references.md (V808 planning scan); openspec/change-proposals/research-roadmap-v804-queue-preserved-20261126.yaml;
     openspec/change-proposals/research-roadmap-v804-preserved-20261126.md; results/operational_retro_2026_11_804.json; openspec/change-proposals/research-roadmap-v801-queue-preserved-20261125.yaml;
     openspec/change-proposals/research-roadmap-v801-preserved-20261125.md; results/operational_retro_2026_11_801.json; openspec/change-proposals/research-roadmap-v800-queue-preserved-20261124.yaml;
     openspec/change-proposals/research-roadmap-v800-preserved-20261124.md; results/operational_retro_2026_11_800.json; openspec/change-proposals/research-roadmap-v799-queue-preserved-20261124.yaml;
@@ -5318,8 +5397,8 @@ tasks:
 
     TASK:
 
-    Exp9534: Reconcile fourteen V807 outcomes and exact continuation boundaries. Deliver results/experiment_9534_v807_capstone.json.
-    Implement scripts/experiments/experiment_9534_v807_capstone.py using existing library seams. MODEL_SPECS: []. Requested
+    Exp9548: Reconcile fourteen V808 outcomes and exact continuation boundaries. Deliver results/experiment_9548_v808_capstone.json.
+    Implement scripts/experiments/experiment_9548_v808_capstone.py using existing library seams. MODEL_SPECS: []. Requested
     inference_substrate_class: no_model_load. Do not load an LLM; current_llm_invocations=0, generated_tokens=0.
 
     CONCRETE STEPS:
@@ -5329,11 +5408,11 @@ tasks:
     seconds. Keep every silence gap below 600 seconds. Write any file over about 200 lines in several tool calls of at most
     200 lines; send a progress message between calls. Never use one huge tool call.
 
-    2. PRECONDITIONS: authenticate both complete V807 contracts and all fourteen task outcomes in order (exp9507 through exp9520).
+    2. PRECONDITIONS: authenticate both complete V808 contracts and all fourteen task outcomes in order (exp9507 through exp9520).
     Accept canonical primaries or explicitly identified scheduler skips; absent scientific primaries remain absent. No positive
     upstream gate applies to this unconditional capstone.
 
-    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9520-V807 and SCENARIO-REPORT-9520-V807, extend specs
+    3. Before implementation inspect callers with rg. Confirm REQ-REPORT-9520-V808 and SCENARIO-REPORT-9520-V808, extend specs
     first, and write failing controls before code.
 
     4. Preserve V789-V792 history explicitly: Exp9270 passed corpus_scan_ready_score=1 across 775,834 files; Exp9271 ran 1,226
@@ -5344,12 +5423,12 @@ tasks:
     gate-blocked; Exp9328/Exp9338 skipped on pre-tests; V792 Exp9314 (sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9)
     passed victris_td_calibration_ready_score=1 offline.
 
-    5. Account for all fourteen V807 outcomes in exact order: isolated V780-V807 roots and compact 17-shard contract parity
-    (Exp9521), four-item residual Exp9326 validation closure (Exp9522), complete 1,226+ node validation union (Exp9523), independent
-    Victris depth-limited CFR+ opponent-mixture search (Exp9524), frozen Qwen runtime and three shards (Exp9525-Exp9528),
-    exact 900-answer admission (Exp9529), static five-arm energy decisions (Exp9530), six-arm continuous delayed learning
-    with E2E-020 recovery plus Exp9225/Exp9244/SCoRE/coverage-collapse shadows (Exp9531), multi-lens decision audit with CRC
-    feasibility and SCoRE e-value bounds (Exp9532), and complete service costs with hardware operation limits (Exp9533). Keep
+    5. Account for all fourteen V808 outcomes in exact order: isolated V780-V807 roots and compact 17-shard contract parity
+    (Exp9535), four-item residual Exp9326 validation closure (Exp9536), complete 1,226+ node validation union (Exp9537), independent
+    Victris depth-limited CFR+ opponent-mixture search (Exp9538), frozen Qwen runtime and three shards (Exp9539-Exp9542),
+    exact 900-answer admission (Exp9543), static five-arm energy decisions (Exp9544), six-arm continuous delayed learning
+    with E2E-020 recovery plus Exp9225/Exp9244/SCoRE/coverage-collapse shadows (Exp9545), multi-lens decision audit with CRC
+    feasibility and SCoRE e-value bounds (Exp9546), and complete service costs with hardware operation limits (Exp9547). Keep
     primary JSON compact (<10 MB) by referencing bulky historical tables via hashed sidecars.
 
     6. Reduce the two original static bounds, seven original learning bounds, three CES ranking bounds, descriptive ambiguity/deferral/spline-support/conformal/CRC-feasibility/SCoRE/CA-OCRC/partial-verification/stability-plasticity/rare-error
@@ -5496,7 +5575,39 @@ tasks:
     science branches stayed blocked. Emit flushed progress lines and write any file over 200 lines in <=200-line chunks.
 
 
-    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9534_v807_capstone.py
+    V807 preserved authority to include verbatim in openspec/change-proposals/v808-capstone-inputs.json and reconciliation:
+
+    - openspec/change-proposals/research-roadmap-v807-preserved-20261128.md (sha256:42c54d7f274d3128a380635d3c44247628267845f33c6d7a89b3656b5bb605c9)
+
+    - openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml (sha256:6dbce6f97477e7b66470aa8c753b690b39bc8e7727046d52a3c0c8205fc15b5d)
+
+    - openspec/change-proposals/v807-contract-inputs.json (sha256:c4680bac9e86cb61fd5321ff87ecb4b8e52fe72962a2ce539a24d3799a1ef923)
+
+    - openspec/change-proposals/v807-capstone-inputs.json (sha256:cc24afeaf85509818d8303aa59873de9daa0edd12e547a4c88855327fde7cb8d)
+
+    - results/experiment_9521_v807_contract.json (sha256:d13cd7dc2c3c6c68c51319e29a27cb03f0452eacb761a7dbc5b2867845a44431)
+
+    - results/experiment_9522_validation_closure.json (sha256:99dd6baadb88ec7d035e34b3cb79ff485ec862c0294268be4db4b616dbf6207e)
+
+    - results/experiment_9524_v807_victris_depth_limited_counter.json (sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d)
+
+    - results/experiment_9534_v807_capstone.json (sha256:661fecbc14f388b24187aa4474b00b17d4f4c10d0b74c090ee88f8b1e1202d3a)
+
+    - results/operational_retro_2026_11_807.json (sha256:fa421b7c8d1c82bf5b95d67621f12f4327d9157a75a2e2ef7940d4667c3bb5bb)
+
+
+    CRITICAL V808 PRIMARY-SIZE COMPACTNESS REQUIREMENT (< 10 MB):
+
+    results/experiment_9534_v807_capstone.json reached 10,112,203 bytes (only 373 KB below MAX_PRIMARY_BYTES = 10,485,760)
+    because preserved_v805_retirement (821 KB), preserved_v806_retirement (853 KB), and retirement_recommendations (882 KB)
+    were embedded inline. In python/carnot/reporting/v808_capstone.py, write bulky preserved historical retirement and outcome
+    tables (including preserved_v805_retirement, preserved_v806_retirement, preserved_v807_retirement, and detailed retirement_recommendations)
+    to hashed compact sidecar JSON files listed in compact_table_references (keeping exact SHA-256 digests, counts, and summary
+    verdicts inline in the primary JSON) so results/experiment_9548_v808_capstone.json stays strictly below 10,485,760 bytes
+    (target < 7 MB) with zero loss of auditability.
+
+
+    Run command: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_9548_v808_capstone.py
     --date {date}
 
 
