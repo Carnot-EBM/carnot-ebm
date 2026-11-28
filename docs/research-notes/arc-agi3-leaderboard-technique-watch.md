@@ -862,3 +862,11 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 **POSSIBLE CARNOT LEVER:** Bind plans to model/dependency hashes and replay them in the execution context before spending actions, catching stale helpers and differences between search and execution.
 
+## 2026-11-28 14:32 UTC -- NEW
+
+- **Yi-Chia Chen — newly discovered coverage feedback; (b), general-purpose.** Its simulator checker appends per-action success counts, legal actions never tried, and visible colors never clicked. The prompt requires consulting this evidence and probing untested assumptions before declaring a level impossible. These mechanisms use recorded observations without game-source access or per-game hardcoding; no isolated score gain is established. [Checker and coverage implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/work/arc_code/gen2/toolkit/tk5/arc.py#L717), [player instructions](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/work/arc_code/prompts/v14tk5an/brief.md).
+  
+  **POSSIBLE CARNOT LEVER:** Attach exploration-coverage gaps to successful model verification, exposing unsupported generalizations that transition-fit scores alone miss.
+
+- **Tufa Labs — newly discovered action-efficiency negative result; (b), general-purpose diagnostic.** An optimistic retrospective calculation found suppressing unchanged-board moves could improve its reference-run mean only **49.34→49.79**; it therefore left the inert-move guard unbuilt. This observation-based analysis requires neither source access nor per-game rules. It is a retrospective bound, not a measured intervention or hidden-leaderboard gain. [Evidence, “Off, and why”](https://github.com/Tufalabs/arc-prize-2026/blob/19a186b0b2cb285e653ab7c8167aa7ec2a993644/arc3/packages/seal/evidence.md#off-and-why).
+
