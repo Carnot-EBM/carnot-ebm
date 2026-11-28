@@ -119384,3 +119384,105 @@ operands under SCENARIO-REPORT-9493-V805-CONTROLS.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9493-V805 | Implemented (`python/carnot/reporting/v805_contract.py`, `python/carnot/reporting/v805_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9493_v805_contract.py`, `results/experiment_9493_v805_contract.json`) | Implemented (`tests/python/test_v805_contract_9493.py`) |
+
+### REQ-VICTRIS-9496-V805: Victris depth-limited CFR+ energy subgame search, EMFuse opponent-mixture adapter, safe-subgame/sequential-equilibrium/CPC conformal guard, Conformal Elo, and conformity-shift auditor
+
+Exp9496 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9496 SHALL implement:
+- `python/carnot/victris/subgame_cfr.py`: a deterministic depth-limited
+  (`d in [1, 2]`, `T in [4, 8, 16]`) regret-matching / CFR+ subgame solver
+  (`arXiv:2605.19928`, `arXiv:2605.14277`) over compact legal action sets with
+  leaf values supplied by the Exp9314 `TDLambdaHorizonCritic` and Exp9300
+  fog-of-war belief state, integrating the Safe Subgame Resolving four-term
+  post-hoc safety certificate (`arXiv:2611.25981`: blueprint promise deficit,
+  subgame solve error, opponent best-response gain, structural utility tax) with
+  automatic blueprint fallback and Equilibrium Refinements gadget-game
+  sequential-equilibrium tie-breaking (`arXiv:2601.17131`), enforcing strict
+  `< 5.0ms` per-tick cyclic-GC-guarded latency with zero LLM calls.
+- `python/carnot/victris/opponent_mixture.py`: a parameter-free online
+  non-stationary opponent-mixture and empirical Nash-value regret adapter
+  (`arXiv:2602.07205`) using discounted Hedge and EMFuse energy-additive policy
+  fusion (ICLR 2026) strictly from sanitized legal observations, regulated by
+  Conformal Policy Control (CPC, `arXiv:2603.02196`, ICML 2026 Spotlight)
+  reference-policy likelihood-ratio clamping and Exp9314 continual-calibration
+  replay guarding, paired with non-interfering conformal and regret shadows
+  (CAP `arXiv:2502.06884`, limited-feedback `arXiv:2605.14953`/`arXiv:2608.07139`,
+  Delayed-ACI `arXiv:2609.07251`, Staggered-Integral, MACI `arXiv:2602.01285`,
+  ExAUL `arXiv:2506.14067`, OLCP-Hedge `arXiv:2605.05497`, RP-Regret
+  `arXiv:2606.06486`, Anytime-Valid-CRC `arXiv:2602.04364`,
+  Training-Conditional-Regret `arXiv:2602.16537`, and multi-agent
+  conformity-shift `arXiv:2609.04445`), exporting a standalone zero-LLM bot
+  bundle and ranking all six generations (`v1_exp9258` through `v6_exp9496`) via
+  Bradley-Terry and NeurIPS 2026 Conformal Elo (`arXiv:2606.13221`).
+- `scripts/experiments/experiment_9496_v805_victris_cfr_opponent_search.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` `K=3`
+  opponent-switch adaptation on `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS`
+  (`10000..10999`, `n=100`) evaluation of all six bot generations when
+  `arena_sim` is installed, or Branch (b) offline qualification on deterministic
+  tactical fixtures (`victris_cfr_search_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_cfr_search_qualified_no_arena_sim"`,
+  `exposure_scope="synthetic_tactical_fixture_not_arena_sim"`) when `arena_sim`
+  is absent. Declare `no_model_load`, `MODEL_SPECS=[]`,
+  `current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9496-V805: Depth-limited CFR+ convergence, safe-subgame certificate & sequential-equilibrium tie-breaking, EMFuse/CPC opponent-mixture adaptation, 6-generation Conformal Elo audit, and sub-5ms bundle parity
+
+Across tactical trajectories, `DepthLimitedCFRPlusSolver` decreases exploitability
+from initial to final iteration across `d in [1, 2]` and `T in [4, 8, 16]` in
+`cfr_convergence_rows`, enforces the four-term `arXiv:2611.25981` safety
+certificate with blueprint fallback when tolerance is exceeded, and records
+`arXiv:2601.17131` sequential-equilibrium tie-breaks. `OnlineOpponentMixtureAdapter`
+achieves `adaptive_mixture_regret < fixed_prior_regret` across regime switches in
+`opponent_shift_rows` while retaining continual-calibration replay coverage,
+applying EMFuse additive energy fusion and `arXiv:2603.02196` CPC likelihood-ratio
+clamping, and logging all non-interfering conformal/regret shadows. The
+6-generation audit ranks `v1_exp9258` through `v6_exp9496` with Bradley-Terry and
+Conformal Elo intervals in `replay_audit_rows`, and exports a standalone JSON bot
+bundle with exact round-trip parity (`roundtrip_exact_match=true`,
+`zero_llm_calls=true`) and `max_tick_ms < 5.0`.
+
+#### SCENARIO-VICTRIS-9496-V805-CONTROLS: Untrusted-shout isolation, replay and bundle tamper rejection, hyperparameter refusals, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves CFR+ strategies, safety certificates, opponent-mixture weights,
+CPC likelihood ratios, replay digests, and selected turns bit-identical with zero
+shout leakage. Tampering with official replay tick order, action legality, shout
+keys, action hashes, or replay digests is rejected. Invalid CFR+/mixture/CPC/BT
+hyperparameters, corrupted standalone bundle digests, overlapping or out-of-split
+`DEV_SEEDS` / `HELDOUT_SEEDS`, or duplicate held-out evaluations raise a hard
+refusal `ValueError`. Private outside-checkout CLI execution without `PYTHONPATH`
+verifies publication, date/path refusal, cold replay, and rehashed aggregate-tamper
+rejection with 100 percent owned statement coverage and zero exclusions on
+`python/carnot/victris/subgame_cfr.py`,
+`python/carnot/victris/opponent_mixture.py`, and
+`scripts/experiments/experiment_9496_v805_victris_cfr_opponent_search.py`.
+
+## Implementation Status (REQ-VICTRIS-9496-V805)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9496-V805 | Implemented (`python/carnot/victris/subgame_cfr.py`, `python/carnot/victris/opponent_mixture.py`, `scripts/experiments/experiment_9496_v805_victris_cfr_opponent_search.py`, `results/experiment_9496_v805_victris_cfr_opponent_search.json`) | Implemented (`tests/python/test_victris_cfr_opponent_search_9496.py`) |
