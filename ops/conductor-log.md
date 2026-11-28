@@ -23170,3 +23170,4 @@ code |
 | 2026-11-28 09:26 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
 | 2026-11-28 10:01 UTC | Plan milestone 2026.11.806 | OK | 14 tasks proposed |
 | 2026-11-28 10:43 UTC | Milestone 2026.11.806 activated | OK | 14 tasks queued |
+| 2026-11-28 13:06 UTC | Exp9507: Fix Exp9493 _YAML_CACHE memory-leak and m | OK | 121 passed, 1 warning in 526.38s (0:08:46) |
