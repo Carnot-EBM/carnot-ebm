@@ -119748,3 +119748,127 @@ isolated V780-V793 or V805 historical roots or injecting post-run deliverables
 into isolated contract roots raises `historical_input_drift`. Interleaved
 replays and private CLI E2E-018/021 checks pass on authentic artifacts and fail
 on tampered or rehashed inputs.
+
+
+## Planned V806 Victris v7 sequence-form consistent opponent modeling, StratFormer exploitation blending, corrupted-feedback conformal filtering, and vectorized matrix CFR+ — 2026-11-28
+
+### REQ-VICTRIS-9510-V806: Sequence-form consistent opponent modeling (2508.17671), StratFormer safe-equilibrium exploitation blending (2604.25796), corrupted-feedback conformal filter & active compensation (2605.20515), vectorized matrix-form CFR+ inner step (2605.14277), and 7-generation Conformal Elo continuity under <5ms/tick
+
+Exp9510 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9510 SHALL implement:
+- `python/carnot/victris/consistent_exploitation.py`: advancing the Victris Arena
+  stack to `v7_exp9510` inside the `< 5.0ms` per-tick GC-guarded deterministic CPU
+  budget (`time.thread_time_ns()`) by integrating four V806 mechanisms and a
+  7-generation continuity auditor:
+  1. Sequence-Form Consistent Opponent Modeling (`arXiv:2508.17671`, Ganzfried
+     2026): projected gradient descent on compact sequence-form strategy simplexes
+     with Bayesian Dirichlet prior regularization, benchmarked head-to-head
+     against a heuristic frequency/EMA opponent tracker across deterministic
+     non-stationary opponent regimes (`aggressive_rush`, `kiting_ranged`,
+     `zone_control_trap`), measuring asymptotic L1 strategy-estimation error and
+     convergence gap (`consistent_pgd_l1_error < heuristic_ema_l1_error`,
+     `l1_error_reduction > 0`).
+  2. StratFormer Safe-Equilibrium vs. Best-Response Exploitation Blending
+     (`arXiv:2604.25796`, Caen, Winands & Soemers 2026): adaptive blending weight
+     `lambda_t in [0, 1]` interpolating between `subgame_cfr.py` safe-subgame
+     CFR+ policy and consistent-opponent best response, hard-clamped by CPC
+     (`arXiv:2603.02196`) likelihood-ratio bounds and Safe-Subgame
+     (`arXiv:2611.25981`) safety certificates so post-hoc exploitability stays
+     within the certified safety envelope (`safety_certificate_passed=true`).
+  3. Corrupted-Feedback Conformal Filter & Active Compensation
+     (`arXiv:2605.20515`, Wang, Zecchin & Simeone 2026): residual-filtering and
+     active-compensation online conformal guard protecting fog-of-war belief
+     updates and risk calibration under deterministic injected
+     observation-corruption rates (`0.0`, `0.10`, `0.25`), preserving valid
+     coverage (`corrupted_ocp_coverage > uncompensated_ocp_coverage` under
+     non-zero corruption and `corrupted_ocp_coverage >= 0.80`).
+  4. Vectorized Matrix-Form CFR+ Inner Step (`arXiv:2605.14277`, Kim & Sandholm
+     2026): dense NumPy matrix-form CFR+ update benchmarked against scalar-loop
+     CFR+ from `subgame_cfr.py`, asserting `<= 1e-12` policy parity
+     (`matrix_cfr_max_diff <= 1e-12`), measuring CPU speedup, and enforcing
+     per-tick max latency strictly below `5.0ms`.
+  5. Seven-generation archive continuity audit (`v1_exp9258` through
+     `v7_exp9510`) preserving Bradley-Terry + Conformal Elo (`arXiv:2606.13221`)
+     and conformity-shift auditing (`arXiv:2609.04445`), plus standalone zero-LLM
+     bot bundle export and round-trip verification.
+- `scripts/experiments/experiment_9510_v806_victris_consistent_exploitation.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation
+  of all seven bot generations when `arena_sim` is installed, or Branch (b)
+  offline qualification on deterministic tactical fixtures
+  (`victris_v7_ready_score=1`, `arena_sim_installed=false`,
+  `heldout_matches_played=0`, `scientific_effect_measured=false`,
+  `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v7_consistent_exploitation_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_simulation"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9510-V806: Consistent PGD vs heuristic EMA L1 error reduction, StratFormer CPC/safe-subgame blending, corrupted-feedback active-compensation coverage across 0%/10%/25% corruption, <=1e-12 vectorized matrix CFR+ parity, and 7-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`) and observation-corruption rates
+(`0.0`, `0.10`, `0.25`), `SequenceFormConsistentOpponentModel` achieves strictly
+lower asymptotic L1 strategy-estimation error than `HeuristicEMAOpponentTracker`
+(`consistent_pgd_l1_error < heuristic_ema_l1_error`, `l1_error_reduction > 0`).
+`StratFormerExploitationBlender` adapts `lambda_t in [0, 1]` between the
+safe-subgame CFR+ policy and consistent-opponent best response while enforcing
+CPC (`arXiv:2603.02196`) likelihood-ratio bounds and Safe-Subgame
+(`arXiv:2611.25981`) post-hoc certificates (`safety_certificate_passed=true`).
+`CorruptedFeedbackConformalGuard` maintains `corrupted_ocp_coverage >= 0.80` across
+all corruption levels (`0%`, `10%`, `25%`) and outperforms uncompensated online
+conformal prediction under corrupted observations. `VectorizedMatrixCFRPlusSolver`
+matches `DepthLimitedCFRPlusSolver` scalar-loop CFR+ policy within `<= 1e-12` L-inf
+difference (`matrix_cfr_max_diff <= 1e-12`) while keeping GC-guarded per-tick
+latency strictly below `5.0ms` (`within_5ms_target=true`). The 7-generation
+archive continuity audit ranks `v1_exp9258` through `v7_exp9510` with
+Bradley-Terry and Conformal Elo (`arXiv:2606.13221`) intervals and exports a
+standalone zero-LLM bundle with exact round-trip parity.
+
+#### SCENARIO-VICTRIS-9510-V806-CONTROLS: Untrusted-shout isolation, matrix-vs-scalar parity violation and hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves sequence-form opponent estimates, StratFormer blend weights, CPC
+likelihood ratios, corrupted-feedback conformal thresholds, vectorized matrix CFR+
+strategies, replay digests, and selected turns bit-identical with zero shout
+leakage. Tampering with official replay tick order, action legality, shout keys,
+or standalone bundle digests is rejected. Invalid PGD/StratFormer/corrupted-OCP/
+matrix-CFR+/Conformal-Elo hyperparameters, overlapping or out-of-split
+`DEV_SEEDS` / `HELDOUT_SEEDS`, or duplicate held-out evaluations raise a hard
+refusal `ValueError`. Private outside-checkout CLI execution without `PYTHONPATH`
+verifies publication, date/path refusal, cold replay, and rehashed
+aggregate-tamper rejection with 100 percent owned statement coverage and zero
+exclusions on `python/carnot/victris/consistent_exploitation.py` and
+`scripts/experiments/experiment_9510_v806_victris_consistent_exploitation.py`.
+
+## Implementation Status (REQ-VICTRIS-9510-V806)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9510-V806 | Implemented (`python/carnot/victris/consistent_exploitation.py`, `scripts/experiments/experiment_9510_v806_victris_consistent_exploitation.py`, `results/experiment_9510_v806_victris_consistent_exploitation.json`) | Implemented (`tests/python/test_victris_consistent_exploitation_9510.py`) |
