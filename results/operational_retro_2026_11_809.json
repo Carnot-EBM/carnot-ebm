@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.809",
+  "generated_at": "2026-11-29T13:33:19Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 92.1,
+  "experiments_completed": 5,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9551: Execute the complete remediated V809 validation union once across disjo",
+      "duration_minutes": 55.06,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9550: Close the four exact residual Exp9326 validation defects without weaken",
+      "duration_minutes": 31.01,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9562: Reconcile fourteen V809 outcomes, enforce <10 MB sidecar compactness, a",
+      "duration_minutes": 4.66,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9549: Split V808 contract shard, schedule 24 parallel reporting shards LPT-fi",
+      "duration_minutes": 1.38,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9552: Advance Victris to v10 with IR-PRM+ Previous-Utility Prediction (2610.1",
+      "duration_minutes": 0.03,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.11.809 completed 5 synthesis-only experiments (0 compute-bound) in 92.1 wall-time minutes (92 minutes / 1.5 hours, averaging 18 minutes per experiment) via disk-mtime reconstruction (retro_timing_fallback, after the live git-log path found 0 commits). Wall time was led by synthesis-only Exp9551: Execute the complete remediated V809 validation union once across disjo (55.06 minutes / 55min) and synthesis-only Exp9550: Close the four exact residual Exp9326 validation defects without weaken (31.01 minutes / 31min), followed by synthesis-only Exp9562: Reconcile fourteen V809 outcomes, enforce <10 MB sidecar compactness, a (4.66 minutes / 5min), synthesis-only Exp9549: Split V808 contract shard, schedule 24 parallel reporting shards LPT-fi (1.38 minutes / 1min), and synthesis-only Exp9552: Advance Victris to v10 with IR-PRM+ Previous-Utility Prediction (2610.1 (0.03 minutes / 0min). Because 0 compute-bound tasks executed, gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported GPU monitor not available (no data available this milestone for GPU utilization).",
+  "bottlenecks_identified": [
+    "Synthesis-only Exp9551: Execute the complete remediated V809 validation union once across disjo took 55.06 minutes (55min in TIMING DATA; compute_bound: false) out of 92.1 total milestone wall-time minutes (92 minutes / 1.5 hours, 18 minutes average across 5 completed synthesis-only experiments).",
+    "Synthesis-only Exp9550: Close the four exact residual Exp9326 validation defects without weaken took 31.01 minutes (31min in TIMING DATA; compute_bound: false), while synthesis-only Exp9562: Reconcile fourteen V809 outcomes, enforce <10 MB sidecar compactness, a took 4.66 minutes (5min in TIMING DATA; compute_bound: false), synthesis-only Exp9549: Split V808 contract shard, schedule 24 parallel reporting shards LPT-fi took 1.38 minutes (1min in TIMING DATA; compute_bound: false), and synthesis-only Exp9552: Advance Victris to v10 with IR-PRM+ Previous-Utility Prediction (2610.1 took 0.03 minutes (0min in TIMING DATA; compute_bound: false); no data is available this milestone for compute-bound experiment bottlenecks (compute_bound_experiments_count: 0).",
+    "Live git-log timing extraction found 0 commits, requiring disk-mtime fallback reconstruction (retro_timing_fallback, reconstructed_from_disk_mtime: true, timing_integrity_mismatch: false), while GPU STATE reported GPU monitor not available (no data available this milestone for GPU telemetry; gpu_idle_on_compute_bound_tasks is null and GPU idle is not flagged as a bottleneck)."
+  ],
+  "improvements_suggested": [
+    "Reuse cached defect-remediation state from synthesis-only Exp9550: Close the four exact residual Exp9326 validation defects without weaken (31.01 minutes / 31min) and shard-scheduling metadata from synthesis-only Exp9549: Split V808 contract shard, schedule 24 parallel reporting shards LPT-fi (1.38 minutes / 1min) directly inside synthesis-only Exp9551: Execute the complete remediated V809 validation union once across disjo (55.06 minutes / 55min) to reduce validation-union execution time.",
+    "Feed pre-indexed outcome receipts from synthesis-only Exp9549 (1.38 minutes / 1min), Exp9550 (31.01 minutes / 31min), Exp9551 (55.06 minutes / 55min), and Exp9552: Advance Victris to v10 with IR-PRM+ Previous-Utility Prediction (2610.1 (0.03 minutes / 0min) directly into synthesis-only Exp9562: Reconcile fourteen V809 outcomes, enforce <10 MB sidecar compactness, a (4.66 minutes / 5min) to avoid redundant artifact rescanning.",
+    "Persist direct per-experiment start and end timestamps in the conductor runtime so milestone timing does not depend on retro_timing_fallback when live git-log finds 0 commits.",
+    "Restore GPU monitor availability prior to future compute-bound milestones so GPU STATE telemetry is captured when compute_bound_experiments_count exceeds 0 (while keeping DualGPURunner restricted to compute-bound tasks loading 2+ models in parallel)."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Share pre-validated defect-remediation outputs and shard schedules from synthesis-only Exp9550 (31.01 minutes / 31min) and Exp9549 (1.38 minutes / 1min) with synthesis-only Exp9551 (55.06 minutes / 55min) and pass compact outcome receipts along with Exp9552 (0.03 minutes / 0min) directly into synthesis-only Exp9562 (4.66 minutes / 5min).",
+    "Record authoritative per-experiment start and completion timestamps directly in the conductor to eliminate reliance on disk-mtime fallback reconstruction (retro_timing_fallback) when live git-log finds 0 commits.",
+    "Restore GPU monitor telemetry collection ahead of upcoming compute-bound experiments (currently reporting GPU monitor not available with 0 compute-bound tasks in 2026.11.809)."
+  ],
+  "estimated_time_savings_pct": 45,
+  "meta_reflection": "All 5 completed experiments in milestone 2026.11.809 were synthesis-only (compute_bound_experiments_count: 0) totaling 92.1 wall-time minutes (92 minutes / 1.5 hours, 18 minutes average per experiment) via disk-mtime reconstruction (retro_timing_fallback, 0 commits found in live git-log). With 0 compute-bound tasks executed, gpu_idle_on_compute_bound_tasks is null (0% GPU on synthesis-only tasks is expected behavior, not a bottleneck), DualGPURunner did not apply, and GPU STATE had no data available this milestone (GPU monitor not available)."
+}

@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-29 (Milestone 2026.11.809 operational retrospective)
+
+## 2026-11-29 UTC — Milestone 2026.11.809 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_809.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 5 completed synthesis-only experiments (0 compute-bound) across 92.1 total wall-time minutes (92 minutes / 1.5 hours, averaging 18 minutes per experiment): synthesis-only `Exp9551: Execute the complete remediated V809 validation union once across disjo` (55.06 min / 55min, `compute_bound: false`), synthesis-only `Exp9550: Close the four exact residual Exp9326 validation defects without weaken` (31.01 min / 31min, `compute_bound: false`), synthesis-only `Exp9562: Reconcile fourteen V809 outcomes, enforce <10 MB sidecar compactness, a` (4.66 min / 5min, `compute_bound: false`), synthesis-only `Exp9549: Split V808 contract shard, schedule 24 parallel reporting shards LPT-fi` (1.38 min / 1min, `compute_bound: false`), and synthesis-only `Exp9552: Advance Victris to v10 with IR-PRM+ Previous-Utility Prediction (2610.1` (0.03 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: reuse cached defect-remediation outputs from `Exp9550` (31.01 min / 31min) and shard-scheduling metadata from `Exp9549` (1.38 min / 1min) inside `Exp9551` (55.06 min / 55min), feed pre-indexed outcome receipts alongside `Exp9552` (0.03 min / 0min) directly into fourteen-outcome V809 reconciliation and <10 MB sidecar compactness enforcement in `Exp9562` (4.66 min / 5min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-29 (Milestone 2026.11.808 operational retrospective)
 
 ## 2026-11-29 UTC — Milestone 2026.11.808 operational retrospective
