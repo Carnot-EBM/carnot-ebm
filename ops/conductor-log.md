@@ -23277,3 +23277,4 @@ code |
 | 2026-11-29 12:52 UTC | Exp9559: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9557-logit-admission) |
 | 2026-11-29 12:52 UTC | Exp9560: Audit primary gains, LEDGER (2609.06921), | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9557-logit-admission) |
 | 2026-11-29 12:52 UTC | Exp9561: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9553-logit-runtime) |
+| 2026-11-29 13:28 UTC | Exp9562: Reconcile fourteen V809 outcomes, enforce | OK | 89 passed, 1 warning in 79.28s (0:01:19) |
