@@ -122,13 +122,18 @@ def build_v808_fixture_tree(root: Path) -> Path:
 def work(tmp_path_factory):
     """Release historical parser heaps on child exit without relaxing the RSS guard."""
     raw = tmp_path_factory.mktemp("contract9535")
+    inputs = (
+        original_root(tmp_path_factory.mktemp("inputs9535"), 808)
+        if 808 in c.e.original_root.__globals__.get("CAPSTONES", {})
+        else e.ROOT
+    )
     source = raw / "measure_fixture.py"
     source.write_text(
         "import sys\nfrom pathlib import Path\n"
         + "sys.path[:0] = "
         + repr([str(e.ROOT / "python"), str(e.ROOT)])
         + "\nfrom carnot.reporting import v808_contract as c\n"
-        + f"c.measure(Path({str(e.ROOT)!r}), Path({str(raw)!r}), '20261128')\n"
+        + f"c.measure(Path({str(inputs)!r}), Path({str(raw)!r}), '20261128')\n"
     )
     python = [sys.executable, "-u"]
     if os.environ.get("COVERAGE_RCFILE"):

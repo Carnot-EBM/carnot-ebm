@@ -120866,3 +120866,111 @@ checks pass.
 |---|---|---|
 | REQ-REPORT-9548-V808 | Implemented (`python/carnot/reporting/v808_capstone.py`, `python/carnot/reporting/v808_capstone_evidence.py`, `python/carnot/reporting/v808_capstone_reduction.py`, `scripts/experiments/experiment_9548_v808_capstone.py`, `results/experiment_9548_v808_capstone.json`) | Implemented (`tests/python/test_v808_capstone_9548.py`) |
 | REQ-REPORT-9520-V808 | Implemented (`python/carnot/reporting/v808_capstone.py`, `python/carnot/reporting/v808_capstone_evidence.py`, `python/carnot/reporting/v808_capstone_reduction.py`, `scripts/experiments/experiment_9548_v808_capstone.py`, `results/experiment_9548_v808_capstone.json`) | Implemented (`tests/python/test_v808_capstone_9548.py`) |
+
+
+## Planned V809 LPT-scheduled 33-shard contract with pre-flight CLI coverage gate, isolated V780-V808 roots, and compact sidecars — 2026-11-29
+
+### REQ-REPORT-9549-V809: Split V808 contract shard into two balanced 15-node shards (33 consumer shards = 24 parallel_coverage reporting shards + 9 serial_no_trace Victris shards), schedule parallel shards LPT-first, enforce <15s pre-flight 100% CLI statement coverage gate, isolate V780-V808 roots, offload bulky tables to hashed compact sidecars (<10 MB primary), and bind all fourteen ordered V809 task objects
+
+Exp9549 SHALL isolate V808 pre-run historical roots (`808` contract and `808` capstone)
+in `python/carnot/reporting/historical_contract_inputs.py` without altering any V780
+through V807 pin or the bytes-only `>= 1_000_000` 2-entry LRU `_YAML_CACHE` with
+defensive `deepcopy`. It SHALL authenticate the V808 preserved design
+`openspec/change-proposals/research-roadmap-v808-preserved-20261129.md`
+(`sha256:6d008777752dce0233542b6e46ec1a2e87c05e964aa207cb9aaa91a9e99270f4`),
+preserved queue `openspec/change-proposals/research-roadmap-v808-queue-preserved-20261129.yaml`
+(`sha256:69697164402553b57cc2e346539411855139450f2fd90b5d0872adcc651652c8`),
+`openspec/change-proposals/v808-contract-inputs.json`
+(`sha256:cf6e082dcfe2cb09244d88543f47dec9b1757c3f60f4ae92f2e52567ab7c2451`),
+`openspec/change-proposals/v808-capstone-inputs.json`
+(`sha256:4d35a03f91adf75fd01f00f344cfe3fbbcaef69eee9bc480ea0909a3c993cd0e`),
+`results/experiment_9535_v808_contract.json`
+(`sha256:f08126f1b6b0f7b00036537fa33a5373d955b9c22d0f0bf07cdd91dc97584994`),
+`results/experiment_9536_validation_closure.json`
+(`sha256:70e72fa2af38bf6dc93cd81016d2b74d3f8b46139ab069dec9e4bc607c1690af`),
+`results/experiment_9538_v808_victris_imperfect_recall_rm.json`
+(`sha256:8367b64122ce7f7e213a9334f35aae58545e6aebc89a3953c64f2e1be943f974`),
+`results/experiment_9548_v808_capstone.json`
+(`sha256:008f350863049e6b1fd1f227d87827f4cb71dff482ad2cd175f035401fb4cbd4`),
+and `results/operational_retro_2026_11_808.json`
+(`sha256:de80a7e2af1bc842a5833db2c45b8696196c0fafdbd330383ce379dad90bf6eb`).
+
+Exp9549 SHALL expand the consumer shard layout from 29 to 33 bounded shards (24
+`parallel_coverage` reporting shards + 9 `serial_no_trace` Victris latency shards):
+- Keep all 29 V808 shards intact, and add four V808 consumer shards:
+  `direct_consumers_v808_contract_a` (first 15 explicit pytest node IDs of
+  `tests/python/test_v808_contract_9535.py`), `direct_consumers_v808_contract_b`
+  (remaining 15 explicit pytest node IDs of `tests/python/test_v808_contract_9535.py`),
+  `direct_consumers_v808_victris` (`["tests/python/test_victris_imperfect_recall_rm_9538.py"]`
+  in the `serial_no_trace` lane), and `direct_consumers_v808_capstone`
+  (`["tests/python/test_v808_capstone_9548.py"]` in the `parallel_coverage` lane).
+- Enforce `verify_v808_contract_partition()` (exact 15 + 15 = 30-node disjoint cover of
+  `tests/python/test_v808_contract_9535.py`) alongside `verify_v788_contract_partition()`
+  (exact 11 + 10 + 4 = 25-node 3-way disjoint cover).
+- Submit `parallel_commands` (`owned_tests` + 24 reporting shards) in
+  Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order inside
+  `ThreadPoolExecutor(max_workers=8)` while preserving canonical `CHECKS` order in the
+  returned `checks` list and `consumer_shard_rows`, then run all 9 `VICTRIS_LATENCY_SHARDS`
+  serially without coverage tracing after the parallel pool drains.
+- Enforce a fast (`<15s`) pre-flight 100 percent CLI statement coverage test
+  (`test_cli_full_statement_coverage_preflight`) on
+  `scripts/experiments/experiment_9549_v809_contract.py` before launching the full
+  33-shard qualification run.
+- Offload bulky tables (`validation_scope_manifest`, `validation_obligations`,
+  `historical_input_roots`, `previous_outcome_rows`, `source_references`,
+  `gate_check_details`) to hashed compact sidecars so
+  `results/experiment_9549_v809_contract.json` stays strictly below 10 MB
+  (`10_485_760` bytes, target `< 6 MB`), and bind all fourteen ordered V809 tasks
+  (`exp9549` through `exp9562`) with `MODEL_SPECS=[]` and `no_model_load`.
+
+#### SCENARIO-REPORT-9549-V809: Thirty-three consumer shards (24 LPT-ordered parallel_coverage reporting shards + 9 serial_no_trace Victris shards), pre-flight 100% CLI statement coverage gate, isolated V780-V808 roots, compact sidecar offload (<6 MB primary), and fourteen-task parity
+
+`owned_tests` and all 24 non-Victris reporting shards execute in the 8-worker parallel
+pool submitted in Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order with
+`coverage run` (`COVERAGE_CORE=sysmon`) against isolated V780 through V808 historical
+roots in fresh private processes outside the checkout without `PYTHONPATH`, with zero
+test paths containing `"victris"` in any `parallel_coverage` shard, and all 9
+`VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) without `coverage run`
+tracing after the parallel pool drains completely. The measured coverage file list equals
+`work["scope"]["owned_changed_paths"]` and reaches 100 percent statement coverage
+(including 11/11 statements of `scripts/experiments/experiment_9549_v809_contract.py`)
+with zero exclusions. Bulky tables are written to hashed sidecars under `raw` and
+referenced in `compact_table_references` so `results/experiment_9549_v809_contract.json`
+stays strictly below 10 MB (`< 6 MB` target). When all 33 shards, owned tests, scoped
+Ruff check/format, strict mypy, spec coverage, and E2E-018/021 checks pass,
+`replay_authority_ready_score`, `source_ready_score`, `static_methods_ready_score`,
+`online_methods_ready_score`, and `contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9549-V809-CONTROLS: Pre-flight CLI 100% statement coverage gate, LPT submission ordering control, zero-Victris-in-parallel_coverage invariant, 30-node 2-way V808 and 25-node 3-way V788 partition controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness and sidecar tamper controls, and isolated V780-V808 root tamper rejection
+
+`test_cli_full_statement_coverage_preflight` executes
+`scripts/experiments/experiment_9549_v809_contract.py --date bad` in a clean subprocess
+under `coverage run` without `PYTHONPATH` and verifies 100.0 percent statement coverage
+(zero missing lines, zero exclusions) in under 15 seconds. In `qualify()`, parallel
+command submission follows `PARALLEL_LPT_PRIORITY` (`owned_tests` and
+`direct_consumers_v807_contract` submitted ahead of `direct_consumers_core`) while
+`validation["checks"]` and `consumer_shard_rows` preserve canonical `CHECKS` order. No
+test target containing `"victris"` (case-insensitive) appears in any `parallel_coverage`
+shard, and all 9 `VICTRIS_LATENCY_SHARDS` run strictly after
+`ThreadPoolExecutor(max_workers=8)` exits without any `coverage run` argv prefix.
+`verify_v808_contract_partition()` enforces an exact 15 + 15 = 30-node disjoint cover
+across `direct_consumers_v808_contract_a` and `direct_consumers_v808_contract_b`,
+raising `v808_contract_shard_partition_drift` on any dropped or overlapping test node,
+while `verify_v788_contract_partition()` enforces the 11 + 10 + 4 = 25-node disjoint
+cover. Tampering with isolated V780-V808 roots or compact sidecars raises a hard refusal.
+
+Qualification MUST execute the CLI pre-flight in a supervised process with a
+15-second deadline before creating the parallel pool. A failed pre-flight MUST
+prevent every consumer shard from launching; its receipt remains in validation.
+The pre-flight test measures elapsed time including coverage reduction and
+asserts that it is strictly below 15 seconds.
+An explicit `TMPDIR` MUST be retained in the frozen validation commands and
+scope manifest instead of being overwritten by inherited `/var/tmp` defaults.
+This changes scratch storage only; test nodes, deadlines, tracing lanes and the
+500 MB memory watchdog remain unchanged.
+
+## Implementation Status (REQ-REPORT-9549-V809)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9549-V809 | Implemented (`python/carnot/reporting/v809_contract.py`, `python/carnot/reporting/v809_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9549_v809_contract.py`, `results/experiment_9549_v809_contract.json`) | Implemented (`tests/python/test_v809_contract_9549.py`) |
