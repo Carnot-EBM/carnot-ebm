@@ -121207,3 +121207,125 @@ unchanged revision hashes and authenticated same-invocation node events and logs
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9509-V809 | Implemented (`python/carnot/reporting/v809_forward_qualification.py`, `scripts/experiments/experiment_9551_v809_forward_qualification.py`, `results/experiment_9551_v809_forward_qualification.json`) | Implemented (`tests/python/test_v809_forward_qualification_9551.py`) |
+
+
+## Planned V809 Victris v10 Scale-Invariant Predictive Regret Matching+ (IR-PRM+), Alternating Regret Matching (RVU), Online Conformal Episodic Agent (OCEA), and 10-generation Conformal Elo — 2026-11-29
+
+### REQ-VICTRIS-9552-V10 (REQ-VICTRIS-9552-V809): Scale-Invariant Predictive Regret Matching+ with Previous-Utility Prediction (2610.19016), Alternating Regret Matching (2611.02521), Online Conformal Episodic Agent (2610.15011), CompCRC/Randomized-CRC, and 10-generation Conformal Elo continuity under <5ms/tick
+
+Exp9552 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`),
+`results/experiment_9510_v806_victris_consistent_exploitation.json`
+(`sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+`victris_v7_ready_score==1`),
+`results/experiment_9524_v807_victris_depth_limited_counter.json`
+(`sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d`,
+`victris_v8_ready_score==1`),
+`results/experiment_9538_v808_victris_imperfect_recall_rm.json`
+(`sha256:8367b64122ce7f7e213a9334f35aae58545e6aebc89a3953c64f2e1be943f974`,
+`victris_v9_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9552 SHALL implement:
+- `python/carnot/victris/alternating_prm.py`: advancing the Victris Arena
+  stack from `v9_exp9538` to `v10_exp9552` inside the `< 5.0ms` per-tick GC-guarded
+  deterministic CPU budget (`time.thread_time_ns()`) by integrating:
+  1. Scale-Invariant Predictive Regret Matching+ with Previous-Utility Prediction
+     (IR-PRM+, `arXiv:2610.19016`, Sullins & Kash) paired with Alternating Regret
+     Matching update scheduling (`arXiv:2611.02521`, Nguyen et al.) over
+     `v9_exp9538` bounded-memory imperfect-recall tactical abstractions, comparing
+     alternating IR-PRM+ against simultaneous IR-RM (`arXiv:2602.15252`) and
+     first-order projected gradient descent (`PGD`) baselines on scale-shifted and
+     aliased imperfect-recall tactical regimes (`alt_ir_prm_ev > sim_ir_rm_ev > pgd_baseline_ev`),
+     measuring cumulative external regret, average duality gap, and best-iterate
+     convergence while preserving zero worst-case Nash regression.
+  2. Online Conformal Episodic Agent (OCEA, `arXiv:2610.15011`, Naram, Durisi,
+     Zecchin & Simeone): enforces hard per-episode action-cost and safety-violation
+     budgets across sequential multi-tick episodes (`ocea_episodic_cost <= ocea_cost_budget`,
+     `ocea_budget_met=true`) while maintaining sublinear policy regret, composed
+     cleanly with `v9_exp9538` Compositional Conformal Risk Control (CompCRC,
+     `arXiv:2611.11114`, `comp_crc_stage_risk_sum <= comp_crc_budget_alpha`) and
+     Randomized/Bootstrapped CRC (`arXiv:2509.21404`).
+  3. Standalone JSON Bot Bundle Parity & GC-Guarded Latency: exports a deterministic
+     zero-LLM standalone JSON bot bundle for `v10_exp9552`, verifies exact round-trip
+     decision parity (`roundtrip_exact_match=true`), and enforces `max_tick_ms < 5.0`
+     while preserving caller `gc.isenabled()` state.
+  4. Ten-Generation Archive Continuity Audit (`v1_exp9258` through `v10_exp9552`):
+     preserves Bradley-Terry + Conformal Elo (`arXiv:2606.13221`) and
+     conformity-shift auditing (`arXiv:2609.04445`).
+- `scripts/experiments/experiment_9552_v809_victris_alternating_prm.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation of
+  all ten bot generations when `arena_sim` is installed, or Branch (b) offline
+  qualification on deterministic tactical fixtures (`victris_v10_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v10_alternating_prm_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_victris_v10"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9552-V10 (SCENARIO-VICTRIS-9552-V809): Alternating IR-PRM+ gain vs simultaneous IR-RM and first-order PGD on scale-shifted aliased imperfect-recall regimes, OCEA episodic cost budget invariant, CompCRC additive stage-wise risk budget invariant, and 10-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`), payoff scale-shift regimes, imperfect-recall
+aliasing levels, and observation-corruption rates (`0.0`, `0.10`, `0.25`),
+`AlternatingPredictiveRegretMatcher` achieves strictly higher expected value and
+lower cumulative external regret and duality gap than simultaneous IR-RM and
+first-order PGD (`alt_ir_prm_ev > sim_ir_rm_ev > pgd_baseline_ev`) while preserving
+zero worst-case Nash regression. `OnlineConformalEpisodicAgent` enforces hard
+per-episode cost constraints (`ocea_episodic_cost <= ocea_cost_budget`,
+`ocea_budget_met=true`) with sublinear policy regret alongside
+`CompositionalConformalRiskController` (`comp_crc_stage_risk_sum <= comp_crc_budget_alpha`,
+`comp_crc_budget_met=true`), `RandomizedBootstrappedCRCActuator`
+(`rand_boot_crc_var < det_crc_var`), and `GateLocalizedConformalGuard`
+(`glcp_coverage >= 0.80`) inside `< 5.0ms` GC-guarded per-tick latency. The
+10-generation archive continuity audit ranks `v1_exp9258` through `v10_exp9552` with
+Bradley-Terry and Conformal Elo (`arXiv:2606.13221`) intervals and exports a
+standalone zero-LLM bundle with exact round-trip parity.
+
+#### SCENARIO-VICTRIS-9552-V10-CONTROLS (SCENARIO-VICTRIS-9552-V809-CONTROLS): Untrusted-shout isolation, GC-state preservation, OCEA and CompCRC budget invariants, IR-PRM+/OCEA hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves alternating IR-PRM+ regrets and predictions, OCEA episodic cost
+ledgers, CompCRC stage budgets and risks, Randomized/Bootstrapped CRC thresholds,
+matrix-valued leaf counter-strategy estimates, GLCP regime-gate thresholds,
+vectorized matrix CFR+ strategies, replay digests, and selected turns bit-identical
+with zero shout leakage. Timed tick execution preserves prior `gc.isenabled()` state
+whether GC was initially enabled or disabled. Invalid IR-PRM+/OCEA/CompCRC/Conformal-Elo
+hyperparameters, overlapping or out-of-split `DEV_SEEDS` / `HELDOUT_SEEDS`, or
+duplicate held-out evaluations raise a hard refusal `ValueError`. Private
+outside-checkout CLI execution without `PYTHONPATH` verifies publication, date/path
+refusal, cold replay, and rehashed aggregate-tamper rejection with 100 percent owned
+statement coverage and zero exclusions on
+`python/carnot/victris/alternating_prm.py` and
+`scripts/experiments/experiment_9552_v809_victris_alternating_prm.py`.
+
+## Implementation Status (REQ-VICTRIS-9552-V10)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9552-V10 | Implemented (`python/carnot/victris/alternating_prm.py`, `scripts/experiments/experiment_9552_v809_victris_alternating_prm.py`, `results/experiment_9552_v809_victris_alternating_prm.json`) | Implemented (`tests/python/test_victris_alternating_prm_9552.py`) |
