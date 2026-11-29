@@ -120974,3 +120974,122 @@ This changes scratch storage only; test nodes, deadlines, tracing lanes and the
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9549-V809 | Implemented (`python/carnot/reporting/v809_contract.py`, `python/carnot/reporting/v809_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9549_v809_contract.py`, `results/experiment_9549_v809_contract.json`) | Implemented (`tests/python/test_v809_contract_9549.py`) |
+
+## Planned V809 four-item residual Exp9326 validation closure — 2026-11-29
+
+### REQ-REPORT-9508-V809: Close the four exact residual Exp9326 validation defects without weakening any assertion (REQ-REPORT-9550-V809)
+
+Exp9550 SHALL authenticate Exp9549 (`results/experiment_9549_v809_contract.json`,
+`sha256:0c07a265128bc776feab0d2bcd46d6fc2d322de1e6212112fa2a5c611ef13ad5`,
+`contract_ready_score==1` and `replay_authority_ready_score==1`), Exp9326
+(`results/experiment_9326_v793_validation_remediation.json`,
+`sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`),
+Exp9270 (`results/experiment_9270_v789_corpus_prefilter.json`,
+`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`,
+`corpus_scan_ready_score==1`), and Exp9271
+(`results/experiment_9271_v789_forward_qualification.json`,
+`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`).
+It SHALL check CPU, memory, git history access, and private free disk before any
+dependent work. Missing external inputs SHALL write a terminal `blocked`
+artifact (`blocked_no_run`) with a complete `gate_check_summary` that
+distinguishes `missing_file`, `missing_field`, and observed `0`.
+
+Exp9550 SHALL close all four residual Exp9326 validation defects without
+weakening any assertion or memory watchdog:
+1. **Residual Defect A (`exp9270_corpus_prefilter_parity` +519MB teardown memory
+   leak)**: In `python/carnot/reporting/v788_corpus_prefilter.py`, stream-hash
+   and line-filter bulky multi-hundred-megabyte tables when loading upstream
+   contract artifacts (`exp9255-contract` 208 MB and `exp9241-v787-contract`
+   110 MB) in `inspect()`, retaining only `_SLIM_KEYS` without allocating or
+   retaining full-document JSON trees so
+   `tests/python/test_v788_corpus_prefilter_9256.py` and
+   `tests/python/test_v789_corpus_prefilter_9270.py` pass 100 percent under the
+   unchanged 500 MB pytest memory watchdog.
+2. **Residual Defect B (`historical_successor_v790/v791/v792` `KeyboardInterrupt`
+   at ~940s)**: In `python/carnot/reporting/v809_validation_closure.py`,
+   schedule the four heavy cold-replay successor shards
+   (`historical_successor_v790`, `historical_successor_v791`,
+   `historical_successor_v792`, `historical_successor_v793`) with explicit
+   per-shard `deadline=1800` and bounded concurrency `max_workers=2` (and
+   `COVERAGE_CORE=sysmon` without grandchild `patch = subprocess` tracing), and
+   verify all four successor shards pass with zero failures, errors, missing, or
+   censored nodes.
+3. **Residual Defect C (`shard_consumers_v784` clean-checkout execution)**:
+   Complete all source and test edits before launching shard measurement so no
+   tracked repository file is modified while
+   `tests/python/test_v784_capstone_9221.py::test_private_real_cli` runs its
+   `test_suite_mutation_check`, and verify all 24/24 nodes in
+   `shard_consumers_v784` pass cleanly.
+4. **Residual Defect D (`modified_statement_coverage` 100 percent and scoped
+   validation receipts)**: Add real unit controls covering all 21
+   previously-uncovered statements in `primary_publication.py` (line 19),
+   `v789_forward_qualification.py` (lines 472, 474, 475, 483, 503), and
+   `historical_contract_inputs.py` (lines 198, 211, 500, 568, 572-576, 579-580,
+   585-586, 589, 872 in V793 line numbering and their current mapped lines) plus
+   any newly modified statements in `v788_corpus_prefilter.py` so both
+   `owned_statement_coverage` and `modified_statement_coverage` reach 100.0
+   percent with zero exclusions, and remove the unrequested 85,913-test
+   `full_python_suite` subprocess from Exp9550 `validation_receipts`.
+
+Exp9550 SHALL include `tests/python/test_v805_contract_9493.py`,
+`tests/python/test_v805_capstone_9506.py`,
+`tests/python/test_v806_contract_9507.py`,
+`tests/python/test_v806_capstone_9520.py`,
+`tests/python/test_v807_contract_9521.py`, and
+`tests/python/test_v807_capstone_9534.py` cleanly in the disjoint reporting
+shard inventory while keeping all nine Victris test files (`9258`, `9272`,
+`9286`, `9300`, `9314`, `9496`, `9510`, `9524`, `9538`) in the serial
+no-trace lane. It SHALL re-verify all 18 shards (13 Exp9271 + 4 historical
+successor v790-v793 + `exp9270_corpus_prefilter_parity`) and execute all nine
+Victris suites serially with coverage disabled, explicit 1800-second per-suite
+deadlines, and flushed subprocess heartbeats. The serial suite receipts SHALL
+participate in the required validation gate. It SHALL run the 18 verification
+shards (13 Exp9271 + 4 historical
+successor v790-v793 + `exp9270_corpus_prefilter_parity`) in fresh private
+subprocesses with distinct `.coverage.<shard>` files, keep
+`results/experiment_9550_v809_validation_closure.json` strictly under 10 MB via
+hashed sidecars under `results/raw/experiment_9550_v809_validation_closure/`,
+and set `shard_remediation_ready_score=1` only when all four residual defect
+controls, all 18 shards, 100 percent owned and modified statement coverage with
+zero exclusions, scoped Ruff check/format, strict mypy, spec coverage, and
+outside-checkout private CLI E2E-018/021 checks pass. Declare `no_model_load`,
+`MODEL_SPECS=[]`, `current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9508-V809: All four Exp9326 residual defects closed, all 18 verification shards pass in fresh subprocesses, and primary JSON stays below 10 MB (SCENARIO-REPORT-9550-V809)
+
+When Exp9550 authenticates Exp9549, Exp9326, Exp9270, Exp9271, and the immutable
+historical baseline snapshots, all four residual defect controls pass, all 18
+verification shards (13 previously-failing Exp9271 shards, 4 historical
+successor shards `historical_successor_v790` through `historical_successor_v793`
+run with `max_workers=2` and `deadline=1800`, and
+`exp9270_corpus_prefilter_parity`) pass in fresh subprocesses with distinct
+`.coverage.<shard>` files and zero failures, errors, missing, or censored nodes.
+Owned and modified statement coverage both reach 100.0 percent with zero
+exclusions, scoped Ruff check/format, strict mypy, spec coverage, and
+outside-checkout private CLI E2E-018/021 checks pass,
+`results/experiment_9550_v809_validation_closure.json` remains strictly below 10
+MB (`10_485_760` bytes), and `shard_remediation_ready_score=1` is emitted with
+`honest_verdict="complete_null_v809_validation_closure"` and
+`verdict_class="null"`.
+
+#### SCENARIO-REPORT-9508-V809-CONTROLS: Reproduction controls for all four residual Exp9326 defect buckets, disjoint V805-V807 reporting and serial no-trace Victris inventory checks, cold replay tamper rejection, and missing input blocking (SCENARIO-REPORT-9550-V809-CONTROLS)
+
+Each of the four Exp9326 residual defect buckets (`defect_a_prefilter_teardown_memory_leak`,
+`defect_b_successor_shard_contention_timeout`,
+`defect_c_v784_clean_checkout_and_cli_headroom`, and
+`defect_d_modified_coverage_and_scoped_receipts`) reproduces its authenticated
+Exp9326 failure mode in negative controls and passes its remediated verification
+control without weakening any assertion or the 500 MB memory watchdog. The
+disjoint shard inventory includes all six V805-V807 contract/capstone test files
+with zero overlap and separates all nine Victris test files into the serial
+no-trace lane. Tampering with any baseline pin, shard receipt, coverage file,
+sidecar hash, readiness score, or reproducibility checksum causes cold replay to
+refuse with a `ValueError`. Missing or unauthenticated upstream artifacts
+produce a terminal `blocked` verdict (`blocked_no_run`) with
+`shard_remediation_ready_score=0`.
+
+## Implementation Status (REQ-REPORT-9508-V809)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9508-V809 | Implemented (`python/carnot/reporting/v809_validation_closure.py`, `python/carnot/reporting/v788_corpus_prefilter.py`, `scripts/experiments/experiment_9550_v809_validation_closure.py`, `results/experiment_9550_v809_validation_closure.json`) | Implemented (`tests/python/test_v809_validation_closure_9550.py`) |

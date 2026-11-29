@@ -79,6 +79,8 @@ UPSTREAM_PINS = {
         "sha256:9e5cf741802b6c1202c6bbbb5ff3b008929d2fbd39b079ff64a00a2d50e63063",
     ),
 }
+from carnot.reporting.historical_contract_inputs import _digest, load_compact_primary
+
 _AV_CACHE: dict[str, Any] = {}
 _UPSTREAM_CACHE: dict[str, dict[str, Any]] = {}
 _SLIM_KEYS = (
@@ -98,6 +100,14 @@ def _load_slim_json(raw_b: bytes, sha_obs: str) -> dict[str, Any]:
         parsed = json.loads(raw_b.decode("utf-8"))
         _UPSTREAM_CACHE[sha_obs] = {k: parsed[k] for k in _SLIM_KEYS if k in parsed}
     return _UPSTREAM_CACHE[sha_obs]
+
+
+def _load_slim_path(path: Path) -> tuple[str, int, dict[str, Any]]:
+    sha_obs = _digest(path)
+    if sha_obs not in _UPSTREAM_CACHE:
+        parsed = load_compact_primary(path)
+        _UPSTREAM_CACHE[sha_obs] = {k: parsed[k] for k in _SLIM_KEYS if k in parsed}
+    return sha_obs, path.stat().st_size, _UPSTREAM_CACHE[sha_obs]
 
 
 def log(msg: str) -> None:
@@ -1026,16 +1036,15 @@ def inspect(
     for upstream, (rel, exp_sha) in UPSTREAM_PINS.items():
         p_file = root / rel
         if p_file.exists():
-            raw_b = p_file.read_bytes()
-            sha_obs = digest_bytes(raw_b)
-            loaded[upstream] = _load_slim_json(raw_b, sha_obs)
+            sha_obs, size_b, slim_doc = _load_slim_path(p_file)
+            loaded[upstream] = slim_doc
             source_refs.append(
                 {
                     "upstream": upstream,
                     "path": rel,
                     "sha256": sha_obs,
                     "expected_sha256": exp_sha,
-                    "size_bytes": len(raw_b),
+                    "size_bytes": size_b,
                     "imported_fields": [
                         "honest_verdict",
                         "verdict_class",
