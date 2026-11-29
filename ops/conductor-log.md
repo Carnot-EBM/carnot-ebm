@@ -23248,3 +23248,13 @@ code |
 | 2026-11-29 01:20 UTC | Exp9535: Extract all three legacy Victris test fil | OK | Deliverable already exists in repo |
 | 2026-11-29 01:22 UTC | Exp9536: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9535-contract.contract_ready_score (actual=0 == expected=1) |
 | 2026-11-29 01:24 UTC | Exp9537: Execute the complete remediated V808 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9536-validation-closure) |
+| 2026-11-29 01:58 UTC | Exp9538: Advance Victris to v9 with Imperfect-Reca | OK | 84 passed, 1 warning in 76.49s (0:01:16) |
+| 2026-11-29 02:00 UTC | Exp9539: Qualify frozen Qwen3.8-27B forwards and a | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9537-forward-qualification) |
+| 2026-11-29 02:00 UTC | Exp9540: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9539-logit-runtime, exp9539-logit-runtime) |
+| 2026-11-29 02:00 UTC | Exp9541: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9539-logit-runtime, exp9539-logit-runtime) |
+| 2026-11-29 02:00 UTC | Exp9542: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9539-logit-runtime, exp9539-logit-runtime) |
+| 2026-11-29 02:00 UTC | Exp9543: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9540-logits-a, exp9541-logits-b, exp9542-logits-c) |
+| 2026-11-29 02:00 UTC | Exp9544: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9543-logit-admission) |
+| 2026-11-29 02:00 UTC | Exp9545: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9543-logit-admission) |
+| 2026-11-29 02:00 UTC | Exp9546: Audit primary gains, MKAN (2606.17886), C | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9543-logit-admission) |
+| 2026-11-29 02:00 UTC | Exp9547: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9539-logit-runtime) |
