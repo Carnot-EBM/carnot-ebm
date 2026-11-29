@@ -23263,3 +23263,4 @@ code |
 | 2026-11-29 04:48 UTC | Plan milestone 2026.11.809 | OK | 14 tasks proposed |
 | 2026-11-29 05:44 UTC | Milestone 2026.11.809 activated | OK | 14 tasks queued |
 | 2026-11-29 07:47 UTC | Exp9549: Split V808 contract shard, schedule 24 pa | FAIL | Agy CLI error: Hard wall-clock cap after 4800s. Last output: ending=1 [exp9 |
+| 2026-11-29 08:16 UTC | Exp9549: Split V808 contract shard, schedule 24 pa | SKIP | Pre-tests failing, self-heal failed: |
