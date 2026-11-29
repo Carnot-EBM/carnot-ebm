@@ -121553,3 +121553,107 @@ outside-checkout private CLI E2E-018/021 checks pass.
 |---|---|---|
 | REQ-REPORT-9562-V809 | Implemented (`python/carnot/reporting/v809_capstone.py`, `python/carnot/reporting/v809_capstone_evidence.py`, `python/carnot/reporting/v809_capstone_reduction.py`, `scripts/experiments/experiment_9562_v809_capstone.py`, `results/experiment_9562_v809_capstone.json`) | Implemented (`tests/python/test_v809_capstone_9562.py`) |
 | REQ-REPORT-9520-V809 | Implemented (`python/carnot/reporting/v809_capstone.py`, `python/carnot/reporting/v809_capstone_evidence.py`, `python/carnot/reporting/v809_capstone_reduction.py`, `scripts/experiments/experiment_9562_v809_capstone.py`, `results/experiment_9562_v809_capstone.json`) | Implemented (`tests/python/test_v809_capstone_9562.py`) |
+
+
+## Planned V810 LPT-scheduled 37-shard contract with pre-flight CLI coverage gate, isolated V780-V809 roots, and compact sidecars — 2026-11-29
+
+### REQ-REPORT-9563-V810: Split V809 contract shard into two balanced disjoint 16+17-node shards (37 consumer shards = 27 parallel_coverage reporting shards + 10 serial_no_trace Victris shards), schedule parallel shards LPT-first, enforce <15s pre-flight 100% CLI statement coverage gate, isolate V780-V809 roots, offload bulky tables to hashed compact sidecars (<10 MB primary), and bind all fourteen ordered V810 task objects
+
+Exp9563 SHALL isolate V809 pre-run historical roots (`809` contract and `809` capstone)
+in `python/carnot/reporting/historical_contract_inputs.py` without altering any V780
+through V808 pin or the bytes-only `>= 1_000_000` 2-entry LRU `_YAML_CACHE` with
+defensive `deepcopy`. It SHALL authenticate the V809 preserved design
+`openspec/change-proposals/research-roadmap-v809-preserved-20261129.md`
+(`sha256:3e465c21320495432b8109571fc9d80ed810d2b38feb2465a7bf0a5748bc0726`),
+preserved queue `openspec/change-proposals/research-roadmap-v809-queue-preserved-20261129.yaml`
+(`sha256:117fbae08c664c9eafeac7102aa4821a2dd119ad5a7e207f44c191102ca01af7`),
+`openspec/change-proposals/v809-contract-inputs.json`
+(`sha256:4659aa7d479f2b9cb68e7e6063826e0bf1f4cddc9632e9986223890d9568d783`),
+`openspec/change-proposals/v809-capstone-inputs.json`
+(`sha256:191bafb620f92d8b53c9705e078bd1132c697d8a0c7d315e4666bfc60bfcfe27`),
+`results/experiment_9549_v809_contract.json`
+(`sha256:0c07a265128bc776feab0d2bcd46d6fc2d322de1e6212112fa2a5c611ef13ad5`),
+`results/experiment_9550_v809_validation_closure.json`
+(`sha256:8d57bc4fc7b4ca4740a5cfdd7f5506423610ee5b79804083eea4965dfded2983`),
+`results/experiment_9551_v809_forward_qualification.json`
+(`sha256:b9679a4419fb3c761938c58c9f9e7166d9d1ad92f4b999469aff6a1b946c6e43`),
+`results/experiment_9552_v809_victris_alternating_prm.json`
+(`sha256:77f04c49b24149b47bf50120596731abd8c982454295ea549f520becc64ec00b`),
+`results/experiment_9553_logit_runtime.json`
+(`sha256:e562a8d93da3acb314557bfce2f04ed1505f516131cae098ee5494979b5fd431`),
+`results/experiment_9562_v809_capstone.json`
+(`sha256:55efd197c9398a1f7c064a52d17b646fd38e4469b4488e1ada3326c3546a0f45`),
+and `results/operational_retro_2026_11_809.json`
+(`sha256:654a3fc2b3cfd1bbbadd8a98655ce7365a587c881cb362c53c593b41d7f49592`).
+
+Exp9563 SHALL expand the consumer shard layout from 33 to 37 bounded shards (27
+`parallel_coverage` reporting shards + 10 `serial_no_trace` Victris latency shards):
+- Keep all 33 V809 shards intact, and add four V809 consumer shards:
+  `direct_consumers_v809_contract_a` (first 16 explicit pytest node IDs of
+  `tests/python/test_v809_contract_9549.py`), `direct_consumers_v809_contract_b`
+  (remaining 17 explicit pytest node IDs of `tests/python/test_v809_contract_9549.py`),
+  `direct_consumers_v809_victris` (`["tests/python/test_victris_alternating_prm_9552.py"]`
+  in the `serial_no_trace` lane), and `direct_consumers_v809_capstone`
+  (`["tests/python/test_v809_capstone_9562.py"]` in the `parallel_coverage` lane).
+- Enforce `verify_v809_contract_partition()` (exact 16 + 17 = 33-node disjoint cover of
+  `tests/python/test_v809_contract_9549.py`) alongside `verify_v808_contract_partition()`
+  (exact 15 + 15 = 30-node disjoint cover) and `verify_v788_contract_partition()`
+  (exact 11 + 10 + 4 = 25-node 3-way disjoint cover).
+- Submit `parallel_commands` (`owned_tests` + 27 reporting shards) in
+  Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order inside
+  `ThreadPoolExecutor(max_workers=8)` while preserving canonical `CHECKS` order in the
+  returned `checks` list and `consumer_shard_rows`, then run all 10 `VICTRIS_LATENCY_SHARDS`
+  serially without coverage tracing after the parallel pool drains.
+- Enforce a fast (`<15s`) pre-flight 100 percent CLI statement coverage test
+  (`test_cli_full_statement_coverage_preflight`) on
+  `scripts/experiments/experiment_9563_v810_contract.py` before launching the full
+  37-shard qualification run.
+- Offload bulky tables (`validation_scope_manifest`, `validation_obligations`,
+  `historical_input_roots`, `previous_outcome_rows`, `source_references`,
+  `gate_check_details`) to hashed compact sidecars so
+  `results/experiment_9563_v810_contract.json` stays strictly below 10 MB
+  (`10_485_760` bytes, target `< 6 MB`), and bind all fourteen ordered V810 tasks
+  (`exp9563` through `exp9576`) with `MODEL_SPECS=[]` and `no_model_load`.
+
+#### SCENARIO-REPORT-9563-V810: Thirty-seven consumer shards (27 LPT-ordered parallel_coverage reporting shards + 10 serial_no_trace Victris shards), pre-flight 100% CLI statement coverage gate, isolated V780-V809 roots, compact sidecar offload (<6 MB primary), and fourteen-task parity
+
+`owned_tests` and all 27 non-Victris reporting shards execute in the 8-worker parallel
+pool submitted in Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order with
+`coverage run` (`COVERAGE_CORE=sysmon`) against isolated V780 through V809 historical
+roots in fresh private processes outside the checkout without `PYTHONPATH`, with zero
+test paths containing `"victris"` in any `parallel_coverage` shard, and all 10
+`VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) without `coverage run`
+tracing after the parallel pool drains completely. The measured coverage file list equals
+`work["scope"]["owned_changed_paths"]` and reaches 100 percent statement coverage
+(including 11/11 statements of `scripts/experiments/experiment_9563_v810_contract.py`)
+with zero exclusions. Bulky tables are written to hashed sidecars under `raw` and
+referenced in `compact_table_references` so `results/experiment_9563_v810_contract.json`
+stays strictly below 10 MB (`< 6 MB` target). When all 37 shards, owned tests, scoped
+Ruff check/format, strict mypy, spec coverage, and E2E-018/021 checks pass,
+`replay_authority_ready_score`, `source_ready_score`, `static_methods_ready_score`,
+`online_methods_ready_score`, and `contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9563-V810-CONTROLS: Pre-flight CLI 100% statement coverage gate, LPT submission ordering control, zero-Victris-in-parallel_coverage invariant, 33-node 2-way V809, 30-node 2-way V808, and 25-node 3-way V788 partition controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness and sidecar tamper controls, and isolated V780-V809 root tamper rejection
+
+`test_cli_full_statement_coverage_preflight` executes
+`scripts/experiments/experiment_9563_v810_contract.py --date bad` in a clean subprocess
+under `coverage run` without `PYTHONPATH` and verifies 100.0 percent statement coverage
+(zero missing lines, zero exclusions) in under 15 seconds. In `qualify()`, parallel
+command submission follows `PARALLEL_LPT_PRIORITY` (`owned_tests` and
+`direct_consumers_v809_contract_b` submitted ahead of `direct_consumers_core`) while
+`validation["checks"]` and `consumer_shard_rows` preserve canonical `CHECKS` order. No
+test target containing `"victris"` (case-insensitive) appears in any `parallel_coverage`
+shard, and all 10 `VICTRIS_LATENCY_SHARDS` run strictly after
+`ThreadPoolExecutor(max_workers=8)` exits without any `coverage run` argv prefix.
+`verify_v809_contract_partition()` enforces an exact 16 + 17 = 33-node disjoint cover
+across `direct_consumers_v809_contract_a` and `direct_consumers_v809_contract_b`,
+raising `v809_contract_shard_partition_drift` on any dropped or overlapping test node,
+while `verify_v808_contract_partition()` enforces the 15 + 15 = 30-node cover and
+`verify_v788_contract_partition()` enforces the 11 + 10 + 4 = 25-node disjoint
+cover. Tampering with isolated V780-V809 roots or compact sidecars raises a hard refusal.
+
+## Implementation Status (REQ-REPORT-9563-V810)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9563-V810 | Implemented (`python/carnot/reporting/v810_contract.py`, `python/carnot/reporting/v810_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9563_v810_contract.py`, `results/experiment_9563_v810_contract.json`) | Implemented (`tests/python/test_v810_contract_9563.py`) |
