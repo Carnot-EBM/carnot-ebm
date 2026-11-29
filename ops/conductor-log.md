@@ -23268,3 +23268,12 @@ code |
 | 2026-11-29 10:27 UTC | Exp9550: Close the four exact residual Exp9326 val | OK | 93 passed, 1 warning in 82.22s (0:01:22) |
 | 2026-11-29 12:21 UTC | Exp9551: Execute the complete remediated V809 vali | OK | 98 passed, 1 warning in 168.94s (0:02:48) |
 | 2026-11-29 12:48 UTC | Exp9552: Advance Victris to v10 with IR-PRM+ Previ | OK | 84 passed, 1 warning in 68.12s (0:01:08) |
+| 2026-11-29 12:50 UTC | Exp9553: Qualify frozen Qwen3.8-27B forwards and a | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9551-forward-qualification.forward_validation_ready_score (actual=0 == expected=1) |
+| 2026-11-29 12:52 UTC | Exp9554: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9553-logit-runtime, exp9553-logit-runtime) |
+| 2026-11-29 12:52 UTC | Exp9555: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9553-logit-runtime, exp9553-logit-runtime) |
+| 2026-11-29 12:52 UTC | Exp9556: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9553-logit-runtime, exp9553-logit-runtime) |
+| 2026-11-29 12:52 UTC | Exp9557: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9554-logits-a, exp9555-logits-b, exp9556-logits-c) |
+| 2026-11-29 12:52 UTC | Exp9558: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9557-logit-admission) |
+| 2026-11-29 12:52 UTC | Exp9559: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9557-logit-admission) |
+| 2026-11-29 12:52 UTC | Exp9560: Audit primary gains, LEDGER (2609.06921), | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9557-logit-admission) |
+| 2026-11-29 12:52 UTC | Exp9561: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9553-logit-runtime) |
