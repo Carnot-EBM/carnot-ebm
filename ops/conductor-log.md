@@ -23246,3 +23246,5 @@ code |
 | 2026-11-29 00:32 UTC | Exp9535: Extract all three legacy Victris test fil | FAIL | Agy CLI error: Hard wall-clock cap after 4803s. Last output: cation and his |
 | 2026-11-29 01:18 UTC | Exp9535: Extract all three legacy Victris test fil | FAIL | Agy CLI error: Agy CLI error: Timed out |
 | 2026-11-29 01:20 UTC | Exp9535: Extract all three legacy Victris test fil | OK | Deliverable already exists in repo |
+| 2026-11-29 01:22 UTC | Exp9536: Close the four exact residual Exp9326 val | GATE_BLOCK | gate-unsat(final): 2 of 2 gate(s) failed; first failure: exp9535-contract.contract_ready_score (actual=0 == expected=1) |
+| 2026-11-29 01:24 UTC | Exp9537: Execute the complete remediated V808 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9536-validation-closure) |
