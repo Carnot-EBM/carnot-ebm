@@ -120547,3 +120547,129 @@ authentic artifacts and fail on tampered or rehashed inputs.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9535-V808 | Implemented (`python/carnot/reporting/v808_contract.py`, `python/carnot/reporting/v808_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9535_v808_contract.py`, `results/experiment_9535_v808_contract.json`) | Implemented (`tests/python/test_v808_contract_9535.py`) |
+
+
+## Planned V808 Victris v9 Imperfect-Recall Regret Matching (IR-RM), Compositional Conformal Risk Control (CompCRC), Randomized and Bootstrapped Conformal Risk Control, and 9-generation Conformal Elo — 2026-11-29
+
+### REQ-VICTRIS-9538-V9 (REQ-VICTRIS-9538-V808): Imperfect-Recall Regret Matching (2602.15252), Compositional Conformal Risk Control (2611.11114), Randomized and Bootstrapped Conformal Risk Control (2509.21404), depth-limited matrix counter-strategies (2501.10464), GLCP/corrupted-OCP, vectorized matrix CFR+ (2605.14277), and 9-generation Conformal Elo continuity under <5ms/tick
+
+Exp9538 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`),
+`results/experiment_9510_v806_victris_consistent_exploitation.json`
+(`sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+`victris_v7_ready_score==1`),
+`results/experiment_9524_v807_victris_depth_limited_counter.json`
+(`sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d`,
+`victris_v8_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9538 SHALL implement:
+- `python/carnot/victris/imperfect_recall_rm.py`: advancing the Victris Arena
+  stack from `v8_exp9524` to `v9_exp9538` inside the `< 5.0ms` per-tick GC-guarded
+  deterministic CPU budget (`time.thread_time_ns()`) by integrating five V808
+  mechanisms:
+  1. Imperfect-Recall Regret Matching (`arXiv:2602.15252`, Tewolde, Zhang,
+     Anagnostides, Sandholm & Conitzer): maintains cumulative positive regrets over
+     bounded-memory fog-of-war aliased tactical abstractions paired with
+     `v8_exp9524` Depth-Limited Matrix-Valued Counter-Strategies (`arXiv:2501.10464`)
+     and Vectorized Matrix CFR+ (`arXiv:2605.14277`), benchmarked head-to-head
+     against a first-order projected gradient descent (`PGD`) baseline across
+     aliased imperfect-recall tactical regimes (`ir_rm_ev > pgd_baseline_ev`,
+     `ir_rm_gain > 0`) while preserving zero worst-case Nash regression.
+  2. Compositional Conformal Risk Control (CompCRC, `arXiv:2611.11114`, Sun, Wang,
+     Liu, Huang, Pei & Long): decomposes system-level risk budget `alpha_total`
+     into additive stage-wise risk allocations across Stage 1 (fog-of-war belief
+     tracker), Stage 2 (matrix counter-strategy / IR-RM selection), and Stage 3
+     (safety-certified action execution) so `comp_crc_stage_risk_sum <= comp_crc_budget_alpha`
+     (`comp_crc_budget_met=true`).
+  3. Randomized and Bootstrapped Conformal Risk Control (`arXiv:2509.21404`):
+     stabilizes finite-sample conformal actuator thresholds via bootstrap quantile
+     averaging and randomized tie-breaking alongside GLCP (`arXiv:2607.23165`) and
+     Corrupted-Feedback OCP (`arXiv:2605.20515`), asserting strictly lower threshold
+     variance than unrandomized deterministic thresholds
+     (`0 < rand_boot_crc_var < det_crc_var`) and `glcp_coverage >= 0.80`.
+  4. Standalone JSON Bot Bundle Parity & GC-Guarded Latency: exports a deterministic
+     zero-LLM standalone JSON bot bundle for `v9_exp9538`, verifies exact round-trip
+     decision parity (`roundtrip_exact_match=true`), and enforces `max_tick_ms < 5.0`
+     while preserving caller `gc.isenabled()` state.
+  5. Nine-Generation Archive Continuity Audit (`v1_exp9258` through `v9_exp9538`):
+     preserves Bradley-Terry + Conformal Elo (`arXiv:2606.13221`) and
+     conformity-shift auditing (`arXiv:2609.04445`).
+- `scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation of
+  all nine bot generations when `arena_sim` is installed, or Branch (b) offline
+  qualification on deterministic tactical fixtures (`victris_v9_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v9_imperfect_recall_rm_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_victris_v9"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9538-V9 (SCENARIO-VICTRIS-9538-V808): IR-RM gain vs first-order PGD on aliased imperfect-recall regimes, CompCRC additive stage-wise risk budget invariant, Randomized/Bootstrapped CRC variance reduction, GLCP/corrupted-OCP coverage, <=1e-12 matrix CFR+ parity, and 9-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`), imperfect-recall aliasing levels, and
+observation-corruption rates (`0.0`, `0.10`, `0.25`), `ImperfectRecallRegretMatcher`
+achieves strictly higher expected value than first-order projected gradient descent
+(`ir_rm_ev > pgd_baseline_ev`, `ir_rm_gain > 0`) while preserving
+`matrix_leaf_ev > nash_leaf_ev` and zero worst-case Nash regression.
+`CompositionalConformalRiskController` enforces additive stage-wise risk allocations
+across belief tracking, counter-strategy selection, and action execution so
+`comp_crc_stage_risk_sum <= comp_crc_budget_alpha` (`comp_crc_budget_met=true`).
+`RandomizedBootstrappedCRCActuator` achieves strictly lower threshold variance than
+unrandomized deterministic thresholds (`rand_boot_crc_var < det_crc_var`) while
+`GateLocalizedConformalGuard` maintains `glcp_coverage >= 0.80` and
+`corrupted_ocp_coverage >= 0.80`. StratFormer blending, CPC (`arXiv:2603.02196`),
+Safe-Subgame (`arXiv:2611.25981`) certificates, and Vectorized Matrix CFR+
+(`matrix_cfr_max_diff <= 1e-12`) hold inside `< 5.0ms` GC-guarded per-tick latency.
+The 9-generation archive continuity audit ranks `v1_exp9258` through `v9_exp9538`
+with Bradley-Terry and Conformal Elo (`arXiv:2606.13221`) intervals and exports a
+standalone zero-LLM bundle with exact round-trip parity.
+
+#### SCENARIO-VICTRIS-9538-V9-CONTROLS (SCENARIO-VICTRIS-9538-V808-CONTROLS): Untrusted-shout isolation, GC-state preservation, CompCRC budget-sum invariant, IR-RM/CompCRC/RandBootCRC hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves IR-RM regrets, CompCRC stage budgets and risks, Randomized/Bootstrapped
+CRC thresholds, matrix-valued leaf counter-strategy estimates, GLCP regime-gate
+thresholds, vectorized matrix CFR+ strategies, replay digests, and selected turns
+bit-identical with zero shout leakage. Timed tick execution preserves prior
+`gc.isenabled()` state whether GC was initially enabled or disabled. Invalid
+IR-RM/CompCRC/RandBootCRC/Conformal-Elo hyperparameters, stage allocations exceeding
+`alpha_total`, overlapping or out-of-split `DEV_SEEDS` / `HELDOUT_SEEDS`, or
+duplicate held-out evaluations raise a hard refusal `ValueError`. Private
+outside-checkout CLI execution without `PYTHONPATH` verifies publication, date/path
+refusal, cold replay, and rehashed aggregate-tamper rejection with 100 percent
+owned statement coverage and zero exclusions on
+`python/carnot/victris/imperfect_recall_rm.py` and
+`scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py`.
+
+## Implementation Status (REQ-VICTRIS-9538-V9)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9538-V9 | Implemented (`python/carnot/victris/imperfect_recall_rm.py`, `scripts/experiments/experiment_9538_v808_victris_imperfect_recall_rm.py`, `results/experiment_9538_v808_victris_imperfect_recall_rm.json`) | Implemented (`tests/python/test_victris_imperfect_recall_rm_9538.py`) |
