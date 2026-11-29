@@ -121093,3 +121093,117 @@ produce a terminal `blocked` verdict (`blocked_no_run`) with
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9508-V809 | Implemented (`python/carnot/reporting/v809_validation_closure.py`, `python/carnot/reporting/v788_corpus_prefilter.py`, `scripts/experiments/experiment_9550_v809_validation_closure.py`, `results/experiment_9550_v809_validation_closure.json`) | Implemented (`tests/python/test_v809_validation_closure_9550.py`) |
+
+### REQ-REPORT-9509-V809: Execute the complete remediated V809 validation union once across disjoint shards (REQ-REPORT-9551-V809)
+
+Exp9551 SHALL authenticate `results/experiment_9550_v809_validation_closure.json`
+(`sha256:8d57bc4fc7b4ca4740a5cfdd7f5506423610ee5b79804083eea4965dfded2983`,
+`shard_remediation_ready_score==1`, `required_checks_passed==True`) and its hashed
+sidecars, `results/experiment_9549_v809_contract.json`
+(`sha256:0c07a265128bc776feab0d2bcd46d6fc2d322de1e6212112fa2a5c611ef13ad5`,
+`contract_ready_score==1`, `replay_authority_ready_score==1`,
+`source_ready_score==1`, `static_methods_ready_score==1`,
+`online_methods_ready_score==1`) and its hashed sidecars
+(`validation_obligations`, `validation_scope_manifest`, `historical_input_roots`),
+`results/experiment_9270_v789_corpus_prefilter.json`
+(`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`,
+`corpus_scan_ready_score==1`, `required_checks_passed==True`) and its hashed
+sidecars (`corpus_manifest_reference` and `scan_rows_sidecar_reference`), and
+historical/qualified authorities (`Exp9211`, `Exp9225`, `Exp9240`, `Exp9241`,
+`Exp9244`, `Exp9255`, `Exp9256`, `Exp9258`, `Exp9268`, `Exp9269`, `Exp9271`,
+`Exp9272`, `Exp9282`, `Exp9283`, `Exp9286`, `Exp9296`, `Exp9297`, `Exp9300`,
+`Exp9311`, `Exp9314`, `Exp9325`, `Exp9326`, `Exp9493`, `Exp9496`, `Exp9506`,
+`Exp9507`, `Exp9510`, `Exp9520`, `Exp9521`, `Exp9524`, `Exp9534`, `Exp9535`,
+`Exp9538`, `Exp9548`) before dependent execution. It SHALL check host
+preconditions (imports, CPU, memory, private free disk, and required tools) and
+record `missing_file`, `missing_field`, and observed `0` separately in
+`gate_check_summary`. Missing external inputs or failed gates SHALL produce
+terminal `blocked` (`blocked_no_run`), never `partial`.
+
+Exp9551 SHALL freeze the complete obligation union of all 621 original nodes,
+53 V779 additions (`674` base nodes), and all affected V780–V808 obligations
+(explicitly including `tests/python/test_causal_validation_9181.py`, isolated
+V780–V793 and V805–V808 contract and capstone suites, and `Exp9211`, `Exp9225`,
+`Exp9244`, `Exp9258`, `Exp9270`, `Exp9272`, `Exp9286`, `Exp9300`, `Exp9314`,
+`Exp9325`, `Exp9326`, `Exp9496`, `Exp9510`, `Exp9524`, `Exp9538`, `Exp9549`,
+`Exp9550`, and `Exp9551` controls, using per-shard `deadline=1800` and bounded
+`max_workers=2` for heavy cold-replay contract shards) before outcomes. Past
+completions grant zero current execution credit and no retired task ID is a
+dependency.
+
+Exp9551 SHALL execute the complete normal orchestration once under the current
+code revision across balanced parallel disjoint whole-module shards with distinct
+`.coverage.<shard>` (`COVERAGE_FILE`) paths (ensuring
+`shard_v781_v782_arc_and_regressions` includes
+`python/carnot/agentic/arc_solver_kit.py` in its coverage scope and `e2e018_021`
+runs cleanly with zero missing nodes) and measured `setup`, `call`, and
+`teardown` phase outcomes and durations, plus scoped `ruff_check`, `ruff_format`,
+`strict_mypy`, `spec_coverage`, and outside-checkout private CLI E2E-018/021
+checks without `PYTHONPATH`. It SHALL store large per-node completion and event
+tables in hashed sidecar files under
+`results/raw/experiment_9551_v809_forward_qualification/` so
+`results/experiment_9551_v809_forward_qualification.json` stays strictly below
+10 MB (`10_485_760` bytes). It SHALL emit `forward_validation_ready_score=1` only
+when every node in the complete obligation union completes all three phases
+(`setup`, `call`, `teardown`) once (`0` failed, `0` missing, `0` duplicate, `0`
+censored), every required command passes, exact code/config revision is
+unchanged, and owned statement coverage reaches 100 percent with zero exclusions
+within budget. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9509-V809: Complete 621+53 plus V780-V808 obligation union execution, per-shard coverage, and compact sidecars (SCENARIO-REPORT-9551-V809)
+
+When `results/experiment_9550_v809_validation_closure.json` passes
+`shard_remediation_ready_score==1`,
+`results/experiment_9549_v809_contract.json` passes `contract_ready_score==1`
+and `replay_authority_ready_score==1`, and
+`results/experiment_9270_v789_corpus_prefilter.json` passes
+`corpus_scan_ready_score==1`, Exp9551 freezes the complete union of 621 original
+nodes, 53 V779 additions, and all affected V780–V808 obligations (including
+V809 contract, validation closure, and forward qualification controls), executes
+every module once across bounded disjoint whole-module shards preserving
+whole-module fixture lifetimes with per-shard `.coverage.<shard>` files and
+`setup`/`call`/`teardown` phase clocks (running heavy cold-replay contract
+shards with `max_workers=2` and `deadline=1800`), writes full per-node completion
+rows to hashed sidecars under
+`results/raw/experiment_9551_v809_forward_qualification/`, verifies 100 percent
+owned statement coverage with zero exclusions, and passes scoped `ruff_check`,
+`ruff_format`, `strict_mypy`, `spec_coverage`, and outside-checkout private CLI
+E2E-018/021 checks. When all nodes and checks pass within budget,
+`forward_validation_ready_score` equals `1`.
+
+#### SCENARIO-REPORT-9509-V809-CONTROLS: Compactness guard, missing/failed/duplicate/censored node rejection, gate operands, and private CLI controls (SCENARIO-REPORT-9551-V809-CONTROLS)
+
+The primary JSON deliverable
+`results/experiment_9551_v809_forward_qualification.json` remains strictly below
+10 MB (`10_485_760` bytes), with `compact_guard` and cold replay rejecting any
+oversized primary or tampered sidecar hash/count. Any missing, duplicated,
+failed, or censored obligation node or any failed command or incomplete owned
+statement coverage sets `forward_validation_ready_score=0` and
+`required_checks_passed=false`. Missing external inputs or failed upstream gates
+distinguish `missing_file`, `missing_field`, and observed `0` in
+`gate_check_summary` and emit terminal `blocked` (`blocked_no_run`). Private CLI
+publication, refusal, tamper, and cold replay execute outside the checkout
+without `PYTHONPATH` under E2E-018/021.
+
+#### SCENARIO-REPORT-9509-V809-TERMINAL: Authenticate before execution and retain failures (SCENARIO-REPORT-9551-V809-TERMINAL)
+
+The frozen union SHALL include every test module named by the authenticated
+Exp9549 consumer scope, including V805–V808 reporting and all nine Victris
+modules. Module selectors split by the upstream producer SHALL be reunited so
+each module fixture runs once. Exp9550's work sidecar SHALL authenticate before
+execution. Exhausted measurement time SHALL censor remaining work without
+starting a new child, and elapsed time beyond the hard cap SHALL prevent readiness.
+
+Before dependent validation, Exp9551 SHALL authenticate the producer sidecars and
+all required gate fields, freeze the invocation roster and revision hashes, and
+check memory and private storage. A failed precondition SHALL bypass execution
+and publish a terminal blocked result with the failed operand. A measured failed
+check SHALL still publish a score-zero terminal result. Readiness SHALL require
+unchanged revision hashes and authenticated same-invocation node events and logs.
+
+## Implementation Status (REQ-REPORT-9509-V809)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9509-V809 | Implemented (`python/carnot/reporting/v809_forward_qualification.py`, `scripts/experiments/experiment_9551_v809_forward_qualification.py`, `results/experiment_9551_v809_forward_qualification.json`) | Implemented (`tests/python/test_v809_forward_qualification_9551.py`) |
