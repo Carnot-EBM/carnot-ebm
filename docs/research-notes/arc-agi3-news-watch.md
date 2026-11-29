@@ -1022,3 +1022,7 @@ Private standings remain unverified; the public ranks above are team-reported.
 - **November 10 — Gemini 4 Carbon:** Scored **99.1% Provider Adapter (medium)** and **65.1% Standard (low)** on Semi-Private. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
 - **Milestone #2 results:** Daniel Franzen won with **27.9% ($25K)**; Lord Han Solo placed second with **23.8% ($7.5K)**; Lohit Siriki placed third with **22.5% ($5K)**. All three open-sourced their solutions. [ARC Prize announcement, mirrored](https://site.twstalker.com/arcprize/status/2105737436450201734)
 
+## 2026-11-29 14:13 UTC -- NEW
+
+**November 9 — Claude Fable 5.2:** Previously unreported **81.2% Standard (xhigh)** on ARC-AGI-3 Semi-Private—the highest Standard score currently [listed](https://arcprize.org/leaderboard)—and **97.7% Provider Adapter (high)**. ARC Prize notes that the evaluated checkpoint’s xhigh tuning differs from the released model. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+

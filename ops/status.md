@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-29 (Milestone 2026.11.810 staged planning)
+
+## 2026-11-29 UTC — Milestone 2026.11.810 staged research plan
+
+Staged milestone `2026.11.810` (`Exp9563`–`Exp9576`, 14 tasks across four phases) in `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with exact byte, object, table, and gate parity. Preserved V809 queue and design byte-for-byte in `openspec/change-proposals/research-roadmap-v809-queue-preserved-20261129.yaml` (`sha256:117fbae08c664c9eafeac7102aa4821a2dd119ad5a7e207f44c191102ca01af7`) and `openspec/change-proposals/research-roadmap-v809-preserved-20261129.md` (`sha256:3e465c21320495432b8109571fc9d80ed810d2b38feb2465a7bf0a5748bc0726`). Appended the 2026-11-29 arXiv/OpenReview literature scan (`2510.17067`, `2510.04407`, `2605.21107`, `2608.07139`, `2602.19498`, `2610.00399`, `2606.03345`, `2604.03345`, `2602.07518`) and V809 forensic findings to `research-references.md`. What's working: `Exp9549` (33/33 shards, `contract_ready_score=1`), `Exp9550` (4/4 `Exp9326` residuals closed, `shard_remediation_ready_score=1`), `Exp9552` (Victris `v10_exp9552` offline), and `Exp9562` (reconciliation). What's next: activate V810 so `Exp9563` qualifies 37 shards, `Exp9564` closes the four exact `Exp9551` forward-union defects, `Exp9565` clears `forward_validation_ready_score=1`, `Exp9566` upgrades Victris to `v11_exp9566`, and `Exp9567`–`Exp9575` execute the frozen `unsloth/Qwen3.8-27B-GGUF` 900-answer human-panel benchmark. Active `research-roadmap.yaml` and `scripts/research_conductor.py` remain unchanged.
+
 **Last Updated:** 2026-11-29 (Milestone 2026.11.809 operational retrospective)
 
 ## 2026-11-29 UTC — Milestone 2026.11.809 operational retrospective

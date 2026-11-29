@@ -870,3 +870,15 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 - **Tufa Labs — newly discovered action-efficiency negative result; (b), general-purpose diagnostic.** An optimistic retrospective calculation found suppressing unchanged-board moves could improve its reference-run mean only **49.34→49.79**; it therefore left the inert-move guard unbuilt. This observation-based analysis requires neither source access nor per-game rules. It is a retrospective bound, not a measured intervention or hidden-leaderboard gain. [Evidence, “Off, and why”](https://github.com/Tufalabs/arc-prize-2026/blob/19a186b0b2cb285e653ab7c8167aa7ec2a993644/arc3/packages/seal/evidence.md#off-and-why).
 
+## 2026-11-29 14:31 UTC -- NEW
+
+- **Yi-Chia Chen — newly discovered click diagnostics; (b), general-purpose.** Each click reports the actual target’s color, connected-region size and bounds. Background clicks identify the nearest non-background cell within three cells; unchanged boards are explicitly flagged. Enabled in the final configuration, this uses observations without source reading or per-game rules. No isolated score gain is established. [Implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/src/arcforge/arc_code/act_client.py#L1362), [configuration](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/work/arc_code/configs/kaggle-competition-v14tk5an-c110-p8-dyn-v512r2-review9-cards-click-final.json).
+
+  **POSSIBLE CARNOT LEVER:** Automatically expose click-target and near-miss evidence to induction, distinguishing coordinate mistakes from incorrect mechanics.
+
+- **Yi-Chia Chen — newly discovered level-clear verification; (b), general-purpose.** Its simulator checker compares a clearing action against the animation’s penultimate frame, preceding the next level’s opening board. It skips this comparison when only one frame exists. This requires neither source access nor per-game rules; no isolated gain is reported. [Checker](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/work/arc_code/gen2/toolkit/tk5/arc.py#L731).
+
+  **POSSIBLE CARNOT LEVER:** Recover observed winning-transition evidence where available; Carnot’s current verifier excludes level-up transitions wholesale.
+
+- **Team Turducken — newly discovered quantization negative results; (b), general-purpose.** Three-bit experts increased throughput **5%** and freed **8.2 GB**, but offline evaluation fell **66.2→58.7**. Two-bit experiments gained **23% throughput** and **19 GB**, yet scored approximately **30–35 versus 54** for four-bit. These are reported experimental comparisons, not isolated hidden-leaderboard effects; the compression mechanisms require neither game-source access nor per-game hardcoding. [Writeup, §2.4 and “RL”](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-5th-stuffing-the-turducken).
+

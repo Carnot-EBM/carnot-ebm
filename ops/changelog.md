@@ -1,5 +1,14 @@
 # Carnot — Changelog
 
+## 2026-11-29 UTC — Stage milestone 2026.11.810 research roadmap
+
+- Triggered by user instruction to plan the next research milestone after `2026.11.809` completed.
+- Audited all 14 V809 outcomes (`Exp9549` passed 33/33 shards and `contract_ready_score=1`; `Exp9550` closed all four `Exp9326` residuals and passed `shard_remediation_ready_score=1`; `Exp9551` completed `1420/1705` nodes in `3303.35s` and surfaced four exact mechanical union defects; `Exp9552` qualified Victris `v10_exp9552` offline; `Exp9562` reconciled all 14 outcomes).
+- Completed the primary arXiv and secondary channel scan and appended verified 2025–2026 leads (`2510.17067`, `2510.04407`, `2605.21107`, `2608.07139`, `2602.19498`, `2610.00399`, `2606.03345`, `2604.03345`, `2602.07518`) to `research-references.md`.
+- Preserved V809 queue and design byte-for-byte in `openspec/change-proposals/research-roadmap-v809-queue-preserved-20261129.yaml` and `openspec/change-proposals/research-roadmap-v809-preserved-20261129.md`.
+- Authored matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` for milestone `2026.11.810` (`Exp9563`–`Exp9576`, 14 tasks across four phases) replacing the completed `Exp9550` closure slot with `Exp9564` four-defect `Exp9551` union remediation, advancing Victris continuous self-learning to `v11_exp9566`, and keeping frozen `unsloth/Qwen3.8-27B-GGUF` (`model_load_no_generation`) for Phase 2–4.
+- Active `research-roadmap.yaml`, `scripts/research_conductor.py`, and git remote remain untouched.
+
 ## 2026-11-29 UTC — Operational retrospective for milestone 2026.11.809
 
 - Triggered by user instruction to write the operational retrospective for milestone `2026.11.809`: populated interpretive fields in `results/operational_retro_2026_11_809.json` (`carnot.operational_retro.v64`). Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 5 completed experiments (0 compute-bound, 5 synthesis-only) in 92.1 total wall-time minutes (92 minutes / 1.5 hours, 18 minutes average per experiment).

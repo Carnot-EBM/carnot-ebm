@@ -1,5 +1,33 @@
 # Carnot — Architecture
 
+## V810 planned execution, union remediation, and learning boundary — 2026-11-29
+
+V810 proposes fourteen tasks, Exp9563–Exp9576. Planning changes no runtime code.
+V809 passed both Exp9549 (33/33 shards, `contract_ready_score=1`) and Exp9550
+(`shard_remediation_ready_score=1`), then surfaced four mechanical forward-union
+defects in Exp9551. Exp9563 scales LPT contract qualification to 37 balanced
+shards (27 parallel reporting + 10 serial no-trace Victris) with a `<15s`
+pre-flight CLI coverage gate and `<10 MB` sidecars. Exp9564 closes all four
+Exp9551 defects without weakening any assertion or memory watchdog: `--cov` on
+owned checks only (`--no-cov` and unset `COVERAGE_RCFILE` on non-owning shards),
+unified 8-worker LPT pool, split heavy contract node-list halves, and lossless
+`scan_corpus` throughput optimization. Exp9565 runs the complete union once.
+
+Exp9566 advances continuous self-learning (FR-11) to Victris `v11_exp9566` with
+Constrained RM+ KKT (`2510.17067`), `IREG-PRM+` (`2510.04407`), `NP-OGD`
+(`2605.21107`), and `OCPQ` (`2608.07139`) under `<5 ms/tick` GC-guarded timing.
+Frozen `unsloth/Qwen3.8-27B-GGUF` forward collection (`Exp9567`–`Exp9571`), five
+static energy arms (`Exp9572`), six delayed-learning arms plus non-interfering
+`NP-OGD`/`OCPQ`/Helmholtz-Energy (`2602.19498`) shadows (`Exp9573`–`Exp9574`),
+complete service cost with `OCPQ`/`QuantKAN`/`2604.03345`/`2602.07518` leads
+(`Exp9575`), and unconditional reconciliation (`Exp9576`) retain all frozen
+bounds and claim boundaries.
+
+Design: `openspec/change-proposals/research-roadmap-vNEXT.md`.
+Proposed queue: `research-roadmap-next.yaml`. V809 design and queue are
+preserved byte-for-byte in `openspec/change-proposals/`. The active queue and
+conductor are unchanged.
+
 ## V780 planned execution and calibration boundary — 2026-11-16
 
 V780 proposes fourteen tasks, Exp9152–Exp9165. Planning changes no runtime code.
