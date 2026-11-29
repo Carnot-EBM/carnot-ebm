@@ -1,5 +1,12 @@
 # Carnot — Changelog
 
+## 2026-11-29 UTC — Operational retrospective for milestone 2026.11.810
+
+- Triggered by user instruction to write the operational retrospective for milestone `2026.11.810`: populated interpretive fields in `results/operational_retro_2026_11_810.json` (`carnot.operational_retro.v64`). Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 4 completed experiments (0 compute-bound, 4 synthesis-only) in 21.9 total wall-time minutes (22 minutes / 0.4 hours, 5 minutes average per experiment).
+- All 4 completed experiments in `slowest_experiments` were synthesis-only (`compute_bound: false`): `Exp9564: Close the four exact mechanical Exp9551 forward-union defects (non-owni` (16.04 minutes / 16min), `Exp9576: Reconcile fourteen V810 outcomes, preserve V789-V809 lineage, enforce <` (4.75 minutes / 5min), `Exp9563: Split V809 contract shard, schedule 27 parallel reporting shards LPT-fi` (1.09 minutes / 1min), and `Exp9566: Advance Victris to v11 with Constrained RM+ KKT (2510.17067), Scale-Inv` (0.04 minutes / 0min); no data is available this milestone for compute-bound experiment durations (`compute_bound_experiments_count: 0`).
+- GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU utilization or hardware telemetry); with 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null` (0% GPU on synthesis-only tasks is expected behavior and not flagged as a bottleneck), and `DualGPURunner` did not apply (0 tasks loaded 2+ models in parallel).
+- Suggested tooling improvements (`estimated_time_savings_pct: 45`): reuse cached shard-splitting and 27-parallel-reporting-shard LPT-first scheduling outputs from synthesis-only `Exp9563` (1.09 minutes / 1min) inside synthesis-only `Exp9564` (16.04 minutes / 16min), feed pre-indexed outcome receipts and V789-V809 lineage metadata alongside `Exp9566` (0.04 minutes / 0min) directly into fourteen-outcome V810 reconciliation in synthesis-only `Exp9576` (4.75 minutes / 5min), record direct per-experiment start and end timestamps in the conductor to avoid `retro_timing_fallback` when live git-log finds 0 commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 ## 2026-11-29 UTC — Stage milestone 2026.11.810 research roadmap
 
 - Triggered by user instruction to plan the next research milestone after `2026.11.809` completed.

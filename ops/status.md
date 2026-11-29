@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-29 (Milestone 2026.11.810 operational retrospective)
+
+## 2026-11-29 UTC — Milestone 2026.11.810 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_810.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 4 completed synthesis-only experiments (0 compute-bound) across 21.9 total wall-time minutes (22 minutes / 0.4 hours, averaging 5 minutes per experiment): synthesis-only `Exp9564: Close the four exact mechanical Exp9551 forward-union defects (non-owni` (16.04 min / 16min, `compute_bound: false`), synthesis-only `Exp9576: Reconcile fourteen V810 outcomes, preserve V789-V809 lineage, enforce <` (4.75 min / 5min, `compute_bound: false`), synthesis-only `Exp9563: Split V809 contract shard, schedule 27 parallel reporting shards LPT-fi` (1.09 min / 1min, `compute_bound: false`), and synthesis-only `Exp9566: Advance Victris to v11 with Constrained RM+ KKT (2510.17067), Scale-Inv` (0.04 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: reuse cached shard-splitting and 27-parallel-reporting-shard LPT-first scheduling metadata from `Exp9563` (1.09 min / 1min) inside `Exp9564` (16.04 min / 16min), feed pre-indexed outcome receipts and V789-V809 lineage metadata alongside `Exp9566` (0.04 min / 0min) directly into fourteen-outcome V810 reconciliation in `Exp9576` (4.75 min / 5min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-29 (Milestone 2026.11.810 staged planning)
 
 ## 2026-11-29 UTC — Milestone 2026.11.810 staged research plan
