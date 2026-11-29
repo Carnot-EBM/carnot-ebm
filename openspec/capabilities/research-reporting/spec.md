@@ -121761,3 +121761,131 @@ cold replay.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9564-V810 | Implemented (`python/carnot/reporting/v810_union_remediation.py`, `python/carnot/reporting/v788_corpus_prefilter.py`, `scripts/experiments/experiment_9564_v810_union_remediation.py`, `results/experiment_9564_v810_union_remediation.json`) | Implemented (`tests/python/test_v810_union_remediation_9564.py`) |
+
+
+## Planned V810 Victris v11 Constrained RM+ KKT Dynamics (2510.17067), Scale-Invariant IREG-PRM+ (2510.04407), Nested-Projection OGD (NP-OGD, 2605.21107), Online Conformal Prediction Beyond Feedback (OCPQ, 2608.07139), and 11-generation Conformal Elo — 2026-11-29
+
+### REQ-VICTRIS-9566-V11 (REQ-VICTRIS-9566-V810): Constrained RM+ epsilon-KKT optimizer vs vanilla RM ablation (2510.17067), Scale-Invariant IREG-PRM+ (2510.04407), Nested-Projection OGD cumulative constraint violation bound (2605.21107), OCPQ partial-monitoring query-rate controller (2608.07139), and 11-generation Conformal Elo continuity under <5ms/tick
+
+Exp9566 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`),
+`results/experiment_9510_v806_victris_consistent_exploitation.json`
+(`sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+`victris_v7_ready_score==1`),
+`results/experiment_9524_v807_victris_depth_limited_counter.json`
+(`sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d`,
+`victris_v8_ready_score==1`),
+`results/experiment_9538_v808_victris_imperfect_recall_rm.json`
+(`sha256:8367b64122ce7f7e213a9334f35aae58545e6aebc89a3953c64f2e1be943f974`,
+`victris_v9_ready_score==1`),
+`results/experiment_9552_v809_victris_alternating_prm.json`
+(`sha256:77f04c49b24149b47bf50120596731abd8c982454295ea549f520becc64ec00b`,
+`victris_v10_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9566 SHALL implement:
+- `python/carnot/victris/constrained_rm.py`: advancing the Victris Arena
+  stack from `v10_exp9552` to `v11_exp9566` inside the `< 5.0ms` per-tick GC-guarded
+  deterministic CPU budget (`time.thread_time_ns()`) by integrating:
+  1. Constrained RM+ epsilon-KKT Optimizer (`arXiv:2510.17067`, Anagnostides, Tewolde,
+     Zhang, Panageas, Conitzer & Sandholm, ICLR 2026) paired with Scale-Invariant
+     `IREG-PRM+` (`arXiv:2510.04407`, Zhang, Anagnostides & Sandholm, Feb 2026) and
+     `v10_exp9552` alternating updates (`arXiv:2610.19016`, `arXiv:2611.02521`),
+     performing an explicit empirical ablation against vanilla `RM` and first-order
+     `PGD` on constrained/potential tactical subgames (`rm_plus_kkt_residual < vanilla_rm_kkt_residual`,
+     `constrained_rm_ev > vanilla_rm_ev > pgd_baseline_ev`, scale-invariant
+     `ireg_prm_duality_gap`, and zero worst-case Nash regression).
+  2. Nested-Projection Online Gradient Descent (`NP-OGD`, `arXiv:2605.21107`, Sarkar &
+     Sinha, May 2026): enforces time-varying safety and resource constraints via
+     self-contracted curve nested projections while tracking $O(\log T)$ regret and
+     cumulative constraint violation (`np_ogd_ccv <= np_ogd_ccv_budget`).
+  3. Online Conformal Prediction Beyond Feedback (`OCPQ`, `arXiv:2608.07139`, Skalse,
+     Pona, Simeone & Paoletti, Aug 2026): partial-monitoring label-efficient online
+     conformal query-rate controller ensuring `ocpq_query_rate <= ocpq_query_budget`
+     while retaining empirical coverage target (`ocpq_empirical_coverage >= 0.85`),
+     composed with `OCEA` (`arXiv:2610.15011`), `CompCRC` (`arXiv:2611.11114`),
+     `Randomized/Bootstrapped CRC` (`arXiv:2509.21404`), `GLCP` (`arXiv:2607.23165`),
+     and vectorized matrix `CFR+` (`arXiv:2605.14277`).
+  4. Standalone JSON Bot Bundle Parity, GC-Guarded Latency, and Eleven-Generation
+     Archive Continuity Audit (`v1_exp9258` through `v11_exp9566`): exports a
+     deterministic zero-LLM standalone JSON bot bundle for `v11_exp9566`, verifies
+     exact round-trip decision parity (`roundtrip_exact_match=true`), enforces
+     `max_tick_ms < 5.0` while preserving caller `gc.isenabled()` state, and fits
+     11-generation Bradley-Terry + Conformal Elo (`arXiv:2606.13221`) intervals.
+- `scripts/experiments/experiment_9566_v810_victris_constrained_rm.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation of
+  all eleven bot generations when `arena_sim` is installed, or Branch (b) offline
+  qualification on deterministic tactical fixtures (`victris_v11_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v11_constrained_rm_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_victris_v11"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9566-V11 (SCENARIO-VICTRIS-9566-V810): Constrained RM+ vs vanilla RM epsilon-KKT separation, Scale-Invariant IREG-PRM+ duality gap, NP-OGD CCV bound, OCPQ query-rate and coverage invariant, and 11-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`), payoff scale-shift regimes (`1.0`, `2.5`, `4.0`),
+imperfect-recall aliasing levels (`0.15`, `0.30`, `0.45`), and observation-corruption
+rates (`0.0`, `0.10`, `0.25`), `ConstrainedScaleInvariantPRMOptimizer` achieves
+strictly lower KKT residual than vanilla RM (`rm_plus_kkt_residual < vanilla_rm_kkt_residual`),
+strictly higher expected value (`constrained_rm_ev > vanilla_rm_ev > pgd_baseline_ev`),
+and scale-invariant `ireg_prm_duality_gap` with zero worst-case Nash regression.
+`NestedProjectionOGDController` enforces `np_ogd_ccv <= np_ogd_ccv_budget`
+(`np_ogd_ccv_budget_met=true`), and `OnlineConformalPartialMonitoringController`
+enforces `ocpq_query_rate <= ocpq_query_budget` (`ocpq_query_budget_met=true`) while
+maintaining `ocpq_empirical_coverage >= 0.85` alongside `OCEA`, `CompCRC`,
+`RandomizedBootstrappedCRCActuator`, and `GateLocalizedConformalGuard` inside `< 5.0ms`
+GC-guarded per-tick latency. The 11-generation archive continuity audit ranks
+`v1_exp9258` through `v11_exp9566` with Bradley-Terry and Conformal Elo
+(`arXiv:2606.13221`) intervals and exports a standalone zero-LLM bundle with exact
+round-trip parity.
+
+#### SCENARIO-VICTRIS-9566-V11-CONTROLS (SCENARIO-VICTRIS-9566-V810-CONTROLS): Untrusted-shout isolation, GC-state preservation, NP-OGD/OCPQ/OCEA/CompCRC budget invariants, hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves Constrained RM+ KKT residuals, IREG-PRM+ regrets and predictions,
+NP-OGD cumulative constraint violation ledgers, OCPQ partial-monitoring query
+schedules, OCEA episodic cost ledgers, CompCRC stage budgets, Randomized/Bootstrapped
+CRC thresholds, matrix-valued leaf counter-strategy estimates, GLCP regime-gate
+thresholds, vectorized matrix CFR+ strategies, replay digests, and selected turns
+bit-identical with zero shout leakage. Timed tick execution preserves prior
+`gc.isenabled()` state whether GC was initially enabled or disabled. Invalid
+Constrained-RM+/NP-OGD/OCPQ/OCEA/CompCRC/Conformal-Elo hyperparameters, overlapping or
+out-of-split `DEV_SEEDS` / `HELDOUT_SEEDS`, or duplicate held-out evaluations raise a
+hard refusal `ValueError`. Private outside-checkout CLI execution without `PYTHONPATH`
+verifies publication, date/path refusal, cold replay, and rehashed aggregate-tamper
+rejection with 100 percent owned statement coverage and zero exclusions on
+`python/carnot/victris/constrained_rm.py` and
+`scripts/experiments/experiment_9566_v810_victris_constrained_rm.py`.
+
+## Implementation Status (REQ-VICTRIS-9566-V11)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9566-V11 | Implemented (`python/carnot/victris/constrained_rm.py`, `scripts/experiments/experiment_9566_v810_victris_constrained_rm.py`, `results/experiment_9566_v810_victris_constrained_rm.json`) | Implemented (`tests/python/test_victris_constrained_rm_9566.py`) |
