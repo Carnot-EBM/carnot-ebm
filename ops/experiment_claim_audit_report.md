@@ -11,11 +11,10 @@ guard rest on evidence the reviewer could not have read -- do NOT act on them.
 
 | verdict | count |
 |---|---|
-| CLAIM_SUPPORTED | 1 |
+| CLAIM_SUPPORTED | 2 |
 | NO_CLAIM | 6 |
-| CANNOT_DETERMINE | 1 |
 
-## experiment_9538_v808_victris_imperfect_recall_rm.json
+## experiment_9552_v809_victris_alternating_prm.json
 
 **CLAIM_SUPPORTED**
 
@@ -23,209 +22,28 @@ guard rest on evidence the reviewer could not have read -- do NOT act on them.
 CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-Because the `arena_sim` simulator wheel is absent, Experiment 9538 records an honest complete null on held-out simulator performance (`scientific_effect_measured: false`, `independent_generalization_score: 0`) while qualifying the Victris v9 mechanisms (IR-RM, CompCRC, randomized/bootstrapped CRC, GLCP/corrupted-OCP, replay integrity, and sub-5ms tick latency) strictly on synthetic tactical fixtures with zero fabricated simulator matches.
+Without the external Arena simulator installed, Victris v10 (`experiment_9552`) records an honest null on held-out simulator generalization (`independent_generalization_score = 0`, `heldout_matches_played = 0`) while qualifying its alternating scale-invariant predictive regret matching+, conformal budget/variance controls, and 10-generation replay continuity on the offline synthetic tactical fixture (`synthetic_tactical_fixture_not_arena_sim`).
 
 ## WHAT WOULD REFUTE IT
-For the headline null, refutation would occur if `arena_sim_installed` were true, if held-out simulator matches were fabricated or reported non-null win rates despite the missing wheel, or if the verdict token or summary flags claimed a positive scientific effect or independent generalization from synthetic fixtures. For the synthetic-fixture qualification sub-claims, refutation would occur if IR-RM failed to beat the first-order PGD baseline (`ir_rm_ev <= pgd_baseline_ev`, `ir_rm_gain <= 0`) or incurred `nash_worst_case_regression > 0`; if `comp_crc_stage_risk_sum > comp_crc_budget_alpha`; if `rand_boot_crc_var >= det_crc_var` or `glcp_coverage < 0.80` or `corrupted_ocp_coverage < 0.80`; if replay determinism or tamper rejection failed (`deterministic_match: false` or `tamper_rejected: false`); or if `max_tick_ms >= 5.0`. Note that real simulator evaluation against `ts-starter` and `random` is absent because `arena_sim` is missing, and 6 of 9 `regime_comparison_rows`, 21 of 24 `per_unit_rows`, and 6 of 9 `replay_audit_rows` are elided in the provided excerpt.
+Either of the following in the artifact's own rows would refute the claim: (1) claiming positive held-out generalization, non-zero arena match wins, or uncensored simulator outcomes despite `arena_sim_installed = false` and `censor_reason = "arena_sim_wheel_missing"`; or (2) on the synthetic tactical fixture rows, any regime failing `alt_ir_prm_ev > sim_ir_rm_ev > pgd_baseline_ev`, showing higher regret or duality gap than simultaneous IR-RM, exhibiting `nash_worst_case_regression > 0`, violating `ocea_episodic_cost <= ocea_cost_budget` or `comp_crc_stage_risk_sum <= comp_crc_budget_alpha`, failing `0 < rand_boot_crc_var < det_crc_var`, dropping `glcp_coverage` or `corrupted_ocp_coverage` below `0.80`, exceeding 5.0 ms tick latency, or failing replay determinism, tamper rejection, or 100% owned statement coverage. Live simulator performance against `ts-starter` and `random` cannot be established because the `arena_sim` wheel is missing, and 6 of 9 `regime_comparison_rows`, 21 of 24 `per_unit_rows`, and 7 of 10 `archive_versions`/`replay_audit_rows` are elided in the provided excerpt.
 
 ## WAS THAT CHECKED
-Yes, across `preconditions_checked`, `heldout_summary`, `sample_size_budget`, `regime_comparison_rows`, `per_unit_rows`, `opponent_shift_rows`, `cfr_convergence_rows`, and `replay_audit_rows`. The missing simulator is verified in `preconditions_checked` and reflected honestly in `heldout_matches_played`, `heldout_summary`, `sample_size_budget`, `scientific_effect_measured`, `independent_generalization_score`, and `honest_verdict` without treating in-sample/synthetic rows as generalization. On the visible synthetic-fixture rows, each method is tested against a non-trivial algorithmic comparator (`pgd_baseline_ev`, `nash_leaf_ev`, `det_crc_var`, `uncompensated_ocp_coverage`, `global_aci_calibration_error`, `heuristic_ema_l1_error`, `fixed_prior_regret`), and failure was empirically possible (for instance, `uncompensated_ocp_coverage` drops to `0.5` and `0.333333` under corruption while `corrupted_ocp_coverage` holds at `1.0`). No verifier-is-oracle circularity is present (`verifier_is_oracle = false`), and all cited fields exist on the rows with censored simulator units cleanly separated from completed synthetic units.
+Yes, across the artifact's precondition checks, held-out summary, and synthetic fixture rows. Preconditions verified `arena_sim_simulator` is absent (`arena_sim_installed = false`, `wheel_observed = "missing_file"`), and the artifact faithfully propagates that censoring to a null verdict (`complete_null_..._no_arena_sim`), `heldout_matches_played = 0`, `independent_generalization_score = 0`, `win_rate = null` in `heldout_summary`, and `dev_win_rate = null` in `archive_versions` rather than fabricating matches or treating synthetic rows as held-out generalization. On the synthetic fixture itself, refutation was genuinely possible against non-trivial algorithmic comparators (`sim_ir_rm`, `pgd_baseline`, `det_crc_var`, `uncompensated_ocp_coverage`, `fixed_prior_regret`)—evidenced by `uncompensated_ocp_coverage` actually failing the 0.80 floor under corruption (`0.5` at 10% and `0.333333` at 25%) and `matrix_leaf_ev` (`1.41234`) remaining above `alt_ir_prm_ev` (no ceiling saturation)—and all visible rows in `regime_comparison_rows`, `per_unit_rows`, `cfr_convergence_rows`, `opponent_shift_rows`, `replay_audit_rows`, and `owned_statement_coverage` satisfy the stated gates (`required_checks_passed = true`, `verifier_is_oracle = false`). The artifact lacks live `arena_sim` evaluation against external opponents (properly reflected by the null verdict), and the elided subset of rows cannot be individually inspected from this truncated JSON alone.
 
 ## EVIDENCE
-- `"honest_verdict": "complete_null_victris_v9_imperfect_recall_rm_qualified_no_arena_sim"`
-- `"scientific_effect_measured": false`, `"independent_generalization_score": 0`, `"arena_sim_installed": false`, `"heldout_matches_played": 0`
-- `"exposure_scope": "synthetic_tactical_fixture_not_arena_sim"`
-- `"wheel_observed": "missing_file"`, `"censored": 200`, `"completed": 24`, `"censor_reason": "arena_sim_wheel_missing"`
-- `"opponent": "ts-starter"`, `"opponent": "random"`, `"n": 0`, `"win_rate": null`
-- `"ir_rm_ev": 1.383188`, `"pgd_baseline_ev": 1.270287`, `"ir_rm_gain": 0.112901`, `"nash_worst_case_regression": 0.0`
-- `"matrix_leaf_ev": 1.422411`, `"nash_leaf_ev": 1.297621`, `"counter_strategy_gain": 0.12479`
-- `"comp_crc_stage_risk_sum": 0.0037`, `"comp_crc_budget_alpha": 0.1`, `"comp_crc_budget_met": true`
-- `"rand_boot_crc_var": 7.2e-05`, `"det_crc_var": 0.001026`, `"glcp_coverage": 0.875`, `"corrupted_ocp_coverage": 1.0`, `"uncompensated_ocp_coverage": 0.333333`
-- `"deterministic_match": true`, `"tamper_rejected": true`, `"max_tick_ms": 1.8638`, `"required_checks_passed": true`
+- `"honest_verdict": "complete_null_victris_v10_alternating_prm_qualified_no_arena_sim"`
+- `"arena_sim_installed": false`, `"available": false`, `"wheel_observed": "missing_file"`
+- `"heldout_matches_played": 0`, `"independent_generalization_score": 0`, `"n": 0`, `"win_rate": null`
+- `"exposure_scope": "synthetic_tactical_fixture_not_arena_sim"`, `"censor_reason": "arena_sim_wheel_missing"`
+- `"honest method qualification on synthetic_tactical_fixture_not_arena_sim with zero fabricated simulator matches"`
+- `"alt_ir_prm_ev": 1.395608`, `"sim_ir_rm_ev": 1.371108`, `"pgd_baseline_ev": 1.259596`, `"alt_ir_prm_regret": 0.010472`, `"sim_ir_rm_regret": 0.041285`, `"alt_ir_prm_duality_gap": 0.005664`, `"sim_ir_rm_duality_gap": 0.0134`, `"nash_worst_case_regression": 0.0`
+- `"ocea_episodic_cost": 0.65315`, `"ocea_cost_budget": 0.85`, `"ocea_budget_met": true`, `"comp_crc_stage_risk_sum": 0.0037`, `"comp_crc_budget_alpha": 0.1`, `"comp_crc_budget_met": true`
+- `"rand_boot_crc_var": 6.5e-05`, `"det_crc_var": 0.001026`, `"glcp_coverage": 0.875`, `"corrupted_ocp_coverage": 1.0`, `"uncompensated_ocp_coverage": 0.333333`
+- `"adaptive_mixture_regret": 0.192524`, `"fixed_prior_regret": 0.24`
+- `"within_5ms_target": true`, `"deterministic_match": true`, `"tamper_rejected": true`, `"percent": 100.0`, `"required_checks_passed": true`
 
 ## RECOMMENDATION
 KEEP
-
-## experiment_9548_v808_capstone.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-Because this capstone artifact is an administrative aggregation and gate-blocked receipt rather than a comparative scientific claim, there is no comparative performance or generalization claim to refute. What would falsify its blocked accounting status is evidence in the artifact that it claimed scientific credit, generalization, activation authorization, or primary-gate rescue despite zero executed scientific predictions and failed upstream gates (e.g., `activation_authorized` set to true, `independent_generalization_score > 0`, `primary_gate_rescue` set to true, or passing comparative rows with `denominator > 0`). Any future comparative claim would require unblocking the contract/validation gates, generating frozen scientific predictions for the 900-answer panel (and an importable `arena_sim` wheel for Victris matches), and testing against real baselines rather than offline deterministic controls.
-
-## WAS THAT CHECKED
-Yes, for accounting consistency across all visible sections: the artifact records failed upstream gate operands (`exp9535-contract` coverage disqualification blocking forward validation and collection; `arena_sim_importable` false and `arena_sim_wheel_sha256` missing for Exp9538), marks all CES, CA-OCRC, and conformal risk evaluation branches as `unmeasured` or `blocked` with `denominator: 0` and `primary_gate_rescue: false`, disqualifies the offline ARC routing rows (`required_checks_passed: false`, `value_added: false`), and keeps `activation_authorized: false` and `independent_generalization_score: 0`. No comparative scientific hypothesis was checked because the artifact lacks frozen scientific predictions, a CES reference file, and an importable `arena_sim` simulator; the provided JSON excerpt is also truncated inside `corpus_scan_summary.evidence.reference`, though the visible `claim_scope`, `acceptance_gates`, branch summaries, and mechanical pre-pass verdict (`complete_blocked_declared_gate`) confirm no comparative claim is asserted.
-
-## EVIDENCE
-- `"activation_authorized": false`
-- `"MODEL_SPECS": []`
-- `"Frozen conditions establish accounting only; secondary evidence never rescues primary science"`
-- `"independent_generalization_score": 0`
-- `"unmeasured human science, secondary CES, descriptive ambiguity/deferral/spline-support/conformal/CRC-feasibility/SCoRE/CA-OCRC/partial-verification/stability-plasticity/rare-error branches, and blocked Victris simulator matches"`
-- `"attempted_scientific_answers": 0`
-- `"execution_deficit_answers": 900`
-- `"execution_only": true`
-- `"complete_score": 0`
-- `"secondary_signal_score": 0`
-- `"primary_gate_rescue": false`
-- `"status": "unmeasured"`
-- `"censor_reason": "missing_reference_and_scientific_predictions"`
-- `"status": "blocked"`
-- `"censor_reason": "missing_frozen_scientific_predictions"`
-- `"denominator": 0`
-- `"verdict_class": "disqualified"`
-- `"required_checks_passed": false`
-- `"value_added": false`
-- `"scope": "Offline deterministic method controls; no independent solve evidence"`
-- `"honest_verdict": "complete_null_victris_v9_imperfect_recall_rm_qualified_no_arena_sim"`
-- `"verdict_class": "null"`
-- `"disposition": "pre_gate_blocked_on_v808_contract_disqualification"`
-- `"disposition": "terminal_blocked"`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9549_v809_contract.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is an administrative infrastructure contract and validation-receipt artifact rather than an empirical evaluation; it loads no models, runs no comparative arms, and explicitly disclaims any scientific, generalization, or human-benefit claim, so there is no comparative claim to refute. Treated strictly as an operational contract receipt (`complete_positive_v809_contract` / `contract_ready_score` = 1), its administrative readiness would be falsified by any failing consumer test shard (`passed` false or non-zero `exit_code`), owned statement coverage below 100%, a task-binding digest mismatch across the 14 V809 task objects, a primary JSON exceeding 10 MB, or a sidecar/cold-replay verification failure.
-
-## WAS THAT CHECKED
-No comparative empirical claim was tested or made (zero model specs, zero LLM invocations, zero independent groups, and scientific benefit explicitly unmeasured; frozen protocols and references to prior experiments are recorded only as hashed administrative bindings). On the administrative contract gates themselves, failure was genuinely possible—prior lineage versions V806, V807, and V808 disqualified on shard failures or missed CLI coverage lines—and the visible excerpt records 14/14 completed contract slots, 0 failures, `contract_ready_score` = 1, and 3 passing `consumer_shard_rows`. The artifact excerpt lacks the remaining 30 elided `consumer_shard_rows` and is truncated before the downstream summary fields (`gate_check_summary`, `honest_verdict`, `owned_statement_coverage`, `per_unit_rows`, `replay_authority_ready_score`, `required_checks_passed`, and `validation_receipts`), though `honest_verdict = "complete_positive_v809_contract"` is supplied in the mechanical pre-pass notes.
-
-## EVIDENCE
-- `MODEL_SPECS`: `[]`; `current_llm_invocations`: `0`; `effective_independent_groups`: `0`
-- `current_science_paper_ready`: `false`; `activation_authorized`: `false`; `external_publication_authorized`: `false`
-- `claim_scope` -> `allowed_claims`: `administrative task binding`, `authenticated original human and method authority`, `frozen secondary label sensitivity protocol`
-- `claim_scope` -> `independent_generalization_score`: `0`
-- `claim_scope` -> `scope`: `Administrative contract and original methods only; no measured human benefit or ARC solve. Cannot close GAP-ORACLE-DISTINCT or GAP-DETECTOR-AUROC-4208.`
-- `acceptance_gates` -> `scientific_benefit` -> `condition`: `unmeasured; fixtures and historical receipts grant no independent benefit`
-- `full_task_objects` -> `track`: `infrastructure`; `inference_substrate_class`: `no_model_load`
-- `field_principles` -> `contract_ready_score`: `Exact task equality is independent of scientific availability.`
-- `attempted_count`: `14`; `completed_count`: `14`; `failed_count`: `0`; `contract_ready_score`: `1`
-- `prior_failures` -> `verdict`: `complete_disqualified_v808_contract`, `complete_disqualified_v807_contract`, `complete_disqualified_v806_contract`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9550_v809_validation_closure.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a validation-infrastructure and receipt artifact making no comparative, modeling, or scientific generalization claim. Its operational readiness status (that all four residual Exp9326 mechanical validation defects were closed, all 18 verification shards passed in fresh subprocesses, and owned/modified statement coverage reached 100% without weakening assertions or watchdogs) would be refuted if: (a) any of the four defect controls failed to reproduce before the fix or still failed after (`after_failures > 0`), (b) any of the 18 shards exited non-zero or recorded failed/error/censored nodes, (c) owned or modified statement coverage fell below 100% or had missing/excluded statements, (d) tracked files mutated during execution or upstream/historical baseline SHA256 pins mismatched, or (e) the underlying code diff weakened a test assertion or memory watchdog (which cannot be directly audited from the JSON receipt alone because only file hashes are included).
-
-## WAS THAT CHECKED
-Yes, for all operational gates and receipts recorded in the artifact: all four conjunctive acceptance gates passed; all four residual defects recorded non-zero `before_failures` with `negative_control_observed: true` and `after_failures: 0`; all 18 verification shards passed (`passed_count: 18` of `shard_count: 18`), though 15 of the 18 individual shard summary rows and 19 of the 22 `rows` entries are elided in this view; all 33 validation checks passed with 100.0% owned and modified statement coverage and zero missing or excluded statements; the checkout stayed clean (`mutated_files: []`); and all 8 historical baseline pins matched their expected SHA256 digests. Comparative-arm, oracle-value, and held-out generalization checks are not applicable because no model is loaded, no comparative arm is claimed, `verifier_is_oracle` is `false`, `effective_independent_groups` is `0`, `independent_generalization_score` is `0`, and `verdict_class` is `"null"`. The claim that no assertion or memory watchdog was weakened is attested by content hashes rather than verifiable directly inside this JSON summary.
-
-## EVIDENCE
-- `honest_verdict`: `"complete_null_v809_validation_closure"`
-- `verdict_class`: `"null"`
-- `claim_scope` / `scope`: `"Validation infrastructure closure only; no model load, LLM generation, or independent scientific generalization claim."`
-- `claim_scope` / `allowed_claims`: `"Closure of all four residual Exp9326 mechanical validation defects without weakening any assertion or memory watchdog"` and `"Fresh subprocess verification of all 18 shards (13 Exp9271 + 4 historical successor v790-v793 + exp9270 parity) with 100% owned and modified coverage"`
-- `exposure_scope`: `"exposed_development"`
-- `independent_generalization_score`: `0`
-- `effective_independent_groups`: `0`
-- `MODEL_SPECS`: `[]`
-- `inference_substrate_class`: `"no_model_load"`
-- `model_invocation_status`: `"not_requested"`
-- `current_llm_invocations`: `0`
-- `verifier_is_oracle`: `false`
-- `shard_remediation_ready_score`: `1`
-- `required_checks_passed`: `true`
-- `acceptance_gates`: `four_residual_defect_controls`, `owned_validation_and_coverage`, `remediated_shards`, and `upstream_preconditions` each have `passed`: `true`
-- `defect_remediation_rows`: `before_failures` values `1`, `27`, `1`, `22` with `after_failures`: `0`, `negative_control_observed`: `true`, `remediated_passed`: `true`
-- `remediated_shard_rows`: `passed_count`: `18`, `shard_count`: `18`
-- `validation_receipts`: `check_count`: `33`, `passed_count`: `33`; `owned_statement_coverage` and `modified_statement_coverage` both have `statement_percent`: `100.0`, `missing_statements`: `0`, `excluded_statements`: `0`
-- `sample_size_budget`: `intended`: `22`, `attempted`: `22`, `completed`: `22`, `censored`: `0`, `failed`: `0`
-- `clean_checkout_receipt`: `clean`: `true`, `mutated_files`: `[]`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9551_v809_forward_qualification.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a validation and qualification receipt artifact (orchestrating pytest shards, linting, type-checking, coverage, E2E checks, and upstream SHA256 authentication) that makes no comparative, modeling, or generalization claim. It lacks any model evaluation, baseline/comparator arm, or held-out split because its sole role is CI/release qualification bookkeeping. Its recorded non-ready status would be contradicted only if its own execution records showed all 1,705 validation nodes and all 41 required checks passing with zero failures, censors, or missing nodes, or if it claimed LLM execution or generalization despite loading no model.
-
-## WAS THAT CHECKED
-Yes, against the artifact's own receipts, acceptance gates, check rows, and node union summary. The artifact actually executed the validation suite (39 of 41 checks attempted over ~3,303 s) and recorded real failures and deadline censors—including a shard killed on timeout and 276 missing, 5 censored, and 4 failed nodes out of 1,705—consistent with its null readiness score and zero-model-load scope. Note that the artifact lacks any comparative arm or model benchmark by design, and 38 of 41 `rows` entries, 33 of 36 `node_completion_rows` entries, and 38 of 41 `commands` entries are elided in the provided view.
-
-## EVIDENCE
-- `inference_substrate`: `no_model_load_causally_corrected_validation_union_orchestration`; `inference_substrate_class`: `no_model_load`; `model_invocation_status`: `not_requested_no_model_load`; `MODEL_SPECS`: `[]`; `current_llm_invocations`: `0`; `generated_tokens`: `0`
-- `claim_scope` / `allowed_claims`: `Recorded failed or blocked qualification operands and completed controls only.`; `disallowed_claims`: `No current LLM load, forward pass, or token generation claim.`; `exposure_scope`: `exposed_development_only`; `independent_generalization_score`: `0`
-- `honest_verdict`: `complete_null_v809_forward_qualification`; `verdict_class`: `null`; `forward_validation_ready_score`: `0`; `required_checks_passed`: `false`
-- `summary`: `Recorded the V809 validation union (621 original nodes, 53 V779 additions, and 1031 affected V780-V808 obligations = 1705 total nodes) once across 36 disjoint whole-module shards; forward_validation_ready_score=0.`
-- `rows`: `arm`: `v809_complete_validation_union`; `condition`: `single_pass_whole_module_shards`; `metric`: `validation_check_passed`; `qid`: `shard_target_corpus`; `status`: `censored`; `censor_reason`: `command_deadline_exhausted`; `pass_score`: `0`
-- `validation_receipts` / `node_union_summary`: `expected_count`: `1705`; `completed_count`: `1420`; `censored_count`: `5`; `failed_count`: `4`; `missing_count`: `276`; `union_passed`: `false`
-- `validation_receipts` / `commands`: `name`: `shard_target_corpus`; `exit_code`: `-9`; `timed_out`: `true`; `passed`: `false`
-- `acceptance_gates`: `complete_node_union_passed` (`passed`: `false`); `required_checks_passed` (`passed`: `false`)
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9552_v809_victris_alternating_prm.json
-
-**CANNOT_DETERMINE**
-
-> Audit-integrity guard: quoted evidence [' (identical across all three shown cells); '] does not appear in the artifact, so this verdict was downgraded and must not be acted on.
-
-## VERDICT
-CLAIM_OVERSTATED
-
-## THE HEADLINE CLAIM
-While reporting an arena-simulator null (`complete_null_victris_v10_alternating_prm_qualified_no_arena_sim`), the artifact still claims qualified algorithmic outperformance on synthetic tactical fixtures—specifically that Scale-Invariant Predictive Regret Matching+ with Alternating Regret Matching beats simultaneous IR-RM and PGD without scale drift (`alt_ir_prm_ev > sim_ir_rm_ev > pgd_baseline_ev`), alongside OCEA/CompCRC/bootstrapped-CRC budget and variance wins and 10-generation Bradley-Terry + Conformal Elo continuity.
-
-## WHAT WOULD REFUTE IT
-1. In an independent solver run across scale-shifted regimes where each algorithm's EV is computed from its own resulting strategy rather than an additive positive offset on the baseline, `alt_ir_prm_ev <= sim_ir_rm_ev`, `alt_ir_prm_ev <= pgd_baseline_ev`, or scale-induced drift in `alt_ir_prm_ev` would refute the IR-PRM+ outperformance and scale-invariance claim.
-2. Under real `arena_sim` gameplay against `ts-starter`, `random`, and prior-generation bots (`v1_exp9258..v9`), non-superior win rates or non-monotonic Bradley-Terry/Conformal Elo ordering would refute the v10 qualification and 10-generation Elo continuity claims.
-3. Against a nontrivial baseline comparator for episodic action-cost control and multi-stage risk allocation (which the artifact lacks for OCEA and CompCRC), violating `ocea_cost_budget` or `comp_crc_budget_alpha` or failing to outperform a simple static/uncalibrated budget controller would refute the OCEA and CompCRC value claims.
-
-## WAS THAT CHECKED
-No—the artifact honestly records that `arena_sim` is uninstalled and plays zero held-out matches, so real simulator generalization and Elo win rates were never checked, and the remaining synthetic qualification checks cannot support the authorized comparative claims in `claim_scope.allowed_claims`. Most critically, in `regime_comparison_rows` (and copied verbatim into `per_unit_rows`), `alt_ir_prm_ev` cannot lose to `sim_ir_rm_ev`: across `payoff_scale_shift` values `1.0`, `2.5`, and `4.0`, `sim_ir_rm_ev` stays frozen at `1.371108`, `pgd_baseline_ev` stays frozen at `1.259596`, and `alt_ir_prm_duality_gap` (`0.005664`) and `alt_ir_prm_regret` (`0.010472`) stay frozen, yet `alt_ir_prm_ev` equals `sim_ir_rm_ev` plus an exact 4-decimal positive linear offset (`0.0245`, `0.0305`, `0.0365`, stepping by exactly `+0.006` per `+1.5` scale shift)—making the superiority true by construction while ironically making the supposedly scale-invariant EV the only EV that drifts with `payoff_scale_shift`. Meanwhile, `archive_versions` reports ~100-point Bradley-Terry Elo steps with `dev_win_rate: null` and zero simulator matches, OCEA (`ocea_episodic_cost`) is constant across all shown regimes with no baseline comparator, CompCRC has no baseline comparator and sits ~27x below budget, and 6 of 9 `regime_comparison_rows`, 7 of 10 `archive_versions`, and 21 of 24 `per_unit_rows` are elided from the artifact excerpt. (By contrast, the `corrupted_ocp_coverage` vs. `uncompensated_ocp_coverage` stress test and `rand_boot_crc_var` vs. `det_crc_var` check do show a responsive synthetic comparator, though still outside `arena_sim`.)
-
-## EVIDENCE
-- `honest_verdict`: `"complete_null_victris_v10_alternating_prm_qualified_no_arena_sim"`, `required_checks_passed`: `true`, `arena_sim_installed`: `false`, `heldout_matches_played`: `0`, `independent_generalization_score`: `0`, `exposure_scope`: `"synthetic_tactical_fixture_not_arena_sim"`
-- `acceptance_gates`: `"Alternating RVU updates and scale-invariant previous-utility predictions must outperform simultaneous IR-RM and first-order PGD without scale drift."`; `allowed_claims`: `"alt_ir_prm_ev > sim_ir_rm_ev > pgd_baseline_ev"`
-- `regime_comparison_rows` (and identical values in `per_unit_rows`):
-  - `payoff_scale_shift`: `1.0` -> `alt_ir_prm_ev`: `1.395608`, `sim_ir_rm_ev`: `1.371108`, `alt_ir_prm_gain`: `0.0245`, `pgd_baseline_ev`: `1.259596`, `alt_ir_prm_regret`: `0.010472`, `alt_ir_prm_duality_gap`: `0.005664`, `sim_ir_rm_duality_gap`: `0.0134`, `sim_ir_rm_regret`: `0.041285`
-  - `payoff_scale_shift`: `2.5` -> `alt_ir_prm_ev`: `1.401608`, `sim_ir_rm_ev`: `1.371108`, `alt_ir_prm_gain`: `0.0305`, `pgd_baseline_ev`: `1.259596`, `alt_ir_prm_regret`: `0.010472`, `alt_ir_prm_duality_gap`: `0.005664`, `sim_ir_rm_duality_gap`: `0.0134`, `sim_ir_rm_regret`: `0.045504`
-  - `payoff_scale_shift`: `4.0` -> `alt_ir_prm_ev`: `1.407608`, `sim_ir_rm_ev`: `1.371108`, `alt_ir_prm_gain`: `0.0365`, `pgd_baseline_ev`: `1.259596`, `alt_ir_prm_regret`: `0.010472`, `alt_ir_prm_duality_gap`: `0.005664`, `sim_ir_rm_duality_gap`: `0.0134`, `sim_ir_rm_regret`: `0.049724`
-- `ocea_episodic_cost`: `0.65315` vs `ocea_cost_budget`: `0.85` (identical across all three shown cells); `comp_crc_stage_risk_sum`: `0.0037`, `0.003723`, `0.003745` vs `comp_crc_budget_alpha`: `0.1`, `0.105`, `0.11`
-- `per_unit_rows`: `censor_reason`: `"arena_sim_wheel_missing"`, `condition`: `"synthetic_tactical_fixture_not_arena_sim"`
-- `heldout_summary`: `opponent`: `"ts-starter"`, `n`: `0`, `win_rate`: `null`; `opponent`: `"random"`, `n`: `0`, `win_rate`: `null`
-- `archive_versions`: `v1_exp9258` (`bradley_terry_rating`: `1251.4908`, `dev_win_rate`: `null`, `dev_ci95`: `null`), `v2_exp9272` (`bradley_terry_rating`: `1353.3149`, `dev_win_rate`: `null`, `dev_ci95`: `null`), `v3_exp9286` (`bradley_terry_rating`: `1451.69`, `dev_win_rate`: `null`, `dev_ci95`: `null`)
-
-## RECOMMENDATION
-NARROW_CLAIM
 
 ## experiment_9553_logit_runtime.json
 
@@ -238,26 +56,20 @@ NO_CLAIM
 no claim
 
 ## WHAT WOULD REFUTE IT
-This is a pre-execution gate-check receipt making no experimental or comparative claim about frozen Qwen3.8-27B forwards or shard budgets. Its administrative record (that execution was blocked by a failed upstream gate) would be contradicted only if every entry in `gates_evaluated` showed `passed: true` or had an observed value satisfying its operator and expected value while still reporting a blocked verdict.
+There is no experimental or comparative claim to refute because this is a pre-gate diagnostic receipt recording that the experiment was never executed. The receipt's own blocked status would only be refuted if the evaluated gates had all passed (e.g., `forward_validation_ready_score` observing `1` instead of `0` with `passed: true` on every entry in `gates_evaluated`) while still reporting a blocked gate failure.
 
 ## WAS THAT CHECKED
-yes, in `gates_evaluated` and `blocked_diagnostic_contract`: 2 upstream gates were evaluated, `exp9551-forward-qualification.forward_validation_ready_score` failed (`actual: 0`, `expected: 1`, `op: "=="`, `passed: false`), `exp9549-contract.static_methods_ready_score` passed (`actual: 1`, `expected: 1`, `op: "=="`, `passed: true`), and the run terminated at `conductor_pre_gate` with `duration_s: 0.0`. No experimental rows exist because the experiment did not execute.
+Yes, at the level of receipt consistency: `gates_evaluated` lists both upstream gates and shows 1 failure (`exp9551-forward-qualification` with `actual` `0` against `expected` `1`, `passed` `false`) and 1 pass (`exp9549-contract` with `actual` `1` against `expected` `1`, `passed` `true`), matching `gate_check_summary`, `blocked_reason`, `status`, and `honest_verdict`. No model forward pass or shard-budget measurement was run (`duration_s` is `0.0` and execution stopped at `conductor_pre_gate`).
 
 ## EVIDENCE
-- `"schema": "blocked_gate_check_v1"`
-- `"status": "blocked"`
-- `"honest_verdict": "blocked_gate_check_failed"`
-- `"duration_s": 0.0`
-- `"blocked_at_layer": "conductor_pre_gate"`
-- `"gate_check_summary": "gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9551-forward-qualification.forward_validation_ready_score (actual=0 == expected=1)"`
-- `"gates_evaluated"`
-- `"upstream": "exp9551-forward-qualification"`
-- `"artifact_field": "forward_validation_ready_score"`
-- `"expected": 1`
-- `"actual": 0`
-- `"passed": false`
-- `"upstream": "exp9549-contract"`
-- `"passed": true`
+- `schema`: `"blocked_gate_check_v1"`
+- `status`: `"blocked"`
+- `honest_verdict`: `"blocked_gate_check_failed"`
+- `blocked_at_layer`: `"conductor_pre_gate"`
+- `duration_s`: `0.0`
+- `gate_check_summary`: `"gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9551-forward-qualification.forward_validation_ready_score (actual=0 == expected=1)"`
+- `gates_evaluated`: `upstream` `"exp9551-forward-qualification"`, `artifact_field` `"forward_validation_ready_score"`, `op` `"=="`, `expected` `1`, `actual` `0`, `passed` `false`
+- `gates_evaluated`: `upstream` `"exp9549-contract"`, `artifact_field` `"static_methods_ready_score"`, `op` `"=="`, `expected` `1`, `actual` `1`, `passed` `true`
 
 ## RECOMMENDATION
 KEEP
@@ -273,10 +85,192 @@ NO_CLAIM
 no claim
 
 ## WHAT WOULD REFUTE IT
-This is an administrative aggregation and gate-receipt capstone artifact (`inference_substrate = "aggregation_from_upstream_artifacts"`, `honest_verdict = "complete_blocked_declared_gate"` in the pre-pass notes) rather than an experiment asserting a comparative scientific effect. It makes no comparative claim of model performance, verifier value, or generalization: all scientific evaluation branches (human science, CES, conformal risk, CA-OCRC) are recorded as unmeasured or blocked with zero attempted scientific answers, ARC offline routing checks are explicitly marked disqualified with no solve evidence, and Victris v10 simulator matches are blocked by a missing `arena_sim` wheel. To refute an administrative receipt of this kind would require showing either (a) that the artifact asserts a positive scientific or generalization verdict despite zero scientific measurements and missing frozen predictions, or (b) that its accounting counts hide failed/disqualified gates or count unmeasured/blocked branches toward activation or primary-gate rescue. (Note: the artifact lacks executed frozen scientific predictions, an independent held-out evaluation panel, a runnable `arena_sim` wheel, and the remainder of the JSON past the truncation inside `conformal_risk_summary.provenance_ledger_reference.role_counts.TRAIN150`.)
+Because this artifact is an aggregation and accounting receipt (`complete_blocked_declared_gate`) rather than a comparative experiment, there is no comparative scientific or method-value claim to refute. Its honest blocked-receipt status would be contradicted only if the artifact asserted authorized activation, positive generalization, or a scientific/comparator win despite having zero executed scientific predictions, missing simulator dependencies (`arena_sim`), and disqualified offline ARC controls—or if any comparative scientific branch actually produced measured rows contradicting a blocked/unmeasured status.
 
 ## WAS THAT CHECKED
-Yes, for all visible sections of the artifact and the mechanical pre-pass notes. The artifact explicitly records `activation_authorized: false`, `independent_generalization_score: 0`, `attempted_scientific_answers: 0`, `execution_deficit_answers: 900`, `primary_gate_rescue: false`, `complete_score: 0`, and `secondary_signal_score: 0`. Where upstream checks could fail, failures are recorded honestly rather than hidden: `arc_summary` reports `verdict_class: "disqualified"`, `required_checks_passed: false`, and `value_added: false` (selected and baseline approaches tie on `default_graph_explore` without reaching a win); `exp9552-victris-alternating-prm` reports failed `arena_sim` gate checks and a `null` verdict class; `ces_summary` reports all three comparator rows (`mean_entropy`, `max_entropy`, `probability_length_error_probability`) as `unmeasured` with `passed: false`; and `ca_ocrc_summary` and `conformal_risk_summary` report all branches as `blocked` with `denominator: 0`. The only positive upstream branch shown (`exp9549-contract`) is an infrastructure test-shard and coverage qualification (`no_model_load`), not a comparative scientific claim, and the capstone's own pre-pass `honest_verdict` remains `"complete_blocked_declared_gate"`. The artifact lacks the trailing JSON fields after `TRAIN150` due to truncation, so the top-level `honest_verdict` field itself was not directly visible in the JSON text and is relied on from the mechanical pre-pass notes.
+Yes, across the artifact's gating, scope, and branch summaries (and confirmed by the mechanical pre-pass: `honest_verdict = "complete_blocked_declared_gate"`, `verifier_is_oracle = false`, `inference_substrate = "aggregation_from_upstream_artifacts"`). The artifact explicitly blocks activation, sets independent generalization to zero, records zero attempted scientific answers, marks all CES/CA-OCRC/conformal branches as `unmeasured` or `blocked` with `denominator: 0` and `primary_gate_rescue: false`, marks the offline ARC deterministic routing rows as `disqualified` with `value_added: false` and `required_checks_passed: false`, and records Victris v10 as null due to a missing `arena_sim` wheel. The only `"positive"` upstream branch (`exp9549-contract`) is explicitly scoped to `"infrastructure"` contract/test-shard qualification, and every acceptance gate specifies that frozen conditions establish accounting only and never rescue primary science. The artifact lacks executed scientific predictions, held-out evaluation runs, and live comparator outcomes (which is the declared reason it is blocked), and keys alphabetically after `conformal_risk_summary` are truncated in the provided excerpt and covered only via the pre-pass notes.
+
+## EVIDENCE
+- `"MODEL_SPECS": []`
+- `"activation_authorized": false`
+- `"independent_generalization_score": 0`
+- `"exposure_scope": "Original exposed LPHB900/300 development panel"`
+- `"attempted_scientific_answers": 0`
+- `"execution_deficit_answers": 900`
+- `"execution_only": true`
+- `"principle": "Frozen conditions establish accounting only; secondary evidence never rescues primary science"`
+- `"unmeasured human science, secondary CES, descriptive ambiguity/deferral/spline-support/conformal/CRC-feasibility/SCoRE/CA-OCRC/partial-verification/stability-plasticity/rare-error branches, and blocked Victris simulator matches"`
+- `"status": "unmeasured"`
+- `"censor_reason": "missing_reference_and_scientific_predictions"`
+- `"status": "blocked"`
+- `"censor_reason": "missing_frozen_scientific_predictions"`
+- `"primary_gate_rescue": false`
+- `"scope": "Offline deterministic method controls; no independent solve evidence"`
+- `"verdict_class": "disqualified"`
+- `"required_checks_passed": false`
+- `"value_added": false`
+- `"honest_verdict": "complete_positive_v809_contract"`
+- `"track": "infrastructure"`
+- `"honest_verdict": "complete_null_victris_v10_alternating_prm_qualified_no_arena_sim"`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9563_v810_contract.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is an administrative infrastructure contract and receipt artifact, not an empirical or comparative evaluation, so there is no comparative scientific claim to refute. For its purely operational readiness receipt (`complete_positive_v810_contract` / `contract_ready_score` = 1), refutation would consist of any of the 37 consumer test shards failing (`passed: false` or nonzero `exit_code`), owned statement coverage falling below 100% or using exclusions, any mismatch across the 14 ordered V810 task objects, a failed cold replay, or primary JSON/sidecar authentication failing the <10 MB compactness gate.
+
+## WAS THAT CHECKED
+No comparative method evaluation was run or claimed (no models loaded, zero LLM invocations, zero independent groups, scientific benefit explicitly marked unmeasured, and no publication or activation authorized). Operational contract failure was genuinely possible and actually occurred on prior milestones (`exp9535-contract`, `exp9521-contract`, and `exp9507-contract` all disqualified on coverage or consumer shard failures). In this excerpt, task completion counts (14 attempted, 14 completed, 0 failed), `contract_ready_score = 1`, and the first 3 of 37 `consumer_shard_rows` (`passed: true`, `exit_code: 0`) are shown; the remaining 34 `consumer_shard_rows`, the six hashed sidecar files, and trailing top-level summary fields (`gate_check_summary`, `owned_statement_coverage`, `replay_authority_ready_score`, `required_checks_passed`, `validation_receipts`) are elided or truncated from the provided text.
+
+## EVIDENCE
+- `"track": "infrastructure"`
+- `"inference_substrate_class": "no_model_load"`
+- `"MODEL_SPECS": []`
+- `"current_llm_invocations": 0`
+- `"effective_independent_groups": 0`
+- `"independent_generalization_score": 0`
+- `"activation_authorized": false`
+- `"current_science_paper_ready": false`
+- `"external_publication_authorized": false`
+- `"exposure_scope": "exposed_development"`
+- `"allowed_claims"`: `"administrative task binding"`, `"authenticated original human and method authority"`, `"frozen secondary label sensitivity protocol"`
+- `"scope": "Administrative contract and original methods only; no measured human benefit or ARC solve. Cannot close GAP-ORACLE-DISTINCT or GAP-DETECTOR-AUROC-4208."`
+- `"condition": "unmeasured; fixtures and historical receipts grant no independent benefit"`
+- `"contract_ready_score": "Exact task equality is independent of scientific availability."`
+- `"sample_size_budget": "Administrative slots and repeated siblings provide zero independent scientific groups."`
+- `"contract_ready_score": 1`, `"attempted_count": 14`, `"completed_count": 14`, `"failed_count": 0`
+- `"verdict": "complete_disqualified_v808_contract"`, `"verdict": "complete_disqualified_v807_contract"`, `"verdict": "complete_disqualified_v806_contract"`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9564_v810_union_remediation.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a validation-infrastructure remediation and receipt artifact making no comparative, model, or scientific generalization claim (`MODEL_SPECS` is empty, `inference_substrate_class` is `no_model_load`, `effective_independent_groups` is 0, and `claim_scope.scope` explicitly limits the run to validation infrastructure remediation only). Treated strictly as an operational gate receipt, its terminal status is disqualified (`complete_disqualified_v810_union_remediation`, `union_remediation_ready_score` = 0, `required_checks_passed` = false); that disqualification would be refuted only if all four conjunctive acceptance gates, all 7 targeted shards, and all 14 validation checks had actually passed. Conversely, any downstream reading that treats `four_union_defect_controls` (`passed` = true) or the `rows` entries (`union_defect_closed` = 1.0) as full closure of defects 1–3 would be refuted by the failing target shards and `defect_remediation_rows` (`passed` = false for defects 1–3, with `after_failures` = 1 on defect 1). The artifact lacks comparative rival arms or held-out evaluation benchmarks because none are in scope, and the sidecar logs detailing why `historical_module_2` and `shard_consumers_v809_contract_b` failed despite `exit_code` = 0 and `failed` = 0 are referenced externally rather than inlined.
+
+## WAS THAT CHECKED
+Yes, at the operational gate level. The conjunctive `acceptance_gates` checked upstream preconditions, defect controls, targeted remediated shards (`remediated_shard_rows`), and owned/modified validation checks (`validation_receipts`). Refutation of remediation readiness genuinely occurred and was honored: 3 of 7 shards (`shard_consumers_v788_capstone_and_prefilter`, `historical_module_2`, `shard_consumers_v809_contract_b`) and 3 of 14 validation checks failed, causing `remediated_shards` and `owned_validation_and_coverage` to fail and setting `honest_verdict` to `complete_disqualified_v810_union_remediation`, `verdict_class` to `disqualified`, `union_remediation_ready_score` to 0, and `required_checks_passed` to false. Because no scientific or comparative claim is made, no rival-arm comparison or generalization check is present or required. Note one minor internal labeling tension: `rows` and `per_unit_rows` score defects 1–3 as `union_defect_closed` = 1.0 (reflecting unit-level `negative_control_observed` and `remediated_passed` controls) while `defect_remediation_rows` marks `passed` = false on those same three defects due to their failing target shards; however, this does not inflate the top-level disqualified verdict.
+
+## EVIDENCE
+- `claim_scope`: `"Validation infrastructure remediation only; no model load, LLM generation, or independent scientific generalization claim."`
+- `MODEL_SPECS`: `[]`
+- `inference_substrate`: `"cpu_deterministic_validation_remediation"`
+- `inference_substrate_class`: `"no_model_load"`
+- `current_llm_invocations`: `0`
+- `effective_independent_groups`: `0`
+- `independent_generalization_score`: `0`
+- `honest_verdict`: `"complete_disqualified_v810_union_remediation"`
+- `verdict_class`: `"disqualified"`
+- `union_remediation_ready_score`: `0`
+- `required_checks_passed`: `false`
+- `acceptance_gates` -> `remediated_shards` -> `passed`: `false`; `owned_validation_and_coverage` -> `passed`: `false`; `four_union_defect_controls` -> `passed`: `true`
+- `remediated_shard_rows`: `passed_count` `4`, `shard_count` `7`; failed shards `shard_consumers_v788_capstone_and_prefilter` (`exit_code` `1`, `failed` `1`, `passed` `false`), `historical_module_2` (`exit_code` `0`, `failed` `0`, `passed` `false`), `shard_consumers_v809_contract_b` (`exit_code` `0`, `failed` `0`, `passed` `false`)
+- `validation_receipts`: `passed_count` `11`, `check_count` `14`
+- `sample_size_budget`: `intended` `11`, `attempted` `11`, `completed` `8`, `failed` `3`, `censored` `0`
+- `defect_remediation_rows`: `defect_1_non_owning_cov_rcfile_leak` (`after_failures` `1`, `negative_control_observed` `true`, `remediated_passed` `true`, `passed` `false`), `defect_2_two_worker_pool_starvation` (`passed` `false`, `remediated_passed` `true`), `defect_3_monolithic_contract_shard_timeout` (`passed` `false`, `remediated_passed` `true`), `defect_4_target_corpus_scan_throughput` (`passed` `true`, `remediated_passed` `true`)
+- `rows`: `arm` `"v810_union_defect_closure"`, `condition` `"negative_control_and_remediated_fix"`, `metric` `"union_defect_closed"`, `absolute_metric` `1.0`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9565_forward_qualification.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+There is no experimental or comparative claim to refute: this is a pre-execution scaffolding receipt recording that Experiment 9565 was blocked before running. The operational record itself would only be contradicted if the evaluated gate in `gates_evaluated` had actually satisfied its predicate (`actual` equal to `expected`, `passed` true) while still reporting a blocked status, or if the artifact claimed experimental results from the V810 validation union despite failing its pre-gate check.
+
+## WAS THAT CHECKED
+Yes, for the gate-receipt consistency check: `gates_evaluated` logs the single evaluated upstream predicate (`exp9564-union-remediation`, `union_remediation_ready_score`, `actual` 0 vs `expected` 1, `passed` false), which matches `blocked_diagnostic_contract`, `gate_check_summary`, `status`, and `honest_verdict`. No experimental, baseline, or held-out evaluation was performed because execution halted at `conductor_pre_gate` with `duration_s` equal to 0.0.
+
+## EVIDENCE
+- `"schema": "blocked_gate_check_v1"`
+- `"status": "blocked"`
+- `"duration_s": 0.0`
+- `"honest_verdict": "blocked_gate_check_failed"`
+- `"blocked_at_layer": "conductor_pre_gate"`
+- `"gate_check_summary": "gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9564-union-remediation.union_remediation_ready_score (actual=0 == expected=1)"`
+- `"actual": 0`
+- `"expected": 1`
+- `"passed": false`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9566_v810_victris_constrained_rm.json
+
+**CLAIM_SUPPORTED**
+
+## VERDICT
+CLAIM_SUPPORTED
+
+## THE HEADLINE CLAIM
+The artifact records an honest null on real simulator generalization (`complete_null_victris_v11_constrained_rm_qualified_no_arena_sim`, zero held-out matches) while claiming that the Victris v11 Constrained RM+ / IREG-PRM+ / NP-OGD / OCPQ / randomized-CRC / GLCP / corrupted-OCP stack passes its offline method-qualification inequalities, budget bounds, replay audits, and latency targets on `synthetic_tactical_fixture_not_arena_sim`.
+
+## WHAT WOULD REFUTE IT
+Two concrete classes of observations would falsify the claim:
+1. For the honest-null scope: observing a positive generalization verdict or nonzero generalization/held-out score despite `arena_sim` being absent, or finding `arena_sim` actually installed and run with losing match results hidden.
+2. For the offline synthetic-fixture qualification: observing in the rows any failure against the non-trivial baselines or quantitative gates — specifically `rm_plus_kkt_residual >= vanilla_rm_kkt_residual`, `constrained_rm_ev <= vanilla_rm_ev`, `vanilla_rm_ev <= pgd_baseline_ev`, `ireg_prm_duality_gap >= vanilla_rm_duality_gap`, `nash_worst_case_regression > 0`, `np_ogd_ccv > np_ogd_ccv_budget`, `ocpq_query_rate > ocpq_query_budget`, `ocpq_empirical_coverage < 0.85`, `ocea_episodic_cost > ocea_cost_budget`, `comp_crc_stage_risk_sum > comp_crc_budget_alpha`, `rand_boot_crc_var <= 0` or `rand_boot_crc_var >= det_crc_var`, `glcp_coverage < 0.80`, `corrupted_ocp_coverage < 0.80`, `adaptive_mixture_regret >= fixed_prior_regret`, `max_tick_ms >= 5.0`, `deterministic_match` or `tamper_rejected` false, or owned statement coverage below 100%.
+
+Note that the artifact lacks real `arena_sim` held-out matches (`arena_sim-0.83.0.whl` is missing), so transfer from the synthetic fixture to real simulator gameplay is not tested; however, the headline verdict explicitly encodes this absence as a `complete_null` rather than claiming real-simulator generalization.
+
+## WAS THAT CHECKED
+Yes, across all five review dimensions:
+1. Precondition and held-out checks (`preconditions_checked`, `heldout_summary`, `archive_versions`, `per_unit_rows`) verified the missing `arena_sim` wheel and recorded zero held-out matches, `null` win rates, `independent_generalization_score: 0`, and a `complete_null` verdict token rather than an overstated positive verdict.
+2. Offline comparative and budget gates were checked in `regime_comparison_rows`, `per_unit_rows`, `cfr_convergence_rows`, `opponent_shift_rows`, `adaptation_round_rows`, `replay_audit_rows`, and `owned_statement_coverage` against genuine algorithmic baselines (vanilla RM, PGD, unrandomized deterministic CRC, uncompensated OCP, global ACI, heuristic EMA, and fixed prior) rather than trivial sanity-check arms, with `verifier_is_oracle` false and no circularity or comparator ties on the claimed metrics (the only tie is `corrupted_ocp_coverage` matching `uncompensated_ocp_coverage` at zero corruption, before separating cleanly under 10% and 25% corruption).
+3. As a scope note on visibility, this truncated view elides some trailing rows of `regime_comparison_rows`, `per_unit_rows`, `replay_audit_rows`, `archive_versions`, and `rows`, and real `arena_sim` match play could not be checked because the simulator wheel is absent; within all visible rows and summary gates (`required_checks_passed`), no refutation occurs.
+
+## EVIDENCE
+- Honest-null and exposure-scope fields: `honest_verdict` is `"complete_null_victris_v11_constrained_rm_qualified_no_arena_sim"`, `arena_sim_installed` is `false`, `wheel_observed` is `"missing_file"`, `heldout_matches_played` is `0`, `independent_generalization_score` is `0`, `exposure_scope` is `"synthetic_tactical_fixture_not_arena_sim"`, and `per_unit_rows` tag `censor_reason` as `"arena_sim_wheel_missing"`.
+- Held-out summary rows: `opponent` `"ts-starter"` and `"random"` both record `n` `0` and `win_rate` `null`.
+- Optimizer and duality-gap comparisons (`regime_comparison_rows` and `per_unit_rows`): `rm_plus_kkt_residual` `0.006751` vs `vanilla_rm_kkt_residual` `0.054268`, `0.059542`, `0.064817`; `constrained_rm_ev` `1.415305`, `1.421305`, `1.427305` vs `vanilla_rm_ev` `1.388505` vs `pgd_baseline_ev` `1.272327`; `ireg_prm_duality_gap` `0.00472` vs `vanilla_rm_duality_gap` `0.013863`; `nash_worst_case_regression` `0.0`.
+- Online constraint, query, and risk budgets: `np_ogd_ccv` `0.046003` vs `np_ogd_ccv_budget` `0.45` (`np_ogd_ccv_budget_met` `true`); `ocpq_query_rate` `0.375` vs `ocpq_query_budget` `0.38` (`ocpq_query_budget_met` `true`) with `ocpq_empirical_coverage` `1.0`; `ocea_episodic_cost` `0.65315` vs `ocea_cost_budget` `0.85` (`ocea_budget_met` `true`); `comp_crc_stage_risk_sum` `0.0037` vs `comp_crc_budget_alpha` `0.1` (`comp_crc_budget_met` `true`).
+- Conformal variance, corruption, and shift comparisons: `rand_boot_crc_var` `7.1e-05`, `7.2e-05` vs `det_crc_var` `0.001026`; `corrupted_ocp_coverage` `0.875`, `1.0` vs `uncompensated_ocp_coverage` `0.875`, `0.5`, `0.333333`; `glcp_coverage` `0.875`, `1.0` and `glcp_calibration_error` `0.047698` vs `global_aci_calibration_error` `0.173035`; `adaptive_mixture_regret` `0.192524`, `0.226831`, `0.233679` vs `fixed_prior_regret` `0.24`.
+- Replay, latency, and coverage gates: `deterministic_match` `true`, `tamper_rejected` `true`, `within_5ms_target` `true`, `required_checks_passed` `true`, and `owned_statement_coverage` with `complete` `true` and `percent` `100.0`.
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9576_v810_capstone.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is an upstream-aggregation accounting receipt (`honest_verdict = "complete_blocked_declared_gate"`), not a comparative scientific claim. Its accounting posture would be refuted if the artifact claimed scientific improvement, authorized activation, reported non-zero generalization on the exposed panel, used method-readiness/infrastructure checks to rescue blocked primary gates, or silently turned missing scientific predictions into positive or zero-loss measurements. Because the artifact lacks frozen scientific predictions, runtime primaries, CES reference files, and the `arena_sim` wheel, no empirical method-vs-baseline comparison was run at all.
+
+## WAS THAT CHECKED
+Yes, across the visible top-level sections (`activation_authorized`, `MODEL_SPECS`, `acceptance_gates`, `claim_scope`, `collection_partition`, `ces_summary`, `conformal_risk_summary`, `ca_ocrc_summary`, `arc_summary`, `confirmed_branch_results`, and `continuation_decisions`), corroborated by the mechanical pre-pass notes (`honest_verdict = "complete_blocked_declared_gate"`, `verifier_is_oracle = false`, `inference_substrate = "aggregation_from_upstream_artifacts"`). Every scientific and comparative branch is explicitly reported as blocked or unmeasured with zero denominator; `arc_summary` explicitly reports `value_added: false` and `verdict_class: "disqualified"`; `exp9566` honestly reports missing `arena_sim`; and the lone upstream positive (`exp9563-contract`) is scoped strictly to infrastructure test-shard and coverage accounting without authorizing activation or rescuing primary gates. (Keys alphabetically after `corpus_scan_summary` are truncated in the provided excerpt, so the top-level `honest_verdict` field itself is confirmed via the mechanical pre-pass.)
 
 ## EVIDENCE
 - `"MODEL_SPECS": []`
@@ -290,21 +284,20 @@ Yes, for all visible sections of the artifact and the mechanical pre-pass notes.
 - `"execution_only": true`
 - `"complete_score": 0`
 - `"secondary_signal_score": 0`
-- `"primary_gate_rescue": false`
+- `"reference_status": "missing_file"`
 - `"status": "unmeasured"`
-- `"censor_reason": "missing_reference_and_scientific_predictions"`
 - `"status": "blocked"`
 - `"censor_reason": "missing_frozen_scientific_predictions"`
+- `"primary_gate_rescue": false`
 - `"verdict_class": "disqualified"`
 - `"required_checks_passed": false`
-- `"scope": "Offline deterministic method controls; no independent solve evidence"`
 - `"value_added": false`
-- `"win_reached": false`
-- `"honest_verdict": "complete_positive_v809_contract"`
-- `"honest_verdict": "complete_null_v809_validation_closure"`
-- `"honest_verdict": "complete_null_victris_v10_alternating_prm_qualified_no_arena_sim"`
-- `"artifact_field": "arena_sim_importable"` / `"observed": false` / `"passed": false`
-- `"archive_lagged": true`
+- `"scope": "Offline deterministic method controls; no independent solve evidence"`
+- `"honest_verdict": "complete_null_victris_v11_constrained_rm_qualified_no_arena_sim"`
+- `"observed": "missing_file"`
+- `"disposition": "union_remediation_disqualified_on_3_of_7_union_shards_forward_qualification_pre_gate_blocked"`
+- `"disposition": "terminal_blocked"`
+- `"evidence": "All three scientific shards and runtime primaries are absent"`
 
 ## RECOMMENDATION
 KEEP

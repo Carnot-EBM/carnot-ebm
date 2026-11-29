@@ -23295,3 +23295,4 @@ code |
 | 2026-11-29 20:07 UTC | Exp9574: Audit primary gains, Helmholtz Free Energ | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9571-logit-admission) |
 | 2026-11-29 20:07 UTC | Exp9575: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9567-logit-runtime) |
 | 2026-11-29 20:44 UTC | Exp9576: Reconcile fourteen V810 outcomes, preserv | OK | 89 passed, 1 warning in 78.98s (0:01:18) |
+| 2026-11-29 22:10 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |

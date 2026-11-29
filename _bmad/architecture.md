@@ -1,5 +1,34 @@
 # Carnot — Architecture
 
+## V811 planned execution, three-residual union remediation, and learning boundary — 2026-11-29
+
+V811 proposes fourteen tasks, Exp9577–Exp9590. Planning changes no runtime code.
+V810 passed Exp9563 (37/37 shards, `contract_ready_score=1`), cut `shard_target_corpus`
+from `1800.67s` to `587.24s` in Exp9564, qualified Victris `v11_exp9566` offline in
+Exp9566, and surfaced three exact scheduling and budget residuals in Exp9564.
+Exp9577 scales LPT contract qualification to 41 balanced shards (30 parallel reporting
++ 11 serial no-trace Victris) with a `<15s` pre-flight CLI coverage gate and `<10 MB`
+sidecars. Exp9578 closes all three Exp9564 residuals without weakening any assertion
+or memory watchdog: a three-lane scheduler that runs private-CLI capstone shards
+(`shard_consumers_v788_capstone`, `historical_module_2`) in Lane 2 after `shard_target_corpus`
+finishes, an honest multi-subprocess budget on `historical_module_2`, and balanced
+opposite-half heavy contract partitions (`v809`, `v810`, `v811`). Exp9579 runs the
+complete three-lane clean-env union once.
+
+Exp9580 advances continuous self-learning (FR-11) to Victris `v12_exp9580` with
+Optimal Alternating Regret (`2608.24731`), Pooled Cost Projection (`OpenReview 2026`),
+and Audit-Certified Conformal Routing (`OpenReview 2026`) under `<5.0 ms/tick`
+GC-guarded timing. Frozen `unsloth/Qwen3.8-27B-GGUF` forward collection (`Exp9581`–`Exp9585`),
+five static energy arms (`Exp9586`), six delayed-learning arms plus non-interfering
+`ACR`/`PCP`/`2606.29054` shadows (`Exp9587`–`Exp9588`), complete service cost with
+`PCP`/`OCPQ`/`FuncCode` (`2609.26067`)/`discopt` leads (`Exp9589`), and unconditional
+reconciliation (`Exp9590`) retain all frozen bounds and claim boundaries.
+
+Design: `openspec/change-proposals/research-roadmap-vNEXT.md`.
+Proposed queue: `research-roadmap-next.yaml`. V810 design and queue are preserved
+byte-for-byte in `openspec/change-proposals/`. The active queue and conductor are
+unchanged.
+
 ## V810 planned execution, union remediation, and learning boundary — 2026-11-29
 
 V810 proposes fourteen tasks, Exp9563–Exp9576. Planning changes no runtime code.

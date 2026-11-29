@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-29 (Milestone 2026.11.811 staged planning)
+
+## 2026-11-29 UTC — Milestone 2026.11.811 staged research plan
+
+Staged milestone `2026.11.811` (`Exp9577`–`Exp9590`, 14 tasks across four phases) in `research-roadmap-next.yaml` (`sha256:3a6919d641c7543352cd0c746511d9c31145010873db4bd7b4b8e61c776449ef`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:d3862a0dff8fedfd360786345249bf9e53656d61baa59ef4d10ac97f67cb012c`) with exact byte, object, table, brace, and gate parity. Preserved V810 queue and design byte-for-byte in `openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml` (`sha256:708a4a32723ddbf3931805a66c35478f6480efc5ed01a1c5cc6cb3be2c1c6e71`) and `openspec/change-proposals/research-roadmap-v810-preserved-20261129.md` (`sha256:2d1cfe7d2d9e39c39625234a87467e78fa68e031acbf8de1e28a43625f084f6e`). Appended the 2026-11-29 V811 literature scan (`2608.24731`, OpenReview 2026 Pooled Cost Projection & Audit-Certified Conformal Routing, `2606.29054`, `2609.26067`, `2611.17309`, `2606.26476`, `2605.00960`, `2604.05042`, `2610.38173`, `discopt`) and V810 forensic findings to `research-references.md`. What's working: `Exp9563` (37/37 shards, `contract_ready_score=1`), `Exp9564` lossless `scan_corpus` acceleration (`shard_target_corpus` `1800.67s` -> `587.24s`, 100% owned/modified coverage), `Exp9566` (Victris `v11_exp9566` offline), and `Exp9576` (reconciliation). What's next: activate V811 so `Exp9577` qualifies 41 shards, `Exp9578` closes the three exact `Exp9564` scheduling/budget residuals, `Exp9579` clears `forward_validation_ready_score=1`, `Exp9580` upgrades Victris to `v12_exp9580`, and `Exp9581`–`Exp9589` run the frozen `unsloth/Qwen3.8-27B-GGUF` 900-answer human-panel benchmark. Active `research-roadmap.yaml` and `scripts/research_conductor.py` remain unchanged.
+
 **Last Updated:** 2026-11-29 (Milestone 2026.11.810 operational retrospective)
 
 ## 2026-11-29 UTC — Milestone 2026.11.810 operational retrospective

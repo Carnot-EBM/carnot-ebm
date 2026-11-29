@@ -1,5 +1,14 @@
 # Carnot — Changelog
 
+## 2026-11-29 UTC — Stage milestone 2026.11.811 research roadmap
+
+- Triggered by user instruction to plan the next research milestone after `2026.11.810` completed.
+- Audited all 14 V810 outcomes (`Exp9563` passed 37/37 shards and `contract_ready_score=1`; `Exp9564` cut `shard_target_corpus` from `1800.67s` to `587.24s` at 100% owned/modified coverage and surfaced three exact scheduling/budget residuals; `Exp9566` qualified Victris `v11_exp9566` offline; `Exp9576` reconciled all 14 outcomes).
+- Completed the primary arXiv and secondary channel scan and appended verified 2025–2026 leads (`2608.24731`, OpenReview 2026 Pooled Cost Projection & Audit-Certified Conformal Routing, `2606.29054`, `2609.26067`, `2611.17309`, `2606.26476`, `2605.00960`, `2604.05042`, `2610.38173`, `discopt`) to `research-references.md`.
+- Preserved V810 queue and design byte-for-byte in `openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml` and `openspec/change-proposals/research-roadmap-v810-preserved-20261129.md`.
+- Authored matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` for milestone `2026.11.811` (`Exp9577`–`Exp9590`, 14 tasks across four phases) scaling contract qualification to 41 shards, closing the three exact `Exp9564` scheduling/budget residuals via a three-lane clean-env scheduler in `Exp9578`–`Exp9579`, advancing Victris continuous self-learning to `v12_exp9580`, and retaining frozen `unsloth/Qwen3.8-27B-GGUF` (`model_load_no_generation`) for Phase 2–4.
+- Active `research-roadmap.yaml`, `scripts/research_conductor.py`, and git remote remain untouched.
+
 ## 2026-11-29 UTC — Operational retrospective for milestone 2026.11.810
 
 - Triggered by user instruction to write the operational retrospective for milestone `2026.11.810`: populated interpretive fields in `results/operational_retro_2026_11_810.json` (`carnot.operational_retro.v64`). Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 4 completed experiments (0 compute-bound, 4 synthesis-only) in 21.9 total wall-time minutes (22 minutes / 0.4 hours, 5 minutes average per experiment).
