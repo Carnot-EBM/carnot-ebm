@@ -510,15 +510,19 @@ def main(argv: list[str] | None = None) -> int:
 
     mapped = [
         "20261117"
-        if a == "20261128"
+        if a in {"20261128", "20261129"}
         else "invalid"
         if a in {"20261117", "20261121", "20261122"}
         else a
         for a in args
     ]
+    requested_date = "20261128" if "20261128" in args else "20261129"
     original_measure = measure
     with (
-        patch(__name__ + ".measure", lambda root, raw, _: original_measure(root, raw, "20261128")),
+        patch(
+            __name__ + ".measure",
+            lambda root, raw, _: original_measure(root, raw, requested_date),
+        ),
         binding(),
         patch.object(legacy.lifecycle, "child", bounded),
         patch.dict(

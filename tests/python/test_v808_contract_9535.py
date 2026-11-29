@@ -1022,9 +1022,16 @@ def child(directory, *args):
     """Cold processes start without checkout environment imports and retain coverage."""
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     env.pop("PYTHONPATH", None)
-    argv = [sys.executable, "-u", str(e.ROOT / e.CLI), *map(str, args)]
+    argv = [
+        "env",
+        "--unset=PYTHONPATH",
+        sys.executable,
+        "-u",
+        str(e.ROOT / e.CLI),
+        *map(str, args),
+    ]
     if env.get("COVERAGE_RCFILE"):
-        argv[1:2] = ["-m", "coverage", "run"]
+        argv[3:4] = ["-m", "coverage", "run"]
     print("[test9535] child_before", args, flush=True)
     result = subprocess.run(
         argv, cwd=directory, env=env, capture_output=True, text=True, timeout=300

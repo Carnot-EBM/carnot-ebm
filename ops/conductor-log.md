@@ -23244,3 +23244,5 @@ code |
 | 2026-11-29 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nondegenerate_lever_evidence age-week 1: OPEN 7 days |
 | 2026-11-29 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_zero_lever_delta_reasons age-week 1: OPEN 7 days: REAL_B |
 | 2026-11-29 00:32 UTC | Exp9535: Extract all three legacy Victris test fil | FAIL | Agy CLI error: Hard wall-clock cap after 4803s. Last output: cation and his |
+| 2026-11-29 01:18 UTC | Exp9535: Extract all three legacy Victris test fil | FAIL | Agy CLI error: Agy CLI error: Timed out |
+| 2026-11-29 01:20 UTC | Exp9535: Extract all three legacy Victris test fil | OK | Deliverable already exists in repo |
