@@ -54,6 +54,11 @@ _V806_CONFIG_PIN = "sha256:b18fa76b1340deca6457e4d37873682590563f52b785a969807aa
 _V806_CAPSTONE_CONFIG_PIN = (
     "sha256:1edf1a6b78545a1dc4f9816fc6eaa16ee3c46fe111f07cdd41eadbfabfbc5df7"
 )
+_V807_ARCHIVE_PIN = "sha256:7b57c5166bf91e65c43c19768ca64a20cec4c8498616df7532650240a96b702a"
+_V807_CONFIG_PIN = "sha256:c4680bac9e86cb61fd5321ff87ecb4b8e52fe72962a2ce539a24d3799a1ef923"
+_V807_CAPSTONE_CONFIG_PIN = (
+    "sha256:cc24afeaf85509818d8303aa59873de9daa0edd12e547a4c88855327fde7cb8d"
+)
 _COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
 _CACHE_FILE = _COLD_TERMINAL / "hci_caches_v1.pkl"
 _LOADED_CACHES: dict[str, Any] = (
@@ -233,6 +238,10 @@ CAPSTONES = {
     806: (
         "experiment_9520_v806_capstone.json",
         "sha256:8986396a2daf912ba76a0903921647f00d4919210c1ce19cd23ef93a9a684938",
+    ),
+    807: (
+        "experiment_9534_v807_capstone.json",
+        "sha256:661fecbc14f388b24187aa4474b00b17d4f4c10d0b74c090ee88f8b1e1202d3a",
     ),
 }
 
@@ -1039,6 +1048,67 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
         sources["research-roadmap.yaml"] = sources[
             "openspec/change-proposals/research-roadmap-v806-queue-preserved-20261128.yaml"
         ]
+    if generation == 807:
+        sources.update(
+            {
+                "openspec/change-proposals/v807-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v807-contract-inputs.json"),
+                    sha256=_V807_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/v807-capstone-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v807-capstone-inputs.json"),
+                    sha256=_V807_CAPSTONE_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v807-preserved-20261128.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v807-preserved-20261128.md"
+                    ),
+                    sha256="sha256:42c54d7f274d3128a380635d3c44247628267845f33c6d7a89b3656b5bb605c9",
+                ),
+                "openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml"
+                    ),
+                    sha256="sha256:6dbce6f97477e7b66470aa8c753b690b39bc8e7727046d52a3c0c8205fc15b5d",
+                ),
+                "results/experiment_9521_v807_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9521_v807_contract.json"),
+                    sha256="sha256:d13cd7dc2c3c6c68c51319e29a27cb03f0452eacb761a7dbc5b2867845a44431",
+                ),
+                "results/experiment_9524_v807_victris_depth_limited_counter.json": dict(
+                    path=str(
+                        ROOT / "results/experiment_9524_v807_victris_depth_limited_counter.json"
+                    ),
+                    sha256="sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d",
+                ),
+                "results/experiment_9534_v807_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9534_v807_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v807_slot in [
+            "exp9521-contract",
+            "exp9524-victris-depth-limited-counter",
+        ]:
+            authenticated(work["values"][v807_slot]["value"]["work_reference"], read=False)
+        v807_target = _COLD_TERMINAL / "v807_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v807_target), sha256=_V807_ARCHIVE_PIN), read=False)
+            if v807_target.exists()
+            else v807_target.write_bytes(
+                (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.807\n", 1)[0]
+            )
+        )
+        sources["research-complete.yaml"] = dict(path=str(v807_target), sha256=_V807_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v807-preserved-20261128.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml"
+        ]
     if generation in {785, 786, 787}:
         sources.update(
             {
@@ -1350,6 +1420,12 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
                 "results/experiment_9508_validation_closure.json",
                 "results/experiment_9510_v806_victris_consistent_exploitation.json",
                 "results/experiment_9520_v806_capstone.json",
+            },
+            807: {
+                "results/experiment_9521_v807_contract.json",
+                "results/experiment_9522_validation_closure.json",
+                "results/experiment_9524_v807_victris_depth_limited_counter.json",
+                "results/experiment_9534_v807_capstone.json",
             },
         }.get(generation, set()):
             target = destination / name

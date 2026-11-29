@@ -120418,3 +120418,132 @@ outside-checkout private CLI E2E-018/021 checks pass.
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9534-V807 | Implemented (`python/carnot/reporting/v807_capstone.py`, `python/carnot/reporting/v807_capstone_evidence.py`, `python/carnot/reporting/v807_capstone_reduction.py`, `scripts/experiments/experiment_9534_v807_capstone.py`, `results/experiment_9534_v807_capstone.json`) | Implemented (`tests/python/test_v807_capstone_9534.py`) |
+
+
+## Planned V808 contract, complete Victris serial no-trace extraction (29 shards), isolated V807 roots, and compact sidecar offload — 2026-11-28
+
+### REQ-REPORT-9535-V808: Isolate V780-V807 replay roots, extract all three remaining legacy Victris test files out of parallel_coverage into dedicated serial_no_trace shards, qualify twenty-nine bounded consumer shards (21 parallel_coverage reporting shards + 8 serial_no_trace Victris shards) under a 10 MB primary cap via hashed compact sidecars, and bind fourteen matching V808 tasks
+
+Exp9535 SHALL authenticate V807, V806, V805, V793, V792, V791, V790, and V789 primary
+outcomes without copying bulky inline arrays:
+- V807 Exp9521 (`results/experiment_9521_v807_contract.json`,
+  `sha256:d13cd7dc2c3c6c68c51319e29a27cb03f0452eacb761a7dbc5b2867845a44431`,
+  `honest_verdict="complete_disqualified_v807_contract"`,
+  `contract_ready_score=0`, `replay_authority_ready_score=0`,
+  `source_ready_score=0`, `static_methods_ready_score=0`,
+  `online_methods_ready_score=0`), Exp9522
+  (`results/experiment_9522_validation_closure.json`,
+  `sha256:99dd6baadb88ec7d035e34b3cb79ff485ec862c0294268be4db4b616dbf6207e`,
+  `honest_verdict="blocked_gate_check_failed"`), Exp9524
+  (`results/experiment_9524_v807_victris_depth_limited_counter.json`,
+  `sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d`,
+  `honest_verdict="complete_null_victris_v8_depth_limited_counter_qualified_no_arena_sim"`,
+  `victris_v8_ready_score=1`), Exp9534
+  (`results/experiment_9534_v807_capstone.json`,
+  `sha256:661fecbc14f388b24187aa4474b00b17d4f4c10d0b74c090ee88f8b1e1202d3a`,
+  `honest_verdict="complete_blocked_declared_gate"`,
+  `reconciliation_ready_score=1`), and
+  `results/operational_retro_2026_11_807.json`
+  (`sha256:fa421b7c8d1c82bf5b95d67621f12f4327d9157a75a2e2ef7940d4667c3bb5bb`,
+  `experiments_completed=3`).
+- V806 Exp9507/Exp9508/Exp9510/Exp9520 and `results/operational_retro_2026_11_806.json`,
+  V805 Exp9493/Exp9496/Exp9506 and `results/operational_retro_2026_11_805.json`,
+  plus V793 Exp9325/Exp9326/Exp9327, V792 Exp9311/Exp9312/Exp9314,
+  V791 Exp9297/Exp9298/Exp9300, V790 Exp9296, and V789 Exp9270/Exp9271.
+
+Exp9535 SHALL add generation `807` to `python/carnot/reporting/historical_contract_inputs.py`
+using the preserved V807 queue
+(`openspec/change-proposals/research-roadmap-v807-queue-preserved-20261128.yaml`,
+`sha256:6dbce6f97477e7b66470aa8c753b690b39bc8e7727046d52a3c0c8205fc15b5d`),
+preserved V807 design
+(`openspec/change-proposals/research-roadmap-v807-preserved-20261128.md`,
+`sha256:42c54d7f274d3128a380635d3c44247628267845f33c6d7a89b3656b5bb605c9`),
+`openspec/change-proposals/v807-contract-inputs.json`
+(`sha256:c4680bac9e86cb61fd5321ff87ecb4b8e52fe72962a2ce539a24d3799a1ef923`),
+and `openspec/change-proposals/v807-capstone-inputs.json`
+(`sha256:cc24afeaf85509818d8303aa59873de9daa0edd12e547a4c88855327fde7cb8d`),
+omitting post-run V807 deliverables for `suite == "contract"` on generation `807`
+while preserving V780-V806 pins and the proven `_YAML_CACHE` bytes-only
+`>= 1_000_000` LRU cap of 2 with `deepcopy`.
+
+Exp9535 SHALL expand `SHARDS` in `python/carnot/reporting/v808_contract.py` to
+twenty-nine bounded consumer shards (21 `parallel_coverage` reporting shards + 8
+`serial_no_trace` Victris shards) by extracting all three remaining legacy Victris test
+files out of `parallel_coverage` into dedicated `serial_no_trace` shards
+(`tests/python/test_victris_energy_bot_9258.py` from `direct_consumers_v788_contract_b`
+into `direct_consumers_v788_victris`, `tests/python/test_victris_epo_trainer_9272.py`
+from `direct_consumers_v789` into `direct_consumers_v789_victris`, and
+`tests/python/test_victris_ensemble_selfplay_9286.py` from `direct_consumers_v790` into
+`direct_consumers_v790_victris`) and adding `direct_consumers_v807_contract`
+(`tests/python/test_v807_contract_9521.py`, `deadline=1800`),
+`direct_consumers_v807_victris`
+(`tests/python/test_victris_depth_limited_counter_9524.py`, `deadline=1200`), and
+`direct_consumers_v807_capstone` (`tests/python/test_v807_capstone_9534.py`,
+`deadline=1800`). It SHALL define
+`VICTRIS_LATENCY_SHARDS = frozenset(("direct_consumers_v788_victris", "direct_consumers_v789_victris", "direct_consumers_v790_victris", "direct_consumers_v791_victris", "direct_consumers_v792_victris", "direct_consumers_v805_victris", "direct_consumers_v806_victris", "direct_consumers_v807_victris"))`,
+verify exact 25-node disjoint cover across `direct_consumers_v788_contract_a` (11 nodes)
++ `direct_consumers_v788_contract_b` (10 nodes) + `direct_consumers_v788_victris` (4 nodes),
+slice commands dynamically with `shard_end = 1 + len(SHARDS)`, execute `owned_tests` and
+the 21 non-Victris reporting shards inside `ThreadPoolExecutor(max_workers=8)` with
+`coverage run`, and execute all 8 `VICTRIS_LATENCY_SHARDS` serially (`concurrency=1`)
+after the parallel pool drains without `coverage run` tracing (unsetting
+`COVERAGE_FILE`, `COVERAGE_RCFILE`, and `COVERAGE_PROCESS_START`). It SHALL offload
+bulky tables (`previous_outcome_rows`, `source_references`, `gate_check_details`,
+`validation_scope_manifest`, `validation_obligations`, `historical_input_roots`) to
+hashed compact sidecars referenced in `compact_table_references` while retaining compact
+per-check `gate_check_summary` rows so `results/experiment_9535_v808_contract.json`
+remains strictly below 10 MB (`10_485_760` bytes) with `> 4 MB` headroom, and compare
+all fourteen complete ordered V808 task objects (`exp9535` through `exp9548`) against
+`research-roadmap.yaml`. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9535-V808: Twenty-nine consumer shards (21 parallel_coverage reporting shards + 8 serial_no_trace Victris shards), zero Victris files in parallel_coverage, isolated V780-V807 roots, compact sidecar offload (<6 MB primary), coverage-list parity, and fourteen-task parity
+
+`owned_tests` and all 21 non-Victris reporting shards execute in the 8-worker parallel
+pool with `coverage run` against isolated V780 through V807 historical roots in fresh
+private processes outside the checkout without `PYTHONPATH`, with zero test paths
+containing `"victris"` in any `parallel_coverage` shard, and all 8
+`VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) without `coverage run`
+tracing after the parallel pool drains completely, passing every `<5.0ms` tick latency
+assertion and the unchanged 500 MB `pytest_memory_watchdog.py` threshold. The measured
+coverage file list equals `work["scope"]["owned_changed_paths"]` and reaches 100 percent
+statement coverage with zero exclusions. Bulky tables are written to hashed sidecars
+under `raw` and referenced in `compact_table_references` so
+`results/experiment_9535_v808_contract.json` stays strictly below 10 MB (`< 6 MB`
+target). When all 29 shards, owned tests, scoped Ruff check/format, strict mypy, spec
+coverage, and E2E-018/021 checks pass, `replay_authority_ready_score`,
+`source_ready_score`, `static_methods_ready_score`, `online_methods_ready_score`, and
+`contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9535-V808-CONTROLS: Zero-Victris-in-parallel_coverage invariant, dynamic shard_end serial no-trace scheduling controls, 25-node 3-way V788 partition controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness and sidecar tamper controls, isolated V780-V807 root tamper rejection, interleaved replay, and external absence controls
+
+No test target containing `"victris"` (case-insensitive) appears in any
+`parallel_coverage` shard. All 8 `VICTRIS_LATENCY_SHARDS` run strictly after
+`ThreadPoolExecutor(max_workers=8)` exits and without any `coverage run` argv prefix,
+while all 21 non-Victris reporting shards and `owned_tests` retain `coverage run` and
+collect 100 percent statement coverage across the exact `OWNED` file list with zero
+exclusions. Owned validation SHALL have an 1800-second ceiling so the complete
+private interleaved replay can finish within the shared measurement budget.
+All parallel coverage commands SHALL freeze `COVERAGE_CORE=sysmon`, using the
+installed Python monitoring core to count statements without repeated trace
+callbacks through historical parsing loops. Serial Victris commands SHALL
+remain plain pytest processes without coverage instrumentation.
+`verify_v788_contract_partition()` enforces an exact 11 + 10 + 4 = 25-node
+disjoint cover across `direct_consumers_v788_contract_a`,
+`direct_consumers_v788_contract_b`, and `direct_consumers_v788_victris`, raising
+`v788_contract_shard_partition_drift` on any dropped or overlapping test node.
+`_cached_safe_load` preserves its bytes-only `>= 1_000_000` 2-entry LRU bound and
+defensive `deepcopy`. The primary JSON deliverable
+`results/experiment_9535_v808_contract.json` remains strictly below 10 MB
+(`10_485_760` bytes) with `> 4 MB` headroom, and `compact_guard` and cold replay reject
+any oversized primary or tampered compact sidecar across all six sidecar tables in
+`TABLES`. Tampering with isolated V780-V793, V805, V806, or V807 historical roots or
+injecting post-run deliverables into isolated contract roots raises
+`historical_input_drift`. Interleaved replays and private CLI E2E-018/021 checks pass on
+authentic artifacts and fail on tampered or rehashed inputs.
+
+## Implementation Status (REQ-REPORT-9535-V808)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9535-V808 | Implemented (`python/carnot/reporting/v808_contract.py`, `python/carnot/reporting/v808_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9535_v808_contract.py`, `results/experiment_9535_v808_contract.json`) | Implemented (`tests/python/test_v808_contract_9535.py`) |
