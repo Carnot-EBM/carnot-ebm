@@ -1,5 +1,11 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-11-29 (Milestone 2026.11.808 operational retrospective)
+
+## 2026-11-29 UTC — Milestone 2026.11.808 operational retrospective
+
+Operational retrospective recorded in `results/operational_retro_2026_11_808.json` (schema `carnot.operational_retro.v64`), with updates appended to `ops/changelog.md` and `docs/research-log.md`. Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed synthesis-only experiments (0 compute-bound) across 5.9 total wall-time minutes (6 minutes / 0.1 hours, averaging 2 minutes per experiment): synthesis-only `Exp9548: Reconcile fourteen V808 outcomes, enforce <10 MB sidecar compactness, a` (5.01 min / 5min, `compute_bound: false`), synthesis-only `Exp9535: Extract all three legacy Victris test files into serial no-trace shards` (0.86 min / 1min, `compute_bound: false`), and synthesis-only `Exp9538: Advance Victris to v9 with Imperfect-Recall Regret Matching (2602.15252` (0.03 min / 0min, `compute_bound: false`). Because 0 compute-bound experiments ran, locked `gpu_idle_on_compute_bound_tasks` is `null`, `DualGPURunner` did not apply, and GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU telemetry). Next operational focus: pass cached serial no-trace shard extraction receipts from `Exp9535` (0.86 min / 1min) and Victris v9 Imperfect-Recall Regret Matching (2602.15252) artifacts from `Exp9538` (0.03 min / 0min) directly into fourteen-outcome V808 reconciliation and <10 MB sidecar compactness enforcement in `Exp9548` (5.01 min / 5min), persist direct per-experiment timestamps in the conductor to avoid `retro_timing_fallback` on 0 git-log commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
 **Last Updated:** 2026-11-28 (Milestone 2026.11.807 operational retrospective)
 
 ## 2026-11-28 UTC — Milestone 2026.11.807 operational retrospective

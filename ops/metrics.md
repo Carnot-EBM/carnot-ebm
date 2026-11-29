@@ -1,5 +1,15 @@
 # Carnot — Session Metrics
 
+## Session: 2026-11-29 Milestone 2026.11.808 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-29T02:40:01Z | 2026-11-29T02:41:15Z | Wrote operational retro for milestone 2026.11.808 (`results/operational_retro_2026_11_808.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
 ## Session: 2026-11-28 Milestone 2026.11.807 Operational Retrospective
 
 ### Turn Log
