@@ -169,6 +169,7 @@ def stream_prefilter_path(
     *,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     include_unicode_escape: bool = True,
+    compute_sha256: bool = True,
 ) -> dict[str, Any]:
     """Read to EOF so a negative decision and byte identity cover the entire file."""
     max_len = max((len(raw) for _, _, raw in sentinels), default=73)
@@ -180,7 +181,7 @@ def stream_prefilter_path(
     chunks_read = 0
     matched_sentinel: str | None = None
     unicode_escape_seen = False
-    digest = hashlib.sha256()
+    digest = hashlib.sha256() if compute_sha256 else None
     heartbeat = time.monotonic()
     deadline = float(os.environ.get("CARNOT_9256_DEADLINE", "inf"))
     with path.open("rb") as handle:
@@ -189,23 +190,24 @@ def stream_prefilter_path(
             if not chunk:
                 break
             bytes_read += len(chunk)
-            digest.update(chunk)
+            if digest is not None:
+                digest.update(chunk)
             chunks_read += 1
             if matched_sentinel is None:
-                buf = tail + chunk
-                if not use_fast_prefix or b"live_" in buf:
+                boundary = tail + chunk[:overlap]
+                if not use_fast_prefix or b"live_" in chunk or b"live_" in boundary:
                     for const_name, _, needle in sentinels:
-                        if needle in buf:
+                        if needle in chunk or needle in boundary:
                             matched_sentinel = const_name
                             break
                 if (
                     matched_sentinel is None
                     and not unicode_escape_seen
                     and include_unicode_escape
-                    and b"\\u" in buf
+                    and (b"\\u" in chunk or b"\\u" in boundary)
                 ):
                     unicode_escape_seen = True
-                tail = buf[-overlap:]
+                tail = (tail + chunk[-overlap:])[-overlap:]
             now = time.monotonic()
             if now - heartbeat >= 60:
                 log(f"stream_heartbeat path={path} bytes_read={bytes_read}")
@@ -222,7 +224,7 @@ def stream_prefilter_path(
     )
     return {
         "bytes_read": bytes_read,
-        "sha256": f"sha256:{digest.hexdigest()}",
+        "sha256": f"sha256:{digest.hexdigest()}" if digest is not None else None,
         "chunks_read": chunks_read,
         "overlap_bytes": overlap,
         "matched_sentinel": matched_sentinel,
@@ -292,6 +294,7 @@ def prefilter_evaluate_path(
     sentinels: tuple[tuple[str, str, bytes], ...] | None = None,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     include_unicode_escape: bool = True,
+    compute_sha256: bool = True,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     active = derive_sentinels(av)["sentinels"] if sentinels is None else sentinels
@@ -300,6 +303,7 @@ def prefilter_evaluate_path(
         active,
         chunk_size=chunk_size,
         include_unicode_escape=include_unicode_escape,
+        compute_sha256=compute_sha256,
     )
     if not pre["should_decode"]:
         return {
@@ -327,19 +331,29 @@ _ACTIVE_AV: Any = None
 _ACTIVE_SENTINELS: tuple[tuple[str, str, bytes], ...] = ()
 _ACTIVE_CHUNK_SIZE: int = DEFAULT_CHUNK_SIZE
 _ACTIVE_STOP_MONOTONIC: float = float("inf")
+_ACTIVE_COMPUTE_SHA256: bool = True
 
 
 def _enumerate_json_files(
     results_dir: Path,
 ) -> dict[str, tuple[Path, tuple[int, int, int, int]]]:
     found: dict[str, tuple[Path, tuple[int, int, int, int]]] = {}
-    for root_str, _, files in os.walk(results_dir):
-        for name in files:
-            if name.endswith(".json"):
-                path = Path(root_str) / name
-                st = path.stat()
-                rel = path.relative_to(results_dir).as_posix()
-                found[rel] = (path, (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns))
+    if not results_dir.exists():
+        return found
+    stack: list[tuple[str, str]] = [(str(results_dir), "")]
+    while stack:
+        curr_dir, prefix = stack.pop()
+        with os.scandir(curr_dir) as entries:
+            for entry in entries:
+                name = entry.name
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append((entry.path, f"{prefix}{name}/"))
+                elif name.endswith(".json"):
+                    st = entry.stat(follow_symlinks=entry.is_symlink())
+                    found[f"{prefix}{name}"] = (
+                        Path(entry.path),
+                        (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns),
+                    )
     return found
 
 
@@ -352,7 +366,11 @@ def _eval_batch(
             raise TimeoutError(f"scan_deadline:{path}")
         st_before = path.stat()
         res = prefilter_evaluate_path(
-            path, _ACTIVE_AV, sentinels=_ACTIVE_SENTINELS, chunk_size=_ACTIVE_CHUNK_SIZE
+            path,
+            _ACTIVE_AV,
+            sentinels=_ACTIVE_SENTINELS,
+            chunk_size=_ACTIVE_CHUNK_SIZE,
+            compute_sha256=_ACTIVE_COMPUTE_SHA256,
         )
         st_after = path.stat()
         out.append((path, st_before, res, st_after))
@@ -379,8 +397,10 @@ def scan_corpus(
     progress_every: int = 25000,
     scan_output: Path | None = None,
     stop_monotonic: float | None = None,
+    compute_sha256: bool = True,
 ) -> dict[str, Any]:
     global _ACTIVE_AV, _ACTIVE_SENTINELS, _ACTIVE_CHUNK_SIZE, _ACTIVE_STOP_MONOTONIC
+    global _ACTIVE_COMPUTE_SHA256
     av_mod = load_av() if av is None else av
     s_info = derive_sentinels(av_mod)
     sentinels = s_info["sentinels"]
@@ -448,129 +468,152 @@ def scan_corpus(
     env_out = os.environ.get("CARNOT_9256_SCAN_OUTPUT")
     out_target = scan_output or (Path(env_out) if env_out else None)
 
+    use_pool = prefilter_evaluate_path is _DEFAULT_PREFILTER_EVAL and (
+        total_files == 0 or total_files >= 32
+    )
+    active_compute_sha256 = compute_sha256 or out_target is not None
     _ACTIVE_AV = av_mod
     _ACTIVE_SENTINELS = sentinels
     _ACTIVE_CHUNK_SIZE = chunk_size
     _ACTIVE_STOP_MONOTONIC = stop_monotonic
-    use_pool = prefilter_evaluate_path is _DEFAULT_PREFILTER_EVAL and (
-        total_files == 0 or total_files >= 32
-    )
+    _ACTIVE_COMPUTE_SHA256 = active_compute_sha256
     max_batch = 256 if use_pool else 1
     batches: list[list[Path]] = []
-    for row in manifest_rows:
+    seen_keys: set[tuple[int, int, int, int]] = set()
+    rep_keys: list[tuple[int, int, int, int]] = []
+    for row_idx, row in enumerate(manifest_rows):
+        cache_key = tuple(row["stat_identity"]) if use_pool else (row_idx, 0, 0, 0)
+        if cache_key in seen_keys:
+            continue
+        seen_keys.add(cache_key)
+        rep_keys.append(cache_key)
         if not batches or len(batches[-1]) >= max_batch or int(row["size_bytes"]) > 16777216:
             batches.append([])
         batches[-1].append(Path(row["abs_path"]))
 
     idx = -1
+    eval_cache: dict[
+        tuple[int, int, int, int], tuple[Path, os.stat_result, dict[str, Any], os.stat_result]
+    ] = {}
+    rep_key_iter = iter(rep_keys)
     try:
         with _executor_map(use_pool) as mapper:
             for batch_out in mapper(_eval_batch, batches):
-                for path, st_before, res, st_after in batch_out:
-                    idx += 1
-                    rel = manifest_rows[idx]["path"]
-                    size_b = int(st_before.st_size)
-                    stratum = stratum_for_size(size_b)
-                    identity = (
-                        st_before.st_ino,
-                        st_before.st_size,
-                        st_before.st_mtime_ns,
-                        st_before.st_ctime_ns,
-                    )
-                    after_identity = (
-                        st_after.st_ino,
-                        st_after.st_size,
-                        st_after.st_mtime_ns,
-                        st_after.st_ctime_ns,
-                    )
-                    changed_files += int(identity != after_identity)
-                    changed_files += int(identity != tuple(manifest_rows[idx]["stat_identity"]))
-                    manifest_rows[idx]["sha256"] = res["sha256"]
-                    visited += 1
-                    total_bytes += size_b
-                    total_bytes_read += int(res["bytes_read"])
-
-                    s_bucket = stratum_Quick[stratum]
-                    s_bucket["file_count"] += 1
-                    s_bucket["total_bytes"] += size_b
-                    s_bucket["bytes_read"] += int(res["bytes_read"])
-                    s_bucket["elapsed_s"] += float(res["elapsed_s"])
-                    if s_bucket["first_path"] is None:
-                        s_bucket["first_path"] = rel
-                    s_bucket["last_path"] = rel
-
-                    status = res["decode_status"]
-                    if status == "skipped_eof_negative":
-                        safely_neg_count += 1
-                        s_bucket["safely_negative_eof_count"] += 1
-                    elif status == "malformed_or_unreadable":
-                        decoded_count += 1
-                        malformed_count += 1
-                        s_bucket["decoded_count"] += 1
-                        s_bucket["malformed_or_nondict_count"] += 1
-                    elif status == "non_dict_json":
-                        decoded_count += 1
-                        nondict_count += 1
-                        s_bucket["decoded_count"] += 1
-                        s_bucket["malformed_or_nondict_count"] += 1
-                    else:
-                        decoded_count += 1
-                        s_bucket["decoded_count"] += 1
-                        if res["is_positive"]:
-                            checked += 1
-                            s_bucket["positive_count"] += 1
-                            if res["is_offender"]:
-                                offenders.append((rel, res["duration_val"]))
-                                s_bucket["offender_count"] += 1
-
-                    keep_sample = stratum_samples[stratum] < (2 if stratum == "gt_16mb" else 16)
-                    if keep_sample:
-                        stratum_samples[stratum] += 1
-                    orig = (
-                        original_evaluate_path(path, av_mod)
-                        if keep_sample and size_b <= 1_048_576
-                        else res
-                    )
-                    p_match = (
-                        orig["is_positive"] == res["is_positive"]
-                        and orig["is_offender"] == res["is_offender"]
-                    )
-                    parity_discrepancies += int(not p_match)
-                    scan_rows.append(
-                        {
-                            "path": rel,
-                            "stratum": stratum,
-                            "size_bytes": size_b,
-                            "bytes_read": int(res["bytes_read"]),
-                            "decode_reason": res["decode_reason"],
-                            "decode_status": status,
-                            "original_positive": orig["is_positive"],
-                            "candidate_positive": res["is_positive"],
-                            "original_offender": orig["is_offender"],
-                            "candidate_offender": res["is_offender"],
-                            "parity_match": p_match,
-                            "comparison_basis": "original_decoder"
-                            if orig is not res
-                            else (
-                                "same_unchanged_decoder"
-                                if res["should_decode"]
-                                else "eof_absence_proof"
-                            ),
-                            "duration_s": round(float(res["elapsed_s"]), 6),
-                            "censor_reason": "none",
-                        }
-                    )
-
-                    if (
-                        time.monotonic() - heartbeat >= 60
-                        or (idx + 1) % progress_every == 0
-                        or (idx + 1) == total_files
-                    ):
-                        log(
-                            f"scan_progress visited={visited}/{total_files} decoded={decoded_count} "
-                            f"safely_negative={safely_neg_count} checked={checked} offenders={len(offenders)}"
+                for item in batch_out:
+                    eval_cache[next(rep_key_iter)] = item
+                    while (idx + 1) < total_files:
+                        next_key = (
+                            tuple(manifest_rows[idx + 1]["stat_identity"])
+                            if use_pool
+                            else (idx + 1, 0, 0, 0)
                         )
-                        heartbeat = time.monotonic()
+                        if next_key not in eval_cache:
+                            break
+                        idx += 1
+                        path, st_before, res, st_after = eval_cache[next_key]
+                        rel = manifest_rows[idx]["path"]
+                        size_b = int(st_before.st_size)
+                        stratum = stratum_for_size(size_b)
+                        identity = (
+                            st_before.st_ino,
+                            st_before.st_size,
+                            st_before.st_mtime_ns,
+                            st_before.st_ctime_ns,
+                        )
+                        after_identity = (
+                            st_after.st_ino,
+                            st_after.st_size,
+                            st_after.st_mtime_ns,
+                            st_after.st_ctime_ns,
+                        )
+                        changed_files += int(identity != after_identity)
+                        changed_files += int(identity != tuple(manifest_rows[idx]["stat_identity"]))
+                        manifest_rows[idx]["sha256"] = res["sha256"]
+                        visited += 1
+                        total_bytes += size_b
+                        total_bytes_read += int(res["bytes_read"])
+
+                        s_bucket = stratum_Quick[stratum]
+                        s_bucket["file_count"] += 1
+                        s_bucket["total_bytes"] += size_b
+                        s_bucket["bytes_read"] += int(res["bytes_read"])
+                        s_bucket["elapsed_s"] += float(res["elapsed_s"])
+                        if s_bucket["first_path"] is None:
+                            s_bucket["first_path"] = rel
+                        s_bucket["last_path"] = rel
+
+                        status = res["decode_status"]
+                        if status == "skipped_eof_negative":
+                            safely_neg_count += 1
+                            s_bucket["safely_negative_eof_count"] += 1
+                        elif status == "malformed_or_unreadable":
+                            decoded_count += 1
+                            malformed_count += 1
+                            s_bucket["decoded_count"] += 1
+                            s_bucket["malformed_or_nondict_count"] += 1
+                        elif status == "non_dict_json":
+                            decoded_count += 1
+                            nondict_count += 1
+                            s_bucket["decoded_count"] += 1
+                            s_bucket["malformed_or_nondict_count"] += 1
+                        else:
+                            decoded_count += 1
+                            s_bucket["decoded_count"] += 1
+                            if res["is_positive"]:
+                                checked += 1
+                                s_bucket["positive_count"] += 1
+                                if res["is_offender"]:
+                                    offenders.append((rel, res["duration_val"]))
+                                    s_bucket["offender_count"] += 1
+
+                        keep_sample = stratum_samples[stratum] < (2 if stratum == "gt_16mb" else 16)
+                        if keep_sample:
+                            stratum_samples[stratum] += 1
+                        orig = (
+                            original_evaluate_path(path, av_mod)
+                            if keep_sample and size_b <= 1_048_576
+                            else res
+                        )
+                        p_match = (
+                            orig["is_positive"] == res["is_positive"]
+                            and orig["is_offender"] == res["is_offender"]
+                        )
+                        parity_discrepancies += int(not p_match)
+                        scan_rows.append(
+                            {
+                                "path": rel,
+                                "stratum": stratum,
+                                "size_bytes": size_b,
+                                "bytes_read": int(res["bytes_read"]),
+                                "decode_reason": res["decode_reason"],
+                                "decode_status": status,
+                                "original_positive": orig["is_positive"],
+                                "candidate_positive": res["is_positive"],
+                                "original_offender": orig["is_offender"],
+                                "candidate_offender": res["is_offender"],
+                                "parity_match": p_match,
+                                "comparison_basis": "original_decoder"
+                                if orig is not res
+                                else (
+                                    "same_unchanged_decoder"
+                                    if res["should_decode"]
+                                    else "eof_absence_proof"
+                                ),
+                                "duration_s": round(float(res["elapsed_s"]), 6),
+                                "censor_reason": "none",
+                            }
+                        )
+
+                        if (
+                            time.monotonic() - heartbeat >= 60
+                            or (idx + 1) % progress_every == 0
+                            or (idx + 1) == total_files
+                        ):
+                            log(
+                                f"scan_progress visited={visited}/{total_files} decoded={decoded_count} "
+                                f"safely_negative={safely_neg_count} checked={checked} offenders={len(offenders)}"
+                            )
+                            heartbeat = time.monotonic()
     except TimeoutError:
         log("scan_censored_at_deadline")
 

@@ -121657,3 +121657,107 @@ cover. Tampering with isolated V780-V809 roots or compact sidecars raises a hard
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9563-V810 | Implemented (`python/carnot/reporting/v810_contract.py`, `python/carnot/reporting/v810_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9563_v810_contract.py`, `results/experiment_9563_v810_contract.json`) | Implemented (`tests/python/test_v810_contract_9563.py`) |
+
+
+## Planned V810 four-defect Exp9551 forward-union remediation — 2026-11-29
+
+### REQ-REPORT-9564-V810: Close all four exact mechanical Exp9551 forward-union defects (non-owning --cov/COVERAGE_RCFILE subprocess leak, HEAVY_CONTRACT_MAX_WORKERS=2 pool starvation, monolithic heavy contract shard timeouts, and shard_target_corpus scan throughput) without weakening any assertion, coverage requirement, or 500 MB memory watchdog
+
+Exp9564 SHALL authenticate `results/experiment_9563_v810_contract.json`
+(`sha256:47f5a6e8515eb59ddf74a474ac6e32c9783c5114f3c8e0d2fffae2f0c07bbb42`,
+`contract_ready_score==1`, `replay_authority_ready_score==1`),
+`results/experiment_9550_v809_validation_closure.json`
+(`sha256:8d57bc4fc7b4ca4740a5cfdd7f5506423610ee5b79804083eea4965dfded2983`,
+`shard_remediation_ready_score==1`),
+`results/experiment_9551_v809_forward_qualification.json`
+(`sha256:b9679a4419fb3c761938c58c9f9e7166d9d1ad92f4b999469aff6a1b946c6e43`,
+`forward_validation_ready_score==0`), and
+`results/experiment_9270_v789_corpus_prefilter.json`
+(`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`,
+`corpus_scan_ready_score==1`) by SHA256 and field values before executing remediation
+controls and shard verification runs.
+
+Exp9564 SHALL close all four mechanical defects surfaced by Exp9551:
+1. `defect_1_non_owning_cov_rcfile_leak`: Restrict `--cov` / `coverage run` tracing in the
+   shared forward-union scheduler (`python/carnot/reporting/v810_union_remediation.py`)
+   strictly to `owned_tests` and `outside_checkout_private_cli`, and pass `--no-cov` plus
+   explicit `--unset=COVERAGE_RCFILE --unset=COVERAGE_FILE --unset=COVERAGE_CORE
+   --unset=COVERAGE_PROCESS_START` on all non-owning validation shards so child CLI calls
+   inside `test_v781_capstone_9179.py::test_private_real_cli` and
+   `test_v788_capstone_9268.py::test_private_real_cli` never inherit ambient coverage
+   tracing.
+2. `defect_2_two_worker_pool_starvation`: Replace Exp9551's segregated 2-worker heavy
+   contract pool (`HEAVY_CONTRACT_MAX_WORKERS=2`) with a unified LPT-ordered
+   `ThreadPoolExecutor(max_workers=8)` pool for all non-Victris shards, followed by serial
+   (`max_workers=1`, `--no-cov`) execution of all 10 Victris test modules (`9258` through
+   `9552`) after the parallel pool drains completely.
+3. `defect_3_monolithic_contract_shard_timeout`: Split heavy contract modules
+   `tests/python/test_v793_contract_9325.py` (10 + 10 = 20 expanded nodes),
+   `tests/python/test_v808_contract_9535.py` (15 + 15 = 30 functions / 39 expanded nodes),
+   `tests/python/test_v809_contract_9549.py` (16 + 17 = 33 functions / 43 expanded nodes),
+   and `tests/python/test_v810_contract_9563.py` (17 + 17 = 34 functions / 45 expanded
+   nodes) into balanced disjoint `_a` and `_b` node-list shards with programmatic
+   disjoint-cover verification (`verify_heavy_contract_partitions()`).
+4. `defect_4_target_corpus_scan_throughput`: Accelerate `scan_corpus` in
+   `python/carnot/reporting/v788_corpus_prefilter.py` losslessly (using recursive
+   `os.scandir` with `DirEntry.stat(follow_symlinks=False)`, optional
+   `compute_sha256: bool = True` defaulting to `True` for all audit callers, and fast
+   in-process / worker batching while reading 100 percent of bytes to EOF and checking all
+   five sentinels plus `\u` escapes) and schedule `shard_target_corpus` at LPT rank 0 with
+   `--no-cov` and `deadline_s=2400`.
+
+Audit output SHALL always retain per-file SHA256 digests. The corpus floor test may
+explicitly disable unused digests while retaining EOF reads and all existing assertions.
+The shared scheduler SHALL execute the parallel pool before the ten serial Victris
+modules. Readiness SHALL reject target-corpus durations of 1200 seconds or more,
+contract-half durations of 900 seconds or more, and a V781 private CLI duration of
+180 seconds or more. Modified coverage SHALL measure statements added by this task
+against HEAD, with no exclusions; pre-existing uncovered code earns no new credit.
+
+Exp9564 SHALL execute and verify clean passing subprocess runs for the previously failing
+or timing-out Exp9551 shards (`shard_target_corpus`,
+`shard_consumers_v788_capstone_and_prefilter`, `historical_module_2`,
+`historical_successor_v793_a`, `historical_successor_v793_b`,
+`shard_consumers_v809_contract_a`, and `shard_consumers_v809_contract_b`), achieve 100.0
+percent statement coverage with zero exclusions on all owned and modified files, keep
+`results/experiment_9564_v810_union_remediation.json` strictly below 10 MB (`10_485_760`
+bytes), and pass cold replay, `scripts/adversarial_verify.py`, and
+`scripts/verdict_row_consistency_lint.py --strict`.
+
+#### SCENARIO-REPORT-9564-V810: Four-defect negative-control reproduction, remediated shard verification, lossless prefilter parity, and unified 8-worker LPT union scheduler readiness
+
+Given authenticated Exp9563, Exp9550, Exp9551, and Exp9270 inputs, Exp9564 records
+negative-control evidence from Exp9551 and remediated verification for all four defects in
+`defect_remediation_rows` (`defect_1_non_owning_cov_rcfile_leak`,
+`defect_2_two_worker_pool_starvation`, `defect_3_monolithic_contract_shard_timeout`,
+`defect_4_target_corpus_scan_throughput`), executes all targeted remediated shards cleanly
+with `--no-cov` and unset `COVERAGE_RCFILE` (`shard_target_corpus` completing well under
+1200s with `checked > 0` and `offenders == []`; `test_v788_capstone_9268.py`,
+`test_v788_corpus_prefilter_9256.py`, and `test_v789_corpus_prefilter_9270.py` passing with
+100 percent prefilter parity; `test_v781_capstone_9179.py` completing well under 180s; and
+split halves `_a`/`_b` of `test_v793_contract_9325.py` and `test_v809_contract_9549.py`
+completing in sub-900s with 100 percent node disjoint cover), verifies 100.0 percent owned
+and modified statement coverage, and publishes
+`results/experiment_9564_v810_union_remediation.json` with
+`honest_verdict="complete_null_v810_union_remediation"`, `verdict_class="null"`, and
+`union_remediation_ready_score=1`.
+
+#### SCENARIO-REPORT-9564-V810-CONTROLS: Disjoint heavy-contract partition drift rejection, non-owning --no-cov environment isolation, lossless scan_corpus parity controls, compactness guard (<10 MB), and cold replay tamper rejection
+
+`verify_heavy_contract_partitions()` verifies exact disjoint node cover across `_a` and
+`_b` halves for `v793`, `v808`, `v809`, and `v810` contract modules and raises ValueError
+on any dropped or overlapping test node. Non-owning union shards include `--no-cov` and
+`--unset=COVERAGE_RCFILE --unset=COVERAGE_FILE --unset=COVERAGE_CORE` while `owned_tests`
+retains coverage tracing; zero Victris test modules appear in the parallel pool and all 10
+Victris modules run serially after the parallel pool drains. `scan_corpus` preserves 100
+percent exact parity across all 28+ synthetic and mutation fixtures in
+`test_v788_corpus_prefilter_9256.py` and `test_v789_corpus_prefilter_9270.py` whether
+`compute_sha256` is `True` or `False`. Missing upstream files block with
+`union_remediation_ready_score=0`; tampered sidecars, log hashes, or headline fields fail
+cold replay.
+
+## Implementation Status (REQ-REPORT-9564-V810)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9564-V810 | Implemented (`python/carnot/reporting/v810_union_remediation.py`, `python/carnot/reporting/v788_corpus_prefilter.py`, `scripts/experiments/experiment_9564_v810_union_remediation.py`, `results/experiment_9564_v810_union_remediation.json`) | Implemented (`tests/python/test_v810_union_remediation_9564.py`) |

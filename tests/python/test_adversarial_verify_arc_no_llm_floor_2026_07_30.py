@@ -43,6 +43,7 @@ a check that cannot fire on the inputs it was written for).
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -210,7 +211,23 @@ def test_no_artifact_on_disk_is_newly_flagged_by_closing_this_hole() -> None:
     # REQ-REPORT-9256-V788 / SCENARIO-REPORT-9256-V788
     from carnot.reporting.v788_corpus_prefilter import scan_corpus
 
-    summary = scan_corpus(REPO / "results", AV)
+    summary = scan_corpus(REPO / "results", AV, compute_sha256=False)
+    print(
+        "[exp9564] corpus_scan_result "
+        + json.dumps(
+            {
+                key: summary[key]
+                for key in (
+                    "checked",
+                    "offenders",
+                    "duration_s",
+                    "semantic_parity_exact",
+                    "unfinished_files",
+                )
+            }
+        ),
+        flush=True,
+    )
     checked = int(summary["checked"])
     offenders = [(f"results/{rel}", dur) for rel, dur in summary["offenders"]]
     assert checked > 0, "expected to find artifacts declaring this substrate"
