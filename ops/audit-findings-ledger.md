@@ -356,3 +356,4 @@ of truth, not this line.)
 | 2026-11-29 | qa_layer_authenticity_audit | adversarial_verify.py::_bool_leaf_values | REAL_BUG | OPEN | |
 | 2026-11-29 | qa_layer_authenticity_audit | adversarial_verify.py::_harness_break_at_first_win | REAL_BUG | OPEN | |
 | 2026-11-29 | qa_layer_authenticity_audit | adversarial_verify.py::_nontrivial_subgoal_decomposition | REAL_BUG | OPEN | |
+| 2026-11-30 | qa_layer_authenticity_audit | adversarial_verify.py::_grid_changing_correct_evidence | REAL_BUG | OPEN | |

@@ -882,3 +882,13 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 - **Team Turducken — newly discovered quantization negative results; (b), general-purpose.** Three-bit experts increased throughput **5%** and freed **8.2 GB**, but offline evaluation fell **66.2→58.7**. Two-bit experiments gained **23% throughput** and **19 GB**, yet scored approximately **30–35 versus 54** for four-bit. These are reported experimental comparisons, not isolated hidden-leaderboard effects; the compression mechanisms require neither game-source access nor per-game hardcoding. [Writeup, §2.4 and “RL”](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-5th-stuffing-the-turducken).
 
+## 2026-11-30 14:36 UTC -- NEW
+
+- **Yi-Chia Chen — newly discovered sequential verification; (b), general-purpose.** The simulator checker carries predicted state through recorded actions, preserving inferred counters and held items. After a mismatch, it resynchronizes from the observed board; an optional mode checks each transition independently. Neither requires game-source access or per-game hardcoding. No isolated score gain is established. [Implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi3/work/arc_code/gen2/toolkit/tk5/arc.py#L717).
+
+  **POSSIBLE CARNOT LEVER:** Add state-carrying trajectory verification alongside board-to-board checks to expose accumulated hidden-state errors.
+
+- **Tufa Labs — newly discovered reflection negative result; (b), general-purpose.** Post-clear reflection creates notes using Python/file tools with gameplay actions disabled. In one 38-game pass, reflections consumed **5.7% of generated tokens**; subsequent levels used **1.31× the tokens**, excluding reflection overhead (**p=0.006**). Completion benefits remained unresolved. The mechanism uses observations without source access or fixed game rules. [Experiment record](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/evidence.md#the-side-turns).
+
+- **Team Turducken — newly discovered cache-reuse failure; (b), general-purpose.** Reconstructing post-trim caches from existing cache entries improved speed, but only tied offline and lost on Kaggle **three attempts out of three**. Repeated splices accumulated drift, requiring a depth cap. This serving technique requires neither game-source access nor per-game rules. [Writeup, §2.4](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-5th-stuffing-the-turducken).
+

@@ -1026,3 +1026,11 @@ Private standings remain unverified; the public ranks above are team-reported.
 
 **November 9 — Claude Fable 5.2:** Previously unreported **81.2% Standard (xhigh)** on ARC-AGI-3 Semi-Private—the highest Standard score currently [listed](https://arcprize.org/leaderboard)—and **97.7% Provider Adapter (high)**. ARC Prize notes that the evaluated checkpoint’s xhigh tuning differs from the released model. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
 
+## 2026-11-30 14:10 UTC -- NEW
+
+- **November 17 — GPT-6.2 Astra:** Reached **100.0% Provider Adapter (xhigh)** on ARC-AGI-3 Semi-Private; its best Standard score is **70.3% (max)**. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+
+- **November 10 — Gemini 4 Carbon:** Recorded **99.1% Provider Adapter (medium)** and **65.1% Standard (low)** on Semi-Private. The Standard high-effort evaluation was excluded after session expirations left it incomplete. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+
+- **September 3 — GPT-6 Astra analysis:** ARC Prize reported fewer actions than the median human baseline on **96% of completed levels**, averaging **51.7% fewer actions**, using the Provider Adapter harness at max effort. [Official blog](https://arcprize.org/blog/astra)
+

@@ -3,6 +3,7 @@
 from collections.abc import Iterator
 from contextvars import ContextVar
 from copy import deepcopy
+import fcntl
 import gc
 import hashlib
 import json
@@ -68,6 +69,16 @@ _V809_ARCHIVE_PIN = "sha256:92c943a10833f1fdf38cc3587b53aec986c172e039846fbaa00b
 _V809_CONFIG_PIN = "sha256:4659aa7d479f2b9cb68e7e6063826e0bf1f4cddc9632e9986223890d9568d783"
 _V809_CAPSTONE_CONFIG_PIN = (
     "sha256:191bafb620f92d8b53c9705e078bd1132c697d8a0c7d315e4666bfc60bfcfe27"
+)
+_V810_ARCHIVE_PIN = "sha256:0e090c8f54a10c6df2e645256bd8472b8bd5ee918d8373e0bcc1faa4c19d6ff2"
+_V810_CONFIG_PIN = "sha256:c6a7bb3d91850d47a920da19654fd1b979bb34931618eebeffc750b6410dfd1d"
+_V810_CAPSTONE_CONFIG_PIN = (
+    "sha256:40858c2c93bc3e5142464bd863ebcd036f5dfc0709c8df6c3cf8610588e68042"
+)
+_V811_ARCHIVE_PIN = "sha256:30921862ced82df3f4501041e38f40ed67bf5025e9e27438b68c9d99d5c5e529"
+_V811_CONFIG_PIN = "sha256:8f90f3e54b69d4470a4893af37e124862e93c7d3f71a2b590f0354dca26d0c4f"
+_V811_CAPSTONE_CONFIG_PIN = (
+    "sha256:d113ced66bb81f0947e8ddf121d4ea47c0748d29b963ab38de384565fc6cce81"
 )
 _COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
 _CACHE_FILE = _COLD_TERMINAL / "hci_caches_v1.pkl"
@@ -261,6 +272,14 @@ CAPSTONES = {
         "experiment_9562_v809_capstone.json",
         "sha256:55efd197c9398a1f7c064a52d17b646fd38e4469b4488e1ada3326c3546a0f45",
     ),
+    810: (
+        "experiment_9576_v810_capstone.json",
+        "sha256:33d0755394001b832d0fa99872b9b008e092de318d47aeb37d929d443434ac63",
+    ),
+    811: (
+        "experiment_9590_v811_capstone.json",
+        "sha256:983292e69f6df2ad1c631bb98c8cd771d6ff8d7e7e2494cc66601e9a7a8a098b",
+    ),
 }
 
 
@@ -276,16 +295,17 @@ def _digest(path: Path) -> str:
 
 def _table_chunks(value: Any, indent: int | None = None) -> Iterator[str]:
     """Encode inventory dictionaries in bounded pieces without doubling whole-table buffers."""
-    if isinstance(value, dict) and value:
+    if isinstance(value, dict) and value and indent in (None, 0):
+        child_indent = -1 if indent is None else indent + 1
         prefix = "\n" + "  " * (indent + 1) if indent is not None else ""
         yield "{" + prefix
         for index, key in enumerate(sorted(value)):
             if index:
                 yield "," + prefix
             yield json.dumps(key) + (": " if indent is not None else ":")
-            yield from _table_chunks(value[key], None if indent is None else indent + 1)
+            yield from _table_chunks(value[key], child_indent)
         yield ("\n" + "  " * indent if indent is not None else "") + "}"
-    elif indent is None:
+    elif indent is None or indent < 0:
         yield json.dumps(value, sort_keys=True, separators=(",", ":"))
     else:
         yield json.dumps(value, indent=2, sort_keys=True).replace("\n", "\n" + "  " * indent)
@@ -334,7 +354,8 @@ logit_methods_9126.sha256_file = _digest
 encoder_head_diagnosis_8972.sha256_file = _digest
 v746_retained_evidence.sha256_file = _digest
 v764_capstone_sources.sha256_file = _digest
-_YAML_CACHE: dict[str, Any] = dict(list(_LOADED_CACHES.pop("yaml", {}).items())[-2:])
+_YAML_CACHE: dict[str, Any] = dict(list(_LOADED_CACHES.pop("complete_yaml", {}).items())[-2:])
+_LOADED_CACHES.pop("yaml", None)  # Older caches may contain lossy archive projections.
 _FAST_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
     b'  "scan_rows": [\n': (b"  ],\n", b'  "scan_rows": [],\n'),
@@ -345,7 +366,7 @@ _TRIM_PAIRS: dict[bytes, tuple[bytes, bytes]] = {
 }
 _COMPACT_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.pop("compact", {})
 _PROJECTED_CACHE: dict[str, dict[str, Any]] = _LOADED_CACHES.pop("projected", {})
-_JSON_CACHE: dict[str, Any] = _LOADED_CACHES.pop("json", {})
+_JSON_CACHE: dict[str, Any] = dict(list(_LOADED_CACHES.pop("json", {}).items())[-2:])
 _V788_CACHE: dict[str, str] = _LOADED_CACHES.pop("v788", {})
 gc.collect()
 _HIST_TOKEN = "__CARNOT_HIST_BASE__"
@@ -435,7 +456,7 @@ def cached_v788_inspect(prior_mod: Any, historical_base: Path) -> dict[str, Any]
                 {
                     "saved": True,
                     "digests": _DIGESTS,
-                    "yaml": _YAML_CACHE,
+                    "complete_yaml": _YAML_CACHE,
                     "compact": _COMPACT_CACHE,
                     "projected": _PROJECTED_CACHE,
                     "json": _JSON_CACHE,
@@ -1260,6 +1281,137 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
         sources["research-roadmap.yaml"] = sources[
             "openspec/change-proposals/research-roadmap-v809-queue-preserved-20261129.yaml"
         ]
+    if generation == 810:
+        sources.update(
+            {
+                "openspec/change-proposals/v810-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v810-contract-inputs.json"),
+                    sha256=_V810_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/v810-capstone-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v810-capstone-inputs.json"),
+                    sha256=_V810_CAPSTONE_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v810-preserved-20261129.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v810-preserved-20261129.md"
+                    ),
+                    sha256="sha256:2d1cfe7d2d9e39c39625234a87467e78fa68e031acbf8de1e28a43625f084f6e",
+                ),
+                "openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml"
+                    ),
+                    sha256="sha256:708a4a32723ddbf3931805a66c35478f6480efc5ed01a1c5cc6cb3be2c1c6e71",
+                ),
+                "results/experiment_9563_v810_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9563_v810_contract.json"),
+                    sha256="sha256:47f5a6e8515eb59ddf74a474ac6e32c9783c5114f3c8e0d2fffae2f0c07bbb42",
+                ),
+                "results/experiment_9564_v810_union_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9564_v810_union_remediation.json"),
+                    sha256="sha256:626bd1eb597a0d8d931c7eeb157092c09fe8cb84cd1a6a05a3aedaaa4b2d18e4",
+                ),
+                "results/experiment_9565_forward_qualification.json": dict(
+                    path=str(ROOT / "results/experiment_9565_forward_qualification.json"),
+                    sha256="sha256:5bae8239e18495bcb999727d77e5805c2451ae70f558f0ac3e84c00f626adc0a",
+                ),
+                "results/experiment_9566_v810_victris_constrained_rm.json": dict(
+                    path=str(ROOT / "results/experiment_9566_v810_victris_constrained_rm.json"),
+                    sha256="sha256:e512c262a19538c71a8213ea2157d6acc03bce4b8e2ade179a8633f09b3500d7",
+                ),
+                "results/experiment_9576_v810_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9576_v810_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v810_slot in [
+            "exp9563-contract",
+            "exp9564-union-remediation",
+            "exp9566-victris-constrained-rm",
+        ]:
+            authenticated(work["values"][v810_slot]["value"]["work_reference"], read=False)
+        v810_target = _COLD_TERMINAL / "v810_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v810_target), sha256=_V810_ARCHIVE_PIN), read=False)
+            if v810_target.exists()
+            else v810_target.write_bytes(
+                (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.810\n", 1)[0]
+            )
+        )
+        sources["research-complete.yaml"] = dict(path=str(v810_target), sha256=_V810_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v810-preserved-20261129.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml"
+        ]
+    if generation == 811:
+        sources.update(
+            {
+                "openspec/change-proposals/v811-contract-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v811-contract-inputs.json"),
+                    sha256=_V811_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/v811-capstone-inputs.json": dict(
+                    path=str(ROOT / "openspec/change-proposals/v811-capstone-inputs.json"),
+                    sha256=_V811_CAPSTONE_CONFIG_PIN,
+                ),
+                "openspec/change-proposals/research-roadmap-v811-preserved-20261130.md": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v811-preserved-20261130.md"
+                    ),
+                    sha256="sha256:d3862a0dff8fedfd360786345249bf9e53656d61baa59ef4d10ac97f67cb012c",
+                ),
+                "openspec/change-proposals/research-roadmap-v811-queue-preserved-20261130.yaml": dict(
+                    path=str(
+                        ROOT
+                        / "openspec/change-proposals/research-roadmap-v811-queue-preserved-20261130.yaml"
+                    ),
+                    sha256="sha256:3a6919d641c7543352cd0c746511d9c31145010873db4bd7b4b8e61c776449ef",
+                ),
+                "results/experiment_9577_v811_contract.json": dict(
+                    path=str(ROOT / "results/experiment_9577_v811_contract.json"),
+                    sha256="sha256:c959932bdaa7ad8db71f9339327ab3f0b92231645c61b7b762c172c4d10a5486",
+                ),
+                "results/experiment_9578_union_remediation.json": dict(
+                    path=str(ROOT / "results/experiment_9578_union_remediation.json"),
+                    sha256="sha256:44f81ada5826e8eb3640da3a6504e07afaa07671c06697b5413c49bc10b244db",
+                ),
+                "results/experiment_9580_v811_victris_optimal_alt_regret.json": dict(
+                    path=str(ROOT / "results/experiment_9580_v811_victris_optimal_alt_regret.json"),
+                    sha256="sha256:2c0a5a958c1bca352214ffb1b2d7da1b6a2df33e32cce77884968dec86600d0e",
+                ),
+                "results/experiment_9590_v811_capstone.json": dict(
+                    path=str(ROOT / "results/experiment_9590_v811_capstone.json"),
+                    sha256=pin,
+                ),
+            }
+        )
+        for v811_slot in [
+            "exp9577-contract",
+            "exp9580-victris-optimal-alt-regret",
+        ]:
+            authenticated(work["values"][v811_slot]["value"]["work_reference"], read=False)
+        v811_target = _COLD_TERMINAL / "v811_research_complete.yaml"
+        (
+            authenticated(dict(path=str(v811_target), sha256=_V811_ARCHIVE_PIN), read=False)
+            if v811_target.exists()
+            else v811_target.write_bytes(
+                (ROOT / "research-complete.yaml").read_bytes().split(b"- id: 2026.11.811\n", 1)[0]
+            )
+        )
+        sources["research-complete.yaml"] = dict(path=str(v811_target), sha256=_V811_ARCHIVE_PIN)
+        sources["openspec/change-proposals/research-roadmap-vNEXT.md"] = sources[
+            "openspec/change-proposals/research-roadmap-v811-preserved-20261130.md"
+        ]
+        sources["research-roadmap.yaml"] = sources[
+            "openspec/change-proposals/research-roadmap-v811-queue-preserved-20261130.yaml"
+        ]
     if generation in {785, 786, 787}:
         sources.update(
             {
@@ -1474,8 +1626,18 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
     while len(_JSON_CACHE) > 2:
         _JSON_CACHE.pop(next(iter(_JSON_CACHE)))
     del value, work, frozen
-    gc.collect()
     return sources
+
+
+def _copy_private(source: Path, target: Path, data: bytes) -> None:
+    """Share disk extents while keeping writable archive copies independent and authenticated."""
+    try:
+        with source.open("rb") as original, target.open("wb") as private:
+            fcntl.ioctl(private.fileno(), 0x40049409, original.fileno())  # Linux FICLONE.
+    except OSError:
+        target.write_bytes(data)
+    if target.read_bytes() != data:
+        raise ValueError("historical_input_drift:" + str(target))
 
 
 def original_root(destination: Path, generation: int, *, suite: str = "contract") -> Path:
@@ -1594,6 +1756,19 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
                 "results/experiment_9553_logit_runtime.json",
                 "results/experiment_9562_v809_capstone.json",
             },
+            810: {
+                "results/experiment_9563_v810_contract.json",
+                "results/experiment_9564_v810_union_remediation.json",
+                "results/experiment_9565_forward_qualification.json",
+                "results/experiment_9566_v810_victris_constrained_rm.json",
+                "results/experiment_9576_v810_capstone.json",
+            },
+            811: {
+                "results/experiment_9577_v811_contract.json",
+                "results/experiment_9578_union_remediation.json",
+                "results/experiment_9580_v811_victris_optimal_alt_regret.json",
+                "results/experiment_9590_v811_capstone.json",
+            },
         }.get(generation, set()):
             target = destination / name
             if target.exists() or target.is_symlink():
@@ -1613,12 +1788,11 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
             if target.exists() and target.read_bytes() != data:
                 raise ValueError("historical_input_drift:" + str(target))
             if not target.exists():
-                target.write_bytes(data)
+                _copy_private(source, target, data)
         rows.append(
             dict(relative_path=name, source_reference=reference, sha256=reference["sha256"])
         )
     atomic_json(
         destination / "historical_inputs.json", dict(generation=generation, suite=suite, rows=rows)
     )
-    gc.collect()
     return destination

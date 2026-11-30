@@ -1,5 +1,55 @@
 # Carnot — Session Metrics
 
+## Session: 2026-11-30 Plan Milestone 2026.11.814 (Exp9619–Exp9632)
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-30T21:12:10Z | 2026-11-30T21:23:30Z | Planned milestone `2026.11.814` (`Exp9619`–`Exp9632`, 14 tasks across 4 phases) in `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity; preserved V813 byte-for-byte; appended 2026-11-30 literature scan and V813 forensic findings to `research-references.md`; updated `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`; verified all roadmap linters | ~35k |
+
+---
+
+## Session: 2026-11-30 Milestone 2026.11.813 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-30T19:32:05Z | 2026-11-30T19:33:22Z | Wrote operational retro for milestone 2026.11.813 (`results/operational_retro_2026_11_813.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-30 Milestone 2026.11.812 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-30T13:23:43Z | 2026-11-30T13:25:00Z | Wrote operational retro for milestone 2026.11.812 (`results/operational_retro_2026_11_812.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-30 Milestone 2026.11.811 Operational Retrospective
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-30T05:26:51Z | 2026-11-30T05:28:25Z | Wrote operational retro for milestone 2026.11.811 (`results/operational_retro_2026_11_811.json`), appended `ops/changelog.md`, `docs/research-log.md`, and `ops/status.md` | ~12k |
+
+---
+
+## Session: 2026-11-30 V811 Pre-Gate Collision Fix (Exp9577 / Exp9580)
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-11-30T04:05:53Z | 2026-11-30T04:19:22Z | Fix failing test (`test_v811_contract_9577.py::test_authentic_contract_and_compact_tables`) caused by conductor pre-gate blocked artifact `results/experiment_9578_union_remediation.json` on `ROOT`; verified tests, coverage, Ruff, mypy, and spec coverage; reconciled specs and ops docs | ~25k |
+
+---
+
 ## Session: 2026-11-29 Milestone 2026.11.810 Operational Retrospective
 
 ### Turn Log
@@ -5056,3 +5106,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-11-28T14:22:46Z | 2026-11-28T14:24:40Z | Write operational retrospective for milestone 2026.11.806 (`results/operational_retro_2026_11_806.json`) preserving locked fields and appending `ops/changelog.md` and `docs/research-log.md`. | unavailable |
+
+
+## Session: 2026-11-30 Milestone 2026.11.813 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-30T15:08:23Z | 2026-11-30T15:23:48Z | Plan milestone 2026.11.813 (Exp9605-Exp9618): root-cause V812's 0-completion wall, scan arXiv and secondary sources, append `research-references.md`, preserve V812 design and queue byte-for-byte, emit matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md`, pass all four roadmap linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |

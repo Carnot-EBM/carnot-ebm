@@ -1,5 +1,75 @@
 # Carnot — Architecture
 
+## V814 planned execution, thin-wrapper contract reuse, and coupled conformal shield boundary — 2026-11-30
+
+V814 proposes fourteen tasks, Exp9619–Exp9632. Planning changes no runtime code.
+In V813 (`results/operational_retro_2026_11_813.json`, `experiments_completed=0`,
+`timing_integrity_mismatch=true`), `git HEAD` stayed at `84522c99f7` so the five
+uncommitted V811–V812 test files timed out the conductor's 1200s sequential `-n 0`
+smart-subset pre-test across all three attempts of Exp9605, Exp9608, and Exp9618,
+writing zero `v813_*` files. V814 preserves V813 byte-for-byte, flags the required
+pre-activation checkpoint commit of those five V811–V812 test files, reuses on-disk
+`v812_contract.py` directly as lean `<200`-line `v814_contract` thin wrappers
+(`max_workers=12`, non-owning `--no-cov`, 50 balanced consumer shards = 38 parallel
+reporting + 12 serial no-trace Victris), isolates V812–V813 zero-execution lineage,
+and keeps `test_v814_contract_9619.py` strictly `<180s` sequential `-n 0` with
+100.0 percent owned coverage. Exp9620–Exp9621 run the three-lane clean-env union
+remediation and complete union once with `<180s` owned tests.
+
+Exp9622 closes Exp9580's clean-env `COVERAGE_*` defect in `direct_consumers` and
+advances continuous self-learning (FR-11) and the Victris floor to `v15_exp9622`
+with Online Conformal Shielding under Coupled Distribution Shifts (`NeurIPS 2026`),
+Two-Sided Conformal Evidence Sets (`2611.10335`), Matchability-Aware Conformal
+Prediction (`CAELUM`, `2611.10738`), Adaptive Conformal Risk Masking (`CARM`,
+`2611.06151`), and Conformal Context Eviction (`TRACE`, `2611.34954`) under
+`<5.0 ms/tick` GC-guarded timing. Frozen `unsloth/Qwen3.8-27B-GGUF` forward
+collection (`Exp9623`–`Exp9627`), five static energy arms (`Exp9628`), six
+delayed-learning arms plus non-interfering `OCS`/`CES`/`CAELUM`/`CARM`/`TRACE`
+shadows (`Exp9629`–`Exp9630`), complete service cost with Neuromorphic Constraint
+Compilation, `HyperIsing`, Constitutive KANs (`2611.26528`), and `KANHard`
+external leads (`Exp9631`), and unconditional reconciliation (`Exp9632`) retain
+all frozen bounds and claim boundaries.
+
+Design: `openspec/change-proposals/research-roadmap-vNEXT.md`.
+Proposed queue: `research-roadmap-next.yaml`. V813 design and queue are preserved
+byte-for-byte in `openspec/change-proposals/`. The active queue and conductor are
+unchanged.
+
+## V813 planned execution, thin-wrapper contract reuse, and learning boundary — 2026-11-30
+
+V813 proposes fourteen tasks, Exp9605–Exp9618. Planning changes no runtime code.
+In V812 (`results/operational_retro_2026_11_812.json`, `experiments_completed=0`),
+Exp9591 Attempt 1 wrote all five V812 contract/evidence/test files cleanly before
+hitting the 4802s hard cap, and leaving `test_v812_contract_9591.py` untracked next
+to four uncommitted V811 test files pushed the conductor's sequential `-n 0`
+smart-subset pre-test over 1200s across all remaining attempts. Exp9605 closes both
+walls without weakening any assertion or memory watchdog: it flags the pre-activation
+checkpoint commit, reuses `v812_contract.py` (`max_workers=12`, non-owning `--no-cov`,
+split `v805`–`v807`/`v811` halves) as lean `<200`-line thin wrappers, adds balanced
+`v812_contract_a`/`_b` halves (50 balanced consumer shards = 38 parallel reporting
++ 12 serial no-trace Victris), and keeps `test_v813_contract_9605.py` strictly `<180s`
+sequential `-n 0` with 100.0 percent owned coverage. Exp9606–Exp9607 run the three-lane
+clean-env union remediation and complete union once with `<180s` owned tests.
+
+Exp9608 closes Exp9580's clean-env `COVERAGE_*` defect in `direct_consumers` and
+advances continuous self-learning (FR-11) to Victris `v14_exp9608` with
+Stability-Compensated Threshold Calibration (`2611.21384`), Smoothed Small-Set
+Conformal Testing (`2611.27315`), False-Abstention Control (`2611.21379`),
+Capacity-Aware Delayed OCRC (`CA-OCRC`, `2611.17059`), and Universal Delayed OCO
+(`2610.28058`) under `<5.0 ms/tick` GC-guarded timing. Frozen `unsloth/Qwen3.8-27B-GGUF`
+forward collection (`Exp9609`–`Exp9613`), five static energy arms (`Exp9614`), six
+delayed-learning arms plus non-interfering `2611.21384`/`2611.27315`/`2611.17059`/
+`2610.28058` shadows (`Exp9615`–`Exp9616`), complete service cost with `KAN-SAs`
+(`2512.00055`), `BiKA` (`2602.23455`), `Quantum Ising Otto` (`2611.08025`),
+`1M p-bit` (`2606.25313`), and `Parallel Inertia PIM` (`2604.17109`) external leads
+(`Exp9617`), and unconditional reconciliation (`Exp9618`) retain all frozen bounds
+and claim boundaries.
+
+Design: `openspec/change-proposals/research-roadmap-vNEXT.md`.
+Proposed queue: `research-roadmap-next.yaml`. V812 design and queue are preserved
+byte-for-byte in `openspec/change-proposals/`. The active queue and conductor are
+unchanged.
+
 ## V811 planned execution, three-residual union remediation, and learning boundary — 2026-11-29
 
 V811 proposes fourteen tasks, Exp9577–Exp9590. Planning changes no runtime code.

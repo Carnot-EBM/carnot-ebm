@@ -7958,6 +7958,22 @@ criteria. This operational record makes no scientific-result claim.
 - key result: honest operational negative — 4 synthesis-only experiments (0 compute-bound) finished in 21.9 wall-time minutes (22 minutes / 0.4 hours, 5 minutes average per experiment) under disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits), comprising Exp9564: Close the four exact mechanical Exp9551 forward-union defects (non-owni (16.04 min / 16min, compute_bound: false), Exp9576: Reconcile fourteen V810 outcomes, preserve V789-V809 lineage, enforce < (4.75 min / 5min, compute_bound: false), Exp9563: Split V809 contract shard, schedule 27 parallel reporting shards LPT-fi (1.09 min / 1min, compute_bound: false), and Exp9566: Advance Victris to v11 with Constrained RM+ KKT (2510.17067), Scale-Inv (0.04 min / 0min, compute_bound: false); with 0 compute-bound tasks executed, locked gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported GPU monitor not available (no data available this milestone for GPU telemetry).
 - acceptance: no data available this milestone
 
+### Milestone 2026.11.811
+- exp_range: exp9577-exp9590 (derived from the 3 completed synthesis-only tasks in TIMING DATA: Exp9577, Exp9580, and Exp9590)
+- theme: Operational execution analysis for milestone 2026.11.811 covering 3 completed synthesis-only experiments (0 compute-bound) across 7.5 wall-time minutes (7 minutes / 0.1 hours, averaging 2 minutes per experiment).
+- key result: honest operational negative — 3 synthesis-only experiments (0 compute-bound) finished in 7.5 wall-time minutes (7 minutes / 0.1 hours, 2 minutes average per experiment) under disk-mtime reconstruction (retro_timing_fallback, live git-log path found 0 commits), comprising Exp9590: Reconcile fourteen V811 outcomes, preserve V789-V810 lineage, enforce < (5.6 min / 6min, compute_bound: false), Exp9577: Split V810 contract shard, schedule 30 parallel reporting shards LPT-fi (1.81 min / 2min, compute_bound: false), and Exp9580: Advance Victris to v12 with Optimal Alternating Regret OLO/OCO (2608.24 (0.05 min / 0min, compute_bound: false); with 0 compute-bound tasks executed, locked gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported GPU monitor not available (no data available this milestone for GPU telemetry).
+- acceptance: no data available this milestone
 
+### Milestone 2026.11.812
+- exp_range: no data available this milestone
+- theme: Operational execution retrospective for milestone 2026.11.812 recording 0 completed experiments (0 compute-bound) and 0 total wall-time minutes across live git-log and disk-mtime reconstruction.
+- key result: honest operational negative — no data available this milestone; checking both live git-log and disk-mtime reconstruction found no experiment commits since activation of 2026.11.812 (experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: [], reconstructed_from_disk_mtime: false, timing_integrity_mismatch: false); with 0 compute-bound tasks executed, locked gpu_idle_on_compute_bound_tasks is null, DualGPURunner was not applicable, and GPU STATE reported GPU monitor not available.
+- acceptance: no data available this milestone
+
+### Milestone 2026.11.813
+- exp_range: no data available this milestone
+- theme: Operational retrospective for milestone 2026.11.813 reporting an explicit timing integrity mismatch with 0 completed experiments (0 compute-bound) and 0 total wall-time minutes.
+- key result: honest operational negative — no data available this milestone; TIMING DATA reported TIMING INTEGRITY MISMATCH because both the live git-log path and disk-mtime reconstruction found 0 experiment commits for 2026.11.813 while ops/changelog.md contained entries referencing 2026.11.813 (a timing-assembly bug distinct from the 2026-07-03 false-zero recurrence; experiments_completed: 0, compute_bound_experiments_count: 0, total_wall_time_minutes: 0, slowest_experiments: [], reconstructed_from_disk_mtime: false, timing_integrity_mismatch: true); with 0 compute-bound tasks recorded, locked gpu_idle_on_compute_bound_tasks is null, DualGPURunner did not apply, and GPU STATE reported GPU monitor not available.
+- acceptance: no data available this milestone
 
 

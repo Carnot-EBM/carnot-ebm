@@ -1,6 +1,6 @@
 # Carnot — Traceability Matrix
 
-**Last Updated:** 2026-11-22 (reporting cache and private output repair)
+**Last Updated:** 2026-11-29 (V811 replay and complete YAML cache repair)
 
 ## Reporting cache and private output repair — 2026-11-22 UTC
 
@@ -5303,3 +5303,10 @@ Planning only; no new implementation or scientific result.
 | REQ-REPORT-9326-V793 / SCENARIO-REPORT-9326-V793-SESSION-ISOLATION | FR-09 | `python/carnot/reporting/validation_schedule_runner_9139.py` | Implemented; `tests/python/test_reporting_session_isolation.py` covers successful and exceptional coverage-environment restoration and tracer cleanup |
 | REQ-REPORT-9325-V793 / SCENARIO-REPORT-9325-V793-BOUNDED-HASHING | FR-09 | `python/carnot/reporting/__init__.py` | Implemented; `tests/python/test_reporting_session_isolation.py` checks complete nested canonical identity without a full serialization buffer |
 | REQ-REPORT-6143 / SCENARIO-REPORT-6143-PRIVATE-LEGACY-OUTPUT; REQ-INFRA-033; REQ-LEARN-1762; REQ-KONA-040; REQ-1911-E2E | FR-09 | `python/carnot/pipeline/deliverable_guard.py`, `scripts/experiment_template.py`, `scripts/experiment_1762_stability.py`, `scripts/experiment_1806_kona_ebrm.py`, `scripts/experiment_1911_e2e.py` | Implemented; unchanged original experiment tests plus `tests/python/test_legacy_experiment_private_outputs.py` verify private outputs, exact guard selection, default override and direct CLI entries |
+
+## 2026-11-29 — V811 replay and complete YAML cache
+
+| Requirement / Scenario | FR | Implementation | Verification |
+|---|---|---|---|
+| REQ-REPORT-9577-V811 / SCENARIO-REPORT-9577-V811-REPLAY-REUSE | FR-09, FR-12 | `python/carnot/reporting/v811_contract.py`, `python/carnot/reporting/v811_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py` | Implemented; cache regressions run in the frozen core shard and inventory without changing V810 targets, and `authority(ROOT)` recognizes conductor pre-gate blocked artifacts (`results/experiment_<number>_<slug>.json`) alongside declared V811 deliverables on `ROOT`. 69 focused tests passed; exact five-file coverage is 1,054/1,054 statements with zero exclusions. Original V811 assertions and conductor preserved; 106 core/E2E and ten fix-erasure tests passed |
+| REQ-VICTRIS-9580-V811 / SCENARIO-VICTRIS-9580-V811 | FR-06, FR-11 | `python/carnot/victris/optimal_alt_regret.py`, `scripts/experiments/experiment_9580_v811_victris_optimal_alt_regret.py`, `results/experiment_9580_v811_victris_optimal_alt_regret.json` | Implemented; `tests/python/test_victris_optimal_alt_regret_9580.py` (7 tests, 100% coverage) verifies AA-Hedge optimal alternating regret (`2608.24731`), Pooled Cost Projection (`PCP`), Audit-Certified Conformal Routing (`ACR`), standalone bundle parity, and 12-generation Conformal Elo |

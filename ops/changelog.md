@@ -1,5 +1,69 @@
 # Carnot — Changelog
 
+## 2026-11-30 UTC — Plan milestone 2026.11.814 (Exp9619–Exp9632)
+
+- Triggered by user instruction to plan the next research milestone after `2026.11.813` completed (`experiments_completed=0`, `timing_integrity_mismatch=true` in `results/operational_retro_2026_11_813.json`).
+- Preserved V813 design and queue byte-for-byte in `openspec/change-proposals/research-roadmap-v813-preserved-20261130.md` and `openspec/change-proposals/research-roadmap-v813-queue-preserved-20261130.yaml`.
+- Scanned primary arXiv topics and all six secondary channels (OpenReview, Semantic Scholar, HuggingFace Papers, GitHub, Extropic, Logical Intelligence) and appended verified 2026 leads (Online Conformal Shielding `NeurIPS 2026`, `2611.10335`, `2611.10738`, `2611.06151`, `2611.34954`, `Pause and Reflect`, `CAP`, `2611.04438`, `2611.29909`, Neuromorphic Constraint Compilation, `HyperIsing`, `2611.26528`, `KANHard`) plus the V813 forensic diagnosis to `research-references.md`.
+- Emitted matching 14-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` (`Exp9619`–`Exp9632`) with byte-identical embedded YAML parity, flagging the required pre-activation checkpoint commit of the five uncommitted V811–V812 test files, reusing on-disk `v812_contract.py` as lean `<200`-line `v814_contract` thin wrappers (50 balanced consumer shards, `max_workers=12`, non-owning `--no-cov`, `<180s` owned tests), advancing Victris continuous self-learning to `v15_exp9622`, running frozen `unsloth/Qwen3.8-27B-GGUF` human-panel evaluation (`Exp9623`–`Exp9631`), and reconciling all 14 outcomes (`Exp9632`).
+- Updated `_bmad/architecture.md`, `ops/status.md`, and `ops/metrics.md`; kept `research-roadmap.yaml` and `scripts/research_conductor.py` unchanged and did not push.
+
+## 2026-11-30 UTC — Operational retrospective for milestone 2026.11.813
+
+- Triggered by user instruction to write the operational retrospective for milestone `2026.11.813`: populated interpretive fields in `results/operational_retro_2026_11_813.json` (`carnot.operational_retro.v64`). No data available this milestone for experiment durations: TIMING DATA reported `TIMING INTEGRITY MISMATCH` because both the live git-log path and the disk-mtime reconstruction found 0 experiment commits for `2026.11.813` while `ops/changelog.md` already contained entries referencing `2026.11.813` (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: true`, distinct from the `2026-07-03` false-zero recurrence).
+- GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU utilization); with 0 compute-bound tasks recorded (`compute_bound_experiments_count: 0`), locked `gpu_idle_on_compute_bound_tasks` is `null` and `DualGPURunner` was not applicable.
+- Suggested tooling improvements (`estimated_time_savings_pct: 0`): repair the timing-assembly check so planning-only `ops/changelog.md` references to `2026.11.813` are distinguished from executed experiment commits when both live git-log and disk-mtime reconstruction find 0 commits, persist direct per-experiment lifecycle timestamps from the conductor runtime, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+## 2026-11-30 UTC — Plan milestone 2026.11.813 (Exp9605–Exp9618)
+
+- Triggered by user instruction to plan the next research milestone after `2026.11.812` completed (`experiments_completed=0` in `results/operational_retro_2026_11_812.json`).
+- Preserved V812 design and queue byte-for-byte in `openspec/change-proposals/research-roadmap-v812-preserved-20261130.md` and `openspec/change-proposals/research-roadmap-v812-queue-preserved-20261130.yaml`.
+- Scanned primary arXiv topics and all six secondary channels (OpenReview, Semantic Scholar, HuggingFace Papers, GitHub, Extropic, Logical Intelligence) and appended findings (`2611.21384`, `2611.27315`, `2611.21379`, `2611.17059`, `2610.28058`, `2606.23382`, `2512.00055`, `2602.23455`, `2611.08025`) plus the V812 forensic diagnosis to `research-references.md`.
+- Emitted matching 14-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` (`Exp9605`–`Exp9618`) closing V812's 4802s single-turn overload and 1200s uncommitted smart-subset pre-test wall via thin-wrapper `v812_contract.py` reuse, 50 balanced consumer shards (`max_workers=12`, non-owning `--no-cov`), `<180s` sequential owned tests, clean-env Victris `v14_exp9608` continuous self-learning, frozen `unsloth/Qwen3.8-27B-GGUF` human-panel evaluation, and unconditional 14-outcome capstone reconciliation.
+- Updated `_bmad/architecture.md`, `ops/status.md`, and `ops/metrics.md`; kept `research-roadmap.yaml` and `scripts/research_conductor.py` unchanged and did not push.
+
+## 2026-11-30 UTC — Operational retrospective for milestone 2026.11.812
+
+- Triggered by user instruction to write the operational retrospective for milestone `2026.11.812`: populated interpretive fields in `results/operational_retro_2026_11_812.json` (`carnot.operational_retro.v64`). No data available this milestone for experiment durations: no experiment commits were found since activation of `2026.11.812` across both live git-log and disk-mtime reconstruction (`experiments_completed: 0`, `compute_bound_experiments_count: 0`, `total_wall_time_minutes: 0`, `slowest_experiments: []`, `reconstructed_from_disk_mtime: false`, `timing_integrity_mismatch: false`).
+- GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU utilization); with 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null` and `DualGPURunner` was not applicable.
+- Suggested tooling improvements (`estimated_time_savings_pct: 0`): add a pre-retrospective queue activation and task dispatch diagnostic check when both live git-log and disk-mtime reconstruction find 0 experiment commits, write direct per-experiment lifecycle timestamps in a conductor ledger independent of git commits and file mtimes, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+## 2026-11-30 UTC — Operational retrospective for milestone 2026.11.811
+
+- Triggered by user instruction to write the operational retrospective for milestone `2026.11.811`: populated interpretive fields in `results/operational_retro_2026_11_811.json` (`carnot.operational_retro.v64`). Disk-mtime timing reconstruction (`retro_timing_fallback`, live git-log path found 0 commits, `reconstructed_from_disk_mtime: true`) records 3 completed experiments (0 compute-bound, 3 synthesis-only) in 7.5 total wall-time minutes (7 minutes / 0.1 hours, 2 minutes average per experiment).
+- All 3 completed experiments in `slowest_experiments` were synthesis-only (`compute_bound: false`): `Exp9590: Reconcile fourteen V811 outcomes, preserve V789-V810 lineage, enforce <` (5.6 minutes / 6min), `Exp9577: Split V810 contract shard, schedule 30 parallel reporting shards LPT-fi` (1.81 minutes / 2min), and `Exp9580: Advance Victris to v12 with Optimal Alternating Regret OLO/OCO (2608.24` (0.05 minutes / 0min); no data is available this milestone for compute-bound experiment durations (`compute_bound_experiments_count: 0`).
+- GPU STATE reported `GPU monitor not available` (no data available this milestone for GPU utilization or hardware telemetry); with 0 compute-bound tasks executed, locked `gpu_idle_on_compute_bound_tasks` is `null` (0% GPU on synthesis-only tasks is expected behavior and not flagged as a bottleneck), and `DualGPURunner` did not apply (0 tasks loaded 2+ models in parallel).
+- Suggested tooling improvements (`estimated_time_savings_pct: 40`): forward pre-indexed V789-V810 lineage metadata and cached V810 contract-shard splitting and 30-parallel-reporting-shard LPT-first scheduling outputs from synthesis-only `Exp9577` (1.81 minutes / 2min) alongside Optimal Alternating Regret OLO/OCO (`2608.24`) artifacts from synthesis-only `Exp9580` (0.05 minutes / 0min) directly into fourteen-outcome V811 reconciliation in synthesis-only `Exp9590` (5.6 minutes / 6min), record direct per-experiment start and end timestamps in the conductor to avoid `retro_timing_fallback` when live git-log finds 0 commits, and restore GPU monitor availability ahead of future compute-bound workloads.
+
+## 2026-11-30 UTC — Exclude conductor pre-gate blocked artifacts from live V811 root collision checks
+
+- Triggered by user instruction to fix the failing test (`1 failed, 143 passed`) after `Exp9580` (`results/experiment_9580_v811_victris_optimal_alt_regret.json`) and the conductor pre-gate block of `Exp9578` (`results/experiment_9578_union_remediation.json`).
+- Updated `authority(root)` in `python/carnot/reporting/v811_contract_evidence.py` so that when `root == ROOT`, `id_availability` excludes both the task's declared `deliverable` (`results/experiment_9578_v811_union_remediation.json`) and the conductor pre-gate blocked artifact path derived from `task["id"]` (`results/experiment_9578_union_remediation.json`), while still rejecting any post-run deliverable in isolated historical roots (`root != ROOT`).
+- Verified `test_authentic_contract_and_compact_tables` in `tests/python/test_v811_contract_9577.py`, all tests in `tests/python/test_victris_optimal_alt_regret_9580.py`, `tests/python/test_historical_contract_input_cache.py`, `tests/python/test_pipeline_extract.py`, and `tests/python/test_docs.py`, plus Ruff check/format, strict mypy, and `scripts/check_spec_coverage.py`.
+
+## 2026-11-29 UTC — Repair V811 compact replay and YAML cache fidelity
+
+- Reuse compact sidecar bytes after comparing their complete canonical JSON digest
+  with freshly computed content; refuse altered or malformed existing tables instead
+  of overwriting them during replay.
+- Preserve every field in cached research YAML archives, retain the two-entry LRU
+  and defensive copies, and discard legacy lossy YAML cache entries.
+- Add regression tests for reuse without rewriting, complete-content tamper rejection,
+  archive metadata/task preservation, and mutation isolation under
+  `SCENARIO-REPORT-9577-V811-REPLAY-REUSE`. Original V811 tests and conductor code remain
+  unchanged.
+- Include the cache regressions in V811's core coverage shard and frozen affected-test
+  inventory, retaining V810's targets and all 41 V811 consumer shards.
+- Validation: 61 V811/cache tests, eight V783 predecessor tests, 106 core/E2E tests,
+  and ten fix-erasure gate tests passed. Exact five-file owned coverage is 1,053/1,053
+  statements with zero missing or excluded lines. Scoped Ruff check/format, strict
+  mypy, and spec traceability passed; frozen core command and all five regression
+  node bindings were verified against the final source bytes.
+- Broad verification reached the 600-second limit and reproduced existing Exp8406/8637
+  historical pin mismatches in unchanged committed files. Reconciliation retains
+  the unrelated 1,141 missing spec references and stale architecture reconciliation
+  date; historical pins and conductor code remain unchanged.
+
 ## 2026-11-29 UTC — Stage milestone 2026.11.811 research roadmap
 
 - Triggered by user instruction to plan the next research milestone after `2026.11.810` completed.
@@ -24301,3 +24365,6 @@ no milestone was activated and no historical failure or quarantine was cleared.
 - 2026-11-29: Exp9564: Close the four exact mechanical Exp9551 forward-union defects (non-owning --cov leak, 2-worker starvation, unsplit heavy contracts, and target-corpus throughput) (⚠️ Research Finding) — honest_verdict=complete_disqualified_v810_union_remediation; results/experiment_9564_v810_union_remediation.json
 - 2026-11-29: Exp9566: Advance Victris to v11 with Constrained RM+ KKT (2510.17067), Scale-Invariant IREG-PRM+ (2510.04407), NP-OGD (2605.21107), OCPQ Partial-Monitoring Conformal Control (2608.07139), and 11-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_null_victris_v11_constrained_rm_qualified_no_arena_sim; results/experiment_9566_v810_victris_constrained_rm.json
 - 2026-11-29: Exp9576: Reconcile fourteen V810 outcomes, preserve V789-V809 lineage, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries (⚠️ Blocked) — honest_verdict=complete_blocked_declared_gate; results/experiment_9576_v810_capstone.json
+- 2026-11-30: Exp9577: Split V810 contract shard, schedule 30 parallel reporting shards LPT-first + 11 serial no-trace Victris shards (41 total), enforce pre-flight 100% CLI coverage gate, and bind fourteen matching V811 tasks (⚠️ Research Finding) — honest_verdict=complete_disqualified_v811_contract; results/experiment_9577_v811_contract.json
+- 2026-11-30: Exp9580: Advance Victris to v12 with Optimal Alternating Regret OLO/OCO (2608.24731), Pooled Cost Projection Energy-Weighted Conformal Control (OpenReview 2026), Audit-Certified Conformal Routing (OpenReview 2026), and 12-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_disqualified_victris_v12_optimal_alt_regret; results/experiment_9580_v811_victris_optimal_alt_regret.json
+- 2026-11-30: Exp9590: Reconcile fourteen V811 outcomes, preserve V789-V810 lineage, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries (⚠️ Blocked) — honest_verdict=complete_blocked_declared_gate; results/experiment_9590_v811_capstone.json

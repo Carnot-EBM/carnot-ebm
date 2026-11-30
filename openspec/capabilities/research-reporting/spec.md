@@ -122133,3 +122133,567 @@ outside-checkout private CLI E2E-018/021 checks pass.
 |---|---|---|
 | REQ-REPORT-9576-V810 | Implemented (`python/carnot/reporting/v810_capstone.py`, `python/carnot/reporting/v810_capstone_evidence.py`, `python/carnot/reporting/v810_capstone_reduction.py`, `scripts/experiments/experiment_9576_v810_capstone.py`, `results/experiment_9576_v810_capstone.json`) | Implemented (`tests/python/test_v810_capstone_9576.py`) |
 | REQ-REPORT-9520-V810 | Implemented (`python/carnot/reporting/v810_capstone.py`, `python/carnot/reporting/v810_capstone_evidence.py`, `python/carnot/reporting/v810_capstone_reduction.py`, `scripts/experiments/experiment_9576_v810_capstone.py`, `results/experiment_9576_v810_capstone.json`) | Implemented (`tests/python/test_v810_capstone_9576.py`) |
+
+
+## Planned V811 LPT-scheduled 41-shard contract with pre-flight CLI coverage gate, isolated V780-V810 roots, and compact sidecars — 2026-11-29
+
+### REQ-REPORT-9577-V811: Split V810 contract shard into two balanced disjoint 17+17-node shards (41 consumer shards = 30 parallel_coverage reporting shards + 11 serial_no_trace Victris shards), schedule parallel shards LPT-first, enforce <15s pre-flight 100% CLI statement coverage gate, isolate V780-V810 roots, offload bulky tables to hashed compact sidecars (<10 MB primary), and bind all fourteen ordered V811 task objects
+
+Exp9577 SHALL isolate V810 pre-run historical roots (`810` contract and `810` capstone)
+in `python/carnot/reporting/historical_contract_inputs.py` without altering any V780
+through V809 pin or the bytes-only `>= 1_000_000` 2-entry LRU `_YAML_CACHE` with
+defensive `deepcopy`. It SHALL authenticate the V810 preserved design
+`openspec/change-proposals/research-roadmap-v810-preserved-20261129.md`
+(`sha256:2d1cfe7d2d9e39c39625234a87467e78fa68e031acbf8de1e28a43625f084f6e`),
+preserved queue `openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml`
+(`sha256:708a4a32723ddbf3931805a66c35478f6480efc5ed01a1c5cc6cb3be2c1c6e71`),
+`openspec/change-proposals/v810-contract-inputs.json`
+(`sha256:c6a7bb3d91850d47a920da19654fd1b979bb34931618eebeffc750b6410dfd1d`),
+`openspec/change-proposals/v810-capstone-inputs.json`
+(`sha256:40858c2c93bc3e5142464bd863ebcd036f5dfc0709c8df6c3cf8610588e68042`),
+`results/experiment_9563_v810_contract.json`
+(`sha256:47f5a6e8515eb59ddf74a474ac6e32c9783c5114f3c8e0d2fffae2f0c07bbb42`),
+`results/experiment_9564_v810_union_remediation.json`
+(`sha256:626bd1eb597a0d8d931c7eeb157092c09fe8cb84cd1a6a05a3aedaaa4b2d18e4`),
+`results/experiment_9565_forward_qualification.json`
+(`sha256:5bae8239e18495bcb999727d77e5805c2451ae70f558f0ac3e84c00f626adc0a`),
+`results/experiment_9566_v810_victris_constrained_rm.json`
+(`sha256:e512c262a19538c71a8213ea2157d6acc03bce4b8e2ade179a8633f09b3500d7`),
+`results/experiment_9576_v810_capstone.json`
+(`sha256:33d0755394001b832d0fa99872b9b008e092de318d47aeb37d929d443434ac63`),
+and `results/operational_retro_2026_11_810.json`
+(`sha256:2bb9ec820898df699b5c192ae33ff5640c15e7d09353da17fb1fbb650632d3e4`).
+
+Exp9577 SHALL expand the consumer shard layout from 37 to 41 bounded shards (30
+`parallel_coverage` reporting shards + 11 `serial_no_trace` Victris latency shards):
+- Keep all 37 V810 shards intact, and add four V810 consumer shards:
+  `direct_consumers_v810_contract_a` (first 17 explicit pytest node IDs of
+  `tests/python/test_v810_contract_9563.py`), `direct_consumers_v810_contract_b`
+  (remaining 17 explicit pytest node IDs of `tests/python/test_v810_contract_9563.py`),
+  `direct_consumers_v810_victris` (`["tests/python/test_victris_constrained_rm_9566.py"]`
+  in the `serial_no_trace` lane), and `direct_consumers_v810_capstone`
+  (`["tests/python/test_v810_capstone_9576.py"]` in the `parallel_coverage` lane).
+- Enforce `verify_v810_contract_partition()` (exact 17 + 17 = 34-node disjoint cover of
+  `tests/python/test_v810_contract_9563.py`) alongside `verify_v809_contract_partition()`
+  (exact 16 + 17 = 33-node disjoint cover), `verify_v808_contract_partition()`
+  (exact 15 + 15 = 30-node disjoint cover), and `verify_v788_contract_partition()`
+  (exact 11 + 10 + 4 = 25-node 3-way disjoint cover).
+- Submit `parallel_commands` (`owned_tests` + 30 reporting shards) in
+  Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order inside
+  `ThreadPoolExecutor(max_workers=8)` while preserving canonical `CHECKS` order in the
+  returned `checks` list and `consumer_shard_rows`, then run all 11 `VICTRIS_LATENCY_SHARDS`
+  serially without coverage tracing after the parallel pool drains.
+- Enforce a fast (`<15s`) pre-flight 100 percent CLI statement coverage test
+  (`test_cli_full_statement_coverage_preflight`) on
+  `scripts/experiments/experiment_9577_v811_contract.py` before launching the full
+  41-shard qualification run.
+- Offload bulky tables (`validation_scope_manifest`, `validation_obligations`,
+  `historical_input_roots`, `previous_outcome_rows`, `source_references`,
+  `gate_check_details`) to hashed compact sidecars so
+  `results/experiment_9577_v811_contract.json` stays strictly below 10 MB
+  (`10_485_760` bytes, target `< 6 MB`), and bind all fourteen ordered V811 tasks
+  (`exp9577` through `exp9590`) with `MODEL_SPECS=[]` and `no_model_load`.
+
+#### SCENARIO-REPORT-9577-V811: Forty-one consumer shards (30 LPT-ordered parallel_coverage reporting shards + 11 serial_no_trace Victris shards), pre-flight 100% CLI statement coverage gate, isolated V780-V810 roots, compact sidecar offload (<6 MB primary), and fourteen-task parity
+
+`owned_tests` and all 30 non-Victris reporting shards execute in the 8-worker parallel
+pool submitted in Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order with
+`coverage run` (`COVERAGE_CORE=sysmon`) against isolated V780 through V810 historical
+roots in fresh private processes outside the checkout without `PYTHONPATH`, with zero
+test paths containing `"victris"` in any `parallel_coverage` shard, and all 11
+`VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) without `coverage run`
+tracing after the parallel pool drains completely. The measured coverage file list equals
+`work["scope"]["owned_changed_paths"]` and reaches 100 percent statement coverage
+(including 11/11 statements of `scripts/experiments/experiment_9577_v811_contract.py`)
+with zero exclusions. Bulky tables are written to hashed sidecars under `raw` and
+referenced in `compact_table_references` so `results/experiment_9577_v811_contract.json`
+stays strictly below 10 MB (`< 6 MB` target). When all 41 shards, owned tests, scoped
+Ruff check/format, strict mypy, spec coverage, and E2E-018/021 checks pass,
+`replay_authority_ready_score`, `source_ready_score`, `static_methods_ready_score`,
+`online_methods_ready_score`, and `contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9577-V811-CONTROLS: Pre-flight CLI 100% statement coverage gate, LPT submission ordering control, zero-Victris-in-parallel_coverage invariant, 34-node 2-way V810, 33-node 2-way V809, 30-node 2-way V808, and 25-node 3-way V788 partition controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness and sidecar tamper controls, and isolated V780-V810 root tamper rejection
+
+`test_cli_full_statement_coverage_preflight` executes
+`scripts/experiments/experiment_9577_v811_contract.py --date bad` in a clean subprocess
+under `coverage run` without `PYTHONPATH` and verifies 100.0 percent statement coverage
+(zero missing lines, zero exclusions) in under 15 seconds. In `qualify()`, parallel
+command submission follows `PARALLEL_LPT_PRIORITY` (`owned_tests` and
+`direct_consumers_v810_contract_b` submitted ahead of `direct_consumers_core`) while
+`validation["checks"]` and `consumer_shard_rows` preserve canonical `CHECKS` order. No
+test target containing `"victris"` (case-insensitive) appears in any `parallel_coverage`
+shard, and all 11 `VICTRIS_LATENCY_SHARDS` run strictly after
+`ThreadPoolExecutor(max_workers=8)` exits without any `coverage run` argv prefix.
+`verify_v810_contract_partition()` enforces an exact 17 + 17 = 34-node disjoint cover
+across `direct_consumers_v810_contract_a` and `direct_consumers_v810_contract_b`,
+raising `v810_contract_shard_partition_drift` on any dropped or overlapping test node,
+while `verify_v809_contract_partition()` enforces the 16 + 17 = 33-node cover,
+`verify_v808_contract_partition()` enforces the 15 + 15 = 30-node cover, and
+`verify_v788_contract_partition()` enforces the 11 + 10 + 4 = 25-node disjoint
+cover. Tampering with isolated V780-V810 roots or compact sidecars raises a hard refusal.
+
+## Implementation Status (REQ-REPORT-9577-V811)
+
+#### SCENARIO-REPORT-9577-V811-REPLAY-REUSE: Authenticate existing compact sidecars before reusing their bytes
+
+Repeated table publication SHALL reuse an existing sidecar only when its complete
+canonical JSON content matches the freshly computed payload digest. A changed or
+malformed existing table SHALL be refused rather than overwritten. Cold replay
+SHALL retain all original source, protocol, count, and aggregate checks.
+The shared YAML cache SHALL preserve the complete safe-loaded document, including
+archive metadata and task fields, while retaining its two-entry bound and defensive
+copies; a research archive comment SHALL NOT change parsing semantics.
+The V811 `direct_consumers_core` coverage shard and frozen affected-test inventory
+SHALL include `tests/python/test_historical_contract_input_cache.py` so the actual
+qualification run executes these regressions without changing V810's shard targets.
+When evaluating `authority(ROOT)` on the live repository root during an active V811
+run, `id_availability` collision checks SHALL exclude both each V811 task's declared
+`deliverable` path and the conductor pre-gate blocked artifact path
+(`results/experiment_<number>_<slug>.json`) while still rejecting any post-run
+deliverable or collision in isolated historical roots (`root != ROOT`).
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9577-V811 | Implemented (`python/carnot/reporting/v811_contract.py`, `python/carnot/reporting/v811_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9577_v811_contract.py`, `results/experiment_9577_v811_contract.json`) | Implemented (`tests/python/test_v811_contract_9577.py`) |
+| SCENARIO-REPORT-9577-V811-REPLAY-REUSE | Implemented (`python/carnot/reporting/v811_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`) | Implemented (`tests/python/test_historical_contract_input_cache.py`) |
+
+
+## Planned V811 Victris v12 Optimal Alternating Regret (2608.24731), Pooled Cost Projection Conformal Control (PCP, OpenReview 2026), Audit-Certified Conformal Routing (ACR, OpenReview 2026), and 12-generation Conformal Elo — 2026-11-30
+
+### REQ-VICTRIS-9580-V811 (REQ-VICTRIS-9580-V12): Optimal Alternating Regret OLO/OCO learner (2608.24731), Pooled Cost Projection energy-weighted conformal controller (OpenReview 2026), Audit-Certified Conformal Routing (OpenReview 2026), and 12-generation Conformal Elo continuity under <5ms/tick
+
+Exp9580 SHALL authenticate `results/experiment_9258_v788_victris_energy_bot.json`
+(`sha256:7c66714ad53ba5c88e38a94df68a74ab808f0b1773c3ce1f062d93b927ec5640`,
+`victris_harness_ready_score==1`),
+`results/experiment_9272_v789_victris_epo_trainer.json`
+(`sha256:a0372b2505d3e3e79cb1d85cc5a525bd00d4fe8967d1772751694aa89aaa941f`,
+`victris_trainer_ready_score==1`),
+`results/experiment_9286_v790_victris_ensemble_selfplay.json`
+(`sha256:26f1e36b0334fa56bc03d995b5bd77066b763b33d406e6e353c9f2ee043e36c2`,
+`victris_selfplay_ready_score==1`),
+`results/experiment_9300_v791_victris_conformal_belief_bot.json`
+(`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`,
+`victris_conformal_belief_ready_score==1`),
+`results/experiment_9314_v792_victris_td_calibration_replay.json`
+(`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`,
+`victris_td_calibration_ready_score==1`),
+`results/experiment_9496_v805_victris_cfr_opponent_search.json`
+(`sha256:e1132e0edfe4a31d40a74ca8bb79aadfd344210bdcf24d21f2e5e865f03a6e2e`,
+`victris_cfr_search_ready_score==1`),
+`results/experiment_9510_v806_victris_consistent_exploitation.json`
+(`sha256:20d53555b80619286d2b7de50db12ce006f7d3461195f40442446ef8837e1f4f`,
+`victris_v7_ready_score==1`),
+`results/experiment_9524_v807_victris_depth_limited_counter.json`
+(`sha256:d7fd8c95520f86f55fd01d47b1a423f922beb5ee1c225f3ef4e12afaccdc975d`,
+`victris_v8_ready_score==1`),
+`results/experiment_9538_v808_victris_imperfect_recall_rm.json`
+(`sha256:8367b64122ce7f7e213a9334f35aae58545e6aebc89a3953c64f2e1be943f974`,
+`victris_v9_ready_score==1`),
+`results/experiment_9552_v809_victris_alternating_prm.json`
+(`sha256:77f04c49b24149b47bf50120596731abd8c982454295ea549f520becc64ec00b`,
+`victris_v10_ready_score==1`),
+`results/experiment_9566_v810_victris_constrained_rm.json`
+(`sha256:e512c262a19538c71a8213ea2157d6acc03bce4b8e2ade179a8633f09b3500d7`,
+`victris_v11_ready_score==1`), and `scripts/victris_offline_harness.py`
+(`sha256:2db2ebdf1c6988d7c0dd6fbabcf5d9f62fb6c1ba2943c04e85f61c812b496002`),
+check host preconditions (Python, JAX/NumPy float64, CPU, memory, private free
+disk), and inspect whether `arena_sim` is importable in `.venv` (verifying
+`CARNOT_ARENA_SIM_WHEEL` against
+`sha256:5393811ad663f2b1c9fdf5dac9a83f317894fc04c39463bdda7551762c5a010c` when
+set) without downloading wheels, contacting live ladder URLs, modifying the game
+repository, or fabricating simulator matches.
+
+Exp9580 SHALL implement:
+- `python/carnot/victris/optimal_alt_regret.py`: advancing the Victris Arena
+  stack from `v11_exp9566` to `v12_exp9580` inside the `< 5.0ms` per-tick GC-guarded
+  deterministic CPU budget (`time.thread_time_ns()`) by integrating:
+  1. Optimal Alternating Regret OLO/OCO Learner (`arXiv:2608.24731`, Tao & Zheng,
+     Aug 2026): alternating simplex and bounded-convex updates with constant
+     $O(\log d)$ simplex alternating regret tracking, evaluated head-to-head against
+     `v11_exp9566` Constrained RM+ (`arXiv:2510.17067`) and Scale-Invariant `IREG-PRM+`
+     (`arXiv:2510.04407`) on deterministic zero-sum and general-sum strategic games
+     (`exploitability_v12 <= exploitability_v11`, `optimal_alt_regret_ev > constrained_rm_ev > vanilla_rm_ev`,
+     monotone $O(\log d / T)$ Nash/CCE convergence, and zero worst-case Nash regression).
+  2. Pooled Cost Projection (`PCP`) Energy-Weighted Conformal Controller (OpenReview
+     2026): diagnoses nuisance-feature energy inflation on synthetic nuisance-injected
+     states (`unprojected_nuisance_cost > pcp_cost_budget`) and applies Pooled Cost
+     Projection to bound average action/escalation cost below target budget
+     (`pcp_projected_cost <= pcp_cost_budget`, `pcp_cost_budget_met=true`) while
+     keeping empirical coverage `pcp_empirical_coverage >= 1 - alpha_target`.
+  3. Audit-Certified Conformal Routing (`ACR`, OpenReview 2026): split-conformal
+     update certification gate that audits candidate self-play policy updates before
+     promotion and rejects uncertified high-risk updates while preserving monotone
+     safety (`acr_uncertified_rejection_rate == 1.0`, `acr_monotone_safety_preserved=true`).
+  4. Standalone JSON Bot Bundle Parity, GC-Guarded Latency, and Twelve-Generation
+     Archive Continuity Audit (`v1_exp9258` through `v12_exp9580`): exports a
+     deterministic zero-LLM standalone JSON bot bundle for `v12_exp9580`, verifies
+     exact round-trip decision parity (`roundtrip_exact_match=true`), enforces
+     `max_tick_ms < 5.0` while preserving caller `gc.isenabled()` state, and fits
+     12-generation Bradley-Terry + Conformal Elo (`arXiv:2606.13221`) intervals.
+- `scripts/experiments/experiment_9580_v811_victris_optimal_alt_regret.py`:
+  standalone experiment CLI executing Branch (a) live `arena_sim` tournament on
+  `DEV_SEEDS` (`0..999`) and single `HELDOUT_SEEDS` (`10000..10999`) evaluation of
+  all twelve bot generations when `arena_sim` is installed, or Branch (b) offline
+  qualification on deterministic tactical fixtures (`victris_v12_ready_score=1`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`,
+  `scientific_effect_measured=false`, `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v12_optimal_alt_regret_qualified_no_arena_sim"`,
+  `inference_substrate="cpu_deterministic_victris_v12"`,
+  `inference_substrate_class="no_model_load"`) when `arena_sim` is absent.
+  Declare `no_model_load`, `MODEL_SPECS=[]`, `current_llm_invocations=0`, and
+  `generated_tokens=0`.
+
+#### SCENARIO-VICTRIS-9580-V811 (SCENARIO-VICTRIS-9580-V12): Optimal Alternating Regret O(log d) convergence vs v11 Constrained RM+, PCP nuisance-feature cost projection bound, ACR split-conformal update certification, and 12-generation Conformal Elo audit
+
+Across deterministic non-stationary opponent regimes (`aggressive_rush`,
+`kiting_ranged`, `zone_control_trap`), payoff scale-shift regimes (`1.0`, `2.5`, `4.0`),
+imperfect-recall aliasing levels (`0.15`, `0.30`, `0.45`), and observation-corruption
+rates (`0.0`, `0.10`, `0.25`), `OptimalAlternatingRegretLearner` achieves constant
+$O(\log d)$ simplex alternating regret, `exploitability_v12 <= exploitability_v11`,
+`optimal_alt_regret_ev > constrained_rm_ev > vanilla_rm_ev > pgd_baseline_ev`, and
+monotone $O(\log d / T)$ Nash and CCE convergence with zero worst-case Nash regression.
+`PooledCostProjectionConformalController` diagnoses nuisance-feature energy inflation
+and enforces `pcp_projected_cost <= pcp_cost_budget < unprojected_nuisance_cost` while
+maintaining `pcp_empirical_coverage >= 1 - alpha_target`.
+`AuditCertifiedConformalRouter` certifies safe candidate updates and rejects all
+injected high-risk uncertified updates (`acr_uncertified_rejection_rate == 1.0`,
+`acr_monotone_safety_preserved=true`) alongside `NP-OGD`, `OCPQ`, `OCEA`, `CompCRC`,
+`RandomizedBootstrappedCRCActuator`, and `GateLocalizedConformalGuard` inside `< 5.0ms`
+GC-guarded per-tick latency. The 12-generation archive continuity audit ranks
+`v1_exp9258` through `v12_exp9580` with Bradley-Terry and Conformal Elo
+(`arXiv:2606.13221`) intervals and exports a standalone zero-LLM bundle with exact
+round-trip parity.
+
+#### SCENARIO-VICTRIS-9580-V811-CONTROLS (SCENARIO-VICTRIS-9580-V12-CONTROLS): Untrusted-shout isolation, GC-state preservation, Optimal-Alt-Regret/PCP/ACR/NP-OGD/OCPQ/OCEA/CompCRC budget invariants, hyperparameter refusals, replay/bundle tamper rejection, seed-split guards, and private CLI controls
+
+Injecting adversarial prompt-injection or command payloads into opponent shout
+fields leaves Optimal Alternating Regret ledgers, Constrained RM+ KKT residuals,
+PCP nuisance-feature projections, ACR split-conformal routing decisions, NP-OGD
+cumulative constraint violation ledgers, OCPQ partial-monitoring query schedules,
+OCEA episodic cost ledgers, CompCRC stage budgets, Randomized/Bootstrapped CRC
+thresholds, matrix-valued leaf counter-strategy estimates, GLCP regime-gate
+thresholds, vectorized matrix CFR+ strategies, replay digests, and selected turns
+bit-identical with zero shout leakage. Timed tick execution preserves prior
+`gc.isenabled()` state whether GC was initially enabled or disabled. Invalid
+Optimal-Alt-Regret/PCP/ACR/Constrained-RM+/NP-OGD/OCPQ/Conformal-Elo hyperparameters,
+overlapping or out-of-split `DEV_SEEDS` / `HELDOUT_SEEDS`, or duplicate held-out
+evaluations raise a hard refusal `ValueError`. Private outside-checkout CLI execution
+without `PYTHONPATH` verifies publication, date/path refusal, cold replay, and
+rehashed aggregate-tamper rejection with 100 percent owned statement coverage and
+zero exclusions on `python/carnot/victris/optimal_alt_regret.py` and
+`scripts/experiments/experiment_9580_v811_victris_optimal_alt_regret.py`.
+
+## Implementation Status (REQ-VICTRIS-9580-V811)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9580-V811 | Implemented (`python/carnot/victris/optimal_alt_regret.py`, `scripts/experiments/experiment_9580_v811_victris_optimal_alt_regret.py`, `results/experiment_9580_v811_victris_optimal_alt_regret.json`) | Implemented (`tests/python/test_victris_optimal_alt_regret_9580.py`) |
+
+#### REQ-VICTRIS-9580-V811: Measured qualification operands
+
+The V811 implementation SHALL implement Algorithm 1 of 2608.24731 with
+eta=1/8 and beta=1/32 and record actual effective cumulative losses and
+alternating regret against every pure comparator. Bounded-convex updates SHALL
+use the polyhedral linear-loss specialization (Corollary 2), with its domain
+and reference vertices explicit; arbitrary nonlinear OCO is outside this run.
+Nash gaps and CCE deviation gains SHALL be recomputed from averaged strategies
+and the two alternating joint profiles per round. Baseline strategies SHALL
+come from the existing v11 Constrained RM+ and IREG-PRM+ implementations;
+their expected rewards SHALL be recomputed from strategies and payoffs.
+An observed comparison or finite-horizon bound is qualification evidence,
+not an empirical proof of an asymptotic theorem. No metric may be floored,
+clipped, or synthesized merely to satisfy a gate.
+
+PCP SHALL pool calibration and query score matrices without labels, project
+pooled label-count displacement, and recalibrate symmetrically. Coverage and
+cost SHALL be calculated from emitted prediction sets on separate test states.
+ACR SHALL use the finite-sample split-conformal rank, refuse undersized
+calibration sets, and promote only a nonnegative lower reward bound. Risk
+annotations SHALL be used for evaluation, never as an oracle input to routing.
+
+#### SCENARIO-VICTRIS-9580-V811: Reject manufactured success
+
+Tests independently recompute regret, rewards, Nash/CCE gaps, conformal
+coverage, and action costs. Adversarial scores may yield failed coverage;
+empty or undersized calibration cannot certify promotion. Offline and
+mocked-live paths, both caller GC states including exception paths, tampered
+bundles/receipts, private CLI replay, and every owned statement are exercised.
+Only authenticated live execution may set scientific_effect_measured=true.
+
+### REQ-REPORT-9590-V811 (REQ-REPORT-9520-V811): Unconditional V811 outcome accounting, compact hashed sidecars (<10 MB), and V789-V810 history preservation with zero current model work
+
+Exp9590 SHALL authenticate both complete V811 contracts
+(`openspec/change-proposals/research-roadmap-vNEXT.md`
+`sha256:d3862a0dff8fedfd360786345249bf9e53656d61baa59ef4d10ac97f67cb012c` and
+`research-roadmap.yaml`
+`sha256:3a6919d641c7543352cd0c746511d9c31145010873db4bd7b4b8e61c776449ef`) and
+all fourteen V811 task outcomes in exact order (`exp9577-contract` through
+`exp9590-capstone`). It SHALL accept canonical primary deliverables or explicitly
+identified scheduler skips while keeping absent scientific primaries absent; no
+positive upstream gate applies to this unconditional capstone.
+
+Exp9590 SHALL preserve the authenticated V789 through V810 record explicitly:
+- V789 Exp9270 (`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`)
+  passed `corpus_scan_ready_score=1` across 775,834 files; Exp9271
+  (`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`) ran
+  1,226 nodes and exposed five mechanical shard defects.
+- V790 Exp9296 (`sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8`)
+  passed `reconciliation_ready_score=1`.
+- V791 Exp9297 (`sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c`)
+  blocked on planner mismatch and `direct_consumers_v788_contract` timeout; Exp9298
+  pre-gate skipped; Exp9300
+  (`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`) passed
+  `victris_conformal_belief_ready_score=1` offline.
+- V792 Exp9311 (`sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`)
+  passed `replay_authority_ready_score=1`, `source_ready_score=1`,
+  `static_methods_ready_score=1`, and `online_methods_ready_score=1` across all 14 consumer
+  shards and blocked solely on 4-vs-14 planner truncation (`contract_ready_score=0`);
+  Exp9312 pre-gate skipped; Exp9314
+  (`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`) passed
+  `victris_td_calibration_ready_score=1` offline (`max_tick_ms=0.7515`,
+  `arena_sim_installed=false`).
+- V793 Exp9325 (`sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`)
+  passed all six gates (`contract_ready_score=1`, `replay_authority_ready_score=1`,
+  `source_ready_score=1`, `static_methods_ready_score=1`, `online_methods_ready_score=1`,
+  `required_checks_passed=true`) across 16 of 16 shards; Exp9326
+  (`sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`) passed
+  `five_defect_controls=true` and 12 of 13 Exp9271 shards before disqualifying on four
+  mechanical residuals (`shard_remediation_ready_score=0`); Exp9327
+  (`sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750`) pre-gate
+  blocked; Exp9328 and Exp9338 skipped on pre-tests; Exp9329 through Exp9337 skipped on
+  retired upstream.
+- V794 through V804 zero-execution lineage (`results/operational_retro_2026_11_794.json`
+  through `results/operational_retro_2026_11_804.json`, each `experiments_completed=0`,
+  alongside their preserved queue and design SHA256 digests) is preserved explicitly with
+  zero fabricated primary artifacts.
+- V805 through V809 authenticated lineage (V805/V806/V807/V808 3-executed lineage and V809
+  5-executed lineage with Exp9549 33/33 shard contract pass, Exp9550 18/18 shard validation
+  closure pass, Exp9551 1,705-node validation union execution, Exp9552 Victris v10 pass,
+  Exp9553 pre-gate block, and Exp9562 capstone pass) is preserved byte-for-byte.
+- V810 (2026.11.810) is authenticated byte-for-byte with 4 executed tasks (Exp9563
+  `sha256:47f5a6e8515eb59ddf74a474ac6e32c9783c5114f3c8e0d2fffae2f0c07bbb42`,
+  `complete_positive_v810_contract`, 37/37 shards passed; Exp9564
+  `sha256:626bd1eb597a0d8d931c7eeb157092c09fe8cb84cd1a6a05a3aedaaa4b2d18e4`,
+  `union_remediation_ready_score=0`, 4/7 union shards passed; Exp9566
+  `sha256:e512c262a19538c71a8213ea2157d6acc03bce4b8e2ade179a8633f09b3500d7`,
+  `victris_v11_ready_score=1`, `verdict_class=null`; Exp9576
+  `sha256:33d0755394001b832d0fa99872b9b008e092de318d47aeb37d929d443434ac63`,
+  `reconciliation_ready_score=1`, `complete_blocked_declared_gate`), 1 pre-gate block
+  (Exp9565 `sha256:5bae8239e18495bcb999727d77e5805c2451ae70f558f0ac3e84c00f626adc0a`),
+  9 scheduler skips (Exp9567 through Exp9575), preserved design
+  `openspec/change-proposals/research-roadmap-v810-preserved-20261129.md`
+  (`sha256:2d1cfe7d2d9e39c39625234a87467e78fa68e031acbf8de1e28a43625f084f6e`),
+  preserved queue `openspec/change-proposals/research-roadmap-v810-queue-preserved-20261129.yaml`
+  (`sha256:708a4a32723ddbf3931805a66c35478f6480efc5ed01a1c5cc6cb3be2c1c6e71`),
+  `openspec/change-proposals/v810-contract-inputs.json`
+  (`sha256:c6a7bb3d91850d47a920da19654fd1b979bb34931618eebeffc750b6410dfd1d`),
+  `openspec/change-proposals/v810-capstone-inputs.json`
+  (`sha256:40858c2c93bc3e5142464bd863ebcd036f5dfc0709c8df6c3cf8610588e68042`), and
+  `results/operational_retro_2026_11_810.json`
+  (`sha256:2bb9ec820898df699b5c192ae33ff5640c15e7d09353da17fb1fbb650632d3e4`,
+  `experiments_completed=4`).
+
+Exp9590 SHALL reduce the two original static bounds, seven original learning bounds,
+three secondary CES ranking bounds, descriptive ambiguity, selective-deferral,
+spline-support, conformal-risk, CRC-feasibility, SCoRE e-value, CA-OCRC,
+partial-verification, stability-plasticity, and rare-error thermodynamic-floor branches,
+and the Victris v12 Optimal Alternating Regret OLO/OCO (`arXiv:2608.24731`), Pooled Cost
+Projection (`PCP`), and Audit-Certified Conformal Routing (`ACR`) outcome
+(`exp9580-victris-optimal-alt-regret`) alongside the qualified V810 `v11_exp9566` stack
+from independently eligible rows only. It SHALL keep `missing_file`, `missing_field`, and
+observed `0` distinct, keep the primary JSON deliverable strictly below 10 MB
+(`10_485_760` bytes, target `< 7 MB`) by writing bulky preserved historical retirement and
+outcome tables (including `preserved_v805_retirement`, `preserved_v806_retirement`,
+`preserved_v807_retirement`, `preserved_v808_retirement`, `preserved_v809_retirement`,
+`preserved_v810_retirement`, and detailed `retirement_recommendations`) to hashed compact
+sidecar JSON files listed in `compact_table_references`, recompute stable historical G1
+through G4 publication gates via `scripts/publication_gate.py --json`, report `unmet_gates`
+separately from `current_science_paper_ready=false`, and apply repeated-verdict retirement
+recommendations only to authenticated repeated failed execution scope without editing
+`ops/exclusion_manifest.yaml` directly. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9590-V811 (SCENARIO-REPORT-9520-V811): Fourteen ordered V811 outcomes, compact hashed sidecars (<10 MB), and preserved V789-V810 record
+
+All fourteen V811 slots (`exp9577-contract` through `exp9590-capstone`) are accounted in
+exact order:
+- Exp9577 isolates V780 through V810 historical roots, preserves V794 through V804
+  zero-execution lineage, V805/V806/V807/V808 3-executed lineage, V809 5-executed lineage,
+  and V810 4-executed lineage, authenticates all fourteen ordered V811 task objects, writes
+  six compact hashed sidecars (`<10 MB` primary), passes 38 of 41 consumer shards (all 30
+  LPT-scheduled parallel coverage reporting shards + 8 of 11 serial no-trace Victris
+  shards), and disqualifies on 3 serial Victris shards and post-shard verification at the
+  3300s measurement deadline (`verdict_class="disqualified"`,
+  `honest_verdict="complete_disqualified_v811_contract"`, `contract_ready_score=0`,
+  `replay_authority_ready_score=0`, `source_ready_score=0`,
+  `static_methods_ready_score=0`, `online_methods_ready_score=0`,
+  `required_checks_passed=false`).
+- Exp9578 records an authenticated conductor pre-gate skip artifact on
+  `exp9577-contract.contract_ready_score` and `exp9577-contract.replay_authority_ready_score`
+  (observed `0` versus expected `1`).
+- Exp9579 records an authenticated pre-emptive upstream-retired scheduler log skip
+  (`primary_status="missing_file"`).
+- Exp9580 passes all six offline method gates (`v810_authenticated`,
+  `alternating_regret_and_convergence`, `bounded_convex_linear_updates`,
+  `pcp_cost_and_coverage`, `acr_certification`, `twelve_generations_sub5ms`) across twelve
+  sub-5ms archive generations (`v1_exp9258` through `v12_exp9580`) and 100% owned statement
+  coverage while disqualifying on `direct_consumers` exit code 1
+  (`verdict_class="disqualified"`,
+  `honest_verdict="complete_disqualified_victris_v12_optimal_alt_regret"`,
+  `victris_v12_ready_score=0`, `required_checks_passed=false`,
+  `arena_sim_installed=false`, `heldout_matches_played=0`).
+- Exp9581 through Exp9589 record authenticated pre-emptive upstream-retired scheduler log
+  skips (`primary_status="missing_file"`).
+- Exp9590 records the capstone self slot (`reconciliation_ready_score=1`,
+  `honest_verdict="complete_blocked_declared_gate"`).
+
+#### SCENARIO-REPORT-9590-V811-CONTROLS (SCENARIO-REPORT-9520-V811-CONTROLS): Compactness guard (<10 MB), strict operands, tamper rejection, and private CLI controls
+
+The Victris continuation condition SHALL retain the complete simulator-wheel SHA256
+from the authenticated Exp9580 simulator precondition receipt; an abbreviated hash cannot
+identify the exact resource required to reopen that branch.
+
+The primary JSON deliverable `results/experiment_9590_v811_capstone.json` remains
+strictly below 10 MB (`10_485_760` bytes, target `< 7 MB`) by writing bulky historical
+retirement and outcome tables (including `preserved_v805_retirement`,
+`preserved_v806_retirement`, `preserved_v807_retirement`, `preserved_v808_retirement`,
+`preserved_v809_retirement`, `preserved_v810_retirement`, and detailed
+`retirement_recommendations`) to hashed sidecars in `compact_table_references`, with
+`compact_guard` and cold replay rejecting any oversized primary or tampered sidecar hash.
+Owned unit and real CLI child statement coverage is 100 percent with zero exclusions;
+scoped Ruff check/format, strict mypy, spec coverage, and outside-checkout private CLI
+E2E-018/021 checks pass.
+
+## Implementation Status (REQ-REPORT-9590-V811)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9590-V811 | Implemented (`python/carnot/reporting/v811_capstone.py`, `python/carnot/reporting/v811_capstone_evidence.py`, `python/carnot/reporting/v811_capstone_reduction.py`, `scripts/experiments/experiment_9590_v811_capstone.py`, `results/experiment_9590_v811_capstone.json`) | Implemented (`tests/python/test_v811_capstone_9590.py`) |
+| REQ-REPORT-9520-V811 | Implemented (`python/carnot/reporting/v811_capstone.py`, `python/carnot/reporting/v811_capstone_evidence.py`, `python/carnot/reporting/v811_capstone_reduction.py`, `scripts/experiments/experiment_9590_v811_capstone.py`, `results/experiment_9590_v811_capstone.json`) | Implemented (`tests/python/test_v811_capstone_9590.py`) |
+
+
+## Planned V812 48-shard contract with split owned_tests, split V805-V807/V811 shards, max_workers=12 LPT scheduling, non-owning --no-cov, isolated V780-V811 roots, and compact sidecars — 2026-11-30
+
+### REQ-REPORT-9591-V812: Split owned_tests and heavy V805-V807/V811 contract shards (48 consumer shards = 36 parallel reporting shards + 12 serial_no_trace Victris shards, plus 2 owned shards), restrict coverage tracing to the 4 owning shards, schedule 38 parallel shards LPT-first at max_workers=12, enforce <15s pre-flight 100% CLI statement coverage gate, isolate V780-V811 roots, offload bulky tables to hashed compact sidecars (<10 MB primary), and bind all fourteen ordered V812 task objects
+
+Exp9591 SHALL isolate V811 pre-run historical roots (`811` contract and `811` capstone)
+in `python/carnot/reporting/historical_contract_inputs.py` without altering any V780
+through V810 pin or the bytes-only `>= 1_000_000` 2-entry LRU `_YAML_CACHE` with
+defensive `deepcopy`. It SHALL authenticate the V811 preserved design
+`openspec/change-proposals/research-roadmap-v811-preserved-20261130.md`
+(`sha256:d3862a0dff8fedfd360786345249bf9e53656d61baa59ef4d10ac97f67cb012c`),
+preserved queue `openspec/change-proposals/research-roadmap-v811-queue-preserved-20261130.yaml`
+(`sha256:3a6919d641c7543352cd0c746511d9c31145010873db4bd7b4b8e61c776449ef`),
+`openspec/change-proposals/v811-contract-inputs.json`
+(`sha256:8f90f3e54b69d4470a4893af37e124862e93c7d3f71a2b590f0354dca26d0c4f`),
+`openspec/change-proposals/v811-capstone-inputs.json`
+(`sha256:d113ced66bb81f0947e8ddf121d4ea47c0748d29b963ab38de384565fc6cce81`),
+`results/experiment_9577_v811_contract.json`
+(`sha256:c959932bdaa7ad8db71f9339327ab3f0b92231645c61b7b762c172c4d10a5486`),
+`results/experiment_9578_union_remediation.json`
+(`sha256:44f81ada5826e8eb3640da3a6504e07afaa07671c06697b5413c49bc10b244db`),
+`results/experiment_9580_v811_victris_optimal_alt_regret.json`
+(`sha256:2c0a5a958c1bca352214ffb1b2d7da1b6a2df33e32cce77884968dec86600d0e`),
+`results/experiment_9590_v811_capstone.json`
+(`sha256:983292e69f6df2ad1c631bb98c8cd771d6ff8d7e7e2494cc66601e9a7a8a098b`),
+and `results/operational_retro_2026_11_811.json`
+(`sha256:7539456ae4e9325260d3340d51157d18b880124deb87b9a852cda394cb6393a3`).
+
+Exp9591 SHALL eliminate both Exp9577 wall-clock bottlenecks without weakening any test
+assertion, coverage bar, or 500 MB memory watchdog:
+- Split `owned_tests` (`tests/python/test_v812_contract_9591.py`) into two balanced
+  disjoint halves (`owned_tests_a` and `owned_tests_b`, 17 + 17 = 34 nodes) verified by
+  `verify_v812_owned_partition()`, placing `test_isolated_v780_to_v811_historical_roots`
+  and `test_interleaved_generations` in opposite halves.
+- Split the three unsplit `>1000s` historical contract shards and the V811 contract shard
+  into balanced opposite-half disjoint shards verified by exact partition helpers:
+  - `direct_consumers_v805_contract_a` (12 nodes) + `direct_consumers_v805_contract_b` (12 nodes) via `verify_v805_contract_partition()`
+  - `direct_consumers_v806_contract_a` (14 nodes) + `direct_consumers_v806_contract_b` (14 nodes) via `verify_v806_contract_partition()`
+  - `direct_consumers_v807_contract_a` (15 nodes) + `direct_consumers_v807_contract_b` (15 nodes) via `verify_v807_contract_partition()`
+  - `direct_consumers_v811_contract_a` (17 nodes) + `direct_consumers_v811_contract_b` (17 nodes) via `verify_v811_contract_partition()`
+  while keeping `verify_v788_contract_partition()`, `verify_v808_contract_partition()`,
+  `verify_v809_contract_partition()`, and `verify_v810_contract_partition()` intact, and
+  adding `direct_consumers_v811_capstone` (`["tests/python/test_v811_capstone_9590.py"]`)
+  and `direct_consumers_v811_victris`
+  (`["tests/python/test_victris_optimal_alt_regret_9580.py"]`), for 48 consumer shards
+  (36 parallel reporting shards + 12 serial no-trace Victris shards) plus 2 owned shards.
+- Restrict `coverage run` tracing (`execution_lane="parallel_coverage"`) strictly to the
+  four shards that own statements in the five owned files (`owned_tests_a`,
+  `owned_tests_b`, `direct_consumers_core`, `direct_consumers_v783`), and run the
+  remaining 34 historical reporting shards in `execution_lane="parallel_no_trace"` with
+  `-n 0 -o addopts= --no-cov` and `env --unset=COVERAGE_FILE --unset=COVERAGE_RCFILE --unset=COVERAGE_CORE --unset=COVERAGE_PROCESS_START`.
+- Schedule all 38 parallel shards (2 owned + 36 reporting) in
+  Longest-Processing-Time-First (`PARALLEL_LPT_PRIORITY`) order inside
+  `ThreadPoolExecutor(max_workers=12)` while preserving canonical `CHECKS` order in
+  `validation_receipts` and `consumer_shard_rows`, then run all 12 `VICTRIS_LATENCY_SHARDS`
+  serially in `execution_lane="serial_no_trace"` after the parallel pool drains.
+- Enforce the `<15s` pre-flight 100 percent CLI statement coverage gate on
+  `scripts/experiments/experiment_9591_v812_contract.py`, preserve live-checkout pre-gate
+  blocked-artifact collision exclusion in `authority(root)`, offload bulky tables to
+  hashed compact sidecars so `results/experiment_9591_v812_contract.json` stays strictly
+  below 10 MB (`< 6 MB` target), and bind all fourteen ordered V812 tasks (`exp9591`
+  through `exp9604`) with `MODEL_SPECS=[]` and `no_model_load`.
+
+#### SCENARIO-REPORT-9591-V812: Forty-eight consumer shards + two split owned shards (38 LPT-ordered parallel shards at max_workers=12: 4 parallel_coverage + 34 parallel_no_trace; 12 serial_no_trace Victris shards), pre-flight 100% CLI statement coverage gate, isolated V780-V811 roots, compact sidecar offload (<6 MB primary), and fourteen-task parity
+
+`owned_tests_a`, `owned_tests_b`, `direct_consumers_core`, and `direct_consumers_v783`
+execute in the 12-worker parallel pool under `coverage run` (`COVERAGE_CORE=sysmon`),
+while the remaining 34 historical reporting shards execute in the same 12-worker LPT
+parallel pool in `parallel_no_trace` without coverage tracing, and all 12
+`VICTRIS_LATENCY_SHARDS` execute serially (`concurrency=1`) in `serial_no_trace` after
+the parallel pool drains completely. Combined coverage across the four owning shards
+matches `work["scope"]["owned_changed_paths"]` and reaches 100.0 percent statement
+coverage across all five owned files with zero missing or excluded lines. Bulky tables
+are offloaded to hashed sidecars referenced in `compact_table_references` so
+`results/experiment_9591_v812_contract.json` stays strictly below 10 MB (`< 6 MB`
+target). When all 48 consumer shards, both owned shards, scoped Ruff check/format,
+strict mypy, spec coverage, and E2E-018/021 cold replay pass,
+`replay_authority_ready_score`, `source_ready_score`, `static_methods_ready_score`,
+`online_methods_ready_score`, and `contract_ready_score` all qualify (`1`).
+
+#### SCENARIO-REPORT-9591-V812-CONTROLS: Pre-flight CLI 100% statement coverage gate, max_workers=12 LPT submission ordering control, parallel_no_trace env-scrub control, zero-Victris-in-parallel invariant, V788/V805/V806/V807/V808/V809/V810/V811/V812-owned partition controls, _YAML_CACHE LRU and mutation controls, primary-JSON compactness and sidecar tamper controls, and isolated V780-V811 root tamper rejection
+
+`test_cli_full_statement_coverage_preflight` verifies 100.0 percent statement coverage
+of `scripts/experiments/experiment_9591_v812_contract.py` in under 15 seconds. In
+`qualify()`, `ThreadPoolExecutor(max_workers=12)` receives all 38 parallel commands in
+`PARALLEL_LPT_PRIORITY` order while `validation["checks"]` and `consumer_shard_rows`
+preserve canonical `CHECKS` order. All 34 `parallel_no_trace` shards and all 12
+`serial_no_trace` Victris shards unset `COVERAGE_FILE`, `COVERAGE_RCFILE`,
+`COVERAGE_CORE`, and `COVERAGE_PROCESS_START` and pass `--no-cov` without `coverage run`.
+No test target containing `"victris"` appears in any parallel shard. Partition helpers
+`verify_v788_contract_partition()`, `verify_v805_contract_partition()`,
+`verify_v806_contract_partition()`, `verify_v807_contract_partition()`,
+`verify_v808_contract_partition()`, `verify_v809_contract_partition()`,
+`verify_v810_contract_partition()`, `verify_v811_contract_partition()`, and
+`verify_v812_owned_partition()` enforce exact disjoint covers and reject dropped or
+overlapping nodes. Tampering with isolated V780-V811 roots or compact sidecars raises a
+hard refusal.
+
+## Implementation Status (REQ-REPORT-9591-V812)
+
+Private historical files may use filesystem copy-on-write clones to avoid repeated
+archive writes under the twelve-worker pool. Clones must retain exact source bytes
+and independent writable inodes. Unsupported clone operations must use the existing
+byte-copy path. Source pins, authentication, coverage, and deadlines stay unchanged.
+
+#### SCENARIO-REPORT-9591-V812-PRIVATE-COPY
+
+A private archive clone matches its source digest. Editing either copy leaves the
+other unchanged. A filesystem without clone support produces the same isolated bytes
+through the existing fallback. Existing destination drift remains a hard refusal.
+
+#### SCENARIO-REPORT-9591-V812-REPLAY-MEMORY
+
+Cold replay authenticates every compact table once before invoking the original
+protocol and reduction checks. It must not reload the same tables in each historical
+wrapper. The private publication and tamper controls retain the 500 MB RSS watchdog.
+Array encoding must operate on individual records, rather than whole inventories.
+Reusing a sidecar must verify its exact encoded byte hash without loading its JSON
+document into memory. Fresh publication must keep the existing canonical bytes.
+Fresh replay authentication runs in a supervised child with a 600-second deadline
+and 30-second progress heartbeats. The parent must compare the complete returned
+inspection and reject child failure. Parser heaps are released when the child exits.
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9591-V812 | Implemented (`python/carnot/reporting/v812_contract.py`, `python/carnot/reporting/v812_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9591_v812_contract.py`, `results/experiment_9591_v812_contract.json`) | Implemented (`tests/python/test_v812_contract_9591.py`) |
