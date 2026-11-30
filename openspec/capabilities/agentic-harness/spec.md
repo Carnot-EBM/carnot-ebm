@@ -1081,3 +1081,33 @@ captured text, not less — raising the cap alone would have made row-splitting 
 `_sanitize_log_detail`. Tests: `tests/python/test_conductor_log_detail_width.py` (6). Both the
 width and the newline-collapse were proven under test by mutation; all three mutations turned the
 suite red and the file was restored byte-identically.
+
+### REQ-CONDUCTOR-KILLTREE-1: A killed subagent SHALL leave no process behind
+
+When the conductor kills a subagent, it SHALL kill every process of that run. This includes
+processes in new process groups or sessions, and processes whose parent already exited.
+It SHALL NOT kill any other process.
+
+#### SCENARIO-CONDUCTOR-KILLTREE-1: background work in a new session
+
+- **Given** a running subagent with a background command in a new session
+- **When** the conductor kills the subagent
+- **Then** the background command is dead and unrelated processes still run
+
+### REQ-CONDUCTOR-GATESCOPE-1: Readiness gates SHALL cover current-milestone work only
+
+Operator decision 2026-11-30. Gates and verdicts SHALL depend only on checks of code that the
+milestone creates or changes. Older tests SHALL run as a non-blocking health run that records
+failures. Wall-clock timing SHALL be reported and SHALL NOT decide pass or fail. The external
+Victris 1000 ms reply budget remains a gate.
+
+#### SCENARIO-CONDUCTOR-GATESCOPE-1: policy reaches both prompt builders
+
+- **Given** an experiment task or a planning run
+- **When** the conductor builds the prompt
+- **Then** the prompt contains the validation gate policy
+
+**Implementation status:** KILLTREE is partial. A child that drops its environment and loses
+its parent before the kill survives. A run that exits normally is not swept. GATESCOPE is
+prompt policy only. No mechanical check exists. Existing Victris modules and older tests keep
+their 5 ms assertions. The conductor pre-flight test run is not changed.

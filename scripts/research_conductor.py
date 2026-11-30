@@ -39,6 +39,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -1139,6 +1140,86 @@ def _prompt_loads_live_model(prompt: str) -> bool:
     return any(m in p for m in _LIVE_MODEL_PROMPT_MARKERS)
 
 
+# Operator decision 2026-11-30 (REQ-CONDUCTOR-GATESCOPE-1). Appended to every
+# experiment prompt and to the planner prompt. No braces: it enters an f-string.
+VALIDATION_GATE_POLICY = """
+
+VALIDATION GATE POLICY (operator decision 2026-11-30). This policy overrides any
+conflicting instruction in this task, in a prior milestone, or in a reused module.
+1. Gates and verdicts, including contract_ready_score and every other *_ready_score,
+   depend only on checks of the code that this milestone creates or changes. Those checks
+   include every existing test that imports a changed module. If there is nothing to
+   check, or a check did not run, the gate fails.
+2. Older milestone tests (direct consumer shards, historical shards, repository-wide
+   suites) are a repository health run. Run it after the gating checks, with a time
+   limit. The artifact field health_run is required: record what ran, and every failure
+   and timeout. A health run result never changes a gate, a verdict, or a score.
+3. Wall-clock timing (tick latency, test duration, shard duration) is a reported
+   measurement. It is never part of pass or fail, and new tests do not assert it.
+   Exception: the external Victris 1000 ms reply budget remains a gate. Process
+   safety timeouts and artifact fabrication checks (such as minimum duration) remain.
+4. Put gate_policy = current_milestone_only_v1 in every artifact that reports a
+   readiness score.
+"""
+
+# Inherited by every process an agent starts, so a kill can find them all.
+_AGENT_RUN_ENV = "CARNOT_AGENT_RUN_ID"
+
+
+def _agent_run_pids(run_id: str) -> set[int]:
+    """Pids that carry this agent run id, plus all of their descendants.
+
+    A process group is not enough: agent CLIs start background commands in new
+    process groups and sessions (REQ-CONDUCTOR-KILLTREE-1).
+    """
+    # shortcut: Linux /proc only. A child that drops the environment AND outlives
+    # its parent before the kill is missed. Use a per-run cgroup if that happens.
+    tag = f"{_AGENT_RUN_ENV}={run_id}".encode()
+    children: dict[int, list[int]] = {}
+    todo: list[int] = []
+    for entry in Path("/proc").glob("[0-9]*"):
+        pid = int(entry.name)
+        try:
+            stat = (entry / "stat").read_text()
+            children.setdefault(int(stat.rsplit(")", 1)[1].split()[1]), []).append(pid)
+            if tag in (entry / "environ").read_bytes().split(b"\0"):
+                todo.append(pid)
+        except (OSError, ValueError, IndexError):
+            continue  # process exited, or belongs to another user
+    found: set[int] = set()
+    while todo:
+        pid = todo.pop()
+        if pid not in found:
+            found.add(pid)
+            todo.extend(children.get(pid, []))
+    found.discard(os.getpid())
+    return found
+
+
+def _kill_agent_run(run_id: str) -> int:
+    """SIGKILL every process of one agent run. Returns the number of processes."""
+    import signal
+
+    # Stop everything first so that nothing can fork while we collect pids.
+    stopped: set[int] = set()
+    for _ in range(5):
+        new = _agent_run_pids(run_id) - stopped
+        if not new:
+            break
+        for pid in new:
+            try:
+                os.kill(pid, signal.SIGSTOP)
+            except (ProcessLookupError, PermissionError):
+                pass
+        stopped |= new
+    for pid in stopped:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError) as exc:
+            logger.warning("Could not kill agent process %d: %s", pid, exc)
+    return len(stopped)
+
+
 def _run_agent_once(
     prompt: str,
     max_turns: int = 20,
@@ -1188,7 +1269,14 @@ def _run_agent_once(
     # pipe was hiding "[expNNNN] Loading model..." / per-problem lines, making a
     # live-generation task look idle even while working — part of the exp3564
     # 600s-stall root cause).
-    env = {**os.environ, "CARNOT_MODE": "research", "PYTHONUNBUFFERED": "1"}
+    run_id = uuid.uuid4().hex
+    proc = None
+    env = {
+        **os.environ,
+        "CARNOT_MODE": "research",
+        "PYTHONUNBUFFERED": "1",
+        _AGENT_RUN_ENV: run_id,
+    }
 
     try:
         proc = subprocess.Popen(
@@ -1259,25 +1347,20 @@ def _run_agent_once(
             STALL_TIMEOUT = 600
 
         def _kill_subagent_group(reason: str) -> None:
-            """Kill the subagent AND every descendant process in its process group.
+            """Kill the subagent AND every process that it started.
 
-            Critical: a bare ``proc.kill()`` only reaps the direct child. Pytest
-            workers, python -c helpers, model-loading processes spawned by the
-            subagent survive and hold GPU memory + CPU. After 8 hours of killed
-            subagents on 2026-04-17, 34 zombie pytest workers accumulated and
-            started poisoning the next iteration's pre-flight by competing for
-            resources. Killing the process group (SIGKILL to -pgid) reaps them
-            all in one call.
+            Orphaned pytest workers hold GPU memory and CPU, poison the next
+            pre-flight run, and can overwrite artifacts later. Collect the whole
+            run before the group kill, while parent links are still intact.
             """
+            killed = _kill_agent_run(run_id)
+            logger.info("Killed %d agent processes (%s)", killed, reason)
             try:
                 pgid = os.getpgid(proc.pid)
                 os.killpg(pgid, signal.SIGKILL)
             except (ProcessLookupError, PermissionError) as exc:
-                logger.warning(
-                    "Process group kill for %s failed (%s) — falling back to proc.kill()",
-                    reason,
-                    exc,
-                )
+                # Normal when the run kill above already ended the group.
+                logger.debug("Process group kill for %s: %s", reason, exc)
                 proc.kill()
 
         # Wall-clock timeout: the Exp 425 ExperimentTimeoutWatchdog guards
@@ -1721,6 +1804,7 @@ def _run_agent_once(
         return True, full_output[-2000:]
 
     except subprocess.TimeoutExpired:
+        _kill_agent_run(run_id)
         try:
             import signal as _sig  # noqa: PLC0415
 
@@ -1733,6 +1817,10 @@ def _run_agent_once(
     except Exception as e:
         logger.error("%s error: %s", AGENT_DISPLAY, e)
         return _failure(str(e))
+    finally:
+        # An error or interrupt must not leave a running agent behind.
+        if proc is not None and proc.poll() is None:
+            _kill_agent_run(run_id)
 
 
 def _deliverable_present(deliverable_path: str) -> bool:
@@ -5909,6 +5997,8 @@ def _plan_next_milestone(push: bool = True, replan_context: str = "") -> bool:
         f"  because the model was writing one very large file in one call, and the\n"
         f"  600s stall rule killed it. Tell the agent to write any file over about\n"
         f"  200 lines in several tool calls, with a progress message between them.\n"
+        f"- Design every task, gate, and verdict to obey this policy:"
+        f"{VALIDATION_GATE_POLICY}"
         f"- End each prompt with: Run command, 'Do NOT push. Do NOT modify "
         f"scripts/research_conductor.py.'\n"
         f"- Use {{project_root}} and {{date}} as placeholders in prompts\n\n"
@@ -7415,6 +7505,7 @@ def research_step(
         prompt = raw_prompt.replace("{project_root}", str(PROJECT_ROOT)).replace(
             "{date}", timestamp.strftime("%Y%m%d")
         )
+    prompt += VALIDATION_GATE_POLICY
 
     # Inject focused AST context to save tokens.
     # Instead of the agent reading entire files, we extract class/function
