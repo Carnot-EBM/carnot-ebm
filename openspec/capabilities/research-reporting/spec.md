@@ -122697,3 +122697,23 @@ inspection and reject child failure. Parser heaps are released when the child ex
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-REPORT-9591-V812 | Implemented (`python/carnot/reporting/v812_contract.py`, `python/carnot/reporting/v812_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py`, `scripts/experiments/experiment_9591_v812_contract.py`, `results/experiment_9591_v812_contract.json`) | Implemented (`tests/python/test_v812_contract_9591.py`) |
+
+## Planned V814 Victris v15 Coupled Conformal Shield, Two-Sided CES (2611.10335), CAELUM (2611.10738), CARM (2611.06151), TRACE (2611.34954), Carried v13/v14 Conformal Self-Learning, Clean-Env Direct Consumers, and 15-Generation Conformal Elo — 2026-11-30
+
+### REQ-VICTRIS-9622-V15 (REQ-VICTRIS-9622-V814): Clean-env direct_consumers coverage scrubbing, Online Conformal Shielding under Coupled Distribution Shifts (NeurIPS 2026 OpenReview), Two-Sided Conformal Evidence Sets (CES, 2611.10335), Matchability-Aware Conformal Prediction (CAELUM, 2611.10738), Adaptive Conformal Risk Masking (CARM, 2611.06151), Conformal Context Eviction (TRACE, 2611.34954), carried v13/v14 conformal controllers, and 15-generation Conformal Elo continuity under <5.0ms/tick
+
+Exp9622 SHALL permanently close Exp9580's clean-environment `direct_consumers` defect by scrubbing `COVERAGE_FILE`, `COVERAGE_RCFILE`, `COVERAGE_CORE`, and `COVERAGE_PROCESS_START` on every `direct_consumers` subprocess invocation (including `tests/python/test_victris_constrained_rm_9566.py` and `tests/python/test_victris_optimal_alt_regret_9580.py`) and verifying via a permanent clean-environment regression check that inherited coverage variables cannot break sub-5.0ms GC-guarded tick timing.
+
+Exp9622 SHALL authenticate the `v1_exp9258` through `v11_exp9566` lineage (`ready_score == 1`), record Exp9580 (`results/experiment_9580_v811_victris_optimal_alt_regret.json`, `sha256:2c0a5a958c1bca352214ffb1b2d7da1b6a2df33e32cce77884968dec86600d0e`, `victris_v12_ready_score == 0`, all six algorithmic gates passed, disqualified solely on validation receipt 1 `direct_consumers`), and record V812 (`results/operational_retro_2026_11_812.json`, `sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53`, `experiments_completed == 0`) and V813 (`results/operational_retro_2026_11_813.json`, `sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb`, `experiments_completed == 0`, `timing_integrity_mismatch == true`) zero-execution lineage honestly.
+
+Exp9622 SHALL implement `python/carnot/victris/coupled_conformal_shield.py` (`v15_exp9622`), `scripts/experiments/experiment_9622_v814_victris_coupled_conformal_shield.py`, and `tests/python/test_victris_coupled_conformal_shield_9622.py` with 100.0 percent owned statement coverage and zero exclusions.
+
+#### SCENARIO-VICTRIS-9622-V15 (SCENARIO-VICTRIS-9622-V814): Coupled conformal shielding, Two-Sided CES, CAELUM von Neumann entropy decomposition, CARM temporal risk masking, TRACE eviction, carried v13/v14 conformal controls, clean-env direct_consumers regression, and 15-generation sub-5ms Conformal Elo
+
+Tests independently verify Online Conformal Shielding under Coupled Distribution Shifts, Two-Sided Conformal Evidence Sets (2611.10335), Matchability-Aware Conformal Prediction (CAELUM, 2611.10738), Adaptive Conformal Risk Masking (CARM, 2611.06151), Conformal Context Eviction (TRACE, 2611.34954), carried v13/v14 components (2611.21384, 2611.27315, 2611.21379, 2611.17059, 2610.28058, 2611.11973, 2510.15824, 2604.17984), clean-env `direct_consumers` coverage scrubbing, GC-guarded 15-generation Conformal Elo (`< 5.0 ms/tick`), bundle round-trip parity, untrusted-shout isolation, and cold replay tamper rejection.
+
+## Implementation Status (REQ-VICTRIS-9622-V15)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-VICTRIS-9622-V15 | Implemented (`python/carnot/victris/coupled_conformal_shield.py`, `scripts/experiments/experiment_9622_v814_victris_coupled_conformal_shield.py`, `results/experiment_9622_v814_victris_coupled_conformal_shield.json`) | Implemented (`tests/python/test_victris_coupled_conformal_shield_9622.py`) |
