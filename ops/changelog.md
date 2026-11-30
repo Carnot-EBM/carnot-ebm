@@ -1,5 +1,20 @@
 # Carnot — Changelog
 
+## 2026-11-30 UTC — Conductor unblock: agent process-tree kill and validation gate policy
+
+- User instruction: "diagnose", then "1 + 3, plus 2".
+- An agent kill now ends the processes of that run, including new sessions (REQ-CONDUCTOR-KILLTREE-1).
+- New prompt policy (REQ-CONDUCTOR-GATESCOPE-1): gates cover current-milestone work, older tests are a
+  non-blocking health run, and timing is reported only. The 1000 ms Victris reply budget stays a gate.
+- Diagnosis of the V805-V808 contract failures: a growing all-or-nothing set of older tests, 5 ms
+  wall-clock assertions that fail under load, and in V808 three uncovered wrapper lines.
+- Found a stale `.git/index.lock` (written 2026-11-29 20:18, no holder). Renamed it to
+  `.git/index.lock.stale-20261129`. The log showed commit failures on it, uncommitted tests had
+  accumulated, and milestones 812 and 813 completed no experiment because of the pre-flight test cap.
+- Limits: the policy has no mechanical check. Existing Victris modules and older tests keep their 5 ms
+  assertions. Nothing alerts on a stale git lock. Two tests in `test_infrastructure_hardening_v3.py`
+  and one in `test_paper_v6_capstone_2516.py` fail without this change too.
+
 ## 2026-11-30 UTC — Plan milestone 2026.11.814 (Exp9619–Exp9632)
 
 - Triggered by user instruction to plan the next research milestone after `2026.11.813` completed (`experiments_completed=0`, `timing_integrity_mismatch=true` in `results/operational_retro_2026_11_813.json`).

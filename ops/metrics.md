@@ -5113,3 +5113,9 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-11-30T15:08:23Z | 2026-11-30T15:23:48Z | Plan milestone 2026.11.813 (Exp9605-Exp9618): root-cause V812's 0-completion wall, scan arXiv and secondary sources, append `research-references.md`, preserve V812 design and queue byte-for-byte, emit matching `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md`, pass all four roadmap linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+## Session: 2026-11-30 Conductor unblock
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-11-30T22:54:29Z | 2026-11-30T23:09:58Z | "1 + 3, plus 2": kill process tree, gate policy, stale git lock | reviewer subagent 233479 (256 s) |
