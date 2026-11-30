@@ -23415,3 +23415,13 @@ code |
 | 2026-11-30 22:59 UTC | Exp9619: Thin-wrapper v812_contract reuse, 50 bala | SKIP | Pre-tests failing, self-heal failed: |
 | 2026-11-30 23:01 UTC | Exp9620: Close the three exact Exp9564 scheduling | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9619-contract, exp9619-contract) |
 | 2026-11-30 23:01 UTC | Exp9621: Execute the complete remediated V814 vali | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9620-union-remediation) |
+| 2026-11-30 23:29 UTC | Exp9622: Fix clean-env Victris direct_consumers an | OK | 85 passed, 1 warning in 24.37s |
+| 2026-11-30 23:31 UTC | Exp9623: Qualify frozen Qwen3.8-27B forwards and a | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9621-forward-qualification, exp9619-contract) |
+| 2026-11-30 23:31 UTC | Exp9624: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9619-contract, exp9623-logit-runtime, exp9623-logit-runtime) |
+| 2026-11-30 23:31 UTC | Exp9625: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9619-contract, exp9623-logit-runtime, exp9623-logit-runtime) |
+| 2026-11-30 23:31 UTC | Exp9626: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9619-contract, exp9623-logit-runtime, exp9623-logit-runtime) |
+| 2026-11-30 23:31 UTC | Exp9627: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9624-logits-a, exp9625-logits-b, exp9626-logits-c) |
+| 2026-11-30 23:31 UTC | Exp9628: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9627-logit-admission, exp9619-contract) |
+| 2026-11-30 23:31 UTC | Exp9629: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9627-logit-admission, exp9619-contract) |
+| 2026-11-30 23:31 UTC | Exp9630: Audit primary gains, Online Conformal Shi | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9627-logit-admission) |
+| 2026-11-30 23:31 UTC | Exp9631: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9623-logit-runtime) |
