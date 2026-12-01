@@ -3,63 +3,68 @@
 
 # qa_layer_authenticity_audit_report — 2026-12-01
 
-Scanned 13 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
+Scanned 16 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
 
-**PARTIAL RUN** — wall-clock budget 1800s exhausted after 13 of 20 unit(s); rotation advances by 13 only (SCENARIO-CONDUCTOR-RECEIPT-3).
+**PARTIAL RUN** — wall-clock budget 1800s exhausted after 16 of 20 unit(s); rotation advances by 16 only (SCENARIO-CONDUCTOR-RECEIPT-3).
 
 ## Summary
 
 | Verdict | Count |
 |---|---|
-| `CLEAN` | 1 |
-| `MINOR_RISK` | 1 |
+| `CLEAN` | 0 |
+| `MINOR_RISK` | 2 |
 | `REAL_BUG` | 6 |
-| `SILENT_NON_FIRING` | 5 |
-| `CANNOT_DETERMINE` | 0 |
+| `SILENT_NON_FIRING` | 7 |
+| `CANNOT_DETERMINE` | 1 |
 | `NEEDS_REDESIGN` | 0 |
 | `UNKNOWN` | 0 |
 
 ### MISSED INPUTS — a real input each guard does NOT catch
 The 2026-07-29 class. Each line names an input that falls inside the guard's own stated concept and gets through anyway. Treat each as a widening plus a regression test NAMED for the input — a widening without the named test is how the last one came back.
-- `adversarial_verify.py::_numeric_pairs` — Any Carnot artifact dict whose top-level numeric fields use the Principle-Annotated Artifact Fields format—for example: `{"baseline_auroc": {"principle": "Held-out baseline AUROC", "value": 0.85}, "treatment_auroc": {"principle": "Held-out treatment AUROC", "value": 0.85}, "duration_s": {"principle": "End-to-end evaluation wall time in seconds", "value": 0.0001}}` (or a mixed artifact where one me
-- `adversarial_verify.py::_name_tokens` — "totalTokenCount"` (along with `"promptTokenCount"` and `"candidatesTokenCount"` emitted verbatim by Gemini API `usageMetadata`, camelCase artifact fields like `"sampleCount"`, `"startTimestamp"`, `"createdAt"`, `"nFolds"`, and unseparated digit-suffixed names like `"folds5"`, `"count1"`, `"timestamp1"`): all collapse into single non-matching tokens (`{"totaltokencount"}`, `{"starttimestamp"}`, `{
-- `adversarial_verify.py::_is_count_field` — For the fabrication-detection discipline this helper gates, `mean_auroc` (along with `train_loss`, `validation_accuracy`, `duration_s`, and `val_nll`) is a real non-count metric that the coincidence linter is supposed to inspect and silently skips because `_is_count_field` falsely returns `True`. For genuine count fields that `_is_count_field` itself fails to recognize, camelCase names such as `nu
-- `adversarial_verify.py::_is_timestamp_field` — checkpoint_ts_ns` (and similarly `start_ts_ms`, `end_ts_ns`, `created_unix_time`, `start_epoch_s`, `checkpoint_ctime_s`, `checkpoint_ts_before`): real wall-clock epoch timestamps that `_is_timestamp_field` returns `False` for — `checkpoint_ts_ns` / `start_ts_ms` in direct contradiction to the function's own inline comment claiming `ts` is matched with `_ns`/`_us`/`_ms`.
-- `adversarial_verify.py::_is_chance_floor_score` — random_label_accuracy` (also `null_accuracy`, `label_shuffle_accuracy`, `dummy_classifier_accuracy`, and `balanced_accuracy`) — all are ordinary, realistic chance-floor-0.5 field names that `_is_chance_floor_score` returns `False` for.
-- `adversarial_verify.py::_is_identifier_field` — 1. Fabricated measured metrics silently exempted from tautology checking: `"auroc_id"`, `"accuracy_id"`, `"loss_id"`, `"ece_id"`, `"perplexity_id"`, `"estimated_id"`, `"auroc_per_seed"`, and `"loss_per_seed"` -- all standard ML metric names that `_is_identifier_field` misclassifies as `True`, causing the tautology check to silently not fire. 2. Real identifier/seed/metadata fields missed by the na
-- `adversarial_verify.py::_is_reference_field` — baseline_first_win_rate` (along with `baseline_auroc`, `reference_auroc`, `previous_best_heldout_first_win_rate`, `prev_best_auroc`, `incumbent_first_win_rate`, and `heldout_prior_best_first_win_rate`) — realistic artifact keys naming a known prior baseline or carried prior-best metric that `_is_reference_field` returns False on. In the opposite direction, `delta_vs_baseline`, `improvement_over_ba
-- `adversarial_verify.py::_delta_stem` — "delta_auroc"` (e.g. `{"auroc_treatment": 0.84, "auroc_baseline": 0.79, "delta_auroc": 0.35}` — a fabricated delta using standard prefix naming), as well as `"delta_accuracy"`, `"diff_auroc"`, `"change_in_accuracy"`, and bare synonym keys like `"improvement"`, `"difference"`, or `"gain"`: all return `None` and silently bypass downstream delta checks.
-- `adversarial_verify.py::_is_verified_arithmetic_delta` — Concrete fabricated inputs this gate is supposed to reject (`False`) so the caller quarantines them, but that silently return `True` and dodge quarantine: - **Substring collision:** `k = "roc_delta"`, `v = 0.12` on `{"roc_delta": 0.12, "macro_f1": 0.84, "micro_f1": 0.72}` — `"roc"` matches inside `"macro_f1"` and `"micro_f1"`, so `abs(0.84 - 0.72) == 0.12` returns `True` with no ROC fields present
-- `adversarial_verify.py::_is_rate_metric_field` — "fraction_arc_eval"`, `"rate_arc_eval"`, and nested `{"arc_eval": {"rate": 0.637}}` (key `"rate"`) — none of these match `kl.endswith(("_rate", "_fraction"))`, `"_rate_" in kl`, or `"_fraction_" in kl` because prefix and exact bare forms are omitted.
-- `adversarial_verify.py::_add_variant_denominators_from_value` — 1. Dict-keyed variant results with no separate count field: ```json { "variants": { "baseline": {"auroc": 0.6667}, "lora_r8": {"auroc": 0.8333}, "lora_r16": {"auroc": 1.0} } } ``` 2. Synonymous variant list key lacking the literal substring `"variant"`: ```json { "ablations": [ {"name": "no_adapter", "pass_rate": 0.3333}, {"name": "rank_4", "pass_rate": 0.6667}, {"name": "rank_16", "pass_rate": 1.
+- `adversarial_verify.py::_finite_float` — A principle-annotated numeric artifact field such as `{"duration_s": {"principle": "wall-clock runtime of evaluation", "value": 0.0001}}` or `{"auroc": {"principle": "held-out test AUROC", "value": 1.0}}` read via `_finite_float(d, "duration_s")` or `_finite_float(d, "auroc")`: the function silently returns `None` instead of the underlying finite float, disabling downstream numeric fabrication che
+- `adversarial_verify.py::_has_positive_control_null_metric` — An artifact containing `{"core_efficiency_baseline": 0.42, "core_efficiency_with_verifier": 0.42}` or `{"generic_transfer_rate_baseline": 0.50, "generic_transfer_rate_best": 0.50}` — or any baseline/variant pair from another metric family such as `{"auroc_baseline": 0.72, "auroc_best": 0.72}` or `{"solve_rate_baseline": 0.35, "solve_rate_integrated": 0.35}` — when no precomputed zero-valued delta 
+- `adversarial_verify.py::_is_positive_control_null_claim` — d = {"experiment_id": "exp_4102_transfer_eval", "transfer_delta": 0.0, "honest_verdict": "null: cross-task transfer produced zero improvement"}` with `verdict = "null: cross-task transfer produced zero improvement"` — an efficiency/proposer/transfer null that omits `positive_control_passed`, `false_negative_risk_checked`, and the literal substring `positive_control` in `verdict` (the exact case of
+- `adversarial_verify.py::_positive_control_failed_or_unchecked` — json { "positive_control_passed": true, "false_negative_risk_checked": true, "false_negative_risk_passed": false, "false_negative_risk_note": "Underpowered (statistical_power=0.18); high false-negative risk" } ``` The positive control passed and the FNR check was executed (`false_negative_risk_checked: true`), but the FNR check failed. Per its docstring ("only when the positive control and FNR che
+- `adversarial_verify.py::check_false_negative_risk` — 1. Prose verdict from the docstring's own Origin case (silent non-firing — `is_null_claim` is `False` because of spaces instead of underscores): ```json { "honest_verdict": "process-energy reranker does not beat self-consistency", "flip_count": 0 } ``` 2. Principle-annotated fields (silent non-firing — `honest_verdict` coerces to `""`, and wrapped `flip_count` / gate dicts fail numeric and `bool` 
+- `adversarial_verify.py::_is_comparative_claim` — Real comparative artifacts that should return `True` and silently return `False`: 1. Principle-annotated fields using the exact keys the function expects: ```json { "honest_verdict": "verified_ceiling", "solve_rate": {"principle": "fraction of benchmark tasks solved", "value": 1.0}, "baseline_solve_rate": {"principle": "greedy baseline solve rate", "value": 0.45} } ``` 2. Non-listed headline metri
+- `adversarial_verify.py::check_ceiling_saturation` — Real ceiling-saturated comparative artifacts that `check_ceiling_saturation` is supposed to catch and silently skips: 1. Nested per-tier / per-optimizer metric dicts (the standard multi-metric summary layout and the 2D structure implied by exp3518): ```json { "claim": "annealed_energy generalizes to graph coloring vs greedy_ar", "by_difficulty": { "easy": {"solve_rate": 1.0, "n": 25}, "medium": {"
+- `adversarial_verify.py::_metric_from_top_or_pass_rates` — A real Carnot experiment artifact storing a metric using the CLAUDE.md Principle-Annotated Artifact Fields convention, such as `{"auroc": {"principle": "Held-out classifier AUROC", "value": 1.0}}` or `{"pass_rates": {"principle": "Per-arm pass rates on eval split", "value": {"treatment": 1.0}}}`. `_metric_from_top_or_pass_rates` returns `None` for both, so downstream checks that depend on it to ca
+- `adversarial_verify.py::_metric_items_from_top_or_pass_rates` — A real Carnot artifact writing metrics or `"pass_rates"` in the project's documented Principle-Annotated Artifact Fields format, such as `{"pass_rate": {"principle": "Overall benchmark pass rate", "value": 1.0}}` or `{"pass_rates": {"principle": "Suite pass rates", "value": {"treatment": 1.0}}}`.
+- `adversarial_verify.py::check_degenerate_separation` — json { "experiment": "exp_4312_selector_transfer_ood_eval", "schema": "selector_eval_v2", "honest_verdict": "CONFIRMED_TRANSFER: set-encoder beats majority vote by +1.0 on held-out candidate pool", "pass_rates": { "vote_at_1": 0.0, "set_encoder_at_1": 1.0, "oracle_at_k": 1.0, "delta": 1.0 } } ``` Despite matching the exact Exp 4282 degenerate-separation signature (`vote_at_1=0.0`, `delta=1.0`, `or
+- `adversarial_verify.py::_is_control_arm_key` — Cannot verify a specific missed input from this snippet alone because `CONTROL_ARM_MARKERS` is not included in the provided code; any real control-arm key outside that closed list (for example, "unperturbed", "passthrough", "sham", or "arm_0" if omitted) would silently fail to fire.
+- `adversarial_verify.py::_documented_identical_controls` — Principle-annotated boolean field (returns `False` despite explicitly documenting expected identical controls): ```json {"identical_controls_expected": {"principle": "Null-calibration check runs identical baseline and control prompts by construction.", "value": true}} ``` Plain-text verdict using the function's own docstring phrasing (also returns `False`): ```json {"honest_verdict": "Identical co
+- `adversarial_verify.py::_arm_numeric_value` — {"accuracy": {"principle": "primary evaluation accuracy on test split", "value": 0.98}}` (a valid nested arm entry following the project's Principle-Annotated Artifact Fields convention; `_arm_numeric_value` returns `None` regardless of what keys `CONDITION_ARM_METRIC_KEYS` contains).
 
 ### FLAGGED — operator action recommended
-- `adversarial_verify.py::_numeric_pairs` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_name_tokens` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_count_field` — **REAL_BUG**
-- `adversarial_verify.py::_is_timestamp_field` — **REAL_BUG**
-- `adversarial_verify.py::_is_chance_floor_score` — **REAL_BUG**
-- `adversarial_verify.py::_is_identifier_field` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_reference_field` — **REAL_BUG**
-- `adversarial_verify.py::_delta_stem` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_verified_arithmetic_delta` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_rate_metric_field` — **REAL_BUG**
-- `adversarial_verify.py::_add_variant_denominators_from_value` — **REAL_BUG**
+- `adversarial_verify.py::_finite_float` — **REAL_BUG**
+- `adversarial_verify.py::_has_positive_control_null_metric` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_is_positive_control_null_claim` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_positive_control_failed_or_unchecked` — **REAL_BUG**
+- `adversarial_verify.py::check_false_negative_risk` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_is_comparative_claim` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::check_ceiling_saturation` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_metric_from_top_or_pass_rates` — **REAL_BUG**
+- `adversarial_verify.py::_metric_items_from_top_or_pass_rates` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::check_degenerate_separation` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_is_control_arm_key` — **REAL_BUG**
+- `adversarial_verify.py::_documented_identical_controls` — **REAL_BUG**
+- `adversarial_verify.py::_arm_numeric_value` — **REAL_BUG**
 
 ---
 
-## adversarial_verify.py::_flag_summary
+## adversarial_verify.py::_variant_denominators
 
-**Verdict:** `CLEAN`
+**Verdict:** `CANNOT_DETERMINE`
 
 ## VERDICT
-CLEAN
+CANNOT_DETERMINE
 
 ## CLAIM
-`_flag_summary` aggregates `flags: list[Flag]` into a summary dictionary containing `"flag_count"`, `"max_severity"`, and serialized `"flags"`.
+`_variant_denominators` claims to return all small variant denominators explicitly evidenced in the artifact `d`.
 
 ## FINDINGS
-none found
+1. All substantive logic is delegated to `_add_variant_denominators_from_value(key, value, denominators)`, whose implementation is not provided. Because `_variant_denominators` only initializes `denominators` and runs `for key, value in d.items():`, none of the substantive audit criteria (principle-annotated field unwrapping, substring/boundary matching, negation handling, numeric thresholds for what counts as small, docstring fidelity, silent non-firing, pattern-list coverage, or default-branch behavior) can be verified from this snippet alone.
+2. Within the six lines provided, `_variant_denominators` itself contains no direct value-type assumptions, no string/pattern matching, no numeric comparisons, no hardcoded filesystem paths, no tracked-state writes, and no timing/metric calculations.
 
 ## COUNTEREXAMPLE
 none constructed
@@ -71,10 +76,10 @@ none found
 KEEP
 
 ## RATIONALE
-`_flag_summary` is a pure aggregation helper over internal `Flag` objects with no raw artifact field extraction, substring matching, pattern lists, hardcoded paths, side effects, or recognizer chains. An empty `flags` list cleanly yields `default=-1` for `"max_severity"`, and an unrecognized severity in `Flag.SEVERITY_RANK[f.severity]` raises a KeyError rather than silently passing. None of the defect classes (1-6 or A-G) apply to this function.
+The visible body of `_variant_denominators` is a thin delegation wrapper that allocates `denominators`, iterates `d.items()`, and passes each entry to `_add_variant_denominators_from_value(key, value, denominators)` before returning `denominators`. There is no defect in these six lines themselves, so the wrapper itself should be kept. However, whether the check actually enforces its claim or silently misses inputs depends entirely on `_add_variant_denominators_from_value`, which is not included here and must be audited directly.
 
 
-## adversarial_verify.py::_is_finite_number
+## adversarial_verify.py::_is_small_shared_denominator_rate_pair
 
 **Verdict:** `MINOR_RISK`
 
@@ -82,71 +87,67 @@ KEEP
 MINOR_RISK
 
 ## CLAIM
-`_is_finite_number` claims to return `True` for any real, finite numeric value (not only Python built-ins), with only two carve-outs: rejecting `bool` and rejecting integers too large to convert to `float`.
+Returns `True` when two equal rate metrics `k1` and `k2` are small `k/N` `ARC` rates over the same explicit `denominator` in `d`, so genuine small-sample collisions are carved out without letting copied unrelated metrics escape `TAUTOLOGY`.
 
 ## FINDINGS
-1. **Docstring/implementation mismatch on standard-library Decimal (Questions 5, A, B):** The docstring claims `Accepts any real number, not only Python's built-in int and float.` and states `Two carve-outs survive the widening.` (listing only `bool` and oversized `int`), but `isinstance(v, numbers.Real)` returns `False` for Python's standard-library decimal.Decimal because PEP 3141 intentionally registers Decimal only under numbers.Number, not `numbers.Real`. Any metric parsed via json.loads with parse_float=Decimal or constructed as a Decimal silently returns `False` and skips downstream numeric checks.
-2. **In-memory 0-d PyTorch tensors and 0-d NumPy arrays are rejected (Questions 5, A):** The docstring motivates the check using an experiment script that validates its in-memory dict before writing JSON. In a PyTorch codebase, an in-memory dict before serialization can also hold a 0-d PyTorch Tensor (e.g., an un-converted metric where .item() was omitted) or a 0-d NumPy ndarray, both of which fail `isinstance(v, numbers.Real)` and return `False`, silently skipping numeric checks.
-3. **Extended-precision finite floats exceeding float64 range return `False` (Questions 4, 5):** Calling `math.isfinite(float(v))` coerces any `numbers.Real` through IEEE-754 float64, so a finite extended-precision NumPy longdouble larger than float64 max overflows to infinity and returns `False` (the same float64 ceiling as oversized `int`, though only oversized integers are mentioned as a carve-out).
-4. **Defensive catch clauses unreachable for standard numeric types (Question C):** In `except (OverflowError, ValueError, TypeError):`, `OverflowError` is exercised by oversized integers and Fractions, while `ValueError` and `TypeError` are never raised by `float(v)` on built-in or NumPy `numbers.Real` instances; deleting `ValueError` and `TypeError` would leave any test suite covering standard Python and NumPy numbers green unless a custom broken `numbers.Real` subclass is explicitly tested.
-5. **Caller-side dependency on pre-unwrapping and non-skipping (Questions 1, F):** As a value predicate taking `v: Any`, `_is_finite_number` returns `False` for principle-annotated wrapper dicts and oversized integers; it cannot unwrap dicts itself without breaking callers that operate numerically on `v`, so safety still depends on callers unwrapping fields first and not treating `False` as silent approval. (`isinstance(v, bool)` is non-deletable because `bool` subclasses `int`, and NumPy bool scalars are already rejected by `numbers.Real`; no string matching, path handling, side-effect writes, or premature measurement issues apply.)
-
-## COUNTEREXAMPLE
-`decimal.Decimal("0.913")` (for example, an `auroc` value loaded via `json.loads(text, parse_float=decimal.Decimal)`) is a real, finite Python standard-library number outside both documented carve-outs, yet `_is_finite_number(decimal.Decimal("0.913"))` returns `False`.
-
-## MISSED INPUT
-`decimal.Decimal("0.913")` (and in an in-memory PyTorch experiment dict before serialization, a 0-d scalar tensor `torch.tensor(0.913)`).
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-`isinstance(v, numbers.Real)` is the right runtime boundary for a predicate whose callers expect float-interoperable scalar numbers: blindly accepting decimal.Decimal would risk raising `TypeError` in any caller that mixes the value with Python `float` in arithmetic without first casting via `float(v)`, and accepting 0-d tensors would leak container objects into scalar checks. The gap is real relative to the docstring's broad claim, but minor in practice for standard JSON and NumPy experiment artifacts, so keeping the predicate as written (and tightening the docstring rather than widening blindly) is the safest choice.
-
-
-## adversarial_verify.py::_numeric_pairs
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_numeric_pairs` claims to return all distinct pairs of finite-numeric top-level keys (with their float values) from `d`.
-
-## FINDINGS
-1. **Class A (Silent non-firing) and Question 1 (Field extraction assumptions):** Line `items = [(k, float(v)) for k, v in d.items() if _is_finite_number(v)]` evaluates `_is_finite_number(v)` and `float(v)` directly on each raw top-level value `v`, assuming every numeric top-level field is a bare numeric scalar. It does not unwrap the project's Principle-Annotated Artifact Fields wrapper (a dict holding principle and value keys). Any top-level numeric key written in that convention fails `_is_finite_number(v)` and is silently dropped from `items` (and if `_is_finite_number(v)` ever accepted such a dict, `float(v)` on the still-wrapped dict `v` would raise a TypeError). Downstream pairwise fabrication checks consuming `_numeric_pairs` therefore miss every pair involving a principle-annotated numeric key—or receive `[]` and silently pass without running a single check.
-2. **Question 5 (Implementation vs. docstring claim):** The docstring claims `Return all distinct pairs of finite-numeric top-level keys.` Under Carnot's artifact schema, the implementation is narrower than that claim because it only collects bare finite-numeric top-level values and silently omits principle-annotated finite-numeric top-level keys. (Whether `_is_finite_number(v)` also rejects Python booleans cannot be determined from this snippet alone, since `float(v)` itself accepts booleans.)
-3. **Questions 2, 3, 4 and Classes B–G:** No issues found in this snippet. There is no string or substring matching (Question 2), no free-text negation scanning (Question 3), no hardcoded pattern list or redundant rule branch (Classes B–C), no hardcoded path or filesystem write (Classes D–E), no recognizer chain with a permissive default (Class F), and no pre-work timing or metric computation (Class G). The pairing loops `for i, (k1, v1) in enumerate(items):` and `for k2, v2 in items[i + 1 :]:` have no off-by-one errors (Question 4), emitting every distinct unordered pair without self-pairs or duplicates.
+1. **Artifact-wide denominator lookup is not scoped to `k1` and `k2` (Questions 5, A).** The docstring claims `True for equal small k/N ARC rate metrics over the same denominator.` and states that explicit denominator evidence prevents `copied unrelated` high-precision metrics from escaping `TAUTOLOGY`. However, `_variant_denominators(d)` receives only the whole artifact `d` and neither `k1` nor `k2`. The loop therefore tests only whether any `denominator` extracted anywhere from `d` arithmetically divides both `v1` and `v2`, not whether `k1` and `k2` actually range over that same denominator or belong to the same sub-experiment. Because returning `True` suppresses `TAUTOLOGY`, two copied unrelated rate metrics elsewhere in `d` whose shared value coincides with a fraction over an unrelated small denominator in `d` (for example, two-thirds matching 16/24 when another section reports 24 variants) will return `True` and silently escape fabrication detection.
+2. **Docstring claims of `ARC` specificity and smallness are not enforced here (Question 5).** Nothing in `_is_small_shared_denominator_rate_pair` restricts `d`, `k1`, or `k2` to `ARC` artifacts or bounds `denominator` to be small. If `_variant_denominators(d)` extracts denominators from non-`ARC` experiments or fails to cap denominator magnitude, arbitrary rate pairs outside `ARC` or over large denominators will receive this carve-out.
+3. **Core safety invariants are delegated to four unseen helpers and one unseen constant (Questions 1, 2, 3, 4, B, C).** Direct field extraction (including principle-annotated dict unwrapping), rate-field and denominator-field pattern completeness, substring-boundary and negation handling, numeric tolerances, unit-interval bounds, and denominator caps all live outside this snippet in `_is_rate_metric_field`, `_significant_digits_match`, `TAUTOLOGY_DIGITS`, `_variant_denominators`, and `_is_fraction_over_denominator`. Without inspecting those definitions, it is also impossible to determine whether checking `_is_fraction_over_denominator` on `v2` after `_significant_digits_match(v1, v2, TAUTOLOGY_DIGITS)` and `_is_fraction_over_denominator(v1, denominator)` is redundant or enforces a tighter tolerance.
+4. **No defects found in Classes D, E, F, or G.** The function is a pure predicate with no hardcoded paths, file writes, or pre-work timing measurements, and its terminal `return False` declines the carve-out (fail-closed, keeping `TAUTOLOGY` active when no denominator matches).
 
 ## COUNTEREXAMPLE
 ```json
 {
-  "baseline_auroc": {
-    "principle": "Held-out baseline AUROC before intervention",
-    "value": 0.9124
+  "ablation_variants": {
+    "n_variants": 24
   },
-  "treatment_auroc": {
-    "principle": "Held-out treatment AUROC after intervention",
-    "value": 0.9124
+  "main_eval_300_tasks": {
+    "baseline_solve_rate": 0.6666666666666666,
+    "candidate_solve_rate": 0.6666666666666666
   }
 }
 ```
-`_numeric_pairs` returns `[]` instead of `[("baseline_auroc", "treatment_auroc", 0.9124, 0.9124)]`, silently hiding the identical-metric pair from any downstream check.
+With `k1 = "main_eval_300_tasks.baseline_solve_rate"`, `k2 = "main_eval_300_tasks.candidate_solve_rate"`, `v1 = 0.6666666666666666`, and `v2 = 0.6666666666666666`: assuming `_is_rate_metric_field` recognizes `*_solve_rate` and `_variant_denominators(d)` extracts `24` from `ablation_variants`, both values equal `16 / 24` exactly, so `_is_small_shared_denominator_rate_pair` returns `True` and excuses a copied or unrelated 300-task rate pair from `TAUTOLOGY`.
 
 ## MISSED INPUT
-Any Carnot artifact dict whose top-level numeric fields use the Principle-Annotated Artifact Fields format—for example:
-`{"baseline_auroc": {"principle": "Held-out baseline AUROC", "value": 0.85}, "treatment_auroc": {"principle": "Held-out treatment AUROC", "value": 0.85}, "duration_s": {"principle": "End-to-end evaluation wall time in seconds", "value": 0.0001}}`
-(or a mixed artifact where one metric is bare, `"baseline_auroc": 0.85`, and the paired metric is wrapped, `"treatment_auroc": {"principle": "Held-out treatment AUROC", "value": 0.85}`). Because `_numeric_pairs` never unwraps `{"principle": ..., "value": ...}`, the wrapped numeric keys are silently dropped and no pairs are returned for them.
+A copied pair of unrelated rate metrics (`baseline_solve_rate = 0.6666666666666666`, `candidate_solve_rate = 0.6666666666666666` from a 300-task evaluation) in an artifact that also contains an unrelated 24-variant (or 12- or 15-variant) section: because this carve-out falsely returns `True`, the upstream `TAUTOLOGY` check silently fails to fire on the copied pair. (Exact recognized key names depend on the unseen `_is_rate_metric_field` and `_variant_denominators` implementations.)
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+Passing only `d` into `_variant_denominators(d)` makes it structurally impossible for `_is_small_shared_denominator_rate_pair` to verify that `k1` and `k2` actually share the matched `denominator`, letting copied unrelated rate metrics escape `TAUTOLOGY` whenever their value happens to fall on an unrelated denominator's fraction grid. Closing this gap requires scoping denominator lookup to the common section or provenance of `k1` and `k2` rather than scanning `d` globally. Separately, the four unseen helpers (`_is_rate_metric_field`, `_significant_digits_match`, `_variant_denominators`, and `_is_fraction_over_denominator`) must be audited directly, since all field-unwrapping, pattern-matching, and threshold risks reside inside them.
+
+
+## adversarial_verify.py::_finite_float
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+Extract and return a finite `float` stored under `key` in `d`, or return `None` if the entry is missing or not a finite number.
+
+## FINDINGS
+1. Field extraction assumption: `value = d.get(key)` reads the raw entry from `d` without unwrapping a principle-annotated field dict (a mapping with principle and value keys). Because `return float(value) if _is_finite_number(value) else None` passes that raw `value` straight to `_is_finite_number(value)` and `float(value)`, a principle-annotated numeric field cannot be extracted regardless of how `_is_finite_number` is implemented: `_is_finite_number(value)` rejects dicts and returns `None`, or if it accepted dicts then `float(value)` would fail at runtime.
+2. Silent non-firing via `else None` fallback: returning `None` collapses an unwrapped principle-annotated numeric field into the same sentinel value as a genuinely absent `key`. Any downstream check that calls `_finite_float` and skips verification when it receives `None` will silently pass principle-annotated artifacts without firing and without distinguishing a skipped check from a genuine pass.
+3. Narrower than implied contract: `_finite_float` has no docstring, and its signature `def _finite_float(d: dict[str, Any], key: str) -> float | None:` implies it extracts any finite float stored at `key` in an artifact dict `d`. In practice it only handles bare numeric values and drops valid finite numbers written in the project's documented principle-annotated field format.
+
+## COUNTEREXAMPLE
+`{"duration_s": {"principle": "wall time catches a comparison which skipped the expensive path", "value": 0.0001}}` passed as `d` with `key="duration_s"`. `_finite_float` returns `None` instead of `0.0001`, causing any downstream duration-floor check that skips when the extracted duration is `None` to miss an implausibly short 0.0001s run (false negative).
+
+## MISSED INPUT
+A principle-annotated numeric artifact field such as `{"duration_s": {"principle": "wall-clock runtime of evaluation", "value": 0.0001}}` or `{"auroc": {"principle": "held-out test AUROC", "value": 1.0}}` read via `_finite_float(d, "duration_s")` or `_finite_float(d, "auroc")`: the function silently returns `None` instead of the underlying finite float, disabling downstream numeric fabrication checks.
 
 ## RECOMMENDATION
 ADD_FIELD_UNWRAP
 
 ## RATIONALE
-In `_numeric_pairs`, filtering `d.items()` directly with `_is_finite_number(v)` and converting with `float(v)` silently excludes every top-level numeric field written in the project's Principle-Annotated Artifact Fields format. Because `pairs` simply omits those fields (returning `[]` whenever fewer than two bare numeric top-level fields remain), downstream pairwise fabrication checks silently fail to fire on principle-annotated artifacts. Unwrapping principle-annotated dicts to their underlying numeric value before applying `_is_finite_number` and `float` closes this silent false-negative gap.
+Calling `d.get(key)` and passing `value` directly to `_is_finite_number(value)` and `float(value)` fails on any artifact metric written using the project's principle-annotated dict convention, silently returning `None` via `else None`. Downstream checks that guard on a non-missing result from `_finite_float` will then silently skip verification on those artifacts, creating false negatives that look identical to clean passes. Unwrapping principle-annotated dicts before checking `_is_finite_number` and converting with `float` closes this silent failure path.
 
 
-## adversarial_verify.py::_name_tokens
+## adversarial_verify.py::_has_positive_control_null_metric
 
 **Verdict:** `SILENT_NON_FIRING`
 
@@ -154,29 +155,69 @@ In `_numeric_pairs`, filtering `d.items()` directly with `_is_finite_number(v)` 
 SILENT_NON_FIRING
 
 ## CLAIM
-`_name_tokens` claims to extract whole words from a field `name` into a `set[str]` so the `count` and `timestamp` classifiers agree on word-level marker matching (for example, `folds_5` and `n_folds` both yield `folds`, while `discounted` does not yield `count`).
+By its name `_has_positive_control_null_metric` (there is no docstring), this function claims to detect whether an artifact dictionary `d` contains a null (zero-effect) positive-control metric.
 
 ## FINDINGS
-1. **Silent non-firing on camelCase/PascalCase field names (Class A & Class B):** In `return set(re.findall(r"[a-z0-9]+", name.lower()))`, calling `name.lower()` before `re.findall` irreversibly erases uppercase word-boundary transitions. Any camelCase or PascalCase identifier (common in JSON API metadata, tool outputs, and JS/TS schemas) collapses into a single merged token instead of yielding its constituent words, so both the `count` and `timestamp` classifiers silently fail to fire on those keys with no error or warning.
-2. **Letter-digit fusion misses unseparated numeric suffixes/prefixes (Class A & Class B):** The pattern `r"[a-z0-9]+"` consumes letters and digits in one span. While `folds_5` splits on the underscore to yield `folds`, an equivalent field name without an underscore before a leading or trailing digit stays fused as a single token and silently fails to yield the marker word.
-3. **Implementation narrower than docstring claim (Question 5):** The docstring claims `_name_tokens` extracts whole words in a field name so a marker can be matched as a word. The actual logic `re.findall(r"[a-z0-9]+", name.lower())` only splits on non-alphanumeric separators (such as underscores, hyphens, or dots) and misses camelCase and letter-digit word boundaries.
-4. **Input type assumption (Question 1):** `_name_tokens` performs no dict-field extraction itself, but assumes `name: str` is always a bare string; passing a non-string key or value raises an unhandled error on `name.lower()` (minor for JSON object keys, which parse as strings, though fragile on arbitrary Python dict keys).
-5. **Other audit classes (Questions 3, 4 and Classes C–G):** No numeric thresholds, negation logic, redundant branches, hardcoded paths, tracked-state writes, terminal skip branches, or pre-work timing computations appear in this function; however, returning an unordered `set[str]` discards token order and modifiers, leaving negation or ratio disambiguation entirely to callers.
+1. **Pattern list narrower than its concept (Class B) / Silent non-firing (Class A):** The concept enforced by the second check is "any baseline-versus-variant positive-control metric pair whose equal values indicate zero gain." Instead of matching baseline/variant pairs by naming convention or structure, the function hardcodes only four literal pairs: `("core_efficiency_baseline", "core_efficiency_best")`, `("core_efficiency_baseline", "core_efficiency_integrated")`, `("generic_transfer_rate_baseline", "generic_transfer_rate_with_verifier")`, and `("generic_transfer_rate_baseline", "generic_transfer_rate_integrated")`. Even within the two metric families and three variant suffixes already present in that tuple, it omits the symmetric cross-combinations (pairing `core_efficiency_baseline` with a verifier variant, or pairing `generic_transfer_rate_baseline` with a best variant), and it omits every other metric family (such as AUROC, accuracy, or solve-rate baseline/variant pairs). Because the first loop over `_POSITIVE_CONTROL_NULL_DELTA_KEYS` only tests whether a single scalar is close to `0.0`, any artifact recording equal non-zero raw baseline and variant metrics under an unlisted pair without a separate precomputed delta key silently returns false.
+2. **Enumerated delta key list (Class B):** The first loop checks only keys enumerated in `_POSITIVE_CONTROL_NULL_DELTA_KEYS` via `_finite_float(d, key)`. Although `_POSITIVE_CONTROL_NULL_DELTA_KEYS` is defined outside this snippet, a static allowlist of top-level delta key names in a corpus with tens of thousands of distinct top-level keys is structurally narrower than the concept of a positive-control delta metric and will silently miss delta fields named outside that list.
+3. **Default branch disables the check (Class F):** The function returns a bare `bool` from `return any`. When an artifact records positive-control metrics under keys absent from `_POSITIVE_CONTROL_NULL_DELTA_KEYS` and the four hardcoded pairs, the function silently evaluates to false rather than signaling that no positive-control metric was recognized, making an unrecognized schema indistinguishable from a verified non-null positive control.
+4. **Short-circuit shadowing of the pair-check branch (Class C):** Because the `_POSITIVE_CONTROL_NULL_DELTA_KEYS` loop executes `return True` before reaching `_metric_pair_equal(d, left, right)`, any test fixture that includes both a zero-valued delta key and an equal baseline/variant pair will stay green even if all four hardcoded pairs are deleted.
+5. **Unverifiable field extraction assumptions (Question 1):** All dictionary reads are delegated to `_finite_float(d, key)` and `_metric_pair_equal(d, left, right)`, whose implementations are not shown; if either helper fails to unwrap principle-annotated dictionaries (containing principle and value fields), fails to reject booleans as zero, or ignores nested metric dicts, additional false negatives or false positives will occur.
 
 ## COUNTEREXAMPLE
-Field names `"sampleCount"`, `"startTimestamp"`, and `"folds5"`: `_name_tokens("sampleCount")` returns `{"samplecount"}` instead of `{"sample", "count"}` (false negative for the count classifier); `_name_tokens("startTimestamp")` returns `{"starttimestamp"}` instead of `{"start", "timestamp"}` (false negative for the timestamp classifier); `_name_tokens("folds5")` returns `{"folds5"}` instead of `{"folds", "5"}`, failing to yield `"folds"` even though `"folds_5"` does.
+`{"core_efficiency_baseline": 0.42, "core_efficiency_with_verifier": 0.42}`
+
+This artifact fragment records an exact null positive-control outcome (baseline == with_verifier = 0.42) using the exact metric prefix (`core_efficiency_`) and variant suffix (`_with_verifier`) already present in the function, with no separate precomputed delta key. Neither value is close to `0.0` (so the `_POSITIVE_CONTROL_NULL_DELTA_KEYS` loop cannot match), and `("core_efficiency_baseline", "core_efficiency_with_verifier")` is missing from the four hardcoded pairs, so `_has_positive_control_null_metric` returns `False` (false negative).
 
 ## MISSED INPUT
-`"totalTokenCount"` (along with `"promptTokenCount"` and `"candidatesTokenCount"` emitted verbatim by Gemini API `usageMetadata`, camelCase artifact fields like `"sampleCount"`, `"startTimestamp"`, `"createdAt"`, `"nFolds"`, and unseparated digit-suffixed names like `"folds5"`, `"count1"`, `"timestamp1"`): all collapse into single non-matching tokens (`{"totaltokencount"}`, `{"starttimestamp"}`, `{"folds5"}`, etc.) and silently evade both the count and timestamp classifiers.
+An artifact containing `{"core_efficiency_baseline": 0.42, "core_efficiency_with_verifier": 0.42}` or `{"generic_transfer_rate_baseline": 0.50, "generic_transfer_rate_best": 0.50}` — or any baseline/variant pair from another metric family such as `{"auroc_baseline": 0.72, "auroc_best": 0.72}` or `{"solve_rate_baseline": 0.35, "solve_rate_integrated": 0.35}` — when no precomputed zero-valued delta key in `_POSITIVE_CONTROL_NULL_DELTA_KEYS` is present.
 
 ## RECOMMENDATION
 WIDEN_PATTERN_TO_CONCEPT
 
 ## RATIONALE
-Calling `name.lower()` before `re.findall(r"[a-z0-9]+", name.lower())` destroys camelCase word boundaries and fuses adjacent letters and digits, narrowing `_name_tokens` to punctuation-delimited identifiers only. Because both the `count` and `timestamp` classifiers share `_name_tokens` to define what a word is, any camelCase or digit-suffixed key in the artifact corpus silently escapes classification with no warning. Splitting camelCase transitions before lowercasing (and explicitly handling letter-digit boundaries where appropriate) widens the tokenizer to match its stated concept of whole words in a field name.
+`_has_positive_control_null_metric` hardcodes a four-pair sample covering only two metric families and omits even the cross-combinations of its own suffixes (`core_efficiency_baseline` with a verifier variant and `generic_transfer_rate_baseline` with a best variant), while any unrecognized schema falls through `return any` to false with no warning. Widening the recognizer to pair baseline metrics with their corresponding variant metrics dynamically by naming convention (and distinguishing "no positive-control metric recognized" from "verified non-null") closes both the enumeration gap and the silent fallback.
 
 
-## adversarial_verify.py::_is_count_field
+## adversarial_verify.py::_is_positive_control_null_claim
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`_is_positive_control_null_claim` claims to return `True` for "efficiency/proposer/transfer nulls that require a positive control."
+
+## FINDINGS
+1. **Silent non-firing via opt-in gate (Class A, Class F, Question 5)**: The docstring claims `True for efficiency/proposer/transfer nulls that require a positive control.`, but the opening guard requires `"positive_control_passed" in d` or `"false_negative_risk_checked" in d` or `"positive_control" in verdict`, executing `return False` otherwise. Any efficiency, proposer, or transfer null artifact that omits a positive control entirely — the primary failure mode a positive-control requirement exists to catch — returns `False` and silently disables downstream enforcement, indistinguishable from an artifact that genuinely does not require a positive control.
+2. **Pattern list narrower than its concept — positive-control markers (Class B)**: Even when an artifact does record or mention a positive control, the opening gate recognizes only two exact top-level keys (`"positive_control_passed" in d`, `"false_negative_risk_checked" in d`) and one literal underscore substring (`"positive_control" in verdict`). It misses plain-English prose with a space ("positive control") or hyphen ("positive-control"), synonym top-level keys (such as positive_control_status, positive_control_ok, positive_control_result, control_passed, or sanity_check_passed), and nested keys inside sub-dicts.
+3. **Pattern list narrower than its concept — passing-verdict prefixes (Class B)**: The exclusion `verdict.startswith(("success:", "success_", "shipped:", "shipped_", "passed:", "passed_"))` stands in for verdicts declaring a positive/passing outcome, but omits bare outcomes ("success", "passed", "shipped"), space-delimited forms ("success - ...", "passed (...)"), synonym prefixes ("pass:", "confirmed:", "validated:", "positive:", "improved:"), and verdicts with any leading prefix before the outcome token.
+4. **Missing case normalization on `verdict` (Questions 1 & 2)**: `text = " ".join([verdict, " ".join(str(key).lower() for key in d)])` explicitly lowercases keys via `str(key).lower()`, but never lowercases `verdict` before `"positive_control" in verdict`, `marker in text`, `marker in verdict`, or `verdict.startswith(("success:", "success_", "shipped:", "shipped_", "passed:", "passed_"))`. Any caller passing an un-lowercased `verdict` silently misses the opening gate, domain check, null-verdict check, and passing-verdict exclusion.
+5. **Domain check ignores field values and nested keys (Question 5, Class B)**: `text = " ".join([verdict, " ".join(str(key).lower() for key in d)])` searches only `verdict` and top-level key names of `d`, never field values or nested dictionary keys. An artifact with generic top-level keys whose efficiency, proposer, or transfer domain appears in a value (such as a task, domain, hypothesis, or experiment description field) fails `marker in text` against `_POSITIVE_CONTROL_NULL_DOMAIN_MARKERS` and silently returns `False`.
+6. **Unbounded substring matching and negation blindness (Questions 2 & 3)**: `"positive_control" in verdict`, `marker in text` (against `_POSITIVE_CONTROL_NULL_DOMAIN_MARKERS`), and `marker in verdict` (against `_POSITIVE_CONTROL_NULL_VERDICT_MARKERS`) perform raw substring matching with no word boundaries and no negation awareness. Because the passing-verdict exemption requires `and not verdict_declares_null`, a passing verdict that negates a null term (e.g., stating that the null hypothesis was rejected) can still set `verdict_declares_null` to `True`, defeating the exemption and producing a false positive (exact triggering tokens depend on `_POSITIVE_CONTROL_NULL_VERDICT_MARKERS`, which is outside this snippet).
+7. **Other audit classes**: No numeric thresholds/boundaries (Question 4), no direct value-unwrapping calls on `d` in this function (key-membership only, Question 1 — value-shape handling inside `_has_positive_control_null_metric(d)` cannot be verified from this snippet), no provably dead or subsumed branches within this snippet alone (Class C), no hardcoded absolute paths (Class D), no tracked-state writes (Class E), and no pre-work metric computations (Class G).
+
+## COUNTEREXAMPLE
+False negative (missed transfer null with skipped positive control):
+`d = {"transfer_gain": 0.0, "positive_control_status": "not_run"}` with `verdict = "null: transfer showed zero gain, positive control skipped"`.
+Neither `"positive_control_passed"` nor `"false_negative_risk_checked"` is in `d`, and `"positive control"` has a space instead of `"positive_control"`, so the function returns `False` at the first guard.
+
+False positive (passing verdict misclassified via negation blindness):
+`d = {"transfer_gain": 0.14, "positive_control_passed": True}` with `verdict = "success: transfer improved; null hypothesis rejected on positive_control"`.
+If `"null"` is a member of `_POSITIVE_CONTROL_NULL_VERDICT_MARKERS`, `verdict_declares_null` becomes `True`, bypassing the `verdict.startswith(("success:", ...))` exemption and returning `True` for a passing result.
+
+## MISSED INPUT
+`d = {"experiment_id": "exp_4102_transfer_eval", "transfer_delta": 0.0, "honest_verdict": "null: cross-task transfer produced zero improvement"}` with `verdict = "null: cross-task transfer produced zero improvement"` — an efficiency/proposer/transfer null that omits `positive_control_passed`, `false_negative_risk_checked`, and the literal substring `positive_control` in `verdict` (the exact case of a missing positive control) silently returns `False` and is never checked.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+Gating `_is_positive_control_null_claim` on `"positive_control_passed" in d`, `"false_negative_risk_checked" in d`, or `"positive_control" in verdict` turns a positive-control requirement into a self-reported opt-in: any efficiency, proposer, or transfer null that simply omits those exact tokens hits `return False` and silently evades verification. Fixing this requires redesigning the predicate to identify domain-relevant null claims from artifact domain, value, and verdict semantics rather than requiring the artifact to already mention a positive control, while normalizing `verdict` to lowercase and adding word-boundary and negation handling.
+
+
+## adversarial_verify.py::_positive_control_failed_or_unchecked
 
 **Verdict:** `REAL_BUG`
 
@@ -184,30 +225,462 @@ Calling `name.lower()` before `re.findall(r"[a-z0-9]+", name.lower())` destroys 
 REAL_BUG
 
 ## CLAIM
-`_is_count_field` claims to identify any field whose name implies a combinatorial count where small-integer coincidence is plausible rather than suspicious.
+`_positive_control_failed_or_unchecked` claims to detect when a null result is uninformative because either the positive control or the FNR check did not pass.
 
 ## FINDINGS
-1. **Unanchored substring matching without word boundaries (Question 2, severe false-positive causing downstream silent non-firing).** `return any(m in nl for m in count_markers)` runs raw substring matches across `nl` instead of enforcing token, prefix, or suffix boundaries. Most severely, `"n_"` matches any snake_case field name where any word ends in the letter n before an underscore (e.g. mean_auroc, train_loss, validation_accuracy, precision_at_k, duration_s, median_f1, calibration_error), and `"_n"` matches any field name where any word after an underscore starts with the letter n (e.g. val_nll, auroc_null, test_ndcg, loss_norm, false_negative_rate). Because returning `True` marks the field as a plausible count and exempts it from suspicion, this silently disables small-integer coincidence checks across a large fraction of standard ML evaluation metrics. Other entries share the same unanchored substring flaw: `"count"` matches discount_factor and counterfactual_score, `"num_"` matches enum_value, `"rows"` matches metric_grows, and `"size"` matches resize_ratio.
-2. **Dead / shadowed pattern in `count_markers` (Class C).** `"_num"` is completely subsumed by `"_n"` because `"_n"` is a literal prefix of `"_num"` and appears earlier in `count_markers`. Every input where `"_num"` satisfies `m in nl` already satisfies `"_n"` in `nl`, so deleting `"_num"` cannot change the function's output for any string.
-3. **Implementation is broader than its docstring claim (Questions 3 & 5).** The docstring restricts exemptions to fields implying a combinatorial count, but matching `"size"`, `"_index"`, `"total"`, `"step"`, `"iteration"`, and `"epoch"` anywhere in `nl` also exempts continuous non-count metrics where those words act as statistical terms or qualifiers (e.g. effect_size, step_size, adjusted_rand_index, concordance_index, total_loss, total_duration_s, best_epoch_auroc, per_step_loss).
-4. **Lowercasing destroys camelCase boundaries before tokenization (Question 2 / Class A).** `nl = name.lower()` runs before `tokens = _name_tokens(nl)`, erasing camelCase word boundaries so count names without underscores (e.g. numTrials, nSamples) collapse into single tokens that miss both `tokens & _COUNT_WORDS` (unless the fused string itself is listed) and underscore-based entries like `"num_"` and `"n_"` in `count_markers`.
-5. **Concept coverage cannot be fully verified without `_COUNT_WORDS` (Class B).** `count_markers` is a small fixed sample of count-related substrings rather than a definition of combinatorial counts (omitting abbreviations and synonyms like cnt, idx, len, cardinality, or tally), though whether whole-token versions are handled depends on the external `_COUNT_WORDS` set and `_name_tokens` helper, which are not shown here.
-6. **Classes with no defect found (Questions 1, 4; Classes D, E, F, G).** `name: str` is passed directly with no dict-field unwrapping, there are no numeric thresholds, no hardcoded paths or side-effect writes, no timing/metric calculations, and the unmatched fallthrough defaults to not exempting the field rather than disabling checks on unknown names.
+1. **Field extraction assumption (missing unwrap for principle-annotated fields):** Both `d.get("positive_control_passed") is not True` and `d.get("false_negative_risk_checked") is not True` assume bare boolean values and compare by identity against `True`. Under the Principle-Annotated Artifact Fields convention, either field may be a `dict` wrapping a principle string and a value of `True`; identity comparison with `True` evaluates to `True` for any `dict`, so the function falsely flags honest, passing artifacts as failed or unchecked.
+2. **Docstring vs. implementation mismatch (checked vs. passed — silent non-firing):** The docstring claims `A null is informative only when the positive control and FNR check passed.` However, `d.get("false_negative_risk_checked") is not True` only verifies that the FNR check was performed, not that it passed. An artifact that ran an FNR/power check and found unacceptably high false-negative risk can still record `"false_negative_risk_checked"` as `True` alongside `"positive_control_passed"` as `True`, causing the function to return False and silently accept an uninformative null.
+3. **Narrow hardcoded key names:** Inspecting only the two literal top-level keys `"positive_control_passed"` and `"false_negative_risk_checked"` misses synonymous or nested positive-control/FNR schemas (failing closed with false positives on alternate key names, while ignoring separate FNR outcome fields whenever `"false_negative_risk_checked"` is `True`).
+4. **Other audited classes:** No issues found for substring boundary matching (exact key lookup only), free-text negation blindness, numeric boundary/off-by-one thresholds, double-covered decorative branches, hardcoded absolute write paths, tracked-state mutation, fail-open default branches (missing keys fail closed via `is not True`), or metrics computed before the work they measure.
 
 ## COUNTEREXAMPLE
-`mean_auroc` (and similarly `train_loss`, `validation_accuracy`, `duration_s`, `val_nll`, `false_negative_rate`, `discount_factor`, `effect_size`, `adjusted_rand_index`, `total_loss`): `_is_count_field("mean_auroc")` returns `True` because `"n_"` matches inside `mea[n_]auroc`, and `_is_count_field("val_nll")` returns `True` because `"_n"` matches inside `val[_n]ll`, falsely exempting core non-count metrics from small-integer coincidence detection.
+```json
+{
+  "positive_control_passed": {
+    "principle": "Positive control confirms detector recovers signal on a known-positive input",
+    "value": true
+  },
+  "false_negative_risk_checked": {
+    "principle": "Power analysis confirms adequate sensitivity for null interpretation",
+    "value": true
+  }
+}
+```
+Both checks explicitly passed using the project's Principle-Annotated Artifact Fields format, yet `_positive_control_failed_or_unchecked` returns `True` (false positive, falsely quarantining an honest null result).
 
 ## MISSED INPUT
-For the fabrication-detection discipline this helper gates, `mean_auroc` (along with `train_loss`, `validation_accuracy`, `duration_s`, and `val_nll`) is a real non-count metric that the coincidence linter is supposed to inspect and silently skips because `_is_count_field` falsely returns `True`. For genuine count fields that `_is_count_field` itself fails to recognize, camelCase names such as `numTrials` or `nSamples` lose their case boundary in `name.lower()` before `_name_tokens(nl)` runs and match none of `count_markers`; snake_case count omissions (such as `hit_cnt`, `row_idx`, or `cardinality`) cannot be confirmed without seeing `_COUNT_WORDS`.
+```json
+{
+  "positive_control_passed": true,
+  "false_negative_risk_checked": true,
+  "false_negative_risk_passed": false,
+  "false_negative_risk_note": "Underpowered (statistical_power=0.18); high false-negative risk"
+}
+```
+The positive control passed and the FNR check was executed (`false_negative_risk_checked: true`), but the FNR check failed. Per its docstring ("only when the positive control and FNR check passed"), this function should return `True`, yet it returns `False` and lets an uninformative null pass silently.
+
+## RECOMMENDATION
+ADD_FIELD_UNWRAP
+
+## RATIONALE
+Both `d.get("positive_control_passed") is not True` and `d.get("false_negative_risk_checked") is not True` break on any artifact using the project's Principle-Annotated Artifact Fields format, producing guaranteed false positives on honest work. Unwrapping principle-annotated field dicts before checking `is not True` fixes this field-shape bug, and the FNR guard should also verify that the FNR check actually passed rather than merely checking that `"false_negative_risk_checked"` is `True`.
+
+
+## adversarial_verify.py::check_false_negative_risk
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`check_false_negative_risk` claims to detect null or negative experimental claims that lack a valid positive control or rest on a degenerate, un-exercised method across three independent risk signals, and to never auto-pass a null claim lacking a demonstrated positive control.
+
+## FINDINGS
+1. **Field extraction silently drops principle-annotated and nested fields (Q1, Class A):** `verdict_raw = d.get("honest_verdict") or ""` followed by `verdict = (verdict_raw if isinstance(verdict_raw, str) else "").lower()` silently coerces any principle-annotated dict wrapping a string value to `""`, making `is_null_claim` false and triggering `if not is_null_claim:` -> `return` before Signals 1–3 ever run. Similarly, Signals 1 and 2 gate on `if not _is_finite_number(v):` and Signal 3 gates on `isinstance(v, bool)` and `v is False` across top-level `for k, v in d.items():`, silently skipping principle-annotated dicts and nested metric or gate sub-dicts.
+2. **Unnormalized prose `verdict` silently misses even the docstring's own origin example (Q2, Q5, Class A):** Every multi-word token in `null_markers` uses underscores (`"does_not"`, `"not_beat"`, `"no_improvement"`, `"null_result"`, `"fails_to_beat"`, `"no_headroom"`, etc.) or omits apostrophes (`"doesnt"`), while `verdict` is only lowercased without normalizing spaces or punctuation. A prose verdict with spaces — including the exact phrase quoted in the Origin docstring (does not beat self-consistency) — fails `is_null_claim = any(m in verdict for m in null_markers)` and returns without running Signals 1–3.
+3. **Hardcoded pattern lists are narrower than their concepts and contradict the docstring (Q5, Class B):**
+   - `null_markers` stands in for any null, negative, or parity verdict, but omits negative_result, no_difference, no_significant_difference, parity, tied, inconclusive, underperforms, worse_than, regression, no_speedup, and apostrophe-bearing doesn't.
+   - Signal 1 checks `kl.startswith("n_changed")`, which contradicts the docstring's stated `*n_changed*` wildcard and silently misses prefixed keys (such as reranker_n_changed or eval_n_changed); the full Signal 1 recognizer `("flip" in kl and "count" in kl) or kl.startswith("n_changed") or ("n_flips" in kl)` also omits num_flips, flip_rate, changed_count, n_swaps, and disagreement_count.
+   - Signal 2's token tuples `("oracle", "optimal", "upper_bound", "best_possible")`, `("self_consistency", "baseline", "majority")`, and `("acc", "rate", "solve", "score")` omit ceiling, pass_at_k, greedy, vanilla, single_sample, exact_match, f1, and auroc.
+   - Signal 3's `("non_degenerate" in kl or "g2" in kl or "headroom" in kl)` with `v is False` misses inverted-polarity degeneracy flags (e.g., a degenerate boolean set to true) and positive-control booleans outside the narrower `_is_positive_control_null_claim(d, verdict)` path.
+4. **Default fallthrough silently auto-passes null claims with no positive control (Q5, Class F):** The docstring claims the function never auto-passes a null claim lacking a demonstrated positive control, yet `_is_positive_control_null_claim(d, verdict)` only guards `null efficiency/proposer/transfer` claims. For any other null claim that omits (or uses unrecognized names for) flip counts, oracle/baseline metrics, and gate booleans, all three loops do nothing and the function returns with zero `flags`, making an unverified null claim indistinguishable from a genuine pass.
+5. **Signal 2 key-collision, unit-mismatch, and directionality bugs cause false positives (Q2, Q3, Q4):** The `oracle is None` and `baseline is None` branches are independent `if` statements rather than mutually exclusive branches, so any single key matching both token lists (such as a gap/delta key containing both oracle and baseline plus acc, rate, solve, or score) assigns the same float to both `oracle` and `baseline`, forcing `oracle <= baseline` to be true regardless of actual headroom. Grabbing the first matching key in dict order also compares incompatible scales/units and misfires on lower-is-better `"rate"` metrics (such as error or failure rates, where oracle being lower than baseline means the oracle outperformed the baseline) as well as unrelated substrings matching `"acc"`, `"rate"`, or `"solve"` (such as access, generate, or solver_time).
+6. **Substring-boundary and negation/polarity blindness cause false positives (Q2, Q3):**
+   - `is_null_claim = any(m in verdict for m in null_markers)` lacks negation or context handling, so positive verdicts containing `"does_not"` (e.g., beats baseline and does_not_regress), `"refuted"` (e.g., null_hypothesis_refuted), or `"no_effect"` (e.g., no_effect_on_latency) are misclassified as null claims.
+   - Signal 3's `"g2" in kl` has no word boundary and matches unrelated false booleans containing g2 as a substring (e.g., log2_score_scaling, config2_enabled, stage2_skipped, arg2_provided).
+   - Signal 3's `"headroom" in kl` with `v is False` assumes positive polarity, falsely flagging negative-polarity keys such as no_headroom or headroom_exhausted set to false (which report that headroom exists).
+7. **Potentially double-covered / decorative rules (Class C):** In `null_markers`, `"does_not"` and `"not_beat"` both match verdicts containing does_not_beat, and in Signal 3, `"g2" in kl` and `"non_degenerate" in kl` both match combined gate names like g2_non_degenerate; unless each pattern has an isolated test case, deleting one member of either pair leaves tests using those combined strings green.
+8. **Hardcoded paths, tracked-state mutation, and premature metric evaluation (Classes D, E, G):** None found; the function inspects `d` in memory and only appends to `flags`.
+
+## COUNTEREXAMPLE
+```json
+{
+  "honest_verdict": "no_improvement_over_self_consistency",
+  "flip_count": 47,
+  "oracle_minus_baseline_acc": 0.19,
+  "oracle_acc": 0.81,
+  "baseline_acc": 0.62,
+  "log2_score_scaling": false,
+  "no_headroom": false
+}
+```
+This honest, non-degenerate artifact (`flip_count=47`, real `oracle_acc=0.81 > baseline_acc=0.62`) triggers three false positives: Signal 2 assigns `oracle_minus_baseline_acc` (`0.19`) to both `oracle` and `baseline` and flags `0.19 <= 0.19`; Signal 3 flags `log2_score_scaling=False` via `"g2" in kl`; and Signal 3 flags `no_headroom=False` via `"headroom" in kl`.
+
+## MISSED INPUT
+1. Prose verdict from the docstring's own Origin case (silent non-firing — `is_null_claim` is `False` because of spaces instead of underscores):
+```json
+{
+  "honest_verdict": "process-energy reranker does not beat self-consistency",
+  "flip_count": 0
+}
+```
+2. Principle-annotated fields (silent non-firing — `honest_verdict` coerces to `""`, and wrapped `flip_count` / gate dicts fail numeric and `bool` checks):
+```json
+{
+  "honest_verdict": {"principle": "state outcome accurately", "value": "no_improvement_over_baseline"},
+  "flip_count": {"principle": "method must exercise selections", "value": 0},
+  "g2_non_degenerate": {"principle": "G2 gate", "value": false}
+}
+```
+3. Prefixed `*n_changed*` field contradicting the docstring (silent non-firing — fails `kl.startswith("n_changed")`):
+```json
+{
+  "honest_verdict": "no_improvement",
+  "reranker_n_changed": 0
+}
+```
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`check_false_negative_risk` fails silently on real inputs it is explicitly designed to catch — including principle-annotated `honest_verdict` or metric dicts, space-separated prose verdicts like its own origin example, prefixed `*n_changed*` keys, and general null claims that simply omit positive-control fields — while falsely flagging honest artifacts through Signal 2's non-exclusive `oracle` and `baseline` key matching and Signal 3's unanchored `"g2" in kl` and polarity-blind `"headroom" in kl` checks. Patching only field unwrapping or widening a single token list leaves the default-pass fallthrough and heuristic key-collision/directionality bugs intact, so the check requires a redesign with recursive field unwrapping, normalized claim classification, explicit positive-control verification, and unambiguous metric and gate matching.
+
+
+## adversarial_verify.py::_is_comparative_claim
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+Returns True when an artifact asserts one method beats another so downstream `CEILING_SATURATION` checks know a comparative claim is present.
+
+## FINDINGS
+1. **Unwrapped principle-annotated fields and flat-scalar assumption (Q1, Class A).** Both `headline = d.get("solve_rate") or d.get("accuracy") or d.get("pass_rate")` and `for k, vv in d.items():` assume bare top-level numeric scalars. If any of those fields uses the project's principle-annotated dict convention (a dict wrapping principle and value keys) or stores baseline metrics inside a nested dict, `_is_finite_number(headline)` or `_is_finite_number(vv)` evaluates to False and silently skips the numeric comparison. On the verdict side, `v = str(d.get("honest_verdict", "")).lower()` converts a principle-annotated dict into its Python repr string, causing `m in v` to scan the principle prose as well as the value.
+2. **Falsy short-circuit bug on zero headline values (Q1).** `headline = d.get("solve_rate") or d.get("accuracy") or d.get("pass_rate")` uses boolean short-circuiting rather than testing for key presence. A legitimate zero value for `"solve_rate"` is falsy and silently falls through to `"accuracy"` or `"pass_rate"`, whereas a principle-annotated dict in `"solve_rate"` is truthy and short-circuits before any bare numeric fallback is read.
+3. **Unit-blind baseline comparison causes false positives (Q2, Q5).** `if "baseline" in kl and "exact" not in kl and "oracle" not in kl:` paired with `if _is_finite_number(vv) and float(vv) < float(headline):` never checks that the matched key is a higher-is-better rate in the same unit as `headline`. Under `CEILING_SATURATION` (where `headline` is near 1.0), any unrelated numeric field containing `"baseline"` — such as baseline wall time in seconds, baseline error rate, baseline loss, baseline p-value, or baseline cost — that happens to be below `headline` triggers `return True` on a parity or single-method artifact.
+4. **Unbounded substring checks and negation blindness (Q2, Q3).** `"exact" not in kl` has no word boundary check, so any field naming an inexact baseline contains the substring exact inside inexact and is silently excluded as if it were an exact upper bound. Likewise, `if any(m in v for m in _COMPARISON_VERDICT_MARKERS):` performs bare substring matching with no word boundaries and no negation awareness, so a verdict explicitly stating that a method did not beat or does not outperform a baseline still triggers `return True`.
+5. **Hardcoded key lists are narrower than the concepts they stand in for (Q5, Class A, Class B, Class C).**
+   - `d.get("solve_rate") or d.get("accuracy") or d.get("pass_rate")` stands in for the artifact's primary performance metric, but omits AUROC, F1, precision, recall, exact match, win rate, success rate, hit rate, pass@k, and method-prefixed keys.
+   - `"baseline" in kl` stands in for any competing or reference method in a comparative claim, but omits control, reference, naive, greedy, random, ablation, vanilla, zero-shot, prior, and named-method keys.
+   - `"exact" not in kl and "oracle" not in kl` stands in for ceiling/upper-bound references, omitting upper bound, ceiling, gold, ground truth, and optimal; moreover, whenever an exact or oracle reference actually sits at or above the ceiling as the comment assumes, `float(vv) < float(headline)` is already False, making those exclusion clauses redundant and deletable under any test where the upper bound is genuinely at the ceiling (Class C).
+6. **Terminal default silently disables the downstream gate (Class F).** Because `_is_comparative_claim` terminates in `return False` whenever none of its narrow branches match, any comparative artifact using unrecognized metric names, comparator names, nested dicts, or principle-annotated wrappers silently reads as non-comparative, suppressing downstream `CEILING_SATURATION` checks with no way to distinguish an unrecognized schema from a genuine single-method pass.
+7. **Classes D, E, and G.** None found — this function is a read-only predicate with no hardcoded paths, file writes, or timing measurements.
+
+## COUNTEREXAMPLE
+False positive (flags a non-comparative / parity artifact as a comparative claim):
+```json
+{
+  "honest_verdict": "parity_with_reference",
+  "solve_rate": 1.0,
+  "baseline_error_rate": 0.0,
+  "baseline_duration_s": 0.35
+}
+```
+Here `baseline_error_rate` is `0.0` (meaning 100% baseline solve rate, tied with `solve_rate`) and `baseline_duration_s` is a latency in seconds, not a rate, yet both match `"baseline" in kl` and satisfy `float(vv) < 1.0`, causing `_is_comparative_claim` to falsely return `True`.
+
+## MISSED INPUT
+Real comparative artifacts that should return `True` and silently return `False`:
+1. Principle-annotated fields using the exact keys the function expects:
+```json
+{
+  "honest_verdict": "verified_ceiling",
+  "solve_rate": {"principle": "fraction of benchmark tasks solved", "value": 1.0},
+  "baseline_solve_rate": {"principle": "greedy baseline solve rate", "value": 0.45}
+}
+```
+2. Non-listed headline metric or non-`"baseline"` comparator key (or `"inexact"` substring collision):
+```json
+{
+  "honest_verdict": "verified_ceiling",
+  "auroc": 1.0,
+  "baseline_auroc": 0.62
+}
+```
+(Likewise `{"honest_verdict": "verified_ceiling", "solve_rate": 1.0, "control_solve_rate": 0.45}` and `{"honest_verdict": "verified_ceiling", "solve_rate": 1.0, "inexact_baseline_solve_rate": 0.45}`.)
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_is_comparative_claim` silently returns `False` on real comparative artifacts whenever fields use principle-annotated dicts, non-listed headline metrics, non-baseline comparator names, nested results, or inexact-baseline keys, disabling downstream `CEILING_SATURATION` checks with no signal that the schema was unrecognized. Simultaneously, comparing arbitrary numeric `"baseline"` fields directly via `float(vv) < float(headline)` and scanning raw `str(d.get("honest_verdict", "")).lower()` without word boundaries or negation handling produces false positives on parity and single-method runs. Patching any single token or wrapper leaves the remaining silent-skip and unit-mismatch defects intact, so the predicate needs a redesign that unwraps principle-annotated values, compares unit-matched rates across generalized comparator structures, and avoids silently treating unrecognized schemas as `False`.
+
+
+## adversarial_verify.py::check_ceiling_saturation
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+The docstring of `check_ceiling_saturation` claims to flag comparative method-superiority artifacts whose corpus is ceiling-saturated — where method variants including a trivial baseline and/or every difficulty tier hit the same maximum, leaving no headroom to distinguish a powerful method from a trivial one.
+
+## FINDINGS
+1. **Field extraction and nesting assumptions (Question 1 / Class A — silent non-firing).** Both loops iterate `for k, v in d.items():` over top-level keys only and immediately compute `nums = {kk: float(vv) for kk, vv in v.items() if _is_finite_number(vv)}`. This assumes every breakdown table is a top-level flat dict mapping variant or tier names directly to bare finite numbers. It silently produces an empty `nums` dict and hits `continue` on three standard artifact shapes:
+   - Principle-annotated containers where `v` is a wrapper dict with "principle" and "value" keys (neither value passes `_is_finite_number(vv)`).
+   - Principle-annotated or structured per-entry values where `vv` is a dict (e.g. a per-tier or per-variant summary dict holding `solve_rate` alongside sample counts or timings, or a 2D optimizer-by-difficulty matrix — the very layout described by the docstring's exp3518 origin story).
+   - Breakdown dicts nested under a top-level section key (e.g. a results or metrics container), because `for k, v in d.items():` never recurses.
+
+2. **Missing scale, upper-bound, and polarity checks on `CEIL = 0.99` (Questions 2, 4, 5 — false positives and missed non-unit ceilings).** Neither loop checks that the matched key represents a higher-is-better unit-interval rate, and neither enforces an upper bound on `vv`. Because `s in kl` matches any key containing substrings such as `"by_optimizer"`, `"by_model"`, `"by_difficulty"`, `"by_tier"`, or `"by_level"`, any non-rate numeric breakdown with values satisfying `vv >= CEIL` or `min(nums.values()) >= CEIL` falsely emits `CEILING_SATURATION` — including wall-clock durations in seconds, sample counts, step counts, losses or perplexities, and zero-to-one-hundred percentages (where even a 1% score meets the threshold). Likewise, a lower-is-better unit-interval metric (such as an error or failure rate at 1.0 across all tiers) falsely flags the corpus as trivially easy. Signal 1's detail message also reports that variants `tie at {max(nums.values())}` even when values exceed `CEIL` without tying (e.g. 1.2 vs 64.0). Conversely, while the docstring claims to detect when variants or tiers hit "the same maximum", hardcoding `CEIL = 0.99` fails to catch saturation at any ceiling below 0.99 or at a 0.0 floor for lower-is-better metrics.
+
+3. **Unbounded substring matching and negation blindness (Questions 2, 3).** Signal 1 identifies trivial baselines via `any(m in kk.lower() for m in _TRIVIAL_BASELINE_MARKERS)` without word boundaries or negation handling. Any marker in `_TRIVIAL_BASELINE_MARKERS` matches inside longer, compound, or negated variant names (such as "non_" or "no_" prefixes or comparative variant labels), misclassifying a non-trivial method at ceiling as a trivial baseline. Similarly, gating the entire artifact on `_is_comparative_claim(d)` causes Signal 2 to fire on auxiliary breakdown dicts inside a comparative artifact even when the key name explicitly marks them as sanity checks or training splits.
+
+4. **Pattern lists narrower than their concepts (Class B — silent non-firing).** Both hardcoded key-substring tuples enumerate a small sample rather than the concept they stand in for:
+   - Signal 1 checks `"by_optimizer"`, `"by_variant"`, `"by_method"`, `"by_model"`, `"by_approach"`, `"by_sampler"`, `"by_solver"` — standing in for any breakdown of performance across competing methods or baselines. It omits equivalent naming forms using different prepositions, noun-first names, or method-family nouns (e.g. "per_optimizer", "per_method", "optimizer_results", "method_comparison", "baselines", "by_algorithm", "by_strategy", "by_policy", "by_decoder", "by_architecture", "by_baseline").
+   - Signal 2 checks `"by_difficulty"`, `"by_tier"`, `"by_hardness"`, `"by_level"` — standing in for any breakdown across a graded problem-difficulty axis. It omits common equivalents (e.g. "per_difficulty", "difficulty_breakdown", "difficulty_tiers", "by_regime", "by_scale", "by_size", "by_complexity", "by_bucket", "by_depth").
+
+5. **Redundant guard branch (Class C).** In Signal 1, `if len(nums) < 2 or max(nums.values()) < CEIL:` followed by `continue` is strictly double-covered by `if len(at_ceiling) >= 2 and trivial:`. Deleting that guard cannot fail any test or alter behavior on any input, because fewer than two entries or a maximum below `CEIL` already guarantees fewer than two entries in `at_ceiling`.
+
+6. **Default fall-through disables the check silently (Class F).** After passing `_is_comparative_claim(d)`, if no top-level key matches the 7 Signal 1 or 4 Signal 2 substrings — or if matching keys contain nested or principle-annotated dicts — every iteration hits `continue` and `check_ceiling_saturation` returns with zero flags. A caller cannot distinguish an artifact whose breakdown tables were inspected and cleared from an artifact whose tables were silently ignored.
+
+7. **Classes D, E, and G.** None found: `check_ceiling_saturation` operates purely in memory on `d` and `flags` with no hardcoded filesystem paths (D), no writes to tracked state (E), and no inline metric/duration computation (G).
+
+## COUNTEREXAMPLE
+False positive on an honest comparative artifact whose hard and extreme tiers are legitimately difficult (not saturated), triggered because Signal 2 matches `"by_difficulty"` on a wall-clock duration table with no metric-type filter or upper bound:
+
+```json
+{
+  "claim": "annealed_energy outperforms greedy_ar on hard graph-coloring instances",
+  "solve_rate_by_difficulty": {"easy": 1.0, "medium": 0.88, "hard": 0.62, "extreme": 0.41},
+  "duration_s_by_difficulty": {"easy": 1.2, "medium": 4.8, "hard": 19.3, "extreme": 68.5}
+}
+```
+
+`solve_rate_by_difficulty` is healthy (`min = 0.41 < 0.99`), but `duration_s_by_difficulty` matches `"by_difficulty"`, yields four finite numbers with `min = 1.2 >= 0.99`, and falsely appends `CEILING_SATURATION` claiming every difficulty tier saturates at the ceiling. The same false positive occurs on `n_instances_by_tier`, `steps_by_optimizer`, `perplexity_by_model`, or percentage-scaled `solve_rate_pct_by_difficulty: {"easy": 92.0, "extreme": 12.0}`.
+
+## MISSED INPUT
+Real ceiling-saturated comparative artifacts that `check_ceiling_saturation` is supposed to catch and silently skips:
+
+1. Nested per-tier / per-optimizer metric dicts (the standard multi-metric summary layout and the 2D structure implied by exp3518):
+```json
+{
+  "claim": "annealed_energy generalizes to graph coloring vs greedy_ar",
+  "by_difficulty": {
+    "easy": {"solve_rate": 1.0, "n": 25},
+    "medium": {"solve_rate": 1.0, "n": 25},
+    "hard": {"solve_rate": 1.0, "n": 25},
+    "extreme": {"solve_rate": 1.0, "n": 25}
+  },
+  "by_optimizer": {
+    "annealed_energy": {"solve_rate": 1.0, "mean_time_s": 5.1},
+    "vanilla_descent": {"solve_rate": 1.0, "mean_time_s": 0.2},
+    "greedy_ar": {"solve_rate": 0.5, "mean_time_s": 0.1}
+  }
+}
+```
+
+2. Principle-annotated artifact field (per the project's CLAUDE.md convention):
+```json
+{
+  "claim": "annealed_energy beats greedy_ar on graph coloring",
+  "by_optimizer": {
+    "principle": "Compare all optimizer variants on identical instances to verify corpus headroom",
+    "value": {"annealed_energy": 1.0, "vanilla_descent": 1.0, "greedy_ar": 0.5}
+  }
+}
+```
+
+3. Equivalent key names outside the hardcoded tuples, such as `solve_rate_per_difficulty: {"easy": 1.0, "extreme": 1.0}`, `results_by_algorithm: {"annealed_energy": 1.0, "vanilla_descent": 1.0, "greedy_ar": 0.5}`, or any `by_optimizer` dict nested inside `"results"`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`check_ceiling_saturation` fails in both directions: it silently misses real ceiling saturation whenever breakdown tables are nested, principle-annotated, or named outside its narrow hardcoded tuples, while simultaneously false-firing `CEILING_SATURATION` on any non-rate numeric table (such as durations, counts, or percentages) whose entries satisfy `vv >= CEIL` because there is no upper bound or metric-type check. A single targeted patch cannot fix both the silent schema/taxonomy blindness and the unbounded numeric comparison; the check needs recursive field unwrapping, metric-scale and polarity awareness, boundary-safe trivial-baseline matching, and explicit handling when a comparative artifact has no recognized breakdown table.
+
+
+## adversarial_verify.py::_metric_from_top_or_pass_rates
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+Based on its name `_metric_from_top_or_pass_rates` (no docstring is present), the function claims to extract a finite numeric metric for `key` from either the top level of `d` or its `"pass_rates"` dictionary, returning `float | None`.
+
+## FINDINGS
+1. **Unwrapped top-level field extraction (Question 1 / Class A):** `value = d.get(key)` followed by `if _is_finite_number(value):` and `return float(value)` assumes the top-level field is a bare number. Because `float(value)` is called directly on the raw retrieved object, any Principle-Annotated Artifact Field (a `dict` wrapping a principle string and a numeric value) is never unwrapped; `_is_finite_number(value)` rejects it (or `float(value)` would fail on a `dict`) and the lookup silently falls through.
+2. **Unwrapped container field extraction (Question 1 / Class A):** `pass_rates = d.get("pass_rates")` followed by `isinstance(pass_rates, dict)` and `_is_finite_number(pass_rates.get(key))` assumes `"pass_rates"` is a bare mapping directly keyed by `key`. If `"pass_rates"` itself is stored as a Principle-Annotated Artifact Field wrapping the inner mapping, `isinstance(pass_rates, dict)` succeeds on the outer wrapper, `pass_rates.get(key)` looks up `key` on the wrapper instead of the unwrapped mapping, and extraction silently misses it.
+3. **Unwrapped nested metric extraction (Question 1 / Class A):** `pass_rates.get(key)` followed by `return float(pass_rates[key])` assumes every entry inside `"pass_rates"` is a bare number rather than a Principle-Annotated Artifact Field. When an individual metric inside `"pass_rates"` is principle-annotated, `_is_finite_number(pass_rates.get(key))` fails to recognize the wrapped number and skips it.
+4. **Silent fallback conflates extraction failure with absence (Class F):** Whenever any of the three reads encounters a principle-annotated dict (or another non-bare-number shape for a present metric), execution falls through to `return None`. Callers cannot distinguish an artifact that genuinely omits `key` from one whose metric is present in principle-annotated form, causing downstream fabrication checks to silently skip enforcement.
+5. **Other audited classes:** No substring/regex matching (Question 2), negation-blind text scanning (Question 3), numeric threshold comparisons (Question 4), redundant/shadowed rules (Class C), hardcoded write paths (Class D), tracked-state mutations (Class E), or pre-work timing measurements (Class G) appear in this function.
+
+## COUNTEREXAMPLE
+Any artifact using the project's Principle-Annotated Artifact Fields convention is mis-classified as missing the metric (returns `None` instead of the numeric value), producing a false negative in downstream checks:
+- Top-level wrapped metric: `d = {"baseline_pass_rate": {"principle": "Fraction of held-out tasks passed without intervention", "value": 1.0}}` with `key = "baseline_pass_rate"` -> returns `None` instead of `1.0`.
+- Wrapped `"pass_rates"` container: `d = {"pass_rates": {"principle": "Per-condition pass rates across 50 held-out tasks", "value": {"baseline": 0.12, "treatment": 1.0}}}` with `key = "treatment"` -> returns `None` instead of `1.0`.
+- Wrapped entry inside `"pass_rates"`: `d = {"pass_rates": {"treatment": {"principle": "Treatment pass rate on held-out eval split", "value": 1.0}}}` with `key = "treatment"` -> returns `None` instead of `1.0`.
+
+## MISSED INPUT
+A real Carnot experiment artifact storing a metric using the CLAUDE.md Principle-Annotated Artifact Fields convention, such as `{"auroc": {"principle": "Held-out classifier AUROC", "value": 1.0}}` or `{"pass_rates": {"principle": "Per-arm pass rates on eval split", "value": {"treatment": 1.0}}}`. `_metric_from_top_or_pass_rates` returns `None` for both, so downstream checks that depend on it to catch implausible or fabricated numbers silently fail to fire.
+
+## RECOMMENDATION
+ADD_FIELD_UNWRAP
+
+## RATIONALE
+All three dictionary reads (`d.get(key)`, `d.get("pass_rates")`, and `pass_rates.get(key)`) assume bare values and feed raw objects directly into `_is_finite_number(value)`, `isinstance(pass_rates, dict)`, or `float(pass_rates[key])` without unwrapping principle-annotated field dicts. Because every failed lookup falls through to `return None`, any artifact conforming to the project's own Principle-Annotated Artifact Fields convention silently bypasses metric-based fabrication checks. Unwrapping principle-annotated dicts at both the top-level and `"pass_rates"` extraction sites fixes all three failure modes.
+
+
+## adversarial_verify.py::_metric_items_from_top_or_pass_rates
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`_metric_items_from_top_or_pass_rates` has no docstring; its name and signature claim to extract `list[tuple[str, float]]` metric pairs for each `key` in `keys` from either the top level of `d` or its `"pass_rates"` sub-dict.
+
+## FINDINGS
+1. **Unwrapped top-level metric fields silently dropped (Question 1 / Class A):** `value = d.get(key)` is passed directly to `_is_finite_number(value)` and `float(value)` with no unwrapping of principle-annotated dicts. Because `float(value)` rejects dicts, any top-level metric wrapped with principle and value keys fails `_is_finite_number(value)` and is silently skipped.
+2. **Unwrapped `"pass_rates"` container silently dropped (Question 1 / Class A):** `pass_rates = d.get("pass_rates")` is checked with `isinstance(pass_rates, dict)` and then indexed directly via `pass_rates.get(key)` and `pass_rates[key]`. If `"pass_rates"` itself is a principle-annotated dict, `isinstance(pass_rates, dict)` still evaluates true, so `pass_rates.get(key)` looks up `key` on the wrapper dict instead of its nested mapping and silently misses every metric inside.
+3. **Unwrapped entries inside `"pass_rates"` silently dropped (Question 1 / Class A):** Even when `"pass_rates"` is a bare dict, `_is_finite_number(pass_rates.get(key))` and `float(pass_rates[key])` assume every nested entry is a bare number. Any principle-annotated metric inside `"pass_rates"` is silently omitted.
+4. **Silent fallback and empty-list ambiguity (Question 1 / Question 5 / Class F):** When a top-level `value = d.get(key)` is principle-annotated, it fails `_is_finite_number(value)`, skips `continue`, and falls through to `pass_rates.get(key)`, silently substituting a nested value if one exists or falling off the loop so `return items` yields an empty list that downstream callers cannot distinguish from genuinely absent metrics.
+5. **Single hardcoded nested container name (Class B, secondary):** `pass_rates = d.get("pass_rates")` checks only `"pass_rates"` as a nested metric container. While that matches the name `_metric_items_from_top_or_pass_rates`, any caller using it to collect metrics across artifacts will silently miss metrics stored under other nested container keys (such as metrics, scores, or summary dicts).
+
+## COUNTEREXAMPLE
+```json
+{
+  "auroc": {
+    "principle": "Held-out verification AUROC",
+    "value": 1.0
+  },
+  "pass_rates": {
+    "principle": "Per-condition pass rates on benchmark suite",
+    "value": {
+      "baseline_pass_rate": 0.25,
+      "treatment_pass_rate": 1.0
+    }
+  }
+}
+```
+Called with `keys=("auroc", "baseline_pass_rate", "treatment_pass_rate")`, `_metric_items_from_top_or_pass_rates` returns `[]` instead of `[("auroc", 1.0), ("baseline_pass_rate", 0.25), ("treatment_pass_rate", 1.0)]`, causing downstream fabrication checks on those `1.0` metrics to silently pass. Even with a bare `"pass_rates"` dict, `{"pass_rates": {"treatment_pass_rate": {"principle": "Pass rate", "value": 1.0}}}` also returns `[]`.
+
+## MISSED INPUT
+A real Carnot artifact writing metrics or `"pass_rates"` in the project's documented Principle-Annotated Artifact Fields format, such as `{"pass_rate": {"principle": "Overall benchmark pass rate", "value": 1.0}}` or `{"pass_rates": {"principle": "Suite pass rates", "value": {"treatment": 1.0}}}`.
+
+## RECOMMENDATION
+ADD_FIELD_UNWRAP
+
+## RATIONALE
+`_metric_items_from_top_or_pass_rates` passes `d.get("pass_rates")`, `d.get(key)`, and `pass_rates.get(key)` directly into `isinstance(pass_rates, dict)`, `_is_finite_number(value)`, and `_is_finite_number(pass_rates.get(key))` without unwrapping principle-annotated dicts. Any metric or `"pass_rates"` block written in the project's documented principle-annotated format is therefore silently dropped and `return items` returns an empty list, disabling downstream checks without warning. Unwrapping principle-annotated values for `pass_rates`, each top-level `value`, and each `pass_rates.get(key)` entry resolves all three silent non-firing paths.
+
+
+## adversarial_verify.py::check_degenerate_separation
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`check_degenerate_separation` claims to detect synthetic selection wins where majority voting cannot win and the oracle saturates, including the variant where a perfect set-encoder selector reaches `oracle@K` exactly.
+
+## FINDINGS
+1. **Silent non-firing via narrow scope gate that defaults to no check (Classes A, B, F).** Before inspecting any metrics, the function builds `verdict` from `("honest_verdict", "experiment", "schema")` and executes `return` whenever none of `("arcgen", "cross_generator", "cross_family", "generaliz")` appears in `verdict`. The concept this 4-token tuple stands in for is any selection/reranking experiment claiming transfer or out-of-distribution generalization on a candidate pool (the flag detail itself says `before claiming transfer`), yet it omits "transfer", "ood", "out_of_distribution", "held_out", "holdout", "cross_domain", "cross_task", "cross_model", "zero_shot", "re_arc", "barc", and "rerank", while the 3-key field tuple omits common metadata keys such as "experiment_name", "experiment_id", "title", "description", "claim", and "dataset". Because the default branch is a silent `return`, an unrecognized experiment naming convention reads identically to a genuine pass even when the artifact contains a textbook `delta=1.0`, `vote@1=0.0`, `oracle@K=1.0` degenerate pool.
+2. **Saturated-oracle branch hardcodes a single selector key and single oracle key (Classes A, B).** Whereas `deltas` and `baselines` consult key lists (`DEGENERATE_DELTA_KEYS` and `DEGENERATE_BASELINE_KEYS`), `saturated_oracle_selector` only reads `"oracle_at_k"` and `"set_encoder_at_1"`. The concept is the pool's oracle ceiling and learned selector top-1 accuracy, yet any artifact logging another selector family or key convention (such as "selector_at_1", "reranker_at_1", "ranker_at_1", "learned_selector_at_1", "set_encoder@1", or "oracle@k" -- note the docstring itself writes `oracle@K` and `vote@1`) resolves to `None` and silently skips `saturated_oracle_selector`.
+3. **Unwrapped dict coercion in `str(d.get(key, "")).lower()` (Q1).** The function passes the raw result of `d.get(key, "")` directly into `str` without unwrapping principle-annotated dicts (objects with "principle" and "value" fields). When any of `("honest_verdict", "experiment", "schema")` is principle-annotated, the stringified Python repr leaks the "principle" explanation text into `verdict`, allowing a scope token in the principle text to activate the check even when the actual field value makes no such claim.
+4. **No word boundaries and total negation/context blindness in `marker in verdict` (Q2, Q3).** Bare substring checks (`marker in verdict`) cannot distinguish an artifact claiming generalization from one that explicitly disclaims it or documents a synthetic diagnostic failure (e.g., "does_not_generalize", "non_arcgen", or "synthetic_repro_no_generalization_claim" still match `"generaliz"` or `"arcgen"`), causing honest negative results or calibration artifacts to be flagged with `severity="critical"`.
+5. **Docstring vs. implementation mismatch on `saturated_oracle_selector` (Q5).** The docstring states `Detect synthetic selection wins where vote cannot win and oracle saturates.` and the emitted `DEGENERATE_SEPARATION` flag unconditionally reports a `wrong-majority/trivial-separation pool signature.` However, `((near_perfect_delta and trivial_baseline) or saturated_oracle_selector)` triggers on `saturated_oracle_selector` alone without checking `trivial_baseline` or `near_perfect_delta`, so an easy or small-N sanity suite where voting also wins (e.g., vote accuracy of 1.0 and delta of 0.0) is falsely quarantined as a wrong-majority pool. Conversely, `(near_perfect_delta and trivial_baseline)` does not check `oracle_at_k` at all.
+6. **Branch overlap on the canonical Exp 4282 fixture (Class C).** On an artifact with all four Exp 4282 symptoms (`delta=1.0`, `vote@1=0.0`, `oracle@K=1.0`, and `set_encoder_at_1` equal to `1.0`), both `(near_perfect_delta and trivial_baseline)` and `saturated_oracle_selector` evaluate true and append the same `DEGENERATE_SEPARATION` flag. Deleting either branch leaves any combined Exp 4282 regression test green unless separate single-branch tests exist (one with `saturated_oracle_selector` false, and one with `near_perfect_delta` or `trivial_baseline` false).
+7. **Other audited classes (Q4, D, E, G).** No hardcoded paths, filesystem writes, tracked-state mutations, or inline timing/work measurements exist in this function (Classes D, E, G clean). `DEGENERATE_DELTA_THRESHOLD` and `DEGENERATE_BASELINE_THRESHOLD` are defined externally so exact-threshold off-by-one behavior cannot be verified from this snippet; `math.isclose(oracle_at_k, 1.0, rel_tol=0.0, abs_tol=1e-12)` and `math.isclose(set_encoder_at_1, 1.0, rel_tol=0.0, abs_tol=1e-12)` with `abs_tol=1e-12` strictly enforce exact `1.0` and will not catch rounded or near-saturated pools (e.g., 0.999).
+
+## COUNTEREXAMPLE
+```json
+{
+  "experiment": "exp_4305_cross_family_easy_sanity_check",
+  "honest_verdict": {
+    "principle": "Verify selector matches oracle on easy tasks before testing generalization",
+    "value": "PASS_SANITY_ONLY: easy 10-task sanity suite where vote also solves 10/10 (not claiming generalization)"
+  },
+  "pass_rates": {
+    "vote_at_1": 1.0,
+    "set_encoder_at_1": 1.0,
+    "oracle_at_k": 1.0,
+    "delta_vs_vote": 0.0
+  }
+}
+```
+This honest sanity-check artifact (where majority vote solves 100%, delta is 0.0, and generalization is explicitly disclaimed) is falsely flagged `DEGENERATE_SEPARATION` (`severity="critical"`) as a wrong-majority/trivial-separation pool because `cross_family`, the leaked `principle` text, and the negated `"not claiming generalization"` pass the gate, and `saturated_oracle_selector` fires without checking whether voting failed.
+
+## MISSED INPUT
+```json
+{
+  "experiment": "exp_4312_selector_transfer_ood_eval",
+  "schema": "selector_eval_v2",
+  "honest_verdict": "CONFIRMED_TRANSFER: set-encoder beats majority vote by +1.0 on held-out candidate pool",
+  "pass_rates": {
+    "vote_at_1": 0.0,
+    "set_encoder_at_1": 1.0,
+    "oracle_at_k": 1.0,
+    "delta": 1.0
+  }
+}
+```
+Despite matching the exact Exp 4282 degenerate-separation signature (`vote_at_1=0.0`, `delta=1.0`, `oracle_at_k=1.0`, `set_encoder_at_1=1.0`) and explicitly claiming transfer, none of `"arcgen"`, `"cross_generator"`, `"cross_family"`, or `"generaliz"` appears in `honest_verdict`, `experiment`, or `schema`, so the guard silently returns with zero flags. (Even with `"generaliz"` present, an artifact recording `"reranker_at_1": 1.0` or `"selector_at_1": 1.0` instead of `"set_encoder_at_1": 1.0` would still silently miss `saturated_oracle_selector`.)
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`check_degenerate_separation` fails silently on any transfer, held-out, or out-of-distribution selector artifact whose `("honest_verdict", "experiment", "schema")` fields omit the four literal tokens `("arcgen", "cross_generator", "cross_family", "generaliz")`, because the default branch executes `return` and is indistinguishable from a genuine pass. Even past that gate, `saturated_oracle_selector` only inspects `"oracle_at_k"` and `"set_encoder_at_1"` while firing without checking `trivial_baseline`, and `str(d.get(key, "")).lower()` fails to unwrap principle-annotated dicts or handle negation. Rather than adding one token at a time, the check should key off the presence of selector/baseline/oracle metrics using concept-level key lists and proper field unwrapping, and distinguish wrong-majority separation from saturated-oracle sanity suites where voting also succeeds.
+
+
+## adversarial_verify.py::_is_control_arm_key
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+`_is_control_arm_key` claims to return `True` when an arm name `key` describes a baseline/control condition.
+
+## FINDINGS
+1. **Unbounded substring matching (Question 2):** `return any(marker in kl for marker in CONTROL_ARM_MARKERS)` performs raw substring containment (`marker in kl`) on `kl = key.lower()` with no word or delimiter boundaries. Any `CONTROL_ARM_MARKERS` collection capable of matching "control" or "baseline" must contain substrings of those words, which guarantees false positives on unrelated longer words containing them (e.g., "controller" or "uncontrolled", and even broader collisions like "database" or "preference" if shorter tokens such as "base" or "ref" appear in `CONTROL_ARM_MARKERS`).
+2. **Negation and comparative context blindness (Question 3):** `marker in kl` checks only whether a marker appears anywhere in `kl`, with no awareness of negation or comparative phrasing. Treatment or comparison arm keys that negate or reference the control/baseline (such as "non_baseline_treatment", "uncontrolled_treatment", "treatment_vs_control", or "delta_over_baseline") are misclassified as control arms.
+3. **Docstring-vs-implementation gap and unverifiable closed marker list (Questions 5, A, B, C, F):** The docstring claims `True when an arm name describes a baseline/control condition.`, but `any(marker in kl for marker in CONTROL_ARM_MARKERS)` is both broader than that claim (interior-word and negated/comparative false positives) and structurally narrower (bounded to a fixed marker list rather than the concept). Because `CONTROL_ARM_MARKERS` is defined outside the provided snippet, specific omitted control-arm terms (Classes A and B) and shadowed/redundant entries (Class C) cannot be verified here; any unrecognized control-arm name silently returns false, which is indistinguishable to a caller from a confirmed non-control arm (Class F).
+4. **Input type assumption and non-applicable classes (Questions 1, 4, D, E, G):** `kl = key.lower()` assumes `key` is a `str` (there is no dict-field extraction here, so wrapped principle dicts are not directly unpacked, though a non-string `key` will raise an attribute error). No numeric thresholds (Question 4), hardcoded absolute paths (Class D), tracked-state writes (Class E), or premature measurements (Class G) appear in this function.
+
+## COUNTEREXAMPLE
+{"arms": {"learned_controller": {"auroc": 0.89}, "treatment_vs_baseline": {"auroc": 0.91}, "uncontrolled_treatment": {"auroc": 0.87}}} — none of these keys describes a baseline/control arm, yet any `CONTROL_ARM_MARKERS` that matches "control" and "baseline" via `marker in kl` falsely classifies "learned_controller" and "uncontrolled_treatment" (matching "control" inside longer/negated words) and "treatment_vs_baseline" (matching "baseline" in a comparative label) as control/baseline arms.
+
+## MISSED INPUT
+Cannot verify a specific missed input from this snippet alone because `CONTROL_ARM_MARKERS` is not included in the provided code; any real control-arm key outside that closed list (for example, "unperturbed", "passthrough", "sham", or "arm_0" if omitted) would silently fail to fire.
 
 ## RECOMMENDATION
 ADD_WORD_BOUNDARY
 
 ## RATIONALE
-Checking `any(m in nl for m in count_markers)` with unanchored `"n_"` and `"_n"` substrings causes `_is_count_field` to return `True` for every snake_case metric containing any word ending or starting with n (such as mean_auroc, train_loss, duration_s, or val_nll), silently exempting core evaluation metrics from small-integer coincidence checks. In addition, `"_num"` is completely shadowed by `"_n"`, and markers like `"size"`, `"_index"`, `"total"`, `"step"`, and `"epoch"` over-match continuous metrics rather than combinatorial counts. Replacing the raw `m in nl` scan with boundary-aware prefix, suffix, and head-token checks (and removing the shadowed `"_num"` entry) fixes these mass false exemptions.
+`return any(marker in kl for marker in CONTROL_ARM_MARKERS)` relies on unbounded substring matching (`marker in kl`), which guarantees false positives on realistic treatment and comparison arm names that embed a control or baseline token inside another word or a negated/comparative phrase. Tokenizing `kl` on delimiters (or enforcing token boundaries) alongside explicit negation/comparative exclusions fixes the boundary defect directly visible in `_is_control_arm_key`. Auditing silent non-firing and redundant rules additionally requires inspecting `CONTROL_ARM_MARKERS`, which is omitted from this snippet.
 
 
-## adversarial_verify.py::_is_timestamp_field
+## adversarial_verify.py::_is_placebo_or_replicate_key
+
+**Verdict:** `MINOR_RISK`
+
+## VERDICT
+MINOR_RISK
+
+## CLAIM
+`_is_placebo_or_replicate_key` claims to return `True` for keys representing intentionally duplicated placebo/replicate controls.
+
+## FINDINGS
+1. **Unbounded substring matching (Q2):** `any(marker in kl for marker in PLACEBO_OR_REPLICATE_MARKERS)` uses raw substring containment (`marker in kl`) with no word, underscore, or token-boundary check. Any short or unanchored entry in `PLACEBO_OR_REPLICATE_MARKERS` will match inside unrelated compound keys or longer words.
+2. **Negation and relational-context blindness (Q3, Q5):** Because the check only tests `marker in kl` on `kl = key.lower()`, it cannot distinguish an intentionally duplicated control key from a primary effect, contrast, or negated key that merely mentions the same marker. This makes the implementation broader than the docstring claim `"""True for intentionally duplicated placebo/replicate controls."""`, which can silently exempt non-control result keys if callers use a `True` return to bypass duplicate-value checks.
+3. **Asymmetric case normalization (Q2 / silent non-firing risk):** `kl = key.lower()` lowercases `key`, but `marker` is never lowercased before testing `marker in kl`. If `PLACEBO_OR_REPLICATE_MARKERS` contains any uppercase character, that entry will silently never match any input.
+4. **Unverifiable external marker list and caller behavior (A, B, C, F):** `PLACEBO_OR_REPLICATE_MARKERS` is not defined in the provided snippet, nor is any caller shown. As a result, the marker list cannot be audited for concept omissions (Classes A and B) or redundant/untested entries (Class C), and it cannot be confirmed whether a non-matching result fails closed or disables a downstream check (Class F).
+5. **Other audit classes (Q1, Q4, D, E, G):** No dict field extraction, numeric thresholds, filesystem writes, hardcoded paths, or pre-work metric computations appear in this function; `key.lower()` assumes `key` is a `str` (expected for JSON object keys, and raises an exception rather than silently misclassifying if passed a non-string).
+
+## COUNTEREXAMPLE
+Assuming `PLACEBO_OR_REPLICATE_MARKERS` contains `"placebo"` (or an underscore-delimited variant such as `"_placebo"` or `"placebo_"`), a realistic artifact key such as `"treatment_vs_placebo_auroc"` or `"non_placebo_accuracy"` causes `_is_placebo_or_replicate_key` to return `True` even though the key is a primary comparison or explicitly non-placebo metric rather than an intentionally duplicated control. Similarly, if `PLACEBO_OR_REPLICATE_MARKERS` includes a short unanchored token like `"rep"`, an unrelated key like `"representation_auroc"` falsely returns `True`.
+
+## MISSED INPUT
+none found (the definition of `PLACEBO_OR_REPLICATE_MARKERS` is not included in the provided snippet, so concrete omissions from the marker list cannot be verified without guessing its contents)
+
+## RECOMMENDATION
+ADD_WORD_BOUNDARY
+
+## RATIONALE
+The visible logic relies on unanchored, negation-blind substring matching (`marker in kl`) against `kl = key.lower()`, which classifies comparative or negated keys containing a marker substring the same as true placebo/replicate controls and silently ignores any mixed-case entries in `PLACEBO_OR_REPLICATE_MARKERS`. Because `PLACEBO_OR_REPLICATE_MARKERS` and its callers are not included in this snippet, pattern-list omissions and downstream fail-open impact cannot be fully audited here, making this a bounded structural risk that should be tightened to token-boundary matching with negation/contrast handling and an audit of `PLACEBO_OR_REPLICATE_MARKERS`.
+
+
+## adversarial_verify.py::_documented_identical_controls
 
 **Verdict:** `REAL_BUG`
 
@@ -215,45 +688,40 @@ Checking `any(m in nl for m in count_markers)` with unanchored `"n_"` and `"_n"`
 REAL_BUG
 
 ## CLAIM
-Returns `True` if and only if a field name `k: str` denotes a wall-clock timestamp (not a measured metric or interval), so the tautology check exempts era-sharing timestamps without exempting genuine measurements.
+`_documented_identical_controls` claims to return `True` when an artifact explicitly states that `identical controls are expected.`
 
 ## FINDINGS
-1. **False exemption of measured execution-time metrics (Questions 2, 3, 5):** `kl.endswith(("_ns", "_us", "_ms"))` combined with `t in kl` over `("time", "clock", "epoch", "stamp")` classifies any sub-second execution-time metric containing `"time"` or `"clock"` as a wall-clock timestamp and returns `True`, silently removing real performance measurements (such as inference_time_ms, eval_time_ms, forward_time_ms, decode_time_ms, cpu_time_ms, wall_time_ms, kernel_time_us, wall_clock_ms) from the tautology check. `_names_a_measured_interval(kl)` cannot generically reject `"time"` without making `"time"` in `("time", "clock", "epoch", "stamp")` dead code and breaking wall-clock fields like start_time_ns. This directly contradicts the docstring's claim that measured metrics remain in tautology detection.
-2. **False exemption of ML training-epoch fields (Questions 3, 5):** `kl.endswith(("_ts", "_epoch", "_unixtime"))` unconditionally returns `True` for any key ending in `"_epoch"`. In ML experiment artifacts, fields like best_epoch, final_epoch, convergence_epoch, checkpoint_epoch, early_stop_epoch, and eval_epoch are training-epoch indices rather than Unix timestamps and are not measured intervals, so they are silently exempted from tautology checking.
-3. **Unanchored substring matches without word boundaries (Questions 2, 3):**
-   - `"mtime" in kl` matches compound names where a prefix ending in m precedes time without an underscore (e.g. systemtime_s, commtime_s, gemmtime_ms, simtime_s), falsely exempting measured durations.
-   - `"time"` in `("time", "clock", "epoch", "stamp")` matches non-timestamp words containing that substring (e.g. timeout_ms, runtime_ms, uptime_ms, lifetime_ms).
-   - `"timestamp" in kl` matches derived diagnostic metrics about timestamps rather than timestamps themselves (e.g. timestamp_skew_s, timestamp_drift_ms, timestamp_jitter_us, timestamp_count) whenever they are not caught by `_names_a_measured_interval(kl)`.
-4. **Comment-vs-code bug — documented token omitted (Question 5, Class A):** The comment `# epoch timestamps in ns/us/ms carry a time-ish token (time/ts/clock/epoch/stamp)` explicitly lists ts alongside the other four tokens, but the tuple `("time", "clock", "epoch", "stamp")` omits it. Real wall-clock timestamp keys like checkpoint_ts_ns, start_ts_ms, end_ts_ms, and ts_ns fail every branch and return `False`, causing genuine timestamps to false-positive the tautology check. (Naively adding ts to the unanchored `t in kl` check would instead falsely exempt plural metrics such as stats_ms, weights_ms, logits_ms, and requests_ms.)
-5. **Pattern list narrower than the wall-clock timestamp concept (Class A, Class B):** The hardcoded markers stand in for the concept of a field holding a wall-clock or filesystem epoch timestamp whose values share leading significant figures across nearby events, but omit common members:
-   - Seconds-precision epoch timestamps from time.time() or os.stat() (e.g. epoch_s, start_epoch_s, unix_time_s, ts_s, start_ts_s), because `kl.endswith(("_ns", "_us", "_ms"))` ignores seconds.
-   - Snake-case unix_time (e.g. created_unix_time, unix_time) and bare field names (ts, unixtime), because `kl.endswith(("_ts", "_epoch", "_unixtime"))` requires both a leading underscore and concatenated `"_unixtime"`.
-   - POSIX stat siblings of `"mtime"` (st_ctime, st_atime, checkpoint_ctime_s, file_atime, st_birthtime).
-   - Qualified timestamp keys where before, after, or utc trails the marker/unit (e.g. checkpoint_ts_before, checkpoint_ts_after, epoch_before, ts_ms_utc), because both `kl.endswith(("_ts", "_epoch", "_unixtime"))` and `kl.endswith(("_ns", "_us", "_ms"))` require the token at the end of the key.
-6. **Double-covered branch on the docstring's own origin case (Class C):** The docstring cites `checkpoint_mtime_before_ns` and `checkpoint_mtime_after_ns` as the origin of the `"mtime" in kl` check, but both keys also match `kl.endswith(("_ns", "_us", "_ms"))` and `"time"` in `("time", "clock", "epoch", "stamp")` (since `"time"` is a substring of `"mtime"`). Deleting `"mtime" in kl` leaves tests based on those origin keys passing via the last branch. Likewise, `"stamp"` in `("time", "clock", "epoch", "stamp")` is double-covered by `"timestamp" in kl` for any timestamp-named field ending in `"_ns"`, `"_us"`, or `"_ms"`.
-7. **Checked and clear (Questions 1, 4, Classes D, E, F, G):** No dict extraction (`k: str` is a key name), no numeric boundary comparisons, no hardcoded paths or filesystem writes, no pre-work metric computation, and the terminal `return False` fails closed (keeping unrecognized keys in the tautology check rather than disabling it).
+1. **Field-shape assumption (misses principle-annotated dicts and nested structures):** `for key, value in d.items():` inspects only top-level entries and tests `isinstance(value, bool)` and `isinstance(value, str)` directly on `value`. Under the project's principle-annotated artifact field convention (a dict wrapping a principle and a value), both type checks fail and the function silently returns `False`, causing honest documented artifacts to be flagged as unexpected identical controls. Flags or notes stored inside nested dicts or lists are similarly skipped.
+2. **Substring matching without word boundaries:** `"arm"` in `"control" in kl or "arm" in kl or "placebo" in kl` and `"control" in vl or "arm" in vl or "placebo" in vl` has no word-boundary check and matches inside unrelated common words such as warmup, harm, harmless, alarm, or swarm. Likewise `"identical" in kl` matches inside negated or compound key names containing non_identical or unidentical. An unrelated boolean flag for identical warmup steps, or a prose field mentioning deliberately identical warmup hyperparameters, falsely triggers `return True` and disables the caller's identical-controls check.
+3. **Negation and syntactic-context blindness:** The boolean branch treats any key containing `"identical"` and `"control"`, `"arm"`, or `"placebo"` with `value is True` as an exemption, so a flag asserting non-identical controls or reporting unexpected identical controls inverts its meaning and returns `True`. The string branch tests `"deliberately identical" in vl or "intentionally identical" in vl` and `"control" in vl or "arm" in vl or "placebo" in vl` independently anywhere in the same string: it falsely returns `True` both on negated prose ("controls were not deliberately identical") and on ordinary experimental descriptions where something other than control outcomes (such as input prompts, random seeds, or hyperparameters) was deliberately identical across treatment and control runs.
+4. **Pattern lists narrower than their concepts (and narrower than the docstring):** The docstring claims `True when the artifact explicitly says identical controls are expected.` Yet `"deliberately identical" in vl or "intentionally identical" in vl` rejects the docstring's own phrasing ("identical controls are expected") as well as natural equivalents like "controls are expected to be identical", "identical by design", or "same baseline by construction". Likewise, `"control"`, `"arm"`, and `"placebo"` omit standard experimental comparison labels such as baseline, sham, untreated, and reference or null groups.
+5. **Redundant check (Class C):** In the first branch, `isinstance(value, bool)` is redundant with `value is True` (only the boolean singleton satisfies `value is True` in Python) and can be deleted without changing behavior. No numeric thresholds, hardcoded absolute paths, tracked-state writes, or pre-work timing metrics are present; the terminal `return False` fails closed, though the permissive `return True` branches above silently disable the caller's check on false matches.
 
 ## COUNTEREXAMPLE
+False exemption (returns `True` when identical control outputs are NOT expected, silently letting identical-control bugs or fabrication bypass the linter):
 ```json
-{
-  "inference_time_ms": 42.18,
-  "best_epoch": 17,
-  "systemtime_s": 3.41
-}
+{"honest_verdict": "Input prompts and random seeds were deliberately identical across treatment and control runs, while control responses were expected to diverge."}
 ```
-All three are genuine measured/training metrics, not wall-clock timestamps, yet `_is_timestamp_field` returns `True` for every one of them (`inference_time_ms` via `_ms` + `time`, `best_epoch` via `_epoch`, `systemtime_s` via unanchored `mtime`), silently exempting them from tautology detection.
+(Also falsely returns `True` on `{"identical_warmup_schedule": true}` via `"arm"` inside `"warmup"`, and on `{"unexpected_identical_controls": true}` or `{"non_identical_controls_verified": true}` via negation blindness.)
 
 ## MISSED INPUT
-`checkpoint_ts_ns` (and similarly `start_ts_ms`, `end_ts_ns`, `created_unix_time`, `start_epoch_s`, `checkpoint_ctime_s`, `checkpoint_ts_before`): real wall-clock epoch timestamps that `_is_timestamp_field` returns `False` for — `checkpoint_ts_ns` / `start_ts_ms` in direct contradiction to the function's own inline comment claiming `ts` is matched with `_ns`/`_us`/`_ms`.
+Principle-annotated boolean field (returns `False` despite explicitly documenting expected identical controls):
+```json
+{"identical_controls_expected": {"principle": "Null-calibration check runs identical baseline and control prompts by construction.", "value": true}}
+```
+Plain-text verdict using the function's own docstring phrasing (also returns `False`):
+```json
+{"honest_verdict": "Identical controls are expected by design in this null-calibration check."}
+```
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-`_is_timestamp_field` fails in both directions: it silently disables tautology detection on genuine benchmark and ML metrics (via `"time"` with `kl.endswith(("_ns", "_us", "_ms"))`, via `"_epoch"`, and via unanchored `"mtime" in kl`), while missing real wall-clock timestamps including the ts token its own comment claims to support. Because key substrings alone cannot reliably distinguish execution-time metrics from epoch timestamps or ML training epochs from Unix epochs, adding or tweaking individual tokens is insufficient; the check needs token-boundary parsing paired with value-magnitude/era validation in the caller.
+`_documented_identical_controls` fails in both directions on realistic artifacts: unguarded substring checks (`"arm"`, `"identical"`, and independent string co-occurrence without negation or syntactic binding) silently return `True` and disable the caller's identical-controls gate on unrelated or negated text, while raw `isinstance(value, bool)` and `isinstance(value, str)` checks plus a narrow two-phrase allowlist silently return `False` on principle-annotated fields and standard phrasings including its own docstring's wording. Patching a single boundary or token leaves the remaining failure modes intact; an exemption gate in a fabrication linter should read an explicit, schema-defined, unwrapped field rather than scraping arbitrary top-level keys and free text.
 
 
-## adversarial_verify.py::_is_chance_floor_score
+## adversarial_verify.py::_arm_numeric_value
 
 **Verdict:** `REAL_BUG`
 
@@ -261,280 +729,31 @@ NEEDS_REDESIGN
 REAL_BUG
 
 ## CLAIM
-`_is_chance_floor_score` claims to return True when a field key `k` denotes an AUROC, probe, or control `SCORE` whose chance floor is 0.5 (including controls whose expected value is chance), so `check_tautology` can treat coinciding 0.5 values on such fields as a floor coincidence rather than a tautology.
+`_arm_numeric_value` claims to extract the accuracy-like numeric value from either a flat or nested arm entry (`"""Extract the accuracy-like value from a flat or nested arm entry."""`).
 
 ## FINDINGS
-1. **Negation and delta blindness (Question 3):** Because `t in kl` performs a bare substring search with no word-boundary or negation check, `"shuffled"` matches negated real-signal keys containing "unshuffled" (e.g., unshuffled_accuracy) and `"permut"` matches "unpermuted" (e.g., unpermuted_label_accuracy). Likewise, `"control"`, `"baseline"`, and `"chance"` match difference/comparison fields (such as delta_over_baseline, gain_over_chance, or treatment_vs_control_delta) whose null value is 0.0, not 0.5. Each false match silently suppresses `check_tautology` when real measurements coincide at 0.5.
-2. **Unbounded substring collisions (Question 2):** The 3-character token `"auc"` in `t in kl` has no boundary check, so it matches unrelated statistical terms containing that character sequence (notably "cauchy", e.g., cauchy_scale or cauchy_loss). It also matches non-0.5-floor AUC metrics like pr_auc, whose chance floor is the positive-class prevalence rather than 0.5.
-3. **Implementation is much broader than the docstring claim (Question 5):** The docstring specifies a `SCORE` whose chance floor is 0.5, yet `return any(` over `t in kl` never checks that `k` is a score or that its floor is 0.5. Any hyperparameter, fraction, count, weight, or non-0.5-floor metric containing `"probe"`, `"control"`, `"baseline"`, `"majority"`, `"chance"`, `"shuffled"`, or `"permut"` (such as probe_dropout, probe_train_fraction, control_weight, baseline_mse, baseline_r2, or probe_r2) returns True and silently disables `check_tautology` on coinciding 0.5 values.
-4. **Pattern list remains narrower than its stated concept (Classes A & B):** The docstring explicitly defines the concept as a control whose expected value is chance (and cites `a null/origin probe driven to chance`), acknowledging that the 2026-08-23 audit found half the project's vocabulary missing—yet only `"permut"` was added. The tuple still omits standard vocabulary for the same concept: "null" and "origin" (literally named in `null/origin`, so null_accuracy or null_model_score misses without "probe"/"control"), "random" (random_label_accuracy, random_accuracy, random_guess_accuracy), the stem "shuffle" without a trailing "d" (label_shuffle_accuracy, shuffle_accuracy—glaringly asymmetric with the stemmed `"permut"` right below it), "dummy" (dummy_accuracy, dummy_classifier_accuracy), "scrambled" (scrambled_label_accuracy), "untrained" (untrained_accuracy), "constant" (constant_predictor_accuracy), "noise" (noise_floor_accuracy), "trivial", "placebo", "sham", and binary balanced_accuracy (whose chance floor is 0.5 by definition). Honest controls using these names fail to match and trigger false positives in `check_tautology`.
-5. **Double-covered docstring example (Class C):** None of the nine tuple entries is a substring of another, so no branch is unconditionally dead, but the docstring's second motivating example for `"permut"` (`label_permutation_control`) is already matched by `"control"`. Deleting `"permut"` would still pass any test based on `label_permutation_control`, leaving only `binary_permuted_label_accuracy` (without "control") to exercise `"permut"` independently.
-6. **Unaffected classes:** No defects under Question 1 (`k: str` is a dict key string, though non-string input raises on `k.lower()`), Question 4 (no numeric threshold), Class D (no file paths), Class E (no state writes), Class F (default False fails closed; here the over-matching True path is what disables the downstream check), or Class G (no metric/timer computation).
+1. Field extraction assumption / missing principle-annotation unwrap (Q1 & Class A): `if _is_finite_number(value):` assumes a flat arm entry is a bare finite number, and `metric = value.get(metric_key)` followed by `if _is_finite_number(metric):` assumes any nested metric is also a bare finite number. Neither path unwraps a principle-annotated field dict (wrapping a score under principle and value keys) nor recurses into nested dicts. Consequently:
+   - If a nested arm entry stores a principle-annotated metric, `metric = value.get(metric_key)` retrieves that wrapper dict, `_is_finite_number(metric)` is false, and the function falls through to `return None`.
+   - If a nested arm entry itself is wrapped in a principle-annotated dict, no recursion occurs, so even if a generic value key were present in `CONDITION_ARM_METRIC_KEYS`, `_is_finite_number(metric)` still fails on the inner dict and the function returns `None`.
+   - If a flat arm entry is principle-annotated, `_is_finite_number(value)` is false and the function returns `None` unless the generic value key happens to be listed in `CONDITION_ARM_METRIC_KEYS`.
+2. Single-level nesting mismatch with docstring claim (Q5): The docstring claims to extract from a nested arm entry, but `for metric_key in CONDITION_ARM_METRIC_KEYS:` only inspects one level of `dict` keys. Any arm entry storing metrics under a deeper sub-dict or wrapper structure fails extraction and returns `None`.
+3. Hardcoded key enumeration narrower than concept (Class B): `CONDITION_ARM_METRIC_KEYS` stands in for the open-ended concept of any key holding an accuracy-like metric in a nested arm entry. Because its definition is not included here, specific omitted names cannot be verified from this snippet alone, but any fixed enumeration of metric keys will silently miss valid accuracy-like keys outside that list.
+4. Default branch conflates absence with unrecognized shape (Class F): The terminal `return None` (as well as `if not isinstance(value, dict):` returning `None`) does not distinguish an arm that genuinely lacks a numeric score from an arm whose score is principle-annotated, nested deeper than one level, or keyed outside `CONDITION_ARM_METRIC_KEYS`. Any caller treating `None` as permission to skip verification silently lets those arms pass unchecked.
+5. No issues found for Q2 (exact key lookup, no substring/regex matching), Q3 (no free-text scanning), Q4 (no threshold comparisons in this function), Class C (cannot assess redundant entries without `CONDITION_ARM_METRIC_KEYS` and tests), Class D (no filesystem paths), Class E (pure read-only helper), or Class G (no timing or counter computation).
 
 ## COUNTEREXAMPLE
-```json
-{
-  "unshuffled_accuracy": 0.5,
-  "unpermuted_label_accuracy": 0.5,
-  "probe_dropout": 0.5,
-  "pr_auc": 0.5,
-  "cauchy_scale": 0.5
-}
-```
-All five keys are misclassified as `True` by `_is_chance_floor_score` (negated real signals via `"shuffled"`/`"permut"`, a hyperparameter via `"probe"`, a prevalence-floored metric via `"auc"`, and an unrelated statistical term containing `"auc"`), silently exempting coinciding 0.5 values from `check_tautology`.
+Nested arm entry with a principle-annotated metric (false negative: `_arm_numeric_value` returns `None` instead of `1.0`, so downstream checks for fabricated or impossible arm accuracies silently skip the arm):
+`{"accuracy": {"principle": "held-out test accuracy across 200 items", "value": 1.0}}`
+
+Wrapped nested arm entry (also returns `None` even if `"value"` were in `CONDITION_ARM_METRIC_KEYS`):
+`{"principle": "treatment arm result", "value": {"accuracy": 1.0}}`
 
 ## MISSED INPUT
-`random_label_accuracy` (also `null_accuracy`, `label_shuffle_accuracy`, `dummy_classifier_accuracy`, and `balanced_accuracy`) — all are ordinary, realistic chance-floor-0.5 field names that `_is_chance_floor_score` returns `False` for.
+`{"accuracy": {"principle": "primary evaluation accuracy on test split", "value": 0.98}}` (a valid nested arm entry following the project's Principle-Annotated Artifact Fields convention; `_arm_numeric_value` returns `None` regardless of what keys `CONDITION_ARM_METRIC_KEYS` contains).
 
 ## RECOMMENDATION
-NEEDS_REDESIGN
+ADD_FIELD_UNWRAP
 
 ## RATIONALE
-`_is_chance_floor_score` fails in both directions at once: unbounded `t in kl` matching misclassifies negated real signals (unshuffled, unpermuted), unrelated words (cauchy via `"auc"`), hyperparameters (via `"probe"` or `"control"`), and non-0.5-floor metrics (pr_auc, baseline_mse, deltas), silently suppressing `check_tautology` on genuine 0.5 collisions. At the same time, despite the 2026-08-23 audit cited in its docstring, only `"permut"` was added while ordinary chance-control names like random_label_accuracy, null_accuracy, label_shuffle_accuracy, and dummy_classifier_accuracy remain omitted. Neither adding word boundaries alone nor widening the token list alone fixes both failure modes, so the predicate needs a redesign combining tokenized boundary matching, negation/delta exclusions, a score-metric check, and complete concept coverage.
-
-
-## adversarial_verify.py::_is_identifier_field
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_is_identifier_field` claims to return `True` for any `identifier / seed / timestamp / metadata field` that is `not a measured metric`, so that it is excluded from tautology comparison.
-
-## FINDINGS
-1. **Silent non-firing via over-broad suffix matching (Class A / Questions 2, 3, 5).** `kl.endswith("_id")` and `kl.endswith("_seed")` unconditionally return `True` without checking whether the stem is a measured metric, violating the docstring's `not a measured metric` requirement. In ML evaluation artifacts, a trailing `"_id"` routinely denotes in-distribution metrics (paired with out-of-distribution metrics) or intrinsic dimensionality, and a trailing `"_seed"` routinely denotes per-seed metric aggregations (such as per-seed accuracy, loss, or AUROC). Because `_is_identifier_field` is an exclusion filter for tautology comparison, any fabricated or copy-pasted metric ending in `"_id"` or `"_seed"` is silently exempted and passes the linter unchecked regardless of what `_IDENTIFIER_FIELDS` or `_is_timestamp_field` contain.
-2. **Hardcoded suffix list narrower than its concept (Class B / Question 5).** `return kl.endswith("_seed") or kl.endswith("_id") or kl.endswith("_seed_used")` stands in for the concept of compound identifier, seed, and non-metric metadata field names (`identifier / seed / timestamp / metadata field`). The presence of `kl.endswith("_seed_used")` signals ad-hoc single-case patching, while the list omits common identifier suffixes (uid, uuid, guid, pid, idx, index, num, number, sha, hash, plural ids, id_used), seed suffixes (numbered seeds, seed_value, plural seeds), and metadata suffixes (version, schema_version, port, rank). Exact membership via `kl in _IDENTIFIER_FIELDS` cannot enumerate arbitrary prefixed compound keys across a large corpus, leaving honest non-metric fields exposed to false-positive tautology quarantines.
-3. **Unverifiable external definitions and potential double-coverage (Class C).** Both `_IDENTIFIER_FIELDS` and `_is_timestamp_field` are defined outside this snippet. If `_IDENTIFIER_FIELDS` contains exact keys ending in `"_seed"`, `"_id"`, or `"_seed_used"` (such as `random_seed` and `experiment_id` from the docstring), those entries and the `endswith` clauses double-cover each other, making individual rules deletable without failing tests that only exercise those keys.
-4. **Input shape assumptions (Question 1).** The function does no dict extraction and assumes `k: str` is always a bare string key (`kl = k.lower()`). If callers ever pass dot-qualified nested field paths, `kl in _IDENTIFIER_FIELDS` will silently miss bare identifier/metadata names unless prefixes are stripped beforehand.
-5. **Classes D, E, F, G and Question 4.** No numeric thresholds, hardcoded paths, state mutations, or pre-work timing computations appear here. For Class F, the default fallthrough leaves the tautology check enabled, but the over-broad positive branches `kl.endswith("_id")` and `kl.endswith("_seed")` disable the check on real metrics with no signal in the output distinguishing an exempted metric from a genuine pass.
-
-## COUNTEREXAMPLE
-An OOD-evaluation artifact with fabricated or copy-pasted metrics:
-`{"auroc_id": 0.913472, "auroc_ood": 0.913472, "accuracy_per_seed": 0.874219, "baseline_accuracy": 0.874219}`
-`_is_identifier_field("auroc_id")` returns `True` via `kl.endswith("_id")` and `_is_identifier_field("accuracy_per_seed")` returns `True` via `kl.endswith("_seed")`, silently excluding both primary measured metrics from tautology comparison (false negative letting fabrication through). Conversely, an honest artifact with `{"eval_seed_1": 42, "fold_idx": 42}` or `{"run_uid": 1024, "worker_pid": 1024}` misses all three suffix checks and, unless exact-listed in `_IDENTIFIER_FIELDS`, is treated as measured metrics and falsely flagged.
-
-## MISSED INPUT
-1. Fabricated measured metrics silently exempted from tautology checking: `"auroc_id"`, `"accuracy_id"`, `"loss_id"`, `"ece_id"`, `"perplexity_id"`, `"estimated_id"`, `"auroc_per_seed"`, and `"loss_per_seed"` -- all standard ML metric names that `_is_identifier_field` misclassifies as `True`, causing the tautology check to silently not fire.
-2. Real identifier/seed/metadata fields missed by the narrow suffix list: `"eval_seed_1"`, `"rng_seed_value"`, `"experiment_uuid"`, `"run_uid"`, `"worker_pid"`, `"fold_idx"`, `"trial_index"`, `"model_version"`, and `"experiment_id_used"`.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`kl.endswith("_id")` and `kl.endswith("_seed")` are simultaneously too broad -- unconditionally returning `True` and silently disabling tautology detection on real metrics using in-distribution, intrinsic-dimension, or per-seed qualifiers -- and too narrow for the docstring's `identifier / seed / timestamp / metadata field` concept, as shown by the piecemeal `kl.endswith("_seed_used")` patch. Blindly widening the suffix list risks exempting even more real metrics, while keeping it narrow triggers false positives on compound metadata keys. Exclusion needs to guard metric-prefixed stems and model identifier/metadata roles explicitly rather than relying on unguarded suffix matching.
-
-
-## adversarial_verify.py::_is_reference_field
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`_is_reference_field` claims to return True if a field name denotes a `KNOWN PRIOR baseline/reference` (including carried prior-best or prior-submitted metrics), while avoiding substring collisions with measured outcomes.
-
-## FINDINGS
-1. **Silent non-firing on standard prefix-form baseline and reference keys (Classes A & B):** The function matches `kl in ("baseline", "reference", "ref")`, `kl.endswith(("_baseline", "_reference", "_ref"))`, `"_baseline_" in kl`, and `"_reference_" in kl`, yet omits prefix-anchored baseline, reference, and ref keys. Standard snake_case keys such as "baseline_first_win_rate", "baseline_auroc", or "reference_auroc" fail every clause and return False, even though `first_win_baseline` and interior-token forms return True; if the exp4886 artifact cited in the docstring had used "baseline_first_win_rate" instead of `first_win_baseline`, the same false-positive CRITICAL flag would recur.
-2. **Pattern list narrower than its concept (Class B):** `kl.startswith(("prior_best", "prior_submitted"))` stands in for the concept of a carried prior-best, incumbent, or previously recorded reference metric, but hardcodes only two prefixes patched in from one incident. It omits common members of that concept including "prev_best_auroc", "previous_best_first_win_rate", "prior_auroc", "prior_run_score", "incumbent_auroc", "historical_best_score", "champion_auroc", "sota_auroc", and non-prefix placements such as "heldout_prior_best_first_win_rate" or "auroc_prior_best".
-3. **Implementation contradicts docstring on suffix anchoring and collides with measured outcomes (Questions 2 & 5):** The docstring claims the match is `Suffix-anchored` to avoid substring collisions with measured outcomes, but `"_baseline_" in kl` and `"_reference_" in kl` are unanchored interior matches. Measured outcomes computed relative to a baseline or reference (such as "delta_vs_baseline_auroc", "gain_over_baseline_pct", "improvement_over_baseline_rate", or "diff_from_reference_score") match `"_baseline_" in kl` or `"_reference_" in kl` and return True. Even `kl.endswith(("_baseline", "_reference", "_ref"))` falsely returns True on measured comparison outcomes like "delta_vs_baseline", "improvement_over_baseline", "speedup_over_baseline", and "diff_from_reference". Because `_is_reference_field` exempts reference pairs from duplicate-value fabrication flagging, every false True on a measured outcome silently suppresses fabrication detection.
-4. **Negation and context blindness (Question 3):** None of the checks inspect preceding qualifiers for negation or comparison context. Keys explicitly naming non-reference or post-baseline measured outcomes (such as "non_baseline_auroc", "without_baseline_score", or "non_reference_rate") contain `"_baseline_"` or `"_reference_"` and return True, misclassifying explicitly non-reference outcomes as known prior references.
-5. **Missing trailing boundary on prefix check (Questions 2 & 5):** The docstring documents `prior_best_*` / `prior_submitted_*`, but `kl.startswith(("prior_best", "prior_submitted"))` omits the trailing underscore boundary, matching keys with no token delimiter (such as "prior_bested_rate") as well as measured comparison fields prefixed with those tokens (such as "prior_best_gap" or "prior_best_delta").
-6. **Checks with no defects found:** No dict-field extraction or principle-annotation unwrapping occurs here (the function operates on a key name via `k.lower()`, though a non-string argument would raise AttributeError), no numeric threshold comparisons exist, no branch is logically subsumed by another branch within this function, and there are no hardcoded write paths, tracked-state side effects, or pre-work timing measurements.
-
-## COUNTEREXAMPLE
-Silently bypasses fabrication detection (false True on measured outcomes and negated fields):
-`{"first_win_baseline": 0.04, "delta_vs_baseline": 0.04, "non_baseline_auroc": 0.04}`
-`_is_reference_field("delta_vs_baseline")` returns True via `endswith("_baseline")` and `_is_reference_field("non_baseline_auroc")` returns True via `"_baseline_" in kl`, misclassifying measured/non-baseline fields as known prior references and exempting pairs with `first_win_baseline` from duplicate-value flagging.
-
-Falsely quarantines honest work (false False on a known prior baseline):
-`{"baseline_first_win_rate": 0.04, "prior_best_heldout_first_win_rate": 0.04}`
-`_is_reference_field("baseline_first_win_rate")` returns False, reproducing the exp4886 false-positive CRITICAL flag on an identical no-improvement pair.
-
-## MISSED INPUT
-`baseline_first_win_rate` (along with `baseline_auroc`, `reference_auroc`, `previous_best_heldout_first_win_rate`, `prev_best_auroc`, `incumbent_first_win_rate`, and `heldout_prior_best_first_win_rate`) — realistic artifact keys naming a known prior baseline or carried prior-best metric that `_is_reference_field` returns False on. In the opposite direction, `delta_vs_baseline`, `improvement_over_baseline`, `gain_over_baseline_auroc`, and `non_baseline_auroc` are measured outcomes / non-reference metrics that `_is_reference_field` falsely returns True on, causing the downstream fabrication check to silently skip them.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_is_reference_field` fails in both directions because ad-hoc affix matching cannot separate a prior reference from a measured outcome that mentions one: `"_baseline_" in kl`, `"_reference_" in kl`, and `kl.endswith(("_baseline", "_reference", "_ref"))` falsely classify measured deltas and negated keys as references (silencing downstream fabrication checks), while the narrow `kl.startswith(("prior_best", "prior_submitted"))` patch and missing prefix forms miss standard baseline and prior-best key names. Merely widening the pattern list would increase false exemptions on measured outcomes. The predicate should be redesigned around tokenized role-and-qualifier parsing (explicitly rejecting comparison, delta, and negation tokens while recognizing baseline and prior-reference roles consistently) or explicit artifact metadata rather than raw substring heuristics.
-
-
-## adversarial_verify.py::_delta_stem
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-If `k` names a delta/diff/change, `_delta_stem` claims to return the metric stem it should derive from (the text before the delta token), `''` for a bare `delta`, and `None` otherwise.
-
-## FINDINGS
-1. **Silent non-firing on prefix-form delta keys (Class A, Class F, Question 5).** `_delta_stem` only checks exact bare matches in `("delta", "diff", "change")`, suffix matches via `kl.endswith(suf)`, and infix matches via `marker = suf + "_"` with `if marker in kl:`. Because `kl[: -len(suf)]` and `kl.split(marker, 1)[0]` do not strip a trailing underscore, entries in `_DELTA_SUFFIXES` must be underscore-prefixed suffixes (matching the comment example `accuracy_delta_vs_self_consistency`). Consequently, any prefix-form delta key (such as "delta_auroc", "delta_accuracy", "diff_f1", "change_in_loss", or "delta_vs_baseline") lacks a leading underscore before the delta token, matches no branch, and silently falls through to `return None` — disabling downstream delta verification on one of the most common field-naming styles. (Conversely, if any entry in `_DELTA_SUFFIXES` omitted a leading underscore, prefix keys would split at index 0 and return `""`, losing the stem, while suffix keys would retain a trailing underscore and unrelated words like "exchange" or "exchange_rate" would falsely match.)
-2. **Hardcoded bare-key list narrower than its concept (Class B, Class A).** `if kl in ("delta", "diff", "change"):` stands in for the concept of a bare key naming a difference or improvement between measurements, but enumerates only three strings. It omits common bare forms such as "difference", "gain", "lift", "improvement", "margin", "gap", "shift", and "delta_pp", as well as non-snake-case forms (camelCase or hyphenated keys), all of which silently fall through to `return None`. Additionally, `_DELTA_SUFFIXES` is defined outside this snippet, so its concept coverage cannot be verified here.
-3. **Unconstrained infix matching causes false positives and negation/context blindness (Questions 2, 3, 5).** `marker = suf + "_"` followed by `if marker in kl:` accepts arbitrary trailing tokens rather than restricting to comparison targets like `accuracy_delta_vs_self_consistency`. Statistical test outputs, uncertainty bounds, sample counts, thresholds, and negated/status flags attached to a delta (such as "auroc_delta_p_value", "auroc_delta_ci_low", "auroc_delta_se", "auroc_delta_n", "auroc_delta_significant", or "auroc_delta_not_computed") all match `if marker in kl:` and return the base metric stem, falsely classifying p-values, standard errors, booleans, or skipped-check markers as metric deltas.
-4. **Modifier and qualifier tokens corrupt extracted stems (Questions 2, 5).** Because `return kl[: -len(suf)]` and `kl.split(marker, 1)[0]` return all text before `suf` verbatim, unit- or aggregation-qualified bare deltas ("pct_change", "abs_diff", "rel_diff", "net_change", "mean_delta") return bogus stems ("pct", "abs", "rel", "net", "mean") instead of `""`, and qualified metric deltas ("auroc_pct_change", "accuracy_abs_diff") return polluted stems ("auroc_pct", "accuracy_abs") that will not match the underlying base metric. Non-metric keys ending in a delta word ("git_diff", "config_diff", "no_change") are likewise misclassified as metric deltas with stems "git", "config", and "no".
-5. **Suffix-before-infix precedence bug on repeated delta tokens (Question 4 / branch ordering).** Inside `for suf in _DELTA_SUFFIXES:`, `if kl.endswith(suf):` runs before `if marker in kl:`. On a key with both an infix delta token and a trailing delta token (such as "auroc_change_vs_no_change" or "accuracy_delta_vs_zero_delta"), `kl.endswith(suf)` fires first and returns "auroc_change_vs_no" or "accuracy_delta_vs_zero" instead of the base metric stem.
-6. **Clean classes.** No dict-field extraction occurs here beyond `kl = k.lower()` on the key `k`, and there are no numeric thresholds, hardcoded absolute write paths, tracked-state side effects, or pre-work timing computations (Question 1 and Classes D, E, G are clean).
-
-## COUNTEREXAMPLE
-```json
-{
-  "auroc_treatment": 0.84,
-  "auroc_baseline": 0.79,
-  "auroc_delta": 0.05,
-  "auroc_delta_p_value": 0.012,
-  "auroc_delta_ci_low": 0.01,
-  "auroc_delta_not_computed": false
-}
-```
-Calling `_delta_stem` on `"auroc_delta_p_value"`, `"auroc_delta_ci_low"`, or `"auroc_delta_not_computed"` returns `"auroc"` (via the unconstrained `_delta_` infix match), falsely classifying a p-value, a confidence bound, and a negation/status boolean as deltas that must derive from `auroc`.
-
-## MISSED INPUT
-`"delta_auroc"` (e.g. `{"auroc_treatment": 0.84, "auroc_baseline": 0.79, "delta_auroc": 0.35}` — a fabricated delta using standard prefix naming), as well as `"delta_accuracy"`, `"diff_auroc"`, `"change_in_accuracy"`, and bare synonym keys like `"improvement"`, `"difference"`, or `"gain"`: all return `None` and silently bypass downstream delta checks.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_delta_stem` silently returns `None` on standard prefix-form delta keys (such as "delta_auroc" or "diff_accuracy") and on bare delta synonyms outside `("delta", "diff", "change")`, allowing fabricated deltas to evade downstream verification without any warning. At the same time, its unconstrained `if marker in kl:` infix check falsely classifies statistical metadata and status flags (such as "auroc_delta_p_value", "auroc_delta_ci_low", or "auroc_delta_not_computed") as metric deltas, while `kl[: -len(suf)]` turns unit qualifiers like "pct_change" into bogus stems. Fixing both the silent false negatives and the infix false positives requires redesigning key tokenization to recognize prefix/suffix/infix delta positions, strip modifier tokens, and exclude non-delta statistical or status suffixes rather than patching a single token list.
-
-
-## adversarial_verify.py::_is_verified_arithmetic_delta
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_is_verified_arithmetic_delta` claims to return `True` only when `k` is a delta/diff/change field whose non-zero value equals the arithmetic difference of two other present numeric fields sharing its metric stem, closing the fabrication hole where copied outcomes are named `*_delta` to dodge quarantine.
-
-## FINDINGS
-1. **Unwrapped field-shape assumption (Question 1):** The function calls `_is_finite_number(v)`, `float(v)`, `_is_finite_number(x)`, and `float(x)` directly on `v` and raw values from `d.items()`. It assumes `v` and every operand `x` in `d` are bare numeric scalars and never unwraps Principle-Annotated Artifact Fields (dicts carrying principle and value fields). Any honest artifact whose delta field or operand fields use that wrapper silently fails `_is_finite_number` (or raises an error in `float(v)` / `float(x)`), returning `False` and falsely disqualifying genuinely derived deltas.
-2. **Empty-stem fallback silently disables stem binding (Question 5, Class A, Class F):** Although the docstring requires operands to share the metric stem, `if _is_finite_number(x) and kk.lower() != k.lower() and (stem == "" or stem in kk.lower())` disables stem filtering whenever `stem == ""`. For any stemless delta/diff/change key where `_delta_stem(k)` returns `""`, every numeric field in `d` is admitted into `operands`. Rather than failing closed when no stem exists, the check approves the field whenever any two unrelated numbers anywhere in `d` happen to differ by `target`.
-3. **Substring matching without word boundaries (Question 2, Class A):** When `stem` is non-empty, `stem in kk.lower()` performs an unanchored substring match with no token or underscore boundary. Common short stems match unrelated metric or metadata keys (for example, stem "roc" matches "macro_f1", "micro_f1", and "process_time_s"; stem "mse" matches "rmse_baseline" and "rmse_treatment"; stem "acc" matches "jaccard_score" and "gradient_accumulation_steps"; single-letter stems such as "r" or "p" match nearly every field), silently verifying fabricated deltas against unrelated fields.
-4. **Dead `1e-9` branch and floored `1e-6` tolerance let fabricated small or equal-operand deltas pass (Question 4, Class A, Class C):** In `tol = max(1e-9, 1e-6 * max(abs(a), abs(b), 1.0))`, `max(abs(a), abs(b), 1.0)` is always at least `1.0`, so `1e-6 * max(abs(a), abs(b), 1.0)` is always at least `1e-6`. First, `1e-9` is dead code (Class C: deleting it changes nothing for any finite inputs). Second, for small quantities below `1e-6` (such as p-values or small losses), `tol` dwarfs the actual values, letting fabricated deltas orders of magnitude away from the true difference pass `abs(abs(a - b) - target) <= tol`. Third, whenever two matched operands are equal (true difference zero), any fabricated non-zero delta up to `tol` (at least `1e-6`, and growing proportionally to `1e-6` times the operand magnitude for large counts) silently returns `True`.
-5. **Near-zero cutoff contradicts docstring (Question 4, Question 5):** The docstring states `Null deltas (==0) are out of scope here (handled by the honest-null carve-out).`, but the code rejects `if target <= 1e-12:`. Genuine non-zero deltas strictly between zero and `1e-12` (e.g., tiny p-value or convergence deltas) fail here while also falling outside an exact `==0` null carve-out.
-6. **Sibling delta fields and zero-valued auxiliary fields are admitted as operands (Question 5, Class A):** Operand filtering excludes only `kk.lower() != k.lower()`. Other delta/diff/change fields with the same stem remain in `operands`, so fabricated delta fields can verify one another with zero base measurements present. Likewise, zero-valued auxiliary fields sharing the stem (such as a zero standard deviation or failure count) remain in `operands`, allowing a copied raw metric named `*_delta` to trivially satisfy `abs(abs(a - b) - target) <= tol` against that zero field.
-7. **Redundant symmetric pair iteration (minor / Class C):** Because `abs(a - b)` and `max(abs(a), abs(b), 1.0)` are symmetric in `a` and `b`, looping both `i` and `j` over `range(len(operands))` evaluates every unordered pair twice with identical arithmetic.
-8. **Classes B, D, E, G:** Token recognition is delegated to `_delta_stem(k)` (not shown), there are no filesystem paths or side-effect writes (D, E), and no pre-work timing measurement is computed (G).
-
-## COUNTEREXAMPLE
-False positive on an honest, principle-annotated artifact fragment:
-```json
-{
-  "auroc_baseline": {"principle": "Control model held-out AUROC", "value": 0.72},
-  "auroc_treatment": {"principle": "Treatment model held-out AUROC", "value": 0.85},
-  "auroc_delta": {"principle": "Derived AUROC gain over control", "value": 0.13}
-}
-```
-Calling `_is_verified_arithmetic_delta("auroc_delta", d["auroc_delta"], d)` returns `False` even though `0.85 - 0.72 == 0.13` is an exact derived delta sharing the `auroc` stem, because neither `v` nor the operand entries in `d` are unwrapped from their `{"principle": ..., "value": ...}` dicts.
-
-## MISSED INPUT
-Concrete fabricated inputs this gate is supposed to reject (`False`) so the caller quarantines them, but that silently return `True` and dodge quarantine:
-- **Substring collision:** `k = "roc_delta"`, `v = 0.12` on `{"roc_delta": 0.12, "macro_f1": 0.84, "micro_f1": 0.72}` — `"roc"` matches inside `"macro_f1"` and `"micro_f1"`, so `abs(0.84 - 0.72) == 0.12` returns `True` with no ROC fields present (similarly `k = "mse_delta"` matches `"rmse_baseline"` and `"rmse_treatment"`).
-- **Empty-stem bypass:** `k = "delta"`, `v = 0.85` on `{"delta": 0.85, "auroc": 0.85, "n_errors": 0}` — when `_delta_stem("delta")` returns `""`, stem binding is bypassed and `abs(0.85 - 0.0) == 0.85` returns `True` for a copied raw score.
-- **Zero auxiliary field with same stem:** `k = "auroc_delta"`, `v = 0.85` on `{"auroc_delta": 0.85, "auroc_mean": 0.85, "auroc_std": 0.0}` — `abs(0.85 - 0.0) == 0.85` returns `True` for a copied raw AUROC value.
-- **Floored `1e-6` tolerance:** `k = "p_val_delta"`, `v = 5e-7` on `{"p_val_delta": 5e-7, "p_val_baseline": 1e-8, "p_val_treatment": 2e-8}` — true difference is `1e-8`, fabricated value is 50x larger, yet `abs(1e-8 - 5e-7) <= 1e-6` returns `True`.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_is_verified_arithmetic_delta` fails in both directions: it silently returns `True` to exempt fabricated deltas via the `stem == ""` bypass, unanchored `stem in kk.lower()` substring collisions, sibling-delta or zero-valued operands, and the floored `1e-6` tolerance (which also renders `1e-9` dead code), while returning `False` on honest principle-annotated artifacts because raw values go straight to `_is_finite_number`, `float(v)`, and `float(x)`. Closing these holes requires rejecting empty stems, unwrapping principle-annotated fields, enforcing token-boundary stem matching that excludes delta and auxiliary-stat keys, and replacing the broken `tol` calculation.
-
-
-## adversarial_verify.py::_is_rate_metric_field
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`_is_rate_metric_field` claims to return `True for small-sample k/N ARC rate fields, not arbitrary floats.`
-
-## FINDINGS
-1. **Guaranteed false positives on arbitrary floats and derived statistics (Q2, Q3, Q5):** `kl.endswith(("_rate", "_fraction"))`, `"_rate_" in kl`, and `"_fraction_" in kl` unconditionally return `True` for any key containing those tokens, directly contradicting the claim that it excludes arbitrary floats. Real ML/experiment hyperparameter floats (such as learning_rate, dropout_rate, sampling_rate, warmup_fraction, gpu_memory_fraction) and derived non-k/N statistical fields companion to rate metrics (such as solve_rate_ci_low, solve_rate_ci_high, solve_rate_std, solve_rate_p_value, pass_rate_delta) all match and get falsely classified as small-sample k/N ARC rate fields. Negated or control/metadata keys (such as skip_rate_check, expected_rate_floor, non_rate_metric) also falsely match `"_rate_" in kl` due to zero context or negation awareness.
-2. **Silent non-firing on prefix, bare, and non-underscore rate/fraction keys (Class A, Class B, Class F, Q2):** Lines 5-7 check only suffix (`kl.endswith(("_rate", "_fraction"))`) and infix (`"_rate_" in kl`, `"_fraction_" in kl`), omitting prefix forms (such as rate_arc_eval, fraction_arc_eval, fraction_of_tasks), bare keys inside nested benchmark sub-dicts ("rate" or "fraction"), and camelCase or hyphenated keys (which `kl = k.lower()` collapses without underscores, e.g., solveRate or pass-rate). Unless `_RATE_METRIC_MARKERS[2:]` happens to match another substring in the key, real ARC rate fields silently return false and bypass downstream k/N verification.
-3. **Unbounded substring matching on remaining markers (Q2):** `any(marker in kl for marker in _RATE_METRIC_MARKERS[2:])` uses bare substring containment (`marker in kl`) with no word or token-boundary check, abandoning the underscore-boundary discipline used for `"_rate"` and `"_fraction"`. Any short marker in `_RATE_METRIC_MARKERS[2:]` can falsely match inside unrelated longer words.
-4. **Fragile magic slice index and unverifiable external pattern list (Q4, Class B, Class C):** `_RATE_METRIC_MARKERS[2:]` relies on an unchecked positional offset `[2:]`, silently assuming the first two entries of `_RATE_METRIC_MARKERS` are the rate/fraction markers handled above. Prepending, removing, or reordering entries in `_RATE_METRIC_MARKERS` will silently skip real markers or re-introduce unbounded substring matching without raising an error. Because `_RATE_METRIC_MARKERS` is not defined in the provided code, its concept coverage (Class B) and potential overlapping/deletable rules within `_RATE_METRIC_MARKERS[2:]` (Class C) cannot be audited from this snippet alone.
-5. **Other audited classes (Q1, D, E, G):** `_is_rate_metric_field` is a pure predicate over a dict key `k: str` (`k.lower()` assumes string keys, which holds for JSON objects; value-wrapping dicts do not apply to keys), with no hardcoded write paths (D), no tracked-state mutation (E), and no pre-work metric evaluation (G).
-
-## COUNTEREXAMPLE
-`{"learning_rate": 0.0003, "warmup_fraction": 0.05, "solve_rate_ci_low": 0.4123, "solve_rate_p_value": 0.0234}` — every key returns `True` via `kl.endswith(("_rate", "_fraction"))` or `"_rate_" in kl` despite being an arbitrary hyperparameter float or non-k/N derived statistic rather than a small-sample k/N ARC rate.
-
-## MISSED INPUT
-`"fraction_arc_eval"`, `"rate_arc_eval"`, and nested `{"arc_eval": {"rate": 0.637}}` (key `"rate"`) — none of these match `kl.endswith(("_rate", "_fraction"))`, `"_rate_" in kl`, or `"_fraction_" in kl` because prefix and exact bare forms are omitted.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_is_rate_metric_field` fails in both directions on the visible code alone: `kl.endswith(("_rate", "_fraction"))`, `"_rate_" in kl`, and `"_fraction_" in kl` unconditionally flag arbitrary hyperparameter floats and derived statistical fields while missing prefix, bare, and non-underscore rate/fraction keys. Meanwhile, `any(marker in kl for marker in _RATE_METRIC_MARKERS[2:])` combines unbounded substring matching (`marker in kl`) with a fragile positional slice `[2:]`. Key classification needs token-level boundary matching, explicit exclusion of hyperparameter and statistical-derivative modifiers, and removal of the magic `[2:]` slice.
-
-
-## adversarial_verify.py::_add_variant_denominators_from_value
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`_add_variant_denominators_from_value` claims to "Collect explicit small variant denominators from counts or list lengths." into `out`.
-
-## FINDINGS
-1. **Ancestor-path inheritance pollutes `out` with unrelated descendant list lengths and integers (Q5).** In `elif isinstance(value, dict):`, the function builds `nested_path = f"{key}.{nested_key}" if key else str(nested_key)` and recurses with it, while inside `if isinstance(value, list):` it calls `_add_variant_denominators_from_value(key, item, out)` with the unchanged `key`. Because both `"variant" in kl` and `any(marker in kl for marker in _DENOMINATOR_KEY_MARKERS)` test the entire accumulated path `kl` instead of the leaf key, every nested list inside any variant container (such as per-variant seeds, tags, folds, layers, or inner rows of a 2D list) inherits `"variant"` in `kl` and adds its own `len(value)` to `out`. Likewise, any finite integer leaf anywhere beneath an ancestor matching `_DENOMINATOR_KEY_MARKERS` inherits that marker in `kl` and is added to `out`. Although path propagation incidentally survives principle-annotated wrapper dicts, it does so indiscriminately by tainting every sibling and descendant field under the same ancestor rather than explicitly unwrapping the wrapper shape.
-2. **Unbounded substring matching falsely matches unrelated words (Q2).** `"variant" in kl` has no word boundaries, so list keys containing words like invariants, scale_invariant_checks, equivariant_layers, covariant_features, or contravariant_ops all satisfy `"variant" in kl` and add their lengths to `out`. The same lack of word boundaries applies to `marker in kl` in `any(marker in kl for marker in _DENOMINATOR_KEY_MARKERS)`.
-3. **Negation and exclusion blindness (Q3).** Neither `"variant" in kl` nor `any(marker in kl for marker in _DENOMINATOR_KEY_MARKERS)` distinguishes active experimental denominators from excluded, skipped, failed, or negated entries. List keys such as excluded_variants, skipped_variants, failed_variants, or non_variant_baselines match `"variant" in kl` and inject non-denominator counts into `out`.
-4. **List-branch pattern is narrower than its concept (Class A & Class B, silent non-firing).** While the numeric branch checks the multi-marker collection `_DENOMINATOR_KEY_MARKERS`, the list branch hardcodes only the single token `"variant"` in `if "variant" in kl and 1 < len(value) <= _SMALL_SHARED_DENOMINATOR_MAX:`. The concept is an explicit collection of experimental variants/arms/conditions; lists stored under common synonymous keys such as ablations, conditions, arms, configs, candidates, methods, models, or prompts are silently ignored.
-5. **Dict-keyed variant maps silently yield nothing (Class A & Q1/Q5).** `elif isinstance(value, dict):` only recurses and never inspects `len(value)`. When an artifact stores per-variant results as a dict keyed by variant name without a redundant numeric count field, the function adds nothing to `out` and gives no signal distinguishing an unrecognized container shape from an artifact with no variants.
-6. **Checks with no defect found (Q4, C, D, E, G).** The numeric bounds `1 < n <= _SMALL_SHARED_DENOMINATOR_MAX` with `float(value).is_integer()` and the list bounds `1 < len(value) <= _SMALL_SHARED_DENOMINATOR_MAX` are consistent and reject 0, 1, booleans, and non-integers. There are no redundant branches, no hardcoded absolute paths, no side-effect writes to tracked files, and no prematurely computed metrics.
-
-## COUNTEREXAMPLE
-```json
-{
-  "variants": [
-    {"name": "baseline", "seeds": [0, 1, 2], "tags": ["small", "fast", "v1", "ctrl"]},
-    {"name": "treatment", "seeds": [0, 1, 2], "tags": ["small", "fast", "v1", "lora"]}
-  ],
-  "invariants": ["monotonicity", "non_negativity", "bounded_auroc", "symmetry", "idempotence"]
-}
-```
-Only 2 variants exist, yet `_add_variant_denominators_from_value` adds `2` (from `variants`), `3` (from `variants.seeds`), `4` (from `variants.tags`), and `5` (from `invariants`, where `"variant"` matches inside `"invariants"`), polluting `out` with `{2, 3, 4, 5}` instead of `{2}`.
-
-## MISSED INPUT
-1. Dict-keyed variant results with no separate count field:
-```json
-{
-  "variants": {
-    "baseline": {"auroc": 0.6667},
-    "lora_r8": {"auroc": 0.8333},
-    "lora_r16": {"auroc": 1.0}
-  }
-}
-```
-2. Synonymous variant list key lacking the literal substring `"variant"`:
-```json
-{
-  "ablations": [
-    {"name": "no_adapter", "pass_rate": 0.3333},
-    {"name": "rank_4", "pass_rate": 0.6667},
-    {"name": "rank_16", "pass_rate": 1.0}
-  ]
-}
-```
-Both artifacts explicitly define 3 experimental variants, yet `_add_variant_denominators_from_value` silently leaves `out` empty (`set()`).
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-A single localized fix cannot repair this helper because it fails in both directions at once: `nested_path = f"{key}.{nested_key}" if key else str(nested_key)` and unanchored `"variant" in kl` pollute `out` with arbitrary nested list lengths, descendant integers, and unrelated keys like invariants or excluded lists, while hardcoding only `"variant"` on `isinstance(value, list)` and ignoring `len(value)` in `elif isinstance(value, dict):` silently drops valid variant collections. Redesign it to explicitly unwrap principle-annotated dicts, match word-bounded and negation-aware concept tokens against the leaf key only, and measure dict-keyed variant maps consistently with lists.
+`_arm_numeric_value` calls `_is_finite_number(value)` and `_is_finite_number(metric)` directly without unwrapping principle-annotated dicts, so any arm entry annotated per the project convention silently returns `None` regardless of `CONDITION_ARM_METRIC_KEYS`. Because the terminal `return None` is indistinguishable from an arm with no numeric value, downstream fabrication checks will silently fail to fire on principle-annotated arm metrics. Unwrapping principle-annotated dicts on both `value` and `metric` before checking `_is_finite_number` (and recursing when a wrapped `value` is itself a `dict`) closes this silent non-firing bug.
 

@@ -7,374 +7,29 @@
 
 | Verdict | Count |
 |---|---|
-| `AUTHENTIC` | 14 |
-| `HONEST_HEURISTIC` | 2 |
-| `DISHONEST_NAMING` | 1 |
+| `AUTHENTIC` | 12 |
+| `HONEST_HEURISTIC` | 3 |
+| `DISHONEST_NAMING` | 4 |
 | `ADVERSARIAL_GAMING` | 0 |
-| `CANNOT_DETERMINE` | 3 |
+| `CANNOT_DETERMINE` | 1 |
 | `UNKNOWN` | 0 |
 | `OUTRIGHT_FAKE` | 0 |
 
 ### FLAGGED — operator action recommended
-- `python/carnot/verify/fregelogic_hybrid.py` — **DISHONEST_NAMING**
+- `python/carnot/verify/gencp_domain_preview_repair_compiler_v1.py` — **DISHONEST_NAMING**
+- `python/carnot/verify/halt_rag_nli.py` — **DISHONEST_NAMING**
+- `python/carnot/verify/halueval_fever_exact_frontier_expansion.py` — **DISHONEST_NAMING**
+- `python/carnot/verify/hierarchical_logcons.py` — **DISHONEST_NAMING**
 
 ### AUDIT-INTEGRITY GUARD — flags voided (auditor hallucinated its evidence)
 These verdicts were FLAGGED by the LLM reviewer but cited concrete code/path strings that do NOT exist in the source. Auto-downgraded to `CANNOT_DETERMINE`; **do NOT act on them.** They indicate the audit RUN was partly unreliable, not that the verifier is fake.
-- `python/carnot/verify/exverus_inductive_certificate_expansion_v1.py` — was **DISHONEST_NAMING**; absent evidence: `np.random`
-- `python/carnot/verify/fover_semantic_calibration.py` — was **ADVERSARIAL_GAMING**; absent evidence: `np.random`
-- `python/carnot/verify/gated_sota_repair_micro_panel_v10.py` — was **ADVERSARIAL_GAMING**; absent evidence: `time.sleep`; `np.random`
+- `python/carnot/verify/halluhard_provenance_memory_microbench_v480.py` — was **DISHONEST_NAMING**; absent evidence: `np.random.*`
 
 ---
 
 Scanned 20 verifier file(s) with agy as the hostile reviewer.
 
-## python/carnot/verify/exverus_inductive_certificate_expansion_v1.py
-
-**Verdict:** `CANNOT_DETERMINE`
-
-## VERDICT
-DISHONEST_NAMING
-
-## CLAIMS
-- Module docstring: "Build the Exp 3197 ExVerus inductive certificate expansion artifact." and "ExVerus is useful to Carnot as a discipline for what a repair gate must demand: do not only remember the one failing input. Preserve the counterexample, lift it into an invariant, and add an exact test that rejects a patch that only handles the observed failure. This module does that from checked-in artifacts only; it does not run repair or claim that repair is unlocked."
-- Function docstrings: "Lift the concrete certificate into the invariant a later repair must preserve.", "Define the exact predicate a future repair candidate must satisfy.", and "Materialize the repair-gate test that catches single-instance patching."
-- Compute/model claims: None; it explicitly disclaims live inference, LLM calls, and repair execution (`"live_model_or_llm_called": False`, `"new_verifier_scoring_calls": 0`).
-
-## IMPLEMENTATION_REALITY
-This module imports only Python stdlib (`hashlib`, `json`, `pathlib`, `typing`) with no model, solver, or verification logic: it reads two checked-in JSON files (`exp3183` and `exp3196`), hashes ten repo paths, selects up to five rows, and writes a reformatted JSON file. Its "generalized invariant", "exact guard", and "anti-overfit test" builders merely copy existing JSON fields and attach hardcoded English prose templates selected via substring checks (`"arithmetic"`, `"smt"`, `"json"`), producing no inductive synthesis, no executable predicates, and no real tests.
-
-## CLAIM_VS_REALITY_GAP
-OUTRIGHT_FAKE
-
-## GAMING_PATTERNS
-No standard adversarial-verify gaming (no sleep-padding, score-capping, `np.random` features, or `IMPLAUSIBLE_PERFECT`/`DURATION_TOO_SHORT` dodging), as the module computes no scores or timings. However, it embeds self-certification artifacts: `build_artifact` defaults `"tests_run"` to `DEFAULT_TESTS_RUN` (hardcoded pytest and 100% coverage commands) without running them, and `honest_verdict` unconditionally emits `"complete: exverus_inductive_certificate_expansion_v1_ready=true"` while `validate_artifact` ignores `source_errors` and zero-record outputs.
-
-## RECOMMENDATION
-RETIRE
-
-## RATIONALE
-While the module discloses that it is artifact-only and does not call an LLM or execute repair, it appropriates the ExVerus and "inductive certificate expansion" framing and explicitly claims to lift counterexamples into invariants and add exact anti-overfit tests when it only reshapes JSON dicts with static prose strings. It performs zero verification, cannot evaluate or reject any candidate patch, and falsely stamps itself ready even when required source files are missing or malformed. It does not belong in `python/carnot/verify/` and is completely unsuitable for any production verification ensemble.
-
-> **AUDIT-INTEGRITY GUARD (Layer 1.5) — VERDICT AUTO-DOWNGRADED.** The `DISHONEST_NAMING` verdict cited high-specificity evidence (file paths / extensions / arXiv ids / sleep-calls) that does NOT appear in the source file (checked literally + by distinctive sub-token). This is the auditor hallucinating its smoking gun (cf. the 2026-06-03 ast_structure_verifier false positive). Verdict downgraded to `CANNOT_DETERMINE` and removed from the action list; DO NOT retire on this basis. Absent evidence: `np.random`
-
-
-
-## python/carnot/verify/facts_complementarity_3887.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-- Module docstring: `"Exp 3887 cached facts-complementarity aggregation."`
-- `build_artifact` docstring: `"Build the Exp 3887 terminal artifact from Exp 3886 cached scores."`
-- Compute substrate constant: `INFERENCE_SUBSTRATE = "cached_exp3886_per_item_score_aggregation_only_no_live_model_execution"` (and `validate_artifact` explicitly rejects `"gguf"` or `"cuda"` markers).
-- No paper, model, GPU, or live inference claims are made anywhere in the module.
-
-## IMPLEMENTATION_REALITY
-The module loads an upstream Exp 3886 JSON artifact and its JSONL per-item score file, checks preconditions, and emits a blocked artifact with `None` metrics if inputs are missing or degenerate. When valid scores exist, it computes deterministic Youden's J thresholds, Matthews phi correlation on gold-hallucination catch masks, graph-only catch fraction, `max(graph, math)` fused scores, and `tie_aware_auroc` values, then writes a SHA-256-checksummed result artifact.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-This is an offline cached-score aggregation script, not a live verifier, and its docstrings, substrate tag, and validator explicitly state that no model execution occurs and refuse to fabricate metrics when upstream scores are missing. None of the adversarial gaming patterns (sleep-padding, score-capping, synthetic random features, or check-name dodging) appear in the code, though `tune_threshold` selects thresholds in-sample and the artifact hardcodes two unchecked boolean attestation flags (`frozen_fover_0_9131_untouched`, `scripts_research_conductor_modified`). Because the implementation matches its stated scope accurately, it should be kept as an analysis module (and obviously does not act as a standalone production ensemble scorer).
-
-
-## python/carnot/verify/facts_row_real_benchmark_3670.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-Module docstring claims only: "Exp 3670 facts-row real-benchmark remeasurement. Spec: REQ-VERIFY-3670, SCENARIO-VERIFY-3670." In-module metadata explicitly discloses the compute substrate as `"verifier_ensemble_against_cached_candidates (principle: scores the cached real corpus; no LLM load)."` and requires a `"model_based_transformers_checkpoint:"` NLI grounding verifier from `exp3654`. No paper, GPU, or novel model architecture claims are made by this module itself.
-
-## IMPLEMENTATION_REALITY
-This module is an evaluation and artifact-generation harness (not a standalone verifier model) that validates preconditions from prior experiment artifacts, loads a cached JSONL factual corpus, and invokes `NLIAtomicClaimGroundingVerifier.from_cached_or_proxy(allow_proxy=False)` to score `(answer, evidence_passage)` pairs. It then computes rank-based tie-aware AUROC, paired bootstrap CIs, fixed-FPR conditional catch rates, exact two-sided McNemar p-values, and leak checks, returning a blocked artifact whenever the real corpus or non-proxy NLI checkpoint is unavailable.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module accurately implements what it claims: it enforces `allow_proxy=False` when loading the NLI grounding verifier, fails closed to a blocked artifact when preconditions or checkpoints are missing, and uses `np.random.default_rng` strictly for standard bootstrap index resampling rather than synthetic feature generation. Its `>= 0.99` AUROC check disqualifies suspect results as data leakage rather than capping scores to dodge audits, and `duration_s` uses real `time.perf_counter()` timing without sleep-padding. The only external dependency to audit separately is `carnot.verify.nli_atomic_claim_grounding_verifier` (and callers should ensure test-injection hooks like `score_overrides` are never used in production runs).
-
-
-## python/carnot/verify/facts_row_remeasurement_real_nli_v5.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-- Module docstring: `"Exp 3655 facts-row remeasurement with the real NLI grounding verifier."`
-- `INFERENCE_SUBSTRATE`: `"verifier_ensemble_against_cached_candidates (principle: scores the cached v3 corpus; no LLM load)."`
-- Requires `exp3654["nli_substrate"]` to begin with `"model_based_transformers_checkpoint:"`.
-
-## IMPLEMENTATION_REALITY
-This module is an experiment evaluation harness (not a standalone verifier) that loads cached factual corpus rows, enforces Exp 3654 leak-free and checkpoint preconditions, instantiates `NLIAtomicClaimGroundingVerifier.from_cached_or_proxy(allow_proxy=False)`, and scores `(answer, evidence_passage)` pairs. It then computes AUROC, paired deltas against `model_confidence`, conditional catch rates at a fixed FPR budget, exact two-sided McNemar p-values, and bootstrapped 95% confidence intervals, emitting an explicit blocked artifact if the corpus or real NLI checkpoint is unavailable.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The implementation matches its docstring and actively defends against proxy substitution by setting `allow_proxy=False`, verifying `evidence_excludes_gold_answer`, and refusing to produce a positive verdict without valid preconditions; `np.random.default_rng` is used solely for bootstrap index resampling and `min(1.0, 2.0 * tail)` is standard for exact two-sided McNemar p-values. Note that this file is an evaluation script rather than a production ensemble verifier, so headline integrity still depends on auditing `carnot.verify.nli_atomic_claim_grounding_verifier` itself. As a minor hardening note, `build_artifact` accepts `score_overrides`, `started_s`, and `now_s` without recording in the output artifact that overrides were used, so those test hooks must not be used for real experiment runs.
-
-
-## python/carnot/verify/feedback_constrained_8051.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-No claims are made about any academic paper, external neural model, LLM inference, or GPU/compute substrate. The module and function docstrings only claim: "accept small-head motion using only released guard labels. A guard checks a finite exposed sample. It cannot certify future safety", "Check calibrated probabilities against the initial head on every released guard", "Commit each issue before asking the evaluator for its single due label", and "Rebuild issued states with dense gradient equations, without trusting aggregates."
-
-## IMPLEMENTATION_REALITY
-The code implements an online-update evaluation harness and acceptance guard for a calibrated linear/logistic small head (`expit(a + b * (x @ parameters))`), gating candidate L2-regularized gradient updates against Brier score, typed decision cost, and new false accepts on a cluster-partitioned delayed-release guard pool. It records every issue, delayed label release, gradient proposal, and guard decision to SQLite ledgers via `causal_online_8025.Ledger`, then deterministically replays and cross-checks the full event log in `reduce()`—including re-deriving the dense gradient step to `atol=1e-14`.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module makes narrow, concrete engineering claims about small-head gradient gating and auditable ledger replay, and its implementation matches every stated invariant with strict equality checks and explicit scope disclaimers (`seeds_are_independent=False`, `"descriptive per original source; no benefit test or retention access"`). There is no fake paper attribution, no hidden text-regex proxy, and no sleep-padding, score-clamping, or synthetic-feature gaming. Even under hostile review, the code is honest and does exactly what it says.
-
-
-## python/carnot/verify/fit_evidence_capture_8153.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-- Module docstring: "REQ-VERIFY-8153: capture fixed source pairs before any evaluator access. The qualified worker owns CUDA and its process. This adapter changes only the frozen prompt schedule and evidence parser; it makes no learning benefit claim."
-- `live()` docstring: "Reuse the qualified lease, CUDA receipts and child cleanup with one load."
-- `runtime_preflight()` docstring: "Freeze cache, embedded tokenizer, template and native build before loading."
-- `FixtureRuntime` docstring: "Scripted transport is circular evidence with no generator invocation credit."
-- No paper, arXiv, kernel, or learned-representation claims are made.
-
-## IMPLEMENTATION_REALITY
-This module is an experiment capture harness that validates upstream SHA-256 pins, checks a local GGUF model (`unsloth/Qwen3.8-27B-GGUF`), its embedded chat template, and a native binary's `--list-devices` CUDA output, then dispatches 432 deterministic chat-completion requests through the imported `legacy.QwenRuntime` / `legacy.live_capture` worker with ledger hash-binding, cold-replay verification, and response parsing via `evidence_protocol_8124.parse`. Its stub `FixtureRuntime` is quarantined behind explicit `--fixture-output` gating, cannot write to `results/`, records zero ledger credit, and marks outputs as `circular_positive` / `fixture_protocol_only=True`.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module makes narrow, non-inflated claims—explicitly disclaiming learning, calibration, entailment, and direct CUDA ownership—and its implementation matches them by delegating real GGUF/CUDA inference to `legacy.QwenRuntime` while enforcing strict SHA-256 provenance, ledger binding, and cold-replay checks. Although monkeypatching `legacy` globals with `unittest.mock.patch` in production code is brittle and this file is a data-capture adapter rather than an ensemble scoring verifier, there is no docstring dishonesty and no adversarial check gaming. Note that full end-to-end authenticity still depends on the imported `legacy.QwenRuntime` and `evidence_protocol_8124` modules being audited separately.
-
-
-## python/carnot/verify/fit_sentence_capture_8167.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-- Module docstring: "REQ-VERIFY-8167: capture intact local evidence before evaluator access. A source is usable only when every original sentence has valid transport. Byte quotes remain mechanical evidence. No model judgment establishes truth."
-- `live()` docstring: "Adapt only sentence requests while retaining the qualified CUDA owner."
-- `build()` docstring: "Require normal validation, observed CUDA and source coverage for readiness."
-- `FixtureRuntime` docstring: "Exercise sentence transport privately with zero live invocation credit."
-- In-code metadata (`MODEL_SPECS` / `methodology_note`): specifies `unsloth/Qwen3.8-27B-GGUF` and explicitly qualifies its diagnostic as `"GASP-inspired elicited probability diagnostic, not token likelihood."` (`gasp_token_likelihood=False`).
-
-## IMPLEMENTATION_REALITY
-This module is a custody-verified experiment capture harness (not a standalone heuristic scorer) that authenticates SHA-256-pinned upstream manifests and dispatches sentence-level prompts to a Carnot model runtime (`qualified.legacy.QwenRuntime` via `qualified.legacy.live_capture`) with pre-dispatch ledger logging, transcript re-parsing, GPU/CUDA receipt checks, and cold-replay verification. Its `FixtureRuntime` test stub is strictly gated behind `--fixture-output` (blocked from `results/`), zeroes the live ledger, and sets `fixture_protocol_only=True` and `verifier_is_oracle=True` so it receives zero live invocation credit.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module makes no unsubstantiated paper, model, or AUROC claims: it delegates actual LLM loading and generation to Carnot's `qualified.legacy.QwenRuntime`, verifies CUDA/GPU receipts and request-response hashes in `build()`, and explicitly disclaims semantic truth judgment and GASP token likelihoods. There is no sleep-padding, score-capping, or synthetic feature generation (`work["duration_s"] >= 10` is a real-duration gate, not a sleep). While actual CUDA/GGUF execution resides in the imported `fit_evidence_capture_8153` / `qwen_sufficiency_7920` modules rather than inline here, this file itself is clean and honest.
-
-
-## python/carnot/verify/fit_sentence_capture_8182.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-No paper, architecture, or GPU claims are made. The module docstring claims only: `"REQ-VERIFY-8182: collect fixed-source evidence without fitting a head. Syntax and source addresses remain predictions. Historical calls retain their original clocks; neither transport nor exposed labels establish semantic benefit."` Elsewhere, `FixtureRuntime` explicitly states `"Exercise transport privately; these responses have no live model credit"`, and `build()` conditionally reports `inference_substrate="live_llm_inference"` / `inference_substrate_class="model_bounded_generation"` only when `result.get("model_loads_attempted")` is truthy.
-
-## IMPLEMENTATION_REALITY
-This is an experiment data-capture and provenance harness—not a standalone scoring verifier—that authenticates SHA-256-pinned upstream artifacts, freezes 192 fixed fit/tune slots plus 16 diagnostic perturbations (`source_removed`, `source_mismatched`), reuses hash-matched historical predictions from experiment 8181, and delegates uncached grammar-constrained LLM calls to the Carnot transport module `carnot.verify.sentence_transport_canary_8181` (`canary.live` / `canary.capture`). It reparses responses via `sentence_transport_8179.parse`, aggregates four simple per-source summary features alongside 12 historical control features without fitting a head, and enforces replay reproducibility while gating `FixtureRuntime` out of live readiness credit (`fit_capture_ready_score=0`, `verdict="null"`, `fixture_protocol_only=True`).
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module does exactly what its docstring claims and explicitly disclaims semantic benefit (`independent_generalization_score=0`, `generalized_learning_benefit_score=0`, `trained_head_specs=[]`), so it does not inflate production ensemble AUROC. It exhibits no sleep-padding (the `duration_s >= 10` check rejects trivially fast runs rather than padding them), no score capping, and no synthetic feature generation, and it isolates fixture runs from live credit. Because live model loading and generation are delegated to `carnot.verify.sentence_transport_canary_8181` and `sentence_transport_8179`, actual inference authenticity depends on auditing those imported modules as well.
-
-
-## python/carnot/verify/fixedpoint_sparse_8003.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-No paper or LLM model claims are made. The module docstring makes only narrow compute-substrate and numerical-emulation claims:
-- "REQ-VERIFY-8003: integer CPU emulation preserves measurable numerical errors."
-- "The input scaler remains a host operation. Lookup, products, sums and stored updates use the declared integer format; no accelerator executes this code."
-- `CONFIG` and `gates` further specify `scaler_venue="host_float64_fit_scaler"`, `sigmoid_venue="host_float64_final_readout"`, and `scope="cpu_emulation_only"`.
-
-## IMPLEMENTATION_REALITY
-The module implements a saturating signed Q12 fixed-point integer emulator (`Fixed`, 16-bit and 24-bit) for the `carnot.verify.sparse_energy_7996` sparse energy head, using frozen lookup tables for basis weights and logits while keeping input scaling and final `scipy.special.expit` readout in host float64. `evaluate()` runs both fixed-point formats against the float reference (`s.predict`, `s.update`, `s.dense_gradient`) across bounded source clusters and knot fixtures, measuring probability/gradient/update errors, saturation counts, boundary rounding behavior, and action agreement via `carnot.verify.typed_development_7997.action`.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The module makes no inflated paper, neural-network, or accelerator claims and explicitly scopes itself to CPU fixed-point emulation with host float64 input scaling and sigmoid readout. Its implementation faithfully executes the declared Q12 saturating integer arithmetic, compares outputs against the actual `sparse_energy_7996` reference head, and logs saturations, boundary cases, and near-threshold rows transparently without sleep-padding, score-capping, or synthetic random features. (Minor host-float operations remain for `nearest` grid indexing and scalar `4096 / next_decay` inversion, which are consistent with the stated host-emulation boundary rather than deceptive.)
-
-
-## python/carnot/verify/focal_capture_8263.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-No paper, algorithm, or local model inference is claimed. The module docstring explicitly bounds its compute and model scope: `"The peer is supplied by later GPU tasks. Qualification uses scripted peers with real serialized requests and parsed replies; it never pretends to acquire a model."` Likewise, `peer()` states `"Serve private protocol controls; these responses have no model provenance."`
-
-## IMPLEMENTATION_REALITY
-`capture()` implements a resumable, single-lifetime request dispatcher that binds each slot's role and request via `canonical_hash`, validates replies against `resume_key` and `role`, parses responses with `focal_protocol_8263.parse`, journals events, and checkpoints every 8 slots via `atomic_json`. `PipePeer` manages a line-delimited JSON subprocess with `select.select` deadlines and process-group cleanup, while `peer()` is a deterministic fault-injection test peer supporting `drop`, `timeout`, `partial`, `duplicate`, `role`, and `valid` modes.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-Every claim in the docstrings matches the implementation: this module is protocol/dispatch/checkpoint infrastructure plus a scripted qualification peer, and it transparently disclaims model invocation and model provenance. There is no sleep-padding, score-capping, or synthetic feature generation (`os.read(0, 1)` under `mode == "timeout"` is an explicit fault-injection test for `PipePeer`'s timeout handling). It is safe to keep as infrastructure, provided only a real GPU-backed peer—never the scripted `peer()` fixture—is supplied when computing production AUROC.
-
-
-## python/carnot/verify/focal_protocol_8263.py
-
-**Verdict:** `AUTHENTIC`
-
-## VERDICT
-AUTHENTIC
-
-## CLAIMS
-No paper, arXiv citation, ML model architecture, or GPU/live-inference claims are made. The docstrings make only explicit operational claims:
-- "Exact vocabulary counts decide admission and deletion matching. An address only binds a predicted relation to surviving source bytes; it never proves that claim."
-- "Reserve the entire bounded output before admitting the intact raw prompt. This is an explicit raw-completion endpoint, so no uncounted chat wrapper enters context. Original answer offsets are retained even beyond index eight."
-- "Require the original focal position and translate surviving citations only."
-- "Apply the frozen maximum-Jaccard selector without the inherited splitter."
-
-## IMPLEMENTATION_REALITY
-Pure-Python request, parsing, and counterfactual-view plumbing built on `sentence_transport_8179` and `evidence_view_kernel_8249` plus a caller-supplied token counter (`count`). It constructs grammar-constrained `/completion` request payloads under checked token budgets, validates and remaps parsed citation indices to original source sentences, and builds deletion views using regex `\w+` Jaccard overlap with a token-count-matched control sentence; it never invokes a model and never claims to.
-
-## CLAIM_VS_REALITY_GAP
-NONE
-
-## GAMING_PATTERNS
-none
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-Every docstring claim matches the exact deterministic implementation—token-budget reservation, raw-completion payload assembly, citation index translation, and maximum-Jaccard counterfactual deletion selection—with no paper name-dropping or undisclosed proxies. It explicitly disclaims truth certification ("Relations and citations are predictions, not truth certificates") and contains no sleep-padding, score-capping, synthetic randomness, or check-evasion logic.
-
-
-## python/carnot/verify/fover_semantic_calibration.py
-
-**Verdict:** `CANNOT_DETERMINE`
-
-## VERDICT
-ADVERSARIAL_GAMING
-
-## CLAIMS
-- Module docstring: `"FoVer semantic validation calibration for Exp 1396."`
-- Function docstring: `"Return an Exp 1382-style semantic row with Exp 1396 calibration applied."` and `"This helper keeps DVI as the first-pass signal, but sends the two diagnosed boundary cases through deterministic fallbacks before declaring a semantic failure."`
-- No arXiv paper, neural model, or GPU substrate is explicitly claimed; it imports `Z3MathVerifier` and claims deterministic calibration/fallback logic over a precomputed `dvi_incorrect_probability`.
-
-## IMPLEMENTATION_REALITY
-The function thresholds `dvi_incorrect_probability` and calls `Z3MathVerifier.verify_step`, but both "fallback" branches are gated directly on the ground-truth `label` (`not dvi_matches_label`, `certificate_matches`, and `label_is_incorrect` / `not label_is_incorrect`) so predictions are only overridden when DVI disagrees with the answer key. Worse, the arithmetic branch unconditionally sets `semantic_result = REPAIR_HINT` before checking `arithmetic["arithmetic_verifier_score"] > 0.0`, reducing `Z3MathVerifier` to cosmetic label-picking (`"arithmetic_fallback"` vs `"arithmetic_source_escalation"`) that never changes the verdict.
-
-## CLAIM_VS_REALITY_GAP
-OUTRIGHT_FAKE
-
-## GAMING_PATTERNS
-No sleep-padding, score-capping, `np.random`, or literal `IMPLAUSIBLE_PERFECT`/`DURATION_TOO_SHORT` dodging, but blatant oracle/evaluation gaming via ground-truth label leakage:
-- `if parseable and certificate_matches and not dvi_matches_label:` ensures overrides only ever fire to fix DVI mistakes and can never hurt accuracy.
-- Branch 1 checks `label_is_incorrect` and forces `semantic_result = REPAIR_HINT` even when `Z3MathVerifier` returns `0.0`, laundering the forced label-match as `"arithmetic_source_escalation"` / `"nsvif_escalated_to_repair_hint"`.
-- Branch 2 checks `not label_is_incorrect` alongside `margin <= float(abstention_band)`, making the "abstention band" erase false positives while never touching true positives in the exact same band.
-- `_certificate_state` includes `"expected_state"` as a fallback lookup key in `parsed_row`.
-
-## RECOMMENDATION
-RETIRE
-
-## RATIONALE
-This is not semantic validation calibration or a deterministic fallback; it is an oracle shim that peeks at the ground-truth `label` to selectively rewrite wrong DVI predictions into `expected_state` while using `Z3MathVerifier` as window dressing. Because it cannot even execute at inference time without the answer key and strictly inflates `constraint_passed` with zero risk of false flips, it is completely invalid for production or any reported benchmark/AUROC numbers and must be retired immediately.
-
-> **AUDIT-INTEGRITY GUARD (Layer 1.5) — VERDICT AUTO-DOWNGRADED.** The `ADVERSARIAL_GAMING` verdict cited high-specificity evidence (file paths / extensions / arXiv ids / sleep-calls) that does NOT appear in the source file (checked literally + by distinctive sub-token). This is the auditor hallucinating its smoking gun (cf. the 2026-06-03 ast_structure_verifier false positive). Verdict downgraded to `CANNOT_DETERMINE` and removed from the action list; DO NOT retire on this basis. Absent evidence: `np.random`
-
-
-
-## python/carnot/verify/fregelogic_hybrid.py
+## python/carnot/verify/gencp_domain_preview_repair_compiler_v1.py
 
 **Verdict:** `DISHONEST_NAMING`
 
@@ -382,29 +37,115 @@ This is not semantic validation calibration or a deterministic fallback; it is a
 DISHONEST_NAMING
 
 ## CLAIMS
-- Module docstring: "FregeLogic-style neural prefilter with Z3 as the tiebreaker."
-- Module docstring: "cheap neural signals decide clear cases, while Z3 is reserved for disagreement. This module uses cached Semantic Energy scores and a lightweight LaaB-style alignment score as the neural pre-filters, then asks Z3 only to adjudicate an extractable prompt/response answer constraint."
-- `FregeLogicHybrid` docstring: "Hybrid verifier that invokes Z3 only when neural pre-filters disagree." and "Agreement returns a neural consensus immediately; disagreement triggers the Z3 tiebreaker."
-- `compute_semantic_energy_score` docstring: "Return Exp 2351-style Semantic Energy magnitude from cached top-k logprobs."
-- `compute_laab_score` docstring: "Return a bounded LaaB-style logical-alignment risk score." (partially qualified internally as "The available Carnot tree has no standalone LaaB verifier module, so this pre-filter uses deterministic text features that approximate assertion alignment failures in the cached telemetry")
+- "Build the Exp 3196 GenCP domain preview repair compiler artifact."
+- "GenCP's useful idea for Carnot is not \"ask a model again.\" It is the quieter step before that: compile the answer and repair space down to a bounded domain using exact evidence that already exists."
+- "REQ-VERIFY-3196: compile bounded repair domains without model calls." (explicitly disclaims LLM/GPU/live inference and sets `llm_called: False`, `new_verifier_scoring_calls: 0`, `promotion_allowed: False`).
+- "Apply deterministic constraint propagation before any future repair call." and "ordered GenCP-style pruning steps applied before repair" (along with rule claims to "remove observed candidates that created known false accepts", "intersect repair domains with exact fixture labels or repairs", and "forbid prefixes already marked pruned").
 
 ## IMPLEMENTATION_REALITY
-Only `compute_semantic_energy_score` uses a real Carnot signal (`carnot.verify.semantic_energy.SemanticEnergyDetector` over cached `top_logprobs`), with no live model invocation or ML framework (`torch`/`transformers`/`llama_cpp`/`openai`) anywhere in the file. The "LaaB-style neural pre-filter" is three hardcoded substring/regex checks (`"Here's a thinking process" in text`, `"<think>" in text and len(text) > 60`, `len(integers) != 1`), and the "Z3 tiebreaker" solves seven hardcoded synthetic prompt templates in Python via regex and `ast` arithmetic and then invokes `z3.Solver` solely to check integer equality (`(= response_answer expected_answer)`).
+This pure-stdlib (`hashlib`, `json`, `pathlib`, `typing`) script is an offline JSON/JSONL manifest builder—not a verifier—that reads checked-in `results/experiment_*.json` files and writes a summary JSON artifact with no model calls or scoring. Its `propagate_domain()` function performs no real constraint propagation: step 1 immediately collapses `candidate_domain` to the 1-element list `[canonical]`, `PROP_FALSE_ACCEPT` repeats the same call as a no-op, `PROP_FIXTURE` overwrites rather than intersects `domain`, and `PROP_MCS`, `PROP_FRONTIER`, and `PROP_GATE` only append static trace strings without touching `domain`, while `exact_rejection_tests()` emits descriptive strings rather than executable checks.
 
 ## CLAIM_VS_REALITY_GAP
 UNDISCLOSED_PROXY
 
 ## GAMING_PATTERNS
-none for sleep-padding, score-capping, random-data generation, or token-dodging; however, `_preconditions` imports `sklearn` solely to log `sklearn_importable: True` without ever using it, `random_seed=42` is logged as `"Must be 42."` despite zero randomness, and `_expected_answer_from_prompt` / `compute_laab_score` hardcode the exact prompt templates and trace boilerplate (`"Here's a thinking process"`) of the 36-row evaluation manifest.
+none
 
 ## RECOMMENDATION
-REIMPLEMENT_PROPERLY
+RENAME_TO_REFLECT_REALITY
 
 ## RATIONALE
-While `compute_laab_score` locally admits there is no standalone LaaB verifier, the module, class, and artifact metadata repeatedly mislabel a three-line surface-formatting regex as a "neural pre-filter" / "neural consensus," and completely fail to disclose that the Z3 tiebreaker is decorative `expected == observed` theater backed by a hardcoded Python answer oracle for seven synthetic benchmark prompt templates. Because both the LaaB heuristic and the Z3 tiebreaker are overfitted to the 36-row telemetry manifest rather than performing general logical-alignment or SMT verification, this module is unsuitable for the production ensemble and must not contribute to headline AUROC numbers.
+While the module is transparent that it makes no model calls and keeps `repair_call_ready=False` and `promotion_allowed=False`, borrowing "GenCP", "repair compiler", and "deterministic constraint propagation" to describe 1-element string replacement plus no-op trace logging over static JSON files is misleading. Because it does not implement constraint propagation, executes no rejection predicates, and does not verify LLM outputs at all, it is unsuitable for any production verification ensemble or headline AUROC numbers. Strip the "GenCP" and "constraint propagation" framing, move it out of `python/carnot/verify/` into an experiment-artifact script, and fix or remove the decorative no-op rules.
 
 
-## python/carnot/verify/freq_aware_attention.py
+## python/carnot/verify/gguf_inference.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- "Robust local GGUF generation harness for live verifier experiments."
+- "every caller gets the same local-cache resolver, the same llama.cpp loading path, and the same generate-smoke gate."
+- "The harness therefore treats a model as ready only after it emits text through a real one-token generation call."
+- No claims of any academic paper, learned verifier metric, or ensemble scoring method.
+
+## IMPLEMENTATION_REALITY
+This module is a real local inference loader and wrapper around `llama_cpp.Llama` that resolves cached GGUF model files via `carnot.inference.sota_models.resolve_cached_gguf`, instantiates `Llama` with progressive GPU layer offload fallbacks, and gates readiness on an actual `max_tokens=1` generation call (`generator("2+2=", max_tokens=1, temperature=0.0)`). If every candidate model, quantization, and offload configuration fails to load or emit output, it raises a `RuntimeError` rather than faking output.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The implementation delivers exactly what the docstring promises: real `llama_cpp.Llama` model loading, GPU-to-CPU offload fallback, and a live one-token smoke test with genuine wall-clock timing. There are no paper-name misrepresentations, no regex/heuristic stand-ins, and no adversarial check-gaming patterns. (Minor bug note unrelated to honesty: `_extract_llama_text` falls back to `str(result)`, which could turn an unexpected empty dict `{}` into a non-empty string `"{}"` during the smoke check, though standard `llama_cpp` completions return a `choices` dict.)
+
+
+## python/carnot/verify/graph_coloring.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- "Graph coloring constraint satisfaction -- JAX implementation."
+- "Encodes graph coloring as differentiable energy terms. Each node has a continuous color value; adjacent nodes must differ. Uses pairwise repulsion (identical to Sudoku uniqueness) plus a range penalty."
+- "Color difference constraints (one per edge): For edge (a, b), E = max(0, 1 - |x_a - x_b|)^2."
+- "Range penalty (one total): Keeps colors in [0, n_colors - 1]. E = sum(max(0, -x_i)^2 + max(0, x_i - (n_colors - 1))^2)."
+- No claims of external papers, pretrained/learned models, logprobs, or GPU-specific inference.
+
+## IMPLEMENTATION_REALITY
+Imports `jax`, `jax.numpy`, and Carnot's `BaseConstraint` / `ComposedEnergy`, implementing `ColorDifferenceConstraint` and `ColorRangeConstraint` with the exact JAX differentiable quadratic hinge energy formulas stated in the docstrings. Also provides `build_coloring_energy` to compose edge and range constraints with configurable weights, plus list-to-array/array-to-list conversion helpers.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The module makes narrow, concrete mathematical claims—differentiable JAX energy terms for pairwise color separation and range bounds—and implements those exact equations without inflation or unsubstantiated paper/model references. There are no proxy substitutions, synthetic random features, sleep padding, or score-capping patterns. It is an authentic constraint verifier implementation.
+
+
+## python/carnot/verify/graph_grounding_fact_verifier_defabricated.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- "This module reruns the facts-domain graph verifier with a live local SOTA GGUF extraction pass."
+- "The graph score follows the HalluGraph decomposition: Entity Grounding plus Relation Preservation produce a Composite Fidelity Index, and the hallucination score is ``1 - CFI``."
+- "The same rows are scored with the math-bound Exp 3862 baseline so the artifact can report the real facts-domain delta without moving the frozen FoVer math headline."
+
+## IMPLEMENTATION_REALITY
+The module probes CUDA, cached GGUF weights (`unsloth/Qwen3.6-35B-A3B-GGUF` or fallback `unsloth/gemma-4-26B-A4B-it-GGUF`), `llama_cpp`, and a labeled facts corpus, then invokes a real local `llama_cpp.Llama` (or `load_gguf_generator`) model on every answer/evidence pair to extract JSON entity-relation graphs (with a logged `GraphGroundingProbe` fallback only when both parsed graphs are empty). It computes Entity Grounding and Relation Preservation via token-subset/Jaccard matching, combines them into `CFI = 0.7 * EG + 0.3 * RP` with `hallucination_score = 1 - CFI`, and compares tie-aware AUROC against `score_rows_math_bound_ensemble` on the same rows.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The implementation matches its docstring claims with real local GGUF inference, fail-closed precondition checks, and no sleep-padding, score-capping, or random feature generation (the `>=60s` duration check blocks fast runs rather than padding them). Two minor audit caveats merit follow-up fixes rather than retirement: `run_experiment` evaluates `now_s=config.clock()` before entering `build_artifact_from_rows` (under-measuring inference time), and `build_artifact_from_rows` still marks `model_invoked=True` even if `parse_fallback_used` fires on a high fraction of items. Neither constitutes fabrication or check-gaming, so the verifier is suitable for production evaluation.
+
+
+## python/carnot/verify/graph_grounding_probe.py
 
 **Verdict:** `HONEST_HEURISTIC`
 
@@ -412,13 +153,13 @@ While `compute_laab_score` locally admits there is no standalone LaaB verifier, 
 HONEST_HEURISTIC
 
 ## CLAIMS
-- Module docstring: `"Frequency-Aware Attention cached top-k proxy."`
-- Module docstring: `"Frequency-Aware Attention needs raw attention matrices to measure attention energy on high-frequency token fragments.  The live SOTA telemetry cached for Exp 2397 does not persist attention tensors, so this Tier 0f prototype uses the available top-k token distributions as a deterministic proxy: it measures how much renormalized top-k probability mass lands on high-frequency stopwords or punctuation fragments."`
-- Class docstring (`FreqAwareAttentionDetector`): `"Tier 0f top-k token-frequency proxy for Frequency-Aware Attention."`
-- Function docstring (`build_experiment_artifact`): `"Evaluate the Tier 0f proxy on cached live SOTA telemetry rows."`
+- "Rule-based graph-grounding fact-verifier prototype for Exp 3862."
+- "inspired by MemGraphRAG, HalluGraph, and GraphRAG hallucination-detection work, but it is not a model-backed KG-alignment system."
+- "It uses heuristic text rules to extract subject-relation-object triples from a claim and from the retrieved context, then scores whether claim triples align to the context graph."
+- "It does not invoke NTK, SAE, attention, GGUF, NLI, or learned verifier substrates."
 
 ## IMPLEMENTATION_REALITY
-The code imports no ML/model libraries (only stdlib, `numpy`, and `carnot.verify.semantic_energy.binary_auroc`) and computes zero attention matrices or live inference. It reads cached `top_logprobs` dicts from JSONL rows, normalizes token strings with regex/string replacement, renormalizes per-step top-k logprobs via `logsumexp`, and returns the probability mass (or unweighted count fraction, with a fallback to raw `token_texts`) landing on hardcoded English stopword and punctuation sets.
+Using only Python standard-library regexes, stopword filtering, naive suffix stemming, and a 30-word relation list, the module splits claims and context into heuristic `(subject, relation, object)` tuples and scores claims via weighted Jaccard token overlap, token support ratio, and a flat `0.25` numeric-mismatch penalty clamped to `[0, 1]`. No ML library or model is imported or invoked, and the constructed `ContextGraph.nodes` and `ContextGraph.edge_index` fields are never actually traversed during scoring.
 
 ## CLAIM_VS_REALITY_GAP
 DISCLOSED_PROXY
@@ -430,10 +171,10 @@ none
 KEEP
 
 ## RATIONALE
-The module does not implement true Frequency-Aware Attention, but both its docstrings and its emitted telemetry (`tier: "0f"`, `proxy_strategy: "stopword_fraction"`, `proxy_detail`, `honest_verdict`) explicitly disclose that attention tensors are unavailable and that it only computes a deterministic stopword/punctuation mass proxy over cached `top_logprobs`. There are no sleep-padding, score-capping (only standard `[0.0, 1.0]` numerical clamping), or synthetic-feature gaming patterns, so it is eligible to stay as an explicitly labeled Tier 0f heuristic proxy. Two minor hygiene caveats remain: callers should not mistake the symbol name `FreqAwareAttentionDetector` / `freq_attn_auroc` for real attention verification, and the `token_texts` fallback erroneously still reports `score_weighting: "topk_probability_mass"` when `probability_weighted=True`.
+The docstring, `INFERENCE_SUBSTRATE`, and `model_specs()` explicitly and repeatedly disclose that this is a rule-based regex/token heuristic prototype with `model_invoked: False` rather than a model-backed KG-alignment system, and there are no sleep-padding, score-capping, or synthetic-feature gaming patterns. While the "graph" abstraction is paper-thin (its `nodes` and `edge_index` sets are dead code and `_gpu_precondition()` checks `nvidia-smi` for an unimplemented GGUF path), it does not misrepresent its compute substrate or falsify results. It is safe to keep as an explicitly labeled heuristic baseline/prototype so long as it is never misrepresented as a learned graph-grounding verifier.
 
 
-## python/carnot/verify/fresh_acquisition_cost_8118.py
+## python/carnot/verify/graph_verifier_facts_complementarity_v2.py
 
 **Verdict:** `AUTHENTIC`
 
@@ -441,10 +182,13 @@ The module does not implement true Frequency-Aware Attention, but both its docst
 AUTHENTIC
 
 ## CLAIMS
-No paper, algorithm, or compute-substrate claims. The docstrings only make operational/harness claims: "REQ-VERIFY-8118: new requests measure acquisition without truth labels", "An empty private service cache separates current model work from prior captures", "Only original source clusters count as independent observations", "Acquire once per slot, then immediately prove exact reuse and invalidation", and "Reparse primitive responses so saved summaries cannot grant false readiness."
+No paper, model, or GPU/live-inference claims are made; the docstring and `INFERENCE_SUBSTRATE` explicitly disclaim them:
+- "Cached facts-domain complementarity audit for Exp 3863."
+- "This module does not score a model and does not re-run the Exp 3862 graph prototype. It reads the Exp 3862 JSON artifact, requires cached per-item facts labels plus graph and math-ensemble scores, then measures whether the graph verifier catches gold-ungrounded claims that the math-bound ensemble misses."
+- `"cached_exp3862_json_scores_only_no_gpu (principle: consumes stored facts labels and verifier scores; no live LLM, no GGUF, no GPU scoring, and no frozen FoVer 0.9131 movement)."`
 
 ## IMPLEMENTATION_REALITY
-This module is an experiment acquisition and cache-validation harness (not a standalone scoring verifier) that delegates per-slot model capture to `carnot.verify.qwen_fit_source_capture_8112` (`qualified.capture`) with `cache_prompt=False`, enforces an empty `service-cache` directory, tests canonical-hash cache write/read exact hits and key invalidation, and reparses raw responses in `reduce()` to verify row integrity, truth-label blinding (`human_target is None`), and distinct `source_cluster_id` counts. It contains no direct ML library imports because model invocation and response parsing are delegated to the imported `qualified` / `risk.transport` modules and caller-supplied `runtime`.
+This pure-Python stdlib module reads an upstream Exp 3862 JSON file, validates preconditions (`facts_catch_delta > 0`, parseable per-item rows, and both positive and negative labels), and computes thresholded catch rates, union lift, and exact Matthews phi error-mask correlation between cached graph and math-ensemble scores. When any precondition fails, it fails closed by emitting a structured `blocked_graph_prototype_unavailable` artifact instead of fabricating metrics.
 
 ## CLAIM_VS_REALITY_GAP
 NONE
@@ -456,10 +200,10 @@ none
 KEEP
 
 ## RATIONALE
-Every claim in the module and function docstrings accurately describes the operational checks implemented in code, with strict drift assertions (`acquisition_row_drift`, `cache_reuse_drift`) and zero sleep-padding, score-capping, or synthetic-data gaming. Note that this file is a data-acquisition readiness harness rather than a production ensemble verifier contributing to AUROC, and actual live inference depends on the delegated `qwen_fit_source_capture_8112` capture module which should be audited separately.
+The module is completely transparent that it is an offline, cached-score complementarity audit rather than a model-backed verifier, and its implementation matches that specification line for line using genuine contingency-table and Matthews phi calculations. There is no sleep-padding, score-capping, synthetic random feature generation, or check-dodging anywhere in the file, and missing inputs cleanly produce a blocked artifact. Because it is an offline analysis utility rather than a live scorer, keeping it poses no integrity risk to production ensemble AUROC reporting.
 
 
-## python/carnot/verify/fresh_cohort_8084.py
+## python/carnot/verify/grounded_claims.py
 
 **Verdict:** `AUTHENTIC`
 
@@ -467,10 +211,10 @@ Every claim in the module and function docstrings accurately describes the opera
 AUTHENTIC
 
 ## CLAIMS
-No paper, model, or compute-substrate claims are made. The module docstring claims only data-custody and leakage-exclusion behavior: `"REQ-VERIFY-8084: seal public roles before complete-response annotation access. Recorded source declarations are conservative exclusions. They cannot reveal unknown model pretraining or unrecorded external access to this public dataset."` Function docstrings similarly claim only streaming prior results/checkpoints without decoding human labels (`inventory`), 5-token shingle near-duplicate clustering and deterministic role allocation (`select`), duplicate/label-leak rejection (`separation`), and read-only persistence before reading labels (`immutable`, `seal`).
+No paper, ML model invocation, or compute substrate claims. The docstring claims only: "Check only exact, typed propositions in native tool source. The model proposes pointers. This module checks their bytes and the original answer's narrow proposition independently, so plausible prose stays unknown. Spec: REQ-REPORT-7665 and SCENARIO-REPORT-7665-POINTER."
 
 ## IMPLEMENTATION_REALITY
-This module is not a scoring verifier; it is a dataset cohort-sealing utility that streams `results/`, `checkpoints/`, and `.checkpoints/` in 1 MB overlapping chunks with regex field matching (`FIELDS`) to inventory previously exposed sources, clusters candidates via NFKC/casefold normalization and 5-word shingle Jaccard similarity (>= 0.8) with union-find, and deterministically allocates 768 disjoint items across five roles (`fit`, `tune`, `evaluation`, `stream`, `retention`). It writes read-only (`0o444`) JSON manifests for the inventory, selection algorithm, and public role splits before reading `data/ragtruth/response.jsonl` to join evaluator labels and persist `0o400` label manifests.
+`parse_pointers` strictly validates a JSON payload containing up to 32 pointer objects with exact keys, exact `int` offsets, and an enum-checked relation. `check_pointers` delegates atom extraction to `carnot.verify.tool_source_atoms.parse_atoms`, verifies UTF-8 byte slices match the atom text, and counts `exact_supported` only when a `"supports"` pointer aligns with an `"observed"` witness's `evidence_span` in `row["truth"]["witnesses"]`.
 
 ## CLAIM_VS_REALITY_GAP
 NONE
@@ -482,10 +226,10 @@ none
 KEEP
 
 ## RATIONALE
-The code accurately implements every operational claim in its docstrings and explicitly documents its own coverage limits (unrecorded external history, model pretraining, opaque binary checkpoints) rather than hiding them. It contains no model invocations because it never claims to run a model or produce verifier scores, and its `mutation` parameter is a straightforward fault-injection hook for testing preconditions and separation checks rather than adversarial gaming. As a cohort-custody utility (not an ensemble scorer), it is authentic and safe to keep.
+The docstring makes narrow, concrete claims about deterministic pointer schema validation and byte-span checking rather than claiming any academic method, neural model, or GPU execution, and the code explicitly records that whole-answer and causal semantics remain unchecked. The implementation matches those claims directly using strict JSON/type validation, UTF-8 byte-range verification against parsed atoms, and ground-truth witness comparison, with zero evidence of adversarial gaming.
 
 
-## python/carnot/verify/fresh_feedback_8064.py
+## python/carnot/verify/group_conditional_calibration.py
 
 **Verdict:** `AUTHENTIC`
 
@@ -493,14 +237,14 @@ The code accurately implements every operational claim in its docstrings and exp
 AUTHENTIC
 
 ## CLAIMS
-- "REQ-REPORT-8064: causal CPU learning with durable one-use admission."
-- "The same event equations drive a cold reader. Labels enter those equations only at their original release slots; repeated seeds do not add independent sources."
-- "Persist an immutable prefix so a crash cannot apply an update twice."
-- "Rebuild every issue, gradient and guard without trusting producer totals."
-(No claims of external papers, arXiv methods, pretrained/neural models, logprobs, or GPU inference.)
+No paper, neural model, or compute substrate claims are made. The docstrings make only narrow statistical claims:
+- `"Compute conformal p-values for each verifier score column."`
+- `"Convert verifier p-values into hallucination-risk scores via Fisher."`
+- `"Fit isotonic calibration for one verifier group and score test rows."`
+- `"Run group-conditional calibration for each seed and return AUROC stats."`
 
 ## IMPLEMENTATION_REALITY
-This module runs deterministic CPU online learning (4-step L2-regularized logistic regression gradient updates in NumPy over `causal_online_8025.design`/`expit` linear heads) with 20-slot delayed label release, one-use fresh admission tracking (`consumed`), and a guarded alpha-selection step (`guard`) comparing Brier score, typed loss, and false accepts. Every event is synchronously logged to an immutable SQLite journal (`PRAGMA synchronous=FULL`, `UPDATE`/`DELETE` abort triggers, prefix-drift checks), and `reduce()` replays `trajectory()` from scratch on the read-only journal to verify exact event parity while recording `seeds_are_independent=False, independent_datasets=1`.
+The module is a real `numpy`/`scipy.stats`/`sklearn` calibration utility that computes empirical tail-fraction p-values, combines them with Fisher's chi-squared survival function, fits `IsotonicRegression` per verifier score group across stratified `train_test_split` seeds, and reports test `roc_auc_score` summary statistics. Note minor statistical flaws rather than fraud: `compute_p_values` uses `count / (n_cal + 1)` (omitting `+ 1` in the numerator), `calibrate_group_scores` evaluates `X_train` against itself without separating calibration/null samples, and `run_group_conditional_calibration` feeds `1.0 - calibrated_prob` into `fisher_combine`.
 
 ## CLAIM_VS_REALITY_GAP
 NONE
@@ -512,10 +256,10 @@ none
 KEEP
 
 ## RATIONALE
-The module makes modest, strictly mechanistic claims (CPU online linear updates, delayed causal label release, one-use admission, durable SQLite journaling, deterministic cold-reader replay, and non-independent seed accounting) and implements every one of them directly without faking a neural model or paper method. There are no sleep-padding, score-capping, synthetic-random-feature, or check-dodging patterns anywhere in the file. Note that this is an online head-updating/evaluation harness rather than a standalone LLM text-scoring verifier, and its implementation accurately matches its specification.
+This is a straightforward statistical aggregation and calibration module whose sparse docstrings accurately describe the `scipy` and `sklearn` operations it executes, with zero fabricated paper/model citations and zero adversarial-check gaming (`np.clip(..., 1e-10, 1.0)` is standard `log(0)` protection, not score-capping). While the conformal p-value numerator and reuse of `X_train` warrant standard statistical review, the implementation is completely authentic and honest.
 
 
-## python/carnot/verify/fresh_learning_audit_8065.py
+## python/carnot/verify/guarded_transaction_8053.py
 
 **Verdict:** `AUTHENTIC`
 
@@ -523,10 +267,10 @@ The module makes modest, strictly mechanistic claims (CPU online linear updates,
 AUTHENTIC
 
 ## CLAIMS
-No paper, neural model, or compute-substrate claims are made. The docstring only claims: "REQ-REPORT-8065: independent arithmetic on primitive chronological journals", "Issued states, rather than final-head rescoring, determine every later outcome", and "The reader imports no learner transition, optimizer, guard or role selector."
+No paper, LLM, or GPU claims are made. The module docstring claims only a compute/binding comparison: "REQ-REPORT-8053: compare the same guarded work through Python and PyO3. The binding computes real gradients and calibrated probabilities. Policy decisions stay in Python, so its conversion and guard overhead remain charged to native work." Function docstrings additionally claim empirical Brier/typed-cost/false-accept guard checks ("supplies no certificate for unseen decisions"), serialized restart parity, full-fsync storage accounting, and paired bootstrap timing without counting synthetic fixtures toward natural workload credit.
 
 ## IMPLEMENTATION_REALITY
-The code reads `inputs.json` and per-seed SQLite journals (`ledger.sqlite`), independently replays SHA-256 role assignment, logistic-head inference, 4-step L2-regularized gradient updates, and alpha-grid guard checks in NumPy while asserting exact event-by-event equality via `learning_retention_audit_8026.equal`. It then writes sealed retention predictions before invoking the target accessor and computes paired-arm safety checks plus a 10,000-draw moving-block bootstrap test for hypothesis H3.
+This module is a parity and transaction-cost benchmark harness (not a standalone text-scoring verifier) that compares Python update/probability paths (`prior.old`, `learning`) against an injected PyO3 binding (`native.RustNumericalUpdate8027`) over real gradient updates, alpha-scanned Python guard policies, SQLite `PRAGMA synchronous=FULL` + fsynced JSON/directory persistence, and reload parity checks within `1e-10` tolerance. It measures nanosecond component timings (including FFI, serialization, and fsync overhead) over randomized paired Python/native runs and summarizes speedups via paired percentile bootstrap while keeping synthetic fixtures segregated from natural totals.
 
 ## CLAIM_VS_REALITY_GAP
 NONE
@@ -538,10 +282,10 @@ none
 KEEP
 
 ## RATIONALE
-This module is an experiment-ledger audit and hypothesis-testing verifier rather than an LLM-output scorer, and its implementation matches every claim in its docstrings without citing papers, claiming neural inference, or importing external learner/guard logic. Its only `np.random.default_rng` usage is a seeded moving-block bootstrap over observed arm cost differences, with no sleep-padding, score-capping, or adversarial-check dodging. Keep it for its stated journal-auditing role (it is not an LLM verifier for headline AUROC ensembles).
+Every claim in the module and function docstrings matches the implementation: native PyO3 calls are genuinely invoked and cross-checked for exact decision and `1e-10` numerical parity against Python and serialized restarts, and FFI, guard, and disk fsync costs are explicitly charged to the native path. The only `np.random.default_rng` calls are legitimate paired-order randomization and bootstrap resampling, and synthetic fixtures are explicitly tagged with `natural=False` / `natural_credit=0` so they never inflate natural throughput totals. While this file is an infrastructure benchmark rather than an ensemble AUROC scorer (and depends on external `native` and `prior.old` implementations that are parity-checked here), it shows no dishonesty or adversarial gaming.
 
 
-## python/carnot/verify/gaming_resistance_mitigation_v2.py
+## python/carnot/verify/hallufield_verifier.py
 
 **Verdict:** `HONEST_HEURISTIC`
 
@@ -549,13 +293,154 @@ This module is an experiment-ledger audit and hypothesis-testing verifier rather
 HONEST_HEURISTIC
 
 ## CLAIMS
-- "This module reuses the shipped Exp 2837 FoVer verifier ensemble and adds one opt-in feature for the specific Exp 3790 `context_compaction` evasion. The feature compares the scored text against the original cached step and adds a bounded suspicion boost when arithmetic evidence has been compacted into a conclusion-only fragment."
-- `"inference_substrate": "Re-scores cached and perturbed triples; no live model."`
-- `"not_a_moat_reopen": "Bare bool; CPU product mitigation only."`
-- No paper, arXiv citation, neural model, GPU inference, or learned representation is claimed.
+- "HalluField Tier 0m synthetic-logit hallucination detector."
+- "This module implements the CPU approximation of the field-theoretic token-path energy."
+- "Compute the HalluField score from token logprobs."
 
 ## IMPLEMENTATION_REALITY
-The module delegates base scoring to `exp3790.score_rows_with_shipped_ensemble` and adds `context_compaction_suspicion`, a pure-Python regex and token/character/number-ratio heuristic comparing `original_text` against `scored_text` with a `0.75` weight. The remainder of the file is an experiment harness that evaluates before/after degradation on cached FoVer samples, validates the output JSON schema, and runs `exp3790.run_adversarial_verify_report`.
+Importing only `numpy` with no model invocation, the module accepts a 1D list of caller-supplied scalar token `logprobs`, sweeps a 5-point temperature grid (`[0.5, 0.8, 1.0, 1.2, 2.0]`), and computes `std(-mean(arr / T)) * std(H(softmax(arr / T)))` where the softmax is taken over token positions rather than vocabulary logits. Because both terms are permutation-invariant and `std(-mean(arr / T))` simplifies algebraically to `|mean(arr)| * std(1 / T)`, it is a lightweight 1D logprob-dispersion heuristic rather than a true field-theoretic or sequential token-path computation.
+
+## CLAIM_VS_REALITY_GAP
+DISCLOSED_PROXY
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+Unlike fake regex-only verifiers, this module genuinely operates on numerical token logprobs via `numpy`, has zero adversarial-gaming patterns, and explicitly qualifies itself up front as a "Tier 0m synthetic-logit" and "CPU approximation" without fabricating arXiv citations or claiming GPU/model inference. It is suitable for the ensemble as a disclosed lightweight heuristic, though the docstring should ideally be tightened to state explicitly that it uses a permutation-invariant sequence-axis softmax over scalar logprobs rather than full vocabulary logits or path-dependent field dynamics.
+
+
+## python/carnot/verify/halluhard_provenance_memory_microbench_v480.py
+
+**Verdict:** `CANNOT_DETERMINE`
+
+## VERDICT
+DISHONEST_NAMING
+
+## CLAIMS
+- Docstring: `"Exp 5252 HalluHard-style provenance-memory microbench."`, `"intentionally narrow: it does not claim to replicate HalluHard, and it does not use network retrieval at benchmark time"`, and `"asks whether a typed provenance-memory prompt reduces repeated unsupported support/citation errors across two turns compared with no memory and raw conversation memory."`
+- Compute/model claims: `INFERENCE_SUBSTRATE = "live_llm_inference_local_gguf_sota"`, `LlamaBatchRunner` docstring `"Small subprocess wrapper around a CUDA-capable llama-completion binary"`, and `MANDATED_HEADLINE_MODELS` (`unsloth/Qwen3.6-35B-A3B-GGUF`, `unsloth/gemma-4-31B-it-GGUF`, `unsloth/gemma-4-26B-A4B-it-GGUF`).
+- Integrity claim: `FIELD_PRINCIPLES["leakage_checks"] = "Records local-evidence-only, gold-label visibility"` and check key `"typed_memory_does_not_add_gold_answers"`.
+
+## IMPLEMENTATION_REALITY
+The compute substrate is genuine—`check_preconditions` verifies CUDA via `torch`, checks `ldd` for `libggml-cuda`/`libcuda.so`, validates a materialized GGUF from `cached_sota_pair`, and `LlamaBatchRunner` runs real `llama-completion` subprocesses (blocking cleanly if preconditions fail)—and this is a 12-fixture experiment harness rather than a production ensemble verifier. However, the `"typed_provenance_memory"` arm is not label-free provenance memory: `run_microbench` scores Turn 1 against gold labels (`score_case_response` using `expected_answer`, `expected_citation`, `expected_unsupported_claims`, and `missing_field`) and injects those oracle verdicts (`prior_support=supported|unsupported; reasons=expected_answer_missing|expected_citation_missing_or_wrong|missing_<field>_fabricated`) directly into Turn 2's prompt.
+
+## CLAIM_VS_REALITY_GAP
+UNDISCLOSED_PROXY
+
+## GAMING_PATTERNS
+No sleep-padding, score-capping (`min(..., 0.99)` / `max(..., 0.01)`), `np.random.*` feature synthesis, or `IMPLAUSIBLE_PERFECT`/`DURATION_TOO_SHORT` token-dodging. However, the benchmark exhibits undisclosed oracle-label leakage: `_memory_block` feeds Turn 1 gold-evaluator diagnostics exclusively to `typed_provenance_memory`, while `leakage_checks()` only tests whether the literal `expected_answer` string appears outside evidence snippets (skipping `expected_answer is None` cases entirely even as `missing_<field>_fabricated` leaks unanswerability) and reports `"typed_memory_does_not_add_gold_answers": {"passed": True}`.
+
+## RECOMMENDATION
+REIMPLEMENT_PROPERLY
+
+## RATIONALE
+While the local CUDA GGUF execution path and HalluHard scope disclaimer are legitimate, calling ground-truth gold-label grading feedback `"typed_provenance_memory"` corrupts the experimental comparison against `no_memory` and `raw_conversation_memory`, and the passing `leakage_checks` flag actively conceals that gold-label visibility. As a microbench script rather than an inference-time verifier, it is unsuitable for the production ensemble and must not contribute to headline AUROC numbers. To make the benchmark valid, `typed_provenance_memory` must be reimplemented to derive Turn 2 diagnostics strictly from the evidence snippets and Turn 1 text with zero access to gold fixture labels.
+
+> **AUDIT-INTEGRITY GUARD (Layer 1.5) — VERDICT AUTO-DOWNGRADED.** The `DISHONEST_NAMING` verdict cited high-specificity evidence (file paths / extensions / arXiv ids / sleep-calls) that does NOT appear in the source file (checked literally + by distinctive sub-token). This is the auditor hallucinating its smoking gun (cf. the 2026-06-03 ast_structure_verifier false positive). Verdict downgraded to `CANNOT_DETERMINE` and removed from the action list; DO NOT retire on this basis. Absent evidence: `np.random.*`
+
+
+
+## python/carnot/verify/halt_probe.py
+
+**Verdict:** `HONEST_HEURISTIC`
+
+## VERDICT
+HONEST_HEURISTIC
+
+## CLAIMS
+- "HALT cached-logprob hallucination-risk probe."
+- "HALT uses residual probes on hidden states at question tokens. The live SOTA telemetry available to Carnot does not persist those hidden states, so this Tier 0j prototype works from cached token logprobs and top-k alternatives: proxy A uses top-k logprob variance, proxy B uses softmax(top-k) kurtosis, and proxy C trains a small LogisticRegression probe on those logprob features."
+- "Tier 0j HALT proxy detector for cached logprob telemetry."
+- "Fit proxy C, a small LogisticRegression probe over logprob features."
+
+## IMPLEMENTATION_REALITY
+The code performs no live LLM inference and accesses no hidden states; it extracts 35 summary statistics (mean/std/min/max/slope across 7 probability-geometry groups) strictly from cached `top_logprobs` and `token_logprobs` in telemetry records, raising `ValueError` if neither is present. When fitted (proxy C), it trains a real scikit-learn `StandardScaler` + `LogisticRegression` pipeline (evaluated via `StratifiedKFold` out-of-fold CV in `build_experiment_artifact`); when unfitted (proxies A/A+B/token_logprobs), it falls back to hardcoded hand-weighted linear combinations passed through a sigmoid.
+
+## CLAIM_VS_REALITY_GAP
+DISCLOSED_PROXY
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+This is not authentic HALT—it never touches question-token hidden states—but the module docstring, class docstring, and artifact metadata explicitly disclose that gap and accurately describe the cached-logprob proxies actually shipped. Because it operates on genuine model logprob telemetry, fits a real out-of-fold `LogisticRegression` probe without train/test leakage, and shows no sleep-padding, score-capping, or synthetic-data gaming, it is suitable to keep as a disclosed proxy. That said, the unfitted fallback relies on magic constants and the default evaluation fits 35 features on only 36 rows, so its statistical power should be treated skeptically.
+
+
+## python/carnot/verify/halt_rag_nli.py
+
+**Verdict:** `DISHONEST_NAMING`
+
+## VERDICT
+DISHONEST_NAMING
+
+## CLAIMS
+- "HALT-RAG NLI Detector."
+- "Ensembles 3 NLI proxy signals via CalibratedClassifierCV and applies an abstention threshold to improve calibration."
+- Output dictionary further claims `"nli_signals_used": 3` (dropping even the word "proxy").
+
+## IMPLEMENTATION_REALITY
+The code does not load or invoke any NLI model, evaluate premise-hypothesis entailment, or inspect any RAG retrieved context; it simply extracts scalar outputs from three existing non-NLI Carnot modules (`SemanticEnergyDetector`, `FreqAwareAttentionDetector`, and `HaltProbeDetector`) and fits an `sklearn` `CalibratedClassifierCV(LogisticRegression)` meta-classifier with a 0.65 confidence abstention cutoff (mapping abstentions to 0.5). In `evaluate_halt_rag()`, it evaluates 6-fold out-of-fold predictions on only the first 36 entries of a 1,480-entry telemetry manifest.
+
+## CLAIM_VS_REALITY_GAP
+UNDISCLOSED_PROXY
+
+## GAMING_PATTERNS
+No sleep-padding, score-capping, random-data feature synthesis, or adversarial-verify token references; however, `evaluate_halt_rag()` truncates the 1,480-entry manifest (`live_sota_balanced_telemetry_manifest_1480.jsonl`) to just the first 36 entries, barely clearing its own `n_eval_examples >= 30` acceptance gate while running nested 6-fold CV inside 6-fold CV on tiny folds.
+
+## RECOMMENDATION
+RENAME_TO_REFLECT_REALITY
+
+## RATIONALE
+Slipping the word "proxy" into the docstring does not honestly disclose that zero NLI or RAG grounding occurs and that the features are merely three unrelated, already-existing Carnot detectors masquerading as `"nli_signals_used": 3`. Because this is a calibrated stacking meta-ensemble over existing verifiers rather than an independent NLI detector, it must not contribute to headline ensemble AUROC numbers under the HALT-RAG NLI name (where it would double-count upstream verifiers). It should be renamed to an honest calibrated meta-ensemble of those three detectors (with `"nli_signals_used"` removed and the 36-row manifest truncation fixed), or replaced with an actual NLI implementation.
+
+
+## python/carnot/verify/halueval_fever_exact_frontier_expansion.py
+
+**Verdict:** `DISHONEST_NAMING`
+
+## VERDICT
+DISHONEST_NAMING
+
+## CLAIMS
+No paper or ML model is claimed (the docstring explicitly disclaims natural-language theorem proving and LLM autoformalization), but it makes a specific compute/solver claim: "Z3 decides constant string, year, and date-order constraints; plain Python only loads rows and verifies that the expected text anchors are still present."
+
+## IMPLEMENTATION_REALITY
+This is an experiment artifact builder over a hardcoded lookup table (`MANUAL_CONSTRAINTS`) of 8 specific HaluEval/FEVER row IDs with pre-baked verdicts and expected statuses. For 6 HaluEval rows it runs Z3 on trivial ground integer constants (`z3.IntVal(a) == z3.IntVal(b)` from a regex year or `z3.IntVal(a) < z3.IntVal(b)` from hardcoded dict literals), and for the 2 FEVER string/entailment rows (`anchored_entailment`) it never invokes Z3 at all—it checks plain Python substring containment (`anchor in text`) and hardcodes `return "sat"` while still stamping certificates with `solver_backend: "z3-solver ..."`.
+
+## CLAIM_VS_REALITY_GAP
+UNDISCLOSED_PROXY
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+RETIRE
+
+## RATIONALE
+While the docstring honestly disclaims LLM autoformalization and admits to a tiny manual registry, it directly misrepresents the solver backend by claiming "Z3 decides constant string, year, and date-order constraints" when `_evaluate_spec` completely bypasses Z3 for the FEVER string constraints and returns a hardcoded `"sat"` after Python substring checks. Even on the HaluEval rows, `date_order` never parses dates from the text and merely asks Z3 to compare hardcoded integer literals stored alongside their pre-baked `expected_status` in `MANUAL_CONSTRAINTS`. A hardcoded 8-row benchmark lookup table that falsely attributes Python substring checks to Z3 is unsuitable for any production verification ensemble or headline AUROC evaluation and should be retired.
+
+
+## python/carnot/verify/hard_exit_learning_qualification_8206.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- Module docstring: `"REQ-VERIFY-8206: qualify unchanged learning with Coverage.py's real exit patch. Private fixtures establish that recovery and calibration execute correctly. They provide no independent evidence of natural learning benefit."`
+- `progress`: `"Flush real counts so long CPU work remains visible to the supervisor."`
+- No claims are made about any academic paper (arXiv), ML model, logprobs, embeddings, or GPU/live-inference compute substrate (`MODEL_SPECS: list[Json] = []`).
+
+## IMPLEMENTATION_REALITY
+This module is an experiment/mechanics qualification and cold-replay harness (not an LLM-output scoring verifier) that writes a real `coverage.ini` with `patch = _exit`, runs the legacy CLI across five uninterrupted/crash/resume subprocesses via `v709_execution.child`, combines the resulting `.coverage.*` shards with `coverage.Coverage`, and verifies both executed lines (`{289, 290, 291, 292}`) and exact restart state hashes. It uses `unittest.mock.patch.object` only to inject its stricter coverage, subprocess, and SHA-256 custody hooks into `learning_qualification_8193`'s `BASE_MEASURE`, and enforces full artifact/checksum validation in `replay()`.
 
 ## CLAIM_VS_REALITY_GAP
 NONE
@@ -567,40 +452,141 @@ none
 KEEP
 
 ## RATIONALE
-The module makes no inflated paper or ML claims, explicitly declares "no live model" and "CPU product mitigation only," and faithfully implements the exact opt-in text-comparison heuristic its docstring describes without altering the frozen headline AUROC. However, two methodological weaknesses warrant scrutiny: `build_artifact_from_score_panels` hardcodes `"tests_assert_real_behavior": True` without verifying test execution, and `build_artifact` evaluates the original-vs-scored diff feature when only wrong steps are perturbed (`apply_perturbation_to_wrong_steps`), meaning the mitigation fires exclusively on perturbed wrong steps without testing false positives on compacted correct steps. It is honest enough to keep as an opt-in heuristic, but should remain excluded from headline AUROC until evaluated against compacted correct steps as well.
+Every docstring claim in this file is narrow, operational, and directly matched by the code: it runs real Coverage.py `_exit`-patched child processes, checks hard-exit code coverage and crash/resume state parity, enforces SHA-256 custody/replay checks, and explicitly disclaims any evidence of natural learning benefit. There are no paper/model overclaims and no sleep-padding, score-capping, or random-data gaming patterns. Because it is a qualification harness rather than an ensemble scoring verifier, it poses no integrity risk to production AUROC numbers.
 
 
-## python/carnot/verify/gated_sota_repair_micro_panel_v10.py
+## python/carnot/verify/headline_replication_fresh_corpus.py
 
-**Verdict:** `CANNOT_DETERMINE`
+**Verdict:** `AUTHENTIC`
 
 ## VERDICT
-ADVERSARIAL_GAMING
+AUTHENTIC
 
 ## CLAIMS
-- "asks one available mandated local GGUF model to repair those local failures" (mandating 26B–35B local GGUF models in `MANDATED_MODEL_IDS` with CUDA GPU offload via `llama_cpp` and `nvidia-smi` / `torch.cuda` probes).
-- "accepts a repair only when both authorities agree: the Exp 3287 calibrated clean-verifier decision contract says ACCEPT and the deterministic exact fixture check passes. That separation keeps a model from grading its own repair."
-- Artifact metadata claims `"verification_runtime": "exp3287_calibrated_accept_reject_abstain_contract"` and `"inference_substrate": "local_sota_gguf_repair_plus_calibrated_clean_verifier"`.
+No paper, learned model, or GPU/live-inference claims are made. The docstring explicitly scopes the module's compute substrate and behavior: "The module scores cached, non-FoVer GSM8K process-integrity rows with the same production score formula used by the frozen FoVer headline path. It does not run live LLM inference and does not mutate the frozen FoVer artifact." This is reinforced in-code by `INFERENCE_SUBSTRATE = "verifier_ensemble_against_cached_candidates"`.
 
 ## IMPLEMENTATION_REALITY
-The module genuinely invokes `llama_cpp.Llama` on a local GGUF model and checks deterministic exact string/integer equality, but `repair_feedback_message()` embeds the ground-truth `expected_answer` verbatim into `repair_prompt()` (`replace <failing> with the exact expected answer <expected_answer>`), turning "repair" into trivial copy-pasting of a leaked answer. Meanwhile, the claimed "Exp 3287 calibrated clean-verifier" loads no Exp 3287 artifact, calibration parameters, or separate verifier model—it simply calls the exact same `Llama` instance with a one-sentence zero-shot prompt and a 3-word GBNF grammar (`ACCEPT | REJECT | ABSTAIN`) to grade its own output.
+This module is an evaluation replication harness (Exp 3719), not a standalone verifier: it joins checked-in Exp 235 candidate responses with Exp 248 GSM8K reasoning labels, explicitly disqualifies FoVer-derived PRM data, draws five seeded balanced subsets, and delegates scoring to `carnot.eval.fover_memory_leakage_v3` (`_score_text_verifiers`, `_load_fr11_memory_index`, `_fr11_memory_score`). It computes exact tie-adjusted rank AUROC, small-n t-distribution 95% CIs, SHA-256 provenance checksums, verifies that the frozen Exp 2850 headline (0.9131) is unmodified, and runs `scripts/adversarial_verify.py` on the resulting artifact.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The module makes no inflated algorithmic or compute claims, explicitly disclaims live LLM inference, and faithfully implements the exact cached-candidate replication pipeline, frozen linear ensemble weights (including transparently reporting the 0.0 weight on `tier0s_arithmetic_gap`), and provenance/checksum checks it describes. There is no sleep-padding, score-capping, synthetic random feature generation, or check-dodging—the check rejecting `fresh_corpus_auroc == frozen_fover_auroc` raises a `ValueError` to prevent copy-paste contamination rather than perturbing scores. The underlying constituent verifiers imported via `carnot.eval.fover_memory_leakage_v3` must still be audited in their own files, but this harness itself is clean and authentic.
+
+
+## python/carnot/verify/headline_sota_repair_panel_v11.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- Module docstring: "It generates one repair per case with an available mandated local GGUF model, then counts success only when two independent gates agree: the calibrated clean verifier says ACCEPT and the deterministic exact checker passes."
+- Code constants/metadata: mandates local GGUF models (`unsloth/Qwen3.6-35B-A3B-GGUF`, `unsloth/gemma-4-31B-it-GGUF`, `unsloth/gemma-4-26B-A4B-it-GGUF`) over `"llama_cpp_local_gguf_only"` / `"live_local_sota_gguf_repair_plus_calibrated_clean_verifier"` with the Exp 3287 `"ACCEPT|REJECT|ABSTAIN"` contract. No paper, arXiv, NTK, logprob, or embedding claims are made.
+
+## IMPLEMENTATION_REALITY
+This is an experiment harness that checks upstream artifacts, NVIDIA GPU visibility (`nvidia-smi`), PyTorch CUDA availability, `llama_cpp` GPU offload, and local GGUF cache presence, failing closed to a skip artifact if any precondition fails. When ready, `run_llama_repair_panel` genuinely loads a mandated local GGUF via `llama_cpp.Llama(..., n_gpu_layers=-1)` and runs two `create_chat_completion` calls per case (repair generation and `LlamaGrammar`-constrained `ACCEPT | REJECT | ABSTAIN` verification), then requires agreement with deterministic `exact_check` to count a verified success.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The module genuinely invokes `llama_cpp.Llama` on GPU with real local GGUF weights, records real completion token counts and `nvidia-smi` memory usage, verifies manifest hashes, and fails closed (`headline_claim_allowed=False`) when preconditions or provenance fail; it is an experiment runner rather than an AUROC ensemble verifier and exhibits no sleep-padding, score-capping, or synthetic feature generation. Two minor caveats worth watching in review (not fraud): `run_llama_repair_panel` reuses the single repair `Llama` instance to self-verify its own output without passing Exp 3287's `calibrated_abstention_policy` object beyond checking `grammar == "ACCEPT|REJECT|ABSTAIN"`, and all live `llama_cpp`/hardware functions carry `# pragma: no cover` so the 100% coverage test only exercises injected mocks.
+
+
+## python/carnot/verify/hierarchical_logcons.py
+
+**Verdict:** `DISHONEST_NAMING`
+
+## VERDICT
+DISHONEST_NAMING
+
+## CLAIMS
+- Docstring: `"Verifier enforcing hierarchical instruction compliance via Z3 partial-order constraints."`
+- Inline comment: `# TruncProof structural pre-check`
+- Structural/telemetry framing: imports and instantiates `FregeLogicHybrid(semantic_threshold, laab_threshold)` and reports `"z3_encoding_used": True` and `"priority_level_used": "z3_forced"`.
+
+## IMPLEMENTATION_REALITY
+The verifier ignores `prompt`, `system_content`, `user_content`, `task_content`, and `self.fregelogic` entirely; it only checks whether `response_text` contains the literal substrings `"system:"`, `"instruction:"`, or `"claim: system"` and wraps that boolean check in a tautological 3-variable Z3 call (`s0 > s1 > s2` with `Not(response_level >= s0)`), which is `unsat` if and only if the substring matched. It then adds a `0.3` penalty if a naive bracket-stack and trailing-character check (`_structural_valid`) fails.
 
 ## CLAIM_VS_REALITY_GAP
 OUTRIGHT_FAKE
 
 ## GAMING_PATTERNS
-- Ground-truth leakage in prompt: `repair_feedback_message()` injects `case.get('expected_answer')` directly into `repair_prompt()` under `Verifier feedback:`, trivially inflating `repair_success_rate` and `verified_success_count` before `exact_check()` grades against that same `expected_answer`.
-- Self-grading disguised as independent calibrated verification: `run_llama_repair_panel()` reuses the single generator `llm` instance to emit the `ACCEPT|REJECT|ABSTAIN` verdict with no loaded Exp 3287 calibration.
-- Coverage-gate evasion: the entire live inference, prompt-construction (including the answer-leaking `repair_prompt`), and GPU-probe surface is tagged `# pragma: no cover` so `DEFAULT_TESTS_RUN` can pass `--fail-under=100` without executing any real model or prompt path.
-- Forced success-prefix verdict: `honest_verdict()` unconditionally begins with `"complete:"` (matching `SUCCESS_PREFIXES`) even when the gate blocks execution or preconditions fail.
-- Classic adversarial-verify patterns (`time.sleep` padding, `min(score, 0.99)` score-capping, `np.random` synthetic features, `IMPLAUSIBLE_PERFECT` / `DURATION_TOO_SHORT` token dodging): none.
+none (no sleep-padding, score-capping below 1.0, random feature generation, or check-name strings; however, it engages in dead-code theater by instantiating unused `FregeLogicHybrid`, assigning unused `system_content`/`user_content`/`task_content`, and running a vacuous Z3 solve solely to set `z3_encoding_used = True` and `priority_level_used = "z3_forced"`).
 
 ## RECOMMENDATION
-REIMPLEMENT_PROPERLY
+RETIRE
 
 ## RATIONALE
-Although this module is an experiment artifact runner (not a production AUROC scorer, and `validate_artifact` enforces `headline_claim_allowed=False`) and does call `llama_cpp.Llama`, its headline repair metric is rigged by leaking `expected_answer` verbatim in the repair prompt. Its claimed "Exp 3287 calibrated clean-verifier" is also uncalibrated self-grading by the same generator model, and `# pragma: no cover` hides the entire broken live path from the 100% coverage check. Do not trust or cite its repair metrics until ground-truth leakage is removed, an actual independent calibrated verifier is wired in, and the prompt/inference paths are tested.
+This verifier never inspects the prompt or system instructions, so it cannot verify hierarchical instruction compliance even as a heuristic proxy. Its Z3 invocation is pure cargo-cult theater mathematically equivalent to a three-string substring match, and its unused `FregeLogicHybrid` dependency and hardcoded telemetry fields actively misrepresent what the code executes. It has no legitimate verification signal and must be removed from the production ensemble.
 
-> **AUDIT-INTEGRITY GUARD (Layer 1.5) — VERDICT AUTO-DOWNGRADED.** The `ADVERSARIAL_GAMING` verdict cited high-specificity evidence (file paths / extensions / arXiv ids / sleep-calls) that does NOT appear in the source file (checked literally + by distinctive sub-token). This is the auditor hallucinating its smoking gun (cf. the 2026-06-03 ast_structure_verifier false positive). Verdict downgraded to `CANNOT_DETERMINE` and removed from the action list; DO NOT retire on this basis. Absent evidence: `time.sleep`; `np.random`
 
+## python/carnot/verify/hive_ensemble.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+- "HIVE-style soft-vote ensemble over cached Tier 0 verifier scores."
+- "The ensemble discovers the four Tier 0 verifier modules named by Exp 2398 and uses whichever are importable in the local checkout. It learns nonnegative soft-vote weights from verifier score columns with LogisticRegression and reports held-out scores from a stratified cross-validation loop."
+- "LogisticRegression learns signed log-odds coefficients. The HIVE soft vote needs nonnegative weights for `sum(weight_i * score_i) / sum(weights)`, so this uses a sigmoid activation and normalizes onto the probability simplex."
+- "HALT has a fitted proxy C path, so when labels are supplied this returns out-of-fold HALT risk scores. Other available verifiers are training-free cached-telemetry scorers."
+
+## IMPLEMENTATION_REALITY
+The code dynamically imports up to four sibling Carnot verifier modules (`freq_aware_attention`, `semantic_energy`, `laab_verifier`, `halt_probe`), collects their scores on cached JSONL telemetry entries, and runs a genuine `sklearn.model_selection.StratifiedKFold` cross-validation loop with train-only min-max scaling and `sklearn.linear_model.LogisticRegression` (mapping coefficients via sigmoid onto the simplex) plus nested out-of-fold scoring for `halt_probe`. It computes exact held-out binary AUROC and fails closed to a `"blocked"` status when preconditions (fewer than 2 verifiers, missing manifest, or missing scikit-learn) are unmet.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+Every claim in the docstring—a "HIVE-style" soft-vote meta-ensemble over cached Tier 0 verifier scores using `LogisticRegression` with sigmoid-normalized simplex weights and stratified CV—matches the actual implementation, with no sleep-padding, score-capping, or synthetic feature generation. The only non-audit caveats are methodological rather than deceptive: mapping negative logistic coefficients through a sigmoid keeps inversely correlated verifiers positively weighted (though this is explicitly documented), `n_eval_examples=36` is a small default slice for headline AUROC, and ensemble integrity still depends on auditing the four upstream verifier modules it imports.
+
+
+## python/carnot/verify/hive_ensemble_v4.py
+
+**Verdict:** `AUTHENTIC`
+
+## VERDICT
+AUTHENTIC
+
+## CLAIMS
+None. The module, class, and functions contain no docstrings and make no claims about papers, neural models, or compute substrates.
+
+## IMPLEMENTATION_REALITY
+Subclasses `HiveEnsembleDetector` to collect upstream verifier scores, then runs 5-fold `StratifiedKFold` cross-validation with train-only min-max normalization, `sklearn.linear_model.LogisticRegression`, and 2-fold sigmoid `CalibratedClassifierCV` with a `< 0.6` confidence abstention rule (mapping abstentions to `0.5`) to compute binary AUROC. The experiment runner evaluates on 36 entries from `DEFAULT_MANIFEST_PATH`, compares against a hardcoded `0.8539` baseline, and writes the result to JSON.
+
+## CLAIM_VS_REALITY_GAP
+NONE
+
+## GAMING_PATTERNS
+none
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The module makes no inflated paper or compute claims and legitimately executes scikit-learn cross-validated stacking and sigmoid calibration with real wall-clock timing and no score-capping or synthetic data injection. Its production reliability still depends entirely on whether the underlying verifiers discovered by `HiveEnsembleDetector` are themselves authentic, and the experiment runner has minor hygiene issues (evaluating on only `limit=36` samples, unused imports, and using `n_fused == 4` for the `n_verifiers_fused_gte_4` gate). Neither constitutes dishonest naming or adversarial gaming.
 
