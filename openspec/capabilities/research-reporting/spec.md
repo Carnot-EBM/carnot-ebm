@@ -122910,3 +122910,56 @@ coverage, and outside-checkout private CLI E2E-018/021 checks pass.
 | SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Implemented (`python/carnot/reporting/__init__.py`, `python/carnot/reporting/historical_contract_inputs.py`, `python/carnot/reporting/v811_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_evidence.py`) | Implemented (`tests/python/test_v814_capstone_9632.py`: private-copy drift, nested serialization, two warm-cache and six bounded-reader controls; `tests/python/test_reporting_serialization_cache.py`: optional-cache and import-order parity) |
 | REQ-REPORT-9520-V814 | Implemented (`python/carnot/reporting/v814_capstone.py`, `python/carnot/reporting/v814_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_reduction.py`, `scripts/experiments/experiment_9632_v814_capstone.py`, `results/experiment_9632_v814_capstone.json`) | Implemented (`tests/python/test_v814_capstone_9632.py`) |
 | REQ-REPORT-9520-V812 | Implemented (`python/carnot/reporting/v814_capstone.py`, `python/carnot/reporting/v814_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_reduction.py`, `scripts/experiments/experiment_9632_v814_capstone.py`, `results/experiment_9632_v814_capstone.json`) | Implemented (`tests/python/test_v814_capstone_9632.py`) |
+## V815 execution contract (Exp9633)
+
+### REQ-REPORT-9633-AUTHORITY
+
+Under `gate_policy = current_milestone_only_v1`, authenticate complete ordered
+V815 YAML objects and the Markdown table for exactly Exp9633–Exp9646. Freeze
+Exp9097 human source, Exp9126 static methods, Exp9132 online methods,
+Exp9211/9225/9244 reducers, Exp9550/9564 union records, Exp9622 Victris v15,
+and Exp9632 capstone bytes and their original protocol references. Preserve
+V780–V814 private authority roots and V814's three Exp9619 pre-unblock skips,
+two completed experiments, and original hashes. Reuse the existing V814
+registration in `historical_contract_inputs.py` without rewriting history.
+
+### SCENARIO-REPORT-9633-AUTHORITY
+
+Matching complete contracts and retained sources authenticate; changed tasks,
+order, fields, source bytes, private copies, and sidecars fail closed.
+
+### REQ-REPORT-9633-GATES
+
+Require nonempty successful receipts for owned tests and every direct importer
+of a changed module, scoped Ruff check/format, strict mypy, spec coverage,
+100.0 percent owned statement coverage with zero missing/excluded statements,
+and cold replay. Missing checks fail. Scores never depend on historical ready
+scores, wall-clock measurements, or the repository health run.
+
+### SCENARIO-REPORT-9633-GATES
+
+Empty, unrun, failed, or incomplete-coverage checks disqualify. Historical
+failures and timeouts leave scores unchanged. Tests contain no wall-clock
+assertions; command deadlines serve process safety only.
+
+### REQ-REPORT-9633-PUBLICATION
+
+After gating completes, run older consumer shards and the repository suite in
+a non-blocking health run capped at 600 seconds total. Record exact planned,
+ran, passed, failed, timeout and unrun lists, durations, and `affects_gate=false`.
+Use clean-environment non-owning `--no-cov` execution. Keep the primary strictly
+below 10,485,760 bytes using authenticated sidecars; cold replay reauthenticates
+inputs, coverage and receipts and rejects rehashed aggregate tampering.
+Publish atomically through `primary_publication` after adversarial verification
+and strict verdict-row lint. No model load or generated tokens are permitted.
+
+### SCENARIO-REPORT-9633-PUBLICATION
+
+An outside-checkout CLI replay accepts intact evidence and rejects changed
+sidecars or readiness reductions. Health failures remain visible without
+altering the gate. Publication records the measured checks and source hashes.
+
+Implementation: `v815_contract_evidence.py`, `v815_contract.py`, the Exp9633
+CLI and `v815-contract-inputs.json`; validation in
+`tests/python/test_v815_contract_9633.py`, including private cold replay.
+
