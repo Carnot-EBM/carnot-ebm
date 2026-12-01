@@ -123120,3 +123120,47 @@ CLI coverage, scoped Ruff, strict mypy, spec tracing, private E2E-018/021,
 and unchanged terminal scanners before atomic primary publication.
 Every readiness artifact SHALL declare current_milestone_only_v1 and record
 a time-limited post-gating health_run with failures/timeouts and affects_gate=false.
+
+### REQ-REPORT-9646-V815: Unconditional compact V815 reconciliation
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Exp9646 SHALL
+compare both complete V815 contracts and account for Exp9633 through Exp9646
+in order, accepting only authenticated primaries or explicit scheduler skips.
+Missing scientific primaries SHALL remain absent. Missing files, missing fields,
+false, and measured zero SHALL remain distinct operands. No positive upstream
+gate applies to administrative reconciliation.
+
+Preserve authenticated V789-V814 authority and zero-execution V794-V804,
+V812 and V813 records. Full historical outcomes and retirement tables SHALL
+remain available through hashed compact sidecars, with counts and dispositions
+in the primary. The primary SHALL be strictly below 10,485,760 bytes, targeting
+7 MB. Historical failed-scope retirement recommendations SHALL not edit the
+exclusion manifest. Current science remains blocked where scientific predictions
+or the Victris simulator are absent; exposed-panel generalization stays zero.
+Reduce the original two static, seven learning and three CES bounds only from
+eligible independent rows; absent rows retain undefined metrics. Preserve all
+descriptive shadow branches and exact continuation boundaries.
+
+Readiness SHALL depend on nonempty completed current-code tests, every direct
+importer, Ruff check/format, strict mypy, spec tracing, cold replay and 100 percent
+owned statement coverage including CLI children, with zero exclusions. Every
+readiness artifact SHALL declare current_milestone_only_v1. Run bounded historical
+and repository health after gating checks; record commands, failures, timeouts,
+wall time and affects_gate=false. Test duration is telemetry, never an assertion.
+Publish atomically through primary_publication after unchanged adversarial and
+strict-row verification. MODEL_SPECS=[]; all current model counters remain zero.
+
+#### SCENARIO-REPORT-9646-V815-CONTROLS: Missing evidence and independent health
+
+Controls SHALL reject full-contract drift, source/sidecar/receipt tampering,
+rehashed aggregate changes, missing checks and incomplete owned coverage. Failed
+or timed-out historical health SHALL leave readiness unchanged. Private real CLI
+E2E-018/021 SHALL execute outside the checkout without PYTHONPATH, accept valid
+replay and reject modified aggregates. Final ops/BMAD reconciliation is owned by
+the conductor for this task.
+
+Implementation: `python/carnot/reporting/v815_capstone.py` and
+`v815_capstone_evidence.py`; frozen inputs: `openspec/change-proposals/v815-capstone-inputs.json`.
+Controls: `tests/python/test_v815_capstone_9646.py`. Entry point:
+`scripts/experiments/experiment_9646_v815_capstone.py --date 20261201`.
+Canonical deliverable: `results/experiment_9646_v815_capstone.json`.
