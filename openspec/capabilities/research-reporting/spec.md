@@ -122963,3 +122963,66 @@ Implementation: `v815_contract_evidence.py`, `v815_contract.py`, the Exp9633
 CLI and `v815-contract-inputs.json`; validation in
 `tests/python/test_v815_contract_9633.py`, including private cold replay.
 
+
+## V815 clean-environment union remediation (Exp9634)
+
+### REQ-REPORT-9634-AUTHORITY
+
+Authenticate Exp9633 contract_ready_score and replay_authority_ready_score as
+strict integer ones from pinned primary bytes. Authenticate the Exp9564 baseline
+SHA256 626bd1eb597a0d8d931c7eeb157092c09fe8cb84cd1a6a05a3aedaaa4b2d18e4.
+Preserve the V788 lossless corpus scanner without implementation changes.
+
+### REQ-REPORT-9634-SCHEDULER
+
+Run parallel_lpt to completion, including the corpus walk, before low_contention_cli;
+run serial_victris only after both earlier lanes drain. Non-owning commands clear
+all inherited coverage controls and PYTEST_ADDOPTS and use --no-cov. Historical
+private CLI tests run in the second lane. Partition heavy contract functions into
+balanced disjoint complete halves with their expensive authority and publication
+fixtures in opposite halves; estimated costs only determine scheduling order.
+
+### SCENARIO-REPORT-9634-SCHEDULER
+
+Controlled synchronization proves lane barriers even if the corpus completes last.
+Poisoned environment controls are scrubbed. Exact-cover partitions reject duplicate
+nodes and separate expensive fixtures deterministically without duration assertions.
+
+### REQ-REPORT-9634-GATES
+
+Use gate_policy=current_milestone_only_v1. Require owned tests plus every existing
+direct importer, scoped Ruff check/format, strict mypy, spec coverage, 100.0 percent
+owned statement coverage with zero missing or excluded statements, and cold replay.
+Empty, unrun or failed checks disqualify. Wall-clock measurements never determine
+readiness. Deterministic fixture tests verify all three residual remediations.
+
+### SCENARIO-REPORT-9634-GATES
+
+Missing checks and incomplete coverage fail; arbitrary health failures, health
+timeouts and elapsed measurements leave the current-milestone score unchanged.
+
+### REQ-REPORT-9634-PUBLICATION
+
+Only after gating succeeds, execute the historical/consumer three-lane union and
+repository-wide pytest health run under one 900-second process safety cap. Record
+planned, ran, passed, failed, timed-out and unrun shards, exact commands and hashed
+logs in health_run with affects_gate=false. Health results never alter readiness.
+Publish results/experiment_9634_v815_union_remediation.json through primary_publication,
+with hashed sidecars and a primary below 10,485,760 bytes. Cold replay authenticates
+source, code, coverage and log bytes and recomputes reductions; run adversarial_verify
+and strict verdict-row consistency lint. MODEL_SPECS=[], no_model_load, generated_tokens=0.
+
+### SCENARIO-REPORT-9634-PUBLICATION
+
+Outside-checkout cold CLI replay accepts authentic evidence and rejects tampered
+operands and reductions. Exhausted safety budgets retain unrun shards explicitly.
+Implementation and deterministic tests: v815_union_remediation.py,
+experiment_9634_v815_union_remediation.py, test_v815_union_remediation_9634.py.
+
+Implementation status: Exp9634 owns only `v815_union_remediation.py` and its CLI.
+`test_v815_union_remediation_9634.py` verifies lane barriers, exact balanced
+partitions, environment scrubbing, strict authority and readiness operands,
+SQLite statement coverage, safety-budget telemetry, and outside-checkout
+cold replay with tamper rejection. The historical corpus scanner is unchanged.
+Operational changelog/status/traceability reconciliation is delegated to the
+conductor as requested by the operator for this task.
