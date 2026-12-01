@@ -123080,3 +123080,43 @@ Implementation: `python/carnot/reporting/v815_forward_qualification.py`,
 new module and CLI; importer checks cover every V815 Phase 1 module. Per-node
 completion and full health telemetry use hashed sidecars. Ops and traceability
 reconciliation is delegated to the conductor as requested for this task.
+## V815 frozen forward runtime (Exp9637)
+
+### REQ-REPORT-9637-RUNTIME
+
+Authenticate Exp9635 forward_validation_ready_score and Exp9633
+static_methods_ready_score with exact producer hashes before model access.
+Freeze six label-blind text-length quantiles and the Exp9126 Question/Answer
+prefix bytes, embedded GGUF tokenizer, 256/768 right caps, full vocabulary,
+float64 reductions and chunk128 protocol. Use cached Qwen3.8-27B Q4_K_M on
+leased GPU0 only; pin model and native build hashes and generate zero tokens.
+Missing resources SHALL yield terminal blocked_no_run with exact operands.
+The reused task names REQ-REPORT-9511-V812 and SCENARIO-REPORT-9511-V812 do
+not exist in this checkout; the following explicit scenarios replace that
+stale reference without claiming historical implementation.
+
+### SCENARIO-REPORT-9637-RUNTIME
+
+Serial and chunk128 full-vocabulary logits SHALL agree within atol1e-5,
+rtol1e-4 with identical token IDs, first-answer alignment and reset state.
+Controls SHALL cover one-token answers, adjacent chunk boundaries and
+nonfinite refusal. Retain current load/forward counters and primitive rows.
+
+### REQ-REPORT-9637-BUDGET
+
+Project all three lexical 100-qid, 300-answer shards using actual capped
+token counts, worst measured per-token cost and load/checkpoint overhead.
+projected_shard_s is measurement only. shard_feasible_score SHALL depend
+only on CUDA health, parity, finite float64 reductions, memory headroom,
+and free disk at least2GiB plus measured storage. Runtime and feasibility
+scores remain separate. No independent generalization claim is permitted.
+
+### SCENARIO-REPORT-9637-BUDGET
+
+Changing projected wall time or historical health failures SHALL NOT change
+either score. Missing measurements or unrun current checks SHALL block.
+Tests first; require100 percent owned statements, zero exclusions, real child
+CLI coverage, scoped Ruff, strict mypy, spec tracing, private E2E-018/021,
+and unchanged terminal scanners before atomic primary publication.
+Every readiness artifact SHALL declare current_milestone_only_v1 and record
+a time-limited post-gating health_run with failures/timeouts and affects_gate=false.
