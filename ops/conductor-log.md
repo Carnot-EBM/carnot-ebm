@@ -23480,3 +23480,4 @@ code |
 | 2026-12-01 08:54 UTC | Plan milestone 2026.12.816 | OK | 13 tasks proposed |
 | 2026-12-01 09:21 UTC | Milestone 2026.12.816 activated | OK | 13 tasks queued |
 | 2026-12-01 10:11 UTC | Exp9647: Qualify 13-task V816 contract, retain pas | OK | 112 passed, 1 warning in 23.16s |
+| 2026-12-01 10:14 UTC | Exp9648: Diagnose qwen35 hybrid Gated DeltaNet ser | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9647-contract.contract_ready_score (actual=0 == expected=1) |
