@@ -1,5 +1,17 @@
 # Carnot — Architecture
 
+## V815 planned execution, current-milestone gate policy, and anytime-valid calibration boundary — 2026-12-01
+
+V815 (`2026.12.815`, calendar-month rollover from `2026.11.814`) proposes fourteen tasks, Exp9633–Exp9646. Planning changes no runtime code.
+In V814 (`results/operational_retro_2026_11_814.json`, `experiments_completed=2`), Exp9619 skipped pre-tests three times before `23:04 UTC` because a stale `.git/index.lock` blocked checkpoint commits. At `23:04 UTC` (`commit 7eba13f760`), the operator cleared the stale lock, added full process-tree termination (`REQ-CONDUCTOR-KILLTREE-1`), and enacted the Validation Gate Policy (`gate_policy = current_milestone_only_v1`, `REQ-CONDUCTOR-GATESCOPE-1`). Both remaining ungated V814 tasks then passed: Exp9622 (`victris_v15_ready_score=1`) and Exp9632 (`reconciliation_ready_score=1`).
+
+V815 preserves V814 byte-for-byte and implements `gate_policy = current_milestone_only_v1` natively across every task. Phase 1 (`Exp9633`–`Exp9635`) gates readiness scores strictly on checks of V815-created or V815-changed code plus every existing test importing a changed module. Older milestone shards run afterward inside a time-limited non-blocking `health_run` recorded in `health_run`, and wall-clock timing is reported only (no new wall-clock test assertions).
+
+Exp9636 builds on Exp9622 (`v15_exp9622`) to advance continuous self-learning (FR-11) and the Victris floor to `v16_exp9636` with `PITMonitor` anytime-valid calibration monitoring (`2603.13156`), anytime-valid e-value robustness margins (`2610.23746`), confounded and batch conformal e-prediction (`2603.11134`, `2503.13050`), end-to-end decision-loss conformal calibration (`2409.20534`), and 16-generation Conformal Elo (keeping only the external Victris 1000 ms reply budget as a timing gate). Frozen `unsloth/Qwen3.8-27B-GGUF` forward collection (`Exp9637`–`Exp9641`), five static energy arms (`Exp9642`), six delayed-learning arms plus non-interfering `PITMonitor`/e-value/`OCS`/`CES`/`CAELUM`/`CARM`/`TRACE` shadows (`Exp9643`–`Exp9644`), complete service cost with Higher-Order Ising (`2504.18486`, `2507.23621`), `dirmeier/ebm`, and `extropic-ai/codon_opt` external leads (`Exp9645`), and unconditional reconciliation (`Exp9646`) retain all frozen bounds and claim boundaries.
+
+Design: `openspec/change-proposals/research-roadmap-vNEXT.md`.
+Proposed queue: `research-roadmap-next.yaml`. V814 design and queue are preserved byte-for-byte in `openspec/change-proposals/`. The active queue and conductor are unchanged.
+
 ## V814 planned execution, thin-wrapper contract reuse, and coupled conformal shield boundary — 2026-11-30
 
 V814 proposes fourteen tasks, Exp9619–Exp9632. Planning changes no runtime code.

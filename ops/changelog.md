@@ -1,5 +1,13 @@
 # Carnot — Changelog
 
+## 2026-12-01 UTC — Plan milestone 2026.12.815 (Exp9633–Exp9646)
+
+- Triggered by user instruction to plan the next research milestone after `2026.11.814` completed (`experiments_completed=2` in `results/operational_retro_2026_11_814.json`; `Exp9622` and `Exp9632` passed after the 2026-11-30 `.git/index.lock` unblock and `commit 7eba13f760`).
+- Preserved V814 design and queue byte-for-byte in `openspec/change-proposals/research-roadmap-v814-preserved-20261201.md` and `openspec/change-proposals/research-roadmap-v814-queue-preserved-20261201.yaml`.
+- Scanned primary arXiv topics and all six secondary channels (OpenReview, Semantic Scholar, HuggingFace Papers, GitHub, Extropic, Logical Intelligence) and appended verified 2025–2026 leads (`2603.13156` PITMonitor, `2610.23746` E-Value Robustness Margins, `2603.11134` Confounded Conformal E-Prediction, `2503.13050` Batch Conformal E-Prediction, `2409.20534` End-to-End Conformal Calibration, `2611.19597` NeSySy, `2504.18486`/`2507.23621` Higher-Order Ising Machines, `dirmeier/ebm`, `extropic-ai/codon_opt`) plus V814 outcome findings to `research-references.md`.
+- Emitted matching 14-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` (`2026.12.815`, `Exp9633`–`Exp9646`) with byte-identical embedded YAML parity, rolling the CalVer prefix to `2026.12` per `_expected_next_milestone()`, applying `gate_policy = current_milestone_only_v1` and required `health_run` across all 14 tasks, removing non-Victris wall-clock test assertions, advancing Victris continuous self-learning to `v16_exp9636`, scheduling frozen `unsloth/Qwen3.8-27B-GGUF` human-panel evaluation (`Exp9637`–`Exp9645`), and reconciling all 14 outcomes (`Exp9646`).
+- Updated `_bmad/architecture.md`, `ops/status.md`, and `ops/metrics.md`; kept `research-roadmap.yaml` and `scripts/research_conductor.py` unchanged and did not push.
+
 ## 2026-11-30 — Repair V814 retained-input replay and projection caches
 
 - Register completed Exp9632 with its exact primary SHA256 and capstone input
