@@ -24440,3 +24440,4 @@ Recorded `results/operational_retro_2026_11_814.json` with all prefilled timing 
 - Compute-bound Exp9635 took 14.42 minutes; Exp9637 took 4.61 minutes. Phase-level causes are unknown. Synthesis-only Exp9634 and Exp9633 are preparation profiling targets, with no GPU-idle diagnosis.
 - GPU utilization and parallel-model runner selection: no data available this milestone. Preserved the locked GPU-idle flag without treating it as utilization evidence.
 - Recommended direct lifecycle and phase timing, safe preparation reuse trials, and GPU/concurrency telemetry. Savings and acceptance remain unmeasured.
+- 2026-12-01: Exp9647: Qualify 13-task V816 contract, retain passed V815 Phase 1 authorities, and isolate V780-V815 lineage under current_milestone_only_v1 (⚠️ Research Finding) — honest_verdict=complete_disqualified_v816_contract; results/experiment_9647_v816_contract.json
