@@ -123164,3 +123164,57 @@ Implementation: `python/carnot/reporting/v815_capstone.py` and
 Controls: `tests/python/test_v815_capstone_9646.py`. Entry point:
 `scripts/experiments/experiment_9646_v815_capstone.py --date 20261201`.
 Canonical deliverable: `results/experiment_9646_v815_capstone.json`.
+
+## V816 execution contract and V815 validation retention (Exp9647)
+
+### REQ-REPORT-9647-AUTHORITY
+
+Authenticate the exact ordered 13-task V816 Markdown, embedded full machine
+contract and activated YAML (Exp9647-Exp9659), with full task hashes and frozen
+upstream Exp9097/9126/9132/9211/9225/9244 authorities. Authenticate V815
+Exp9633/9634/9635 passed Phase 1 receipts byte-for-byte and retain their policy;
+retain Exp9636 offline Victris v16 and Exp9637 measured runtime failure without
+promoting their scientific verdicts. Authenticate Exp9646 and independently
+copy V780-V815 historical roots, preserving every original file and hash.
+Register V815 in historical_contract_inputs without changing older recipes.
+
+### SCENARIO-REPORT-9647-AUTHORITY
+
+Task order, task fields, counts, human table, milestone, source hashes, private
+copies and upstream receipts reject drift. False and missing differ from zero.
+Private V815 roots use preserved authority even after activation of V816.
+
+### REQ-REPORT-9647-GATES
+
+Every readiness artifact declares gate_policy=current_milestone_only_v1.
+Readiness requires nonempty completed current-code checks, every existing test
+importing any modified module, scoped Ruff check/format, strict mypy, spec
+tracing, cold replay, and 100.0 percent newly owned statements with zero missing
+and zero excluded. Report pre-existing loader statements separately from newly
+added statements; do not chase coverage of unchanged historical code. Durations
+are measurements only; no new wall-clock assertions. After all gating checks,
+run bounded older shards and the repository suite under a shared 600s safety
+cap; retain exact commands, passed/failed/timeouts/not-run and affects_gate=false.
+Health outcomes never change any readiness score or verdict.
+
+### SCENARIO-REPORT-9647-GATES
+
+Absent, duplicate, failed or unrun checks and missing/excluded new statements
+fail closed. Historical health failures/timeouts and measured durations do not
+change any readiness score. Receipt retention authenticates all three passed
+Phase 1 authorities, not only IDs or aggregate declarations.
+
+### REQ-REPORT-9647-PUBLICATION
+
+Publish results/experiment_9647_v816_contract.json atomically via
+primary_publication after cold replay, unchanged adversarial_verify and strict
+verdict-row lint. Primary bytes stay strictly below 10,485,760 through hashed
+sidecars. Declare MODEL_SPECS=[], no_model_load, generated_tokens=0,
+verifier_is_oracle=false and all required gate/coverage/source/receipt fields.
+
+### SCENARIO-REPORT-9647-PUBLICATION
+
+Private real CLI replay outside the checkout without PYTHONPATH accepts intact
+evidence and rejects changed sidecars, sources, coverage and aggregate scores.
+Flushed phase boundaries and supervised subprocess heartbeats preserve progress.
+Final ops/status/changelog/BMAD reconciliation is delegated to the conductor.

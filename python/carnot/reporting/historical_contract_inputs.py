@@ -284,6 +284,10 @@ CAPSTONES = {
         "experiment_9632_v814_capstone.json",
         "sha256:97f2711b1e7db51ed7eacc322f99e4b0a989747e8a8ff7602dde9a9f8065b52c",
     ),
+    815: (
+        "experiment_9646_v815_capstone.json",
+        "sha256:5cbf38717264249274a22fa5426c1b1974bb88ab26e4bc0f02db3984ad877588",
+    ),
 }
 
 
@@ -485,6 +489,8 @@ def cached_v788_inspect(prior_mod: Any, historical_base: Path) -> dict[str, Any]
 
 def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]:
     """Resolve the original source recipe once, retaining every authenticated dependency."""
+    if generation == 815:
+        return _v815_sources()
     _COLD_TERMINAL.mkdir(parents=True, exist_ok=True)
     cold = json.loads(
         authenticated(dict(path=str(_RETAINED_COLD / "cold_replay.receipt.json"), sha256=_COLD_PIN))
@@ -1808,3 +1814,23 @@ def original_root(destination: Path, generation: int, *, suite: str = "contract"
         destination / "historical_inputs.json", dict(generation=generation, suite=suite, rows=rows)
     )
     return destination
+
+
+def _v815_sources() -> dict[str, Any]:
+    """REQ-REPORT-9647-AUTHORITY: reconstruct V815 only from its immutable receipts."""
+    config_path = "openspec/change-proposals/v815-capstone-inputs.json"
+    reference = dict(
+        path=str(ROOT / config_path),
+        sha256="sha256:63584f369ea6223075366e28e5ba327b898e0e161ee393511b2179044fee9a13",
+    )
+    config = json.loads(authenticated(reference))
+    sources = dict(config["contracts"])
+    sources[config_path] = reference
+    sources["openspec/change-proposals/v815-contract-inputs.json"] = config["contract_config"]
+    name, pin = CAPSTONES[815]
+    sources["results/" + name] = dict(path=str(ROOT / "results" / name), sha256=pin)
+    for producer in config["producers"].values():
+        sources["results/" + Path(producer["path"]).name] = producer
+    for retained in sources.values():
+        authenticated(retained, read=False)
+    return sources
