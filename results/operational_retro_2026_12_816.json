@@ -1,0 +1,48 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.816",
+  "generated_at": "2026-12-01T10:57:40Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 44.4,
+  "experiments_completed": 3,
+  "compute_bound_experiments_count": 1,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9647: Qualify 13-task V816 contract, retain passed V815 Phase 1 authorities, ",
+      "duration_minutes": 40.56,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9659: Reconcile thirteen V816 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 3.83,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9649: Advance Victris continuous self-learning to v17 with PACE Proactive Ada",
+      "duration_minutes": 0.02,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 3 experiments in 44.4 minutes; Exp9647 was the only compute-bound entry and took 40.56 minutes. Contract qualification dominated recorded elapsed time, but missing phase timings and GPU monitoring prevent a root-cause or utilization-efficiency finding.",
+  "bottlenecks_identified": [
+    "Exp9647 is the primary elapsed-time concentration at 40.56 minutes. The timing entries do not separate setup, validation, inference, or waiting, so why it took longest is unknown.",
+    "GPU monitoring was unavailable, which limits diagnosis of the compute-bound entry. GPU utilization efficiency has no data available this milestone; no GPU-idle fault is established.",
+    "Concurrent model counts and runner selection have no data available this milestone. Whether any task required DualGPURunner or failed to engage it cannot be determined.",
+    "Disk-mtime reconstruction gives approximate experiment durations without execution-phase attribution; it cannot identify which work inside Exp9647 is worth optimizing."
+  ],
+  "improvements_suggested": [
+    "Add structured monotonic experiment and phase timers to the execution harness, starting with contract qualification. Record setup, validation, model loading, inference, and waiting separately so the next optimization targets measured cost.",
+    "Capture process-linked GPU utilization samples during compute-bound execution, with an explicit unavailable state when monitoring fails. Keep synthesis-only work outside GPU-idle diagnostics.",
+    "Record concurrent model count and runner choice alongside timings. Check DualGPURunner routing only when multiple models are loaded in parallel; a single-model task can correctly use one GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument Exp9647-style contract qualification with phase timings before selecting a performance fix; its internal cause remains unmeasured.",
+    "Restore GPU monitoring and join samples to compute-bound experiment intervals so future efficiency findings have direct evidence.",
+    "Include concurrent model count and runner selection in execution telemetry, then audit routing only for eligible parallel-model work."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime timing identifies the expensive entry but does not establish its internal cause. The locked false GPU-idle value is retained as supplied and does not demonstrate efficient utilization; monitor data and parallel-model runner evidence are unavailable. The savings value credits no measured reduction because the supplied entries contain no before/after tooling comparison."
+}

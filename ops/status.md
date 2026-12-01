@@ -20029,3 +20029,12 @@ execution, activation, external publication or push. Validation follows separate
 ## Milestone 2026.12.815 — operational retrospective recorded
 
 The retrospective records the locked 46.9 wall-time minutes, 6 completed experiments, and 2 compute-bound tasks. Exp9635 is the first compute profiling target, followed by Exp9637; their internal timing causes are unknown. GPU monitoring and concurrent-model runner evidence have no data available this milestone. The locked GPU-idle flag remains unchanged, and utilization efficiency is unassessed. Direct phase timing, synthesis preparation profiling, and GPU/concurrency telemetry are recommendations. Savings and acceptance remain unmeasured; this documentation update adds no implementation or capability claims.
+
+
+## Milestone 2026.12.816 — operational retrospective recorded
+
+The retrospective records 3 completed experiments in the locked 44.4-minute window. Exp9647 is the only compute-bound entry and took 40.56 minutes; setup, validation, inference, and waiting costs are not separated. GPU-monitor and parallel-model runner evidence have no data available this milestone. The supplied GPU-idle flag remains unchanged and does not establish utilization efficiency. The next tooling priorities are phase timers, GPU samples, and model-concurrency/runner records. Savings and acceptance are unmeasured. This update records operational evidence and recommendations without changing implementation or capability requirements.
+
+Retrospective-edit validation: JSON structure, locked-field equality, bounded experiment references, append-only records, protected-file hashes, and whitespace checks passed. Timing-fallback tests failed in historical reconstruction cases; lint and formatting checks found existing issues in the unchanged fallback module, and global spec coverage reported missing references in unchanged tests. The E2E plan was reviewed; none of its execution paths apply to this documentation-only update.
+
+The broad reconciliation check reported stale architecture documentation and was stopped during its repository-wide freshness scan; the full reconciliation check did not complete.

@@ -24443,3 +24443,11 @@ Recorded `results/operational_retro_2026_11_814.json` with all prefilled timing 
 - 2026-12-01: Exp9647: Qualify 13-task V816 contract, retain passed V815 Phase 1 authorities, and isolate V780-V815 lineage under current_milestone_only_v1 (⚠️ Research Finding) — honest_verdict=complete_disqualified_v816_contract; results/experiment_9647_v816_contract.json
 - 2026-12-01: Exp9649: Advance Victris continuous self-learning to v17 with PACE Proactive Adaptive Conformal Inference (ICML 2026), Recursive-Selection Conformal Calibration (2610.12937), Conformal Abstention Policy Learning (2502.03159), and 17-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_null_victris_v17_pace_recursive_conformal; results/experiment_9649_v816_victris_pace_recursive_conformal.json
 - 2026-12-01: Exp9659: Reconcile thirteen V816 outcomes under current_milestone_only_v1, preserve V789-V815 lineage, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries (✅ Complete) — honest_verdict=complete_positive_v816_reconciliation; results/experiment_9659_v816_capstone.json
+
+
+### Milestone 2026.12.816 — operational retrospective
+
+- Recorded [the operational retrospective](../results/operational_retro_2026_12_816.json) with the locked 44.4-minute wall time, 3 completed experiments, and 1 compute-bound entry.
+- Exp9647 took 40.56 minutes and dominates recorded elapsed time; the timing data does not explain its internal cost.
+- GPU monitoring and parallel-model runner evidence have no data available this milestone. The supplied GPU-idle flag is preserved without claiming efficient utilization or a DualGPURunner failure.
+- Recommend phase timers for contract qualification and GPU/model-concurrency telemetry. The savings field credits no measured improvement; acceptance counts are unavailable.

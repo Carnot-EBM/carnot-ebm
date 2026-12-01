@@ -7992,3 +7992,11 @@ criteria. This operational record makes no scientific-result claim.
 - theme: Operational efficiency of forward qualification, synthesis preparation, and milestone gate checks.
 - key result: Exp9635 was the longest compute-bound entry; phase timing and GPU monitoring are needed to explain execution cost and assess utilization. Concurrent-model runner selection has no data available this milestone.
 - acceptance: unknown/unknown criteria met — acceptance criteria and pass counts have no data available this milestone; experiment completion does not establish acceptance.
+
+
+### Milestone 2026.12.816
+
+- exp_range: exp9647-exp9659 (recorded entries: exp9647, exp9649, exp9659)
+- theme: Execution cost of contract qualification and milestone reconciliation.
+- key result: Compute-bound Exp9647 took 40.56 minutes within the 44.4-minute milestone. Its internal cause is unknown; GPU utilization and parallel-runner evidence have no data available this milestone. Phase timing and execution telemetry are the next tooling priorities.
+- acceptance: unknown/unknown criteria met — no data available this milestone; completed experiments do not establish acceptance.
