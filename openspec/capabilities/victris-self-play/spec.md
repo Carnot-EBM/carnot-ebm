@@ -26,3 +26,72 @@ Across deterministic coupled opponent-shift trajectories, `OnlineCoupledConforma
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-VICTRIS-9622-V15 | Implemented (`python/carnot/victris/coupled_conformal_shield.py`, `scripts/experiments/experiment_9622_v814_victris_coupled_conformal_shield.py`, `results/experiment_9622_v814_victris_coupled_conformal_shield.json`) | Implemented (`tests/python/test_victris_coupled_conformal_shield_9622.py`) |
+
+## REQ-VICTRIS-9636-MONITOR: v16 online evidence guard (FR-11)
+
+The v16 guard SHALL compose with v15 without changing historical files. It SHALL
+monitor randomized sequential PIT ranks with predictable histogram density bets,
+a proper geometric prior over changepoints, and log-space mixture evidence.
+Posterior changepoint probabilities SHALL include the unstarted prior tail.
+Anytime validity requires exchangeable stable PIT observations and independent
+randomized ties; synthetic fixtures SHALL NOT establish live calibration.
+
+### SCENARIO-VICTRIS-9636-MONITOR
+
+Stable and shifted PIT streams, tied values, invalid inputs, density normalization,
+mixture arithmetic, and posterior mass conservation are checked independently.
+
+## REQ-VICTRIS-9636-MARGIN: closed-loop margin evidence
+
+Candidate margins SHALL use nonnegative sequential bets against conditional
+exceedance risk at least alpha, with simultaneous candidate error allocation.
+Certification SHALL NOT claim transfer to arbitrary future shifts. The guard
+SHALL fail closed on missing feedback, detected drift, or missing certification.
+
+### SCENARIO-VICTRIS-9636-MARGIN
+
+Safe observations accumulate certificates; violations reduce evidence; missing
+feedback and drift prevent certification from authorizing a candidate action.
+
+## REQ-VICTRIS-9636-CONFORMAL: confounded and batch e-prediction
+
+Observed confounders SHALL enter the smoothed backdoor e-value construction
+(2603.11134, equations 2 and 4). Ambiguous annotations SHALL average valid
+e-values. Batch score e-values SHALL normalize by the augmented sample mean,
+with predictable mixing and capital updates only after outcome release.
+Conditional batch exchangeability is required; no arbitrary dependence claim.
+Decision-loss-aware split conformal diagnostics (2409.20534) SHALL select
+uncertainty shape on training data and calibrate on a separate split. No model
+training or full neural end-to-end reproduction is claimed.
+
+### SCENARIO-VICTRIS-9636-CONFORMAL
+
+Independent formula checks cover confounder adjustment, ambiguous-label
+averaging, released-label capital, zero scores, and coupled constraint loss.
+
+## REQ-VICTRIS-9636-QUALIFY: current milestone qualification and honest publication
+
+The producer SHALL authenticate v1-v11 and pinned v15 readiness, record v12
+readiness zero and V812/V813 zero execution, and retain sixteen archive versions.
+Elo SHALL use measured fixture utilities without generation-index bonuses and
+SHALL identify surrogate matchups as synthetic, never held-out arena games.
+Gates SHALL require all owned checks and direct importers, strict types, scoped
+lint and format, spec references, zero missing/excluded owned statements, cold
+replay, and the external 1000 ms wall-clock reply budget. All other timing is
+measurement only. Older Victris tests and the repository Python suite SHALL run
+after gates, each with a 300 second safety cap and clean COVERAGE_* environment;
+health outcomes SHALL NOT affect readiness or verdicts. Every score artifact
+SHALL carry gate_policy=current_milestone_only_v1. Publication SHALL use
+primary_publication, unchanged adversarial verification and strict row lint.
+
+### SCENARIO-VICTRIS-9636-QUALIFY
+
+Missing checks, failed owned coverage, altered source/logs, replay tampering,
+invalid date, and an unavailable simulator fail honestly. An offline qualified
+run has verdict complete_null_victris_v16_pitmonitor_evalue_guard, zero held-out
+matches, no model loads and no generated tokens. Health failures cannot change
+the readiness reduction; changing internal timing alone cannot change it.
+
+Implementation: `python/carnot/victris/pitmonitor_evalue_guard.py` and
+`scripts/experiments/experiment_9636_v815_victris_pitmonitor_evalue_guard.py`.
+Tests: `tests/python/test_victris_pitmonitor_evalue_guard_9636.py`.
