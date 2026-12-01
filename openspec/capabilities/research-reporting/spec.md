@@ -123218,3 +123218,49 @@ Private real CLI replay outside the checkout without PYTHONPATH accepts intact
 evidence and rejects changed sidecars, sources, coverage and aggregate scores.
 Flushed phase boundaries and supervised subprocess heartbeats preserve progress.
 Final ops/status/changelog/BMAD reconciliation is delegated to the conductor.
+## V816 unconditional capstone (Exp9659)
+
+### REQ-REPORT-9659-V816
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate
+both complete V816 contracts and thirteen ordered tasks, Exp9647 through Exp9659.
+Retain Exp9634 and Exp9635 as authenticated V815 evidence, not new V816 tasks.
+Accept exact producer primaries or explicit scheduler skips. Missing scientific
+primaries remain absent. Distinguish missing_file, missing_field, false and zero.
+Preserve V789-V815 source bytes, zero-execution records and original verdicts.
+Move bulky historical outcomes and retirement tables to hashed sidecars with counts.
+Keep the primary strictly below 10,485,760 bytes, targeting less than 7 MB.
+
+Administrative readiness depends only on current owned checks and direct importers,
+including 100 percent statement coverage with zero exclusions and actual CLI children.
+Require scoped Ruff, strict mypy, spec tracing and private outside-checkout replay
+and tamper controls for E2E-018/021. Run bounded historical and repository health
+after gates. Record every health failure and timeout with affects_gate=false.
+Gate policy is current_milestone_only_v1. Durations are measurements; tests assert
+no wall-clock bounds. Never require a positive upstream science gate for accounting.
+
+Recompute two static, seven learning and three CES bounds from eligible independent
+rows only. Missing rows leave all scientific branches terminal blocked and metrics
+undefined. Preserve all descriptive shadows and exact continuation conditions.
+Recompute historical publication gates G1-G4 and unmet_gates; current science paper
+readiness and independent generalization remain false/zero. MODEL_SPECS=[] and all
+model invocation counters remain zero. Publish only replayed, adversarially verified
+and strict-row-checked bytes through primary_publication. Final ops and BMAD updates
+are conductor-owned for this task.
+
+### SCENARIO-REPORT-9659-V816-CONTROLS
+
+Reject full-contract drift, source/sidecar/log tampering, rehashed aggregate changes,
+unaccounted tasks, missing checks and incomplete owned coverage. Failed historical
+health cannot change administrative readiness. Private actual CLI execution accepts
+valid replay and rejects date, missing input and aggregate tampering. Preserve the
+observed Exp9647 contract score zero, Exp9648 scheduler block and qualified offline
+Exp9649 null without claiming a held-out match or a new runtime diagnosis.
+
+Implementation: `python/carnot/reporting/v816_capstone.py`,
+`python/carnot/reporting/v816_capstone_evidence.py` and
+`scripts/experiments/experiment_9659_v816_capstone.py`.
+Frozen authority: `openspec/change-proposals/v816-capstone-inputs.json`.
+Controls: `tests/python/test_v816_capstone_9659.py`.
+Primary: `results/experiment_9659_v816_capstone.json`.
+
