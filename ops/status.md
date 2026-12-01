@@ -1,5 +1,33 @@
 # Carnot — Operational Status
 
+## Milestone 2026.11.814 — operational retrospective
+
+The retrospective and append-only log entries are recorded. The locked artifact retains 2 synthesis-only experiments, 6.6 wall-time minutes, and 0 compute-bound tasks. Exp9632 is the synthesis profiling priority; its internal cause is unmeasured. GPU telemetry has no data available this milestone, GPU idle remains `null`, and no eligible DualGPURunner task is evidenced. Phase timing, verified lineage reuse trials, and direct experiment timestamps are recommendations; savings and acceptance are unmeasured.
+
+**Last Updated:** 2026-11-30 (V814 capstone test repair)
+
+## 2026-11-30 — V814 capstone test repair
+
+The four reproduced V814 failures came from authenticating the growing live
+conductor log after completion. The historical input loader now registers the
+exact completed Exp9632 primary and selects its capstone configuration, so private
+replay authenticates the retained original log. It also reads complete work files
+from a text stream without caching a redundant parsed work object; the memory
+watchdog remains active. V811 and V814 projection caches now distinguish consumer
+schemas, preserving required fields when earlier capstones run first.
+Fresh projection misses use the existing compact reader for Exp9241/Exp9255
+validation tables and Exp9256's 835 MB corpus table while preserving historical
+roots. The reader also handles a final trimmed JSON field. V811 historical-work
+authentication uses the existing bounded reference-prefix read after full byte
+authentication, and work publication and canonical hashing stream nested
+dictionaries with exact byte parity. Previously captured writer aliases use the
+bounded writer when available. Ordinary producer reads avoid duplicate byte/text
+input buffers.
+
+All original V814 test bytes, existing scientific assertions, and
+`scripts/research_conductor.py` are preserved. Added controls cover private-copy
+tampering, redundant work caching, and warm-cache/fresh-process parity.
+
 **Last Updated:** 2026-11-30 (conductor unblock)
 
 ## 2026-11-30 UTC — Conductor unblock: agent process-tree kill and validation gate policy

@@ -1,0 +1,41 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.11.814",
+  "generated_at": "2026-12-01T01:25:53Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 6.6,
+  "experiments_completed": 2,
+  "compute_bound_experiments_count": 0,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9632: Reconcile fourteen V814 outcomes, preserve V789-V813 lineage, enforce <",
+      "duration_minutes": 6.55,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9622: Fix clean-env Victris direct_consumers and advance Victris to v15 with ",
+      "duration_minutes": 0.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": null,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The 2 recorded experiments were synthesis-only and used 6.6 minutes of milestone wall time. Exp9632 took 6.55 minutes and Exp9622 took 0.01 minutes, so reconciliation dominates the recorded durations, with no measured cause for its cost. With 0 compute-bound experiments and no GPU monitor, compute-bound timing, GPU efficiency, and parallel-model runner usage have no data available this milestone.",
+  "bottlenecks_identified": [
+    "Exp9632 synthesis reconciliation is the dominant recorded cost at 6.55 minutes, compared with 0.01 minutes for Exp9622; this is a profiling target, with no demonstrated implementation fault.",
+    "Disk-mtime reconstruction provides no phase timings to explain the reconciliation duration, limiting the choice of a targeted optimization."
+  ],
+  "improvements_suggested": [
+    "Instrument synthesis reconciliation phases for evidence loading, lineage checks, validation, and artifact writing so the dominant phase can be optimized.",
+    "Trial a content-hash index for unchanged lineage evidence in the reconciliation command, with freshness checks before reuse; measure the effect before adopting it.",
+    "Record experiment start and finish timestamps in a structured timing ledger, retaining disk-mtime reconstruction as an explicitly labeled fallback."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Profile the synthesis reconciliation command before selecting an optimization; Exp9632 dominates the recorded durations.",
+    "Measure whether verified reuse of unchanged lineage evidence reduces reconciliation time.",
+    "Capture direct experiment timestamps to make milestone timing independent of file modification times."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Compute-bound ranking and causes: no data available this milestone. GPU telemetry: no data available this milestone; no compute-bound task was recorded, so GPU efficiency cannot be assessed and no eligible parallel-model task or DualGPURunner failure is evidenced. The savings estimate remains 0 because the proposed changes have no measured comparison; acceptance counts were not supplied."
+}

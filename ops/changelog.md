@@ -1,5 +1,27 @@
 # Carnot — Changelog
 
+## 2026-11-30 — Repair V814 retained-input replay and projection caches
+
+- Register completed Exp9632 with its exact primary SHA256 and capstone input
+  configuration, using authenticated retained conductor-log bytes for private
+  replay after live log appends.
+- Parse authenticated historical work files from a text stream without retaining
+  a second full parsed work object; preserve the existing memory watchdog.
+- Namespace V811 and V814 projected producer cache entries by consumer module and
+  source digest, preventing earlier schemas from dropping required fields and
+  causing fresh CLI replay to report `producer_drift`.
+- Use the existing compact reader for fresh Exp9241/Exp9255/Exp9256 projection
+  misses while preserving historical roots, handle final trimmed JSON fields,
+  and distinguish the two compact-cache schemas. Avoid duplicate byte/text
+  buffers in ordinary producer reads, bound V811 historical reference reads,
+  and stream nested dictionaries for work publication and canonical hashing
+  without changing JSON bytes or complete byte authentication. Route captured
+  writer aliases through the bounded writer while preserving optional-cache
+  behavior.
+- Add private-copy tampering, redundant-cache, and two schema-collision controls.
+  Preserve every original V814 test byte, prior implementation, source hash checks,
+  and `scripts/research_conductor.py` (REQ-CONDUCTOR-FIXGATE-1).
+
 ## 2026-11-30 UTC — Conductor unblock: agent process-tree kill and validation gate policy
 
 - User instruction: "diagnose", then "1 + 3, plus 2".
@@ -24384,3 +24406,7 @@ no milestone was activated and no historical failure or quarantine was cleared.
 - 2026-11-30: Exp9580: Advance Victris to v12 with Optimal Alternating Regret OLO/OCO (2608.24731), Pooled Cost Projection Energy-Weighted Conformal Control (OpenReview 2026), Audit-Certified Conformal Routing (OpenReview 2026), and 12-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_disqualified_victris_v12_optimal_alt_regret; results/experiment_9580_v811_victris_optimal_alt_regret.json
 - 2026-11-30: Exp9590: Reconcile fourteen V811 outcomes, preserve V789-V810 lineage, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries (⚠️ Blocked) — honest_verdict=complete_blocked_declared_gate; results/experiment_9590_v811_capstone.json
 - 2026-11-30: Exp9622: Fix clean-env Victris direct_consumers and advance Victris to v15 with Online Conformal Shielding under Coupled Shifts (NeurIPS 2026), Two-Sided Conformal Evidence Sets (2611.10335), CAELUM (2611.10738), CARM (2611.06151), TRACE (2611.34954), Stability-Compensated CA-OCRC, and 15-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_null_victris_v15_coupled_conformal_shield; results/experiment_9622_v814_victris_coupled_conformal_shield.json
+
+### Milestone 2026.11.814 — operational retrospective
+
+Recorded `results/operational_retro_2026_11_814.json` with all prefilled timing fields preserved: 2 synthesis-only experiments, 6.6 wall-time minutes, and 0 compute-bound experiments. Exp9632 accounts for the dominant recorded duration (6.55 minutes versus Exp9622 at 0.01 minutes); its internal cost is unmeasured. GPU telemetry has no data available this milestone, GPU idle remains `null`, and no eligible DualGPURunner task is evidenced. Recommend synthesis phase timing, a measured trial of verified lineage reuse, and direct experiment timestamps. Estimated savings remain 0% pending measurement.

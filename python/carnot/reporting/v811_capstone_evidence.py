@@ -245,9 +245,20 @@ def project(value: Json) -> Json:
 
 def load_projected(path: Path) -> Json:
     """Cache projected producer dictionaries by exact stat and digest identity."""
-    digest = _digest(path)
+    digest = f"{__name__}:{_digest(path)}"
     if digest not in _PROJECTED_CACHE:
-        _PROJECTED_CACHE[digest] = project(json.loads(path.read_bytes()))
+        value = (
+            _digest_cache.load_compact_primary(path, preserve_historical_roots=True)
+            if path.name
+            in {
+                "experiment_9241_v787_contract.json",
+                "experiment_9255_v788_contract.json",
+                "experiment_9256_v788_corpus_prefilter.json",
+            }
+            else json.loads(path.read_text(encoding="utf-8"))
+        )
+        _PROJECTED_CACHE[digest] = project(value)
+        del value
     return project(deepcopy(_PROJECTED_CACHE[digest]))
 
 
@@ -434,7 +445,9 @@ def authenticate(root: Path, raw: Path) -> Json:
             )
             checks.append(gate)
             if gate["passed"]:
-                historical = json.loads(path.read_bytes())
+                with path.open("rb") as stream:
+                    head = stream.read(2_000_000)
+                historical = json.loads(head[: head.find(b',\n  "values": {')] + b"\n}\n")
                 bindings.extend(historical["snapshots"].values())
                 if include_operands:
                     bindings.extend([*historical["operands"].values(), *historical["code"]])

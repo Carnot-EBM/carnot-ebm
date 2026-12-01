@@ -78,7 +78,13 @@ def _fast_canonical_hash(value: Any) -> str:
 
 
 def _fast_atomic_json(path: Path, value: Any) -> None:
-    """Write bulky compact tables in one buffer and seed the digest cache."""
+    """Use bounded historical writes when available, retaining optional cache fallback."""
+    writer = getattr(
+        sys.modules.get("carnot.reporting.historical_contract_inputs"), "atomic_json", None
+    )
+    if writer is not None:
+        writer(path, value)
+        return
     hit = _vo_hit(value)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = (

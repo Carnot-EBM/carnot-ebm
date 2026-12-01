@@ -122717,3 +122717,196 @@ Tests independently verify Online Conformal Shielding under Coupled Distribution
 | Requirement | Implementation | Tests |
 |---|---|---|
 | REQ-VICTRIS-9622-V15 | Implemented (`python/carnot/victris/coupled_conformal_shield.py`, `scripts/experiments/experiment_9622_v814_victris_coupled_conformal_shield.py`, `results/experiment_9622_v814_victris_coupled_conformal_shield.json`) | Implemented (`tests/python/test_victris_coupled_conformal_shield_9622.py`) |
+
+### REQ-REPORT-9632-V814 (REQ-REPORT-9520-V814, REQ-REPORT-9520-V812): Unconditional V814 outcome accounting, compact hashed sidecars (<10 MB), and V789-V813 history preservation with zero current model work
+
+Exp9632 SHALL authenticate both complete V814 contracts
+(`openspec/change-proposals/research-roadmap-vNEXT.md`
+`sha256:c54baba9a279fdb4815bbd0b5f107df250aae6c52c92cf6a7a16608e849dfe55` and
+`research-roadmap.yaml`
+`sha256:68543abaf1060edff91336bd989d83bf097bfba9a11ea15ad366d5021e8db181`) and
+all fourteen V814 task outcomes in exact order (`exp9619-contract` through
+`exp9632-capstone`). It SHALL accept canonical primary deliverables or explicitly
+identified scheduler skips while keeping absent scientific primaries absent; no
+positive upstream gate applies to this unconditional capstone.
+
+Exp9632 SHALL preserve the authenticated V789 through V813 record explicitly:
+- V789 Exp9270 (`sha256:2c13ec623618640f04468164f27cb315fca3aba06c8d2ad888919e19130e6831`)
+  passed `corpus_scan_ready_score=1` across 775,834 files; Exp9271
+  (`sha256:6f593b2e0306410b78d9c5bd8cbf83e2147ce2cde04f205f3b0c6843427302c1`) ran
+  1,226 nodes and exposed five mechanical shard defects.
+- V790 Exp9296 (`sha256:f1305aa957e2776af69e02d3d7845d8d7ba1a0f8528da41c93456ecf59ab6be8`)
+  passed `reconciliation_ready_score=1`.
+- V791 Exp9297 (`sha256:dc4fa4827bfd906141bff48ce9b336dfb36c2366186229585dd167c483bbe75c`)
+  blocked on planner mismatch and `direct_consumers_v788_contract` timeout; Exp9298
+  pre-gate skipped; Exp9300
+  (`sha256:0f0900b09a3d56852887208b9c3dd2f3fea8e3bf36466b4da4a0506338e06d80`) passed
+  `victris_conformal_belief_ready_score=1` offline.
+- V792 Exp9311 (`sha256:485f96af05600a1a09f2528a0c48369b77128651781b884167e7b48e79a27cee`)
+  passed `replay_authority_ready_score=1`, `source_ready_score=1`,
+  `static_methods_ready_score=1`, and `online_methods_ready_score=1` across all 14 consumer
+  shards and blocked solely on 4-vs-14 planner truncation (`contract_ready_score=0`);
+  Exp9312 pre-gate skipped; Exp9314
+  (`sha256:b6fb1e37ce660a0068bab47e9980d6981d3a1cb60e0e0dc7ca73b850379706c9`) passed
+  `victris_td_calibration_ready_score=1` offline (`max_tick_ms=0.7515`,
+  `arena_sim_installed=false`).
+- V793 Exp9325 (`sha256:73d76058dd920005543c2fa396258a91aeb67733182d2c72aa81a7712a220de9`)
+  passed all six gates (`contract_ready_score=1`, `replay_authority_ready_score=1`,
+  `source_ready_score=1`, `static_methods_ready_score=1`, `online_methods_ready_score=1`,
+  `required_checks_passed=true`) across 16 of 16 shards; Exp9326
+  (`sha256:b890aeb3fdc3e575e054d01b9176a563a3681bd748826e363b7d68119cd2c4a6`) passed
+  `five_defect_controls=true` and 12 of 13 Exp9271 shards before disqualifying on four
+  mechanical residuals (`shard_remediation_ready_score=0`); Exp9327
+  (`sha256:5d698d50669f23a66727f75501fc75cb451d1b1c3314d1b1977573327342c750`) pre-gate
+  blocked; Exp9328 and Exp9338 skipped on pre-tests; Exp9329 through Exp9337 skipped on
+  retired upstream.
+- V794 through V804 zero-execution lineage (`results/operational_retro_2026_11_794.json`
+  through `results/operational_retro_2026_11_804.json`, each `experiments_completed=0`,
+  alongside their preserved queue and design SHA256 digests) is preserved explicitly with
+  zero fabricated primary artifacts.
+- V805 through V810 authenticated lineage (V805/V806/V807/V808 3-executed lineage, V809
+  5-executed lineage, and V810 4-executed lineage) is preserved byte-for-byte.
+- V811 (2026.11.811) is authenticated byte-for-byte with 3 executed tasks (Exp9577
+  `sha256:c959932bdaa7ad8db71f9339327ab3f0b92231645c61b7b762c172c4d10a5486`,
+  `contract_ready_score=0`, 38/41 shards passed; Exp9580
+  `sha256:2c0a5a958c1bca352214ffb1b2d7da1b6a2df33e32cce77884968dec86600d0e`,
+  `victris_v12_ready_score=0`, 6/6 offline gates and 100% coverage passed, disqualified
+  solely on `direct_consumers`; Exp9590
+  `sha256:983292e69f6df2ad1c631bb98c8cd771d6ff8d7e7e2494cc66601e9a7a8a098b`,
+  `reconciliation_ready_score=1`, `verdict_class=blocked`), 1 pre-gate block (Exp9578
+  `sha256:44f81ada5826e8eb3640da3a6504e07afaa07671c06697b5413c49bc10b244db`), 10
+  scheduler skips (Exp9579, Exp9581 through Exp9589), preserved design
+  `openspec/change-proposals/research-roadmap-v811-preserved-20261130.md`
+  (`sha256:d3862a0dff8fedfd360786345249bf9e53656d61baa59ef4d10ac97f67cb012c`),
+  preserved queue `openspec/change-proposals/research-roadmap-v811-queue-preserved-20261130.yaml`
+  (`sha256:3a6919d641c7543352cd0c746511d9c31145010873db4bd7b4b8e61c776449ef`),
+  `openspec/change-proposals/v811-contract-inputs.json`
+  (`sha256:8f90f3e54b69d4470a4893af37e124862e93c7d3f71a2b590f0354dca26d0c4f`),
+  `openspec/change-proposals/v811-capstone-inputs.json`
+  (`sha256:d113ced66bb81f0947e8ddf121d4ea47c0748d29b963ab38de384565fc6cce81`), and
+  `results/operational_retro_2026_11_811.json`
+  (`sha256:7539456ae4e9325260d3340d51157d18b880124deb87b9a852cda394cb6393a3`,
+  `experiments_completed=3`).
+- V812 (2026.11.812) and V813 (2026.11.813) zero-execution lineage is authenticated
+  byte-for-byte: V812 preserved design
+  `openspec/change-proposals/research-roadmap-v812-preserved-20261130.md`
+  (`sha256:69ac2669d25c4702480542b6993acd488fc4fe4fb774f560ad21701ff4ba9aa7`),
+  preserved queue `openspec/change-proposals/research-roadmap-v812-queue-preserved-20261130.yaml`
+  (`sha256:e1cb6dec134aef2916d71d51e7bc927efd946d3a50311e417ff78afe6d65c11c`),
+  `openspec/change-proposals/v812-contract-inputs.json`
+  (`sha256:7cc9d612c97d33971feef4a5e622c708b8e435f05cc846003cd20f9656cd6a7b`), and
+  `results/operational_retro_2026_11_812.json`
+  (`sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53`,
+  `experiments_completed=0`); V813 preserved design
+  `openspec/change-proposals/research-roadmap-v813-preserved-20261130.md`
+  (`sha256:a8e78f546cbc29ade74e4eda516ea7b758148a75a17ccf8bfc47f6ef6ee6859e`),
+  preserved queue `openspec/change-proposals/research-roadmap-v813-queue-preserved-20261130.yaml`
+  (`sha256:008d1b9ee8816440ad44d27eb1786a13ef725e2b0b7822e07b9a1a76802562ed`), and
+  `results/operational_retro_2026_11_813.json`
+  (`sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb`,
+  `experiments_completed=0`, `timing_integrity_mismatch=true`) with zero fabricated V812
+  or V813 primaries.
+
+Exp9632 SHALL reduce the two original static bounds, seven original learning bounds,
+three secondary CES ranking bounds, descriptive ambiguity, selective-deferral,
+spline-support, conformal-risk, CRC-feasibility, SCoRE e-value, CA-OCRC,
+partial-verification, stability-plasticity, and rare-error thermodynamic-floor branches,
+and the Victris v15 Online Conformal Shielding under Coupled Distribution Shifts
+(`NeurIPS 2026`), Two-Sided Conformal Evidence Sets (`arXiv:2611.10335`), CAELUM
+(`arXiv:2611.10738`), CARM (`arXiv:2611.06151`), and TRACE (`arXiv:2611.34954`) outcome
+(`exp9622-victris-coupled-conformal-shield`, `victris_v15_ready_score=1`,
+`clean_env_direct_consumers_passed=true`) from independently eligible rows only. It
+SHALL keep `missing_file`, `missing_field`, and observed `0` distinct, keep the primary
+JSON deliverable strictly below 10 MB (`10_485_760` bytes, target `< 7 MB`) by writing
+bulky preserved historical retirement and outcome tables (including
+`preserved_v805_retirement` through `preserved_v811_retirement` and detailed
+`retirement_recommendations`) to hashed compact sidecar JSON files listed in
+`compact_table_references`, recompute stable historical G1 through G4 publication gates
+via `scripts/publication_gate.py --json`, report `unmet_gates` separately from
+`current_science_paper_ready=false`, and apply repeated-verdict retirement
+recommendations only to authenticated repeated failed execution scope without editing
+`ops/exclusion_manifest.yaml` directly. Declare `no_model_load`, `MODEL_SPECS=[]`,
+`current_llm_invocations=0`, and `generated_tokens=0`.
+
+#### SCENARIO-REPORT-9632-V814 (SCENARIO-REPORT-9520-V814, SCENARIO-REPORT-9520-V812): Fourteen ordered V814 outcomes, compact hashed sidecars (<10 MB), and preserved V789-V813 record
+
+All fourteen V814 slots (`exp9619-contract` through `exp9632-capstone`) are accounted in
+exact order:
+- Exp9619 records an authenticated pre-test timeout scheduler log skip
+  (`primary_status="missing_file"`,
+  `scheduler_honest_verdict="skipped_pretest_timeout_self_heal_failed"`).
+- Exp9620 and Exp9621 record authenticated pre-emptive upstream-retired scheduler log
+  skips (`primary_status="missing_file"`,
+  `scheduler_honest_verdict="blocked_upstream_retired"`).
+- Exp9622 closes Exp9580's clean-env `direct_consumers` defect
+  (`clean_env_direct_consumers_passed=true`) and qualifies Victris v15 Online Conformal
+  Shielding under Coupled Distribution Shifts (`NeurIPS 2026`), Two-Sided Conformal
+  Evidence Sets (`arXiv:2611.10335`), CAELUM (`arXiv:2611.10738`), CARM
+  (`arXiv:2611.06151`), TRACE (`arXiv:2611.34954`), and carried v13/v14 conformal
+  controllers across fifteen sub-5ms archive generations (`v1_exp9258` through
+  `v15_exp9622`) with 100.0 percent owned statement coverage (`victris_v15_ready_score=1`,
+  `verdict_class="null"`,
+  `honest_verdict="complete_null_victris_v15_coupled_conformal_shield"`,
+  `required_checks_passed=true`, `arena_sim_installed=false`,
+  `heldout_matches_played=0`).
+- Exp9623 through Exp9631 record authenticated pre-emptive upstream-retired scheduler log
+  skips (`primary_status="missing_file"`,
+  `scheduler_honest_verdict="blocked_upstream_retired"`).
+- Exp9632 records the capstone self slot (`reconciliation_ready_score=1`,
+  `honest_verdict="complete_blocked_declared_gate"`).
+
+#### SCENARIO-REPORT-9632-V814-CONTROLS (SCENARIO-REPORT-9520-V814-CONTROLS, SCENARIO-REPORT-9520-V812-CONTROLS): Compactness guard (<10 MB), strict operands, tamper rejection, and private CLI controls
+
+The Victris continuation condition SHALL retain the complete simulator-wheel SHA256
+from the authenticated Exp9622 simulator precondition receipt; an abbreviated hash cannot
+identify the exact resource required to reopen that branch.
+
+#### SCENARIO-REPORT-9632-V814-FROZEN-INPUTS: Replay after live conductor progress
+
+The completed V814 capstone SHALL be registered with the historical input loader using
+its exact primary SHA256 and its own capstone configuration. Private replay SHALL use
+the authenticated retained source snapshots, including the original conductor log,
+so later live log appends cannot invalidate the completed run. Private input copies
+SHALL remain independent of the retained sources, and changed private bytes SHALL be
+rejected on reuse without replacing them or weakening source hash checks.
+The loader SHALL authenticate the complete work file before parsing it from a text
+stream and retain only its source recipe, without caching a second full work object
+alongside replay evidence; the existing per-test memory watchdog remains enforced.
+Shared producer projection caches SHALL distinguish the V811 and V814 consumers
+from earlier projection schemas so warm-cache replay retains every required field
+and produces the same result as a fresh CLI process.
+Fresh V811/V814 cache misses for the retained Exp9241/Exp9255 contract and Exp9256
+corpus producers SHALL use the existing bounded metadata reader, preserving required
+metadata (including historical input roots) and authenticating the complete source
+digest without materializing unused inline validation and scan tables. Compact
+reader caches SHALL distinguish calls preserving historical roots from older calls
+that omit those roots.
+V811 historical-work authentication SHALL use the existing V814 bounded prefix
+read for reference metadata after checking the complete original work-file hash,
+without allocating the unused inline producer values from those historical works.
+Work publication SHALL stream nested metadata dictionaries rather than allocate
+whole-work JSON strings, preserving exact sorted and indented JSON bytes and
+canonical digests under the existing per-test memory limit.
+Writer aliases captured before historical helpers load SHALL delegate to the
+bounded writer once available, retaining the existing fallback for optional
+historical modules and the existing serialization-cache behavior.
+The bounded reader SHALL accept trimmed arrays in both the final JSON field and
+fields followed by a comma, without changing the retained metadata.
+
+The primary JSON deliverable `results/experiment_9632_v814_capstone.json` remains
+strictly below 10 MB (`10_485_760` bytes, target `< 7 MB`) by writing bulky historical
+retirement and outcome tables (including `preserved_v805_retirement` through
+`preserved_v811_retirement` and detailed `retirement_recommendations`) to hashed sidecars
+in `compact_table_references`, with `compact_guard` and cold replay rejecting any
+oversized primary or tampered sidecar hash. Owned unit and real CLI child statement
+coverage is 100 percent with zero exclusions; scoped Ruff check/format, strict mypy, spec
+coverage, and outside-checkout private CLI E2E-018/021 checks pass.
+
+## Implementation Status (REQ-REPORT-9632-V814)
+
+| Requirement | Implementation | Tests |
+|---|---|---|
+| REQ-REPORT-9632-V814 | Implemented (`python/carnot/reporting/v814_capstone.py`, `python/carnot/reporting/v814_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_reduction.py`, `scripts/experiments/experiment_9632_v814_capstone.py`, `results/experiment_9632_v814_capstone.json`) | Implemented (`tests/python/test_v814_capstone_9632.py`) |
+| SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Implemented (`python/carnot/reporting/__init__.py`, `python/carnot/reporting/historical_contract_inputs.py`, `python/carnot/reporting/v811_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_evidence.py`) | Implemented (`tests/python/test_v814_capstone_9632.py`: private-copy drift, nested serialization, two warm-cache and six bounded-reader controls; `tests/python/test_reporting_serialization_cache.py`: optional-cache and import-order parity) |
+| REQ-REPORT-9520-V814 | Implemented (`python/carnot/reporting/v814_capstone.py`, `python/carnot/reporting/v814_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_reduction.py`, `scripts/experiments/experiment_9632_v814_capstone.py`, `results/experiment_9632_v814_capstone.json`) | Implemented (`tests/python/test_v814_capstone_9632.py`) |
+| REQ-REPORT-9520-V812 | Implemented (`python/carnot/reporting/v814_capstone.py`, `python/carnot/reporting/v814_capstone_evidence.py`, `python/carnot/reporting/v814_capstone_reduction.py`, `scripts/experiments/experiment_9632_v814_capstone.py`, `results/experiment_9632_v814_capstone.json`) | Implemented (`tests/python/test_v814_capstone_9632.py`) |

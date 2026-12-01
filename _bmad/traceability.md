@@ -1,6 +1,17 @@
 # Carnot — Traceability Matrix
 
-**Last Updated:** 2026-11-29 (V811 replay and complete YAML cache repair)
+**Last Updated:** 2026-11-30 (V814 frozen-input and projection cache repair)
+
+## V814 frozen-input and projection cache repair — 2026-11-30
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9632-V814 / SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Register the exact completed V814 capstone and select its capstone configuration; replay retained conductor-log bytes in independent private copies | `test_frozen_inputs_preserve_log_and_reject_private_drift` checks original hash custody, independent copies, and rejection of changed private inputs |
+| SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Authenticate full historical work bytes, parse from a text stream, and cache the source recipe without retaining a second full work object | The frozen-input regression asserts the work digest is absent from the JSON object cache; the standard per-test memory watchdog remains active |
+| SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Namespace V811/V814 projected producer cache entries by consumer module and source digest | Two cache controls warm the earlier V810 schema and require complete V811/V814 fields; predecessor and current real CLI replay tests verify fresh-process parity |
+| SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Stream unused Exp9241/Exp9255 validation and Exp9256 scan tables through the existing compact reader while preserving historical roots; handle final trimmed fields and avoid duplicate byte/text buffers | Six bounded-reader controls reject whole-table reads, require the compact reader, preserve expected metadata, and distinguish default and root-preserving cache entries |
+| SCENARIO-REPORT-9632-V814-FROZEN-INPUTS | Read V811 historical reference prefixes after full byte authentication; stream nested dictionaries for publication and canonical hashing; route captured writer aliases through the bounded writer | Original capstone controls keep the memory watchdog active; a new serialization control requires exact sorted/indented bytes, bounded canonical hashing and captured-alias parity; five serialization-cache controls preserve optional-cache/import-order behavior |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve all original V814 test bytes and conductor bytes; add only regression tests | Original-test reconstruction matches repair-start SHA256 `ecbb7722cdd89b47cc6cb52f47fcdb92c4b42935e82f4aa05be8336ff4cc8ff4`; conductor SHA256 remains `dcba236e25d284a5f015f8f215c36ad6c2adea24dd048689b99860727813a46f` |
 
 ## Reporting cache and private output repair — 2026-11-22 UTC
 

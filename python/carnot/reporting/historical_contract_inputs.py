@@ -280,6 +280,10 @@ CAPSTONES = {
         "experiment_9590_v811_capstone.json",
         "sha256:983292e69f6df2ad1c631bb98c8cd771d6ff8d7e7e2494cc66601e9a7a8a098b",
     ),
+    814: (
+        "experiment_9632_v814_capstone.json",
+        "sha256:97f2711b1e7db51ed7eacc322f99e4b0a989747e8a8ff7602dde9a9f8065b52c",
+    ),
 }
 
 
@@ -295,16 +299,17 @@ def _digest(path: Path) -> str:
 
 def _table_chunks(value: Any, indent: int | None = None) -> Iterator[str]:
     """Encode inventory dictionaries in bounded pieces without doubling whole-table buffers."""
-    if isinstance(value, dict) and value and indent in (None, 0):
-        child_indent = -1 if indent is None else indent + 1
-        prefix = "\n" + "  " * (indent + 1) if indent is not None else ""
+    if isinstance(value, dict) and value:
+        compact = indent is None or indent < 0
+        child_indent = -1 if compact else indent + 1
+        prefix = "" if compact else "\n" + "  " * (indent + 1)
         yield "{" + prefix
         for index, key in enumerate(sorted(value)):
             if index:
                 yield "," + prefix
-            yield json.dumps(key) + (": " if indent is not None else ":")
+            yield json.dumps(key) + (":" if compact else ": ")
             yield from _table_chunks(value[key], child_indent)
-        yield ("\n" + "  " * indent if indent is not None else "") + "}"
+        yield ("" if compact else "\n" + "  " * indent) + "}"
     elif indent is None or indent < 0:
         yield json.dumps(value, sort_keys=True, separators=(",", ":"))
     else:
@@ -401,19 +406,27 @@ def _cached_safe_load(stream: Any) -> Any:
 yaml.safe_load = _cached_safe_load
 
 
-def load_compact_primary(path: Path) -> dict[str, Any]:
+def load_compact_primary(path: Path, *, preserve_historical_roots: bool = False) -> dict[str, Any]:
     """Stream primary JSON metadata without allocating multi-hundred-megabyte inline tables."""
     digest = _digest(path)
+    if preserve_historical_roots:
+        digest += ":historical_roots"
     if digest not in _COMPACT_CACHE:
         out = bytearray()
         skip_until: bytes | None = None
         with path.open("rb") as stream:
             for line in stream:
                 if skip_until is not None:
-                    if line == skip_until:
+                    if line.rstrip(b",\n") == skip_until.rstrip(b",\n"):
+                        if not line.endswith(b",\n"):
+                            out[-2:] = b"\n"
                         skip_until = None
                     continue
-                hit = _TRIM_PAIRS.get(line)
+                hit = (
+                    None
+                    if preserve_historical_roots and line == b'  "historical_input_roots": [\n'
+                    else _TRIM_PAIRS.get(line)
+                )
                 if hit is not None:
                     skip_until, replacement = hit
                     out.extend(replacement)
@@ -496,9 +509,8 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
     value = _JSON_CACHE.get(pin) or _JSON_CACHE.setdefault(pin, json.loads(authenticated(cap_ref)))
     wref = value["work_reference"]
     authenticated(wref, read=False)
-    work = _JSON_CACHE.get(wref["sha256"]) or _JSON_CACHE.setdefault(
-        wref["sha256"], json.loads(authenticated(wref))
-    )
+    with Path(wref["path"]).open(encoding="utf-8") as stream:
+        work = json.load(stream)
     sources = dict(work["snapshots"])
     if generation == 780:
         sources.update(
@@ -1599,8 +1611,8 @@ def _root_sources(generation: int, *, suite: str = "contract") -> dict[str, Any]
             if path.is_relative_to(ROOT):
                 sources.setdefault(str(path.relative_to(ROOT)), reference)
     config = (
-        "openspec/change-proposals/v786-capstone-inputs.json"
-        if generation == 786
+        f"openspec/change-proposals/v{generation}-capstone-inputs.json"
+        if generation in {786, 814}
         else f"openspec/change-proposals/v{generation}-contract-inputs.json"
     )
     if config not in sources:

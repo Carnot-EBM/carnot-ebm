@@ -23425,3 +23425,37 @@ code |
 | 2026-11-30 23:31 UTC | Exp9629: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9627-logit-admission, exp9619-contract) |
 | 2026-11-30 23:31 UTC | Exp9630: Audit primary gains, Online Conformal Shi | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9627-logit-admission) |
 | 2026-11-30 23:31 UTC | Exp9631: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9623-logit-runtime) |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/test_suite_mutation_check.py age-week 14: OPEN 98 days: SILENT_NON_FIRIN |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/operator_curated_docs_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRI |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | commit 288ea485f9 (REQ-ARC-WMTE-6710) age-week 14: OPEN 98 days: PREVALENCE_FIGU |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_6587_v573_constraint_first_method_contract.json age-week 14: OPEN 98  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/operator_curated_doc_guard.py age-week 14: OPEN 98 days: SILENT_NON_FIRI |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/child_results_guard.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on s |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/artifact_freshness_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | scripts/arc_artifact_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on scr |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | operator_curated_doc_guard.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on op |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | child_results_guard.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on child_res |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | artifact_freshness_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on artif |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_artifact_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on arc_artifac |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | determination_preservation_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_6854_risk_sensitive_abstention_memory_controller.json age-week 13: OP |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arc_claimed_level age-week 10: OPEN 70 days: SILENT_NON_ |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_solve_claim age-week 10: OPEN 70 days: SILENT_NON |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arc_registry_level age-week 10: OPEN 70 days: SILENT_NON |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_artifact age-week 10: OPEN 70 days: SILENT_NON_FI |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arc_live_claim_text age-week 10: OPEN 70 days: SILENT_NO |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_offline_auroc_metric age-week 10: OPEN 70 days: SILE |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_intrinsic_reward_downstream_delta_key age-week 10: OP |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_goal_energy_claim_text age-week 10: OPEN 70 days: SILENT |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_moat_rigor_norm age-week 9: OPEN 63 days: SILENT_NON_FIR |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_moat_claim_rigor age-week 9: OPEN 63 days: SILENT_N |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_check_terminal_prefix_vs_partial_class age-week 9: OPEN  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_arc_live_search_win age-week 9: OPEN 63 days: SIL |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_measured_arc_live_metric age-week 9: OPEN 63 days: S |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | in_process_doc_reconcile.py age-week 1: OPEN 7 days: REAL_BUG on in_process_doc_ |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declares_terminal_artifact_readiness age-week 1: OPEN 7  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_count_field age-week 1: OPEN 7 days: REAL_BUG on adve |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_timestamp_field age-week 1: OPEN 7 days: REAL_BUG on  |
+| 2026-12-01 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_grid_changing_correct_evidence age-week 0: OPEN 1 days:  |
+| 2026-12-01 01:11 UTC | Exp9632: Reconcile fourteen V814 outcomes, preserv | FAIL | Post-tests failed: > assert all(r["passed"] for r in work["checks"]), [r for r in work["checks"] if not r["passed"]] |
+| 2026-12-01 01:13 UTC | Exp9632: Reconcile fourteen V814 outcomes, preserv | OK | Deliverable already exists in repo |
