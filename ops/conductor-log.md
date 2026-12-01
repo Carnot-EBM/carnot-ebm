@@ -23481,3 +23481,13 @@ code |
 | 2026-12-01 09:21 UTC | Milestone 2026.12.816 activated | OK | 13 tasks queued |
 | 2026-12-01 10:11 UTC | Exp9647: Qualify 13-task V816 contract, retain pas | OK | 112 passed, 1 warning in 23.16s |
 | 2026-12-01 10:14 UTC | Exp9648: Diagnose qwen35 hybrid Gated DeltaNet ser | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9647-contract.contract_ready_score (actual=0 == expected=1) |
+| 2026-12-01 10:38 UTC | Exp9649: Advance Victris continuous self-learning  | OK | 88 passed, 1 warning in 28.16s |
+| 2026-12-01 10:40 UTC | Exp9650: Qualify frozen Qwen3.8-27B forwards with | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9648-qwen35-chunk-parity-diagnosis) |
+| 2026-12-01 10:40 UTC | Exp9651: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9650-logit-runtime, exp9650-logit-runtime) |
+| 2026-12-01 10:40 UTC | Exp9652: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9650-logit-runtime, exp9650-logit-runtime) |
+| 2026-12-01 10:40 UTC | Exp9653: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9650-logit-runtime, exp9650-logit-runtime) |
+| 2026-12-01 10:40 UTC | Exp9654: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9651-logits-a, exp9652-logits-b, exp9653-logits-c) |
+| 2026-12-01 10:40 UTC | Exp9655: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9654-logit-admission) |
+| 2026-12-01 10:40 UTC | Exp9656: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9654-logit-admission) |
+| 2026-12-01 10:40 UTC | Exp9657: Audit primary gains, PACE (ICML 2026), Re | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9654-logit-admission) |
+| 2026-12-01 10:40 UTC | Exp9658: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9650-logit-runtime) |
