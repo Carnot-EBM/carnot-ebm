@@ -20020,3 +20020,8 @@ The original 900-answer Qwen panel, five static arms, six delayed-learning arms,
 all primary bounds and full-cost boundaries remain. The literature scan covers
 all requested channels and records access limits. Planning performs no scientific
 execution, activation, external publication or push. Validation follows separately.
+
+
+## Milestone 2026.12.815 — operational retrospective recorded
+
+The retrospective records the locked 46.9 wall-time minutes, 6 completed experiments, and 2 compute-bound tasks. Exp9635 is the first compute profiling target, followed by Exp9637; their internal timing causes are unknown. GPU monitoring and concurrent-model runner evidence have no data available this milestone. The locked GPU-idle flag remains unchanged, and utilization efficiency is unassessed. Direct phase timing, synthesis preparation profiling, and GPU/concurrency telemetry are recommendations. Savings and acceptance remain unmeasured; this documentation update adds no implementation or capability claims.

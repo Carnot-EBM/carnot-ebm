@@ -24424,3 +24424,11 @@ Recorded `results/operational_retro_2026_11_814.json` with all prefilled timing 
 - 2026-12-01: Exp9636: Advance Victris continuous self-learning to v16 with PITMonitor (2603.13156), E-Value Robustness Margins (2610.23746), Confounded/Batch Conformal E-Prediction (2603.11134, 2503.13050), End-to-End Conformal Calibration (2409.20534), and 16-Gen Conformal Elo (⚠️ Research Finding) — honest_verdict=complete_null_victris_v16_pitmonitor_evalue_guard; results/experiment_9636_v815_victris_pitmonitor_evalue_guard.json
 - 2026-12-01: Exp9637: Qualify frozen Qwen3.8-27B forwards and all three shard resource budgets under current_milestone_only_v1 (⚠️ Blocked) — honest_verdict=complete_measured_frozen_logit_runtime_blocked; results/experiment_9637_v815_logit_runtime.json
 - 2026-12-01: Exp9646: Reconcile fourteen V815 outcomes under current_milestone_only_v1, preserve V789-V814 lineage, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries (✅ Complete) — honest_verdict=complete_positive_v815_reconciliation; results/experiment_9646_v815_capstone.json
+
+
+### Milestone 2026.12.815 — operational retrospective
+
+- Recorded [the operational retrospective](../results/operational_retro_2026_12_815.json) from the supplied milestone timing and locked artifact: 46.9 minutes, 6 completed experiments, and 2 compute-bound tasks.
+- Compute-bound Exp9635 took 14.42 minutes; Exp9637 took 4.61 minutes. Phase-level causes are unknown. Synthesis-only Exp9634 and Exp9633 are preparation profiling targets, with no GPU-idle diagnosis.
+- GPU utilization and parallel-model runner selection: no data available this milestone. Preserved the locked GPU-idle flag without treating it as utilization evidence.
+- Recommended direct lifecycle and phase timing, safe preparation reuse trials, and GPU/concurrency telemetry. Savings and acceptance remain unmeasured.

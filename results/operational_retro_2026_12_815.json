@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.815",
+  "generated_at": "2026-12-01T06:49:54Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 46.9,
+  "experiments_completed": 6,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9635: Execute V815 forward-qualification under current_milestone_only_v1 gate",
+      "duration_minutes": 14.42,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9634: Implement three-lane clean-env scheduler with current_milestone_only_v1",
+      "duration_minutes": 13.42,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9633: Qualify 14-task V815 contract and V780-V814 replay authorities under cu",
+      "duration_minutes": 10.52,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9637: Qualify frozen Qwen3.8-27B forwards and all three shard resource budget",
+      "duration_minutes": 4.61,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9646: Reconcile fourteen V815 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 3.88,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Across 6 completed experiments, the locked artifact records 46.9 minutes and 2 compute-bound tasks. Exp9635 was the longest compute-bound entry at 14.42 minutes, followed by Exp9637 at 4.61 minutes; the timing data does not identify their internal causes. GPU monitoring and concurrent-model runner evidence have no data available this milestone.",
+  "bottlenecks_identified": [
+    "Compute-bound Exp9635 accounts for the longest listed experiment duration at 14.42 minutes, ahead of compute-bound Exp9637 at 4.61 minutes. This makes Exp9635 the first profiling target; queue wait, model loading, forward execution, and gate overhead cannot be separated from the supplied totals.",
+    "Synthesis-only Exp9634 at 13.42 minutes and Exp9633 at 10.52 minutes are substantial wall-time profiling targets. Their internal causes are unknown, and synthesis work has no GPU code path.",
+    "Disk-mtime reconstruction provides elapsed durations without phase traces or overlap information. The ranking covers only the supplied entries, so it cannot establish a critical path or attribute recoverable time."
+  ],
+  "improvements_suggested": [
+    "Add structured experiment start/end events and phase timestamps in the experiment execution tooling. Separate queue wait, environment setup, model loading, forward execution, gate checks, and artifact writing to locate avoidable time in Exp9635 and Exp9637.",
+    "Profile synthesis-only Exp9634 and Exp9633 by phase. Evaluate reuse of validated setup or contract checks only where their inputs and current_milestone_only_v1 semantics permit it; measure the result before adopting it.",
+    "Capture GPU utilization alongside each compute-bound phase and record explicit telemetry availability. GPU monitoring has no data available this milestone; the locked false flag is preserved and does not demonstrate efficient utilization.",
+    "Record concurrent loaded-model count and runner selection per compute-bound task. DualGPURunner compliance has no data available this milestone, so no failure can be established; assess its use only for parallel multi-model execution and allow a single GGUF model to use a single GPU.",
+    "Export the complete milestone timing roster and acceptance outcomes with provenance. Keep measured durations separate from reconstructed timing and leave expected savings unquantified until a comparable execution measures them."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument phase timings and direct lifecycle events, starting with compute-bound Exp9635 and Exp9637, to identify the next concrete runtime optimization.",
+    "Profile synthesis-only Exp9634 and Exp9633 and trial safe reuse of validated preparation work under the current milestone gate.",
+    "Attach GPU telemetry availability, concurrent-model count, and runner selection to compute-bound phases so utilization and eligible DualGPURunner use can be assessed."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Elapsed-time rankings support profiling priorities but do not identify root causes or prove a scheduling inefficiency. The locked GPU-idle false value is retained as supplied; unavailable monitoring leaves utilization and parallel-model harness compliance unknown. The savings field is an unmeasured conservative placeholder, and acceptance criteria and pass counts have no data available this milestone."
+}
