@@ -123026,3 +123026,57 @@ SQLite statement coverage, safety-budget telemetry, and outside-checkout
 cold replay with tamper rejection. The historical corpus scanner is unchanged.
 Operational changelog/status/traceability reconciliation is delegated to the
 conductor as requested by the operator for this task.
+
+
+## V815 forward qualification (Exp9635)
+
+### REQ-REPORT-9635-AUTHORITY
+
+Authenticate pinned complete Exp9633 and Exp9634 primaries, strict integer
+contract_ready_score=1 and union_remediation_ready_score=1, and their exact
+gate_policy=current_milestone_only_v1. Freeze all V815 Phase 1 implementation,
+CLI and direct-importer test bytes for replay. No model loads or tokens occur.
+
+### SCENARIO-REPORT-9635-AUTHORITY
+
+Matching sources qualify preconditions; changed hashes, policies, boolean or
+missing readiness operands fail closed without replacing historical authority.
+
+### REQ-REPORT-9635-GATES
+
+Readiness requires nonempty normal-exit checks for owned tests and every test
+importing any V815 Phase 1 module, complete collected-node setup/call/teardown,
+private E2E-018/021 V815 replay, scoped Ruff check/format, strict mypy, spec
+coverage, cold replay and 100.0 percent newly owned statement coverage with
+zero missing and zero excluded statements. Missing or unrun checks fail.
+Timing is measurement only; new tests contain no wall-clock assertions.
+
+### SCENARIO-REPORT-9635-GATES
+
+Empty, failed, skipped, unrun, timed-out or duplicate checks and incomplete
+coverage disqualify. Health failures/timeouts and elapsed measurements never
+change forward_validation_ready_score or honest_verdict.
+
+### REQ-REPORT-9635-PUBLICATION
+
+After all gating checks finish, execute Exp9634 three-lane older consumer and
+historical scheduler plus repository pytest under a shared 900-second safety
+cap. Required health_run retains planned/ran/passed/failed/timeouts/not_run,
+exact commands, node failures, hashed logs and wall_time_s, affects_gate=false.
+Offload bulky telemetry to authenticated sidecars; primary stays below 10 MB.
+Publish experiment_9635_v815_forward_qualification.json via primary_publication
+only after adversarial_verify, strict verdict-row lint and final cold replay.
+Declare MODEL_SPECS=[], no_model_load, generated_tokens=0, and gate policy.
+
+### SCENARIO-REPORT-9635-PUBLICATION
+
+Outside-checkout private CLI replay without PYTHONPATH accepts intact evidence
+and rejects changed operands, sidecars or rehashed readiness reductions.
+Health outcomes remain visible and independent of current qualification.
+
+Implementation: `python/carnot/reporting/v815_forward_qualification.py`,
+`scripts/experiments/experiment_9635_v815_forward_qualification.py`, and
+`tests/python/test_v815_forward_qualification_9635.py`. The owned scope is the
+new module and CLI; importer checks cover every V815 Phase 1 module. Per-node
+completion and full health telemetry use hashed sidecars. Ops and traceability
+reconciliation is delegated to the conductor as requested for this task.
