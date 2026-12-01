@@ -23493,3 +23493,5 @@ code |
 | 2026-12-01 10:40 UTC | Exp9658: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9650-logit-runtime) |
 | 2026-12-01 10:53 UTC | Exp9659: Reconcile thirteen V816 outcomes under cu | OK | 91 passed, 1 warning in 34.97s |
 | 2026-12-01 12:24 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-01 12:58 UTC | Plan milestone 2026.12.817 | OK | 13 tasks proposed |
+| 2026-12-01 13:23 UTC | Milestone 2026.12.817 activated | OK | 13 tasks queued |

@@ -96713,3 +96713,75 @@ milestones:
       <10 MB sidecar compactness, and freeze exact continuation boundaries'
     deliverable: results/experiment_9646_v815_capstone.json
     result: OK
+- id: 2026.12.816
+  title: Qwen3.8-27B Hybrid Gated-DeltaNet Chunk-Parity Diagnosis & Runtime Qualification, Victris v17 PACE & Recursive-Selection
+    Conformal Guard, and Frozen 900-Answer Human Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-01'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9647-contract
+    title: 'Exp9647: Qualify 13-task V816 contract, retain passed V815 Phase 1 authorities, and isolate V780-V815 lineage
+      under current_milestone_only_v1'
+    deliverable: results/experiment_9647_v816_contract.json
+    result: OK
+  - id: exp9648-qwen35-chunk-parity-diagnosis
+    title: 'Exp9648: Diagnose qwen35 hybrid Gated DeltaNet serial-vs-chunk128 logit divergence from Exp9637 via controlled
+      GPU0 ablation and CPU reference anchor'
+    deliverable: results/experiment_9648_v816_qwen35_chunk_parity_diagnosis.json
+    result: GATE_BLOCKED
+  - id: exp9649-victris-pace-recursive-conformal
+    title: 'Exp9649: Advance Victris continuous self-learning to v17 with PACE Proactive Adaptive Conformal Inference (ICML
+      2026), Recursive-Selection Conformal Calibration (2610.12937), Conformal Abstention Policy Learning (2502.03159), and
+      17-Gen Conformal Elo'
+    deliverable: results/experiment_9649_v816_victris_pace_recursive_conformal.json
+    result: OK
+  - id: exp9650-logit-runtime
+    title: 'Exp9650: Qualify frozen Qwen3.8-27B forwards with Exp9648 verified qwen35 runtime config and all three shard resource
+      budgets under current_milestone_only_v1'
+    deliverable: results/experiment_9650_v816_logit_runtime.json
+    result: GATE_BLOCKED
+  - id: exp9651-logits-a
+    title: 'Exp9651: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9650 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9651_v816_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9652-logits-b
+    title: 'Exp9652: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9650 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9652_v816_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9653-logits-c
+    title: 'Exp9653: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9650 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9653_v816_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9654-logit-admission
+    title: 'Exp9654: Admit the exact 900-answer full cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9654_v816_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9655-static-energy
+    title: 'Exp9655: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9655_v816_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9656-delayed-learning
+    title: 'Exp9656: Measure continuous small-energy learning with E2E-020 recovery, PACE (ICML 2026), Recursive-Selection
+      Conformal (2610.12937), Conformal Abstention Policy (2502.03159), PITMonitor, E-Value Margins, and carried shadows'
+    deliverable: results/experiment_9656_v816_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9657-decision-audit
+    title: 'Exp9657: Audit primary gains, PACE (ICML 2026), Recursive-Selection Conformal (2610.12937), Semantic Energy (2508.14496),
+      PITMonitor/E-Value/OCS/CES slices, and JANUS/Variation-in-Verification/CONCOR post-panel leads'
+    deliverable: results/experiment_9657_v816_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9658-complete-cost
+    title: "Exp9658: Measure complete raw-text and durable adaptation service costs with Exp9650 qualified qwen35 runtime\
+      \ and operation-matched hardware limits (PACE/Recursive-Selection overhead, KANEL\xC9, BiKA, Parallel Inertia/Higher-Order\
+      \ Ising, JAX/Rust leads)"
+    deliverable: results/experiment_9658_v816_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9659-capstone
+    title: 'Exp9659: Reconcile thirteen V816 outcomes under current_milestone_only_v1, preserve V789-V815 lineage, enforce
+      <10 MB sidecar compactness, and freeze exact continuation boundaries'
+    deliverable: results/experiment_9659_v816_capstone.json
+    result: OK
