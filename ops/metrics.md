@@ -5129,3 +5129,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-11-30T22:54:29Z | 2026-11-30T23:09:58Z | "1 + 3, plus 2": kill process tree, gate policy, stale git lock | reviewer subagent 233479 (256 s) |
+
+
+## Session: 2026-12-01 Milestone 2026.12.816 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-01T08:37:16Z | 2026-12-01T08:53:13Z | Plan milestone 2026.12.816 (Exp9647-Exp9659): audit V815 outcomes and Exp9637 qwen35 serial-vs-chunk128 blocker, scan arXiv and all six secondary channels, append `research-references.md`, preserve V815 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, run all four roadmap linters (`overdue_priority_lint.py`, `harness_fit_lint.py`, `exclusion_manifest_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |

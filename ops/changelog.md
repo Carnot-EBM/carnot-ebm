@@ -1,5 +1,13 @@
 # Carnot — Changelog
 
+## 2026-12-01 UTC — Plan milestone 2026.12.816 (Exp9647–Exp9659)
+
+- Triggered by user instruction to plan the next research milestone after `2026.12.815` completed (`experiments_completed=6` in `results/operational_retro_2026_12_815.json`; Phase 1 `Exp9633`–`Exp9635`, Victris `Exp9636`, and capstone `Exp9646` passed under `current_milestone_only_v1`, and `Exp9637` isolated the single `qwen35` `serial (chunk=1)` vs `chunk=128` `max_abs_error=0.7608..6.5525` blocker on GPU0).
+- Preserved V815 design and queue byte-for-byte in `openspec/change-proposals/research-roadmap-v815-preserved-20261201.md` and `openspec/change-proposals/research-roadmap-v815-queue-preserved-20261201.yaml`.
+- Scanned primary arXiv topics and all six secondary channels (OpenReview, Semantic Scholar, HuggingFace Papers, GitHub, Extropic, Logical Intelligence) and appended verified 2025–2026 leads (`PACE` OpenReview ICML 2026, `2610.12937` Sequential Conformal Calibration under Recursive Selection, `2502.03159` Conformal Abstention Policy Learning, `2508.14496` Semantic Energy, hybrid Gated DeltaNet `qwen35` analysis, `2603.03748` JANUS, `2603.06742`, *Variation in Verification*, `CONCOR`, `KANELÉ`, `BiKA`, `KAEM`, `wwillchen/ebr`, `srigas/jaxKAN`) plus V815 forensic findings to `research-references.md`.
+- Emitted matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` (`2026.12.816`, `Exp9647`–`Exp9659`) with byte-identical embedded YAML parity, retaining passed V815 Phase 1 validation in `Exp9647`, dedicating `Exp9648` to controlled GPU0 + CPU-reference `qwen35` chunk-parity diagnosis, advancing Victris continuous self-learning to `v17_exp9649` (`Exp9649`), qualifying `Exp9648`'s verified config (`Exp9650`), running frozen `unsloth/Qwen3.8-27B-GGUF` 900-answer collection and static/online energy evaluation (`Exp9651`–`Exp9658`), and reconciling all 13 outcomes (`Exp9659`) under `gate_policy = current_milestone_only_v1` with required `health_run`.
+- Updated `_bmad/architecture.md`, `ops/status.md`, and `ops/metrics.md`; kept `research-roadmap.yaml` and `scripts/research_conductor.py` unchanged and did not push.
+
 ## 2026-12-01 UTC — Plan milestone 2026.12.815 (Exp9633–Exp9646)
 
 - Triggered by user instruction to plan the next research milestone after `2026.11.814` completed (`experiments_completed=2` in `results/operational_retro_2026_11_814.json`; `Exp9622` and `Exp9632` passed after the 2026-11-30 `.git/index.lock` unblock and `commit 7eba13f760`).

@@ -357,3 +357,5 @@ of truth, not this line.)
 | 2026-11-29 | qa_layer_authenticity_audit | adversarial_verify.py::_harness_break_at_first_win | REAL_BUG | OPEN | |
 | 2026-11-29 | qa_layer_authenticity_audit | adversarial_verify.py::_nontrivial_subgoal_decomposition | REAL_BUG | OPEN | |
 | 2026-11-30 | qa_layer_authenticity_audit | adversarial_verify.py::_grid_changing_correct_evidence | REAL_BUG | OPEN | |
+| 2026-12-01 | qa_layer_authenticity_audit | adversarial_verify.py::_is_chance_floor_score | REAL_BUG | OPEN | |
+| 2026-12-01 | experiment_claim_audit | experiment_9646_v815_capstone.json | CLAIM_OVERSTATED | OPEN | |

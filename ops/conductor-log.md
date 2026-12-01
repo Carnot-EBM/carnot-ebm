@@ -23476,3 +23476,4 @@ code |
 | 2026-12-01 06:22 UTC | Exp9644: Audit primary gains, PITMonitor (2603.131 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9641-logit-admission) |
 | 2026-12-01 06:23 UTC | Exp9645: Measure complete raw-text and durable ada | GATE_BLOCK | gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
 | 2026-12-01 06:44 UTC | Exp9646: Reconcile fourteen V815 outcomes under cu | OK | 91 passed, 1 warning in 29.98s |
+| 2026-12-01 08:15 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
