@@ -23468,3 +23468,4 @@ code |
 | 2026-12-01 05:46 UTC | Exp9636: Advance Victris continuous self-learning  | OK | 89 passed, 1 warning in 34.73s |
 | 2026-12-01 06:11 UTC | Exp9637: Qualify frozen Qwen3.8-27B forwards and a | OK | 106 passed, 1 warning in 13.93s |
 | 2026-12-01 06:14 UTC | Exp9638: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-01 06:17 UTC | Exp9639: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
