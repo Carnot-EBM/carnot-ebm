@@ -95,3 +95,77 @@ the readiness reduction; changing internal timing alone cannot change it.
 Implementation: `python/carnot/victris/pitmonitor_evalue_guard.py` and
 `scripts/experiments/experiment_9636_v815_victris_pitmonitor_evalue_guard.py`.
 Tests: `tests/python/test_victris_pitmonitor_evalue_guard_9636.py`.
+
+
+## REQ-VICTRIS-9649-PACE: proactive conformal step sizes
+
+V17 SHALL implement the PACE dual-signal step size and released-error update
+(equations 5 and 14, Liu and Wu, ICML 2026). A bounded shift signal SHALL be
+available before the outcome. Predictions SHALL freeze thresholds before release.
+Stable, abrupt and gradual synthetic streams SHALL compare proactive and reactive
+coverage, without claiming arbitrary-shift finite-sample guarantees or live wins.
+
+### SCENARIO-VICTRIS-9649-PACE
+
+Independent arithmetic checks verify step sizes, update direction, pending-label
+custody, out-of-range adaptive alpha, invalid values and reproducible shift rows.
+
+## REQ-VICTRIS-9649-RECURSIVE: fresh folds and coverage chains
+
+Each recursive stage SHALL use disjoint case identities, filter its fresh fold
+through all previous thresholds, and use ceil((m+1)*beta) with an infinite sentinel
+when rank exceeds m. Prefix marginal lower bounds SHALL multiply stage levels.
+The Binomial(N,prefix)-thinned Beta(rank,m+1-rank) chain SHALL report simulated
+coverage separately from analytical lower/upper bounds. Exact chain validity
+requires IID folds, predictable scores and atomless survivor score distributions;
+ties retain the lower bound only. Reuse SHALL be rejected, including rejected cases.
+
+### SCENARIO-VICTRIS-9649-RECURSIVE
+
+Hand ranks, survivor selection, empty folds, duplicate cases, ties, multi-stage
+chain transitions and the weak-reuse 10/41 < 1/4 counterexample are checked.
+
+## REQ-VICTRIS-9649-POLICY: adaptive three-zone decisions
+
+A boundary controller SHALL distinguish single-action commit, set-valued fallback
+and selective abstention, and tune ordered boundaries only from released feedback.
+V17 SHALL compose these decisions with V16 PITMonitor and e-value margin guards.
+Missing feedback, fresh calibration or V16 clearance SHALL retain a conservative
+harness turn. Abstention is a policy diagnostic, never a fabricated game outcome.
+The supplied citation arXiv:2502.03159 resolves to PICBench, not the claimed
+abstention paper. Artifacts SHALL record this mismatch and describe the boundary
+controller as a local diagnostic, without attributing its guarantee to that paper.
+
+### SCENARIO-VICTRIS-9649-POLICY
+
+All three zones, tied alternatives, boundary updates, reset, missing evidence and
+inherited drift protection are exercised with actual and controlled observations.
+
+## REQ-VICTRIS-9649-QUALIFY: current-code validation and honest evidence
+
+Authenticate pinned ready v1-v11, v15 and v16; retain failed Exp9580 and unexecuted
+V812/V813 history unchanged. Evaluate all 17 implementations on labelled synthetic
+fixtures and fit Conformal Elo without generation bonuses. No fixture is a match.
+Every readiness artifact SHALL carry gate_policy=current_milestone_only_v1.
+Gates SHALL require owned tests plus existing direct importers, scoped ruff/format,
+strict mypy, spec references, 100 percent owned statements with zero missing and
+zero excluded, foreign-CWD cold replay and the external 1000 ms reply budget.
+Internal timing SHALL be reported only. Historical Victris and repository Python
+suites SHALL run after gates in COVERAGE_*-scrubbed processes, each capped at 300s.
+The required health_run SHALL retain exact commands, failures and timeouts with
+affects_gate=false. Missing checks fail. Offline publication SHALL have readiness
+one only after gates pass, verdict complete_null_victris_v17_pace_recursive_conformal,
+zero held-out matches, MODEL_SPECS=[], no model loads and zero generated tokens.
+Publication SHALL use primary_publication with unchanged adversarial and strict
+row validators. Real CLI success/refusal and tamper rejection implement the
+applicable E2E-018/021 lifecycle; no persisted trainer/recovery change uses E2E-020.
+
+### SCENARIO-VICTRIS-9649-QUALIFY
+
+Lineage hashes, receipt authentication, missing/failed checks, coverage tampering,
+cold replay, CLI date refusal, changed operands and health/timing gate independence
+are tested. An installed simulator alone cannot authorize a positive verdict.
+
+Implementation: `python/carnot/victris/pace_recursive_conformal.py` and
+`scripts/experiments/experiment_9649_v816_victris_pace_recursive_conformal.py`.
+Tests: `tests/python/test_victris_pace_recursive_conformal_9649.py`.
