@@ -126685,3 +126685,45 @@ spec traceability. Real build/replay and terminal receipts are recorded in
 The 120-second repository health run is explicitly non-gating. The tokenizer
 provenance repair passes all 13 original tests with 403/403 statements and zero
 exclusions; ops and BMAD record its checks in `/tmp/carnot-9794-repair/`.
+
+### Exp9795 — unconditional V827 capstone reconciliation
+
+- **REQ-REPORT-9795-AUTHORITY:** Reconcile all eleven Exp9785–Exp9795 slots.
+  Authenticate present producer bytes by SHA256; retain missing, blocked, null,
+  partial and disqualified outcomes without inferring scientific success.
+  Preserve V789–V826 lineage data-driven, including preserved V826 design
+  `6aba9d51f31fc7cfbb83b4f7f84eb75bac0b370a3ff96385088d9c92c11c5a7e`, queue
+  `3f26ab67f94fe5a50730b07cf65c8ff21a764f143d64ee1ae7892dda4f23e5e3` and Exp9784
+  `051c60efa28f16f940b79b125daeda180784a5a2910b1ea8066ee89189aa24d7`.
+  Never modify historical_contract_inputs.py or pre-existing shared Python.
+  Resolve preserved paths only when bytes match; private scratch follows output
+  per REQ-REPORT-9734-PRIVATE-OUTPUT, including future V828 rollover.
+- **REQ-REPORT-9795-GATES:** Use current_milestone_only_v1 in every readiness
+  artifact. Require executed owned tests, AST importer inventory (zero existing
+  importers), 100% owned statements with zero exclusions, ruff check/format,
+  strict mypy, spec coverage, cold replay, adversarial verification and strict
+  verdict-row lint. Absent, failed or unrun checks disqualify. Run historical
+  consumers and repository pytest once after gates, within a 600-second safety
+  budget; health_run records commands, passes, failures, timeouts and elapsed
+  seconds with affects_gate=false. Timing never determines readiness.
+- **REQ-REPORT-9795-SCIENCE:** Run scripts/publication_gate.py --json; report exact
+  G1–G4 and unmet_gates. current_science_paper_ready requires all four gates,
+  integer Exp9791 independent_generalization_score=1 and integer Exp9792
+  service_cost_ready_score=1 from eligible present outcomes.
+- **REQ-REPORT-9795-PUBLICATION:** Publish atomically below 10,485,760 bytes with
+  hashed sidecars, checksum, runner identity, monotonic cumulative phase times,
+  synthesis_only, MODEL_SPECS=[], no_model_load and generated_tokens=0.
+- **REQ-REPORT-9795-CONTINUATION:** Freeze honest V828 reopening conditions for
+  halueval_contrastive_energy, shifted_learning, complete_cost, rust_parity,
+  halueval_dialogue_cohort and victris_v28 with authenticated source dispositions.
+- **SCENARIO-REPORT-9795-AUTHORITY:** Local fixtures cover each disposition,
+  missing/identity/lineage drift, preserved rollover, private isolation and
+  rehashed tamper rejection without importing historical Python.
+- **SCENARIO-REPORT-9795-GATES:** Fail absent/failed/current checks while retaining
+  readiness across health failures; cover subprocess failure, heartbeat, safety
+  termination, real statement accounting and CLI orchestration.
+- **SCENARIO-REPORT-9795-SCIENCE:** Each unmet gate, missing/blocked score and
+  boolean/string score prevents paper readiness.
+- **SCENARIO-REPORT-9795-PUBLICATION:** Verify size, sidecar/log/coverage hashes,
+  ordered phase measurements and independent replay.
+- **SCENARIO-REPORT-9795-CONTINUATION:** Preserve all six exact branch conditions.
