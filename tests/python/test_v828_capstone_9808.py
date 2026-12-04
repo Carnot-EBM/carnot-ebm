@@ -1,0 +1,591 @@
+"""REQ-REPORT-9808-AUTHORITY/SCIENCE/GATES: independent local reconciliation fixtures."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+from coverage import Coverage
+import pytest
+
+from carnot.reporting import v828_capstone_9808 as c
+
+
+@pytest.fixture
+def authority(tmp_path):
+    """Use tiny local files so no historical Python is imported for test setup."""
+
+    def save(name, value):
+        path = tmp_path / name
+        c.atomic_json(path, value)
+        return c.ref(path)
+
+    tasks = []
+    for number in range(9796, 9809):
+        reference = dict(path=str(tmp_path / f"{number}.json"), sha256=None)
+        if number < 9803:
+            value = dict(
+                experiment_id=number,
+                task_id=f"exp{number}-fixture",
+                verdict_class="positive",
+                honest_verdict="complete_positive_fixture",
+                fixture_ready_score=1,
+            )
+            if number == 9797:
+                value.update(
+                    verdict_class="null",
+                    honest_verdict="complete_null_fixture",
+                    pad512_runtime_ready_score=0,
+                )
+            if number == 9798:
+                value.update(verdict_class="null", victris_v29_ready_score=1)
+            if number == 9800:
+                value = dict(
+                    experiment=number, status="blocked", honest_verdict="blocked_gate_check_failed"
+                )
+            if number == 9801:
+                value.update(verdict_class="disqualified")
+            reference = save(f"{number}.json", value)
+        tasks.append(
+            dict(experiment_id=number, task_id=f"exp{number}-fixture", reference=reference)
+        )
+    historical = save("historical.json", {"original": True})
+    contract = save(
+        "contract.json",
+        dict(
+            history=[dict(generation=n, sources={"immutable": historical}) for n in range(789, 827)]
+        ),
+    )
+    config = dict(
+        history=[dict(generation=n, sources={"immutable": historical}) for n in range(789, 827)],
+        gate_policy=c.POLICY,
+        seed=8289808,
+        tasks=tasks,
+        prior=save(
+            "prior.json", dict(outcome_rows=[{"retained": "null"}], compact_table_references={})
+        ),
+        contract=contract,
+        historical_module=historical,
+        contracts={"queue": historical, "design": historical},
+        continuation_conditions={name: ["exact fixture condition"] for name in c.BRANCHES},
+    )
+    path = tmp_path / "config.json"
+    c.atomic_json(path, config)
+    return path, config
+
+
+@pytest.fixture
+def work(authority, tmp_path):
+    return c.inspect(authority[0], tmp_path / "raw")
+
+
+@pytest.fixture
+def checks():
+    return [dict(name=name, passed=True, exit_code=0, timed_out=False) for name in c.REQUIRED]
+
+
+@pytest.fixture
+def coverage():
+    return dict(
+        percent=100.0,
+        complete=True,
+        files=[dict(path=name, statements=1, missing=[], excluded=[]) for name in c.OWNED],
+    )
+
+
+def build(work, checks, coverage, **kwargs):
+    return c.build(
+        work,
+        checks,
+        coverage,
+        kwargs.get("health", {}),
+        kwargs.get(
+            "publication",
+            {
+                "paper_ready": True,
+                "gates": {f"G{i}": {"pass": True} for i in range(1, 5)},
+                "unmet_gates": [],
+                "reports": [{"loaded": True, "max_severity": 0, "flags": []}],
+            },
+        ),
+        "20261204",
+        0.0,
+        kwargs.get("timings", {}),
+        {"fixture": True},
+    )
+
+
+def test_honest_outcomes_and_health_independence(work, checks, coverage):
+    """SCENARIO-REPORT-9808-AUTHORITY: null and blocked producers never become wins."""
+    value = build(work, checks, coverage, health=dict(failed=["old"], timeouts=["old"]))
+    assert value["reconciliation_ready_score"] == 1
+    assert len(value["outcome_rows"]) == 13
+    assert [r["disposition"] for r in value["outcome_rows"][:8]] == [
+        "passed",
+        "null",
+        "null",
+        "passed",
+        "blocked",
+        "disqualified",
+        "passed",
+        "missing",
+    ]
+    assert value["outcome_rows"][4]["verdict_class"] is None
+    assert value["outcome_rows"][2]["readiness"]["victris_v29_ready_score"] == 1
+    assert value["current_science_paper_ready"] is False
+    assert value["health_run"]["affects_gate"] is False
+    assert list(value["continuation_decisions"]) == list(c.BRANCHES)
+    assert value["milestone"] == "2026.12.828"
+    assert value["target_model"] == "not_applicable_no_model_load"
+    assert value["MODEL_SPECS"] == []
+    assert value["generated_tokens"] == 0
+    assert value["preconditions_checked"]
+    assert "publication_blocker_count" not in value
+    assert (
+        c.inspect(authority_path := Path(work["config_reference"]["path"]), Path(work["raw"]))
+        == work
+    )
+    assert authority_path.exists()
+
+
+@pytest.mark.parametrize("field", ["checks", "coverage", "timeout", "unrun", "missing_lines"])
+def test_current_checks_must_run(work, checks, coverage, field):
+    """SCENARIO-REPORT-9808-GATES: no absent or failed check can establish readiness."""
+    if field == "checks":
+        checks = []
+    elif field == "coverage":
+        coverage["percent"] = 99.0
+    elif field == "timeout":
+        checks[0]["timed_out"] = True
+    elif field == "unrun":
+        checks[0]["not_run"] = True
+    else:
+        coverage["files"][0]["missing"] = [1]
+    assert (
+        build(work, checks, coverage)["honest_verdict"]
+        == "complete_disqualified_v828_reconciliation"
+    )
+
+
+def test_science_requires_exact_integer_scores(work, checks, coverage):
+    """SCENARIO-REPORT-9808-SCIENCE: paper gates and science have independent operands."""
+    for generalization, cost, expected in [
+        (1, 1, True),
+        (0, 1, False),
+        (True, 1, False),
+        (1, "1", False),
+    ]:
+        work["science_operands"] = dict(
+            independent_generalization_score=generalization, service_cost_ready_score=cost
+        )
+        assert build(work, checks, coverage)["current_science_paper_ready"] is expected
+
+
+def test_resolve_relocation_and_drift(authority, tmp_path):
+    """SCENARIO-REPORT-9808-AUTHORITY: rollover may move paths but never change bytes."""
+    path, config = authority
+    active = Path(config["contracts"]["queue"]["path"])
+    preserved = tmp_path / "preserved.json"
+    preserved.write_bytes(active.read_bytes())
+    reference = dict(c.ref(active), relocations=[str(preserved)])
+    assert c.resolve(reference) == active
+    active.write_text("changed")
+    assert c.resolve(reference) == preserved
+    preserved.unlink()
+    with pytest.raises(ValueError, match="input_drift"):
+        c.resolve(reference)
+    with pytest.raises(ValueError, match="input_drift"):
+        c.inspect(path, tmp_path / "bad")
+
+
+def test_missing_and_identity_drift(authority, tmp_path):
+    """SCENARIO-REPORT-9808-AUTHORITY: new or mislabeled inputs require new pins."""
+    path, config = authority
+    c.atomic_json(Path(config["tasks"][7]["reference"]["path"]), {})
+    with pytest.raises(ValueError, match="missing_input_appeared"):
+        c.inspect(path, tmp_path / "raw")
+    Path(config["tasks"][7]["reference"]["path"]).unlink()
+    producer = Path(config["tasks"][0]["reference"]["path"])
+    c.atomic_json(producer, dict(experiment_id=1))
+    config["tasks"][0]["reference"] = c.ref(producer)
+    c.atomic_json(path, config)
+    with pytest.raises(ValueError, match="outcome_identity"):
+        c.inspect(path, tmp_path / "raw")
+
+
+@pytest.mark.parametrize("mutation", ["tasks", "history", "policy"])
+def test_contract_rejection(authority, tmp_path, mutation):
+    """REQ-REPORT-9808-AUTHORITY: all eleven slots and historical generations are required."""
+    path, config = authority
+    if mutation == "tasks":
+        config["tasks"].pop()
+    elif mutation == "policy":
+        config["gate_policy"] = "old"
+    else:
+        contract = Path(config["contract"]["path"])
+        config["history"] = []
+    c.atomic_json(path, config)
+    with pytest.raises(ValueError, match="contract_drift"):
+        c.inspect(path, tmp_path / "bad")
+
+
+def test_compactness_monotonicity_and_summary_sidecar(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9808-GATES: size and ordering checks are independent of speed."""
+    c.atomic_json(tmp_path / "ok.json", {"small": True})
+    assert c.compact(tmp_path, "small", {"x": 1}) == {"x": 1}
+    assert c.compact(tmp_path, "large", {"x": "a" * 9000})["sha256"]
+    assert list(c.phase_timings([0, 1, 2, 3, 4, 5]).values()) == [1, 2, 3, 4, 5]
+    for boundaries in [[0], [0, 1, 2, 3, 4, float("nan")], [0, 1, 3, 2, 4, 5]]:
+        with pytest.raises(ValueError, match="phase_boundaries"):
+            c.phase_timings(boundaries)
+    monkeypatch.setattr(c, "MAX_BYTES", 30)
+    with pytest.raises(ValueError, match="primary_size"):
+        c.guard({"x": "x" * 40})
+
+
+def test_subprocess_receipts_heartbeat_and_timeout(tmp_path, monkeypatch):
+    """REQ-REPORT-9808-GATES: failures and process safety stops retain exact receipts."""
+    assert c.run("success", [sys.executable, "-c", "print('ok')"], tmp_path)["passed"]
+    assert not c.run("failure", [sys.executable, "-c", "raise SystemExit(2)"], tmp_path)["passed"]
+    assert c.run(
+        "timeout", [sys.executable, "-c", "import time; time.sleep(10)"], tmp_path, deadline=0
+    )["timed_out"]
+    original = subprocess.Popen.wait
+    calls = []
+
+    def wait_once(child, timeout=None):
+        if not calls:
+            calls.append(True)
+            raise subprocess.TimeoutExpired("fixture", 60)
+        return original(child, timeout=timeout)
+
+    monkeypatch.setattr(subprocess.Popen, "wait", wait_once)
+    assert c.run("heartbeat", [sys.executable, "-c", "pass"], tmp_path)["passed"]
+
+
+def test_coverage_from_real_statement_data(tmp_path):
+    """REQ-REPORT-9808-GATES: derive coverage from executed lines without exclusions."""
+    tracer = Coverage(data_file=str(tmp_path / ".coverage"), config_file=False)
+    tracer.start()
+    c.progress("coverage_probe")
+    tracer.stop()
+    tracer.save()
+    result = c.coverage_result(tmp_path)
+    assert result["percent"] < 100
+    assert not result["complete"]
+    assert all(not row["excluded"] for row in result["files"])
+
+
+def test_qualify_and_consumer_discovery(tmp_path, monkeypatch, coverage):
+    """REQ-REPORT-9808-GATES: discover AST consumers and include every test importer."""
+    assert c.consumers(c.ROOT) == []
+    (tmp_path / "tests").mkdir()
+    consumer = tmp_path / "tests/test_consumer.py"
+    consumer.write_text("from carnot.reporting import v828_capstone_9808\n")
+    assert c.consumers(tmp_path) == ["tests/test_consumer.py"]
+    monkeypatch.setattr(c, "consumers", lambda root: ["tests/test_consumer.py"])
+    calls = []
+
+    def run(name, argv, logs, **kwargs):
+        calls.append((name, argv))
+        return dict(name=name, passed=True, exit_code=0, timed_out=False)
+
+    monkeypatch.setattr(c, "run", run)
+    monkeypatch.setattr(c, "coverage_result", lambda raw: coverage)
+    checks, _ = c.qualify(tmp_path / "validation")
+    assert "tests/test_consumer.py" in calls[0][1]
+    assert not checks[1]["passed"]
+    assert [r["name"] for r in checks] == list(c.REQUIRED[:7])
+
+
+def test_replay_rejects_rehashed_claims(work, checks, coverage, tmp_path):
+    """SCENARIO-REPORT-9808-AUTHORITY: rehashing cannot bless edited claims or code."""
+    path = tmp_path / "candidate.json"
+    value = build(work, checks, coverage)
+    c.atomic_json(path, value)
+    assert c.replay(path)["replay_passed"]
+    for field, replacement in [
+        ("current_science_paper_ready", True),
+        ("reconciliation_ready_score", 0),
+        ("outcome_rows", []),
+        ("milestone", "2026.12.827"),
+    ]:
+        changed = deepcopy(value)
+        changed[field] = replacement
+        changed["reproducibility_checksum"] = c.checksum(changed)
+        c.atomic_json(path, changed)
+        with pytest.raises((ValueError, AssertionError), match="reduction_drift|milestone_drift"):
+            c.replay(path)
+    c.atomic_json(path, value)
+    source = Path(work["config_reference"]["path"])
+    source.write_text("{}")
+    with pytest.raises(ValueError, match="input_drift"):
+        c.replay(path)
+
+
+def test_main_orchestration_and_private_output(work, checks, coverage, tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9808-GATES: private output owns scratch; health cannot veto gates."""
+    output = tmp_path / "private/result.json"
+    calls = []
+    monkeypatch.setattr(c, "inspect", lambda *args: work)
+    monkeypatch.setattr(c, "qualify", lambda raw: (deepcopy(checks[:7]), coverage))
+
+    def run(name, argv, logs, **kwargs):
+        calls.append((name, argv, logs, kwargs))
+        logs.mkdir(parents=True, exist_ok=True)
+        stdout = logs / (name + ".stdout")
+        c.atomic_json(
+            stdout,
+            {
+                "paper_ready": True,
+                "gates": {},
+                "reports": [{"loaded": True, "max_severity": 0, "flags": []}],
+            },
+        )
+        passed = name != "repository_health"
+        return dict(
+            name=name,
+            argv=argv,
+            passed=passed,
+            exit_code=0 if passed else 1,
+            timed_out=False,
+            wall_time_s=0,
+            stdout_reference=c.ref(stdout),
+        )
+
+    monkeypatch.setattr(c, "run", run)
+    assert c.main(["--date", "20261204", "--output", str(output)]) == 0
+    value = json.loads(output.read_text())
+    assert value["reconciliation_ready_score"] == 1
+    assert value["health_run"]["failed"]
+    assert all(logs.is_relative_to(output.parent) for _, _, logs, _ in calls)
+    assert dict((n, k) for n, _, _, k in calls)["repository_health"]["deadline"] == 600
+    assert c.main(["--replay", str(output)]) == 0
+    with pytest.raises(ValueError, match="run_date"):
+        c.main(["--date", "bad"])
+
+    def failed_run(name, argv, logs, **kwargs):
+        return dict(name=name, passed=False, exit_code=1, timed_out=False)
+
+    monkeypatch.setattr(c, "run", failed_run)
+    with pytest.raises(ValueError, match="publication_gate_unrun"):
+        c.main(["--output", str(output)])
+
+
+def test_cli_entrypoint(monkeypatch):
+    """REQ-REPORT-9808-GATES: execute both import and direct command entry paths."""
+    runpy.run_path(str(c.ROOT / c.CLI), run_name="fixture")
+    monkeypatch.setattr(c, "main", lambda: 0)
+    with pytest.raises(SystemExit) as stopped:
+        runpy.run_path(str(c.ROOT / c.CLI), run_name="__main__")
+    assert stopped.value.code == 0
+
+
+def test_replay_authenticates_publication_logs_and_coverage(work, checks, coverage, tmp_path):
+    """SCENARIO-REPORT-9808-GATES: receipts and statement counts remain replay inputs."""
+    stdout, stderr = tmp_path / "pub.stdout", tmp_path / "pub.stderr"
+    c.atomic_json(stdout, {"paper_ready": True})
+    stderr.write_text("")
+    receipt = dict(stdout_reference=c.ref(stdout), stderr_reference=c.ref(stderr))
+    checks[0].update(receipt)
+    publication = dict(paper_ready=True, measurement_receipt=receipt)
+    path = tmp_path / "replay.json"
+    c.atomic_json(path, build(work, checks, coverage, publication=publication))
+    assert c.replay(path)["replay_passed"]
+    publication["paper_ready"] = False
+    c.atomic_json(path, build(work, checks, coverage, publication=publication))
+    with pytest.raises(ValueError, match="publication_drift"):
+        c.replay(path)
+    tracer = Coverage(data_file=str(tmp_path / ".coverage"), config_file=False)
+    tracer.start()
+    c.progress("probe")
+    tracer.stop()
+    tracer.save()
+    measured = c.coverage_result(tmp_path)
+    measured["percent"] = 100.0
+    c.atomic_json(path, build(work, checks, measured))
+    with pytest.raises(ValueError, match="coverage_drift"):
+        c.replay(path)
+
+
+def test_final_validation_failure_disqualifies(work, checks, coverage, tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9808-GATES: final positive candidate must pass validation too."""
+    monkeypatch.setattr(c, "inspect", lambda *args: work)
+    monkeypatch.setattr(c, "qualify", lambda raw: (deepcopy(checks[:7]), coverage))
+
+    def run(name, argv, logs, **kwargs):
+        logs.mkdir(parents=True, exist_ok=True)
+        stdout = logs / (name + ".stdout")
+        c.atomic_json(
+            stdout,
+            {
+                "paper_ready": True,
+                "gates": {f"G{i}": {"pass": True} for i in range(1, 5)},
+                "unmet_gates": [],
+                "reports": [{"loaded": True, "max_severity": 0, "flags": []}],
+            },
+        )
+        passed = name != "publication_strict_rows"
+        return dict(
+            name=name,
+            passed=passed,
+            exit_code=0 if passed else 1,
+            timed_out=False,
+            wall_time_s=0,
+            stdout_reference=c.ref(stdout),
+        )
+
+    monkeypatch.setattr(c, "run", run)
+    output = tmp_path / "failed.json"
+    assert c.main(["--output", str(output)]) == 1
+    assert json.loads(output.read_text())["reconciliation_ready_score"] == 0
+
+
+@pytest.mark.parametrize("kind", ["design", "queue"])
+def test_preserved_checkout_contract_fallback(tmp_path, monkeypatch, kind):
+    """SCENARIO-REPORT-9808-AUTHORITY: stale relocations retain original pins."""
+    original, archive_name = {
+        "design": (
+            "openspec/change-proposals/research-roadmap-vNEXT.md",
+            "openspec/change-proposals/research-roadmap-v827-preserved-20261204.md",
+        ),
+        "queue": (
+            "research-roadmap.yaml",
+            "openspec/change-proposals/research-roadmap-v827-queue-preserved-20261204.yaml",
+        ),
+    }[kind]
+    archive = tmp_path / archive_name
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text("original V827")
+    reference = dict(
+        path=str(tmp_path / original),
+        sha256=c.digest(archive),
+        relocations=[str(tmp_path / "old-preservation-name")],
+    )
+    Path(reference["path"]).write_text("successor V828")
+    monkeypatch.setattr(c, "ROOT", tmp_path)
+    c.atomic_json(tmp_path / c.CONFIG, {"preserved_paths": {reference["path"]: [str(archive)]}})
+    assert c.resolve(reference) == archive
+    private = tmp_path / "private"
+    private.write_text("changed private bytes")
+    with pytest.raises(ValueError, match="input_drift"):
+        c.resolve(dict(reference, path=str(private)))
+    archive.write_text("changed archive")
+    with pytest.raises(ValueError, match="input_drift"):
+        c.resolve(reference)
+    archive.unlink()
+    with pytest.raises(ValueError, match="input_drift"):
+        c.resolve(reference)
+
+
+@pytest.mark.parametrize("gate", ["G1", "G2", "G3", "G4"])
+def test_publication_gates_are_required(work, checks, coverage, gate):
+    """SCENARIO-REPORT-9808-SCIENCE: exact gates constrain the two science scores."""
+    work["science_operands"] = dict(independent_generalization_score=1, service_cost_ready_score=1)
+    publication = dict(
+        paper_ready=True, gates={f"G{i}": {"pass": True} for i in range(1, 5)}, unmet_gates=[]
+    )
+    assert build(work, checks, coverage, publication=publication)["current_science_paper_ready"]
+    publication["gates"][gate]["pass"] = False
+    publication["unmet_gates"] = [gate]
+    value = build(work, checks, coverage, publication=publication)
+    assert value["current_science_paper_ready"] is False
+    assert value["publication_gates"] == publication
+    assert value["unmet_gates"] == [gate]
+
+
+def test_manifest_history_and_continuation_are_preserved(authority, tmp_path):
+    """SCENARIO-REPORT-9808-CONTINUATION: original lineage and boundaries stay exact."""
+    path, config = authority
+    before = path.read_bytes()
+    work = c.inspect(path, tmp_path / "raw")
+    assert path.read_bytes() == before
+    assert c.read(work["sidecars"]["lineage"]) == config["history"]
+    assert set(work["continuation_conditions"]) == {
+        "rust_parity",
+        "halueval_dialogue_cohort_and_shards",
+        "halueval_contrastive_energy",
+        "shifted_learning",
+        "complete_cost",
+        "victris_v29",
+    }
+
+
+def test_gate_blocked_overrides_positive_claim(authority, tmp_path):
+    """REQ-REPORT-9808-AUTHORITY: failed producer gates cannot supply paper operands."""
+    path, config = authority
+    for number, score in [
+        (9801, "independent_generalization_score"),
+        (9802, "service_cost_ready_score"),
+    ]:
+        task = config["tasks"][number - 9796]
+        producer = Path(task["reference"]["path"])
+        c.atomic_json(
+            producer,
+            dict(
+                experiment_id=number,
+                task_id=task["task_id"],
+                verdict_class="positive",
+                honest_verdict="complete_positive_fixture",
+                gate_check_summary=[dict(passed=False)],
+                **{score: 1},
+            ),
+        )
+        task["reference"] = c.ref(producer)
+    c.atomic_json(path, config)
+    work = c.inspect(path, tmp_path / "raw")
+    assert all(work["science_operands"][key] is None for key in work["science_operands"])
+    assert all(
+        row["disposition"] == "blocked" for row in [work["outcomes"][5], work["outcomes"][6]]
+    )
+
+
+def test_null_primary_is_not_scientific_success(authority, tmp_path):
+    """SCENARIO-REPORT-9808-AUTHORITY: authenticated JSON null stays a null outcome."""
+    path, config = authority
+    task = config["tasks"][5]
+    source = Path(task["reference"]["path"])
+    c.atomic_json(source, None)
+    task["reference"] = c.ref(source)
+    c.atomic_json(path, config)
+    work = c.inspect(path, tmp_path / "null")
+    assert work["outcomes"][5]["disposition"] == "null"
+    assert work["science_operands"]["independent_generalization_score"] is None
+
+
+@pytest.mark.parametrize(
+    "severity", ["info", "warning", "critical", "empty", "malformed", "timeout"]
+)
+def test_verifier_severity_is_semantic(tmp_path, severity):
+    """SCENARIO-REPORT-9808-GATES: information alone passes even with exit one."""
+    path = tmp_path / "verifier.json"
+    row = dict(loaded=True, max_severity=0, flags=[dict(severity=severity)])
+    if severity == "empty":
+        row.update(max_severity=-1, flags=[])
+    c.atomic_json(path, dict(reports=[row]))
+    if severity == "malformed":
+        path.write_text("{")
+    result = c.verifier_check(
+        dict(
+            name="adversarial",
+            passed=False,
+            exit_code=1,
+            timed_out=severity == "timeout",
+            stdout_reference=c.ref(path),
+        )
+    )
+    assert result["passed"] is (severity in ("info", "empty"))
+
+
+def test_dialogue_and_science_boundaries(work, checks, coverage):
+    """SCENARIO-REPORT-9808-SCIENCE: every dialogue shard remains an upstream receipt."""
+    value = build(work, checks, coverage)
+    summary = value["dialogue_cohort_and_shards_summary"]
+    assert summary["source_experiments"] == [9804, 9805, 9806, 9807]
+    assert [row["source_experiment"] for row in summary["shards"]] == [9805, 9806, 9807]
+    assert all(not row["scientific_success_inferred"] for row in value["outcome_rows"])
+    work["science_operands"] = dict(independent_generalization_score=1, service_cost_ready_score=1)
+    checks[0]["passed"] = False
+    assert build(work, checks, coverage)["current_science_paper_ready"] is False

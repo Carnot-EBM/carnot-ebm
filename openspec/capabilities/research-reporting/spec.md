@@ -127462,3 +127462,47 @@ Missing/failed current checks close readiness; historical failures never affect
 it. Exercise publication, size limits, CLI entrypoint, malformed verifier JSON,
 info-only findings, warning/critical findings and timeouts. Live work never
 produces a blocked verdict. Timing measurements are never unit-test gates.
+
+### Exp9808 — unconditional V828 capstone reconciliation
+
+- **REQ-REPORT-9808-AUTHORITY:** Reconcile all thirteen ordered Exp9796–Exp9808
+  slots as passed, null, blocked, disqualified, partial or missing. Authenticate
+  preserved V827 design/queue and Exp9795 with their original SHA256 pins, plus
+  V789–V826 lineage, without importing or changing historical producer modules.
+  Preserve hash-checked archive relocations and private invocation scratch per
+  REQ-REPORT-9734-PRIVATE-OUTPUT. Administrative readiness never implies science.
+- **REQ-REPORT-9808-GATES:** Apply current_milestone_only_v1. Require owned tests,
+  AST importer inspection including every existing importing test, 100.0 percent
+  owned statement coverage with zero exclusions, Ruff check/format, strict mypy,
+  spec coverage, cold replay, verifier_check and strict verdict row consistency.
+  A missing check fails. Verifier max_severity must be zero with no warnings or
+  criticals; informational findings alone pass. Run historical E2E-018/021 and
+  pytest tests/python -q afterward under a shared 600-second health cap. Record
+  ran, passed, failed, timeouts, wall_time_s and affects_gate=false. Historical
+  failures and measured timings never change current gates or verdicts.
+- **REQ-REPORT-9808-SCIENCE:** Recompute stable G1–G4 with publication_gate.py
+  --json. Never emit publication_blocker_count. Summarize Exp9801 science,
+  Exp9800 shifted learning, Exp9802 cost, Exp9803 Rust parity, Exp9804–Exp9807
+  dialogue authority/shards, and Exp9798 Victris with their actual measurements
+  and limitations. Keep collection, parity and administration distinct from
+  evidence of efficacy. Freeze exact reopening conditions for V829.
+- **REQ-REPORT-9808-PUBLICATION:** Emit milestone 2026.12.828, seed 8289808,
+  target_model=not_applicable_no_model_load, MODEL_SPECS=[], no generated tokens,
+  cumulative monotonic phase timings, runner identity, authenticated work/log
+  receipts and all required schema fields. Offload large tables to hashed
+  sidecars. Publish atomically below 10,485,760 bytes. Verdict is exactly
+  complete_positive_v828_reconciliation or complete_disqualified_v828_reconciliation.
+- **SCENARIO-REPORT-9808-AUTHORITY:** Fixture every disposition, missing input
+  appearance, identity/hash drift, exact history, archive rollover and private
+  output custody. Rehashed claims and changed authenticated inputs fail replay.
+- **SCENARIO-REPORT-9808-GATES:** Exercise absent/failed checks, statement and
+  exclusion evidence, AST consumers, subprocess errors/timeouts/heartbeats,
+  verifier info/warning/critical/malformed reports and health independence.
+- **SCENARIO-REPORT-9808-SCIENCE:** Each publication gate and non-integer or
+  unsuccessful upstream operand constrains science readiness. Preserve all six
+  continuation branches and all four dialogue authority/shard dispositions.
+- **SCENARIO-REPORT-9808-PUBLICATION:** Explicitly assert artifact["milestone"]
+  == "2026.12.828" in unit tests and cold replay. Verify size, sidecar/log/coverage
+  hashes, monotonic timings, final validation failure and both CLI entry paths.
+
+The conductor handles ops/status/traceability reconciliation after this task exits.
