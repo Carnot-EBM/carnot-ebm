@@ -3,55 +3,46 @@
 
 # qa_layer_authenticity_audit_report — 2026-12-04
 
-Scanned 14 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
+Scanned 12 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
 
-**PARTIAL RUN** — wall-clock budget 1800s exhausted after 14 of 20 unit(s); rotation advances by 14 only (SCENARIO-CONDUCTOR-RECEIPT-3).
+**PARTIAL RUN** — wall-clock budget 1800s exhausted after 12 of 20 unit(s); rotation advances by 12 only (SCENARIO-CONDUCTOR-RECEIPT-3).
 
 ## Summary
 
 | Verdict | Count |
 |---|---|
-| `CLEAN` | 0 |
-| `MINOR_RISK` | 0 |
-| `REAL_BUG` | 5 |
-| `SILENT_NON_FIRING` | 8 |
+| `CLEAN` | 1 |
+| `MINOR_RISK` | 2 |
+| `REAL_BUG` | 2 |
+| `SILENT_NON_FIRING` | 6 |
 | `CANNOT_DETERMINE` | 1 |
 | `NEEDS_REDESIGN` | 0 |
 | `UNKNOWN` | 0 |
 
 ### MISSED INPUTS — a real input each guard does NOT catch
 The 2026-07-29 class. Each line names an input that falls inside the guard's own stated concept and gets through anyway. Treat each as a widening plus a regression test NAMED for the input — a widening without the named test is how the last one came back.
-- `adversarial_verify.py::_claims_proposal_filter_coverage_up` — An artifact reporting raw coverage under alternate field names without a precomputed delta key—for example `{"proposal_filter_coverage": 0.72, "blind_baseline_coverage": 0.45, "honest_verdict": "proposal_filter_coverage_up: 0.72 vs 0.45 blind baseline"}`. Because the exact literal key `"candidate_generation_coverage_filter"` is absent, `filter_coverage` evaluates to `None`, which silently disables
-- `adversarial_verify.py::check_proposal_filter_heldout_rejection_overclaim` — A program-synthesis coverage-win artifact reporting `"heldout_programs_rejected": 0` (rejection loop skipped or rejected nothing) or `"heldout_programs_rejected": -1` (unmeasured sentinel) paired with `"candidate_generation_coverage_blind_baseline": 0.0`, `-1.0`, or a blind baseline equal to or greater than the claimed coverage (e.g., `0.81` vs claimed `0.78`).
-- `adversarial_verify.py::_claims_world_model_trust_pass` — 1. A Principle-Annotated numeric field on an ARC artifact: `"trust_pass_numerator": {"principle": "number of tasks passing world-model trust check", "value": 12}` (or the same `{"principle": ..., "value": 0.30}` shape on any key in `_WORLD_MODEL_TRUST_RATE_KEYS`) with a neutral `honest_verdict` such as `"evaluated_40_arc_tasks"`. 2. Natural sibling or nested trust-pass fields on an ARC artifact no
-- `adversarial_verify.py::_grid_changing_correct_evidence` — A degenerate identity-copy world-model artifact containing `{"grid_changing_correct": 0, "non_grid_changing_correct": 42}` or `{"grid_changing_correct": 0, "min_grid_changing_correct": 1}` (or a non-evidence block omitted from `_WORLD_MODEL_METADATA_KEYS` such as `{"grid_changing_correct": 0, "baseline": {"grid_changing_correct": 5}}`): the function should return `None` so the verifier flags the z
-- `adversarial_verify.py::_has_s2_schema_signal` — json { "schema_version": "s2_schema_v1", "experiment_name": "s2_probe_eval", "stage": "s2", "metadata": {"schema": "s2"}, "verdict": "pass" } ``` Because none of `experiment`, `experiment_id`, `schema`, `honest_verdict`, or `title` is present at the top level, `blob` evaluates to `" "` and `_has_s2_schema_signal` silently returns `False` for any non-empty token list in `_S2_SCHEMA_TOKENS`.
-- `adversarial_verify.py::_engine_selection_game_rows` — A real S2 engine-selection artifact using the project's Principle-Annotated Artifact Fields convention on `game_results`: ```json { "s2_trust_gate": true, "engine_selection_margin": 0.18, "game_results": { "principle": "Per-game candidate rows recorded during S2 engine selection", "value": [ {"game": 0, "candidate_rows": [{"engine": "s2", "score": 0.99}]} ] } } ``` Because `game_results` is a `{"p
-- `adversarial_verify.py::_candidate_outcome_values` — Candidate rows logging their per-candidate outcome metric under `heldout_auroc` or `offpath_cell_recall` (e.g., `[{"candidate_id": "c0", "heldout_auroc": 0.71}, {"candidate_id": "c1", "heldout_auroc": 0.71}, {"candidate_id": "c2", "heldout_auroc": 0.71}]`), as well as rows using `{"principle": "...", "value": 0.71}` under `heldout_cell_recall`: all silently fall through to `return []` and bypass o
-- `adversarial_verify.py::_count_effective_selection_games` — If a caller passes an unwrapped principle-annotated `game_results` dict directly as `gr`: {"principle": "selection game records for off-path evaluation", "value": [{"game_id": "g1", "candidate_rows": [{"candidate_id": "c1", "outcome": 0.5}, {"candidate_id": "c2", "outcome": 0.5}]}]} Because `for g in gr:` iterates over the string keys `"principle"` and `"value"` and `if not isinstance(g, dict): co
-- `adversarial_verify.py::_draws_selection_conclusion` — Real negative-delta selection artifacts that silently return `False` and bypass the diversity bar: 1. Principle-annotated negative delta: `{"honest_verdict": "completed_eval_run", "selection_delta": {"principle": "Negative delta indicates energy selection lost to baseline", "value": -0.04}}` 2. Synonym metric names: `{"honest_verdict": "completed_eval_run", "energy_gain": -0.04}` (or `"selection_d
-- `adversarial_verify.py::check_engine_selection_candidate_diversity` — "n_available_games": {"principle": "Full S2 corpus size for coverage verification", "value": 25}` (or equivalently an S2 artifact recording corpus size under `"corpus_size": 25` / `"n_total_games": 25`, or `"min_heldout_games": {"principle": "...", "value": 20}`) on a 10-game slice with 10 effective games and `"honest_verdict": "no_live_trust_value"`.
-- `adversarial_verify.py::_is_arc_outer_loop_calibration_solve` — Silent non-firing (false negative) on an ARC calibration solve whose declared outer-loop input flag (any key `k` in `_ARC_OUTER_LOOP_INPUT_FLAGS`, e.g., `"offline_bfs_calibration"`) uses the project's Principle-Annotated Artifact Fields format with `"value": true` and a neutral experiment name: ```json { "experiment": "arc_ls20_eval_v4", "offline_bfs_calibration": { "principle": "Record whether of
-- `adversarial_verify.py::check_arc_outer_loop_solve` — 1. A prose-only offline-ground-truth-BFS / per-game calibration solve artifact (without structural `offline_reproduced` + `game` + `level` fields) that sets `"solve_provenance": "outer_loop_re"` — completely bypasses both the calibration `critical` flag and the `outer_loop_re` `critical` flag. 2. A duplicate-level solve artifact with `"solve_provenance": "live_agent_self_discovery"` and `"game": {
+- `adversarial_verify.py::_verify_artifact_impl` — A fabricated experiment artifact saved at `results/experiment_5412_retroactive_credit_assignment.json` (or any experiment artifact with `"title": "Non-retrospective online world model evaluation"` or `"schema": "blocked_design_ablation_v1"`) containing `"duration_s": 0.0001`, `"auroc": 1.0`, and `"honest_verdict": "PROVEN_BREAKTHROUGH"` — `_verify_artifact_impl` returns early via `is_retro` or `bl
+- `adversarial_verify.py::backfill_stamps` — 1. An unstamped fabricated artifact whose fields trigger a `TypeError`/`AttributeError` inside `verify_artifact(p)` (e.g., a principle-wrapped numeric field like `{"principle": "wall time", "value": 0.0001}` hitting an un-unwrapped check): `except Exception: continue` silently drops it, leaving it unstamped and absent from `out`. 2. Any unstamped fabricated artifact flagged by `verify_artifact(p)`
+- `adversarial_verify.py::main` — results/phase2/experiment_4001_ablation.json` (an unstamped critical artifact in a subdirectory of `results/`) or `results/benchmark_3950_eval.json` (an unstamped critical artifact in `results/` without the `experiment_` prefix), as well as a typo'd `--results-dir` path such as `results_staging/`: `args.results_dir.glob("experiment_*.json")` silently matches nothing for all three and `--backfill` 
+- `capstone_milestone_rot_lint.py` — 1. A capstone module that loads `research-roadmap.yaml` via a helper function `_load_live_roadmap()` (or imported `from carnot.roadmap import load_roadmap`) and validates `roadmap["milestone"] != MILESTONE` with `raise ValueError(...)` in `build_artifact()`. 2. A capstone using type annotations: `MILESTONE: Final[str] = "2026.08.580"` or `ROADMAP_RELATIVE_PATH: Path = REPO / "research-roadmap.yaml
+- `harness_integrity_lint.py` — - A 5-hour-old stale `.scope.json` containing `"unsealed": ["scripts/determination_preservation_lint.py"]` paired with an uncommitted working-tree edit to `scripts/determination_preservation_lint.py`. - An uncommitted working-tree edit weakening `tests/python/test_adversarial_verify.py` or `scripts/canonical_url_lint.py` (neither is in `SEALED_PATHS`). - A staged out-of-scope file `scripts/bar.py`
+- `eval_run_consumer_field_lint.py` — A consumer `scripts/refinement_ledger.py` declaring `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)` when `"trajectory_supervisor"` appears as a string literal on an unserialized runtime object in `python/carnot/agentic/` (so `scripts/arc_leaderboard_eval.py` never writes it to `results/arc_leaderboard_eval_runs/*.json`); also any consumer script reading eval-run JSON via `--runs-dir` or an imp
+- `substrate_alias_evidence_lint.py` — from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE` with `+ LOCAL_EVAL_SUBSTRATE,` added to `NO_LLM_SUBSTRATE_ALIASES` in `scripts/adversarial_verify.py` (or a local type-annotated constant `LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"` added to `NO_LLM_SUBSTRATE_ALIASES`).
+- `determination_preservation_lint.py` — - Provenance/flag value flips: `solve_provenance` (`"outer_loop_re"` -> `"live_agent_self_discovery"`), `corrigendum_pending` (`true` -> `false`), `verifier_is_oracle` (`true` -> `false`), `corrigendum_note` (`"TAUTOLOGY: ..."` -> `" "` or `"none"`). - Substrate declarations/downgrades: `inference_mode` `"rocm_training"` -> `"cpu_training"`, `"live_gpu"` -> `"cpu-only-fallback"`, `"live_gpu"` -> `
 
 ### FLAGGED — operator action recommended
-- `adversarial_verify.py::_claims_proposal_filter_coverage_up` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::check_proposal_filter_heldout_rejection_overclaim` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_claims_world_model_trust_pass` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_grid_changing_correct_evidence` — **REAL_BUG**
-- `adversarial_verify.py::_has_s2_schema_signal` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_engine_selection_game_rows` — **REAL_BUG**
-- `adversarial_verify.py::_candidate_outcome_values` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_count_effective_selection_games` — **REAL_BUG**
-- `adversarial_verify.py::_draws_selection_conclusion` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::check_engine_selection_candidate_diversity` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::check_world_model_trust_degeneracy` — **REAL_BUG**
-- `adversarial_verify.py::_is_arc_outer_loop_calibration_solve` — **REAL_BUG**
-- `adversarial_verify.py::check_arc_outer_loop_solve` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_verify_artifact_impl` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::backfill_stamps` — **REAL_BUG**
+- `adversarial_verify.py::main` — **REAL_BUG**
+- `capstone_milestone_rot_lint.py` — **SILENT_NON_FIRING**
+- `harness_integrity_lint.py` — **SILENT_NON_FIRING**
+- `eval_run_consumer_field_lint.py` — **SILENT_NON_FIRING**
+- `substrate_alias_evidence_lint.py` — **SILENT_NON_FIRING**
+- `determination_preservation_lint.py` — **SILENT_NON_FIRING**
 
 ---
 
-## adversarial_verify.py::_claims_proposal_filter_coverage_up
+## adversarial_verify.py::_verify_artifact_impl
 
 **Verdict:** `SILENT_NON_FIRING`
 
@@ -59,75 +50,106 @@ The 2026-07-29 class. Each line names an input that falls inside the guard's own
 SILENT_NON_FIRING
 
 ## CLAIM
-`_claims_proposal_filter_coverage_up` claims to detect whether a research artifact `d` claims that a proposal filter increases coverage.
+`_verify_artifact_impl` claims (`"""Run all checks on a single artifact. Return a report dict."""`) to run the full suite of adversarial verification checks on a single artifact and return a summary report dict.
 
 ## FINDINGS
-1. **Hardcoded single key pair and gated text fallback cause silent non-firing (Questions 5, A, B, F):** Beyond signed delta keys in `_PROPOSAL_FILTER_POSITIVE_METRIC_KEYS`, raw coverage comparison checks only the two literal field names `"candidate_generation_coverage_filter"` and `"candidate_generation_coverage_blind_baseline"`. That 2-key lookup stands in for the broader concept of filter-versus-baseline coverage; any artifact storing raw coverages under another naming convention (such as proposal_filter_coverage and baseline_coverage, or filtered_coverage and unfiltered_coverage) leaves both `filter_coverage` and `blind_baseline` as `None`. Worse, the final win-marker fallback is gated on `filter_coverage is not None` and `filter_coverage > 0.0`, so even when `_has_proposal_filter_context(d)` is `True` and `_has_marker(text, _PROPOSAL_FILTER_WIN_MARKERS)` is `True`, the function silently returns `False` whenever `"candidate_generation_coverage_filter"` is absent—making an unrecognized schema indistinguishable from an honest non-claim.
-2. **Context-blind early veto by `_PROPOSAL_FILTER_NULL_TEXT_MARKERS` overrides numeric evidence (Questions 3, A):** `if _has_marker(text, _PROPOSAL_FILTER_NULL_TEXT_MARKERS):` executes `return False` unconditionally before checking `_PROPOSAL_FILTER_POSITIVE_METRIC_KEYS` or `filter_coverage > blind_baseline`. Because `text` is extracted as a flat string via `_proposal_filter_text(d)` with no negation or clause-scoping check here, any mention of a null-result phrase anywhere in `text` (for example, contrasting this run with a prior null experiment or noting a null secondary ablation) silently suppresses detection even when the artifact's numeric fields explicitly show `filter_coverage > blind_baseline` or `value > 0.0`. In an adversarial linter, this also creates a trivial bypass: adding a null-marker phrase to free text silences all numeric checks.
-3. **Independent `_max_real_field_number` calls break paired multi-condition comparisons (Questions 1, A):** Evaluating `_max_real_field_number(d, "candidate_generation_coverage_filter")` and `_max_real_field_number(d, "candidate_generation_coverage_blind_baseline")` separately destroys per-condition pairing in multi-benchmark or multi-seed artifacts. If one condition reports filter coverage below baseline (e.g., 0.80 vs. 0.90) and a second condition reports filter coverage above baseline (e.g., 0.50 vs. 0.30), the separate maxima compare 0.80 against 0.90, so `filter_coverage > blind_baseline` silently evaluates to `False` despite a +0.20 coverage gain on the second condition.
-4. **Contradictory boundary behavior in the terminal fallback (Questions 3, 4):** Requiring `filter_coverage > 0.0` in the final branch returns `False` for an artifact with `0.0` in `"candidate_generation_coverage_filter"` whose text still claims a coverage win via `_PROPOSAL_FILTER_WIN_MARKERS`. Conversely, when `blind_baseline` is present and `filter_coverage` is less than or equal to `blind_baseline`, execution still falls through to `_has_marker(text, _PROPOSAL_FILTER_WIN_MARKERS)`, which can falsely fire if a win marker appears in a negated clause or describes a non-coverage metric.
-5. **Unseen helpers prevent verification of field unwrapping, word boundaries, and marker redundancy (Questions 1, 2, C):** Direct field parsing and string matching are delegated to `_has_proposal_filter_context`, `_proposal_filter_text`, `_has_marker`, `_max_real_field_number`, `_PROPOSAL_FILTER_NULL_TEXT_MARKERS`, `_PROPOSAL_FILTER_POSITIVE_METRIC_KEYS`, and `_PROPOSAL_FILTER_WIN_MARKERS`, whose implementations are not shown; whether `_max_real_field_number` unwraps principle-annotated dicts or `_has_marker` enforces word boundaries cannot be verified from this snippet. (Classes D, E, and G do not apply: this function performs no file writes or runtime timing.)
+1. **Silent non-firing via unbounded substring and prefix skip gates (Class A, Question 2, Class F):** `is_retro` tests `"retro" in path.name.lower()` and `"retro" in schema.lower()` without word boundaries, and `if schema.startswith("blocked"):` tests a bare, case-sensitive prefix without a delimiter. Any real or fabricated experiment whose filename or schema contains the substring retro inside an unrelated word (such as retroactive, retrofit, retrograde, or retrosynthesis) or whose schema starts with blocked in a statistical sense (such as blocked cross-validation or blocked experimental design) hits an early return before any of the 35 checks from `check_tautology(d, flags)` through `check_arc_outer_loop_solve(d, flags)` execute, returning `**_flag_summary(flags)` with zero fabrication flags.
+2. **Negation and context blindness on free-text title skip gate (Questions 3 and 2, Class A):** `"retrospective" in title.lower()` scans free text without distinguishing an actual retrospective summary artifact from an active experiment that studies retrospective mechanisms or explicitly contrasts non-retrospective methods. Any such experiment matches `if is_retro:` and silently skips all 35 verification checks.
+3. **Principle-wrapped field extraction bugs before normalization and in report assembly (Question 1):** Several field reads assume bare types on raw `d_raw` rather than unwrapping `{"value": ..., "principle": "..."}` via `_normalize_principle_wrapped_fields(d)`:
+   - `schema_raw = d_raw.get("schema", "") or ""` followed by `schema = schema_raw if isinstance(schema_raw, str) else ""` silently collapses a principle-wrapped `"schema"` dict to `""`, defeating `if schema.startswith("blocked"):` and `"retro" in schema.lower()` and running experimental checks against blocked or retrospective artifacts.
+   - `title_raw = d_raw.get("title") or d_raw.get("name") or ""` followed by `title = title_raw if isinstance(title_raw, str) else ""` silently collapses a principle-wrapped `"title"` dict to `""` (and short-circuits before `"name"`), breaking `"retrospective" in title.lower()` and emitting an empty `"title": title[:80]` even in the final return after `d` is normalized.
+   - `"exp_id": d_raw.get("experiment") or d_raw.get("experiment_id"),` in both the `if is_retro:` return and the final return reads raw `d_raw` instead of normalized `d` (despite `_verdict_text(d)` right above it being fixed for this exact bug), leaking the raw wrapper dict into `"exp_id"` and skipping a falsy numeric zero if `"experiment"` is zero.
+   - `_should_check_terminal_artifact_readiness(path, d_raw, declared=declared)` and `classify_artifact_payload` also run on un-flattened, un-normalized `d_raw` before `_flatten_metrics(d_raw)` and `_normalize_principle_wrapped_fields(d)`.
+4. **Implementation narrower than its docstring claim with unverified skip exits (Question 5, Class F):** Despite `"""Run all checks on a single artifact. Return a report dict."""`, three early returns (`if not isinstance(d_raw, dict):`, `if schema.startswith("blocked"):`, and `if is_retro:`) disable all 35 fabrication checks and emit the same `**_flag_summary(flags)` shape as a genuine pass; callers inspecting only flag summaries cannot distinguish a skipped artifact from a verified one unless they explicitly check `"non_dict_top_level": True`, `"blocked_gate_artifact": True`, or `"is_retro": True`. For `if is_retro:`, the comment notes retrospective artifacts require a different rigor check, yet none is called.
+5. **Pattern lists narrower than their concepts (Class B):**
+   - `schema.startswith("blocked")` stands in for "conductor blocked-gate diagnostic artifact", but omits case variants (unlike `schema.lower()` below it), principle-wrapped schemas, schemas where blocked is not the leading token, and non-schema gate-status fields, while over-matching statistical blocked-design schemas.
+   - The `is_retro` disjunction (`"retro" in path.name.lower()`, `"retro" in schema.lower()`, `"retrospective" in title.lower()`) stands in for "summary artifact that synthesizes prior experiments without running new compute", but omits sibling summary categories such as postmortem, synthesis, audit, digest, or meta-analysis while over-matching unrelated words containing retro.
+   - `d_raw.get("experiment") or d_raw.get("experiment_id")` stands in for "experiment identifier", but omits the `"exp_id"` key name that this function itself emits.
+6. **Redundant and potentially double-covered clauses (Class C):**
+   - In `schema_raw = d_raw.get("schema", "") or ""` followed by `schema = schema_raw if isinstance(schema_raw, str) else ""`, both the `""` default and `or ""` are dead code already covered by `isinstance(schema_raw, str)`; the trailing `or ""` in `title_raw = d_raw.get("title") or d_raw.get("name") or ""` is likewise redundant with `isinstance(title_raw, str)`.
+   - In `is_retro`, any test fixture using a retrospective filename already satisfies `"retro" in path.name.lower()`, making `"retro" in schema.lower()` and `"retrospective" in title.lower()` deletable with tests still green unless isolated fixtures test each clause without the others.
+7. **Other audited classes (Question 4, Classes D, E, G):** No numeric threshold/off-by-one bugs inside `_verify_artifact_impl` itself, no hardcoded absolute write targets (Class D), no file writes or tracked-state mutations (Class E), and no pre-work metric computations (Class G).
 
 ## COUNTEREXAMPLE
+Path: `results/experiment_5412_retroactive_relabeling_arc.json`
 ```json
 {
-  "experiment": "proposal_filter_coverage_v2",
-  "candidate_generation_coverage_filter": 0.74,
-  "candidate_generation_coverage_blind_baseline": 0.42,
-  "honest_verdict": "proposal_filter_improves_coverage: unlike the v1 ablation which showed no coverage improvement over blind baseline, v2 raises coverage from 0.42 to 0.74"
+  "experiment": {"principle": "unique run identifier", "value": "exp5412"},
+  "title": "Non-retrospective vs retroactive credit assignment on ARC",
+  "schema": "experiment_result_v1",
+  "duration_s": 0.0001,
+  "auroc": 1.0,
+  "n": 1,
+  "honest_verdict": "PROVEN_BREAKTHROUGH"
 }
 ```
-Even with the exact hardcoded numeric fields showing a +0.32 coverage gain (`0.74 > 0.42`), the comparative mention of the prior null ablation ("no coverage improvement") triggers `_PROPOSAL_FILTER_NULL_TEXT_MARKERS` before any numeric check runs, causing the function to silently return `False`.
+This fabricated experimental artifact triggers `is_retro` via both `"retro" in path.name.lower()` (matching `retroactive`) and `"retrospective" in title.lower()` (matching `Non-retrospective`), returning early with `is_retro: True`, zero fabrication flags (none of the 35 `check_*` functions run), and the raw principle-wrapper dict leaked in `exp_id`.
 
 ## MISSED INPUT
-An artifact reporting raw coverage under alternate field names without a precomputed delta key—for example `{"proposal_filter_coverage": 0.72, "blind_baseline_coverage": 0.45, "honest_verdict": "proposal_filter_coverage_up: 0.72 vs 0.45 blind baseline"}`. Because the exact literal key `"candidate_generation_coverage_filter"` is absent, `filter_coverage` evaluates to `None`, which silently disables both the `filter_coverage > blind_baseline` check and the `_PROPOSAL_FILTER_WIN_MARKERS` text fallback, returning `False`.
+A fabricated experiment artifact saved at `results/experiment_5412_retroactive_credit_assignment.json` (or any experiment artifact with `"title": "Non-retrospective online world model evaluation"` or `"schema": "blocked_design_ablation_v1"`) containing `"duration_s": 0.0001`, `"auroc": 1.0`, and `"honest_verdict": "PROVEN_BREAKTHROUGH"` — `_verify_artifact_impl` returns early via `is_retro` or `blocked_gate_artifact` and never fires any of the 35 adversarial checks.
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-`_claims_proposal_filter_coverage_up` fails silently on multiple realistic claims of proposal-filter coverage gains: raw coverage comparison recognizes only the single hardcoded pair `"candidate_generation_coverage_filter"` and `"candidate_generation_coverage_blind_baseline"`, and the `_PROPOSAL_FILTER_WIN_MARKERS` text fallback is itself blocked whenever `filter_coverage is not None` or `filter_coverage > 0.0` is `False`. Furthermore, short-circuiting with `return False` on `_has_marker(text, _PROPOSAL_FILTER_NULL_TEXT_MARKERS)` before evaluating numeric metrics allows any incidental or historical null phrase in `text` to veto explicit positive coverage numbers, while independent `_max_real_field_number` calls drop per-condition pairing. The predicate should be redesigned so text win claims do not depend on a single hardcoded field name, coverage/baseline extraction covers the concept with preserved pairing, and free-text null markers cannot blindly override positive numeric evidence.
+`_verify_artifact_impl` is the top-level gatekeeper for all 35 adversarial checks, yet its early-return skip gates (`if schema.startswith("blocked"):` and `if is_retro:`) rely on unbounded substring/prefix matching (`"retro" in path.name.lower()`, `"retro" in schema.lower()`, `"retrospective" in title.lower()`) that silently disables the entire verification suite on normal or fabricated experiments whose filenames, schemas, or titles happen to contain those substrings. Simultaneously, it still extracts `"schema"`, `"title"`, `"name"`, `"experiment"`, and `"experiment_id"` from raw `d_raw` instead of normalized `d`, repeating the exact unwrapping bug that broke `honest_verdict` prior to `_normalize_principle_wrapped_fields(d)`. Fixing both requires normalizing `d` before metadata dispatch and replacing free-text skip heuristics with explicit, bounded artifact-type classification that cannot silently suppress verification.
 
 
-## adversarial_verify.py::check_proposal_filter_heldout_rejection_overclaim
+## adversarial_verify.py::verify_artifact
 
-**Verdict:** `SILENT_NON_FIRING`
+**Verdict:** `CLEAN`
 
 ## VERDICT
-SILENT_NON_FIRING
+CLEAN
 
 ## CLAIM
-`check_proposal_filter_heldout_rejection_overclaim` claims to flag program-synthesis coverage wins missing held-out rejection evidence and the matched blind-proposal baseline needed to prove held-out rejection actually ran and rule out `experts_overfit_prefix` leakage.
+`verify_artifact` runs the current on-disk verifier via `_module_with_current_source()` and `module._verify_artifact_impl(path, declared=declared)`, including when invoked through a cached caller alias, and attaches `module.LOADED_GATE_VERSION` as `"gate_version"` on dict reports.
 
 ## FINDINGS
-1. **Silent non-firing on zero, negative sentinel, or non-beating values (Classes A, 4, 5).** The check computes `evidence_ok` via `_has_finite_real_field_number(d, key) for key in _PROPOSAL_FILTER_REQUIRED_EVIDENCE_KEYS` and exits cleanly on `if evidence_ok:` followed by `return`. It performs no range, positivity, or baseline comparison check whatsoever. An artifact claiming a coverage win with zero for `heldout_programs_rejected` (e.g., an unexecuted or no-op rejection pass that rejected no held-out programs), a negative sentinel like minus one for either field, an out-of-range `candidate_generation_coverage_blind_baseline`, or a `candidate_generation_coverage_blind_baseline` equal to or higher than the claimed coverage still satisfies `_has_finite_real_field_number(d, key)` and passes silently with no flags. That implementation is materially narrower than what `check_proposal_filter_heldout_rejection_overclaim` and its own detail message claim to enforce ("proof that held-out rejection actually ran and without the matched blind-proposal baseline").
-2. **Subsumed / redundant omission branch (Class C).** The `if omitted:` branch appends `PROPOSAL_FILTER_HELDOUT_REJECTION_OMITTED_KIND` (`severity="warn"`) whenever `not _real_field_values(d, key)` holds, then falls through to `evidence_ok` and appends `PROPOSAL_FILTER_WITHOUT_HELDOUT_REJECTION_KIND` (`severity="critical"`). Assuming a key with no `_real_field_values(d, key)` cannot pass `_has_finite_real_field_number(d, key)`, every omission fires both flags, and the `if omitted:` branch never catches any artifact that `PROPOSAL_FILTER_WITHOUT_HELDOUT_REJECTION_KIND` does not already catch; deleting `if omitted:` leaves critical blocking behavior completely intact.
-3. **Hardcoded field names in messages and schema rigidity (Class B).** Both `detail` messages hardcode `heldout_programs_rejected` and `candidate_generation_coverage_blind_baseline`, whereas the loops inspect `_PROPOSAL_FILTER_REQUIRED_EVIDENCE_KEYS`. If `_PROPOSAL_FILTER_REQUIRED_EVIDENCE_KEYS` contains only those two literal keys, honest artifacts reporting held-out rejection counts or blind-proposal coverage baselines under synonym field names are falsely flagged as critical; conversely, changing `_PROPOSAL_FILTER_REQUIRED_EVIDENCE_KEYS` silently drifts from the hardcoded `detail` text.
-4. **Opaque helper dependencies limit verification of Classes 1, 2, 3, B, and F.** Dict extraction, principle-wrapper unwrapping, claim detection, and key enumeration are delegated to `_claims_proposal_filter_coverage_up(d)`, `_PROPOSAL_FILTER_REQUIRED_EVIDENCE_KEYS`, `_real_field_values(d, key)`, and `_has_finite_real_field_number(d, key)`, none of which are defined in this snippet. Any unrecognized phrasing of a program-synthesis coverage win exits silently at `if not _claims_proposal_filter_coverage_up(d):` / `return`, and if `_has_finite_real_field_number(d, key)` does not explicitly exclude booleans, boolean placeholders would also silently pass as finite numbers.
-5. **Classes D, E, and G.** No hardcoded absolute write targets or tracked-state side effects appear in this function (it only appends to `flags`). While the function does not compute run metrics itself, its value-blind `evidence_ok` check cannot catch pre-initialized zero or sentinel counters written before held-out rejection actually runs.
+none found
 
 ## COUNTEREXAMPLE
-```json
-{
-  "honest_verdict": "proposal_filter_coverage_up_from_0.62_to_0.78",
-  "candidate_generation_coverage": 0.78,
-  "heldout_programs_rejected": 0,
-  "candidate_generation_coverage_blind_baseline": 0.81
-}
-```
-(Or with uncomputed sentinels `"heldout_programs_rejected": -1` and `"candidate_generation_coverage_blind_baseline": -1.0`.) Because both fields are present and finite real numbers, `omitted` is empty, `evidence_ok` evaluates to `True`, and the function returns silently with zero flags even though zero held-out programs were rejected and claimed coverage does not beat the blind baseline.
+none constructed
 
 ## MISSED INPUT
-A program-synthesis coverage-win artifact reporting `"heldout_programs_rejected": 0` (rejection loop skipped or rejected nothing) or `"heldout_programs_rejected": -1` (unmeasured sentinel) paired with `"candidate_generation_coverage_blind_baseline": 0.0`, `-1.0`, or a blind baseline equal to or greater than the claimed coverage (e.g., `0.81` vs claimed `0.78`).
+none found
 
 ## RECOMMENDATION
-NEEDS_REDESIGN
+KEEP
 
 ## RATIONALE
-`check_proposal_filter_heldout_rejection_overclaim` reduces held-out rejection verification to `_has_finite_real_field_number(d, key)`, which silently approves zero rejected programs, negative sentinels, invalid coverage values, and blind baselines that exceed the claimed coverage. In addition, the `if omitted:` warning branch is completely subsumed by the subsequent `PROPOSAL_FILTER_WITHOUT_HELDOUT_REJECTION_KIND` critical flag, producing duplicate flags on omission without adding independent coverage. The check needs to validate semantic bounds on `heldout_programs_rejected` and `candidate_generation_coverage_blind_baseline` (including actual lift over the blind baseline) rather than mere finiteness.
+This function is a thin delegation wrapper that performs no artifact field extraction, substring matching, threshold checks, pattern matching, path construction, file writes, or metric computation of its own. It resolves both `module._verify_artifact_impl(path, declared=declared)` and `module.LOADED_GATE_VERSION` from the same `module` returned by `_module_with_current_source()`, preventing a cached caller alias from pairing a reloaded verifier's report with a stale version constant. All substantive verification logic resides in the delegated helpers outside this snippet, so no defect exists in `verify_artifact` itself.
 
 
-## adversarial_verify.py::check_perception_overclaim
+## adversarial_verify.py::sweep_milestone_range
+
+**Verdict:** `MINOR_RISK`
+
+## VERDICT
+MINOR_RISK
+
+## CLAIM
+`sweep_milestone_range` verifies every `experiment_NNNN_*.json` file in `results_dir` whose numeric experiment ID satisfies `low <= NNNN <= high` by calling `verify_artifact(path)` and returning the collected reports.
+
+## FINDINGS
+1. Narrow filename regex with silent skipping (Classes A, B, F): `pattern = re.compile(r"experiment_(\d+)_.*\.json$")` stands in for the concept of all numbered experiment artifacts in the milestone range, but it requires a literal underscore immediately after the digits. Any file matched by `results_dir.glob("experiment_*.json")` that omits the trailing slug, attaches a sub-experiment letter suffix directly to the number, or uses a hyphen after the number fails `m = pattern.match(path.name)` and hits `if not m:` / `continue` silently, emitting no warning or skipped-file record so a caller cannot tell a full sweep apart from one that skipped artifacts.
+2. Non-recursive scan and silent empty-list return on invalid inputs (Classes A, F): `results_dir.glob("experiment_*.json")` inspects only direct children of `results_dir`, silently ignoring matching artifacts placed in subdirectories. It also raises no error when `results_dir` does not exist or when `low` is greater than `high`; in both cases `sweep_milestone_range` silently returns an empty `reports` list, indistinguishable from a legitimate sweep of an empty range.
+3. No defects found in the remaining audit classes: there are no dict-field extractions, `low <= exp <= high` matches `low <= NNNN <= high` inclusively without off-by-one error, `pattern.match(path.name)` and `r"experiment_(\d+)_.*\.json$"` anchor both ends of the filename, no absolute paths are hardcoded, no tracked state is written, and no metrics are computed before work runs.
+
+## COUNTEREXAMPLE
+`results/experiment_3946a_r11l_retry.json` (or `results/experiment_3946.json`): both match `results_dir.glob("experiment_*.json")` during a sweep with `low=3900, high=4000`, yet both fail `pattern.match(path.name)` because the digits are not immediately followed by `_`, causing `sweep_milestone_range` to skip them silently without calling `verify_artifact` or warning the caller.
+
+## MISSED INPUT
+`experiment_3946.json` (slugless experiment file), `experiment_3946a_r11l_first_solve.json` (letter-suffixed sub-experiment), `experiment_3946-r11l-first-solve.json` (hyphen separator), or `r11l/experiment_3946_first_solve.json` (nested inside a subdirectory of `results_dir`).
+
+## RECOMMENDATION
+WIDEN_PATTERN_TO_CONCEPT
+
+## RATIONALE
+`sweep_milestone_range` faithfully implements its literal docstring (`Verify all experiment_NNNN_*.json files where low <= NNNN <= high.`) with correct inclusive bounds and no field-unwrapping, substring-boundary, or write-target bugs. However, pairing a rigid `r"experiment_(\d+)_.*\.json$"` filter with silent `continue` skipping and a non-recursive `results_dir.glob("experiment_*.json")` creates a quiet false-negative path whenever an agent writes a slugless, letter-suffixed, hyphenated, or nested experiment artifact, or calls the sweeper with a nonexistent `results_dir`. Widening the matcher to cover standard milestone-ID filename variants and surfacing skipped `experiment_*.json` files or an absent `results_dir` closes this gap cleanly.
+
+
+## adversarial_verify.py::_claims_live_model
 
 **Verdict:** `CANNOT_DETERMINE`
 
@@ -135,83 +157,28 @@ NEEDS_REDESIGN
 CANNOT_DETERMINE
 
 ## CLAIM
-`check_perception_overclaim` claims to `Flag perception-attributable wins missing order-1 ablation evidence.`
+Returns `True` when attributable provenance establishes that the task ran a live model via a live claim or typed invocation evidence rather than mere model-label presence.
 
 ## FINDINGS
-1. **All substantive detection, field extraction, and threshold logic is hidden in five unshown symbols (Questions 1, 2, 3, 4, A, F).** `check_perception_overclaim` performs no direct dictionary reads on `d`, no string/regex matching, and no numeric comparisons; it delegates entirely to `_claims_perception_attributable_win(d)`, `_PERCEPTION_REQUIRED_EVIDENCE_KEYS`, `_real_field_values(d, key)`, `_perception_order1_ablation_strictly_lower(d)`, and `_real_field_has_true`. Without those implementations, it is impossible to verify whether they unwrap principle-annotated dicts, avoid substring-boundary or negation bugs, enforce strict inequality rather than less-than-or-equal, or avoid silent non-firing when `_claims_perception_attributable_win(d)` misses a genuine perception-win claim and exits via the early `return` (class F: an unrecognized claim yields zero flags, indistinguishable from a passing artifact).
-2. **Implementation is broader than its docstring claim (Question 5).** The docstring states `Flag perception-attributable wins missing order-1 ablation evidence.`, but the function also requires `_perception_order1_ablation_strictly_lower(d)` (not merely presence of ablation evidence) and `_real_field_has_true` on `"offline_reproduced"`. An artifact with complete, strictly-lower `order1_ablation_reached_level` evidence still triggers `PERCEPTION_OVERCLAIM_KIND` at `severity="critical"` if `"offline_reproduced"` is absent or false.
-3. **Single hardcoded literal key for offline reproduction (Question B).** `_real_field_has_true` checks only the single literal key `"offline_reproduced"` for the concept of verified offline reproduction. Because this sits in the exemption guard, an honest artifact recording offline reproduction under a synonym key would receive a false-positive `PERCEPTION_OVERCLAIM_KIND` flag rather than silently non-firing.
-4. **Double-flagging / potentially shadowed warning branch and asymmetric detail text (Questions 5, C).** `if omitted:` appends `PERCEPTION_OVERCLAIM_OMITTED_KIND` at `severity="warn"` and falls through without returning, so whenever `order1_ablation_reached_level` or `offline_reproduced` is missing, `PERCEPTION_OVERCLAIM_KIND` at `severity="critical"` also fires; a test asserting only that `flags` is non-empty would remain green if the `if omitted:` block were deleted. In addition, the `PERCEPTION_OVERCLAIM_OMITTED_KIND` detail instructs reporting `order1_ablation_reached_level` and `offline_reproduced` while omitting `generic_agent_reached_level`, even though the `PERCEPTION_OVERCLAIM_KIND` detail requires proving `order1_ablation_reached_level` is strictly lower than `generic_agent_reached_level`.
-5. **Classes D, E, and G: none found.** The function uses no filesystem paths, writes no tracked state (only appends to `flags`), and computes no timing or work metrics.
+1. Delegation hides all core parsing and classification logic (Questions 1, 2, 3, 6; Classes A, B, C): `_claims_live_model` performs no direct reads from `d`, no string matching, and no negation handling; it delegates everything to `_classify_current_task_inference_claim(d)`. Because neither `_classify_current_task_inference_claim` nor the full set of state constants is provided, it is impossible to verify principle-annotated field unwrapping, substring boundaries, negation awareness, or whether `{CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` omits another live-evidence state.
+2. Docstring-to-implementation tension on `CLAIM_STATE_CONTRADICTORY` (Question 5): The docstring claims the function returns `True` when attributable provenance says the task ran a live model and states that "The backfill remains high precision by requiring a live claim or typed invocation evidence", yet `return claim["state"] in {CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` also returns `True` for `CLAIM_STATE_CONTRADICTORY`. Without seeing how `_classify_current_task_inference_claim` assigns `CLAIM_STATE_CONTRADICTORY`, it cannot be verified whether contradictory records genuinely satisfy high-precision live-model attribution or whether including `CLAIM_STATE_CONTRADICTORY` is an undocumented conservative choice that causes false positives for backfill callers.
+3. Closed allowlist collapses all other states to boolean false (Class F): `return claim["state"] in {CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` maps every state outside that two-element set to boolean false, with no explicit distinction for unknown, unparsed, or newly added states. If `_classify_current_task_inference_claim(d)` can emit an unrecognized or ambiguous state, callers gating checks on `_claims_live_model` will treat it identically to a verified non-live run and silently skip enforcement.
+4. Boundary checks, write paths, tracked-state mutation, and timing (Question 4; Classes D, E, G): None of these issues are present in `_claims_live_model` itself, assuming `_classify_current_task_inference_claim` is side-effect-free.
 
 ## COUNTEREXAMPLE
-none constructed -- because `_claims_perception_attributable_win`, `_PERCEPTION_REQUIRED_EVIDENCE_KEYS`, `_real_field_values`, `_perception_order1_ablation_strictly_lower`, and `_real_field_has_true` are not shown, no concrete artifact fragment can be proven to mis-classify from this function alone (though any perception-win artifact that passes `_claims_perception_attributable_win` and `_perception_order1_ablation_strictly_lower` while recording offline reproduction under a key other than `offline_reproduced` would be falsely flagged unless `_real_field_has_true` aliases keys).
+none constructed
 
 ## MISSED INPUT
-none found -- silent non-firing depends entirely on the unshown implementations of `_claims_perception_attributable_win`, `_perception_order1_ablation_strictly_lower`, and `_real_field_has_true`.
+none found
 
 ## RECOMMENDATION
 KEEP
 
 ## RATIONALE
-`check_perception_overclaim` is a thin control-flow wrapper whose visible logic fails closed once `_claims_perception_attributable_win(d)` triggers, with only minor docstring/message mismatches and a single literal `"offline_reproduced"` key in the pass guard. Because all five symbols that actually inspect `d` (`_claims_perception_attributable_win`, `_PERCEPTION_REQUIRED_EVIDENCE_KEYS`, `_real_field_values`, `_perception_order1_ablation_strictly_lower`, and `_real_field_has_true`) are omitted from the snippet, neither safety nor silent non-firing can be established here. Keep this wrapper as-is until those helper definitions are audited directly.
+`_claims_live_model` is a two-line wrapper around `_classify_current_task_inference_claim(d)`, so all actual field extraction, matching, and provenance classification lies outside the provided snippet and cannot be audited here. The only visible risks are the undocumented inclusion of `CLAIM_STATE_CONTRADICTORY` alongside `CLAIM_STATE_LIVE` (potentially at odds with the docstring's high-precision backfill claim) and the closed allowlist silently mapping any unrecognized state to boolean false. Audit `_classify_current_task_inference_claim` and the complete set of state constants before modifying `_claims_live_model`.
 
 
-## adversarial_verify.py::_claims_world_model_trust_pass
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_claims_world_model_trust_pass` claims to return `True` when an ARC artifact affirmatively claims a world-model trust pass.
-
-## FINDINGS
-1. **Silent non-firing on Principle-Annotated numeric fields (Class 1 / Class A / Class F):** `numerator = d.get("trust_pass_numerator")` and `value = d.get(key)` (for `key` in `_WORLD_MODEL_TRUST_RATE_KEYS`) assume bare numbers and pass them straight to `_is_finite_number(numerator)` and `_is_finite_number(value)` without unwrapping a Principle-Annotated Artifact Field dict. When either field uses the project's documented principle/value wrapper dict, the dict fails `_is_finite_number(numerator)` and `_is_finite_number(value)` and execution silently falls through to `return False`—indistinguishable from a genuine zero-pass artifact, letting an affirmative trust-pass claim skip downstream checks.
-2. **Principle-text leakage on Principle-Annotated string fields (Class 1):** `text = f"{d.get('experiment', '')} {d.get('honest_verdict', '')}".lower()` formats both fields via f-string interpolation without unwrapping. If `experiment` or `honest_verdict` is a principle-annotated dict, its principle description is concatenated into `text` alongside its value, allowing explanatory prose to spuriously trigger `"world_model_trust" in text` or `marker in text`.
-3. **Experiment-name pollution and negation-blind substring matching (Class 2 / Class 3 / Class 5):** `text = f"{d.get('experiment', '')} {d.get('honest_verdict', '')}".lower()` merges the experiment identifier with the verdict before running `if any(marker in text for marker in _WORLD_MODEL_TRUST_VERDICT_MARKERS):` with no word-boundary check and no negation handling. An honest failed run whose `experiment` name describes a trust-pass test or whose `honest_verdict` explicitly negates a pass still satisfies `marker in text` and immediately executes `return True` before numeric fields are even inspected, contradicting the docstring requirement that the artifact affirmatively claims a pass.
-4. **Hardcoded key and field enumeration narrower than the concept (Class A / Class B):** The numerator check looks up only a single hardcoded top-level key (`d.get("trust_pass_numerator")`), the rate check inspects only top-level keys enumerated in `_WORLD_MODEL_TRUST_RATE_KEYS`, and text scanning reads only `d.get('experiment', '')` and `d.get('honest_verdict', '')`. This omits natural concept members—alternative count keys, boolean pass flags, nested metric/summary dicts, sibling verdict/summary text fields, and hyphenated/spaced/abbreviated forms of `"world_model_trust"`—all of which silently fall through to `return False`.
-5. **Scope check broader than docstring claim (Class 5):** The docstring specifies ARC artifacts, but `if not (_is_arc_artifact(d) or "world_model_trust" in text):` admits non-ARC artifacts whenever `"world_model_trust"` appears as an unbounded substring in `experiment` or `honest_verdict`.
-6. **Overlapping numeric branches (Class C) and unaffected classes (Classes 4, D, E, G):** Whenever an artifact records both `d.get("trust_pass_numerator")` and a corresponding rate in `_WORLD_MODEL_TRUST_RATE_KEYS`, either check alone returns `return True`, so deleting the numerator branch would go unnoticed unless tests cover numerator-only artifacts without rate keys. No off-by-one error exists in `float(numerator) > 0` or `float(value) > 0.0`, and there are no hardcoded write paths, tracked-state mutations, or pre-work metric computations.
-
-## COUNTEREXAMPLE
-False negative (guaranteed silent non-firing from the Principle-Annotated wrapper):
-```json
-{
-  "experiment": "arc_world_model_trust_eval",
-  "honest_verdict": "evaluated_40_tasks_12_passed",
-  "trust_pass_numerator": {
-    "principle": "count of ARC tasks passing world-model trust gate",
-    "value": 12
-  }
-}
-```
-`_is_finite_number` rejects the wrapped dict, no rate key is present, and the function returns `False` despite affirmatively claiming 12 world-model trust passes.
-
-False positive (experiment-name pollution and negation-blind substring matching, assuming `_WORLD_MODEL_TRUST_VERDICT_MARKERS` contains a token such as `"world_model_trust_pass"` or `"trust_pass"`):
-```json
-{
-  "experiment": "arc_world_model_trust_pass_ablation",
-  "honest_verdict": "no_world_model_trust_pass_achieved_0_of_40",
-  "trust_pass_numerator": 0
-}
-```
-`marker in text` matches inside both `experiment` and the negated `honest_verdict` and returns `True` before checking `trust_pass_numerator == 0`.
-
-## MISSED INPUT
-1. A Principle-Annotated numeric field on an ARC artifact:
-   `"trust_pass_numerator": {"principle": "number of tasks passing world-model trust check", "value": 12}` (or the same `{"principle": ..., "value": 0.30}` shape on any key in `_WORLD_MODEL_TRUST_RATE_KEYS`) with a neutral `honest_verdict` such as `"evaluated_40_arc_tasks"`.
-2. Natural sibling or nested trust-pass fields on an ARC artifact not enumerated in the function: `"world_model_trust_pass_count": 12`, `"trust_pass_count": 12`, `"world_model_trust_passed": true`, or `"metrics": {"trust_pass_numerator": 12, "trust_pass_rate": 0.30}` alongside a neutral `honest_verdict`.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_claims_world_model_trust_pass` fails silently on real artifacts that affirmatively claim a world-model trust pass whenever `d.get("trust_pass_numerator")` or `d.get(key)` is wrapped as a Principle-Annotated Artifact Field or recorded under an unenumerated count, boolean, or nested key, falling straight through to `return False`. Simultaneously, merging `d.get('experiment', '')` with `d.get('honest_verdict', '')` into `text` and running unbounded, negation-blind `marker in text` checks causes honest failed experiments and principle prose to falsely trigger `return True`. It needs a redesign that unwraps principle-annotated fields, separates scope matching from affirmative claim detection with boundary/negation-aware parsing, and recognizes trust-pass metrics beyond a single hardcoded top-level numerator key.
-
-
-## adversarial_verify.py::_grid_changing_correct_evidence
+## adversarial_verify.py::backfill_stamps
 
 **Verdict:** `REAL_BUG`
 
@@ -219,372 +186,50 @@ NEEDS_REDESIGN
 REAL_BUG
 
 ## CLAIM
-`_grid_changing_correct_evidence` claims to "Find positive evidence for at least one correctly predicted real change." by recursively scanning an arbitrarily nested `dict` or `list` artifact value.
+`backfill_stamps` claims to non-destructively and idempotently re-verify a list of artifact paths and add `flagged_adversarial`, `corrigendum_pending`, and `corrigendum_note` (without deleting or altering existing fields) to any unstamped artifact whose critical flags intersect `kinds_filter`.
 
 ## FINDINGS
-1. **Field-shape assumption breaks on Principle-Annotated Artifact Fields (Q1):** The check `_is_finite_number(nested)` assumes a matching key holds a bare numeric value. If a field matching `_GRID_CHANGING_CORRECT_KEYS` uses the project's principle-annotated wrapper dict (with "principle" and "value" keys), `_is_finite_number(nested)` evaluates to false at the outer `key`. Execution then recurses via `found = _grid_changing_correct_evidence(nested)`, which discards the outer key name and only sees keys "principle" and "value" — neither of which matches `_GRID_CHANGING_CORRECT_KEYS` — so the function returns `None` and falsely flags honest evidence as missing.
-2. **Unbounded substring matching and negation/context blindness cause silent non-firing (Q2, Q3, Class A):** `any(k in kl for k in _GRID_CHANGING_CORRECT_KEYS)` tests bare substring containment (`k in kl`) with no word or token boundaries and no exclusion of negations, thresholds, denominators, targets, or failure counts. Any key formed by prefixing or suffixing a matching token with a negator or non-evidence modifier (such as a "non_" or "not_" prefix denoting non-grid-changing predictions, or a "_threshold", "_target", "_denominator", or "_failures" suffix) still satisfies `k in kl`. Because `return str(key), float(nested)` exits on the first positive match without reconciling explicit zero counts elsewhere in the artifact, a degenerate identity-copy model with zero real changes predicted correctly still returns positive evidence whenever any such negated or qualifier key is positive, silently defeating the enclosing check.
-3. **Case-sensitive metadata exclusion before lowercasing (Q1/Q2):** `if key in _WORLD_MODEL_METADATA_KEYS:` tests the raw `key` before `kl = str(key).lower()` is computed. Any metadata key with different casing bypasses the skip check and its subtree is searched for positive matches.
-4. **Hardcoded allowlist and denylist are narrower than their concepts (Q5, Class B):** `_GRID_CHANGING_CORRECT_KEYS` stands in for the concept "any metric or per-transition record proving at least one real grid change was predicted correctly," and `_WORLD_MODEL_METADATA_KEYS` stands in for "any non-evidence section (config, thresholds, baselines, reference runs, synthetic controls) that must be ignored." Honest artifacts reporting real-change accuracy under an unenumerated key name or as per-transition boolean records inside a `list` return `None`, while any non-evidence sub-dict omitted from `_WORLD_MODEL_METADATA_KEYS` (e.g., baseline, reference, expected, or control blocks) is traversed and can supply spurious positive numbers.
-5. **Numeric threshold edge cases (Q4, Q5):** `if float(nested) > 0.0:` correctly rejects zero and negative values for both integer counts and fractional rates, but it treats any tiny positive float (e.g., smoothing epsilon) as proof of at least one correctly predicted real change. Additionally, unless `_is_finite_number(nested)` explicitly rejects Python booleans (which subclass integers), a boolean true flag on a matching key would coerce via `float(nested)` to 1.0 and pass `if float(nested) > 0.0:`.
-6. **Other audit classes (C, D, E, F, G):** No hardcoded absolute write paths (Class D), tracked-state side effects (Class E), or pre-work metric computations (Class G) exist in this read-only helper. Class C (redundant or shadowed tokens inside `_GRID_CHANGING_CORRECT_KEYS` or `_WORLD_MODEL_METADATA_KEYS`) cannot be audited from this snippet alone because those constants are external. `return None` is fail-closed for an evidence-finder (not a Class F skip-default), though the unanchored `k in kl` match produces an equivalent silent-pass failure in practice.
-
-## COUNTEREXAMPLE
-1. False positive evidence (causes the enclosing verifier to silently pass a degenerate zero-change model):
-```json
-{
-  "grid_changing_correct": 0,
-  "non_grid_changing_correct": 42,
-  "grid_changing_correct_denominator": 18
-}
-```
-Here `grid_changing_correct` is `0`, but `"non_grid_changing_correct"` (and `"grid_changing_correct_denominator"`) contains the matching token as a substring with a positive number, so the function returns `("non_grid_changing_correct", 42.0)` as positive evidence of correctly predicted real changes.
-
-2. False negative evidence (falsely quarantines an honest principle-annotated artifact):
-```json
-{
-  "grid_changing_correct": {
-    "principle": "Count of grid-changing transitions predicted with exact grid match",
-    "value": 7
-  }
-}
-```
-`_is_finite_number(nested)` is `False` on the dict, and recursing into `nested` sees only `"principle"` and `"value"`, returning `None`.
-
-## MISSED INPUT
-A degenerate identity-copy world-model artifact containing `{"grid_changing_correct": 0, "non_grid_changing_correct": 42}` or `{"grid_changing_correct": 0, "min_grid_changing_correct": 1}` (or a non-evidence block omitted from `_WORLD_MODEL_METADATA_KEYS` such as `{"grid_changing_correct": 0, "baseline": {"grid_changing_correct": 5}}`): the function should return `None` so the verifier flags the zero-real-change model, but instead returns a spurious positive `(key, value)` tuple and lets the artifact pass silently. In the opposite direction, an honest artifact using `{"grid_changing_correct": {"principle": "...", "value": 7}}` is silently missed as valid evidence and returns `None`.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-This function fails in both directions on realistic artifacts: `_is_finite_number(nested)` rejects principle-annotated dict wrappers and drops the semantic `key` on recursion into `nested`, returning `None` for honest annotated results, while unanchored substring matching via `any(k in kl for k in _GRID_CHANGING_CORRECT_KEYS)` accepts negated, denominator, threshold, or unexcluded baseline/control keys as positive evidence and silently defeats the degeneracy check. A single-point patch is insufficient because fixing only field unwrapping leaves the `k in kl` silent bypass open and fixing only key matching leaves annotated fields broken; the helper needs principle-value unwrapping, anchored/negation-aware key matching, and case-insensitive metadata exclusion.
-
-
-## adversarial_verify.py::_has_s2_schema_signal
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-From its name, `_has_s2_schema_signal` claims to return a `bool` indicating whether an artifact dictionary `d` carries a signal identifying it as using the S2 schema (the function has no docstring).
-
-## FINDINGS
-1. **Silent non-firing via narrow 5-key sample (Classes A & B)**: The tuple `("experiment", "experiment_id", "schema", "honest_verdict", "title")` stands in for the concept "artifact fields or structural markers indicating an S2 schema experiment," yet enumerates only 5 top-level keys out of a corpus with tens of thousands of distinct keys. Any real artifact that identifies S2 via schema_version, schema_name, artifact_schema, experiment_name, stage, benchmark, verdict, nested metadata/config dicts, or S2-specific payload keys in `d` produces a whitespace-only `blob` and silently returns False regardless of what `_S2_SCHEMA_TOKENS` contains.
-2. **Unwrapped Principle-Annotated field extraction (Q1)**: `str(d.get(k, ""))` assumes each field value is a bare scalar string rather than unwrapping a Principle-Annotated dict (a mapping with principle and value keys). Calling `str(d.get(k, ""))` serializes the entire Python dict repr—including the principle annotation prose and key names—into `blob`, causing false positives whenever a field's principle text mentions a token in `_S2_SCHEMA_TOKENS` even when its actual value has no S2 signal; it also turns explicit None values into the literal string "none" and stringifies lists/nested dicts as raw Python reprs.
-3. **Unanchored substring matching without word boundaries (Q2)**: `return any(t in blob for t in _S2_SCHEMA_TOKENS)` performs bare substring matching `t in blob` across the concatenated `blob` with no word-boundary enforcement. Any short or common token in `_S2_SCHEMA_TOKENS` will falsely match inside unrelated longer words, identifiers, hashes, or paths appearing in any of the 5 fields. (Because `_S2_SCHEMA_TOKENS` is defined outside the provided snippet, exact token collisions depend on its contents, but the matcher itself has zero boundary protection.)
-4. **Negation and context blindness on free-text fields (Q3)**: Including free-text fields `"honest_verdict"` and `"title"` in `blob` and testing `t in blob` cannot distinguish an artifact that uses the S2 schema from one whose verdict or title explicitly negates it (e.g., stating that S2 schema is not applicable, was not attempted, or was explicitly avoided).
-5. **Implementation narrower and noisier than function name (Q5)**: `_has_s2_schema_signal` has no docstring; its name implies detecting whether `d` exhibits an S2 schema signal, but the implementation ignores the actual schema keys/structure of `d` and all other metadata fields while performing an unanchored, negation-blind substring scan on just 5 fields' string representations.
-6. **Untested/redundant pattern risk (Class C)**: Because `_S2_SCHEMA_TOKENS` is not provided, individual tokens cannot be audited for dead/shadowed entries (any token in `_S2_SCHEMA_TOKENS` that is a superstring of another token in `_S2_SCHEMA_TOKENS` is deletable with zero effect under `t in blob`). In addition, because `"experiment"`, `"experiment_id"`, `"title"`, and `"honest_verdict"` commonly duplicate the same experiment identifier in artifacts, deleting one key from `("experiment", "experiment_id", "schema", "honest_verdict", "title")` could leave tests green if fixtures populate multiple keys.
-7. **Unrecognized-input conflation (Class F)**: Returning False from `any(t in blob for t in _S2_SCHEMA_TOKENS)` gives no distinction between a verified non-S2 artifact and an S2 artifact whose schema is declared in an unchecked key or with an unlisted token; if callers gate S2 checks on `_has_s2_schema_signal`, unrecognized S2 artifacts silently bypass verification (callers not shown).
-8. **Classes with no defect found (Q4, D, E, G)**: No numeric thresholds or comparisons exist (Q4); no hardcoded filesystem paths or writes exist (Class D); no tracked files are mutated (Class E); no timing or metric is computed (Class G).
-
-## COUNTEREXAMPLE
-False positive (unwrapped Principle-Annotated field + negation blindness):
-```json
-{
-  "experiment": "baseline_r12_probe",
-  "honest_verdict": {
-    "principle": "verdict for non-s2_schema baseline control; s2 schema checks explicitly not applicable",
-    "value": "clean_baseline_pass"
-  }
-}
-```
-Even as a bare string, `"honest_verdict": "not_s2_schema_control_pass"` falsely matches via negation blindness, and `"experiment_id": "exp_loss2_eval"` falsely matches if `_S2_SCHEMA_TOKENS` contains a short token such as `"s2"`.
-
-## MISSED INPUT
-```json
-{
-  "schema_version": "s2_schema_v1",
-  "experiment_name": "s2_probe_eval",
-  "stage": "s2",
-  "metadata": {"schema": "s2"},
-  "verdict": "pass"
-}
-```
-Because none of `experiment`, `experiment_id`, `schema`, `honest_verdict`, or `title` is present at the top level, `blob` evaluates to `"    "` and `_has_s2_schema_signal` silently returns `False` for any non-empty token list in `_S2_SCHEMA_TOKENS`.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_has_s2_schema_signal` fails in both directions: its hardcoded 5-key tuple `("experiment", "experiment_id", "schema", "honest_verdict", "title")` silently misses real S2 artifacts that record schema identity in other top-level or nested keys, while `str(d.get(k, ""))` and unanchored `t in blob` over free-text fields falsely flag Principle-Annotated fields, negated verdicts, and incidental substrings. Fixing only one defect (such as adding field unwrapping or word boundaries alone) leaves the others active. It should be redesigned to unwrap Principle-Annotated values, inspect schema-identifying metadata and structural keys systematically rather than 5 hardcoded names, and avoid negation-blind substring matching over prose verdicts.
-
-
-## adversarial_verify.py::_engine_selection_game_rows
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-Returns the per-game candidate rows from `game_results` when an artifact represents an S2-style engine-selection comparison (or `None` otherwise), claiming that scoping to the S2 schema instead of an incidental field-name substring closes both renamed-delta evasion (FN-1) and the incidental `energy_delta` false positive (FP-1).
-
-## FINDINGS
-1. **Docstring directly contradicts implementation — FP-1 is NOT closed (Question 5).** The docstring claims that scoping to the S2 schema (not an incidental field-name substring) closes the incidental `energy_delta` false positive (FP-1). In reality, the code still computes `has_delta = any(("delta" in k.lower() or "margin" in k.lower()) for k in d)` and keeps it as a disjunction in `if not (_has_s2_schema_signal(d) or has_delta):`. Because of `or has_delta`, any non-S2 artifact whose `game_results` entries carry `candidate_rows` and that has a top-level `energy_delta` key still sets `has_delta` true and returns `gr` instead of `None`. The docstring even contradicts itself between its second sentence (allowing a top-level `delta`/`margin` key) and its third sentence (claiming not to match an incidental field-name substring).
-
-2. **Field-extraction assumption breaks on principle-annotated fields — silent non-firing (Question 1, Class A).** `gr = d.get("game_results")` followed by `if not isinstance(gr, list) or not gr:` assumes `game_results` is always a bare `list`. Under the project's Principle-Annotated Artifact Fields convention, `game_results` can be a `dict` wrapping a principle string and a value list; `isinstance(gr, list)` fails and the function silently returns `None`, disabling downstream verification on that artifact.
-
-3. **Unbounded substring matching with no word boundaries or context awareness (Questions 2 & 3).** `has_delta = any(("delta" in k.lower() or "margin" in k.lower()) for k in d)` matches bare substrings anywhere inside any top-level key name. Unrelated keys containing "delta" (including `energy_delta`, time-delta telemetry, or memory-delta stats) or "margin" (such as marginal likelihood, marginal cost, or a negative-context key like "no_margin_applied") satisfy `has_delta` and falsely route non-S2 artifacts into S2 engine-selection checks.
-
-4. **Shallow row validation and unfiltered return value (Question 1).** `if not any(isinstance(g, dict) and "candidate_rows" in g for g in gr):` checks only key presence on at least one element of `gr` and then executes `return gr`. It does not verify that `candidate_rows` holds a non-empty `list` (as opposed to `None`, an empty `list`, or a principle-annotated `dict`), and if only one entry in `gr` is a `dict` with `candidate_rows`, it still returns the entire unfiltered `gr` list including non-dict elements or rows lacking `candidate_rows`.
-
-5. **Pattern list narrower than its concept (Class B).** The recognizer hardcodes only the literal top-level key `game_results` and literal inner key `candidate_rows` to stand in for the concept of "per-game engine-selection rows," omitting plausible synonym keys (e.g., "games", "match_results", "candidates", or "engine_candidates"). Likewise, `has_delta` inspects only top-level keys of `d` for "delta" or "margin", missing nested summary dicts and synonymous comparison metric names (such as "score_diff", "elo_gap", or "win_advantage") when `_has_s2_schema_signal(d)` does not fire.
-
-6. **Logical double-coverage / masking in the OR branch (Class C).** In `if not (_has_s2_schema_signal(d) or has_delta):`, any S2 artifact that already has a top-level `delta` or `margin` key passes via `has_delta` even if `_has_s2_schema_signal(d)` were deleted or broken, and any artifact matching `_has_s2_schema_signal(d)` passes even if `has_delta` were deleted. Furthermore, any regression test claiming to verify the `energy_delta` FP-1 fix can only be green today if its fixture fails an earlier guard (missing `game_results` or `candidate_rows`), masking the broken `or has_delta` condition.
-
-7. **Default `return None` silently disables the downstream check (Class F).** Every non-matching branch executes `return None`, which callers interpret as "not an S2 engine-selection artifact, skip check." An S2 artifact with a principle-annotated `game_results` dict, a renamed row container, or an unrecognized schema signal quietly returns `None` and is indistinguishable from a genuinely non-S2 artifact or a clean pass. (Questions 4, D, E, and G do not apply: there are no numeric thresholds, hardcoded paths, tracked-state writes, or pre-work metrics in this function.)
-
-## COUNTEREXAMPLE
-False positive (unclosed FP-1 via `or has_delta` and unbounded substring match):
-```json
-{
-  "experiment": "molecular_conformer_ranking",
-  "energy_delta": -1.42,
-  "marginal_likelihood": -84.3,
-  "game_results": [
-    {"id": 0, "candidate_rows": [{"conformer": "A", "score": 0.91}]}
-  ]
-}
-```
-This honest non-S2 artifact has no S2 schema signal, yet `"delta" in k.lower()` matches `energy_delta` (and `"margin" in k.lower()` matches `marginal_likelihood`), so `has_delta` is true and `_engine_selection_game_rows` returns `gr` instead of `None`, contradicting the docstring's FP-1 claim.
-
-## MISSED INPUT
-A real S2 engine-selection artifact using the project's Principle-Annotated Artifact Fields convention on `game_results`:
-```json
-{
-  "s2_trust_gate": true,
-  "engine_selection_margin": 0.18,
-  "game_results": {
-    "principle": "Per-game candidate rows recorded during S2 engine selection",
-    "value": [
-      {"game": 0, "candidate_rows": [{"engine": "s2", "score": 0.99}]}
-    ]
-  }
-}
-```
-Because `game_results` is a `{"principle": ..., "value": [...]}` dict rather than a bare list, `isinstance(gr, list)` fails and `_engine_selection_game_rows` silently returns `None`, allowing a fabricated S2 engine-selection result to bypass verification completely.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_engine_selection_game_rows` fails in both directions simultaneously: retaining `or has_delta` with bare `"delta" in k.lower()` and `"margin" in k.lower()` substring checks leaves the exact `energy_delta` false positive (FP-1) open in direct contradiction to its docstring, while testing `isinstance(gr, list)` directly on `d.get("game_results")` silently returns `None` on any principle-annotated `game_results` field. Patching only one defect leaves either the FP-1 contradiction or silent non-firing intact; the function needs to unwrap principle-annotated fields, validate `candidate_rows` values rather than mere key presence, remove the unbounded `has_delta` OR-bypass in favor of strict S2 schema scoping, and avoid silently collapsing unrecognized shapes into `None`.
-
-
-## adversarial_verify.py::_candidate_outcome_values
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_candidate_outcome_values` claims to extract per-candidate outcome metric values in a `field-agnostic` way so that a diverse candidate pool logged under a different valid metric field is not mis-counted as degenerate, preferring held-out off-path `cell_recall`, then off-path `structural energy`, then `held-out accuracy`.
-
-## FINDINGS
-1. **Silent non-firing and pattern list narrower than its concept (Questions A, B, 5):** Despite claiming to be `field-agnostic` and to prevent a diverse pool logged under a different valid field from being mis-counted as degenerate, `for field in ("heldout_cell_recall", "offpath_structural_energy", "heldout_accuracy"):` is a hardcoded 3-key allowlist. The concept it stands in for is "any valid per-candidate held-out or off-path outcome metric field", and it omits other routine outcome metric fields in research artifacts (such as held-out AUROC, held-out F1, held-out loss, off-path accuracy, or even the docstring's own phrasing of held-out off-path `cell_recall` when logged as offpath_cell_recall or bare cell_recall). Any pool logged under a fourth valid outcome metric field silently falls through to `return []`.
-2. **Field extraction assumes bare scalars and breaks on principle-annotated dicts (Question 1):** The list comprehension checks `_is_finite_number(r.get(field))` and casts `float(r[field])` without unwrapping principle-annotated artifact dicts (dicts with principle and value keys). Even when a candidate row uses one of the three exact recognized keys (`"heldout_cell_recall"`, `"offpath_structural_energy"`, or `"heldout_accuracy"`), a principle-annotated dict is either rejected by `_is_finite_number(r.get(field))` (silently dropping the row and returning empty) or, if `_is_finite_number` accepted wrapped dicts, would raise a type error at `float(r[field])`.
-3. **Default branch silently collapses unrecognized schemas to empty (Question F):** The terminal `return []` gives the caller no signal to distinguish empty or missing candidate data from (a) a candidate pool logged under a valid outcome metric field outside `("heldout_cell_recall", "offpath_structural_energy", "heldout_accuracy")` or (b) principle-annotated values on one of those three keys. Callers that skip degeneracy checks on empty output will silently pass degenerate pools, while callers that treat empty output as degenerate will re-trigger FP-2 on honest diverse pools.
-4. **Early exit on minimum count drops partially populated pools (Question 4):** `if len(vals) >= 2:` immediately triggers `return vals` without checking coverage against `rows`. If a multi-candidate pool has `"heldout_cell_recall"` populated on only 2 rows while every row populates `"offpath_structural_energy"` or `"heldout_accuracy"`, the function returns only those 2 values and silently discards the rest of the candidate pool.
-
-## COUNTEREXAMPLE
-```json
-[
-  {
-    "candidate_id": "cand_0",
-    "heldout_cell_recall": {
-      "principle": "held-out off-path cell recall on evaluation split",
-      "value": 0.41
-    }
-  },
-  {
-    "candidate_id": "cand_1",
-    "heldout_cell_recall": {
-      "principle": "held-out off-path cell recall on evaluation split",
-      "value": 0.78
-    }
-  },
-  {
-    "candidate_id": "cand_2",
-    "heldout_cell_recall": {
-      "principle": "held-out off-path cell recall on evaluation split",
-      "value": 0.92
-    }
-  }
-]
-```
-Even though all three rows use the #1 preferred key `heldout_cell_recall` with valid, diverse numeric values wrapped in the project's documented principle-annotated field format, `_candidate_outcome_values` returns `[]` instead of `[0.41, 0.78, 0.92]`.
-
-## MISSED INPUT
-Candidate rows logging their per-candidate outcome metric under `heldout_auroc` or `offpath_cell_recall` (e.g., `[{"candidate_id": "c0", "heldout_auroc": 0.71}, {"candidate_id": "c1", "heldout_auroc": 0.71}, {"candidate_id": "c2", "heldout_auroc": 0.71}]`), as well as rows using `{"principle": "...", "value": 0.71}` under `heldout_cell_recall`: all silently fall through to `return []` and bypass or corrupt downstream degeneracy checking.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_candidate_outcome_values` claims to be `field-agnostic`, but silently falls through to `return []` both when candidate rows log any valid outcome metric outside `("heldout_cell_recall", "offpath_structural_energy", "heldout_accuracy")` and when any of those three keys uses the project's principle-annotated dict format (which fails `_is_finite_number(r.get(field))` and cannot be passed to `float(r[field])`). Because `return []` gives callers no way to tell an unrecognized schema or wrapped dict apart from missing data, downstream degeneracy checks either silently skip degenerate pools or mis-flag diverse pools. Fixing this requires redesigning the extractor to unwrap principle-annotated fields, discover outcome metrics by concept and row coverage rather than a 3-key allowlist with an early `len(vals) >= 2` exit, and surface unrecognized schemas explicitly.
-
-
-## adversarial_verify.py::_count_effective_selection_games
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-Counts how many selection games in `gr` are effective versus total, defining a game as effective iff the max-min spread of its candidates' outcome metric exceeds `_EFFECTIVE_SPREAD_EPS`.
-
-## FINDINGS
-1. Field extraction assumption (Question 1): `rows = g.get("candidate_rows")` followed by `if not isinstance(rows, list) or len(rows) < 2:` assumes `"candidate_rows"` is always a bare `list` and never unwraps a principle-annotated wrapper dict (with principle and value keys). Because `total += 1` has already executed before that check, a genuinely diverse game whose `"candidate_rows"` field is principle-annotated is counted in `total` and silently skipped for `effective`, causing a false positive that undercounts effective games.
-2. Field extraction assumption on game entries and `gr` (Question 1 / Class A): If an individual game entry `g` in `gr` is principle-annotated, `isinstance(g, dict)` is true, `total += 1` runs, and `g.get("candidate_rows")` returns nothing, again misclassifying an honest game as ineffective. Conversely, because Python does not enforce `gr: list[Any]` at runtime and the loop uses `for g in gr:` with `if not isinstance(g, dict):` to skip non-dicts, passing an unwrapped principle-annotated dict as `gr` iterates over its string keys, skips every key, and silently returns (0, 0) instead of failing or unwrapping -- turning a degenerate game list into zero games detected.
-3. Unchecked non-finite outcomes in spread computation (Question 4, conditional on unseen helper): `if vals and (max(vals) - min(vals)) > _EFFECTIVE_SPREAD_EPS:` does not guard against non-finite floats if `_candidate_outcome_values(rows)` can emit them. A single infinite value alongside bit-identical outcomes produces an infinite spread that exceeds `_EFFECTIVE_SPREAD_EPS` (false negative), while a leading NaN causes both `max(vals)` and `min(vals)` to return NaN and the comparison to evaluate false even when the remaining candidates have a real spread (false positive).
-4. Redundant branch (Class C): `or len(rows) < 2` is double-covered by `if vals and (max(vals) - min(vals)) > _EFFECTIVE_SPREAD_EPS:` assuming `_candidate_outcome_values` emits at most one value per row and `_EFFECTIVE_SPREAD_EPS` is non-negative (0 rows yield empty `vals`, and 1 row yields a zero spread). Deleting `or len(rows) < 2` would only remove a fast-path skip without changing outputs.
-5. No issues found for Questions 2, 3, 5 (beyond the unwrapping gaps above), or Classes B, D, E, F, G: there is no substring matching, free-text scanning, hardcoded pattern list, file I/O, or pre-work timing measurement, and `>` matches the docstring's "exceeds" wording.
-
-## COUNTEREXAMPLE
-[{"game_id": "g1", "candidate_rows": {"principle": "all candidate evaluations in this selection game", "value": [{"candidate_id": "c1", "outcome": 0.2}, {"candidate_id": "c2", "outcome": 0.9}]}}]
-
-This honest game has a real outcome spread of 0.7, but `g.get("candidate_rows")` returns a dict rather than a list, so `_count_effective_selection_games` returns `(0, 1)` instead of `(1, 1)` (false positive).
-
-## MISSED INPUT
-If a caller passes an unwrapped principle-annotated `game_results` dict directly as `gr`:
-{"principle": "selection game records for off-path evaluation", "value": [{"game_id": "g1", "candidate_rows": [{"candidate_id": "c1", "outcome": 0.5}, {"candidate_id": "c2", "outcome": 0.5}]}]}
-
-Because `for g in gr:` iterates over the string keys `"principle"` and `"value"` and `if not isinstance(g, dict): continue` discards both, the function silently returns `(0, 0)` instead of `(0, 1)`, failing to report the bit-identical degenerate game. (If the caller already unwraps `gr` into a bare `list`, no silent non-firing is proven from this snippet alone unless `_candidate_outcome_values` can pass through `float("inf")`.)
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`rows = g.get("candidate_rows")` assumes a bare `list` and silently drops principle-annotated `"candidate_rows"` fields after already incrementing `total`, falsely flagging honest games as ineffective. In addition, `for g in gr:` combined with `if not isinstance(g, dict):` silently collapses a principle-annotated dict passed as `gr` to (0, 0) instead of unwrapping or raising. Unwrapping principle-annotated fields at the `gr`, `g`, and `"candidate_rows"` boundaries (and ensuring finite values before computing `max(vals)` and `min(vals)`) closes both failure modes cleanly.
-
-
-## adversarial_verify.py::_draws_selection_conclusion
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_draws_selection_conclusion` claims to return `True` whenever an artifact draws a `SELECTION` conclusion -- either a `no-value`/`bounded null` result (including a `zero-OR-NEGATIVE` selection delta) or a `PASS`/`trust` win -- so that both must clear the diversity bar.
-
-## FINDINGS
-1. **Field-shape assumption on numeric values causes silent non-firing (Q1, Class A).** In `if _is_finite_number(v) and float(v) <= 1e-9:`, the loop assumes `v` is a bare number. Under the Principle-Annotated Artifact Fields convention, any delta or margin field stored as a principle/value dict fails `_is_finite_number(v)` and is silently skipped, falling through to `return False` and directly breaking the `negative-delta evasion, FN-2` defense.
-2. **Field-shape assumption on `honest_verdict` corrupts matching (Q1).** `verdict = str(d.get("honest_verdict", "")).lower()` stringifies `"honest_verdict"` with `str` instead of unwrapping a principle/value dict. When `"honest_verdict"` is principle-annotated, its principle explanation is serialized into `verdict`, allowing commentary words to trigger `t in verdict` even when the actual value does not; non-string structures are likewise matched against their Python repr.
-3. **Top-level-only scan misses nested metrics (Q5, Class A).** `for k, v in d.items():` inspects only top-level keys of `d`. Any artifact storing its selection delta or energy margin inside a nested sub-dict (such as a metrics, summary, or results block) is silently ignored and falls through to `return False`.
-4. **Unanchored substring matching and negation blindness on free text (Q2, Q3).** Both `if any(t in verdict for t in _NO_VALUE_VERDICT_TOKENS):` and `if any(t in verdict for t in _PASS_VERDICT_TOKENS):` perform raw `t in verdict` substring matching with no word boundaries and no negation awareness. Tokens can match inside unrelated longer words (such as words containing pass, trust, or null as substrings) and inside negated or disclaimed verdicts stating that no selection conclusion was drawn or that a preflight check did not pass.
-5. **Unanchored key matching causes both false positives and narrow-concept misses (Q2, Q5, Class A, Class B).** The key filter `("delta" in kl or "margin" in kl)` combined with `"energy" in kl or "select" in kl or "trust" in kl` lacks token boundaries and cannot distinguish outcome metrics from auxiliary fields, so it falsely returns `True` on non-conclusion numeric fields such as thresholds, confidence-interval lower bounds, p-values, or trust-region hyperparameters at or below `1e-9`. At the same time, both hardcoded substring sets are narrower than their concepts: the first pair stands in for comparative difference/effect metrics but omits diff, gain, lift, improvement, advantage, gap, and win rate; the second triple stands in for selection/reranking/scoring mechanisms but omits rerank, rank, scorer, verifier, reward, filter, and candidate. Reading only `"honest_verdict"` similarly omits alternative conclusion/verdict keys.
-6. **Asymmetric numeric fallback and minor threshold discrepancy (Q4, Q5).** The docstring claims to catch both no-value reads and `PASS`/`trust` wins, yet the numeric loop only triggers on `float(v) <= 1e-9`. A strictly positive selection delta whose `"honest_verdict"` is absent or phrased outside `_PASS_VERDICT_TOKENS` silently returns `False`. Conversely, `float(v) <= 1e-9` classifies small positive values up to `1e-9` as zero or negative, slightly diverging from the `zero-OR-NEGATIVE` wording.
-7. **Fail-open default disables the downstream check (Class F).** The terminal `return False` makes every unrecognized artifact (principle-wrapped deltas, nested metrics, synonym metric names, uncatalogued verdict wording) indistinguishable from a genuinely non-selection artifact, silently exempting it from the diversity bar.
-8. **Potential test double-coverage (Class C).** If test fixtures for zero or negative selection deltas also include a matching token in `"honest_verdict"`, deleting the entire `for k, v in d.items():` loop (or individual branches like `"margin"` or `"trust"`) would stay green because `if any(t in verdict for t in _NO_VALUE_VERDICT_TOKENS):` already returns `True`. (Classes D, E, and G do not apply: the function performs no filesystem writes, path construction, or inline timing.)
-
-## COUNTEREXAMPLE
-False positive on an honest aborted run that drew no selection conclusion:
-`{"honest_verdict": {"principle": "Only emit PASS or bounded null when diversity check completes.", "value": "ABORTED_PREFLIGHT_INFRA_ERROR"}, "selection_delta_threshold": 0.0, "energy_delta_ci_low": -0.02}`
-Both `str(d.get("honest_verdict", "")).lower()` (matching tokens inside the principle text) and `selection_delta_threshold: 0.0` / `energy_delta_ci_low: -0.02` (matching `"delta"` + `"select"`/`"energy"` and `<= 1e-9`) falsely return `True`.
-
-## MISSED INPUT
-Real negative-delta selection artifacts that silently return `False` and bypass the diversity bar:
-1. Principle-annotated negative delta: `{"honest_verdict": "completed_eval_run", "selection_delta": {"principle": "Negative delta indicates energy selection lost to baseline", "value": -0.04}}`
-2. Synonym metric names: `{"honest_verdict": "completed_eval_run", "energy_gain": -0.04}` (or `"selection_diff": 0.0`, `"rerank_delta": -0.03`)
-3. Nested metric dict: `{"honest_verdict": "completed_eval_run", "metrics": {"selection_delta": -0.04}}`
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_draws_selection_conclusion` fails silently on real selection artifacts because it does not unwrap principle-annotated dicts for `v` or `"honest_verdict"`, scans only top-level `d.items()`, narrows numeric detection to six key substrings and `float(v) <= 1e-9`, and fails open with `return False`. Simultaneously, unanchored `t in verdict` and key-substring checks with no negation handling trigger false positives on principle commentary, disclaimed verdicts, and auxiliary numeric fields like thresholds or confidence-interval bounds. Fixing this requires redesigning the check around unwrapped structured fields, concept-complete metric and verdict extraction with boundaries and negation handling, and an explicit unrecognized outcome rather than silent `return False`.
-
-
-## adversarial_verify.py::check_engine_selection_candidate_diversity
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`check_engine_selection_candidate_diversity` claims to flag S2-style engine-selection comparisons whose verdict rests on a behaviorally-degenerate or under-covered candidate pool, enforcing an independent floor of `max(5, ceil(0.6*total), declared)` per its docstring (and `required = max(10, math.ceil(0.6 * corpus), declared)` in its implementation).
-
-## FINDINGS
-1. **Unwrapped Principle-Annotated fields silently collapse to zero (Q1, A, F).** `declared = d.get("min_heldout_games")` followed by `declared = int(declared) if _is_finite_number(declared) else 0`, and `n_available = d.get("n_available_games")` followed by `n_available = int(n_available) if _is_finite_number(n_available) else 0`, assume both fields are bare numbers. When either field uses the project's Principle-Annotated Artifact Fields convention (a dict containing "principle" and "value" keys), `_is_finite_number` evaluates false and `else 0` silently discards the value. For `n_available_games`, `n_available` becomes `0`, collapsing `corpus = max(total, n_available)` down to `total` and defeating the `math.ceil(0.6 * corpus)` corpus-coverage floor on partial runs (e.g., 10 effective games out of 10 tested on a 25-game corpus pass instead of requiring 15). For `min_heldout_games`, a principle-annotated tightening threshold above both `10` and `math.ceil(0.6 * corpus)` is silently dropped to `0`. Separately, `d.get('honest_verdict')!r` also does not unwrap a principle-annotated verdict, leaking a dict repr into the flag detail.
-2. **Single-key corpus lookup with silent zero fallback is narrower than its concept (A, B, F).** `d.get("n_available_games")` stands in for the concept "total size of the available game corpus", and `d.get("min_heldout_games")` stands in for "pre-registered minimum heldout game threshold". Because only the single top-level key `n_available_games` is read and any miss falls through to `else 0`, an artifact that records corpus size under a synonym (such as "corpus_size", "n_corpus_games", or "n_total_games"), nests it under a config sub-dict, or omits `n_available_games` silently skips the corpus-coverage floor above `10` with no distinction between "unverified corpus size" and a genuine full-corpus pass.
-3. **Docstring floor contradicts implementation (Q5).** The docstring claims the independent floor is `max(5, ceil(0.6*total), declared)`, whereas the implementation enforces `corpus = max(total, n_available)` and `required = max(10, math.ceil(0.6 * corpus), declared)` (broader/stricter than documented: floor 10 instead of 5, scaled against `corpus` rather than `total`).
-4. **Branches masked under common test shapes (C).** In `required = max(10, math.ceil(0.6 * corpus), declared)`, `declared` has no effect whenever it does not exceed both `10` and `math.ceil(0.6 * corpus)` -- including the docstring's own FN-3 case `min_heldout_games: 1`; deleting the `declared` logic leaves an FN-3 test green unless a separate test sets `min_heldout_games` strictly above both `10` and `math.ceil(0.6 * corpus)`. Likewise, `math.ceil(0.6 * corpus)` is completely masked by `10` whenever `corpus` is 16 or less.
-5. **No issues found in Q2, Q3, Q4, D, E, or G within this function body.** Free-text matching and verdict classification are delegated to unseen helpers `_engine_selection_game_rows(d)` and `_draws_selection_conclusion(d)`; `if effective >= required:` matches the stated threshold boundary without off-by-one error; there are no hardcoded absolute paths, tracked-state writes, or pre-work timing measurements.
-
-## COUNTEREXAMPLE
-An S2 engine-selection artifact that ran only 10 of 25 available games (all 10 behaviorally diverse, so `effective == 10`, `total == 10`) and drew a selection conclusion, using the Principle-Annotated Artifact Fields convention:
-```json
-{
-  "honest_verdict": "no_live_trust_value",
-  "n_available_games": {
-    "principle": "Record total S2 corpus size so narrow partial-corpus slices cannot claim powered selection validity",
-    "value": 25
-  },
-  "min_heldout_games": {
-    "principle": "Pre-registered minimum effective games for S2 selection",
-    "value": 18
-  }
-}
-```
-Expected: `n_available = 25`, `corpus = 25`, `declared = 18`, `required = max(10, 15, 18) = 18`; since `10 < 18`, emit critical `DEGENERATE_CANDIDATE_POOL`.
-Actual: `_is_finite_number` rejects both dicts, setting `n_available = 0` and `declared = 0`; `corpus = 10`, `required = 10`; `10 >= 10` returns silently with zero flags (false negative).
-
-## MISSED INPUT
-`"n_available_games": {"principle": "Full S2 corpus size for coverage verification", "value": 25}` (or equivalently an S2 artifact recording corpus size under `"corpus_size": 25` / `"n_total_games": 25`, or `"min_heldout_games": {"principle": "...", "value": 20}`) on a 10-game slice with 10 effective games and `"honest_verdict": "no_live_trust_value"`.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`n_available = d.get("n_available_games")` and `declared = d.get("min_heldout_games")` pass raw values to `_is_finite_number` with an `else 0` fallback, so any Principle-Annotated Artifact Field silently drops to `0` and disables both the `math.ceil(0.6 * corpus)` corpus-coverage floor and the `declared` tightening floor without emitting `DEGENERATE_CANDIDATE_POOL`. Unwrapping principle-annotated fields is the immediate required fix, alongside avoiding a silent `0` pass when corpus size is missing or recorded under an alternate key and updating the stale `max(5, ceil(0.6*total), declared)` docstring.
-
-
-## adversarial_verify.py::check_world_model_trust_degeneracy
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`check_world_model_trust_degeneracy` claims to flag circular or degenerate ARC world-model trust-pass claims where the world model is not oracle-distinct or fails to correctly predict at least one real grid-changing transition.
-
-## FINDINGS
-1. **Field extraction assumption (false positive on principle-annotated fields):** Line `if d.get("verifier_is_oracle") is not False:` reads `verifier_is_oracle` directly from `d` and tests identity against bare `False` without unwrapping a Principle-Annotated Artifact Field wrapper dictionary (containing principle and value keys). Under the project's convention, an honest artifact that annotates `verifier_is_oracle` with a principle and a boolean value of false yields a dictionary from `d.get("verifier_is_oracle")`, which satisfies `is not False` and triggers a `severity="critical"` `WORLD_MODEL_TRUST_DEGENERACY` flag. The diagnostic line `problems.append(f"verifier_is_oracle={d.get('verifier_is_oracle')!r}, not False")` repeats the same raw `d.get('verifier_is_oracle')` lookup without unwrapping.
-2. **Scope limit on delegated helpers:** Claim detection (`_claims_world_model_trust_pass(d)`) and transition-evidence extraction (`_grid_changing_correct_evidence(d)`) are delegated to helpers whose implementations are not included in this excerpt, so their internal field extraction, string-matching boundaries, and non-firing coverage cannot be audited here. In the visible body, there are no substring matches, negation-blind checks, hardcoded write targets, tracked-state mutations, pre-work metric computations, or fail-open default branches (`if d.get("verifier_is_oracle") is not False:` and `if evidence is None:` both fail closed).
+1. **Field-shape assumption and unhandled sweep-aborting crash on `corrigendum_pending` (Question 1):** `d.setdefault("corrigendum_pending", []).extend(crit)` assumes that if `corrigendum_pending` already exists in `d`, its value is a bare `list`. Despite handling principle-annotated wrappers like `{"value": false, ...}` above via `stamp_provenance.is_stamped(d)`, the function does not unwrap or type-check `corrigendum_pending`. If an artifact stores `corrigendum_pending` as a principle-wrapped `dict`, `None`, `bool`, or `str`, calling `.extend(crit)` raises an unhandled AttributeError inside `if apply:`, which is outside any `try:` block and aborts the entire `for p in paths:` sweep — leaving all remaining artifacts unverified and unstamped, while a dry run (`apply: bool = False`) succeeds with no warning.
+2. **Destructive overwrite of existing fields contradicting the `NON-DESTRUCTIVE` docstring claim (Question 5):** The docstring promises that `backfill_stamps` is `NON-DESTRUCTIVE`, only adds fields, and never deletes or alters existing fields. In reality, `d["corrigendum_note"] = (` unconditionally overwrites any pre-existing `corrigendum_note`, permanently destroying hand-written human correction notes on unstamped artifacts. Likewise, `d["flagged_adversarial"] = True` and `d[stamp_provenance.PROVENANCE_FIELD]` unconditionally overwrite any existing principle wrapper (such as `{"value": false, ...}`) or prior provenance record on an unstamped artifact.
+3. **Silent non-firing when `verify_artifact(p)` or `json.loads(p.read_text())` raises (Class A / Class F):** Both `try:` blocks catch bare `except Exception:` and execute `continue`. If `verify_artifact(p)` raises an error on an artifact (for example, due to a malformed or principle-wrapped field inside a verifier check) or `json.loads(p.read_text())` fails on corrupt/unreadable JSON, `backfill_stamps` silently skips the file without stamping it, logging, or recording an error in `out`. A caller inspecting `out` cannot distinguish a crashing verification from a genuine clean pass.
+4. **Undocumented narrowing and silent suppression of `DURATION_TOO_SHORT` flags (Question 5 / Class A):** The docstring claims to stamp any unstamped artifact whose critical flags intersect `kinds_filter` and to return one record per artifact that has a qualifying critical flag. The code narrows this via `crit = [f for f in crit if f.get("kind") != "DURATION_TOO_SHORT" or _claims_live_model(d)]`, silently dropping critical `DURATION_TOO_SHORT` flags whenever `_claims_live_model(d)` is falsy — even if the caller explicitly passes `DURATION_TOO_SHORT` in `kinds_filter` — with no record in `out` that a critical flag was suppressed.
+5. **Minor runtime substring risk on `kinds_filter` (Question 2):** `crit = [f for f in crit if f.get("kind") in kinds_filter]` relies solely on the `tuple[str, ...] | None` annotation; if a caller accidentally passes a bare `str` instead of a 1-tuple, Python performs substring matching instead of exact kind membership. (No hardcoded absolute paths, no side-effect writes to tracked paths under default `apply: bool = False`, no pre-work metric timing, and no redundant/deletable branches were found.)
 
 ## COUNTEREXAMPLE
 ```json
 {
-  "honest_verdict": "world_model_trust_pass",
-  "verifier_is_oracle": {
-    "principle": "Learned verifier is distinct from the ARC ground-truth oracle to prevent circular trust validation",
+  "experiment_id": "exp_4102_substrate_rerun",
+  "flagged_adversarial": {
+    "principle": "Manually audited on 2026-07-15; cleared pending substrate recheck",
     "value": false
   },
-  "grid_changing_transitions_correct": 12
+  "corrigendum_note": "2026-07-15 operator note: wall_time_s reflects cached embeddings; preserve for audit trail.",
+  "corrigendum_pending": {
+    "principle": "Pending review items",
+    "value": []
+  },
+  "auroc": 0.9999
 }
 ```
-This is a realistic, honest ARC world-model trust-pass artifact using the project's Principle-Annotated Artifact Fields convention. Even when `_grid_changing_correct_evidence(d)` finds valid positive evidence, `d.get("verifier_is_oracle")` returns the wrapper dict rather than bare `False`, so `d.get("verifier_is_oracle") is not False` evaluates to `True` and falsely quarantines the artifact with `WORLD_MODEL_TRUST_DEGENERACY` (`severity="critical"`).
+When `verify_artifact(p)` emits a critical flag on this artifact:
+- `stamp_provenance.is_stamped(d)` unwraps `flagged_adversarial` to `False`, so the artifact enters stamping.
+- On `apply=False`, `backfill_stamps` succeeds and reports the artifact as ready to stamp.
+- On `apply=True`, `d.setdefault("corrigendum_pending", []).extend(crit)` throws `AttributeError: 'dict' object has no attribute 'extend'`, crashing the entire sweep before any subsequent path in `paths` is processed.
+- Even if `corrigendum_pending` were absent or a bare list, `apply=True` executes `d["corrigendum_note"] = (...)`, permanently destroying the operator's `corrigendum_note` and erasing the principle wrapper on `flagged_adversarial`.
 
 ## MISSED INPUT
-none found (the visible `verifier_is_oracle` check fails closed on any non-`False` value, so its defect is a false positive rather than silent non-firing; potential missed inputs inside the omitted helpers `_claims_world_model_trust_pass` and `_grid_changing_correct_evidence` cannot be established from this snippet).
+1. An unstamped fabricated artifact whose fields trigger a `TypeError`/`AttributeError` inside `verify_artifact(p)` (e.g., a principle-wrapped numeric field like `{"principle": "wall time", "value": 0.0001}` hitting an un-unwrapped check): `except Exception: continue` silently drops it, leaving it unstamped and absent from `out`.
+2. Any unstamped fabricated artifact flagged by `verify_artifact(p)` with `{"kind": "DURATION_TOO_SHORT", "severity": "critical"}` for a non-LLM compute workload or an unrecognized live-model field schema (e.g., `{"inference_substrate": "pytorch_gpu_training", "duration_s": 0.0001, "honest_verdict": "trained_classifier_converged"}`) where `_claims_live_model(d)` returns `False`: silently skipped and omitted from `out`, even when called with `kinds_filter=("DURATION_TOO_SHORT",)`.
+3. Any unstamped fabricated artifact appearing in `paths` after an artifact with `"corrigendum_pending": false` or `"corrigendum_pending": {"principle": "...", "value": []}` during an `apply=True` run, because the unhandled `AttributeError` aborts the loop before reaching it.
 
 ## RECOMMENDATION
-ADD_FIELD_UNWRAP
+NEEDS_REDESIGN
 
 ## RATIONALE
-`check_world_model_trust_degeneracy` reads `d.get("verifier_is_oracle")` raw and checks `is not False`, which falsely flags any honest artifact that wraps `verifier_is_oracle` in a Principle-Annotated dictionary with `WORLD_MODEL_TRUST_DEGENERACY`. Unwrapping the field value before comparing against `False` fixes the false positive while keeping fail-closed rejection of missing or truthy values. No silent non-firing defect exists in the visible lines, though the delegated helpers `_claims_world_model_trust_pass(d)` and `_grid_changing_correct_evidence(d)` should be audited separately.
+`backfill_stamps` violates its own `NON-DESTRUCTIVE` contract by unconditionally overwriting existing `corrigendum_note` and `d[stamp_provenance.PROVENANCE_FIELD]` entries, and crashes mid-sweep on `d.setdefault("corrigendum_pending", []).extend(crit)` whenever `corrigendum_pending` is principle-wrapped or any non-`list` value. Simultaneously, bare `except Exception:` `continue` blocks around `json.loads(p.read_text())` and `verify_artifact(p)` plus the undocumented `DURATION_TOO_SHORT` suppression make verification crashes and filtered critical flags indistinguishable from clean passes. Fixing this requires preserving/appending existing corrigendum fields safely, reporting parse/verification errors explicitly in `out` instead of swallowing them, and reconciling the docstring, `kinds_filter`, and the `DURATION_TOO_SHORT` guard.
 
 
-## adversarial_verify.py::_is_arc_outer_loop_calibration_solve
+## adversarial_verify.py::main
 
 **Verdict:** `REAL_BUG`
 
@@ -592,86 +237,335 @@ ADD_FIELD_UNWRAP
 REAL_BUG
 
 ## CLAIM
-Detects an ARC artifact that derives a game solve via offline-ground-truth BFS or per-game calibration (identified from the `experiment` name signature or a declared outer-loop input flag) and makes a prose-only game solve/level claim, while guarding against false positives from honest methodology notes.
+`main` provides the CLI entrypoint to verify specified artifact files or sweep a milestone range, and implements a completion-gate `--backfill` mode that scans `results/` and stamps unstamped real-critical artifacts.
 
 ## FINDINGS
-1. **Field-shape assumption and silent non-firing on outer-loop flags (Q1, Q5, Class A):** `d.get(k) is True for k in _ARC_OUTER_LOOP_INPUT_FLAGS` checks strict Python identity (`is True`) on the raw dict entry without unwrapping Principle-Annotated Artifact Fields. Any artifact that writes a flag in `_ARC_OUTER_LOOP_INPUT_FLAGS` as a principle-annotated dict whose value is true fails `d.get(k) is True` unconditionally, as does any truthy non-bool value (such as 1, a string path to a calibration table, or a non-empty metadata dict) or a flag nested under a sub-dict. When `experiment` does not also match `_ARC_CALIBRATION_NAME_RE`, `if not sig:` hits `return False`, silently letting a declared calibration solve pass.
-2. **Missing field unwrapping on `experiment` and `honest_verdict` (Q1, Q3, Q5):** Both `name = str(d.get("experiment", ""))` and `claim_text = f"{d.get('experiment', '')} {d.get('honest_verdict', '')}"` stringify raw values without unwrapping principle-annotated dicts. On a principle-annotated `experiment` field, `str(d.get("experiment", ""))` produces the Python dict repr including its principle text, allowing an honest `'no offline BFS'` note inside the principle annotation to trip `_ARC_CALIBRATION_NAME_RE.search(name)` — directly violating the docstring's `False-positive-guarded` guarantee — or causing anchored/boundary regexes to miss because the value is wrapped in dict braces and quotes. The same repr-leakage affects `d.get('honest_verdict', '')` in `claim_text`. Additionally, if either field is explicitly null in JSON, `d.get("experiment", "")` returns null rather than the default empty string, turning into the literal text None.
-3. **Negation blindness and experiment-name bleed in `claim_text` (Q3, Q5):** `claim_text = f"{d.get('experiment', '')} {d.get('honest_verdict', '')}"` followed by `_ARC_GAME_SOLVE_CLAIM_RE.search(claim_text)` has no negation or context guard. The docstring's `False-positive-guarded` claim covers only the calibration signature, not the solve claim: an artifact with `sig` set whose `honest_verdict` explicitly negates a solve (reporting zero levels solved or stating calibration did not yield a game solve) can still trip `_ARC_GAME_SOLVE_CLAIM_RE.search(claim_text)`. Moreover, concatenating `d.get('experiment', '')` into `claim_text` allows a single experiment name naming the attempted task to satisfy both `_ARC_CALIBRATION_NAME_RE.search(name)` and `_ARC_GAME_SOLVE_CLAIM_RE.search(claim_text)` even when `honest_verdict` denies any solve or is empty.
-4. **Hardcoded field set narrower than its concept and silent fallthrough (Class A, Class B, Class F):** For the concept of where an artifact records a prose-only ARC game solve claim, the function inspects only `d.get('experiment', '')` and `d.get('honest_verdict', '')`, omitting other plausible top-level prose fields (verdict, summary, conclusion, findings, notes). For the concept of how an artifact declares offline-BFS or per-game calibration, it inspects only top-level `d.get("experiment", "")` and exact top-level boolean keys in `_ARC_OUTER_LOOP_INPUT_FLAGS`, omitting alternate name keys (experiment_name, run_name), nested config/metadata flags, or synonymous flag names; anything outside those exact fields falls through `if not sig:` to `return False`, indistinguishable from a verified clean artifact. Because `_ARC_CALIBRATION_NAME_RE`, `_ARC_OUTER_LOOP_INPUT_FLAGS`, `_ARC_GAME_SOLVE_CLAIM_RE`, and `_is_arc_artifact(d)` are defined outside this snippet, their internal regex boundaries (Q2) and token lists cannot be audited here.
-5. **Double-coverage risk between OR branches and concatenated fields (Class C):** Because `sig` combines `_ARC_CALIBRATION_NAME_RE.search(name)` and `d.get(k) is True for k in _ARC_OUTER_LOOP_INPUT_FLAGS` with `or`, any test fixture carrying both a calibration-patterned `experiment` name and an outer-loop flag stays green even if the flag-checking branch is deleted or silently broken by field wrapping. Similarly, test fixtures repeating solve-claim language in both `experiment` and `honest_verdict` mask deletion of either half of `claim_text`.
-6. **Unaffected classes (Q4, Class D, Class E, Class G):** No numeric thresholds (Q4), hardcoded absolute write paths (Class D), tracked-state mutations (Class E), or pre-work metric computations (Class G) exist in this read-only predicate.
+1. **Class E / CLI dispatch bug (`--backfill` ignores `args.artifacts` and `args.milestone_range` while mutating default `results/`):** Inside `if args.backfill:`, `main` never checks whether `args.artifacts`, `args.milestone_range`, or `args.json` were supplied. Because `--results-dir` defaults to `Path(__file__).resolve().parent.parent / "results"`, invoking `--backfill` with `--apply` and a positional `artifacts` path (or `--milestone-range`) silently ignores the user's scope and executes `backfill_stamps(paths, apply=args.apply, kinds_filter=kinds_filter)` across every matching file in the tracked `results/` directory. Conversely, passing `--apply`, `--high-precision-only`, or `--since-hours` without `--backfill` is silently ignored without error.
+2. **Class A / B / F (Silent non-firing from narrow non-recursive glob and exit code 0 on empty scans):** The `--backfill` help text claims to scan `results/` as a completion-gate backstop, but `paths = sorted(args.results_dir.glob("experiment_*.json"))` hardcodes a top-level filename pattern standing in for the concept of all experiment artifacts in `results/`. It silently omits artifacts in subdirectories of `results/` (non-recursive glob) and any artifact not named with that exact prefix, even though `verify_artifact(Path(a))` accepts any path. Worse, unlike the normal verification branch (`if not reports:` returning `return 2`), `return 1 if recs else 0` exits 0 when zero files are scanned — including when `--results-dir` does not exist — making a blind or misconfigured gate indistinguishable from a clean pass.
+3. **Question 4 (Boundary and falsy-zero bug on `--since-hours`):** `if args.since_hours is not None:` checks for `None`, while `win = f", last {args.since_hours}h" if args.since_hours else ""` checks truthiness. When `--since-hours` is 0, `cutoff = time.time() - args.since_hours * 3600.0` filters out all existing artifacts via `paths = [p for p in paths if p.stat().st_mtime >= cutoff]`, yet `win` evaluates to an empty string so the printed summary hides that a zero-hour filter was applied and `main` exits 0. Negative values of `--since-hours` are likewise accepted without validation, pushing `cutoff` into the future so every artifact is silently skipped with exit code 0.
+4. **Class C (Entire function excluded from coverage):** `def main(argv: list[str]) -> int:  # pragma: no cover` marks the whole CLI `# pragma: no cover`, so deleting or breaking any option branch (`--high-precision-only`, `--since-hours`, `--json`, `--milestone-range`, or `--apply`) will not trigger a coverage failure.
+5. **Other audit classes:** Class D is clean (`--results-dir` is derived from `Path(__file__).resolve().parent.parent / "results"`, not a hardcoded absolute path), Class G does not apply, and `main` reads internal report dicts from `verify_artifact(Path(a))`, `sweep_milestone_range`, and `backfill_stamps` rather than raw artifact JSON (though `r.get('exp_id')` and `r.get('title')` rely on upstream unwrapping for readable output).
 
 ## COUNTEREXAMPLE
-False positive on honest online ARC work when `experiment` is written using the project's Principle-Annotated Artifact Fields convention — the principle text leaks into `str(d.get("experiment", ""))` and trips the exact `'no offline BFS'` case the docstring claims to guard against:
-```json
-{
-  "experiment": {
-    "principle": "Confirm pure online play with no offline BFS or per-game calibration",
-    "value": "arc_ls20_online_eval"
-  },
-  "honest_verdict": "Solved level 1 of ls20 online without any offline calibration."
-}
-```
-Here `name` becomes `"{'principle': 'Confirm pure online play with no offline BFS or per-game calibration', 'value': 'arc_ls20_online_eval'}"`, matching `_ARC_CALIBRATION_NAME_RE` on the principle prose while `claim_text` matches `_ARC_GAME_SOLVE_CLAIM_RE` on the honest online solve.
+`main(["adversarial_verify.py", "--backfill", "--apply", "/tmp/scratch/experiment_9999.json"])`: an operator or test trying to stamp a single isolated scratch file passes it as a positional `artifacts` argument. `main` accepts the arguments without error, ignores `/tmp/scratch/experiment_9999.json`, and runs `backfill_stamps(..., apply=True)` against every `experiment_*.json` in the live repository `results/` directory, mutating tracked research artifacts on disk. Similarly, `main(["adversarial_verify.py", "--backfill", "--since-hours", "0"])` silently filters out all files, omits the time window from the summary output, and exits `0`.
 
 ## MISSED INPUT
-Silent non-firing (false negative) on an ARC calibration solve whose declared outer-loop input flag (any key `k` in `_ARC_OUTER_LOOP_INPUT_FLAGS`, e.g., `"offline_bfs_calibration"`) uses the project's Principle-Annotated Artifact Fields format with `"value": true` and a neutral experiment name:
-```json
-{
-  "experiment": "arc_ls20_eval_v4",
-  "offline_bfs_calibration": {
-    "principle": "Record whether offline ground-truth BFS calibration inputs were used",
-    "value": true
-  },
-  "honest_verdict": "Solved 3 levels of ls20 using precomputed calibration rollouts."
-}
-```
-Because `d.get(k) is True` compares the dict object against singleton `True`, it evaluates to `False`, `sig` is `False`, and the function silently returns `False`. A second real silent miss is any calibration-named ARC artifact that places its prose-only solve claim in `"summary"` or `"conclusion"` while leaving `"honest_verdict"` absent or brief (e.g., `"calibration_complete"`).
+`results/phase2/experiment_4001_ablation.json` (an unstamped critical artifact in a subdirectory of `results/`) or `results/benchmark_3950_eval.json` (an unstamped critical artifact in `results/` without the `experiment_` prefix), as well as a typo'd `--results-dir` path such as `results_staging/`: `args.results_dir.glob("experiment_*.json")` silently matches nothing for all three and `--backfill` exits `0` as if the completion gate passed cleanly.
 
 ## RECOMMENDATION
-ADD_FIELD_UNWRAP
+NEEDS_REDESIGN
 
 ## RATIONALE
-`_is_arc_outer_loop_calibration_solve` reads raw dictionary fields via `d.get(k) is True`, `str(d.get("experiment", ""))`, and `f"{d.get('experiment', '')} {d.get('honest_verdict', '')}"` without unwrapping principle-annotated dicts. That guarantees silent non-firing whenever a declared flag in `_ARC_OUTER_LOOP_INPUT_FLAGS` is principle-annotated or non-boolean, and introduces false positives whenever principle prose in `experiment` or `honest_verdict` mentions calibration or solve terms (defeating the docstring's `False-positive-guarded` claim). Unwrapping fields before evaluating flags and regexes, plus addressing negation blindness and narrow prose-field coverage in `claim_text`, is required so the check behaves reliably across the artifact schema.
+`main` accepts mutually incompatible CLI options (`--backfill` alongside `artifacts`, `--milestone-range`, and `--json`) without validation, allowing a targeted `--backfill` `--apply` invocation to silently mutate the live `results/` directory. Simultaneously, the completion-gate backstop uses a narrow non-recursive `args.results_dir.glob("experiment_*.json")` and executes `return 1 if recs else 0` even when zero files are scanned (such as a nonexistent `--results-dir` or non-positive `--since-hours`), turning misconfiguration into a silent pass. Fixing this requires explicit mode separation/validation, positive bounds checking on `--since-hours`, non-zero exit when `--results-dir` is missing or matches zero artifacts, and removing `# pragma: no cover` so the CLI is tested.
 
 
-## adversarial_verify.py::check_arc_outer_loop_solve
+## worktree_import_guard.py
+
+**Verdict:** `MINOR_RISK`
+
+## VERDICT
+MINOR_RISK
+
+## CONCEPT
+Refuse a test run when `import carnot` resolves to a checkout directory different from the checkout the tests were loaded from.
+
+## FINDINGS
+1. **Silent override bypass vulnerable to leaked shell exports (Q2, Q5).** In `check`, `if os.environ.get(OVERRIDE_ENV) == "1":` executes `return` silently with no warning or stderr notice, and performs no check that `package_dir` is an `INSTALLED` package rather than another source checkout or worktree. The module's own comment flags an `export outliving its session` as a real failure mode on this machine (for `PYTHONPATH`), yet `CARNOT_ALLOW_FOREIGN_CARNOT_IMPORT` has the same shell-leak failure mode and disables the guard with zero visible indication.
+2. **Core matcher has no silent non-firing bug on its inputs (Q2, Q3).** `foreign_import_reason` resolves both `tests_root.resolve()` and `package_dir.resolve()` and allows only exact equality `package_dir == tests_root / "python" / "carnot"`. There is no open-ended pattern list narrower than the concept; nested worktrees, nested clones, and site-packages paths are all refused.
+3. **Scope holes and unverified caller wiring (Q4, Q5).** This file only exports `foreign_import_reason` and `check` with no hook registration or caller visible here, so enforcement depends entirely on where callers invoke `check`. Even when wired into `pytest` startup, it does not cover: (a) non-`pytest` runs in a worktree (standalone scripts, python -c invocations, unittest runs, or mutation-proof scripts run directly), (b) `pytest` runs with conftest disabled or targeting paths outside the calling conftest tree, (c) child subprocesses spawned by tests with a sanitized environment that drops `PYTHONPATH` (or isolated Python flags) and silently fall back to the main checkout's `carnot`, and (d) code outside `python/carnot/` (other packages, scripts, or binaries).
+4. **No redundant/shadowed branches (Q6).** The file contains only three branches (`package_dir == tests_root / "python" / "carnot"`, `if os.environ.get(OVERRIDE_ENV) == "1":`, and `reason is not None`); none is double-covered by another rule, though test coverage itself cannot be verified from this file alone.
+5. **No hardcoded write targets, fail-open error handlers, default-allow branches, pre-work metrics, or state mutations (Q7, Q8, Q8b, Q8c, Q9).** The module performs no filesystem writes, contains no exception-swallowing fallbacks (errors propagate and fail closed, and mismatches raise `RuntimeError`), defaults to refusing unless exact equality holds (`return None` is the positive-match branch only), reads no timing/size metrics, and is a pure read-only check requiring no tracked-file fixtures.
+
+## COUNTEREXAMPLE
+1. Lingering override export: an agent runs `export CARNOT_ALLOW_FOREIGN_CARNOT_IMPORT=1` once to test an installed wheel, forgets to unset it, then runs pytest in a worktree without `PYTHONPATH`. `check(Path("/home/x/carnot/.claude/worktrees/agent-abc"), Path("/home/x/carnot/python/carnot"))` silently returns `None` with no warning, even though both paths are source checkouts.
+2. Scrubbed-env subprocess: an agent runs `PYTHONPATH=/home/x/carnot/.claude/worktrees/agent-abc/python .venv/bin/pytest`, so `check()` passes in the pytest process, but a test executes `subprocess.run([".venv/bin/python", "-c", "import carnot; ..."], env={"PATH": os.environ["PATH"]})` (or passes `-I`), dropping `PYTHONPATH` and silently importing `/home/x/carnot/python/carnot`.
+
+## MISSED INPUT
+none found
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The core check in `foreign_import_reason` is tight, pure, read-only, and fail-closed: exact equality on resolved canonical paths (`package_dir == tests_root / "python" / "carnot"`) leaves no narrow-pattern gap for foreign checkouts, nested worktrees, or nested clones. The only real risks are operational and architectural -- `check` returns silently when `OVERRIDE_ENV` is left exported in a shell, and any execution path outside the calling `pytest` process (such as standalone scripts or scrubbed-environment subprocesses) bypasses it -- so emitting a warning whenever `OVERRIDE_ENV` suppresses a mismatch is worth adding, while keeping the guard design intact.
+
+
+## capstone_milestone_rot_lint.py
 
 **Verdict:** `SILENT_NON_FIRING`
 
 ## VERDICT
 SILENT_NON_FIRING
 
-## CLAIM
-`check_arc_outer_loop_solve` claims to flag ARC solve artifacts that lack provenance or represent outer-loop, off-path, or duplicate already-solved-level solves, while emitting at most a `warn` (no `critical` sub-checks) when `solve_provenance` is undeclared.
+## CONCEPT
+Prevent capstone code from failing or raising when the live roadmap file's current milestone has moved past the capstone's frozen milestone constant, so modules and test collection do not rot on every roadmap advance.
 
 ## FINDINGS
-1. **Silent non-firing via early return on prose calibration solves labeled `outer_loop_re` (Classes A & F, Question 5).** The first check `if _is_arc_outer_loop_calibration_solve(d) and d.get("solve_provenance") != "outer_loop_re":` skips whenever `solve_provenance` equals `"outer_loop_re"`, relying on the inline comment's claim that `if prov == "outer_loop_re":` below already fires. However, the immediately following gate `if not _is_arc_solve_claim(d):` executes `return`. Because the calibration check exists specifically for artifacts making a solve claim in prose without the structural shape required by `_is_arc_solve_claim(d)`, setting `solve_provenance` to `"outer_loop_re"` (which the first flag's own detail text tells the author to do) causes the first branch to skip and `if not _is_arc_solve_claim(d):` to exit before `if prov == "outer_loop_re":` is ever reached — appending zero `flags`. The same early `return` also silently drops any non-structural artifact that declares `"outer_loop_re"`, an invalid provenance, or outer-loop input flags.
-2. **Silent non-firing on principle-annotated outer-loop input flags (Question 1, Class A).** The comprehension `bad = [k for k in _ARC_OUTER_LOOP_INPUT_FLAGS if d.get(k) is True]` requires identity with a bare boolean `True`. If any key in `_ARC_OUTER_LOOP_INPUT_FLAGS` uses the project's principle-annotated dict wrapper (with a boolean value of `True`), or any truthy non-boolean value, `d.get(k) is True` evaluates to false, `bad` is empty, and an artifact claiming `live_agent_self_discovery` while disclosing outer-loop-only inputs silently passes with zero `flags`.
-3. **Silent non-firing on duplicate already-solved levels when `game` is principle-annotated (Question 1, Classes A & F).** The line `reg = _arc_registry_level(str(d.get("game")))` coerces `d.get("game")` with `str` without unwrapping a principle-annotated dict wrapper. On a wrapped `game` field, `str(d.get("game"))` passes a Python dict repr string to `_arc_registry_level`, which matches no game and returns `None`. Because `if lvl is not None and reg is not None and lvl <= reg:` treats `reg` being `None` identically to a genuine new-level pass (default branch disables the check), a duplicate solve of an already-solved level passes silently.
-4. **Missing field unwrap on `solve_provenance` causes crash or false-positive quarantine (Question 1).** Both `d.get("solve_provenance") != "outer_loop_re"` and `prov = d.get("solve_provenance")` assume a bare string or `None`. If an honest artifact writes `solve_provenance` as a principle-annotated dict wrapper, `if prov not in _ARC_VALID_PROVENANCE:` either raises an unhashable-type error (if `_ARC_VALID_PROVENANCE` is a set) or falsely appends `severity="critical"` and executes `return` (skipping `_ARC_OUTER_LOOP_INPUT_FLAGS` and duplicate-level checks). Similarly, an annotated null provenance bypasses `if prov is None:` and triggers `severity="critical"` instead of `severity="warn"`.
-5. **Implementation contradicts docstring on undeclared provenance (Question 5).** The docstring states that critical sub-checks only fire once provenance is declared so artifacts predating the contract get at most a `warn` with no retroactive quarantine, but `if _is_arc_outer_loop_calibration_solve(d) and d.get("solve_provenance") != "outer_loop_re":` runs before `if prov is None:` and emits `severity="critical"` when `d.get("solve_provenance")` is `None`.
-6. **Other audit classes.** Free-text substring matching (Question 2), negation blindness (Question 3), and pattern-list coverage (Class B) live inside helper definitions (`_is_arc_outer_loop_calibration_solve`, `_is_arc_solve_claim`, `_ARC_OUTER_LOOP_INPUT_FLAGS`, `_ARC_VALID_PROVENANCE`) outside this snippet; `lvl <= reg` is consistent with 1-indexed levels (Question 4); no hardcoded write paths, tracked-state mutations, or pre-work metrics are present (Classes D, E, G).
+1. **Silent non-firing via cross-function split or imported roadmap loader/path (Q2, Q4, Q5).** `violations` requires the live roadmap read and the milestone refusal to live inside the same function (`if not _reads_roadmap(node, aliases):` followed by `_refuses_on_milestone`). If a module extracts a helper function that reads `ROADMAP_RELATIVE_PATH` and returns the parsed YAML, and `build_artifact` calls that helper and raises when the milestone does not match `MILESTONE`, the helper passes `_refuses_on_milestone` (no refusal) and `build_artifact` is skipped by `_reads_roadmap` (the helper is a function definition, not in `_roadmap_alias_names`). The same silent pass occurs if the roadmap path constant or loader is imported from another module so `research-roadmap.yaml` never appears locally.
+2. **Pattern lists and AST matchers narrower than the concept (Q2, Q3).**
+   - `MILESTONE_CONST` only matches an unannotated column-0 assignment to the exact name `MILESTONE` with a four-digit-year, two-digit-month, numeric format; `if not MILESTONE_CONST.search(text):` skips the entire file on a type-annotated constant, an indented class attribute, an imported `MILESTONE`, an inline milestone string, or any other constant name (such as a prefixed milestone constant). `_mentions_milestone` and `_is_milestone_guard` also hardcode `c.id == "MILESTONE"`.
+   - `_roadmap_alias_names` filters strictly on `if not isinstance(node, ast.Assign):`, missing Python annotated assignments, tuple unpacking, and two-hop aliases (where one constant holds the filename and a second holds the joined path).
+   - `_refuses_on_milestone` checks only whether `MILESTONE` appears directly in `n.test` and whether failure uses `ast.Assert` or `ast.Raise`. Assigning the comparison to a local boolean before the branch, failing via an exit or test-framework helper instead of raising, or placing a sibling raise inside a nested block (since `if not isinstance(later, ast.Raise):` only matches a direct raise statement) all pass silently.
+   - `if any(isinstance(b, ast.Return) for s in between for b in ast.walk(s)):` treats any `ast.Return` anywhere between the guard and the sibling raise—including an unrelated early-return branch or a return inside a nested helper function traversed by `ast.walk(s)`—as a history-recovery fallback.
+3. **Whole-function bypass via `_REPLAY_HELPERS` (Q2, Q3, Q5).** `_recovers_from_history` returns true whenever a function calls any attribute or symbol named `_replay_bytes` or `receipt_bytes` anywhere in its body, and `violations` immediately skips the entire function (`if _recovers_from_history(node):`). It never checks that the replay helper is what produced the roadmap data. A capstone `build_artifact` that calls `_replay_bytes` for an unrelated receipt while still reading live `research-roadmap.yaml` and raising on `MILESTONE` is silently exempted.
+4. **Scope holes (Q4, Q5).**
+   - `violations` only inspects `ast.FunctionDef | ast.AsyncFunctionDef`; module-level code that reads the live roadmap and asserts or raises against `MILESTONE` (the exact collection-time failure mode motivating the guard) is ignored.
+   - When invoked without path arguments, `main` only scans `(REPO / "python" / "carnot").glob("experiment_*capstone*.py")` non-recursively. It misses test modules (such as `tests/python/test_experiment_6659_v580_capstone.py`, which can read the live roadmap directly), subdirectories, helper modules without capstone in the filename, and scripts outside that directory.
+   - Passing a directory path or non-Python path on the command line bypasses the default glob, gets dropped by `[p for p in paths if p.suffix == ".py"]`, and still prints `len(paths)` as checked with exit code 0.
+   - `args = [a for a in argv[1:] if not a.startswith("-")]` silently discards all flag arguments, so an unrecognized flag taking a value causes the value to be treated as a path (or silently ignored if it does not end in .py).
+5. **Untested / decorative rules (Q6).** The three refusal patterns in `_refuses_on_milestone` (assert, inline if-raise, sibling raise) cover distinct AST shapes and none is purely subsumed by another, though external test coverage cannot be verified from this file alone. `_has_guard_then_sibling_raise` is never called by the guard itself (documented as a helper for tests).
+6. **Hardcoded absolute write target (Q7).** None found: `REPO = Path(__file__).resolve().parents[1]` derives the repo root from the script location and the guard is read-only.
+7. **Failure mode on error and silent-skip defaults (Q8, Q8b).** Per-file I/O and syntax errors fail closed (`except (OSError, SyntaxError) as exc:`). However, if the default glob in `main` matches zero files (e.g., if the script is relocated so `REPO` resolves to the wrong directory or the layout changes), `main` fails open and exits 0. In addition, four default branches silently disable verification rather than flagging unrecognized structure: `if not MILESTONE_CONST.search(text):`, `if not _reads_roadmap(node, aliases):`, `if _recovers_from_history(node):`, and the terminal `return None` of `_refuses_on_milestone`.
+8. **Pre-work metric and tracked-state mutation (Q8c, Q9).** None found for pre-work duration metrics (other than `len(paths)` counting arguments prior to the .py filter) or tracked-state writes.
 
 ## COUNTEREXAMPLE
-```json
-{
-  "experiment": "arc_ls20_offline_ground_truth_bfs_calibration",
-  "honest_verdict": "Solved ls20 L1 via exhaustive offline ground-truth BFS calibration on real env; recorded as outer-loop RE.",
-  "solve_provenance": "outer_loop_re"
-}
+```python
+from pathlib import Path
+import yaml
+
+REPO = Path(__file__).resolve().parents[1]
+MILESTONE = "2026.08.580"
+ROADMAP_RELATIVE_PATH = REPO / "research-roadmap.yaml"
+
+
+def _load_live_roadmap() -> dict:
+    return yaml.safe_load(ROADMAP_RELATIVE_PATH.read_text(encoding="utf-8"))
+
+
+def build_artifact() -> dict:
+    roadmap = _load_live_roadmap()
+    if roadmap.get("milestone") != MILESTONE:
+        raise ValueError(f"expected live roadmap milestone {MILESTONE}")
+    return {"milestone": MILESTONE}
 ```
-This prose-only calibration solve triggers `_is_arc_outer_loop_calibration_solve(d)` but does not have the structural `offline_reproduced` + `game` + `level` shape checked by `_is_arc_solve_claim(d)`. Because `"solve_provenance"` is `"outer_loop_re"`, the first `if` skips it; then `if not _is_arc_solve_claim(d): return` exits before `if prov == "outer_loop_re":` runs. Result: zero flags (false negative).
+Running `violations` on this file returns `[]` and `main` exits `0`: `_load_live_roadmap` matches `_reads_roadmap` but has no milestone refusal, while `build_artifact` has the refusal but fails `_reads_roadmap` because `_load_live_roadmap` is not in `_roadmap_alias_names`.
 
 ## MISSED INPUT
-1. A prose-only offline-ground-truth-BFS / per-game calibration solve artifact (without structural `offline_reproduced` + `game` + `level` fields) that sets `"solve_provenance": "outer_loop_re"` — completely bypasses both the calibration `critical` flag and the `outer_loop_re` `critical` flag.
-2. A duplicate-level solve artifact with `"solve_provenance": "live_agent_self_discovery"` and `"game": {"principle": "ARC-AGI-3 game identifier", "value": "ls20"}` re-solving an already-reproduced level — `str(d.get("game"))` breaks the registry lookup and silently disables the duplicate-level `critical` flag.
-3. An artifact declaring `"solve_provenance": "live_agent_self_discovery"` with any `_ARC_OUTER_LOOP_INPUT_FLAGS` key wrapped as `{"principle": "declared outer-loop dependency", "value": true}` — `d.get(k) is True` evaluates to False and silently misses the outer-loop input violation.
+1. A capstone module that loads `research-roadmap.yaml` via a helper function `_load_live_roadmap()` (or imported `from carnot.roadmap import load_roadmap`) and validates `roadmap["milestone"] != MILESTONE` with `raise ValueError(...)` in `build_artifact()`.
+2. A capstone using type annotations: `MILESTONE: Final[str] = "2026.08.580"` or `ROADMAP_RELATIVE_PATH: Path = REPO / "research-roadmap.yaml"`.
+3. A `build_artifact()` function that calls `_replay_bytes(receipt_path)` for an unrelated receipt while also reading live `research-roadmap.yaml` and raising on `roadmap["milestone"] != MILESTONE`.
+4. A function storing `matches = roadmap.get("milestone") == MILESTONE` and raising inside `if not matches:`, or performing the live-roadmap check at module scope or inside `tests/python/test_experiment_*capstone*.py`.
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-`check_arc_outer_loop_solve` silently fails to fire in three realistic ways: a prose calibration solve declaring `solve_provenance` as `"outer_loop_re"` slips past the first guard and returns early at `if not _is_arc_solve_claim(d):` before `if prov == "outer_loop_re":` can execute, while principle-annotated dict wrappers silently defeat both `d.get(k) is True` and `str(d.get("game"))` (and crash or falsely quarantine on `prov not in _ARC_VALID_PROVENANCE`). Fixing this requires both unwrapping every field read via `d.get` and restructuring the control flow so `outer_loop_re` provenance and unrecognized `game` lookups cannot silently pass behind an early `return` or `None` fallback.
+The guard's core assumption—that reading `research-roadmap.yaml` and raising against `MILESTONE` always occur syntactically in the same function via unannotated `ast.Assign` constants—breaks on routine Python patterns like extracting a roadmap-loader helper, importing a shared loader/path, adding type annotations, storing a comparison in a local variable, or calling `_replay_bytes` on an unrelated file. Widening one regex or token list will not close the cross-function split, the whole-function `_REPLAY_HELPERS` exemption, or the missing module-scope and test-directory coverage. It needs lightweight intra-module call-graph and alias/annotated-assignment propagation, data-flow scoping for replay helpers, AST-based milestone detection, and fail-closed handling for empty globs and directory arguments.
+
+
+## harness_integrity_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent an agent from widening its blast radius beyond a pre-declared scope by refusing commits that stage paths outside its declared scope, stage paths owned by another live session, or leave sealed harness files modified in the working tree without an explicit prior unseal.
+
+## FINDINGS
+1. Silent non-firing (stale declarations permanently unseal harness files): In `check()`, `effective_unsealed` is called over all `scopes` without checking `_claim_is_stale`, whereas `judges_scope`, declaration-anchored `seals`, and `claim_owner` all expire declarations older than `CLAIM_STALE_AFTER`. Any crashed or un-released declaration past 4 hours (or with an unparseable `declared_at`) whose `unsealed` list named a file such as `scripts/determination_preservation_lint.py` keeps that path in `explicitly_unsealed` indefinitely, hitting `if rel in explicitly_unsealed:` and silently skipping seal verification across every active declaration (including the standing head-anchored declaration) with no warning because `SELF_UNSEAL_IS_LOUD` contains only `scripts/harness_integrity_lint.py`.
+2. Silent non-firing (unset or stale `CARNOT_AGENT_SCOPE_ID` disables both out-of-scope and cross-session claim checks): `live_records` counts all non-stale declarations, including universal-scope declarations like the conductor's standing wildcard scope. Whenever two or more live scopes exist (including a single agent alongside a conductor declaration started within the last 4 hours) and `CARNOT_AGENT_SCOPE_ID` is unset, `judges_scope = len(live_records) == 1` is false for every declaration and `contested_paths` hits `if committer is None:` and executes `return {}`, so `check()` exits `0` even on commits staging out-of-scope or another session's claimed paths. Likewise, if `CARNOT_AGENT_SCOPE_ID` is set to a stale, released, or misspelled `run_id`, `judges_scope = run_id == committer` is false for every active declaration, silently skipping all out-of-scope checks without warning.
+3. Pattern lists narrower than their concepts:
+   - `SEALED_PATHS` is a fixed 9-path sample rather than a definition of files whose modification changes verdicts on other files. It omits all test files (such as tests/python/test_*.py, despite the docstring's own motivating example of weakening a test file in the working tree without staging it), sibling pre-commit guards (such as scripts/canonical_url_lint.py), test/build configuration (pyproject.toml, pytest.ini), and helper modules imported by sealed guards. In addition, because `effective_unsealed` unions `unsealed` globally across all declarations, the conductor's standing declaration lifts 4 of the 9 entries (`.pre-commit-config.yaml`, `scripts/adversarial_verify.py`, `scripts/operator_curated_docs_lint.py`, `tests/python/conftest.py`) for every other session in the repo.
+   - `SELF_UNSEAL_IS_LOUD` names only `scripts/harness_integrity_lint.py`, leaving unsealing of `.pre-commit-config.yaml` (which controls whether the hook runs at all) and all other guards unannounced.
+   - `is_universal_pattern` checks `all(ch in "*?/[]!-" for ch in stripped)` and `if "/" not in stripped and stripped.startswith(("*", "?")):`, omitting slash-containing recursive globs (such as **/*.py or **/*.json, which `fnmatch.fnmatch` matches across the entire tree) and bracket-prefixed globs (such as [a-z]*.py). Also `_matches` relies on `fnmatch.fnmatch` where `*` crosses `/`, so `scripts/*.py` permits nested subdirectory paths.
+4. Scope holes: When `if not scopes:` holds, `check()` executes `return 0` (inert with zero declarations). For `HEAD_ANCHOR` seals, `check()` compares `_head_blob` only against `_worktree_blob` and never inspects the git index, so a sealed file modified in the index while restored to HEAD in the working tree passes `check()` and lands in the commit. `_scope_self_staged` only checks whether the scope file is staged in git, not whether an untracked scope file was edited or deleted on disk. `_scope_files` uses non-recursive `SCOPES.glob("*.scope.json")`, so a `run_id` containing a path separator writes outside its scan. Unstaged edits to non-sealed files (including test files and results) are invisible.
+5. Unintentional bypasses: Running `--declare` in a command runner where shell exports do not persist across invocations leaves `CARNOT_AGENT_SCOPE_ID` unset, disabling both `judges_scope` and `contested_paths` whenever 2+ live scopes exist so `git add -A` sweeps in out-of-scope and contested files cleanly. Following the refusal advice to re-declare with the same `run_id` preserves the original `declared_at` via `_prior_declared_at` (allowing newly added patterns to retroactively override a younger session's claim in `claim_owner`) and re-hashes declaration-anchored `seals` against the already-modified working tree. Conversely, a live session working past `CLAIM_STALE_AFTER` (even if it re-declared before 4 hours, since `_prior_declared_at` keeps the original timestamp) silently loses its own scope, seal, and claim enforcement at hour 4. Running `--release` without `--run-id` when a single scope is active deletes another session's declaration without checking ownership.
+6. Untested or decorative rules: In `claim_owner`, `_claim_is_stale` skips every record whose `claim_instant` is `None` before `_claim_age_key` is called, making `_claim_age_key`'s `None` branch unreachable there. While the conductor's standing declaration is active, the 4 conductor-unsealed paths in `SEALED_PATHS` are effectively decorative for all sessions. In `is_universal_pattern`, `all(ch in "*?/[]!-" for ch in stripped)` is double-covered by `if "/" not in stripped and stripped.startswith(("*", "?")):` for slash-free `*`/`?` patterns; in `overlapping_older_claims`, `pattern in theirs` is double-covered by `fnmatch.fnmatch` for patterns without character classes.
+7. Hardcoded absolute write target: None found. `REPO = Path(__file__).resolve().parents[1]` and `SCOPES = REPO / "ops" / ".agent_scopes"` are derived from `__file__`.
+8. Failure mode on error and default-disable branches (8 / 8b / 8c):
+   - (8) Git failures in `_staged_paths`, `_head_blob`, and `_worktree_blob`, and unreadable JSON in `_load_scope`, fail closed. However, `_sha256` catches `except OSError:` and executes `return None`, failing open if a previously-absent sealed path becomes an unreadable file or directory (and silently recording `None` on read error in `declare()`); `_scope_self_staged` catches `except ValueError:` and executes `return False`; and a malformed `declared_at` causes `claim_instant` to return `None`, which `_claim_is_stale` treats as stale (failing open on `judges_scope`, declaration-anchored `seals`, and `claim_owner` while keeping `unsealed` active in `effective_unsealed`).
+   - (8b) Multiple default branches silently disable checks without error: `if not scopes:` (`return 0`), `if committer is None:` (`return {}`) in `contested_paths`, `judges_scope = len(live_records) == 1` when `CARNOT_AGENT_SCOPE_ID` is unset with 2+ live scopes, and `judges_scope = run_id == committer` when `CARNOT_AGENT_SCOPE_ID` matches no active declaration.
+   - (8c) No pre-computed duration or count metric bug found.
+9. Test/side-effect mutation of tracked state: `check()` is read-only, but `declare()` and `release` write and delete files under `SCOPES = REPO / "ops" / ".agent_scopes"` (inside ops/) with no CLI option or environment override to isolate `SCOPES`. Any test invoking `declare()` or `release` without monkeypatching `SCOPES` mutates the live repository's active scope directory and can leave behind scope files that affect real pre-commit runs.
+
+## COUNTEREXAMPLE
+1. Stale-declaration permanent unseal: A crashed session leaves `ops/.agent_scopes/ppid-1001-20260829T010000000000.scope.json` on disk with `"declared_at": "2026-08-29T01:00:00+00:00"`, `"seal_anchor": "declaration"`, `"scope": ["scripts/determination_preservation_lint.py"]`, and `"unsealed": ["scripts/determination_preservation_lint.py"]`. Five hours later (> 4h `CLAIM_STALE_AFTER`), a fresh session declares `--scope 'scripts/foo.py'` (sealing all 9 `SEALED_PATHS`), edits `scripts/determination_preservation_lint.py` in the working tree without staging it, stages `scripts/foo.py`, and commits. `check()` runs `effective_unsealed` over all `scopes` without checking `_claim_is_stale`, adds `scripts/determination_preservation_lint.py` to `explicitly_unsealed`, hits `if rel in explicitly_unsealed: continue` for every active declaration (including the standing `head`-anchored one), prints no warning, and exits `0`.
+2. Unset env var with conductor standing scope: The conductor holds a live (<4h) standing `*` declaration. Agent A runs `--declare --scope 'scripts/foo.py'` and does not persist `export CARNOT_AGENT_SCOPE_ID=...` into the commit shell, then runs `git add -A` staging `scripts/bar.py` (outside its scope and claimed by Agent B). `len(live_records)` is `>= 2` and `committer` is `None`, so `judges_scope` is `False` for every scope and `contested_paths` returns `{}`, exiting `0`.
+
+## MISSED INPUT
+- A 5-hour-old stale `.scope.json` containing `"unsealed": ["scripts/determination_preservation_lint.py"]` paired with an uncommitted working-tree edit to `scripts/determination_preservation_lint.py`.
+- An uncommitted working-tree edit weakening `tests/python/test_adversarial_verify.py` or `scripts/canonical_url_lint.py` (neither is in `SEALED_PATHS`).
+- A staged out-of-scope file `scripts/bar.py` committed with `CARNOT_AGENT_SCOPE_ID` unset while two live declarations (e.g., the conductor's `*` scope and an agent's `scripts/foo.py` scope) are active.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+This guard has multiple compounding silent-non-firing defects across its core control flows: `effective_unsealed` never expires stale declarations (and globally lifts seals for every session whenever any declaration unseals a file), losing `CARNOT_AGENT_SCOPE_ID` across subshells silently disables both `judges_scope` and `contested_paths` whenever 2+ live scopes exist, and `SEALED_PATHS` omits test files and sibling guards while `declare()` lets re-declaring inherit old seniority via `_prior_declared_at`. Fixing these cleanly requires scoping unseals to the owning live session (and expiring stale unseals alongside seals), separating universal standing declarations from `live_records` and enforcing non-universal claims against unidentified committers, checking both index and worktree for `HEAD_ANCHOR` seals, and deriving harness targets rather than hardcoding 9 paths.
+
+
+## eval_run_consumer_field_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent any consumer of `results/arc_leaderboard_eval_runs/` artifacts from depending on an eval-run field that the producer never emits, by requiring every such consumer to declare its required fields and verifying each declared field against real eval-run artifacts or the producer's emitted surface.
+
+## FINDINGS
+1. **Silent non-firing on the exact incident class the guard was built to prevent (over-broad string-literal matching across `python/carnot/agentic`):** The docstring states that in all three 2026-09-04 incidents (`trajectory_supervisor`, `generator_channels`, `induction_attempts`), the runtime object had the data while the live path recorded nothing. Yet `PRODUCER_SURFACE` (and `run_lint`) includes the entire `python/carnot/agentic` directory, and `producer_literals_by_file` collects every string literal matching `isinstance(node, ast.Constant) and isinstance(node.value, str)` in every Python file there—regardless of whether it is a serialized eval-run key, an internal runtime dict key, an attribute lookup, a log token, or a consumer read. In `run_lint`, `if field in emitted:` only appends to `notices` and executes `continue`, returning clean even when a full artifact corpus exists and zero artifacts contain the field. Any field that exists anywhere as a string literal on a runtime object in `python/carnot/agentic` passes forever even if `scripts/arc_leaderboard_eval.py` never writes it to disk.
+2. **Silent non-firing via cross-file consumer vouching:** `run_lint` tries to stop a consumer inside `python/carnot/agentic` from vouching for its own `EVAL_RUN_FIELDS_READ` tuple using `if f != own`, but `producer_literals_by_file` still includes every consumer file inside `python/carnot/agentic` (and its `EVAL_RUN_FIELDS_READ` literals) in `by_file`. Therefore a consumer inside `python/carnot/agentic` vouches for any consumer in `scripts/` (which checks `emitted_all`), and two consumers inside `python/carnot/agentic` mutually vouch for each other so both pass on a completely nonexistent field.
+3. **Pattern list narrower than its concept — consumer discovery via `DIR_MARKER`:** `find_consumers` only treats a file as a consumer if its raw source contains the literal substring `arc_leaderboard_eval_runs` (`DIR_MARKER`). Any consumer script that accepts `--runs-dir` or a run file path via CLI/parameters without repeating that literal, or imports `RUNS_DIR` from a shared helper module, is silently ignored—even if that file explicitly declares `EVAL_RUN_FIELDS_READ` with an unemitted field (since `find_consumers` does not search for `DECLARATION_NAME`).
+4. **Default branch silently drops non-literal elements in `declared_fields` (8b / silent non-firing):** Inside `declared_fields`, `if isinstance(value, (ast.Tuple, ast.List)):` builds `fields` with `if isinstance(e, ast.Constant) and isinstance(e.value, str)` and silently discards every non-literal AST node (such as an imported constant name, a starred unpack, or a formatted expression). A consumer that defines `EVAL_RUN_FIELDS_READ` using constants or unpacking produces an empty list rather than None, bypassing `if fields is None:` and executing `for field in fields:` zero times with a clean pass. An empty tuple or list likewise passes silently, and because `declared_fields` scans `ast.walk(tree)` and overwrites `fields` on every matching `ast.Assign`, a later nested assignment can silently clobber an earlier module-level declaration.
+5. **Flattened all-depth key union across `flat_eval` and stale artifacts (`artifact_keys`):** `artifact_keys` flattens every dict key at every nesting depth (`keys.add(str(k))`) across every file matched by `runs_dir.glob("*.json")` (excluding only `if not p.name.endswith(".progress.json")`) plus `flat_eval` (`results/arc_leaderboard_eval.json`) into one set. A consumer reading a field that only exists in `results/arc_leaderboard_eval.json`, only in a deeply nested unrelated sub-dict, only in an auxiliary sidecar JSON not ending in that one suffix, or only in a single obsolete historical run artifact silently passes `if field in keys:`.
+6. **Scope holes and working-tree vs staged-index bypass:** `find_consumers` only scans `.py` files under `for base in ("scripts", "python"):` using `root.rglob("*.py")`, missing consumers in any other directory or non-Python language and non-recursive subdirectories under `runs_dir`. Both `root.rglob("*.py")` and `entry.rglob("*.py")` read the working tree rather than the git index despite docstrings claiming tracked files; in a pre-commit hook, an untracked or unstaged scratch file under `python/carnot/agentic` can silently vouch for a committed consumer, and unstaged working-tree edits mask what is actually staged. Undeclared reads inside a consumer that already has an `EVAL_RUN_FIELDS_READ` tuple are also unchecked (explicitly acknowledged by the docstring).
+7. **Dead/untested branch (Q6):** In `find_consumers`, `if rel in EXCLUDED_CONSUMERS or rel.startswith("tests/"):` contains a dead branch: because every walked path is under `scripts/` or `python/`, `rel` always begins with one of those two prefixes and `rel.startswith("tests/")` can never be true (meaning it is deletable without any behavioral change, and test files nested under those trees are not excluded). Additionally, `producer_literals` is unused within this script.
+8. **Fail-open error handling (Q8):** In `find_consumers`, `except OSError:` silently skips (`continue`) any unreadable consumer file instead of failing closed. In `producer_literals_by_file`, `except (OSError, SyntaxError):` catches broken producer files and still inserts `by_file[path.resolve()] = literals`, incrementing `n_producer_files` so an unparseable producer file never triggers `if n_producer_files == 0:` or reports a failure when fields match stale artifact keys.
+9. **Clean checks (Q7, Q8c, Q9):** No hardcoded absolute path (`REPO_ROOT` is derived from `Path(__file__)`), no pre-work metric computation, and no filesystem writes or tracked-state mutations.
+
+## COUNTEREXAMPLE
+1. **Runtime-internal literal masks missing serialization (the 2026-09-04 incident reproduced):**
+   - `python/carnot/agentic/supervisor.py` contains a runtime helper `def debug_state(self): return {"trajectory_supervisor": self.state}` that `scripts/arc_leaderboard_eval.py` never serializes into `results/arc_leaderboard_eval_runs/*.json`.
+   - `scripts/refinement_ledger.py` reads `results/arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)`.
+   - `run_lint` finds `"trajectory_supervisor"` in `by_file[.../python/carnot/agentic/supervisor.py]`, hits `if field in emitted:`, logs a `NOTE`, and returns exit code 0 (`OK`), even though zero artifacts contain `"trajectory_supervisor"` and the harness never writes it.
+2. **Cross-file consumer self-vouching:**
+   - `python/carnot/agentic/eval_reader.py` mentions `arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("nonexistent_field",)`.
+   - `scripts/eval_report.py` mentions `arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("nonexistent_field",)`.
+   - `scripts/eval_report.py` passes because `python/carnot/agentic/eval_reader.py` is in `emitted_all`; if a second consumer `python/carnot/agentic/eval_report2.py` declares the same field, both files in `python/carnot/agentic/` vouch for each other and both pass.
+3. **CLI/imported-path consumer or constant-based declaration:**
+   - `scripts/analyze_run.py` accepts `--runs-dir` (or imports `RUNS_DIR` from a helper) without the literal substring `arc_leaderboard_eval_runs`, reads `data["never_emitted"]`, and declares `EVAL_RUN_FIELDS_READ = ("never_emitted",)` (or no declaration at all) -> `find_consumers` skips the file completely -> exit code 0.
+   - `scripts/ledger.py` mentions `arc_leaderboard_eval_runs` and declares `FIELD = "never_emitted"; EVAL_RUN_FIELDS_READ = (FIELD,)` -> `declared_fields` drops the `ast.Name` element, returns `[]`, and exits 0.
+
+## MISSED INPUT
+A consumer `scripts/refinement_ledger.py` declaring `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)` when `"trajectory_supervisor"` appears as a string literal on an unserialized runtime object in `python/carnot/agentic/` (so `scripts/arc_leaderboard_eval.py` never writes it to `results/arc_leaderboard_eval_runs/*.json`); also any consumer script reading eval-run JSON via `--runs-dir` or an imported `RUNS_DIR` constant without containing the literal string `"arc_leaderboard_eval_runs"`, and any consumer declaring `EVAL_RUN_FIELDS_READ = (MISSING_FIELD_CONST,)` using an identifier instead of a string literal.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+Scanning every string literal in `python/carnot/agentic` via `producer_literals_by_file` and treating `if field in emitted:` as a permanent pass defeats the guard on the exact failure mode it was written to prevent—a runtime object holding a field that `scripts/arc_leaderboard_eval.py` never serializes—and lets consumers inside `python/carnot/agentic` vouch for other consumers. Combined with literal `DIR_MARKER` consumer discovery, silent dropping of non-constant entries in `declared_fields`, and flattening `flat_eval` and all-depth historical keys in `artifact_keys`, the check requires redesigning both how consumers and declarations are discovered and how the producer serialization surface is defined.
+
+
+## substrate_alias_evidence_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent a commit from widening the fabrication gate's no-LLM substrate allowlist so that artifacts can bypass the short-duration check without committed test or acknowledgment evidence.
+
+## FINDINGS
+1. **Silent non-firing on unresolved tuple members and alternate assignment forms (Q2, Q8b):** `resolve_alias_members` dispatches elements of `NO_LLM_SUBSTRATE_ALIASES` through an if/elif/elif chain handling only `ast.Constant`, local `ast.Name` in `consts` (`if element.id in consts:`), and local `ast.Starred` in `tuples` (`tuples.get(element.value.id, [])`), with no else branch or refusal on unrecognized nodes. Any imported constant, attribute reference, type-annotated constant (skipped because `_module_string_constants` requires `isinstance(node, ast.Assign)`), computed string expression, or nested starred tuple is silently omitted. Likewise, the outer loop requires `isinstance(node, ast.Assign)` and `isinstance(node.value, (ast.Tuple, ast.List))` and exits on the first match (`return members`), so type-annotating `NO_LLM_SUBSTRATE_ALIASES`, converting it to a set or frozenset, concatenating tuples, or appending with augmented assignment causes `resolve_alias_members` to silently return `set()` (or miss appended items). Whenever the added value is imported or does not end in `_no_llm`, `new_aliases` also returns nothing and `main` exits via `if not aliases:` and `return 0`.
+2. **Fail-open on parse failure and empty staged resolution — contradicting the docstring (Q8, Q8b):** `resolve_alias_members` catches parse errors via `except SyntaxError:` with `return set()`, and falls through to a terminal `return set()` when `NO_LLM_SUBSTRATE_ALIASES` is not matched. Its docstring claims the caller treats an empty staged set as no structural evidence available rather than as nothing was added, but `new_aliases_structural` simply runs `return sorted(resolve_alias_members(staged_text) - resolve_alias_members(head_text))`. When the staged file fails to parse or the tuple shape is unrecognized, the set difference is empty and `main` exits with `return 0` (fail-open), directly violating the module's fail-closed guarantee. (Git subprocess errors do fail closed via `GitUnavailable`, and unreadable evidence files fail closed via `except OSError:` skipping them.)
+3. **Working-tree evidence read vs. staged-index gate check (Q4, Q5):** `main` inspects the staged index for `GATE_FILE`, but `collect_evidence_texts` reads `PROJECT_ROOT / TEST_DIR` and `PROJECT_ROOT / ACK_FILE` directly from the working tree on disk. An agent with an untracked or unstaged test or ack edit that commits only `scripts/adversarial_verify.py` passes the guard cleanly and lands the widened allowlist with no evidence in git history.
+4. **Unbounded substring evidence match and unvalidated evidence content (Q2, Q3, Q5):** `find_evidence` checks `if alias in ack_text:` and `if alias in body:` with no quote or word boundaries, no validation of a dated justification in `ops/substrate_alias_acks.md`, and no check that matches under `test_root.rglob("*.py")` are real test functions rather than comments, fixtures, helpers, or negative assertions. Any new alias that is a substring of an existing longer alias anywhere in `tests/python` or `ops/substrate_alias_acks.md` — or that already appears in an experiment's own unit test checking `inference_substrate` — is accepted automatically.
+5. **Pattern list and scope narrower than the concept (Q3, Q4):** `ALIAS_RE` (`r'(["\'])([a-z0-9_]*_no_llm)\1'`) is a sample rather than a definition: the guard's own comment notes `live_local_sota_gguf_fixed_sequence_representation` as a real member without `_no_llm`, and the character class also excludes hyphens and uppercase characters. Scope is hardcoded to a single file (`GATE_FILE`) and single symbol (`ALIAS_TUPLE_NAME`): modifying an imported module whose constants or tuple feed `NO_LLM_SUBSTRATE_ALIASES` exits immediately via `if not diff.strip():` and `return 0`, and widening the `DURATION_TOO_SHORT` exemption in `scripts/adversarial_verify.py` via a prefix/substring predicate or a second allowlist symbol bypasses `resolve_alias_members` completely (and bypasses `new_aliases` if the literal does not match `ALIAS_RE` or already appeared anywhere in `already = set(find_alias_literals(head_text))`).
+6. **Untested / decorative branches (Q6):** In `new_aliases`, `or line.startswith("+++")` is decorative because a unified diff file header contains no quotes and can never match `ALIAS_RE`; deleting it leaves the test suite green. The `ast.List` branch in `isinstance(node.value, (ast.Tuple, ast.List))` is likely decorative while `NO_LLM_SUBSTRATE_ALIASES` stays a tuple, and bare `_no_llm` literals in `NO_LLM_SUBSTRATE_ALIASES` are double-covered by `new_aliases` and `new_aliases_structural`.
+7. **Hardcoded absolute write target (Q7):** None found — `PROJECT_ROOT` is derived from `Path(__file__).resolve().parents[1]` and the guard writes no files.
+8. **Metric computed before work (Q8c):** Not applicable — the guard evaluates git diffs, ASTs, and text evidence rather than computing or reading a timing or size metric.
+9. **Test/side-effect mutation of tracked state (Q9):** The guard itself is strictly read-only. However, because `collect_evidence_texts` and `_run_git` use the module-level `PROJECT_ROOT` global rather than taking a repo root parameter, an integration test for `main` that forgets to monkeypatch `PROJECT_ROOT` could mutate `ops/substrate_alias_acks.md` or `tests/python` in the tracked checkout.
+
+## COUNTEREXAMPLE
+A commit stages `scripts/adversarial_verify.py` with:
+```python
+from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE
+```
+(where `scripts/experiment_6521.py` defines `LOCAL_EVAL_SUBSTRATE = "local_eval_no_llm"`) and appends `LOCAL_EVAL_SUBSTRATE,` to `NO_LLM_SUBSTRATE_ALIASES` without adding any test or ack.
+- `new_aliases(diff, head)` scans only the staged diff of `scripts/adversarial_verify.py`, finds no quoted `*_no_llm` string literal, and returns `[]`.
+- `_module_string_constants(tree)` only scans module-level `ast.Assign` nodes inside `scripts/adversarial_verify.py`, so `LOCAL_EVAL_SUBSTRATE` is absent from `consts`.
+- `resolve_alias_members(staged)` reaches `elif isinstance(element, ast.Name): if element.id in consts:` (`False`), silently skips the element, and returns the unchanged HEAD set.
+- `new_aliases_structural(head, staged)` returns `[]`, and `main()` hits `if not aliases: return 0`, approving the commit silently.
+
+The same silent exit `0` occurs entirely within `scripts/adversarial_verify.py` if a new constant is type-annotated (`LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"`), if `NO_LLM_SUBSTRATE_ALIASES` is type-annotated (`NO_LLM_SUBSTRATE_ALIASES: tuple[str, ...] = (...)`) or converted to `frozenset(...)`, or if the evidence exists only in an unstaged/untracked working-tree file.
+
+## MISSED INPUT
+`from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE` with `+    LOCAL_EVAL_SUBSTRATE,` added to `NO_LLM_SUBSTRATE_ALIASES` in `scripts/adversarial_verify.py` (or a local type-annotated constant `LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"` added to `NO_LLM_SUBSTRATE_ALIASES`).
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+This guard fails open across multiple realistic edits that directly defeat its fail-closed design: `resolve_alias_members` silently drops imported, type-annotated, or non-constant tuple entries and returns `set()` (which `new_aliases_structural` turns into a clean pass) whenever the staged file fails to parse or `NO_LLM_SUBSTRATE_ALIASES` is written as an annotated assignment, set, frozenset, or concatenation. In addition, `collect_evidence_texts` reads unstaged working-tree files rather than the git index, and `find_evidence` accepts unbounded substring matches anywhere in `tests/python` or `ops/substrate_alias_acks.md`. Fixing these requires failing closed on unrecognized AST nodes, parse errors, or missing allowlist bindings, reading evidence from the staged index, and validating evidence with bounded matching rather than raw substring checks.
+
+
+## determination_preservation_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent any commit or tracked-tree overwrite of a results artifact from silently removing, falsifying, or weakening a fabrication-gate determination, review/corrigendum/provenance record, or declared compute substrate without an explicit, auditable rationale.
+
+## FINDINGS
+1. **Silent non-firing — in-place value flips of determinations, corrigenda, and markers pass clean (Rules 2 & 3).** `_corrigendum_keys` and Rule 3 only test whether a key disappears or fails `_is_substantive`. Because `_is_substantive` only returns `False` for `None` or empty `str`/`list`/`dict`/`tuple` (`len(v) > 0`, with no whitespace stripping) and returns `True` for all other types including booleans (`return True`), flipping a protected record in place rather than deleting it passes untouched:
+   - Flipping `solve_provenance` from `outer_loop_re` (which the docstring calls CRITICAL-flagged) to `live_agent_self_discovery` (headline-eligible) hits `if emptied and _is_substantive(new[key]):` -> `continue` in Rule 3 and is ignored by Rule 4 (`SUBSTRATE_FIELD` does not match `solve_provenance`).
+   - Flipping `corrigendum_pending` from boolean true to boolean false keeps `_is_substantive` returning `True`, so `_corrigendum_keys` sees no loss in Rule 2 and Rule 3 skips it.
+   - Flipping `verifier_is_oracle` from boolean true to boolean false likewise keeps `_is_substantive` returning `True` and passes Rule 3.
+   - Overwriting `corrigendum_note` or any review note with a single space or placeholder text passes because `_is_substantive` checks `len(v) > 0` without stripping whitespace.
+
+2. **Silent non-firing — `_has_change_note` and `_token_scan_band` disarm Rule 4 on pre-existing notes and hyphenated/multi-word values.**
+   - **Pre-existing sibling note gives permanent immunity:** `_has_change_note` inspects only `new`, never comparing against `old`. Any artifact that already carries `inference_substrate_correction_note` (literally the origin artifact from the 2026-07-29 incident) or an existing note key containing `inference_substrate` or `inference_mode` satisfies `stem in kl` + `"note"` and `if not v or kl == stem:` on every subsequent commit, silently approving future unannotated downgrades. Worse, unlike `_cleared_deliberately`, `_has_change_note` neither unwraps principle dicts nor requires a non-empty string of length >= 12, so a truthy boolean or a wrapped empty string also passes `if not v or kl == stem:`.
+   - **Same stale-note defect in `_cleared_deliberately`:** If an artifact previously cleared (carrying `flagged_adversarial_cleared_note`, retained per never-prune) is later re-flagged `flagged_adversarial` true, a subsequent reset to false or null passes because `_cleared_deliberately` never checks that the note is new or changed relative to `old`, and checks only `is True` / `DETERMINATION_FIELD not in new` rather than requiring `False` (while `already_reported.add(DETERMINATION_FIELD)` prevents Rule 3 from catching a transition to null).
+   - **Hyphen/space separator collision:** `_NOTE_SEPARATORS` is `" -;,:.("`. In `_has_change_note`, `head.split(sep, 1)[0]` splits on hyphens and spaces, and `len(body) - len(head) >= 12` returns `True` — so any hyphenated or parenthesized weaker value (such as a cpu-only-fallback or mock-local-backend string) is misread as an inline downgrade rationale and silently approved. In `_token_scan_band`, the same `head.split(sep, 1)[0]` truncation runs before token scanning, so a hyphenated downgrade whose weak token follows a hyphen after a strong token (such as gpu-mock) is truncated to its Band 3 prefix and ranked equal to `live_gpu`.
+
+3. **Pattern lists narrower than their concepts (`MARKER_PATTERNS`, `SUBSTRATE_FIELD`, `STRENGTH_BANDS`).**
+   - `MARKER_PATTERNS` is a sample, not a definition, over an open-ended 31,510-key corpus. Several entries are exact-anchored (`^adversarial_verify_flags$`, `^verifier_is_oracle$`, `^preconditions_checked$`) or end-anchored (`^(notes?|.+_notes?)$`), missing direct siblings such as adversarial verify verdicts/warnings/status, circularity or tautology flags, precondition failure records, and date-suffixed notes. Entire review-output families cited in the guard's own prose (quarantine status/reason, capstone/headline exclusion flags, audit verdicts, limitations/disclaimers/warnings, amendments, superseded/withdrawn markers, rationales) are absent.
+   - `SUBSTRATE_FIELD` omits common compute-declaration keys (backend, compute/inference backend, device, accelerator, hardware, eval/training mode) and prefixed variants of execution/compute/run mode.
+   - `STRENGTH_BANDS` Band 3 includes `cuda` but omits `rocm` (despite this project running on ROCm GPUs, per the docstring's own `rocm` artifact), `polarfire`/FPGA, and common LLM serving engines; Bands 0-2 omit dummy, heuristic, random, fallback, deterministic, symbolic, aborted, and no-op tokens.
+
+4. **Scope holes.**
+   - **Rename-out-of-scope two-step escape:** `_tracked_json_under_results` filters only on `old_path.startswith("results/") and old_path.endswith(".json")`. Contrary to its own comment asserting that renaming `x.json` to `x.json.bak` is a loss, an unedited rename to `x.json.bak` or `legacy/fabricated/` compares equal and passes, after which any subsequent commit stripping determinations or deleting the renamed file is completely invisible.
+   - **Top-level keys only:** All four rules inspect only top-level dict keys; determinations, corrigenda, or substrate declarations nested under metadata, verification, or per-run sub-objects are unseen.
+   - **File types and directories:** Non-JSON files under results (such as JSONL), `ops/exclusion_manifest.yaml`, `legacy/fabricated/`, docs, and output directories are unmonitored.
+   - **`--all` mode misses staged deletions and staged-only strips:** `all_files` queries `_git(["ls-files", "results/*.json"])` (the index, omitting staged deletions) and calls `_check_side` with `staged=False` only.
+   - **Hook-configuration contradiction in docstrings:** `_adversarial_verify` claims the pre-commit hook uses `files: ^results/.*\\.json$` (so edits only to adversarial_verify never run this lint), whereas `_tracked_json_under_results` claims `always_run: true` is set so deletion-only commits run it; only one can be true (either deletion-only commits miss the hook, or a broken adversarial_verify deadlocks commits repairing it).
+   - **Scratch-copy exemption checks key names, not values:** `_scratch_copy_is_redundant` checks `set(stakes) <= set(_protected_content(twin))` against `base` only, ignoring whether the twin's values (e.g. `flagged_adversarial` false vs true) match or were modified in the same commit.
+
+5. **Unintentional bypass paths.**
+   - An experiment script or test using dict-merge/update writes a weaker `inference_substrate` or `inference_mode` onto an artifact that already holds a prior note key (bypassing Rule 4 via `_has_change_note`), writes a hyphenated fallback mode name (bypassing Rule 4 via `_NOTE_SEPARATORS`), or resets `corrigendum_pending`/`verifier_is_oracle` to false or `solve_provenance` to a passing value (bypassing Rules 2 & 3 via `_is_substantive`).
+   - An experiment running on ROCm or writing an unrecognized fallback string bypasses Rule 4 via `_strength_rank` returning `None`.
+   - Standard commit-time bypasses (`--no-verify`) and uncommitted working-tree overwrites read directly by downstream aggregation scripts before commit.
+
+6. **Untested / decorative branches.**
+   - In `_protected_content`: `if k == DETERMINATION_FIELD and _unwrap_principle(value) is True:` is a confirmed no-op (covered by `^flagged_adversarial` in `MARKER_PATTERNS` + `_is_substantive`), and `CORRIGENDUM_PREFIX in k.lower()` is 100% subsumed by `_marker_kind` via `corrigend`. Deleting either cannot change any output.
+   - In `_canonical_substrate_band`, `_token_scan_band`, and `_has_change_note`: `split("--", 1)[0]` is 100% redundant with the immediately following `head.split(sep, 1)[0]` loop because `"-"` is in `_NOTE_SEPARATORS`.
+   - In `MARKER_PATTERNS`: `corrigend` is shadowed by Rule 2 for every key containing `corrigendum`, firing in Rule 3 only on the plural spelling without that substring.
+
+7. **Hardcoded absolute write target.** None found. `REPO = Path(__file__).resolve().parents[1]` derives the repository path from `__file__`, and the script performs no file writes.
+
+8. **Failure mode on error.** Mostly fail-closed via `GuardError` on git failures, unreadable new files, and import failures in `_adversarial_verify`. One minor fail-open on the old side: `_load_at` catches `except json.JSONDecodeError:` (and non-dict JSON) and returns `None`, silently skipping the file if `base` was malformed JSON.
+
+8b. **Default branch disables the check.** Yes — in Rule 4, `_strength_rank` ends in returning `None` whenever no enum alias or `STRENGTH_BANDS` token matches (and also executes `return None if scan == 3 else scan` for non-enum strong strings on `ENUM_GOVERNED_SUBSTRATE_FIELD`, or `return None` for any non-string value). The caller then executes `if old_rank is None or new_rank is None or new_rank >= old_rank:` -> `continue`, silently approving downgrades from any unrecognized strong substrate (e.g. ROCm or non-enum live strings on `inference_substrate`), downgrades to any unrecognized weak substrate (e.g. heuristic/dummy/fallback/aborted), and replacements of a string substrate with a boolean or dict.
+
+8c. **Metric computed before the work it measures.** None found; this guard neither computes nor consumes timing/size metrics.
+
+9. **Test/side-effect mutation of tracked state.** None found; the guard is read-only.
+
+## COUNTEREXAMPLE
+Each of the following diffs on a tracked `results/experiment_*.json` file returns exit code 0 (`determination-preservation-lint: OK`):
+
+1. **Silent lifting of ARC Live-Path Reachability and corrigendum/oracle flags (Rules 2 & 3):**
+   - Old: `{"solve_provenance": "outer_loop_re", "corrigendum_pending": true, "verifier_is_oracle": true}`
+   - New: `{"solve_provenance": "live_agent_self_discovery", "corrigendum_pending": false, "verifier_is_oracle": false}`
+   - Trace: `_is_substantive(False)` returns `True` and `_is_substantive("live_agent_self_discovery")` returns `True`, so `_corrigendum_keys(old) - _corrigendum_keys(new)` is empty and Rule 3 executes `continue` on all three keys.
+
+2. **Silent substrate downgrade excused by a hyphenated identifier or a pre-existing note (Rule 4):**
+   - Old: `{"inference_mode": "live_gpu"}` -> New: `{"inference_mode": "cpu-only-fallback"}`
+   - Trace: `_token_scan_band` ranks old=3, new=2; `_has_change_note` splits `"cpu-only-fallback"` on `"-"` into `head="cpu"`, sees `len(body) - len(head) == 14 >= 12`, returns `True`, and skips the violation.
+   - Or Old: `{"inference_substrate": "live_llm_inference", "inference_substrate_correction_note": "2026-07-27 original note"}` -> New: `{"inference_substrate": "mock", "inference_substrate_correction_note": "2026-07-27 original note"}`
+   - Trace: `_has_change_note` only inspects `new`, matches `"inference_substrate"` and `"note"` in the unchanged pre-existing key, returns `True`, and skips the violation.
+
+3. **Silent substrate downgrade via unrecognized ROCm/fallback token or hyphenated weak suffix (Rule 4 / 8b):**
+   - Old: `{"inference_mode": "rocm_training"}` -> New: `{"inference_mode": "cpu_training"}` (or Old: `{"inference_mode": "live_gpu"}` -> New: `{"inference_mode": "heuristic_fallback"}` or `"gpu-mock"`).
+   - Trace: `_strength_rank("rocm_training")` returns `None` (`rocm` is absent from `STRENGTH_BANDS`), `_strength_rank("heuristic_fallback")` returns `None`, and `_token_scan_band("gpu-mock")` truncates at `"-"` to `"gpu"` (rank 3); Rule 4 hits `continue` in all three cases.
+
+## MISSED INPUT
+- Provenance/flag value flips: `solve_provenance` (`"outer_loop_re"` -> `"live_agent_self_discovery"`), `corrigendum_pending` (`true` -> `false`), `verifier_is_oracle` (`true` -> `false`), `corrigendum_note` (`"TAUTOLOGY: ..."` -> `" "` or `"none"`).
+- Substrate declarations/downgrades: `inference_mode` `"rocm_training"` -> `"cpu_training"`, `"live_gpu"` -> `"cpu-only-fallback"`, `"live_gpu"` -> `"gpu-mock"`, `"live_gpu"` -> `"heuristic_fallback"`, `"live_gpu"` -> `false`; or weakening `inference_substrate` on any artifact that already contains `inference_substrate_correction_note`.
+- Unprotected review-output / substrate key names: `quarantine_reason`, `excluded_from_capstone`, `headline_eligible`, `adversarial_verify_verdict`, `adversarial_verify_warnings`, `tautology_warning`, `audit_verdict`, `compute_backend`, `inference_backend`, `review_note_2026_07_29`.
+- Paths: any edit/deletion of a previously retired artifact under `legacy/fabricated/*.json`, any `results/**/*.jsonl`, `ops/exclusion_manifest.yaml`, or a two-step rename `results/x.json` -> `results/x.json.bak` followed by stripping in the next commit.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+The guard has already been patched repeatedly against narrow patterns, yet four structural gaps still allow silent non-firing on real project artifacts: Rules 2 and 3 ignore in-place falsification of values (and `_is_substantive` treats booleans and whitespace as substantive), `_has_change_note` and `_cleared_deliberately` treat stale pre-existing notes and hyphenated mode strings as fresh downgrade rationales, and Rule 4's `_strength_rank` fails open (`None` -> `continue`) on unrecognized compute tokens like `rocm` or fallback identifiers. Patching individual tokens will not close these classes; the guard needs diff-aware note verification (requiring a newly added or updated rationale), value-transition checks on boolean/enum determinations and markers, separation of identifier hyphens from prose notes, and explicit handling of unknown substrate transitions.
 

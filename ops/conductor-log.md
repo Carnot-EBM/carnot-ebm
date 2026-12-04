@@ -23805,3 +23805,4 @@ code |
 | 2026-12-04 11:23 UTC | Exp9793: Implement pure-Rust calibrated localized_ | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9789-prospective-contrastive-energy) |
 | 2026-12-04 12:04 UTC | Exp9794: Seal 900 completely unexposed, single-res | OK | 94 passed, 1 warning in 12.93s |
 | 2026-12-04 12:25 UTC | Exp9795: Unconditionally reconcile all 11 V827 out | OK | 111 passed, 1 warning in 17.30s |
+| 2026-12-04 13:55 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |

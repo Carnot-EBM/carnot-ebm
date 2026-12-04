@@ -1,5 +1,15 @@
 # Carnot — Session Metrics
 
+## Session: 2026-12-04 Plan Milestone 2026.12.828 (Exp9796–Exp9808)
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-12-04T14:11:00Z | 2026-12-04T14:24:47Z | Planned milestone `2026.12.828` (`Exp9796`–`Exp9808`, 13 tasks across 4 phases) in `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with exact byte-for-byte embedded YAML parity; preserved V827 design/queue byte-for-byte; appended 2026-12-04 arXiv/secondary scan and V827 forensic audit to `research-references.md`; updated `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`; passed all four roadmap linters (`exclusion_manifest_lint.py`, `overdue_priority_lint.py --strict`, `harness_fit_lint.py`, `audit_roadmap_gates.py`) | ~40k |
+
+---
+
 ## Session: 2026-12-01 Plan Milestone 2026.12.815 (Exp9633–Exp9646)
 
 ### Turn Log

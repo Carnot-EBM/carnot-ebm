@@ -369,3 +369,4 @@ of truth, not this line.)
 | 2026-12-03 | qa_layer_authenticity_audit | adversarial_verify.py::_has_positive_top_level_metric | REAL_BUG | OPEN | |
 | 2026-12-04 | qa_layer_authenticity_audit | adversarial_verify.py::_is_arc_outer_loop_calibration_solve | REAL_BUG | OPEN | |
 | 2026-12-04 | experiment_claim_audit | experiment_9774_v826_pad512_runtime_determinism.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-04 | qa_layer_authenticity_audit | adversarial_verify.py::main | REAL_BUG | OPEN | |
