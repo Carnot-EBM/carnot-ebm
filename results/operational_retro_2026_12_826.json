@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.826",
+  "generated_at": "2026-12-04T07:11:00Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 95.3,
+  "experiments_completed": 7,
+  "compute_bound_experiments_count": 4,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9778: Collect deterministic dual-pass (conditional + unconditional) L_pad=512",
+      "duration_minutes": 20.83,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9774: Qualify GPU1 flash_attn=True L_pad=512 dual-pass Qwen3.8-27B runtime vi",
+      "duration_minutes": 20.05,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9777: Collect deterministic dual-pass (conditional + unconditional) L_pad=512",
+      "duration_minutes": 17.01,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9776: Collect deterministic dual-pass (conditional + unconditional) L_pad=512",
+      "duration_minutes": 13.22,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9773: Qualify 12-task V826 contract with read-only historical_contract_inputs",
+      "duration_minutes": 11.39,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Across 7 completed experiments, the locked reconstruction records 95.3 minutes of milestone wall time and 4 compute-bound tasks. Exp9778 and Exp9774 were the longest compute-bound tasks, followed by Exp9777 and Exp9776. Their titles describe dual-pass work; phase costs and GPU efficiency remain unmeasured.",
+  "bottlenecks_identified": [
+    "Exp9778 and Exp9774 are the largest measured compute-bound time costs. The supplied timings do not establish why they took longer.",
+    "Phase timing is absent. Model loading, conditional and unconditional inference, validation, and orchestration costs cannot be separated.",
+    "GPU utilization: no data available this milestone. The GPU monitor was unavailable; the locked false idle field does not establish efficient execution.",
+    "Parallel model loading and runner use: no data available this milestone. No supplied task establishes concurrent model loading or a DualGPURunner failure."
+  ],
+  "improvements_suggested": [
+    "Add monotonic phase timestamps to task artifacts for setup, model loading, conditional and unconditional inference, validation, and output writes.",
+    "Restore GPU monitoring and join utilization, memory use, and device assignment to compute-bound phase timestamps. Record unavailable telemetry as unknown.",
+    "If phase measurements show repeated setup costs, test warm model reuse across compatible deterministic dual-pass tasks. Preserve task inputs and validation.",
+    "Record concurrent model loads and runner selection. Use DualGPURunner only for multiple models loaded in parallel; single-model inference can correctly use one GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Join phase timings with GPU telemetry to locate the cost within the longest compute-bound tasks.",
+    "Test warm model reuse across compatible dual-pass tasks if measured setup costs justify it.",
+    "Record model concurrency and runner selection so parallel-model dispatch can be audited without assuming dual-pass means multiple models."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk modification-time reconstruction supports a duration ranking but does not establish causes. GPU telemetry and parallel-model execution evidence were unavailable; the locked idle field remains unchanged. The required savings value of 0 records that no savings estimate is supported by the supplied data."
+}

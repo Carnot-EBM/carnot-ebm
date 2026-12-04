@@ -8073,3 +8073,11 @@ See [the operational retrospective](../results/operational_retro_2026_12_817.jso
 - theme: Review execution efficiency across compute-bound qualification, sealing, continuous learning, and reconciliation.
 - key result: 5 completed compute-bound experiments occupied 62 minutes. Runtime causes, GPU efficiency, and parallel-model runner compliance remain unmeasured.
 - acceptance: no data available this milestone; M/N criteria met cannot be determined from the supplied blocks.
+
+
+### Milestone 2026.12.826
+
+- exp_range: exp9773-exp9778 (bounds of supplied timing entries; full milestone range unavailable)
+- theme: Operational efficiency of deterministic dual-pass execution.
+- key result: Exp9778 and Exp9774 took longest among compute-bound tasks. Phase costs, GPU efficiency, and parallel-runner use remain unverified.
+- acceptance: no data available this milestone (criteria counts and outcomes were not supplied).

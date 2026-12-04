@@ -24977,3 +24977,13 @@ and stale architecture documentation. No runtime E2E scenario applies.
 - 2026-12-04: Exp9777: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits for retained Exp9763 HaluEval/general Shard B (items 300:600, 600 forwards) under Exp9774 verified runtime (✅ Complete) — honest_verdict=complete_positive_v826_halueval_logits_b; results/experiment_9777_v826_halueval_logits_b.json
 - 2026-12-04: Exp9778: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits for retained Exp9763 HaluEval/general Shard C (items 600:900, 600 forwards) under Exp9774 verified runtime (✅ Complete) — honest_verdict=complete_positive_v826_halueval_logits_c; results/experiment_9778_v826_halueval_logits_c.json
 - 2026-12-04: Exp9784: Reconcile twelve V826 outcomes under current_milestone_only_v1, preserve V789-V825 lineage without modifying historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact V827 continuation boundaries (✅ Complete) — honest_verdict=complete_positive_v826_reconciliation; results/experiment_9784_v826_capstone.json
+
+
+## Milestone 2026.12.826 — Operational retrospective
+
+- Wrote `results/operational_retro_2026_12_826.json` for the requested efficiency review. Preserved all locked timing and GPU fields.
+- The reconstruction records 95.3 minutes across 7 experiments, including 4 compute-bound tasks. Exp9778 and Exp9774 took longest among compute-bound tasks.
+- Phase costs and GPU efficiency remain unmeasured. Parallel model loading and DualGPURunner use have no supplied evidence.
+- Recommend phase timing, restored GPU telemetry, and warm model reuse if measured setup costs justify it. Savings remain unestimated; the required percentage is 0.
+- Appended the milestone narrative to `docs/research-log.md`. Acceptance counts are unavailable.
+- Validation: artifact, locked-field, append-only, protected-file, and whitespace checks passed. Repository-wide spec coverage found missing references in unchanged tests. No runtime E2E checks apply.
