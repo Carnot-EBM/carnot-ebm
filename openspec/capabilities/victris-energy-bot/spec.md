@@ -480,3 +480,71 @@ SCENARIO-VICTRIS-9775-QUALIFY: missing gates/coverage, source and replay tamperi
 budget boundary and absent simulator are checked; health never changes readiness.
 The actual full-policy benchmark and foreign-directory fresh-process replay
 provide this isolated Python milestone's applicable end-to-end checks.
+
+## REQ-VICTRIS-9787-SHIFTJEV
+
+Implement a CPU adaptation of arXiv:2610.34329: simultaneous Hoeffding
+Learn-then-Test risk certification over a fixed threshold grid, empirical KS
+and label-prior detectors, and paired bounded expected-gain lower bounds.
+Accept improvements only when every held-out prior regime satisfies a declared
+noninferiority tolerance. Rejected updates must preserve the deployed parameter.
+Certificates assume IID held-out examples and fixed candidates; repeated adaptive
+reuse needs new data or a separate multiplicity budget. No arena claim follows.
+
+SCENARIO-VICTRIS-9787-SHIFTJEV: independently calculate certificates and gain
+bounds, exercise genuine improvements, forgetting, weak gains, matched and
+shifted streams, per-regime memory and invalid inputs without mutation.
+
+## REQ-VICTRIS-9787-PAUSE
+
+Implement score-weighted candidate trajectory voting and monotone conformal
+risk control using (calibration confident errors + 1)/(n + 1). Measure weighted
+and unweighted vote accuracy and correct/error confidence survival separability.
+Confident-error risk is unconditional; selective error among answered examples
+is a separate measurement. State exchangeability and fixed scorer assumptions.
+
+SCENARIO-VICTRIS-9787-PAUSE: exact weighted votes, tied scores, CRC ranks,
+abstain-all low-data behavior, majority comparisons and separability controls.
+
+## REQ-VICTRIS-9787-D2D
+
+Implement distribution-valued input/output regression with frozen training pairs,
+empirical quantile coordinates, scale-normalized max-coordinate residuals and
+finite-sample split-conformal ranks. Adapt causal rolling calibration separately
+by regime, recording prediction/radius before target release. Audit coverage and
+nominal target on stationary, gradual, abrupt and recurring multi-seed streams.
+This empirical quantile adaptation is inspired by arXiv:2611.06320, rather than
+its orthonormal-density implementation; arbitrary-shift or exact conditional
+coverage is not claimed. IID regime-specific split calibration is qualified.
+
+SCENARIO-VICTRIS-9787-D2D: independent distances, small-sample full radius,
+regime isolation, causal releases, coverage audits, and invalid feedback safety.
+
+## REQ-VICTRIS-9787-ARCHIVE
+
+Authenticate Exp9775 SHA-256
+f237801645bd72c721f0f514831ce5c150c2be3cf3aa947a4ef189c3776882e3.
+Preserve its 27 archive versions and utility rows and append v28_exp9787.
+Report 28-generation Bradley-Terry Conformal Elo with 378 synthetic pairings,
+independent calibration/evaluation traces and no arena-strength implication.
+
+SCENARIO-VICTRIS-9787-ARCHIVE: authenticated local fixtures, tamper rejection,
+unchanged prior lineage, 28 ratings, all pairings and finite calibrated intervals.
+
+## REQ-VICTRIS-9787-QUALIFY
+
+Create only the V827 module, runner, tests, this spec and generated evidence.
+Freeze all pre-existing Victris/reporting bytes. Inspect AST consumers (zero
+expected). Current-code gates require owned tests, all current importers, 100%
+owned statements with no exclusions, Ruff check/format, strict mypy, spec
+coverage, cold replay, adversarial verification and strict row lint. Missing
+checks fail closed. Use gate_policy=current_milestone_only_v1. Only the external
+max_tick_ms <= 1000 reply budget gates timing. Run the full Python health suite
+once after owned gates with a 120s safety limit; record failures/timeouts with
+affects_gate=false. Publish atomically. MODEL_SPECS=[], no_model_load, zero
+tokens, honest offline null and zero held-out arena games. Applicable E2E is
+legal full-policy ticks plus foreign-CWD fresh-process replay. Conductor owns
+ops/status and traceability reconciliation for this invocation.
+
+SCENARIO-VICTRIS-9787-QUALIFY: fail-closed checks, full owned coverage, immutable
+sources, replay tampering, inclusive external budget and health-independent null.
