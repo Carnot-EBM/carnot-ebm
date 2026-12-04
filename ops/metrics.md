@@ -5166,3 +5166,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | current | 2026-12-04T07:12:01Z | 2026-12-04T07:14:38Z | User requested the operational retrospective and append-only logs; metric capture began after skeleton preservation. | unavailable |
+
+
+## Session: 2026-12-04 Milestone 2026.12.827 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-04T08:57:22Z | 2026-12-04T09:15:11Z | Plan milestone 2026.12.827 (Exp9785-Exp9795): audit V826 outcomes and Exp9776 1-line adversarial_verify exit-code vs max_severity=0 gate bug while confirming all 90 raw .npy pairs and Exp9774/Exp9777/Exp9778 pass cleanly, scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V826 design and queue byte-for-byte, emit matching 11-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all five roadmap/doc linters (`exclusion_manifest_lint.py`, `overdue_priority_lint.py --strict`, `harness_fit_lint.py`, `audit_roadmap_gates.py`, `canonical_url_lint.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
