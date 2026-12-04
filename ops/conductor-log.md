@@ -23817,3 +23817,4 @@ code |
 | 2026-12-04 18:00 UTC | Exp9802: Benchmark native flash_attn=True L_pad=51 | OK | 92 passed, 1 warning in 18.03s |
 | 2026-12-04 18:32 UTC | Exp9803: Implement zero-unsafe pure-Rust calibrate | OK | 89 passed, 1 warning in 13.14s |
 | 2026-12-04 19:39 UTC | Exp9804: Seal 900 completely unexposed, single-res | OK | 102 passed, 1 warning in 13.99s |
+| 2026-12-04 20:15 UTC | Exp9805: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 32.22s |
