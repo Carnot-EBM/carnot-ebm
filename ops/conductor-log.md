@@ -23785,3 +23785,8 @@ code |
 | 2026-12-04 05:45 UTC | Exp9776: Collect deterministic dual-pass (conditio | OK | 88 passed, 1 warning in 20.69s |
 | 2026-12-04 06:11 UTC | Exp9777: Collect deterministic dual-pass (conditio | OK | 90 passed, 1 warning in 20.24s |
 | 2026-12-04 06:42 UTC | Exp9778: Collect deterministic dual-pass (conditio | OK | 90 passed, 1 warning in 21.45s |
+| 2026-12-04 06:44 UTC | Exp9779: Admit all 900 unexposed HaluEval/general  | GATE_BLOCK | gate-unsat(final): 1 of 4 gate(s) failed; first failure: exp9776-halueval-logits-a.logits_a_ready_score (actual=0 == expected=1) |
+| 2026-12-04 06:46 UTC | Exp9780: Fit and seal 8 prospective calibrated bin | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9779-halueval-admission) |
+| 2026-12-04 06:46 UTC | Exp9781: Advance FR-11 continuous self-learning un | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9779-halueval-admission) |
+| 2026-12-04 06:46 UTC | Exp9782: One-shot sealed audit of prospective loca | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9779-halueval-admission, exp9780-prospective-contrastive-energy, exp9781-shifted-stream-self-learning) |
+| 2026-12-04 06:46 UTC | Exp9783: Close complete-service cost cleanly on Ex | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9780-prospective-contrastive-energy, exp9781-shifted-stream-self-learning) |
