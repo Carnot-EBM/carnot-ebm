@@ -126554,3 +126554,51 @@ Exp9786 implementation: `python/carnot/reporting/halueval_logits_a_9786.py`,
 `tests/python/test_halueval_logits_a_9786.py`. Recorded owned qualification passes
 13 tests with100.0 percent statement coverage and zero exclusions. Live collection,
 cold replay and artifact QA receipts are recorded in the Exp9786 primary artifact.
+## V827 complete unexposed HaluEval admission (Exp9788)
+
+### REQ-REPORT-9788-AUTH: Public evidence and uniform runtime
+Authenticate pinned Exp9763 authority/public roster, Exp9774, Exp9786, Exp9777
+and Exp9778 before decoding their public evidence. Require exactly selection_order
+0..899 with unique identities, sealed TRAIN450/CAL150/TEST300 roles and identical
+gpu1_fa_fp32_nographs_nb512 runtime configuration. Reject label paths before any
+file access, annotation fields, malformed token alignment and nonfinite features.
+Preserve every pre-existing python/carnot file and research_conductor.py.
+
+### SCENARIO-REPORT-9788-AUTH
+Local fixtures reject hash, runtime, population, role, token and annotation drift;
+an access guard proves evaluator label files are never opened.
+
+### REQ-REPORT-9788-RAW: All ninety cold float64 reductions
+Recompute every tenth answer's archived conditional/unconditional float32 NPY
+pair, thirty per shard, using the exact Exp9763 full-vocabulary formulas in
+float64, linear quantiles, population standard deviation and conditional minus
+unconditional signs. Require all 34 features within 1e-12, authenticated tensor
+bytes and designated identities. Retain each of ninety pair differences.
+
+### SCENARIO-REPORT-9788-RAW
+Independent small-vocabulary fixtures verify every feature and single-token spill;
+wrong raw dtype, shape, token, hash and feature values fail admission.
+
+### REQ-REPORT-9788-VIEWS: Sealed feature-only publication
+Publish hashed static TRAIN450/CAL150/TEST300 matrices and length-ordered STREAM450
+as fifteen blocks of thirty plus sealed TEST300 features, without fitting or
+training. Match public roles authenticated through seal.json. Keep primary JSON
+below 10 MB, record all ninety pair differences, runner identity, cumulative
+monotonic phase timings and zero model loads, generation and label access.
+
+### SCENARIO-REPORT-9788-VIEWS
+Cold replay from outside the checkout reauthenticates original inputs, recomputes
+all ninety pairs and rejects rehashed sidecar or aggregate tampering.
+
+### REQ-REPORT-9788-GATES: Current milestone checks only
+Use gate_policy=current_milestone_only_v1. Require owned pytest, 100.0 percent
+owned production statement coverage without exclusions, AST importer inventory,
+ruff check/format, strict mypy, spec coverage, cold replay, zero-severity adversarial
+verification and strict row lint. Missing/unrun checks fail. Run repository health
+after owned checks under a 120-second deadline; record commands, failures and
+timeouts with affects_gate=false. Health and timing never change readiness.
+
+### SCENARIO-REPORT-9788-GATES
+Fixtures exercise absent/failed checks, orchestration, replay and publication;
+readiness remains independent of health failures and elapsed time.
+
