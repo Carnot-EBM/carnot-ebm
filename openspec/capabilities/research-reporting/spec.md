@@ -126325,3 +126325,63 @@ Private CLI fixtures test positive/null reduction, missing checks, valid and
 tampered replay, size bounds and non-gating health failures. Informational-only
 QA is retained and accepted; warnings, errors and absent reports fail closed.
 No new test asserts wall-clock performance.
+
+## V826 retained HaluEval Shard C collection (Exp9778)
+
+### REQ-REPORT-9778-AUTH: Authenticate retained public Shard C
+Authenticate pinned Exp9774 qualified_runtime_config_pad512, retained Exp9763
+cohort authority, Shard C SHA256 a1121f3ffd52ee4a8e7f35d12364ab045c01390d2d5fffb1046726381bd5a4e8,
+and GGUF/native library bytes before loading one model under exclusive GPU1
+GpuLease. Require exactly300 ordered items600:900, sealed tokens and no annotation
+fields. Reject label paths before hashing or reading; label_access_count stays0.
+Create only new Exp9778 Python files; preserve all existing implementation files.
+
+### SCENARIO-REPORT-9778-AUTH
+Local fixtures reject authority, shard, model, library, device, tokenizer and
+ordering drift. Evaluator label references are never followed; a label path
+fails before the authenticated reader can touch it.
+
+### REQ-REPORT-9778-FEATURES: Frozen dual-pass float64 extraction
+Run600 collection forwards: conditional query/response and unconditional literal
+Assistant response newline plus response. Apply the exact qualified single_pass
+runtime, right-pad to512, memory_clear between every forward, generated_tokens=0.
+Compute all16 localized_contrastive_energy,14 probability_length_rich and four
+legacy raw_energy features using Exp9763 formulas in float64, linear quantiles,
+ddof0, response prediction positions only and conditional-minus-unconditional
+context deltas. Never consult evaluator labels.
+
+### SCENARIO-REPORT-9778-FEATURES
+An independent small-vocabulary reference verifies every feature, including
+next-position spill, signed context deltas and single-token answers. Malformed,
+nonfinite and out-of-vocabulary inputs fail closed.
+
+### REQ-REPORT-9778-ARCHIVE: Atomic checkpoints and deterministic repeats
+Checkpoint atomically every10 items. Archive exactly30 float32 dual-pass answer
+logit pairs at local indices0,10,...,290, with SHA256 hashes. After collection,
+repeat five designated archived items using10 additional forwards and require
+max_abs_logit_error==0.0. Retain actual invocation receipts, exclusive lease,
+GPU telemetry and monotonic setup/load/inference/spot-check/validation/write
+measurements. Flush boundaries and every25 items; heartbeat at60s; stop live
+measurement by3300s. Preserve completed evidence and release the model on error;
+never emit a blocked honest_verdict after live forwards.
+
+### SCENARIO-REPORT-9778-ARCHIVE
+Fixture collection checks300 rows,30 raw pairs, five exact repeats,610 actual
+forwards, durable checkpoints and lease release. Injected drift gives an honest
+null. Cold replay recomputes every archived vector and rejects tampered sidecars.
+
+### REQ-REPORT-9778-GATES: Current code checks and atomic publication
+Require owned pytest, all existing importer tests, zero pre-existing AST importers,
+100.0 percent owned statement coverage without exclusions, Ruff check/format,
+strict mypy, spec coverage, fresh-process cold replay and artifact QA. Missing or
+unrun checks fail. Publish the required Exp9778 primary JSON below10MB with
+hashed sidecars and gate_policy=current_milestone_only_v1. Run repository pytest
+once after gates within a120s health budget and record failures and timeouts in
+health_run, affects_gate=false. Timing measurements never determine readiness.
+Leave conductor-managed status, changelog and traceability reconciliation alone.
+
+### SCENARIO-REPORT-9778-GATES
+Local CLI fixtures verify complete positive/null reduction, missing checks,
+checksummed outside-checkout replay, size bounds and non-gating health failures.
+Informational verifier findings remain auditable; warnings/errors and absent
+reports fail. New tests contain no wall-clock performance assertions.
