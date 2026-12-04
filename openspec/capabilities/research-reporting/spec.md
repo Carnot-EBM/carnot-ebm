@@ -126772,3 +126772,61 @@ exclusions; ops and BMAD record its checks in `/tmp/carnot-9794-repair/`.
 - **SCENARIO-REPORT-9795-PUBLICATION:** Verify size, sidecar/log/coverage hashes,
   ordered phase measurements and independent replay.
 - **SCENARIO-REPORT-9795-CONTINUATION:** Preserve all six exact branch conditions.
+
+
+## V828 complete HaluEval/general admission (Exp9797)
+
+### REQ-REPORT-9797-AUTH: Retained public evidence before feature loading
+Authenticate pinned Exp9796, Exp9763, Exp9774, Exp9786, Exp9777 and Exp9778 JSON
+and their public sidecar SHA256s before loading feature tables. Require the five
+Exp9796 retained references to match the pinned authorities. Reuse the read-only
+Exp9788 pipeline to enforce exact item orders 0..899, unique identities, sealed
+TRAIN450/CAL150/TEST300 roles, uniform runtime and finite features. Reject label
+paths before hashing or opening; evaluator_labels.json must remain unopened.
+
+### SCENARIO-REPORT-9797-AUTH
+Fixtures reject contract/hash/sidecar/retention drift before feature admission.
+An access guard rejects all evaluator label opens, including during cold replay.
+Population, duplicate, role and nonfinite mutations fail the shared admission.
+
+### REQ-REPORT-9797-RAW: Ninety cold reductions and cross-run parity
+Cold-recompute all ninety archived float32 conditional/unconditional NPY pairs
+in float64 using the frozen Exp9763 formulas, with maximum difference <=1e-12
+for every localized_contrastive_energy, probability_length_rich and raw_energy
+feature. Independently authenticate Exp9788 and its pinned static/online views;
+compare complete view structures and every feature, requiring cross-run maximum
+absolute difference <=1e-12. Prior views supply parity evidence only.
+
+### SCENARIO-REPORT-9797-RAW
+Small-vocabulary fixtures exercise ninety cold pair reductions, exact parity,
+rehashed numerical/structural drift, invalid raw evidence and pinned-view drift.
+
+### REQ-REPORT-9797-PUBLICATION: Explicit methodology and replayable views
+Publish experiment 9797, milestone 2026.12.828 and task exp9797-halueval-admission
+with random_seed=828797, target_model=not_applicable_no_model_load, MODEL_SPECS=[],
+CPU no_model_load provenance, generated_tokens=0 and label_access_count=0 on
+both candidate and final artifacts. Publish feature-only static/online sidecars,
+all ninety per-pair rows, checksums, current-work receipts, runner identity and
+cumulative monotonic phase timings. Cold replay must reject rehashed aggregate,
+methodology, view and source tampering. Preserve pre-existing python/carnot files
+and scripts/research_conductor.py.
+
+### SCENARIO-REPORT-9797-PUBLICATION
+Exercise dated CLI and outside-checkout replay; verify explicit candidate/final
+methodology, all required metadata, positive/null outcomes and tamper rejection.
+
+### REQ-REPORT-9797-GATES: Executed owned gates and separate health
+Every readiness artifact declares current_milestone_only_v1. Require executed
+owned pytest plus all AST-discovered existing importers, zero pre-existing
+importers, 100.0 percent owned production statement coverage with zero exclusions,
+Ruff check/format, strict mypy, spec coverage, cold replay, verifier_check with
+max_severity=0 and zero warning/critical flags, and strict verdict-row lint.
+Info findings alone pass. Missing/unrun/failed checks fail readiness. Run the full
+older Python suite afterward as non-blocking health under a 600-second safety
+cap; record ran, passed, failed, timeouts, wall_time_s and affects_gate=false.
+Health and measured duration never change readiness or verdicts.
+
+### SCENARIO-REPORT-9797-GATES
+Fixtures cover missing/failed checks, absent coverage, AST inventory, severity
+normalization, malformed verifier reports and historical health failure/timeout.
+The real runner executes all gates before bounded health and publication.
