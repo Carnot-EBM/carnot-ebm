@@ -126686,6 +126686,51 @@ The 120-second repository health run is explicitly non-gating. The tokenizer
 provenance repair passes all 13 original tests with 403/403 statements and zero
 exclusions; ops and BMAD record its checks in `/tmp/carnot-9794-repair/`.
 
+### Exp9796 — V828 read-only execution contract
+
+- **REQ-REPORT-9796-AUTHORITY:** Qualify all thirteen ordered Exp9796–Exp9808
+  task objects and human-table rows against the activated V828 queue. Bind exact
+  source hashes and accept preserved V828 archives after rollover only when their
+  bytes match. Isolate V780–V827 byte-for-byte in data-driven inputs. Authenticate
+  preserved V827 design/queue, contract/capstone inputs, Exp9785/9786/9787/9788/
+  9794/9795 and retrospective, and immutable source/static/online authorities.
+  Read history.CAPSTONES[815] without changing historical_contract_inputs.py or
+  any pre-existing Python module. Retain historical null outcomes honestly.
+- **REQ-REPORT-9796-RETENTION:** Directly retain Exp9763 cohort authority, public
+  roster, three shards, seal and opaque evaluator-label hash; never decode TEST300
+  labels. Authenticate Exp9774 runtime readiness, dual-pass isolation and exact
+  gpu1_fa_fp32_nographs_nb512 rung. Bind Exp9786/9777/9778 readiness, 300 items
+  each, feature tables and raw-pair manifests by original SHA256. All five passed
+  assets must qualify without duplicate GPU execution.
+- **REQ-REPORT-9796-GATES:** Use current_milestone_only_v1 for every readiness
+  artifact. Gates require executed owned tests, all existing importers discovered
+  with Python AST inspection, zero pre-existing importers, 100% owned statements
+  with zero exclusions, ruff check/format, strict mypy, spec coverage and independent
+  cold replay. Missing or failed current checks disqualify every readiness score.
+  Run older suites and repository pytest afterward within 600 seconds, recording
+  ran/passed/failed/timeouts/wall_time_s with affects_gate=false. Timing is measured
+  only; publish monotonic cumulative phase_timings_s and runner_identity.
+- **REQ-REPORT-9796-PUBLICATION:** Publish a replayable hash-bound primary below
+  10,485,760 bytes with bulky tables in hashed sidecars, target_model explicitly
+  not_applicable_no_model_load, MODEL_SPECS=[], synthesis_only, no_model_load,
+  generated_tokens=0 and verifier_is_oracle=false. Require adversarial max_severity
+  exactly zero with no warnings/criticals (info alone passes) and strict verdict
+  row consistency. Emit flushed progress at phase/subprocess boundaries and
+  heartbeats during long work. Health never changes gates, scores or verdicts.
+- **SCENARIO-REPORT-9796-AUTHORITY:** Mutate full task fields, order, count,
+  milestone and table; verify authenticated preserved rollover, private-copy
+  isolation, historical null retention and shared-module change rejection.
+- **SCENARIO-REPORT-9796-RETENTION:** Verify all five assets and sidecar bindings,
+  tamper each shard/runtime operand, and reject substituted references.
+- **SCENARIO-REPORT-9796-COHORT:** Hash opaque labels without decoding; detect any
+  blocked general-evaluation label-opening audit and reject altered cohort bytes.
+- **SCENARIO-REPORT-9796-GATES:** AST fixtures distinguish actual imports from
+  comments/data; exercise missing/failed checks, SQLite statement accounting and
+  failed/timed-out health independence without latency assertions.
+- **SCENARIO-REPORT-9796-PUBLICATION:** Exercise CLI, outside-checkout cold replay,
+  rehashed tampering, size bound, cumulative timing and info/warning verifier
+  receipts; confirm explicit no-model target provenance.
+
 ### Exp9795 — unconditional V827 capstone reconciliation
 
 - **REQ-REPORT-9795-AUTHORITY:** Reconcile all eleven Exp9785–Exp9795 slots.
