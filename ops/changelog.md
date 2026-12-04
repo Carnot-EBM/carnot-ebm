@@ -1,5 +1,14 @@
 # Carnot — Changelog
 
+## 2026-12-03 — stale git index lock, second occurrence (operator: "go")
+
+- An empty `.git/index.lock` dated 12-01 08:37 EST stopped all conductor commits for 2.5 days.
+  The cause is not known. No process held it. It is now `.git/index.lock.stale-20261201`.
+- The conductor then checkpointed the backlog (`3ee6693a6b`).
+- New: after a failed commit, a lock older than 10 minutes writes an OPERATOR-ATTENTION record
+  (REQ-CONDUCTOR-STALELOCK-1, `2ec13db043`). Only `git_commit_and_push` reports. No notification.
+- Conductor restarted 12-03 23:28 EST to load the change.
+
 ## 2026-12-04 UTC — Repair historical sources and child coverage
 
 - Bind Exp8406's historical source snapshots from its pinned producer instead

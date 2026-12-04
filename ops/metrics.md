@@ -5157,3 +5157,5 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-12-03T04:18:40Z | 2026-12-03T04:36:57Z | Plan milestone 2026.12.824 (Exp9747-Exp9759): audit V823 outcomes and Exp9736 dual-GPU ~4% odd-position `qwen35` CUDA race + Exp9738 RAGTruth QA-only 150-source ceiling and 5-gram collision vs 307 multi-task 12-word prose-body unexposed `<=1024`-token sources, scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V823 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all four roadmap linters (`overdue_priority_lint.py`, `harness_fit_lint.py`, `exclusion_manifest_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+- 2026-12-04T02:26Z to 2026-12-04T04:29Z: operator "status", then "go" (move stale git lock, add report).
