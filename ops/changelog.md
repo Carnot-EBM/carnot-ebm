@@ -24996,3 +24996,4 @@ and stale architecture documentation. No runtime E2E scenario applies.
 - Recommend phase timing, restored GPU telemetry, and warm model reuse if measured setup costs justify it. Savings remain unestimated; the required percentage is 0.
 - Appended the milestone narrative to `docs/research-log.md`. Acceptance counts are unavailable.
 - Validation: artifact, locked-field, append-only, protected-file, and whitespace checks passed. Repository-wide spec coverage found missing references in unchanged tests. No runtime E2E checks apply.
+- 2026-12-04: Exp9785: Qualify 11-task V827 contract with read-only historical_contract_inputs.py (V780-V826 isolation), retain Exp9763 cohort, Exp9774 runtime, and Exp9777/Exp9778 Shards B/C under current_milestone_only_v1 (✅ Complete) — honest_verdict=complete_positive_v827_contract; results/experiment_9785_v827_contract.json
