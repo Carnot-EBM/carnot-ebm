@@ -1,0 +1,412 @@
+"""REQ-REPORT-9660-GATES/PUBLICATION: separate current qualification from repository health."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import re
+import sys
+import time
+from typing import Any
+
+from coverage import Coverage
+
+from carnot.reporting import v817_contract_evidence as e
+from carnot.reporting.current_work_receipt import atomic_json, canonical_hash
+from carnot.reporting.primary_publication import publish_primary
+
+Json = dict[str, Any]
+REQUIRED = (
+    "owned_tests",
+    "ruff_check",
+    "ruff_format",
+    "mypy",
+    "spec_coverage",
+    "owned_coverage",
+    "cold_replay",
+)
+
+
+def compact_guard(value: Json) -> None:
+    """Check encoded bytes before publication so consumers never allocate oversized primaries."""
+    if len((json.dumps(value, indent=2, sort_keys=True) + "\n").encode()) >= e.MAX_BYTES:
+        raise ValueError("primary_size")
+
+
+def importers(root: Path) -> list[str]:
+    """Discover direct consumers instead of relying on a hand-maintained test list."""
+    names = [Path(p).stem for p in e.OWNED]
+    pattern = re.compile(r"\b(?:" + "|".join(names) + r")\b")
+    return sorted(
+        {
+            e.TEST,
+            *(
+                str(p.relative_to(root))
+                for p in (root / "tests/python").glob("test_*.py")
+                if pattern.search(p.read_text())
+            ),
+        }
+    )
+
+
+def run(name: str, argv: list[str], logs: Path, *, deadline: float = 600) -> Json:
+    """Reuse V812's supervised runner and retain the exact command and stream hashes."""
+    from carnot.reporting import v812_contract as old
+
+    e.progress(name + "_before")
+    receipt = dict(old.legacy.lifecycle.child(name, argv, logs, deadline=deadline, heartbeat=30))
+    receipt["stdout_reference"] = e.ref(Path(receipt["stdout_path"]))
+    receipt["stderr_reference"] = e.ref(Path(receipt["stderr_path"]))
+    e.progress(name + "_after")
+    return receipt
+
+
+def coverage_result(raw: Path) -> Json:
+    """Derive statement membership from SQLite; JSON percentages cannot invent execution."""
+    tracer = Coverage(data_file=str(raw / ".coverage"), config_file=False)
+    tracer.set_option("report:exclude_lines", [])
+    tracer.load()
+    rows = []
+    for name in e.OWNED:
+        _, statements, excluded, missing, _ = tracer.analysis2(str(e.ROOT / name))
+        rows.append(dict(path=name, statements=len(statements), missing=missing, excluded=excluded))
+    count = sum(r["statements"] for r in rows)
+    missing_count = sum(len(r["missing"]) for r in rows)
+    return dict(
+        raw=str(raw.absolute()),
+        files=rows,
+        percent=100 * (count - missing_count) / max(1, count),
+        complete=bool(
+            count and all(r["statements"] and not r["missing"] and not r["excluded"] for r in rows)
+        ),
+        data_reference=e.ref(raw / ".coverage"),
+    )
+
+
+def qualify(raw: Path) -> tuple[list[Json], Json]:
+    """Complete current-code checks before scheduling any older repository health tests."""
+    raw.mkdir(parents=True, exist_ok=True)
+    config = raw / "coverage.ini"
+    config.write_text(
+        "[run]\ninclude =\n    "
+        + "\n    ".join(str(e.ROOT / p) for p in e.OWNED)
+        + "\n[report]\nexclude_lines =\n"
+    )
+    python = str(e.ROOT / ".venv/bin/python")
+    tests = importers(e.ROOT)
+    scoped = [*e.OWNED, *tests]
+    env = [
+        "env",
+        "--unset=COVERAGE_PROCESS_START",
+        "--unset=COVERAGE_CORE",
+        "--unset=PYTEST_ADDOPTS",
+        "COVERAGE_FILE=" + str(raw / ".coverage"),
+    ]
+    commands = [
+        (
+            "owned_tests",
+            [
+                *env,
+                python,
+                "-m",
+                "coverage",
+                "run",
+                "--rcfile=" + str(config),
+                "-m",
+                "pytest",
+                "-n",
+                "0",
+                "-o",
+                "addopts=",
+                "--no-cov",
+                "-q",
+                *tests,
+            ],
+        ),
+        ("ruff_check", [python, "-m", "ruff", "check", *scoped]),
+        ("ruff_format", [python, "-m", "ruff", "format", "--check", *scoped]),
+        ("mypy", [python, "-m", "mypy", "--strict", "--follow-imports=silent", *e.OWNED]),
+        ("spec_coverage", [python, "scripts/check_spec_coverage.py", *tests]),
+        (
+            "owned_coverage",
+            [
+                *env,
+                python,
+                "-m",
+                "coverage",
+                "json",
+                "--rcfile=" + str(config),
+                "-o",
+                str(raw / "coverage.json"),
+            ],
+        ),
+    ]
+    checks = [run(name, argv, raw / "validation") for name, argv in commands]
+    return checks, coverage_result(raw)
+
+
+def build(
+    work: Json, checks: list[Json], coverage: Json, health: Json, date: str, duration: float
+) -> Json:
+    """Only observed current checks qualify the contract; historical zeros remain historical."""
+    files = coverage.get("files", [])
+    covered = (
+        coverage.get("percent") == 100.0
+        and coverage.get("complete") is True
+        and [r["path"] for r in files] == e.OWNED
+        and all(r["statements"] > 0 and not r["missing"] and not r["excluded"] for r in files)
+    )
+    passed = (
+        len(checks) == len(REQUIRED)
+        and [r["name"] for r in checks] == list(REQUIRED)
+        and all(r.get("passed") is True for r in checks)
+        and covered
+        and bool(work["checks"])
+        and all(r["passed"] for r in work["checks"])
+    )
+    rows = [*work["checks"], *[dict(name=r["name"], passed=r["passed"]) for r in checks]]
+    value = dict(
+        experiment_id=9660,
+        milestone="2026.12.817",
+        task_id="exp9660-contract",
+        run_date=date,
+        duration_s=duration,
+        random_seed=817660,
+        MODEL_SPECS=[],
+        inference_substrate="cpu_deterministic_contract_v817",
+        inference_substrate_class="no_model_load",
+        generated_tokens=0,
+        verifier_is_oracle=False,
+        gate_policy=e.POLICY,
+        honest_verdict="complete_" + ("positive" if passed else "disqualified") + "_v817_contract",
+        verdict_class="positive" if passed else "disqualified",
+        contract_ready_score=int(passed),
+        **work["authority_scores"],
+        health_run=dict(health, affects_gate=False),
+        gating_checks=checks,
+        owned_statement_coverage=coverage,
+        rows=rows,
+        per_unit_rows=rows,
+        gate_check_summary=dict(
+            required=list(REQUIRED),
+            checked=len(checks),
+            passed=sum(r["passed"] for r in checks),
+            complete=bool(passed),
+        ),
+        preconditions_checked=work["checks"],
+        sample_size_budget=dict(tasks=13, historical_generations=37),
+        field_principles=dict(
+            readiness="current_milestone_only",
+            timing="measurement_only",
+            historical_scores="immutable",
+        ),
+        current_work_receipts=[
+            dict(
+                name=r["name"],
+                passed=r["passed"],
+                stdout_reference=r.get("stdout_reference"),
+                stderr_reference=r.get("stderr_reference"),
+            )
+            for r in checks
+        ],
+        compact_table_references=work["compact_table_references"],
+        preserved_v816=work["preserved_v816"],
+        full_task_objects=work["tasks"],
+        flagged_adversarial=False,
+        methodology_note="Deterministic authority and execution-contract qualification; no scientific or model-performance claim.",
+    )
+    value["reproducibility_checksum"] = canonical_hash(
+        dict(work=work, checks=checks, coverage=coverage)
+    )
+    compact_guard(value)
+    return value
+
+
+def replay(path: Path) -> Json:
+    """Reauthenticate every retained operand and recompute the complete deterministic reduction."""
+    try:
+        value = json.loads(path.read_bytes())
+        compact_guard(value)
+        work = e.read(value["work_reference"])
+        for reference in [*work["sources"], *work["compact_table_references"]]:
+            e.authenticated(reference)
+        fresh = e.inspect(Path(work["inspection_root"]), Path(work["inspection_raw"]))
+        if fresh != work:
+            return dict(passed=False, error="inspection_drift")
+        coverage = value["owned_statement_coverage"]
+        measured = coverage_result(Path(coverage.get("raw", ".")))
+        for receipt in value["gating_checks"]:
+            e.authenticated(receipt["stdout_reference"])
+            e.authenticated(receipt["stderr_reference"])
+        rebuilt = build(
+            work,
+            value["gating_checks"],
+            measured,
+            value["health_run"],
+            value["run_date"],
+            value["duration_s"],
+        )
+        rebuilt["work_reference"] = value["work_reference"]
+        return dict(passed=rebuilt == value)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return dict(passed=False, error=str(error))
+
+
+def health_plan() -> list[tuple[str, list[str]]]:
+    """Discover every older generation and retain nonhistorical direct-consumer shards."""
+    from carnot.reporting import v812_contract as old
+
+    plan = [
+        (
+            f"historical_v{generation}",
+            sorted(
+                str(p.relative_to(e.ROOT))
+                for p in (e.ROOT / "tests/python").glob(f"test_v{generation}_*.py")
+            ),
+        )
+        for generation in range(780, 817)
+    ]
+    historical = {p for _, paths in plan for p in paths}
+    plan.extend((name, [p for p in paths if p not in historical]) for name, paths in old.SHARDS)
+    return [(name, paths) for name, paths in plan if paths]
+
+
+def health_run(raw: Path, budget: float = 600) -> Json:
+    """Older shards share one safety budget and never contribute a readiness operand."""
+    started = time.monotonic()
+    budget = min(600, budget)
+    older_deadline = started + min(300, budget * 0.5)
+    clean = [
+        "env",
+        "--unset=COVERAGE_FILE",
+        "--unset=COVERAGE_RCFILE",
+        "--unset=COVERAGE_CORE",
+        "--unset=COVERAGE_PROCESS_START",
+        "--unset=PYTEST_ADDOPTS",
+    ]
+    pytest = str(e.ROOT / ".venv/bin/pytest")
+    plan = health_plan()
+
+    def shard(item: tuple[str, list[str]]) -> Json:
+        name, tests = item
+        remaining = older_deadline - time.monotonic()
+        if remaining <= 0:
+            return dict(name=name, not_run=True)
+        return run(
+            name,
+            [*clean, pytest, "-n", "0", "-o", "addopts=", "--no-cov", "-q", *tests],
+            raw / "health",
+            deadline=min(30, remaining),
+        )
+
+    e.progress("health_run_before")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(shard, plan))
+    remaining = budget - (time.monotonic() - started) - 2
+    repository = "repository_suite"
+    if remaining > 0:
+        results.append(
+            run(
+                repository,
+                [
+                    *clean,
+                    pytest,
+                    "tests/python",
+                    "-q",
+                    "-n",
+                    "4",
+                    "-o",
+                    "addopts=",
+                    "--no-cov",
+                    "--maxfail=30",
+                ],
+                raw / "health",
+                deadline=remaining,
+            )
+        )
+    else:
+        results.append(dict(name=repository, not_run=True))
+    e.progress("health_run_after")
+    ran = [r for r in results if not r.get("not_run")]
+    return dict(
+        planned=[*[name for name, _ in plan], repository],
+        ran=[r["name"] for r in ran],
+        passed=[r["name"] for r in ran if r["passed"]],
+        failed=[r["name"] for r in ran if not r["passed"] and not r.get("timed_out")],
+        timeouts=[r["name"] for r in ran if r.get("timed_out")],
+        not_run=[r["name"] for r in results if r.get("not_run")],
+        planned_tests=dict(plan),
+        receipts=ran,
+        wall_time_s=time.monotonic() - started,
+        cap_s=budget,
+        affects_gate=False,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Publish only after current qualification, cold replay and bounded health evidence exist."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--date", default="20261201")
+    parser.add_argument("--replay", type=Path)
+    args = parser.parse_args(argv)
+    if args.replay:
+        result = replay(args.replay)
+        print(json.dumps(result), flush=True)
+        return 0 if result["passed"] else 1
+    if args.date != "20261201":
+        e.progress("invalid_date")
+        return 1
+    started = time.monotonic()
+    raw = e.ROOT / "results/raw" / e.NAME / "invocations" / str(time.time_ns())
+    work = e.inspect(e.ROOT, raw)
+    checks, coverage = qualify(raw)
+    work_path = raw / "work.json"
+    atomic_json(work_path, work)
+    work_ref = e.ref(work_path)
+    candidate = raw / "cold_candidate.json"
+    provisional = build(work, checks, coverage, {}, args.date, time.monotonic() - started)
+    provisional["work_reference"] = work_ref
+    atomic_json(candidate, provisional)
+    python = str(e.ROOT / ".venv/bin/python")
+    cli = str(e.ROOT / e.CLI)
+    checks.append(
+        run(
+            "cold_replay",
+            ["env", "--unset=PYTHONPATH", python, cli, "--replay", str(candidate)],
+            raw / "validation",
+        )
+    )
+    e.progress("gating_complete")
+    health = health_run(raw)
+    value = build(work, checks, coverage, health, args.date, time.monotonic() - started)
+    value["work_reference"] = work_ref
+    compact_guard(value)
+
+    def validate(path: Path) -> Json:
+        receipts = [
+            run(
+                "final_cold_replay",
+                ["env", "--unset=PYTHONPATH", python, cli, "--replay", str(path)],
+                raw / "publication",
+            ),
+            run(
+                "adversarial",
+                [python, str(e.ROOT / "scripts/adversarial_verify.py"), str(path), "--json"],
+                raw / "publication",
+            ),
+            run(
+                "strict_rows",
+                [
+                    python,
+                    str(e.ROOT / "scripts/verdict_row_consistency_lint.py"),
+                    "--strict",
+                    str(path),
+                ],
+                raw / "publication",
+            ),
+        ]
+        return dict(passed=all(r["passed"] for r in receipts), receipts=receipts)
+
+    published = publish_primary(e.ROOT / "results" / (e.NAME + ".json"), value, validate)
+    print(json.dumps(published), flush=True)
+    return 0 if value["contract_ready_score"] else 1

@@ -15,17 +15,19 @@ across the changed reporting modules. The acceleration child must leave an
 inherited parent coverage path untouched. Preserve every original assertion and
 `scripts/research_conductor.py` bytes.
 
-## V815/V816 rollover regression qualification
+## V815/V816/V825 rollover regression qualification
 
-For `SCENARIO-REPORT-9633-ROLLOVER` and `SCENARIO-REPORT-9647-ROLLOVER`, run
+For `SCENARIO-REPORT-9633-ROLLOVER`, `SCENARIO-REPORT-9647-ROLLOVER` and
+`SCENARIO-REPORT-9760-ROLLOVER`, run
 `tests/python/test_v815_contract_9633.py`, `tests/python/test_v816_contract_9647.py`,
-`tests/python/test_v815_capstone_9646.py` and `tests/python/test_v816_capstone_9659.py`.
+`tests/python/test_v815_capstone_9646.py`, `tests/python/test_v816_capstone_9659.py`,
+`tests/python/test_v825_contract_9760.py` and `tests/python/test_v825_capstone_9772.py`.
 Keep full-object mutations, outside-checkout replay, rehashed tamper rejection,
 original manifest keys/bytes and private historical-root isolation active.
-Require 100% statements with zero exclusions across both contracts/capstones
+Require 100% statements with zero exclusions across the affected contracts/capstones
 and real CLI children, plus unchanged E2E-018/021 and fix-erasure checks.
 
-**Last Updated:** 2026-10-06
+**Last Updated:** 2026-12-04
 
 ## E2E Test Strategy
 
@@ -323,6 +325,24 @@ The same tests exercise private CLI publication, external blocking, date
 rejection, cold replay and rehashed tamper rejection. Combine only invocation
 unit/child shards and require100 percent newly owned statements.
 
+For V824 online cohort isolation (`REQ-REPORT-9756-INDEPENDENT-6`), also run
+`pytest -n0 -o addopts= --no-cov -q tests/python/test_prospective_static_v824_9755.py tests/python/test_lowdim_delayed_learning_v824_9756.py`.
+Require the unchanged static importer gate, local online cohort/decision guards,
+and the real online exit sequence 0/73/0 with bit-exact recovery. Run both
+modules' `qualify` functions in fresh private scratch and require every check
+to pass, 100% statements across both modules and CLIs plus online shadows, and
+zero missing/excluded lines. The online experiment must not import the sealed
+static experiment or change its pins, implementation or tests.
+
+For V824 importer inventory repairs (`SCENARIO-REPORT-9755-IMPORTERS` and
+`SCENARIO-REPORT-9756-IMPORTERS`), also run
+`tests/python/test_code_importers.py` and the downstream
+`tests/python/test_prospective_audit_v824_9757.py`. Artifact path references must
+preserve both zero-consumer gates, while static/dynamic imports and malformed
+candidate code remain visible. Measure the shared inventory helper separately
+with zero missing/excluded lines and combine it with both real qualification
+coverage databases. Preserve every original test function and conductor bytes.
+
 ### E2E-021: Exp8210 frozen audit replay CLI (CPU)
 
 Spec refs: REQ-REPORT-8210, SCENARIO-REPORT-8210-CLI and
@@ -334,6 +354,37 @@ checkout without `PYTHONPATH`: valid private evidence passes and rehashed
 aggregate tampering fails. Natural cached evidence retains all 128 slots;
 failed owned validation disqualifies. Combine unit and real CLI coverage and
 require 100 percent statements in the two audit modules and direct CLI.
+
+For V817–V822 capstone consumers, also run the V817–V821 capstone test modules
+with `-n4 -o addopts= --no-cov -k 'invocation_scratch_follows_output or orchestration_and_validation'`.
+Require all fifteen checks to pass with the normal artifact guards enabled:
+private outputs keep invocation scratch beside the output, while default outputs
+retain canonical scratch. Spec ref: `REQ-REPORT-9734-PRIVATE-OUTPUT`.
+
+After V824 activation, also run `tests/python/test_v823_contract_9735.py`,
+`tests/python/test_v823_capstone_9746.py`, and `tests/python/test_v824_contract_9747.py`.
+Keep all complete-contract mutations and outside-checkout replay controls active;
+combine unit and real CLI coverage with zero exclusions. V823 must authenticate
+its preserved design/queue, reject archive/private drift, and retain manifest
+bytes while exposing aliases. Spec ref: `SCENARIO-REPORT-9735-ROLLOVER`.
+
+After V825 activation, also run `tests/python/test_v824_contract_9747.py`,
+`tests/python/test_v824_capstone_9759.py`, and `tests/python/test_v825_contract_9760.py`.
+Require every original complete-contract mutation, preserved archive/private
+tamper control and outside-checkout replay to pass. Run both V824 qualification
+functions in private scratch; require all checks and 100% statements across
+their six owned modules/CLIs, with zero missing or excluded lines. Retain all
+pinned manifests and active V825 roadmap bytes. Spec ref:
+`SCENARIO-REPORT-9747-ROLLOVER`.
+
+For V823 RAGTruth importer changes, run
+`pytest -n0 -o addopts= --no-cov -q tests/python/test_ragtruth_cohort_9738.py tests/python/test_ragtruth_cohort_v824_9750.py`.
+The existing standalone replay must pass with V824's historical evidence path
+present. Private importer controls must retain real static/dynamic consumers
+and fail closed on malformed candidates while ignoring data-path mentions.
+Run the real V823 `qualify` gate with private scratch and require all seven
+checks, 100% owned statement coverage and zero exclusions. Spec refs:
+`REQ-REPORT-9738-GATES`, `SCENARIO-REPORT-9738-IMPORTERS`.
 
 ### E2E-022: Exp8213 scripted prospective request boundary (CPU)
 

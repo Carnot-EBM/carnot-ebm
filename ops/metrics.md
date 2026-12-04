@@ -5136,3 +5136,24 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-12-01T08:37:16Z | 2026-12-01T08:53:13Z | Plan milestone 2026.12.816 (Exp9647-Exp9659): audit V815 outcomes and Exp9637 qwen35 serial-vs-chunk128 blocker, scan arXiv and all six secondary channels, append `research-references.md`, preserve V815 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, run all four roadmap linters (`overdue_priority_lint.py`, `harness_fit_lint.py`, `exclusion_manifest_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+
+## Session: 2026-12-01 Milestone 2026.12.819 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-01T21:38:17Z | 2026-12-01T21:51:31Z | Plan milestone 2026.12.819 (Exp9686-Exp9698): audit V818 outcomes and Exp9674 saved `.npy` four-regime `tok_pos=0` proof + `libggml-cuda.so` runtime flags, scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V818 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all four roadmap linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+
+## Session: 2026-12-02 Milestone 2026.12.821 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-02T06:48:53Z | 2026-12-02T07:07:29Z | Plan milestone 2026.12.821 (Exp9711-Exp9722): audit V820 outcomes and Exp9700 `.npy`/`measurement.stderr` two-bug root cause (`3/83` sporadic CUDA Graph/GDN-fusion glitches + non-isolated CUDA0 compute fallback in `cpu_reference`), scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V820 design and queue byte-for-byte, emit matching 12-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all four roadmap linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+
+## Session: 2026-12-03 Milestone 2026.12.824 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-03T04:18:40Z | 2026-12-03T04:36:57Z | Plan milestone 2026.12.824 (Exp9747-Exp9759): audit V823 outcomes and Exp9736 dual-GPU ~4% odd-position `qwen35` CUDA race + Exp9738 RAGTruth QA-only 150-source ceiling and 5-gram collision vs 307 multi-task 12-word prose-body unexposed `<=1024`-token sources, scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V823 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all four roadmap linters (`overdue_priority_lint.py`, `harness_fit_lint.py`, `exclusion_manifest_lint.py`, `audit_roadmap_gates.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |

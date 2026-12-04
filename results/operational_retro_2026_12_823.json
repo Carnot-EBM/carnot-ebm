@@ -1,0 +1,60 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.823",
+  "generated_at": "2026-12-03T02:38:32Z",
+  "retro_type": "operational_in_progress",
+  "total_wall_time_minutes": 43.8,
+  "experiments_completed": 5,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9736: Isolate Exp9733's 1.62 percent single-process GPU0 glitch via 5-rung 20",
+      "duration_minutes": 17.79,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9735: Qualify 12-task V823 contract with read-only historical_contract_inputs",
+      "duration_minutes": 12.92,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9737: Advance Victris continuous self-learning to v24 with Adversarial Semi-B",
+      "duration_minutes": 5.75,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9738: Seal 300 completely unexposed, shingle-disjoint human-labeled RAGTruth ",
+      "duration_minutes": 3.67,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9746: Reconcile twelve V823 outcomes under current_milestone_only_v1, preserv",
+      "duration_minutes": 3.63,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The timing reconstruction records 5 completed experiments across 43.8 minutes, including 2 compute-bound tasks. Exp9736 was the longest compute-bound task at 17.79 minutes; synthesis-only contract qualification in Exp9735 took 12.92 minutes. Missing phase timings and GPU telemetry prevent a root-cause or GPU-efficiency conclusion.",
+  "bottlenecks_identified": [
+    "Exp9736 took 17.79 minutes, compared with 3.67 minutes for the other compute-bound entry, Exp9738. Its title describes runtime-glitch isolation. That purpose does not establish why it took longer; no phase timings are supplied.",
+    "Exp9735 took 12.92 minutes for synthesis-only contract qualification. This duration makes it a profiling target, but does not identify redundant work or a GPU problem.",
+    "GPU utilization: no data available this milestone. The unavailable monitor prevents assessment of compute-bound GPU efficiency.",
+    "Concurrent model counts and runner selection: no data available this milestone. The evidence cannot establish a task loading multiple models in parallel or a failure to engage DualGPURunner."
+  ],
+  "improvements_suggested": [
+    "Record milestone-scoped monotonic start and end events for each task and phase. Keep direct timing receipts so future reports need not reconstruct elapsed time from disk modification times.",
+    "Profile Exp9736 across setup, model loading, inference, verification, and artifact writing before changing its runtime.",
+    "Profile Exp9735 input loading and contract validation. If unchanged historical-input parsing dominates, cache it by content hash while recomputing current-milestone acceptance.",
+    "Restore task-scoped GPU utilization sampling and record whether samples are unavailable. Treat synthesis-only GPU inactivity as expected behavior.",
+    "Record concurrent model counts and the chosen runner. Check DualGPURunner only when multiple models load in parallel; single-model inference can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add durable phase timing receipts and profile Exp9736 to locate the longest compute task's actual cost.",
+    "Profile Exp9735 contract qualification and test content-hash caching only if repeated input parsing is a measured cost.",
+    "Restore task-scoped GPU telemetry and record model concurrency plus runner selection before diagnosing utilization or DualGPURunner failures."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk modification times give reconstructed task intervals, not measured phase costs. The locked false GPU-idle flag is preserved; unavailable monitoring leaves efficiency unverified. The savings estimate is a conservative placeholder, not a measured speedup, because the supplied evidence cannot quantify an improvement."
+}

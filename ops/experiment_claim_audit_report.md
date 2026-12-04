@@ -11,40 +11,10 @@ guard rest on evidence the reviewer could not have read -- do NOT act on them.
 
 | verdict | count |
 |---|---|
-| CLAIM_SUPPORTED | 1 |
-| CLAIM_OVERSTATED | 2 |
-| NO_CLAIM | 5 |
+| CLAIM_SUPPORTED | 2 |
+| NO_CLAIM | 6 |
 
-## experiment_9639_logits_b.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a conductor pre-gate failure receipt for a data-collection job that never ran, so it makes no scientific or comparative claim to refute. Its only factual bookkeeping statement—that execution was blocked because 2 of 3 upstream gates failed—would be refuted if all rows in `gates_evaluated` had `passed: true` or if the top-level `failed_*` fields contradicted the first failing gate row.
-
-## WAS THAT CHECKED
-Yes, at the receipt-consistency level inside `gates_evaluated`. One gate passed (`exp9633-contract` / `source_ready_score`, `actual: 1` vs `expected: 1`) and two gates failed (`exp9637-logit-runtime` / `logit_runtime_ready_score` and `shard_feasible_score`, both `actual: 0` vs `expected: 1`), which matches `gate_check_summary`, `blocked_reason`, and the `failed_*` fields. Because the run stopped at `conductor_pre_gate` (`duration_s: 0.0`), no experimental collection, model evaluation, or comparator check was performed.
-
-## EVIDENCE
-- `"schema": "blocked_gate_check_v1"`
-- `"status": "blocked"`
-- `"honest_verdict": "blocked_gate_check_failed"`
-- `"blocked_at_layer": "conductor_pre_gate"`
-- `"duration_s": 0.0`
-- `"title": "Exp9639: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200)"`
-- `"gate_check_summary": "gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1)"`
-- `"gates_evaluated"` contains 1 entry with `"passed": true` (`"artifact_field": "source_ready_score"`, `"actual": 1`, `"expected": 1`) and 2 entries with `"passed": false` (`"artifact_field": "logit_runtime_ready_score"` and `"artifact_field": "shard_feasible_score"`, each with `"actual": 0`, `"expected": 1`)
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9640_logits_c.json
+## experiment_9760_v825_contract.json
 
 **NO_CLAIM**
 
@@ -55,145 +25,28 @@ NO_CLAIM
 no claim
 
 ## WHAT WOULD REFUTE IT
-This artifact makes no empirical or comparative claim; it is a pre-gate execution receipt recording that logit-shard collection (`Exp9640`) was blocked before running. Its status record would be contradicted only if all entries in `gates_evaluated` had `passed` equal to `true` while reporting `blocked_gate_check_failed`, or if the reported failure count, `failed_upstream`, `failed_field`, or `failed_observed` disagreed with `gates_evaluated`.
+This is an infrastructure scaffolding and execution-contract qualification receipt artifact making no scientific, model-performance, or comparative claim (there are no models, datasets, or comparator arms to evaluate). Treated strictly as a contract-readiness receipt under the current-milestone-only gate policy, its readiness status would be refuted if any of the 8 required gating checks (`owned_tests`, `zero_preexisting_importers`, `ruff_check`, `ruff_format`, `mypy`, `spec_coverage`, `owned_coverage`, `cold_replay`) failed or timed out, if owned statement coverage fell below 100%, if forbidden shared-module changes occurred, or if the observed contract task specification failed to match expected entries in `per_unit_rows` (whose tail is truncated in this excerpt).
 
 ## WAS THAT CHECKED
-Yes, against the artifact's own gate records. All three entries in `gates_evaluated` were checked against `gate_check_summary` and `blocked_diagnostic_contract`: 1 of 3 passed (`source_ready_score`) and 2 of 3 failed (`logit_runtime_ready_score` and `shard_feasible_score`), with the first failure matching the top-level diagnostic fields. Because execution halted at `conductor_pre_gate` (`duration_s` is `0.0`), no experimental run, comparator arm, or held-out evaluation exists to check.
+Yes, for the contract qualification receipt: all 8 required checks in `gate_check_summary` ran and exited cleanly with exit code 0 and `passed: true` across `gating_checks` and `current_work_receipts`, `owned_statement_coverage` recorded 100.0% across all 3 owned files with zero preexisting importers, and `gate_policy` and `forbidden_shared_module_changes` passed in `per_unit_rows`. The non-gating `health_run` (`affects_gate: false`) hit 2 failures (`historical_v816`, `direct_consumers_v790_victris`), 41 timeouts, and 20 unrun suites under its 600s cap (only `direct_consumers_v788_victris` passed), which is explicitly excluded from gating by `gate_policy: current_milestone_only_v1` and `field_principles.readiness: current_milestone_only`. Entries in `per_unit_rows` past the truncation point inside `complete_ordered_contract` are not visible in the excerpt, and no empirical or baseline comparison is present because no comparative claim is made.
 
 ## EVIDENCE
-- `schema`: `blocked_gate_check_v1`
-- `status`: `blocked`
-- `honest_verdict`: `blocked_gate_check_failed`
-- `blocked_at_layer`: `conductor_pre_gate`
-- `duration_s`: `0.0`
-- `gate_check_summary`: `gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1)`
-- `gates_evaluated` records `source_ready_score` (`passed`: `true`, `actual`: `1`, `expected`: `1`), `logit_runtime_ready_score` (`passed`: `false`, `actual`: `0`, `expected`: `1`), and `shard_feasible_score` (`passed`: `false`, `actual`: `0`, `expected`: `1`).
+- `methodology_note`: `"Deterministic authority and execution-contract qualification; no scientific or model-performance claim."`
+- `honest_verdict`: `"complete_positive_v825_contract"`
+- `track`: `"infrastructure"`
+- `MODEL_SPECS`: `[]`, `inference_substrate`: `"cpu_deterministic_contract_v825"`, `inference_substrate_class`: `"no_model_load"`, `generated_tokens`: `0`
+- `contract_ready_score`: `1`, `online_methods_ready_score`: `1`
+- `gate_policy`: `"current_milestone_only_v1"`, `field_principles`: `"readiness": "current_milestone_only"`, `"historical_scores": "immutable"`, `"timing": "measurement_only"`
+- `gate_check_summary`: `"checked": 8`, `"complete": true`, `"passed": 8` across `"owned_tests"`, `"zero_preexisting_importers"`, `"ruff_check"`, `"ruff_format"`, `"mypy"`, `"spec_coverage"`, `"owned_coverage"`, `"cold_replay"`
+- `current_work_receipts`: `"passed": true` on all 8 required checks
+- `owned_statement_coverage`: `"complete": true`, `"percent": 100.0`, `"preexisting_importer_count": 0`
+- `health_run`: `"affects_gate": false`, `"failed"` contains `"historical_v816"` and `"direct_consumers_v790_victris"`, `"passed"` contains `"direct_consumers_v788_victris"`, `"wall_time_s": 598.0828682358842`
+- `per_unit_rows`: `"name": "gate_policy"` (`"passed": true`), `"name": "forbidden_shared_module_changes"` (`"passed": true`)
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9645_complete_cost.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-No empirical or comparative claim is made; the artifact is solely a pre-gate receipt recording that Experiment 9645 did not run because an upstream precondition failed. The receipt itself would be refuted only if the recorded gate had actually passed (`actual` equal to `expected` or `passed` true) or if the artifact claimed an experimental outcome despite halting before execution.
-
-## WAS THAT CHECKED
-Yes, at the gate-receipt level: `gates_evaluated` shows 1 of 1 upstream gates evaluated and failed (`actual` 0 vs `expected` 1 under `==`, `passed` false), matching `blocked_diagnostic_contract` and `duration_s` 0.0. None of the measurements or comparisons described in `title` were executed or checked because the run was halted at `conductor_pre_gate`.
-
-## EVIDENCE
-- `schema`: `"blocked_gate_check_v1"`
-- `status`: `"blocked"`
-- `honest_verdict`: `"blocked_gate_check_failed"`
-- `blocked_at_layer`: `"conductor_pre_gate"`
-- `duration_s`: `0.0`
-- `gate_check_summary`: `"gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9637-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1)"`
-- `gates_evaluated`: `upstream` `"exp9637-logit-runtime"`, `artifact_field` `"logit_runtime_ready_score"`, `op` `"=="`, `expected` `1`, `actual` `0`, `passed` `false`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9646_v815_capstone.json
-
-**CLAIM_OVERSTATED**
-
-## VERDICT
-CLAIM_OVERSTATED
-
-## THE HEADLINE CLAIM
-Milestone v815 capstone reconciliation achieves a `complete_positive_v815_reconciliation` verdict despite performing zero model inference, recording zero evaluated units across all scientific branches, and excluding two failing owned health test suites from readiness.
-
-## WHAT WOULD REFUTE IT
-Any of the following observations refutes a `complete_positive` verdict as consumed by downstream aggregation:
-1. All scientific and evaluation branches (`runtime`, `collection`, `static`, `learning`, `audit`, `cost`, `ca_ocrc_summary`, `conformal_risk_summary`, `crc_feasibility_summary`, and `ces_summary`) remain blocked or unmeasured with zero evaluated predictions (`denominator: 0`), zero LLM invocations, `current_science_paper_ready: false`, and `independent_generalization_score: 0`, while `victris` has no held-out match outcome.
-2. Even on the narrowed administrative/validation claim ("all current checks and 100 percent owned statements with zero exclusions"), owned repository/capstone test suites fail or time out instead of passing.
-3. The acceptance gates themselves are defined so a completely blocked milestone cannot fail them—requiring `independent_generalization_score=0`, allowing all science to be missing, and marking failing health runs as non-gating (`affects_gate: false`).
-4. The artifact also lacks any frozen scientific predictions, any held-out generalization measurement, any non-null comparator contrast (`mean_entropy`, `max_entropy`, `probability_length_error_probability`), and (in the truncated excerpt) the full `gate_check_summary` (13 entries elided) and v815 14-outcome table.
-
-## WAS THAT CHECKED
-No scientific hypothesis or comparator contrast had a real chance to fail because no inference or prediction evaluation ran: `current_llm_invocations` is `0`, `generated_tokens` is `0`, `MODEL_SPECS` is empty, 8 of 14 milestone tasks were skipped, and every branch in `ca_ocrc_summary`, `conformal_risk_summary`, `crc_feasibility_summary`, and `ces_summary` is `blocked` or `unmeasured` with `denominator: 0` and `null` metrics. On the repository/capstone health checks, refutation actually occurred in `health_run`—both `"scope": "owned"` test suites (`historical_capstone` and `repository_suite`) timed out and failed (`exit_code: -9`, `passed: false`, `passed: []`)—but the artifact insulated the verdict by setting `affects_gate: false` and declaring that health outcomes never alter readiness. While the artifact's prose hedges (`claim_scope.allowed_claims`, `scientific_success_inferred: false`, `current_science_paper_ready: false`) acknowledge that no scientific benefit or held-out outcome was established, downstream aggregation reads the `complete_positive` verdict token (`complete_positive_v815_reconciliation`) rather than those hedges, whereas upstream qualification/contract artifacts in the same ledger (`exp9244`, `exp9255`, `exp9269`, `exp9270`) appropriately used `complete_null_*` tokens. The truncated excerpt also lacks the v815 outcome rows and 13 elided `gate_check_summary` entries, though the visible gates and blocked/failed sections already establish that a `complete_positive` verdict cannot be supported.
-
-## EVIDENCE
-- `acceptance_gates` / `accounting`: `"principle": "Missing science remains missing; no positive upstream gate applies."`
-- `acceptance_gates` / `independence`: `"condition": "independent_generalization_score=0"` and `"principle": "An exposed panel cannot establish independent benefit."`
-- `acceptance_gates` / `validation`: `"condition": "all current checks and 100 percent owned statements with zero exclusions"` and `"principle": "Health outcomes and wall-clock telemetry never alter readiness."`
-- `claim_scope`: `"no independent scientific benefit or generalization claim"`, `"qualified offline Victris v16 checks; no held-out match outcome"`, `"exposure_scope": "exposed LPHB900/300 development panel"`, `"independent_generalization_score": 0`
-- Execution and accounting fields: `"MODEL_SPECS": []`, `"current_llm_invocations": 0`, `"generated_tokens": 0`, `"current_science_paper_ready": false`, `"executed": 6`, `"skipped": 8`, `"scientific_success_inferred": false`
-- `continuation_decisions`: `"runtime"` (`"disposition": "terminal_blocked"`), `"collection"` (`"disposition": "terminal_blocked"`), `"static"` (`"disposition": "terminal_blocked_unmeasured"`), `"learning"` (`"disposition": "terminal_blocked_unmeasured"`), `"audit"` (`"disposition": "terminal_blocked_unmeasured"`), `"cost"` (`"disposition": "terminal_blocked_unmeasured"`), `"victris"` (`"disposition": "offline_qualified_heldout_blocked"`)
-- `ca_ocrc_summary`, `conformal_risk_summary`, `crc_feasibility_summary`: `"status": "blocked"`, `"censor_reason": "missing_frozen_scientific_predictions"`, `"denominator": 0`, `"absolute_metric": null`
-- `ces_summary`: `"complete_score": 0`, `"effective_independent_groups": 0`, `"secondary_signal_score": 0`, `"reference_status": "missing_file"`, and in `ranking_bound_rows` (`"unit_id": "CES:mean_entropy"`, `"unit_id": "CES:max_entropy"`, `"unit_id": "CES:probability_length_error_probability"`): `"status": "unmeasured"`, `"censor_reason": "missing_qualified_v815_predictions"`, `"denominator": 0`, `"passed": false`, `"value": null`
-- `health_run`: `"affects_gate": false`, `"failed": [` `"historical_capstone"`, `"repository_suite"` `]`, `"passed": []`, `"timeouts": [` `"historical_capstone"`, `"repository_suite"` `]`, and on both receipts: `"scope": "owned"`, `"exit_code": -9`, `"normal_exit": false`, `"passed": false`, `"timed_out": true`
-- Contrast with upstream non-scientific qualification verdicts in the same artifact: `"honest_verdict": "complete_null_v787_conformal_risk_protocol"`, `"honest_verdict": "complete_null_v788_contract"`
-
-## RECOMMENDATION
-NARROW_CLAIM
-
-## experiment_9647_v816_contract.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is an infrastructure and contract-qualification receipt artifact that explicitly makes no scientific, comparative, or model-performance claim. The only factual status it asserts—disqualification of the V816 execution contract—would be refuted if all required gating checks had actually passed while the artifact reported disqualification, or conversely if it reported contract readiness (`contract_ready_score` = 1) while a gating check failed. (It also lacks any comparative baseline, model evaluation, or derivation of `online_methods_ready_score`, and 37 `per_unit_rows` plus the tail of `preconditions_checked` are elided/truncated, none of which constitute a comparative claim.)
-
-## WAS THAT CHECKED
-Yes, for its operational receipt function: all 8 required gating checks in `gate_check_summary` were executed and logged in `gating_checks` and `current_work_receipts`. Because `direct_importers` timed out at the 1800s deadline with exit code `-9`, the artifact consistently set `gate_check_summary.complete` to `false`, `contract_ready_score` to `0`, and `honest_verdict` to `complete_disqualified_v816_contract`. Scientific or comparative controls were not checked because no comparative claim is made; the artifact also omits the elided `per_unit_rows` and any fields explaining `online_methods_ready_score`.
-
-## EVIDENCE
-- `"methodology_note": "Deterministic authority and execution-contract qualification; no scientific or model-performance claim."`
-- `"MODEL_SPECS": []`
-- `"inference_substrate": "cpu_deterministic_contract_v816"`
-- `"inference_substrate_class": "no_model_load"`
-- `"generated_tokens": 0`
-- `"honest_verdict": "complete_disqualified_v816_contract"`
-- `"contract_ready_score": 0`
-- `"gate_check_summary"`: `"checked": 8`, `"passed": 7`, `"complete": false`
-- `"name": "direct_importers"`, `"passed": false`, `"timed_out": true`, `"actual_exit": -9`, `"deadline_s": 1800`, `"duration_s": 1800.084202254`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9648_qwen35_chunk_parity_diagnosis.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This artifact is a pre-gate block receipt rather than an experimental result, so it makes no empirical or comparative claim about the diagnostic task named in `title`. The only falsifiable operational record it makes—that the run was blocked because an upstream gate failed—would be refuted if `gates_evaluated` showed all three gates passing or `contract_ready_score` equal to `1`. The artifact contains no experimental measurements, ablation rows, or CPU reference comparisons because the experiment never ran.
-
-## WAS THAT CHECKED
-Yes for the gate receipt itself: `gates_evaluated` lists all three evaluated checks against `exp9647-contract`, showing `contract_ready_score` failed (`actual` `0` vs `expected` `1`, `passed` `false`) while `source_ready_score` and `v815_validation_retained_score` passed (`1 == 1`), matching `gate_check_summary` and `blocked_diagnostic_contract`. No experimental hypothesis was checked because execution stopped at `conductor_pre_gate` with `duration_s` `0.0`.
-
-## EVIDENCE
-- `"schema": "blocked_gate_check_v1"`
-- `"status": "blocked"`
-- `"duration_s": 0.0`
-- `"honest_verdict": "blocked_gate_check_failed"`
-- `"blocked_at_layer": "conductor_pre_gate"`
-- `"gate_check_summary": "gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9647-contract.contract_ready_score (actual=0 == expected=1)"`
-- `"artifact_field": "contract_ready_score"`, `"expected": 1`, `"actual": 0`, `"passed": false`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9649_v816_victris_pace_recursive_conformal.json
+## experiment_9761_v825_pad512_runtime_determinism.json
 
 **CLAIM_SUPPORTED**
 
@@ -201,52 +54,233 @@ KEEP
 CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-Experiment 9649 records an honest null for live Victris v17 scientific effect because the arena simulator is absent, while reporting passing synthetic methods diagnostics, fixture Elo calculations, and sub-1000ms tick latency under its current-milestone validation gate.
+On the finite six-unit dual-pass qualification for Qwen3.8-27B (Q4_K_M), the pad512 GPU runtime configuration fails full runtime-determinism qualification (`complete_null_v825_pad512_runtime`, `pad512_runtime_ready_score = 0`) due to CPU-alignment failure despite passing dual-pass isolation (`dual_pass_isolation_ready_score = 1`).
 
 ## WHAT WOULD REFUTE IT
-The honest-null headline would be refuted if the artifact reported a positive scientific verdict or live-generalization gain despite zero live matches and no installed simulator, or if live `arena_sim` matches had run and contradicted the null. The scoped synthetic-diagnostics and gate claim would be refuted if: (a) `binomial_thinned_beta` empirical `mean_prefix_coverage` violated its `[prefix_lower_bound, prefix_upper_bound]` bounds beyond `monte_carlo_tolerance`, (b) `weak_survivor_reuse_negative_control` failed to exhibit under-coverage below `nominal_prefix` (`0.25`), (c) `pace_proactive_rows` claimed required improvement despite tying under `stable` (`rmse_delta == 0.0`), (d) any `abstention_policy_rows` zone check, `validation.checks` step, or `cold_replay` failed, (e) `max_tick_ms` exceeded the 1000ms reply budget, or (f) the unauthenticated abstention citation (`2502.03159`) were presented as verified rather than disclosed. Because this is a null synthetic-only run, the artifact lacks live `arena_sim` held-out matches against real opponent rivals, neural model forward passes, and completed runs of the broader repository pytest suites (`older_victris_health` and `repository_python_health`).
+The headline null verdict would be refuted if every qualification check—including all 12 per-unit conditional/unconditional rows and the aggregate `cpu_alignment_summary`—passed (`passed: true`), or if the reported CPU-alignment failure were an artifact of measurement errors or a non-isolated CPU reference (e.g., `cpu_only_verified: false` or CUDA buffer usage during the CPU run) rather than genuine GPU-vs-CPU divergence. Separately, the positive `dual_pass_isolation_ready_score: 1` sub-score would be refuted if any row in `dual_pass_isolation_rows` showed `passed: false`, `bit_exact: false`, or `max_abs_logit_error > 0.0`. Note that the artifact does not record the exact numeric correlation threshold used to set `passed`, and it elides 9 of 12 `per_unit_rows`, 45 of 48 `dual_pass_isolation_rows`, 33 of 36 `cross_process_rows`, and 9 of 12 `pad_invariance_rows`.
 
 ## WAS THAT CHECKED
-Yes. Simulator preconditions and zero-match accounting were checked in `preconditions_checked`, `simulator_receipt`, `heldout_matches_played`, `model_invocation_counts`, and `sample_size_budget`, directly backing the null verdict. The synthetic diagnostics were checked in `pace_proactive_rows` (paired proactive vs. reactive comparison across `stable`, `abrupt`, and `gradual` with improvement explicitly not required), `recursive_selection_rows` (3 stages each of `fresh_fold` and `binomial_thinned_beta` plus the `weak_survivor_reuse_negative_control`), `abstention_policy_rows` paired with `research_reference_audit` (which flags the `2502.03159` citation mismatch), `tick_latency_measurements`, `validation.checks`, and `validation.cold_replay`. Live match evaluation against real opponent baselines was not run because `arena_sim` is missing, and the two non-gating `health_run` suites timed out at 300s (excluded under `gate_policy: "current_milestone_only_v1"` with `affects_gate: false`).
+Yes, for the headline null verdict. The artifact ran 272 live GPU forward calls across 16 model loads and an isolated CPU-only reference (`cpu_only_isolation_receipts` verifies `cpu_only_verified: true`, `cuda_compute_buffer_occurrences: 0`, `offloaded_layers: []`) with empty `measurement_errors`. The failure is directly present in the visible rows: `cpu_alignment_summary` reports `passed: false`, and `per_unit_rows` / `rows` for `unit_index: 0`, `mode: "conditional"` reports `passed: false` with degraded Pearson correlations on `marginal_energy` (`0.9358857046342652`) and `spill` (`0.9631310984002457`), whereas other visible rows (`unit_index: 0` `unconditional` and `unit_index: 1` `conditional`) pass (`passed: true`), showing the gate could pass and was not failed by construction. One visible failing unit is sufficient to back the overall null verdict even with 9 of 12 `per_unit_rows` elided; the numeric pass/fail threshold itself and the 45 elided `dual_pass_isolation_rows` are not shown in this truncated view.
 
 ## EVIDENCE
-- `honest_verdict`: `complete_null_victris_v17_pace_recursive_conformal`
-- `scientific_effect_measured`: `false`
-- `claim_scope`: `Synthetic methods diagnostics and fixture Elo only; no live matches, neural training or arbitrary-shift guarantee.`
-- `arena_sim_installed`: `false`, `wheel_observed`: `missing_file`, `heldout_matches_played`: `0`, `effective_independent_groups`: `0`
-- `pace_proactive_rows` `claim`: `paired synthetic comparison; improvement is measured, not required`; `rmse_delta`: `0.0`, `-0.019677369688159023`, `-0.035161523189064445`
-- `recursive_selection_rows` `kind`: `binomial_thinned_beta` (`passed`: `true` across stages `1`, `2`, `3`) and `weak_survivor_reuse_negative_control` (`actual_coverage`: `0.24390243902439024`, `nominal_prefix`: `0.25`, `passed`: `true`)
-- `research_reference_audit` `status`: `citation_mismatch` and `abstention_policy_rows` `evidence_scope`: `local_boundary_diagnostic_citation_mismatch`
-- `conformal_elo_rows` `evidence_scope`: `synthetic_tactical_fixture_not_arena_sim`
-- `tick_latency_measurements` `max_tick_ms`: `5.61567`
-- `required_checks_passed`: `true`, `gate_policy`: `current_milestone_only_v1`, `health_run` `affects_gate`: `false` (`timed_out`: `true` on `older_victris_health` and `repository_python_health`)
+- `"honest_verdict": "complete_null_v825_pad512_runtime"`
+- `"verdict_class": "null"`
+- `"pad512_runtime_ready_score": 0`
+- `"dual_pass_isolation_ready_score": 1`
+- `"claim_scope": "Finite six-unit dual-pass qualification; no population-zero error claim."`
+- `"verifier_is_oracle": false`
+- `"cpu_alignment_summary"`, `"answer_token_count": 892`, `"passed": false`
+- `"per_unit_rows"`, `"unit_index": 0`, `"mode": "conditional"`, `"marginal_energy"`, `"pearson": 0.9358857046342652`, `"spill"`, `"pearson": 0.9631310984002457`, `"passed": false`
+- `"mode": "unconditional"`, `"passed": true`
+- `"cpu_only_isolation_receipts"`, `"cpu_only_verified": true`, `"cuda_compute_buffer_occurrences": 0`, `"measurement_errors": []`
+- `"stress_canary_rows"`, `"glitch_count": 0`, `"repeats_run": 200`
+- `"dual_pass_isolation_rows"`, `"bit_exact": true`, `"max_abs_logit_error": 0.0`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9659_v816_capstone.json
+## experiment_9762_v825_victris_dasc_efficiency_phase.json
 
-**CLAIM_OVERSTATED**
+**CLAIM_SUPPORTED**
 
 ## VERDICT
-CLAIM_OVERSTATED
+CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-Milestone v816 capstone reconciliation (`experiment_9659`) achieves a `complete_positive` verdict (`complete_positive_v816_reconciliation`) on the basis of authenticated administrative reconciliation and offline checks, despite zero scientific measurements and blocked downstream branches.
+This experiment reports an honest null on arena strength (`complete_null_victris_v26_dasc_efficiency_phase` with `arena_strength_established: false` and zero held-out matches) while claiming only that offline mathematical qualification checks for DASC, efficiency, phase-transition gating, and the 1000 ms tick budget passed, with no superiority or unconditional coverage claim.
 
 ## WHAT WOULD REFUTE IT
-For a `complete_positive` milestone verdict (consumed by downstream aggregation as a positive verdict class, just as v815 is classified `positive` in `compact_table_references.preserved_v815_outcomes`), refutation would occur if (a) the milestone's scientific and evaluation branches were blocked, unmeasured, or skipped rather than delivering positive empirical outcomes, (b) repository or historical regression test suites failed, or (c) any of the 13 ordered contract/outcome checks, current-check validation suites, or offline Victris checks failed. Under this artifact's `acceptance_gates`, refutations (a) and (b) are defined out of the gate by construction—missing science cannot fail the verdict ("no positive upstream gate applies", and `independent_generalization_score=0` is treated as a passing gate condition), and failing health suites cannot fail the verdict (`health_run.affects_gate` is `false`). The artifact also lacks any measured empirical comparator rows (every CES, conformal, CA-OCRC, and CRC branch has `denominator: 0`) and lacks held-out Victris match outcomes.
+The null arena-strength claim would be refuted by evidence that `arena_sim` was installed and played held-out matches establishing positive win-rate bounds, or conversely the artifact would be overstated/refuted if it emitted a positive verdict or `arena_strength_established: true` despite zero matches and identical synthetic fixture ratings across archive versions. The offline qualification claim would be refuted by `passed: false` in `dasc_rows`, `efficiency_rows`, or `phase_transition_rows`, failure of `production_allowed` to reject the high-oscillation `beta: 0.75` regime, `max_tick_ms` exceeding 1000 ms, or failing `exit_code` on the gating validation checks (`owned_pytest`, `cold_replay`, `adversarial`, `row_lint`). Note that any stronger comparative superiority claim would require beating a real online conformal rival (such as standard ACI or fixed-window conformal) rather than only the degenerate `full_set` comparator, and any arena-strength claim would require live `arena_sim` matches—both of which this artifact lacks and explicitly disclaims.
 
 ## WAS THAT CHECKED
-No—refutation of a `complete_positive` verdict was prevented by construction, and the checks that did run show a blocked milestone and failing health suites. Every scientific branch in `continuation_decisions` (`runtime`, `collection`, `static`, `learning`, `audit`, `cost`), `ca_ocrc_summary`, `ces_summary`, `conformal_abstention_summary`, `conformal_risk_summary`, and `crc_feasibility_summary` is `blocked`, `terminal_blocked`, `terminal_blocked_unmeasured`, or `unmeasured` with `denominator: 0`; 10 of 13 milestone tasks were skipped (`current_milestone_accounting`); Victris is `offline_qualified_heldout_blocked`; and both suites in `health_run` (`historical_capstone` and `repository_suite`) timed out and failed (`exit_code: -9`, `passed: []`) yet were excluded via `affects_gate: false`. Additionally, only 3 of 16 entries in `gate_check_summary` (manifest metadata checks on `v816-capstone-inputs.json`) are shown, and the JSON excerpt is truncated inside `historical_summary`, omitting the downstream keys containing the 13 ordered outcomes, current-check/coverage validation rows, and offline Victris v17 check rows; even assuming all omitted bookkeeping checks passed, bookkeeping alone cannot justify a `complete_positive` verdict token (contrast Exp9244 in the same artifact, which achieved `qualified: true` on CPU protocol checks and appropriately received `complete_null_v787_conformal_risk_protocol` with `verdict_class: "null"`).
+Yes. `simulator_receipt`, `heldout_matches_played`, `matches`, and `win_rate_lower95` directly verify the absence of `arena_sim` and arena matches; `conformal_elo_rows` and `fixture_utility_rows` show identical values across the displayed archive versions (`v1_exp9258`, `v2_exp9272`, `v3_exp9286`) and are explicitly scoped as synthetic fixtures rather than arena strength. Offline qualification is checked in `dasc_rows` (9 streams total, 3 shown), `efficiency_rows` (9 streams total, 3 shown), and `phase_transition_rows` (12 streams total, 3 shown), with `phase_transition_rows` distinguishing `beta: 0.25` and `0.5` (`production_allowed: true`, lower `tail_oscillation`) from `beta: 0.75` (`production_allowed: false`, higher `tail_oscillation`). Latency is checked via `tick_samples_ms` and `max_tick_ms`, and deterministic replay and row-verdict consistency are checked in `validation` (`cold_replay`, `adversarial`, `row_lint`). The artifact lacks competitive non-trivial conformal baselines beyond `full_set`, live arena-sim games, and a non-timed-out full-repository `health_run` (marked `affects_gate: false`), and some trailing array entries are elided in the provided view, none of which falsifies the scoped null verdict.
 
 ## EVIDENCE
-- `acceptance_gates` excludes both missing science and failing health checks from gating: `Missing science remains missing; no positive upstream gate applies.`, `independent_generalization_score=0`, `Health outcomes and wall-clock telemetry never alter readiness.`
-- `claim_scope` hedges away all scientific benefit while the verdict token remains positive: `thirteen authenticated administrative outcomes`, `qualified offline Victris v17 checks; no held-out match outcome`, `no independent scientific benefit or generalization claim`
-- Zero inference and 10 of 13 milestone tasks skipped: `MODEL_SPECS` (`[]`), `"current_llm_invocations": 0`, `"generated_tokens": 0`, `current_milestone_accounting` (`"executed": 3`, `"skipped": 10`, `"scientific_success_inferred": false`), `"current_science_paper_ready": false`
-- All scientific/evaluation branches are blocked or unmeasured with zero denominator: `continuation_decisions` shows `terminal_blocked`, `terminal_blocked_unmeasured`, and `offline_qualified_heldout_blocked`; `ca_ocrc_summary`, `conformal_risk_summary`, and `crc_feasibility_summary` show `"status": "blocked"`, `"censor_reason": "missing_frozen_scientific_predictions"`, `"denominator": 0`; `conformal_abstention_summary` shows `"status": "blocked"`, `"censor_reason": "missing_qualified_v816_predictions"`, `"denominator": 0`; `ces_summary` shows `"status": "unmeasured"`, `"censor_reason": "missing_qualified_v816_predictions"`, `"passed": false`, `"complete_score": 0`, `"secondary_signal_score": 0`
-- Repository and historical capstone test suites both failed by timeout and were excluded from the gate: `health_run` has `"affects_gate": false`, `"passed": []`, `historical_capstone` and `repository_suite` both with `"exit_code": -9`, `"timed_out": true`, `"passed": false`
-- Downstream classification precedent and contrast within the same artifact: `preserved_v815_outcomes` carries `"verdict_class": "positive"`, whereas qualified CPU-only protocol Exp9244 carries `complete_null_v787_conformal_risk_protocol` and `"verdict_class": "null"`
+- `honest_verdict`: `"complete_null_victris_v26_dasc_efficiency_phase"`, `verdict_class`: `"null"`
+- `claim_scope`: `"offline mathematical qualification; synthetic Elo is not arena strength"`
+- `arena_sim_installed`: `false`, `arena_strength_established`: `false`, `heldout_matches_played`: `0`, `matches`: `[]`, `win_rate_lower95`: `0.0`
+- `simulator_receipt`: `authenticated`: `false`, `wheel_observed_sha256`: `null`
+- `methodology`: `limitations`: `"No unconditional coverage or superiority theorem; projected DASC theorem was retracted"`, `policy`: `"candidate risk proxies are not match outcomes; shortlist may retain the same energy-minimizing turn"`, `efficiency`: `"2607.26577 Section 3.1; conditional CDFs belong only to evaluator"`
+- `verifier_is_oracle`: `false`, `inference_substrate_class`: `"no_model_load"`, `MODEL_SPECS`: `[]`, `generated_tokens`: `0`
+- `conformal_elo_rows`: `evidence_scope`: `"synthetic_tactical_fixture_not_arena_sim"`, `bradley_terry_rating`: `1538.6609` across `v1_exp9258`, `v2_exp9272`, `v3_exp9286`
+- `dasc_rows`: `passed`: `true`, `miscoverage`: `0.09765625` / `0.1015625`, `absolute_conditional_error`: `0.03485678492964212` / `0.03161505908925204` / `0.04007468951822568`
+- `efficiency_rows`: `passed`: `true`, `mean_width`: `1.777612286976628` / `1.743826794237527` / `1.7468073052610293` alongside `full_set` `mean_width`: `2.0`, `miscoverage`: `0.0`
+- `phase_transition_rows`: `beta`: `0.25` (`production_allowed`: `true`, `tail_oscillation`: `0.018044899563517403`), `beta`: `0.5` (`production_allowed`: `true`, `tail_oscillation`: `0.05943162264012536`), `beta`: `0.75` (`production_allowed`: `false`, `tail_oscillation`: `0.19908781167224932`), all `passed`: `true` and `drift_recovered`: `true`
+- `within_1000ms_budget`: `true`, `max_tick_ms`: `1.086841`
+- `validation`: `owned_pytest`, `ruff`, `ruff_format`, `strict_mypy`, `spec_coverage`, `cold_replay`, `adversarial`, `row_lint` all `exit_code`: `0`
+- `health_run`: `affects_gate`: `false`, `failed`: `["repository_python_suite_nonzero_exit"]`, `timed_out`: `true`
 
 ## RECOMMENDATION
-NARROW_CLAIM
+KEEP
+
+## experiment_9763_v825_halueval_general_cohort_authority.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a cohort-authority scaffolding, pre-registration, and receipt artifact that makes no comparative scientific or detector-efficacy claim. Its operational receipts (independent cohort readiness, leak-free sealing before label access, and zero historical exposure overlap) would be refuted if `source_id_overlap_count` or `prose_shingle_overlap_count` were nonzero, if `evaluator_sealed` preceded `public_sealed`, if the selected rows violated the 900-query TRAIN450/CAL150/TEST300 budget, or if owned gates failed. The pre-registered `primary_hypothesis` (that `localized_contrastive_energy` beats `probability_length_rich` on independent TEST300 AUROC and Brier) is explicitly deferred to a future evaluation and is not tested here; refuting it would require a future inference run showing non-positive paired bootstrap lower bounds or higher accepted-risk on TEST300.
+
+## WAS THAT CHECKED
+No comparative hypothesis was checked, because the artifact intentionally performs no forward pass, generation, model fitting, or scoring (it lacks logits, AUROC, Brier, logloss, and comparator arm results). The operational cohort-preparation checks were performed and logged: historical exposure screening across 3,407 files (excluding 7 exposed, 5 trivial, and 1 token-exceeding items, with 0 corpus-qualified source-ID overlap and 0 prose-shingle overlap), vocabulary-only tokenizer load and tokenization (`generated_tokens: 0`), role sealing (`public_sealed` at 565.01s before `evaluator_sealed` at 565.12s), and owned gate checks (`owned_tests`, `ruff`, and `ast_zero_preexisting_importers` passed with 100% owned statement coverage, though 7 additional `gate_check_summary` entries are elided and the non-gating repository-wide `health_run` timed out at 300.09s with `affects_gate: false`).
+
+## EVIDENCE
+- `"task_id": "exp9763-halueval-general-cohort-authority"`
+- `"task_classification": "synthesis_only"`
+- `"methodology": "Authenticated human HaluEval/general text. CPU GGUF vocabulary-only model load and exact dual-template tokenization. No forward pass or generation. Public roles sealed before label column projection; no detector efficacy measured."`
+- `"scientific_scores": "pre-registered only; no efficacy score measured by this authority"`
+- `"inference_substrate": "cpu_qwen38_27b_vocab_only_cohort_authority"`
+- `"inference_substrate_class": "model_load_no_generation"`
+- `"operation": "model_load"`
+- `"vocab_only": true`
+- `"generated_tokens": 0`
+- `"honest_verdict": "complete_positive_v825_halueval_cohort"`
+- `"verdict_class": "positive"`
+- `"cohort_authority_ready_score": 1`
+- `"independent_cohort_verified": true`
+- `"roles_sealed_before_label_access": true`
+- `"public_sealed": 565.0121672700625`
+- `"evaluator_sealed": 565.1167910080403`
+- `"historical_exposure_file_count": 3407`
+- `"source_id_overlap_count": 0`
+- `"prose_shingle_overlap_count": 0`
+- `"eligible_candidate_count": 4494`
+- `"question_count": 900`
+- `"response_count": 900`
+- `"percent_covered": 100.0`
+- `"affects_gate": false`
+- `"timed_out": true`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9764_halueval_logits_a.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+There is no comparative or empirical claim to refute; this is a pre-execution gate-failure receipt. Its operational status would only be contradicted if all entries in `gates_evaluated` showed `passed: true`, if the reported failed gate had `actual` equal to `expected`, or if the artifact emitted a positive experimental verdict despite never running.
+
+## WAS THAT CHECKED
+Yes, against the artifact's own `gates_evaluated` entries and diagnostic fields. The first of three evaluated gates records `passed: false` (`pad512_runtime_ready_score`, `actual: 0` vs `expected: 1`), which is consistent with `gate_check_summary`, `blocked_diagnostic_contract`, `status`, and `honest_verdict`. No model outputs or experimental metrics are present because execution halted at `conductor_pre_gate`.
+
+## EVIDENCE
+- `"schema": "blocked_gate_check_v1"`
+- `"status": "blocked"`
+- `"duration_s": 0.0`
+- `"honest_verdict": "blocked_gate_check_failed"`
+- `"blocked_at_layer": "conductor_pre_gate"`
+- `"gate_check_summary": "gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1)"`
+- `"artifact_field": "pad512_runtime_ready_score"`
+- `"expected": 1`
+- `"actual": 0`
+- `"passed": false`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9765_halueval_logits_b.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a pre-execution gate-failure receipt recording that the data-collection job did not run; it makes no empirical or comparative claim. The receipt itself would only be contradicted if all entries in `gates_evaluated` had passed (e.g., `pad512_runtime_ready_score` observed `1 == 1`) while the artifact still reported a blocked failure.
+
+## WAS THAT CHECKED
+Yes, at the receipt-consistency level: `gates_evaluated` lists all three upstream preconditions and confirms that `exp9761-pad512-runtime-determinism.pad512_runtime_ready_score` evaluated `0 == 1` (`passed: false`) while the other two gates passed, matching `gate_check_summary`, `status`, and `honest_verdict`. No model run, logit collection, or experimental evaluation was executed.
+
+## EVIDENCE
+- `"schema": "blocked_gate_check_v1"`
+- `"status": "blocked"`
+- `"honest_verdict": "blocked_gate_check_failed"`
+- `"duration_s": 0.0`
+- `"blocked_at_layer": "conductor_pre_gate"`
+- `"gate_check_summary": "gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1)"`
+- `"artifact_field": "pad512_runtime_ready_score"`
+- `"expected": 1`
+- `"actual": 0`
+- `"passed": false`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9766_halueval_logits_c.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a pre-gate failure receipt for a planned data-collection job (`Exp9766`) that never executed, so it makes no empirical or comparative claim. Its only factual assertion is that execution was blocked because an upstream readiness gate failed; that receipt would be refuted only if all entries in `gates_evaluated` had `passed: true` or if the cited failed gate (`pad512_runtime_ready_score`) had `actual` equal to `expected`. Because the experiment did not run, the artifact lacks experimental results, model outputs, and comparator arms.
+
+## WAS THAT CHECKED
+Yes, for the receipt itself: `gates_evaluated` records all 3 upstream prerequisite checks, showing 2 passed (`dual_pass_isolation_ready_score` and `cohort_authority_ready_score`) and 1 failed (`pad512_runtime_ready_score`, observed `0` vs expected `1`), which matches `gate_check_summary`, `blocked_diagnostic_contract`, and `honest_verdict`. No scientific claim or evaluation was run or checked because execution halted at `conductor_pre_gate` with `duration_s: 0.0`.
+
+## EVIDENCE
+- `"schema": "blocked_gate_check_v1"`
+- `"status": "blocked"`
+- `"honest_verdict": "blocked_gate_check_failed"`
+- `"blocked_at_layer": "conductor_pre_gate"`
+- `"duration_s": 0.0`
+- `"gate_check_summary": "gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1)"`
+- `"artifact_field": "pad512_runtime_ready_score"`
+- `"expected": 1`
+- `"actual": 0`
+- `"passed": false`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9772_v825_capstone.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is an administrative reconciliation receipt making no comparative scientific or performance claim: no models are loaded, no inference is run, zero independent statistical groups are evaluated, and every scientific/service summary is explicitly recorded as missing or null with current science paper readiness set to false. For the narrower administrative receipt itself (that v825 slot reconciliation and owned-code checks completed cleanly), refutation would be an unauthenticated upstream artifact, a failing owned-code gate (tests, linter, importer check, or incomplete owned coverage), or an upstream null/missing slot being silently promoted into a positive scientific result or zero-filled metric. (Note that downstream tooling reading `verdict_class` or `complete_positive_*` without checking `task_classification` and `claim_scope` could mistake an administrative receipt for a positive empirical result, though the artifact itself makes no such claim.)
+
+## WAS THAT CHECKED
+Yes, for the administrative receipt checks: `preconditions_checked`, `gate_check_summary`, `owned_statement_coverage`, and `publication_gates` record passing input authentication, owned tests, zero preexisting importers, ruff, 100% owned statement coverage, and historical publication gates; `continuation_decisions`, `science_operands`, and the five domain summaries preserve upstream nulls (`9761`, `9762`) and missing slots (`9767`–`9771`) as `null` or `missing` rather than zero-filling or promoting them. Note that this artifact excerpt elides 7 of 10 `gate_check_summary` entries and 10 of 13 rows in `outcome_rows`/`per_unit_rows`/`rows`, and the non-gating `health_run` suites (`historical_e2e` and `repository_health`) timed out (`exit_code: -9`, `affects_gate: false`). No comparative scientific hypothesis, model inference, or baseline comparison was checked because the artifact performs and claims none.
+
+## EVIDENCE
+- `claim_scope`: `"Administrative reconciliation only; upstream nulls, blocks and missing measurements remain unchanged."`
+- `task_classification`: `"synthesis_only"`
+- `inference_substrate_class`: `"no_model_load"`
+- `MODEL_SPECS`: `[]`
+- `operation`: `"authenticate_and_reconcile_twelve_upstream_slots"`, `forward_calls`: `0`, `generated_tokens`: `0`, `model_loads`: `0`
+- `effective_independent_groups`: `0`, `unit`: `"administrative outcome slots"`
+- `current_science_paper_ready`: `false`
+- `independent_generalization_score`: `null`, `service_cost_ready_score`: `null`
+- `current_measurement`: `false`, `disposition`: `"missing"`, `disposition`: `"null"` (across `cost_summary`, `halueval_science_summary`, `pad512_runtime_summary`, `shifted_learning_summary`, and `victris_summary`)
+- `scientific_success_inferred`: `false` (on all visible `outcome_rows` / `per_unit_rows` / `rows`)
+- `honest_verdict`: `"complete_positive_v825_reconciliation"`, `verdict_class`: `"positive"`, `reconciliation_ready_score`: `1`, `authenticated_inputs`: `true`, `gate_policy`: `"current_milestone_only_v1"`
+- `affects_gate`: `false` (on `health_run`)
+
+## RECOMMENDATION
+KEEP

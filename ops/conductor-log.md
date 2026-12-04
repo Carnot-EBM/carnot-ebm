@@ -23495,3 +23495,288 @@ code |
 | 2026-12-01 12:24 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
 | 2026-12-01 12:58 UTC | Plan milestone 2026.12.817 | OK | 13 tasks proposed |
 | 2026-12-01 13:23 UTC | Milestone 2026.12.817 activated | OK | 13 tasks queued |
+| 2026-12-01 13:44 UTC | Exp9660: Qualify 13-task V817 contract with read-o | OK | 111 passed, 1 warning in 30.48s |
+| 2026-12-01 14:54 UTC | Exp9661: Diagnose qwen35 hybrid Gated DeltaNet ser | FLAGGED | adversarial_verify CRITICAL: SUBSTRATE_CLASS_MISMATCH — result quarantined, not a clean success, excluded from headline / capstone. 132 passed, 1 warning in 40.22s |
+| 2026-12-01 15:20 UTC | Exp9662: Advance Victris continuous self-learning  | OK | 138 passed, 1 warning in 62.58s (0:01:02) |
+| 2026-12-01 15:23 UTC | Exp9663: Qualify frozen Qwen3.8-27B forwards with  | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9661-qwen35-chunk-parity-diagnosis.diagnosis_ready_score (actual=0 == expected=1) |
+| 2026-12-01 15:25 UTC | Exp9664: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9663-logit-runtime, exp9663-logit-runtime) |
+| 2026-12-01 15:25 UTC | Exp9665: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9663-logit-runtime, exp9663-logit-runtime) |
+| 2026-12-01 15:25 UTC | Exp9666: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9663-logit-runtime, exp9663-logit-runtime) |
+| 2026-12-01 15:25 UTC | Exp9667: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9664-logits-a, exp9665-logits-b, exp9666-logits-c) |
+| 2026-12-01 15:25 UTC | Exp9668: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9667-logit-admission) |
+| 2026-12-01 15:25 UTC | Exp9669: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9667-logit-admission) |
+| 2026-12-01 15:25 UTC | Exp9670: Audit primary gains, Retrospective/COP/Sw | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9667-logit-admission) |
+| 2026-12-01 15:25 UTC | Exp9671: Measure complete raw-text and durable ada | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9663-logit-runtime) |
+| 2026-12-01 15:37 UTC | Exp9672: Reconcile thirteen V817 outcomes under cu | OK | 148 passed, 1 warning in 84.85s (0:01:24) |
+| 2026-12-01 17:11 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-01 17:44 UTC | Plan milestone 2026.12.818 | OK | 13 tasks proposed |
+| 2026-12-01 18:04 UTC | Milestone 2026.12.818 activated | OK | 13 tasks queued |
+| 2026-12-01 18:45 UTC | Exp9673: Qualify 13-task V818 contract with read-o | OK | 184 passed, 1 warning in 116.06s (0:01:56) |
+| 2026-12-01 19:12 UTC | Exp9674: Qualify single-pass unchunked (n_batch=10 | OK | 198 passed, 1 warning in 121.34s (0:02:01) |
+| 2026-12-01 19:35 UTC | Exp9675: Advance Victris continuous self-learning  | OK | 204 passed, 1 warning in 140.33s (0:02:20) |
+| 2026-12-01 19:38 UTC | Exp9676: Qualify single-pass unchunked (n_batch=10 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9674-qwen35-single-pass-parity.diagnosis_ready_score (actual=0 == expected=1) |
+| 2026-12-01 19:40 UTC | Exp9677: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9676-logit-runtime, exp9676-logit-runtime) |
+| 2026-12-01 19:40 UTC | Exp9678: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9676-logit-runtime, exp9676-logit-runtime) |
+| 2026-12-01 19:40 UTC | Exp9679: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9676-logit-runtime, exp9676-logit-runtime) |
+| 2026-12-01 19:40 UTC | Exp9680: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9677-logits-a, exp9678-logits-b, exp9679-logits-c) |
+| 2026-12-01 19:40 UTC | Exp9681: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9680-logit-admission) |
+| 2026-12-01 19:40 UTC | Exp9682: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9680-logit-admission) |
+| 2026-12-01 19:40 UTC | Exp9683: Audit primary gains, ORCA (2604.01170)/De | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9680-logit-admission) |
+| 2026-12-01 19:40 UTC | Exp9684: Measure complete single-pass raw-text and | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9676-logit-runtime) |
+| 2026-12-01 19:52 UTC | Exp9685: Reconcile thirteen V818 outcomes under cu | OK | 214 passed, 1 warning in 161.83s (0:02:41) |
+| 2026-12-01 21:21 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-01 21:52 UTC | Plan milestone 2026.12.819 | OK | 13 tasks proposed |
+| 2026-12-01 22:11 UTC | Milestone 2026.12.819 activated | OK | 13 tasks queued |
+| 2026-12-01 22:48 UTC | Exp9686: Qualify 13-task V819 contract with read-o | OK | 253 passed, 1 warning in 158.53s (0:02:38) |
+| 2026-12-01 23:09 UTC | Exp9687: Qualify single-pass unchunked (n_batch=10 | OK | 270 passed, 1 warning in 172.41s (0:02:52) |
+| 2026-12-01 23:35 UTC | Exp9688: Advance Victris continuous self-learning  | OK | 276 passed, 1 warning in 188.03s (0:03:08) |
+| 2026-12-02 00:02 UTC | Exp9689: Qualify single-pass unchunked (n_batch=10 | OK | 290 passed, 1 warning in 202.88s (0:03:22) |
+| 2026-12-02 00:04 UTC | Exp9690: Collect complete single-pass unchunked fr | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9689-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 00:06 UTC | Exp9691: Collect complete single-pass unchunked fr | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9689-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 00:08 UTC | Exp9692: Collect complete single-pass unchunked fr | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9689-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 00:10 UTC | Exp9693: Admit the exact 900-answer full cohort an | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9690-logits-a, exp9691-logits-b, exp9692-logits-c) |
+| 2026-12-02 00:10 UTC | Exp9694: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9693-logit-admission) |
+| 2026-12-02 00:10 UTC | Exp9695: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9693-logit-admission) |
+| 2026-12-02 00:10 UTC | Exp9696: Audit primary gains, CCO/ITCR/ProbeGuard | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9693-logit-admission) |
+| 2026-12-02 00:10 UTC | Exp9697: Measure complete single-pass raw-text and | GATE_BLOCK | gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9689-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_count_integrity_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on arc_ |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_llm_on_liveness_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on arc_ |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | verifier_authenticity_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on ve |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_orphan_solver_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on arc_or |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | tracked_results_guard.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on tracked |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | research_complete_ledger_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | mutation_marker_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on mutation |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | audit_findings_ledger.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on audit_f |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | run_stop_authority.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on run_stop_a |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | in_process_doc_reconcile.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on in_p |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_terminal_artifact_readiness age-week 14: OPEN 98 da |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declares_terminal_artifact_readiness age-week 13: OPEN 9 |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_delta_stem age-week 13: OPEN 91 days: SILENT_NON_FIRING  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_small_shared_denominator_rate_pair age-week 13: OPEN  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_goal_energy_generation_win age-week 10: OPEN 70 d |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_text age-week 10: OPEN 70 days: SILENT_NON_FIRING  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_field_name_text age-week 10: OPEN 70 days: SILENT_NON_FI |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_marker age-week 10: OPEN 70 days: SILENT_NON_FIRING  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_values age-week 10: OPEN 70 days: SILENT_NON_ |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_typed_field_values age-week 10: OPEN 70 days: SILENT_NON |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_path_has_marker age-week 10: OPEN 70 days: SILENT_NON_FI |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nontrivial_lever_run age-week 10: OPEN 70 days: SILE |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_pool_degenerate_reasons age-week 10: OPEN 70 days: SILEN |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_intrinsic_reward_exploration_win age-week 9: OPEN |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta age-week  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_rising_intrinsic_reward_magnitude age-week 9: OPEN 6 |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence age-week  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8492_v730_publication_cost_model.json age-week 7: OPEN 49 days: CLAIM |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_check_terminal_prefix_vs_partial_class age-week 3: OPEN  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_text age-week 3: OPEN 21 days: REAL_BUG on adversa |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_ceiling_saturation age-week 1: OPEN 7 days: REAL_BU |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_metric_from_top_or_pass_rates age-week 1: OPEN 7 days: R |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arm_numeric_value age-week 1: OPEN 7 days: REAL_BUG on a |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_sign_anomaly age-week 1: OPEN 7 days: REAL_BUG on a |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_chance_floor_score age-week 0: OPEN 1 days: REAL_BUG  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9646_v815_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9659_v816_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9672_v817_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-02 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9685_v818_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-02 00:27 UTC | Exp9698: Reconcile thirteen V819 outcomes under cu | OK | 300 passed, 1 warning in 216.73s (0:03:36) |
+| 2026-12-02 01:57 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-02 02:35 UTC | Plan milestone 2026.12.820 | OK | 12 tasks proposed |
+| 2026-12-02 03:00 UTC | Milestone 2026.12.820 activated | OK | 12 tasks queued |
+| 2026-12-02 03:39 UTC | Exp9699: Qualify 12-task V820 contract with read-o | OK | 340 passed, 1 warning in 270.27s (0:04:30) |
+| 2026-12-02 04:07 UTC | Exp9700: Qualify fixed-length right-padded (L_pad= | OK | 356 passed, 1 warning in 285.77s (0:04:45) |
+| 2026-12-02 04:31 UTC | Exp9701: Advance Victris continuous self-learning  | OK | 364 passed, 1 warning in 289.00s (0:04:48) |
+| 2026-12-02 04:34 UTC | Exp9702: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9700-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 04:36 UTC | Exp9703: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9700-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 04:38 UTC | Exp9704: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9700-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 04:40 UTC | Exp9705: Admit the exact 900-answer full padded co | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9702-logits-a, exp9703-logits-b, exp9704-logits-c) |
+| 2026-12-02 04:40 UTC | Exp9706: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9705-logit-admission) |
+| 2026-12-02 04:40 UTC | Exp9707: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9705-logit-admission) |
+| 2026-12-02 04:40 UTC | Exp9708: Audit primary gains, Continual Calibratio | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9705-logit-admission) |
+| 2026-12-02 04:40 UTC | Exp9709: Measure complete padded L_pad=256 single- | GATE_BLOCK | gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9700-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 04:57 UTC | Exp9710: Reconcile twelve V820 outcomes under curr | OK | 374 passed, 1 warning in 296.25s (0:04:56) |
+| 2026-12-02 06:30 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-02 07:07 UTC | Plan milestone 2026.12.821 | OK | 12 tasks proposed |
+| 2026-12-02 07:30 UTC | Milestone 2026.12.821 activated | OK | 12 tasks queued |
+| 2026-12-02 08:23 UTC | Exp9711: Qualify 12-task V821 contract with read-o | OK | 415 passed, 1 warning in 323.84s (0:05:23) |
+| 2026-12-02 09:13 UTC | Exp9712: Eliminate Exp9700's 3.6 percent L_pad=256 | OK | 427 passed, 1 warning in 342.23s (0:05:42) |
+| 2026-12-02 09:35 UTC | Exp9713: Advance Victris continuous self-learning  | OK | 435 passed, 1 warning in 372.11s (0:06:12) |
+| 2026-12-02 09:37 UTC | Exp9714: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9712-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 09:39 UTC | Exp9715: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9712-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 09:41 UTC | Exp9716: Collect complete frozen Qwen3.8-27B logit | GATE_BLOCK | gate-unsat(final): 2 of 3 gate(s) failed; first failure: exp9712-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 09:43 UTC | Exp9717: Admit the exact 900-answer full determini | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9714-logits-a, exp9715-logits-b, exp9716-logits-c) |
+| 2026-12-02 09:43 UTC | Exp9718: Train the five fixed calibrated binary-en | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9717-logit-admission) |
+| 2026-12-02 09:43 UTC | Exp9719: Measure continuous small-energy learning | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9717-logit-admission) |
+| 2026-12-02 09:43 UTC | Exp9720: Audit primary gains, UP-OCP/Monotone/Harm | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9717-logit-admission) |
+| 2026-12-02 09:43 UTC | Exp9721: Measure complete deterministic L_pad=256  | GATE_BLOCK | gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9712-logit-runtime.logit_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-02 10:02 UTC | Exp9722: Reconcile twelve V821 outcomes under curr | OK | 446 passed, 1 warning in 382.29s (0:06:22) |
+| 2026-12-02 11:35 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-02 12:18 UTC | Plan milestone 2026.12.822 | OK | 12 tasks proposed |
+| 2026-12-02 12:43 UTC | Milestone 2026.12.822 activated | OK | 12 tasks queued |
+| 2026-12-02 12:57 UTC | Exp9723: Qualify 12-task V822 contract with read-o | FAIL | Agy CLI error: Stalled after 600s silence. Last output: per_unit_rows list |
+| 2026-12-02 13:50 UTC | Exp9723: Qualify 12-task V822 contract with read-o | OK | 489 passed, 1 warning in 415.09s (0:06:55) |
+| 2026-12-02 14:36 UTC | Exp9724: Run 4-config L_pad=256 CUDA CPU-alignment | OK | 503 passed, 1 warning in 415.76s (0:06:55) |
+| 2026-12-02 15:00 UTC | Exp9725: Advance Victris continuous self-learning  | OK | 514 passed, 1 warning in 425.68s (0:07:05) |
+| 2026-12-02 15:36 UTC | Exp9726: Collect complete frozen Qwen3.8-27B logit | OK | 544 passed, 1 warning in 428.23s (0:07:08) |
+| 2026-12-02 16:02 UTC | Exp9727: Collect complete frozen Qwen3.8-27B logit | OK | 551 passed, 1 warning in 435.94s (0:07:15) |
+| 2026-12-02 16:25 UTC | Exp9728: Collect complete frozen Qwen3.8-27B logit | OK | 558 passed, 1 warning in 428.30s (0:07:08) |
+| 2026-12-02 16:57 UTC | Exp9729: Admit the exact 900-answer full determini | OK | 587 passed, 1 warning in 462.06s (0:07:42) |
+| 2026-12-02 17:27 UTC | Exp9730: Train the five fixed calibrated binary-en | OK | 612 passed, 2 warnings in 454.79s (0:07:34) |
+| 2026-12-02 18:07 UTC | Exp9731: Measure continuous small-energy learning  | OK | 631 passed, 2 warnings in 494.13s (0:08:14) |
+| 2026-12-02 18:41 UTC | Exp9732: Audit primary gains, COMA/ATTS/GMOCP (240 | OK | 641 passed, 2 warnings in 523.43s (0:08:43) |
+| 2026-12-02 19:42 UTC | Exp9733: Measure complete deterministic L_pad=256  | FLAGGED | adversarial_verify CRITICAL: SUBSTRATE_CLASS_MISMATCH — result quarantined, not a clean success, excluded from headline / capstone. 674 passed, 2 warnings in 523.83s (0:08:43) |
+| 2026-12-02 20:16 UTC | Exp9734: Reconcile twelve V822 outcomes under curr | OK | 683 passed, 2 warnings in 569.72s (0:09:29) |
+| 2026-12-02 21:46 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-02 22:29 UTC | Plan milestone 2026.12.823 | OK | 12 tasks proposed |
+| 2026-12-02 22:50 UTC | Milestone 2026.12.823 activated | OK | 12 tasks queued |
+| 2026-12-02 23:59 UTC | Exp9735: Qualify 12-task V823 contract with read-o | OK | 750 passed, 2 warnings in 657.87s (0:10:57) |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_finite_number age-week 14: OPEN 98 days: SILENT_NON_F |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_numeric_pairs age-week 14: OPEN 98 days: SILENT_NON_FIRI |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_name_tokens age-week 14: OPEN 98 days: SILENT_NON_FIRING |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_count_field age-week 14: OPEN 98 days: SILENT_NON_FIR |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_chance_floor_score age-week 14: OPEN 98 days: SILENT_ |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_identifier_field age-week 14: OPEN 98 days: SILENT_NO |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_6654_prospective_repair_memory_evolution.json age-week 14: OPEN 98 da |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_reference_field age-week 14: OPEN 98 days: SILENT_NON |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_verified_arithmetic_delta age-week 14: OPEN 98 days:  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_placebo_or_replicate_key age-week 13: OPEN 91 days: S |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_degenerate_controls age-week 13: OPEN 91 days: SILE |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_declared_honest_null age-week 13: OPEN 91 days: SILEN |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_control_treatment_qualifier age-week 13: OPEN 91 day |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_delta_key_covers_pair age-week 13: OPEN 91 days: SILENT_ |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_arc_nondegenerate_firstwin_null_descriptor age- |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_compute_in_own_identity age-week 13: OPEN 91 days |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_inference_substrate_value_matches age-week 13: OPEN 91 d |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_substrate_leading_token age-week 13: OPEN 91 days: SILEN |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_classify_inference_substrate age-week 13: OPEN 91 days:  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_precondition_check_only_blocked age-week 13: OPEN 91  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_verifier_scoring_only age-week 13: OPEN 91 days: SILE |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_cheap_learned_value_marker age-week 13: OPEN 91 days: SI |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_cheap_learned_value_methodology age-week 13: OPEN 91 |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_cheap_learned_value_floor_descriptor age-week 13: OPEN 9 |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_aggregation_only age-week 13: OPEN 91 days: SILENT_NO |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_deterministic_verifier age-week 13: OPEN 91 days: SIL |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_descriptor_key_present age-week 13: OPEN 91 days: SILENT |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::offline_arc_methodology_descriptor age-week 13: OPEN 91 d |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_duration_vs_claim age-week 13: OPEN 91 days: SILENT |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_sample_size age-week 13: OPEN 91 days: SILENT_NON_F |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_gate_passed_without_data age-week 13: OPEN 91 days: |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_preconditions_declared age-week 13: OPEN 91 days: S |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_methodology_present age-week 13: OPEN 91 days: SILE |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_tautology age-week 12: OPEN 84 days: SILENT_NON_FIR |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_unwrapped_scalar age-week 12: OPEN 84 days: REAL_BUG on  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_substrate_leading_token age-week 11: OPEN 83 days: REAL_ |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::offline_arc_methodology_descriptor age-week 11: OPEN 82 d |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_rate_metric_field age-week 11: OPEN 77 days: SILENT_N |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_shape_dims age-week 10: OPEN 70 days: SILENT_NON_FIRING  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_grid_shape_degenerate_reasons age-week 10: OPEN 70 days: |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_scorer_diagnostics_error_reasons age-week 10: OPEN 70 da |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_zero_lever_delta_reasons age-week 10: OPEN 70 days: SILE |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_lever_exercise_severity age-week 10: OPEN 70 days: SILEN |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_metric_pair age-week 10: OPEN 70 days: REAL |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_first_party_qd_result_field age-week 10: OPEN 70 day |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_qd_energy_fitness_generation_win age-week 10: OPE |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_qd_random_mutation_ablation_overclaim age-week 10:  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_value_routing_live_claim age-week 10: OPEN 70 day |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_has_true age-week 10: OPEN 70 days: SILENT_NO |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_harness_target_levels age-week 10: OPEN 70 days: SILENT_ |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_harness_break_at_first_win age-week 10: OPEN 70 days: SI |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_fixed_multilevel_metric_harness age-week 10: OPEN 70 |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_nontrivial_subgoal_decomposition age-week 10: OPEN 70 da |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nontrivial_subgoal_decomposition age-week 10: OPEN 7 |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_subgoal_search_decomposition_overclaim age-week 10: |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8276_v715_current_contract_readiness.json age-week 8: OPEN 56 days: C |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8291_v716_dependency_scoped_admission.json age-week 8: OPEN 56 days:  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_10030_fover_headline_selection_denominator.json age-week 8: OPEN 56 d |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_null_delta_descriptor age-week 7: OPEN 49 days: |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_arc_nondegenerate_firstwin_null_descriptor age- |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_variant_denominators age-week 4: OPEN 28 days: SILENT_NO |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_reference_field age-week 2: OPEN 14 days: REAL_BUG on |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_verified_arithmetic_delta age-week 2: OPEN 14 days: R |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_rate_metric_field age-week 2: OPEN 14 days: REAL_BUG  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_add_variant_denominators_from_value age-week 2: OPEN 14  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_finite_float age-week 2: OPEN 14 days: REAL_BUG on adver |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9710_v820_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9722_v821_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-03 00:28 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9734_v822_capstone.json age-week 0: OPEN 1 days: CLAIM_OVERSTATED on  |
+| 2026-12-03 00:51 UTC | Exp9736: Isolate Exp9733's 1.62 percent single-pro | OK | 760 passed, 2 warnings in 693.98s (0:11:33) |
+| 2026-12-03 01:25 UTC | Exp9737: Advance Victris continuous self-learning  | OK | 772 passed, 2 warnings in 756.96s (0:12:36) |
+| 2026-12-03 01:58 UTC | Exp9738: Seal 300 completely unexposed, shingle-di | OK | 786 passed, 2 warnings in 767.87s (0:12:47) |
+| 2026-12-03 02:00 UTC | Exp9739: Collect deterministic L_pad=1024 frozen Q | GATE_BLOCK | gate-unsat(final): 3 of 3 gate(s) failed; first failure: exp9736-runtime-determinism.runtime_determinism_ready_score (actual=0 == expected=1) |
+| 2026-12-03 02:02 UTC | Exp9740: Collect deterministic L_pad=1024 frozen Q | GATE_BLOCK | gate-unsat(final): 3 of 3 gate(s) failed; first failure: exp9736-runtime-determinism.runtime_determinism_ready_score (actual=0 == expected=1) |
+| 2026-12-03 02:04 UTC | Exp9741: Admit the exact 900-answer / 300-qid unex | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9739-ragtruth-logits-a, exp9740-ragtruth-logits-b) |
+| 2026-12-03 02:04 UTC | Exp9742: Train and seal prospective calibrated bin | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9741-ragtruth-admission) |
+| 2026-12-03 02:04 UTC | Exp9743: Advance FR-11 continuous self-learning on | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9741-ragtruth-admission) |
+| 2026-12-03 02:04 UTC | Exp9744: Audit prospective raw_energy vs probabili | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9741-ragtruth-admission, exp9742-prospective-static-energy, exp9743-lowdim-delayed-learning) |
+| 2026-12-03 02:04 UTC | Exp9745: Close V822 Exp9733 complete-service cost  | GATE_BLOCK | gate-unsat(final): 1 of 1 gate(s) failed; first failure: exp9736-runtime-determinism.runtime_determinism_ready_score (actual=0 == expected=1) |
+| 2026-12-03 02:34 UTC | Exp9746: Reconcile twelve V823 outcomes under curr | OK | 797 passed, 2 warnings in 787.31s (0:13:07) |
+| 2026-12-03 04:01 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-03 04:37 UTC | Plan milestone 2026.12.824 | OK | 13 tasks proposed |
+| 2026-12-03 04:56 UTC | Milestone 2026.12.824 activated | OK | 13 tasks queued |
+| 2026-12-03 06:02 UTC | Exp9747: Qualify 13-task V824 contract with read-o | OK | 864 passed, 2 warnings in 813.60s (0:13:33) |
+| 2026-12-03 06:49 UTC | Exp9748: Qualify bit-exact Qwen3.8-27B L_pad=256 & | OK | 908 passed, 2 warnings in 817.09s (0:13:37) |
+| 2026-12-03 07:21 UTC | Exp9749: Advance Victris FR-11 continuous self-lea | OK | 915 passed, 2 warnings in 817.04s (0:13:37) |
+| 2026-12-03 08:24 UTC | Exp9750: Seal 300 unexposed ID-disjoint and 12-wor | OK | 934 passed, 2 warnings in 821.48s (0:13:41) |
+| 2026-12-03 09:12 UTC | Exp9751: Collect deterministic L_pad=1024 frozen Q | OK | 942 passed, 2 warnings in 833.94s (0:13:53) |
+| 2026-12-03 09:49 UTC | Exp9752: Collect deterministic L_pad=1024 frozen Q | OK | 950 passed, 2 warnings in 830.78s (0:13:50) |
+| 2026-12-03 10:27 UTC | Exp9753: Collect deterministic L_pad=1024 frozen Q | OK | 958 passed, 2 warnings in 839.49s (0:13:59) |
+| 2026-12-03 10:59 UTC | Exp9754: Admit the exact 300-qid / 900-answer unex | OK | 984 passed, 2 warnings in 847.21s (0:14:07) |
+| 2026-12-03 11:31 UTC | Exp9755: Fit and seal 7 prospective calibrated bin | OK | 994 passed, 2 warnings in 843.53s (0:14:03) |
+| 2026-12-03 12:41 UTC | Exp9756: Measure FR-11 low-dim continuous self-lea | OK | 1016 passed, 2 warnings in 867.51s (0:14:27) |
+| 2026-12-03 13:44 UTC | Exp9757: One-shot sealed audit of prospective raw_ | OK | 1024 passed, 2 warnings in 889.05s (0:14:49) |
+| 2026-12-03 14:35 UTC | Exp9758: Repair V822 Exp9733 complete-service cost | OK | 1040 passed, 2 warnings in 873.48s (0:14:33) |
+| 2026-12-03 15:06 UTC | Exp9759: Reconcile thirteen V824 outcomes under cu | OK | 1053 passed, 2 warnings in 875.31s (0:14:35) |
+| 2026-12-03 16:43 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-03 17:36 UTC | Plan milestone 2026.12.825 | OK | 13 tasks proposed |
+| 2026-12-03 17:57 UTC | Milestone 2026.12.825 activated | OK | 13 tasks queued |
+| 2026-12-03 19:06 UTC | Exp9760: Qualify 13-task V825 contract with read-o | OK | 1140 passed, 2 warnings in 1042.11s (0:17:22) |
+| 2026-12-03 20:01 UTC | Exp9761: Qualify Exp9748 flash_attn=True single_pa | OK | 1152 passed, 2 warnings in 1049.18s (0:17:29) |
+| 2026-12-03 20:41 UTC | Exp9762: Advance Victris FR-11 continuous self-lea | OK | 1176 passed, 2 warnings in 1070.92s (0:17:50) |
+| 2026-12-03 22:06 UTC | Exp9763: Seal 900 completely unexposed, ID-disjoin | FAIL | Agy CLI error: Hard wall-clock cap after 4803s. Last output: enke/carnot/da |
+| 2026-12-03 22:45 UTC | Exp9763: Seal 900 completely unexposed, ID-disjoin | OK | cache hit: 1209 passed, 2 warnings in 1057.27s (0:17:37) |
+| 2026-12-03 22:47 UTC | Exp9764: Collect deterministic dual-pass (conditio | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-03 22:49 UTC | Exp9765: Collect deterministic dual-pass (conditio | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-03 22:51 UTC | Exp9766: Collect deterministic dual-pass (conditio | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp9761-pad512-runtime-determinism.pad512_runtime_ready_score (actual=0 == expected=1) |
+| 2026-12-03 22:53 UTC | Exp9767: Admit all 900 unexposed HaluEval/general | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9764-halueval-logits-a, exp9765-halueval-logits-b, exp9766-halueval-logits-c) |
+| 2026-12-03 22:53 UTC | Exp9768: Fit and seal 8 prospective calibrated bin | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9767-halueval-admission) |
+| 2026-12-03 22:53 UTC | Exp9769: Advance FR-11 continuous self-learning un | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9767-halueval-admission) |
+| 2026-12-03 22:53 UTC | Exp9770: One-shot sealed audit of prospective loca | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9767-halueval-admission, exp9768-prospective-contrastive-energy, exp9769-shifted-stream-self-learning) |
+| 2026-12-03 22:53 UTC | Exp9771: Close complete-service cost cleanly on Ex | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9768-prospective-contrastive-energy, exp9769-shifted-stream-self-learning) |
+| 2026-12-03 23:33 UTC | Exp9772: Reconcile thirteen V825 outcomes under cu | OK | 1230 passed, 2 warnings in 1083.74s (0:18:03) |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | harness_integrity_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on harnes |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_emit_no_llm_by_name_warning age-week 12: OPEN 84 days: S |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_path_tokens age-week 12: OPEN 84 days: SILENT_NON_ |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_evidence_scope age-week 12: OPEN 84 days: SILENT_N |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_methodology_claims_live_inference age-week 12: OPEN 84 d |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_identity_claims_live_inference age-week 12: OPEN 84 days |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_null_delta_descriptor age-week 11: OPEN 77 days |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_novelty_proposal_ablation_overclaim age-week 10: OP |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_proposal_filter_coverage_up age-week 10: OPEN 70  |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_proposal_filter_heldout_rejection_overclaim age-wee |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_perception_overclaim age-week 10: OPEN 70 days: SIL |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_world_model_trust_pass age-week 10: OPEN 70 days: |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_grid_changing_correct_evidence age-week 10: OPEN 70 days |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_s2_schema_signal age-week 10: OPEN 70 days: SILENT_N |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_engine_selection_game_rows age-week 10: OPEN 70 days: SI |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_candidate_outcome_values age-week 10: OPEN 70 days: SILE |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_count_effective_selection_games age-week 10: OPEN 70 day |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_top_level_metric age-week 8: OPEN 56 days:  |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_metric_pair age-week 8: OPEN 56 days: SILEN |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_multilevel_solve_rate age-week 8: OPEN 56 d |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_all_true age-week 8: OPEN 56 days: SILENT_NON |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_generation_coverage_up age-week 8: OPEN 56 days:  |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8871_v759_size_aware_verifier.json age-week 4: OPEN 28 days: CLAIM_OV |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_control_arm_key age-week 2: OPEN 14 days: REAL_BUG on |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_documented_identical_controls age-week 2: OPEN 14 days:  |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_declared_honest_null age-week 2: OPEN 14 days: REAL_B |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_passing_positive_control_key age-week 2: OPEN 14 days: R |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_legitimate_pair age-week 2: OPEN 14 days: REAL_BUG on ad |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_declared_honest_zero_delta age-week 2: OPEN 14 days:  |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_compute_in_own_identity age-week 2: OPEN 14 days: |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9756_v824_lowdim_delayed_learning.json age-week 0: OPEN 1 days: CLAIM |
+| 2026-12-04 00:03 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_top_level_metric age-week 0: OPEN 1 days: R |
+| 2026-12-04 01:00 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-04 01:31 UTC | Plan milestone 2026.12.826 | OK | 12 tasks proposed |
+| 2026-12-04 01:49 UTC | Milestone 2026.12.826 activated | OK | 12 tasks queued |
+| 2026-12-04 04:22 UTC | Exp9773: Qualify 12-task V826 contract with read-o | FAIL | Post-tests failed: |
+| 2026-12-04 04:24 UTC | Conductor re-exec: fresh committed source | OK | dcba236e25d2 -> 659117f7a970; argv preserved |
+| 2026-12-04 04:24 UTC | Exp9773: Qualify 12-task V826 contract with read-o | OK | Deliverable already exists in repo |

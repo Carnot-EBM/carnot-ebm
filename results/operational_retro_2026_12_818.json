@@ -1,0 +1,54 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.818",
+  "generated_at": "2026-12-01T19:56:36Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 23.9,
+  "experiments_completed": 4,
+  "compute_bound_experiments_count": 1,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9673: Qualify 13-task V818 contract with read-only historical_contract_inputs",
+      "duration_minutes": 10.94,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9674: Qualify single-pass unchunked (n_batch=1024, n_ubatch=1024) qwen35 forw",
+      "duration_minutes": 9.01,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9685: Reconcile thirteen V818 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 3.97,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9675: Advance Victris continuous self-learning to v19 with ORCA Online Reason",
+      "duration_minutes": 0.03,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Across 4 completed experiments in 23.9 minutes, the sole compute-bound run was Exp9674 at 9.01 minutes; the longest overall was synthesis-only Exp9673 at 10.94 minutes. The supplied timing data does not explain the runtime causes, and GPU efficiency cannot be assessed without monitoring.",
+  "bottlenecks_identified": [
+    "Exp9673 contract qualification is the largest observed time concentration at 10.94 minutes. Its synthesis-only classification makes GPU inactivity expected; the data does not establish which qualification steps could be shortened.",
+    "Exp9674 single-pass unchunked qwen35 qualification took 9.01 minutes and is the only compute-bound entry. The supplied data does not separate setup, inference, or validation, so its runtime cause is unknown.",
+    "Disk-mtime reconstruction lacks reported phase timings, and the GPU monitor was unavailable. These evidence gaps limit attribution of elapsed time and assessment of compute efficiency."
+  ],
+  "improvements_suggested": [
+    "Emit an explicit per-experiment timing manifest with monotonic elapsed time, task classification, and phase boundaries so future retrospectives can use execution records instead of disk modification times.",
+    "Profile contract qualification in Exp9673 and reconciliation in Exp9685 before changing them; use the phase measurements to identify safely reusable read-only input checks or redundant validation.",
+    "Capture GPU utilization during compute-bound phases and mark missing telemetry as unknown. Keep synthesis-only tasks outside GPU-idle alerts.",
+    "Record concurrent model count and runner identity for compute-bound tasks. Check DualGPURunner only when multiple models run in parallel; no parallel-model workload or runner failure is established by this milestone data.",
+    "Benchmark proposed tooling changes before assigning a time-saving percentage; the current estimate remains a conservative placeholder because no measured savings are available."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add explicit task and phase timing records to make the longest qualification steps measurable.",
+    "Profile the synthesis qualification and reconciliation path, then remove only measured duplicate work while preserving validation.",
+    "Enable compute-phase GPU monitoring and record model concurrency and runner identity so utilization and runner routing can be assessed."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Treat the timing entries as elapsed-time observations rather than proof of inefficient execution. GPU utilization: no data available this milestone; the locked false GPU-idle value is retained as supplied metadata and does not establish efficient use. Acceptance criteria and parallel-model runner evidence are also unavailable, so neither research acceptance nor a DualGPURunner failure can be inferred."
+}

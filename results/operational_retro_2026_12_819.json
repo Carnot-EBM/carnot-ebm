@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.819",
+  "generated_at": "2026-12-02T00:32:19Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 42.7,
+  "experiments_completed": 5,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9686: Qualify 13-task V819 contract with read-only historical_contract_inputs",
+      "duration_minutes": 11.12,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9688: Advance Victris continuous self-learning to v20 with Calibrated Collect",
+      "duration_minutes": 10.69,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9687: Qualify single-pass unchunked (n_batch=1024, n_ubatch=1024) qwen35 same",
+      "duration_minutes": 8.59,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9689: Qualify single-pass unchunked (n_batch=1024) frozen Qwen3.8-27B forward",
+      "duration_minutes": 8.2,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9698: Reconcile thirteen V819 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 4.08,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 5 experiments in 42.7 minutes, including 2 compute-bound experiments. Exp9687 was the slowest compute-bound entry at 8.59 minutes, followed by Exp9689 at 8.2 minutes. The supplied data has no phase timings or GPU samples, so runtime causes and GPU efficiency remain unverified.",
+  "bottlenecks_identified": [
+    "Exp9686 took 11.12 minutes and Exp9688 took 10.69 minutes, making synthesis-only work the longest individual entries. These durations identify profiling priorities; they do not establish avoidable overhead or a GPU problem.",
+    "Exp9687 took 8.59 minutes and Exp9689 took 8.2 minutes among compute-bound entries. The supplied data does not separate loading, inference, verification, or artifact writing, so the reason for their runtimes is unknown.",
+    "Disk-mtime reconstruction supplies elapsed durations without phase attribution. Unavailable GPU monitoring prevents assessment of utilization efficiency on compute-bound tasks."
+  ],
+  "improvements_suggested": [
+    "Write task start/end events and phase timings to a milestone-local timing ledger. Separate model loading, inference, verification, and artifact writing to identify costs before optimizing.",
+    "Capture task-scoped GPU utilization for compute-bound runs and record monitor availability explicitly. Keep synthesis-only tasks outside GPU-idle alerts.",
+    "Profile the contract qualification in Exp9686 and self-learning synthesis in Exp9688. Consider reuse of immutable inputs only after dependency checks establish that reuse preserves validity.",
+    "Record concurrent loaded-model counts and runner identity. Check DualGPURunner use only when the evidence shows parallel model loads; single-model inference does not require it."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add a milestone-local timing ledger with phase spans to replace disk-mtime reconstruction as the primary timing source.",
+    "Attach GPU samples and explicit monitor-availability metadata to compute-bound task receipts.",
+    "Profile Exp9686 and Exp9688 before selecting synthesis optimizations or safe reuse of immutable inputs."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU monitor data is unavailable; the preserved false idle flag does not establish efficient utilization. Parallel-model loading and DualGPURunner use are unreported, so no engagement failure can be determined. The savings estimate credits no savings because no intervention comparison is available."
+}

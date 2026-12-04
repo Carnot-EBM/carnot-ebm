@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.824",
+  "generated_at": "2026-12-03T15:11:06Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 119.0,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 9,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9758: Repair V822 Exp9733 complete-service cost on Exp9748 0-mismatch runtime",
+      "duration_minutes": 20.08,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9752: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexpose",
+      "duration_minutes": 15.13,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9751: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexpose",
+      "duration_minutes": 15.04,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9753: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexpose",
+      "duration_minutes": 14.76,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9748: Qualify bit-exact Qwen3.8-27B L_pad=256 & L_pad=1024 determinism via 3 ",
+      "duration_minutes": 13.59,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 119 minutes, including 9 compute-bound tasks. Exp9758 was the longest listed task; frozen-logit collection and determinism qualification also appear among the slowest tasks. The supplied timings locate work to profile but do not establish root causes or GPU efficiency.",
+  "bottlenecks_identified": [
+    "Exp9758 took 20 minutes in TIMING DATA, the longest listed compute-bound duration, for complete-service cost repair. No phase timings explain its cost.",
+    "Exp9752, Exp9751, and Exp9753 each took about 15 minutes for frozen-logit collection; Exp9748 took 14 minutes for determinism qualification. Similar titles do not establish duplicate computation or explain these durations.",
+    "Timing uses disk-mtime reconstruction after the live git-log path found no commits. Missing task phase records limit attribution of elapsed time to execution stages."
+  ],
+  "improvements_suggested": [
+    "Record monotonic task start/end times and separate queue, model load, inference, validation, and artifact-write durations in runner receipts.",
+    "Restore task-scoped GPU monitoring and record whether telemetry collection succeeded. Preserve unknown utilization when monitoring is unavailable.",
+    "Record concurrent model loads and runner identity. Assess DualGPURunner engagement only for parallel multi-model tasks; single-model inference can correctly use one GPU.",
+    "Check whether the frozen-logit collection tasks can reuse validated outputs keyed by inputs, model, runtime, and determinism settings. Preserve independent runs when required; reuse is a proposal, not demonstrated duplication.",
+    "Compare elapsed time on equivalent workloads before claiming savings; the supplied data does not support a percentage forecast."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add task and phase timestamps to cost-repair, logit-collection, and determinism runners so the next review can identify the costly stage.",
+    "Restore per-task GPU telemetry with an explicit unavailable state, concurrent-model metadata, and runner identity before judging utilization or DualGPURunner use.",
+    "Evaluate validated frozen-logit output reuse for matching workloads, while retaining runs that require independent evidence."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "No GPU monitor was available, so GPU efficiency and DualGPURunner engagement are unknown; concurrent model counts are not supplied. The locked false GPU-idle field remains unchanged and does not establish measured utilization. The savings value is an unquantified placeholder, not a measured or predicted reduction; repair and collection titles alone cannot explain elapsed time."
+}

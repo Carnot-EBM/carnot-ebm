@@ -8000,3 +8000,76 @@ criteria. This operational record makes no scientific-result claim.
 - theme: Execution cost of contract qualification and milestone reconciliation.
 - key result: Compute-bound Exp9647 took 40.56 minutes within the 44.4-minute milestone. Its internal cause is unknown; GPU utilization and parallel-runner evidence have no data available this milestone. Phase timing and execution telemetry are the next tooling priorities.
 - acceptance: unknown/unknown criteria met — no data available this milestone; completed experiments do not establish acceptance.
+
+### Milestone 2026.12.817
+
+- exp_range: exp9660-exp9672 (timing entries only: exp9660, exp9661, exp9662, exp9672)
+- theme: Operational efficiency of parity diagnosis and synthesis work.
+- key result: Exp9661 was longest at 37.02 minutes. GPU monitoring was unavailable; compute efficiency and parallel-runner compliance remain unknown.
+- acceptance: no data available this milestone (criteria met/total were not supplied).
+
+Next: instrument compute phases, GPU utilization, concurrent model counts, and runner choice before estimating speedups.
+See [the operational retrospective](../results/operational_retro_2026_12_817.json) for the bounded timing record and recommended tooling changes.
+
+
+### Milestone 2026.12.818
+
+- exp_range: exp9673-exp9685 (bounded timing entries: exp9673, exp9674, exp9675, exp9685; the range does not imply intermediate experiments completed)
+- theme: Operational efficiency of contract qualification, single-pass qwen35 qualification, Victris continuation, and reconciliation.
+- key result: The supplied timing set records 4 completed experiments in 23.9 minutes. Exp9674 is the sole compute-bound task at 9.01 minutes; synthesis-only Exp9673 is longest overall at 10.94 minutes. Runtime causes and GPU efficiency remain unassessed.
+- acceptance: M/N criteria met — no data available this milestone; the supplied timing and GPU blocks contain no acceptance outcomes.
+
+
+### Milestone 2026.12.819
+
+- exp_range: exp9686-exp9698
+- theme: Operational efficiency of contract qualification, self-learning synthesis, and single-pass model qualification.
+- key result: The timing record lists 5 completed experiments in 42.7 minutes. Runtime causes, GPU efficiency, and parallel-model runner compliance remain unverified.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria or outcomes.
+
+
+### Milestone 2026.12.820
+
+- exp_range: exp9699-exp9710 (bounds of the supplied timing entries; completion of intermediate experiments is not established)
+- theme: Execution cost of contract qualification, CUDA runtime qualification, self-learning synthesis, and reconciliation.
+- key result: The locked record contains 4 completed experiments in 30.1 minutes. Exp9700 was the sole compute-bound entry at 9.18 minutes; runtime causes and GPU efficiency remain unknown.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance outcomes.
+
+
+### Milestone 2026.12.821
+
+- exp_range: exp9711-exp9722 (only the 4 entries in the supplied timing data)
+- theme: Measure execution cost for contract qualification, runtime checks, continuous learning, and outcome reconciliation.
+- key result: Compute-bound qualification and runtime checks took longest; missing phase timings and GPU telemetry prevent a cause or efficiency finding.
+- acceptance: no data available this milestone; M/N criteria met cannot be established from timing data.
+
+
+### Milestone 2026.12.822
+
+- exp_range: exp9723-exp9733 (bounds of the supplied timing entries; the full completed-experiment range is unavailable)
+- theme: Execution efficiency of deterministic single-pass measurements, CUDA alignment ablation, frozen-logit collection, and contract qualification.
+- key result: The locked record contains 12 completed experiments in 112.9 minutes, including 5 compute-bound tasks. Exp9733 and Exp9724 took longest among listed compute-bound tasks; duration causes and GPU efficiency remain unknown.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance outcomes.
+
+
+### Milestone 2026.12.823
+
+- exp_range: exp9735-exp9746 (only the supplied timing entries are included)
+- theme: Operational efficiency of runtime diagnosis, contract qualification, and milestone reporting.
+- key result: Exp9736 was the longest compute-bound entry; missing phase and GPU telemetry prevents a causal diagnosis or utilization verdict.
+- acceptance: unknown/unknown criteria met — no data available this milestone. Completed timing entries do not establish acceptance.
+
+
+### Milestone 2026.12.824
+
+- exp_range: exp9748-exp9758 (bounds of the listed timing entries; the full milestone range is unavailable)
+- theme: Operational efficiency of complete-service cost repair, frozen-logit collection, and determinism qualification.
+- key result: Completed 13 experiments in 119 minutes, including 9 compute-bound tasks; Exp9758 was slowest at 20 minutes. Missing phase timings and GPU monitoring prevent causal or utilization conclusions; parallel-model runner use is unknown.
+- acceptance: unknown/unknown criteria met (the supplied data has no acceptance counts).
+
+### Milestone 2026.12.825
+
+- exp_range: exp9760-exp9772
+- theme: Review execution efficiency across compute-bound qualification, sealing, continuous learning, and reconciliation.
+- key result: 5 completed compute-bound experiments occupied 62 minutes. Runtime causes, GPU efficiency, and parallel-model runner compliance remain unmeasured.
+- acceptance: no data available this milestone; M/N criteria met cannot be determined from the supplied blocks.

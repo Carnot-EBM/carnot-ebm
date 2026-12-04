@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.825",
+  "generated_at": "2026-12-03T23:37:37Z",
+  "retro_type": "operational_full",
+  "summary": "The milestone completed 5 compute-bound experiments in 62 minutes. Exp9761 was the longest, followed by Exp9763 and Exp9760; the supplied totals do not explain their durations. GPU efficiency and parallel-model runner compliance cannot be determined from the supplied evidence.",
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9761: Qualify Exp9748 flash_attn=True single_pass Qwen3.8-27B runtime at L_pa",
+      "duration_minutes": 21.91,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9763: Seal 900 completely unexposed, ID-disjoint and 12-word-prose-disjoint h",
+      "duration_minutes": 15.1,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9760: Qualify 13-task V825 contract with read-only historical_contract_inputs",
+      "duration_minutes": 13.96,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9772: Reconcile thirteen V825 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 10.29,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9762: Advance Victris FR-11 continuous self-learning to v26 with Drift-Aware ",
+      "duration_minutes": 0.75,
+      "compute_bound": true
+    }
+  ],
+  "bottlenecks_identified": [
+    "Recorded time concentration: Exp9761 was the longest compute-bound experiment, followed by Exp9763 and Exp9760. The task titles do not establish delay causes.",
+    "Timing attribution gap: reconstructed experiment totals do not separate setup, model loading, inference, verification, artifact writing, or waiting.",
+    "GPU observability gap: GPU monitor not available; no data available this milestone on utilization efficiency.",
+    "Runner observability gap: no data available this milestone on concurrent model loading or DualGPURunner engagement. No runner failure can be established."
+  ],
+  "improvements_suggested": [
+    "Emit monotonic start/end timestamps and phase timings for setup, model loading, inference, verification, and artifact writing. Profile Exp9761 first.",
+    "Attach timestamped GPU samples to each compute-bound task and record monitor availability. Treat missing samples as unknown utilization.",
+    "Record concurrent loaded-model count and runner selection. Require DualGPURunner only for parallel multi-model work; single-model inference can correctly use a single GPU.",
+    "Add an evidence check at milestone close that distinguishes unavailable GPU observations from measured idle behavior. Report acceptance only when criteria and outcomes are supplied."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add phase timings and explicit run timestamps to locate the cause of Exp9761 duration before tuning execution.",
+    "Add GPU monitoring with task-correlated samples and an explicit unavailable state.",
+    "Record concurrent model counts and runner dispatch so DualGPURunner compliance can be checked only when parallel multi-model execution occurs."
+  ],
+  "compute_bound_experiments_count": 5,
+  "gpu_idle_on_compute_bound_tasks": false,
+  "meta_reflection": "The locked false GPU-idle flag remains unchanged; it does not establish GPU efficiency without monitor data. Parallel-model execution and acceptance criteria have no data available this milestone. No time savings are credited because the supplied blocks contain no comparative measurement.",
+  "total_wall_time_minutes": 62.0,
+  "experiments_completed": 5,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "estimated_time_savings_pct": 0
+}

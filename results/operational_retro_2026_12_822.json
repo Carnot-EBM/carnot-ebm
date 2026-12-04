@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.822",
+  "generated_at": "2026-12-02T20:21:08Z",
+  "retro_type": "operational_full",
+  "summary": "Milestone 2026.12.822 completed 12 experiments in 112.9 minutes, including 5 compute-bound tasks. Exp9733 (28.21 minutes) and Exp9724 (21.13 minutes) were the longest listed compute-bound tasks. Duration causes, GPU efficiency, and parallel-model runner use remain unknown because phase timings, GPU monitoring, and runner receipts are unavailable.",
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9733: Measure complete deterministic L_pad=256 single-pass raw-text and durab",
+      "duration_minutes": 28.21,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9724: Run 4-config L_pad=256 CUDA CPU-alignment ablation, qualify bit-exact 2",
+      "duration_minutes": 21.13,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9723: Qualify 12-task V822 contract with read-only historical_contract_inputs",
+      "duration_minutes": 11.3,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9728: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using ",
+      "duration_minutes": 8.54,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9726: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Ex",
+      "duration_minutes": 8.53,
+      "compute_bound": true
+    }
+  ],
+  "bottlenecks_identified": [
+    "Exp9733 took 28.21 minutes, the longest listed compute-bound duration. Its title describes complete deterministic single-pass measurement. No phase breakdown establishes the cause.",
+    "Exp9724 took 21.13 minutes, the next-longest listed compute-bound duration. Its title describes a CUDA CPU-alignment ablation. Setup, loading, execution, and validation costs cannot be separated.",
+    "Disk-mtime reconstruction provides elapsed durations without phase or overlap evidence. These entries identify profiling priorities but cannot establish the milestone critical path.",
+    "GPU monitoring was unavailable: no data available this milestone for compute-bound utilization. The locked gpu_idle_on_compute_bound_tasks=false field provides no evidence of efficient GPU use.",
+    "Parallel model counts and runner receipts are absent: no data available this milestone to determine whether any eligible task failed to engage DualGPURunner."
+  ],
+  "improvements_suggested": [
+    "Add monotonic start/end receipts and phase timings for setup, model loading, execution, and artifact validation. Profile complete measurement and CUDA ablation first.",
+    "Capture per-task GPU samples, telemetry availability, concurrent model count, and runner identity. Store missing telemetry as unknown; check DualGPURunner only for multiple models running in parallel.",
+    "If phase measurements show repeated model-loading or setup costs, reuse a compatible loaded runtime across ablation or frozen-shard work. Keep configuration checks and per-experiment validation."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument Exp9733-style complete measurements and Exp9724-style CUDA ablations with phase receipts before selecting a speed optimization.",
+    "Enable task-scoped GPU monitoring and record concurrent model counts and runner identity. Single-model GGUF work can correctly use one GPU.",
+    "Use measured setup costs to decide whether compatible ablation or shard tasks should share a loaded runtime. Compare elapsed time before claiming savings."
+  ],
+  "compute_bound_experiments_count": 5,
+  "gpu_idle_on_compute_bound_tasks": false,
+  "meta_reflection": "This retrospective uses the locked timing entries and the supplied GPU state; experiment titles describe scope without proving runtime causes. The locked idle field is preserved, while GPU efficiency and DualGPURunner compliance remain unassessed. The savings field uses a conservative zero placeholder because no measured optimization comparison is available.",
+  "total_wall_time_minutes": 112.9,
+  "experiments_completed": 12,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "estimated_time_savings_pct": 0
+}

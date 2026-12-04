@@ -96785,3 +96785,661 @@ milestones:
       <10 MB sidecar compactness, and freeze exact continuation boundaries'
     deliverable: results/experiment_9659_v816_capstone.json
     result: OK
+- id: 2026.12.817
+  title: Read-Only V817 Contract Isolation, Qwen3.8-27B Hybrid Gated-DeltaNet Chunk-Parity Diagnosis & Runtime Qualification,
+    Victris v18 Retrospective-COP Conformal Guard, and Frozen 900-Answer Human Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-01'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9660-contract
+    title: 'Exp9660: Qualify 13-task V817 contract with read-only historical_contract_inputs.py (V780-V816 data-driven isolation),
+      retain passed V815 Phase 1 authorities, under current_milestone_only_v1'
+    deliverable: results/experiment_9660_v817_contract.json
+    result: OK
+  - id: exp9661-qwen35-chunk-parity-diagnosis
+    title: 'Exp9661: Diagnose qwen35 hybrid Gated DeltaNet serial-vs-chunk128 logit divergence from Exp9637 via controlled
+      GPU0 ablation and CPU reference anchor'
+    deliverable: results/experiment_9661_v817_qwen35_chunk_parity_diagnosis.json
+    result: FLAGGED
+  - id: exp9662-victris-retrospective-cop-conformal
+    title: 'Exp9662: Advance Victris continuous self-learning to v18 with Retrospective Adjustment Online Conformal Inference
+      (2511.04275), Distribution-Informed COP (2512.07770), No-Regret/Swap-Regret Conformal Duality (2502.10947), and 18-Gen
+      Conformal Elo'
+    deliverable: results/experiment_9662_v817_victris_retrospective_cop_conformal.json
+    result: OK
+  - id: exp9663-logit-runtime
+    title: 'Exp9663: Qualify frozen Qwen3.8-27B forwards with Exp9661 verified qwen35 runtime config and all three shard resource
+      budgets under current_milestone_only_v1'
+    deliverable: results/experiment_9663_v817_logit_runtime.json
+    result: GATE_BLOCKED
+  - id: exp9664-logits-a
+    title: 'Exp9664: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9663 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9664_v817_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9665-logits-b
+    title: 'Exp9665: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9663 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9665_v817_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9666-logits-c
+    title: 'Exp9666: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9663 qualified qwen35 runtime
+      config'
+    deliverable: results/experiment_9666_v817_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9667-logit-admission
+    title: 'Exp9667: Admit the exact 900-answer full cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9667_v817_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9668-static-energy
+    title: 'Exp9668: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9668_v817_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9669-delayed-learning
+    title: 'Exp9669: Measure continuous small-energy learning with E2E-020 recovery, Retrospective Conformal (2511.04275),
+      Distribution-Informed COP (2512.07770), Swap-Regret Duality (2502.10947), PACE (ICML 2026), Recursive-Selection (2610.12937),
+      PITMonitor, and carried shadows'
+    deliverable: results/experiment_9669_v817_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9670-decision-audit
+    title: 'Exp9670: Audit primary gains, Retrospective/COP/Swap-Regret (2511.04275/2512.07770/2502.10947), PACE/Recursive-Selection/Semantic-Energy
+      slices, and 2611.32931/SVR-R1 (2607.10966)/JANUS post-panel leads'
+    deliverable: results/experiment_9670_v817_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9671-complete-cost
+    title: "Exp9671: Measure complete raw-text and durable adaptation service costs with Exp9663 qualified qwen35 runtime\
+      \ and operation-matched hardware limits (2511.04275/2512.07770/2611.32931 overhead, 2611.25352 Neuromorphic Ising, 2608.11804\
+      \ Optical Ising-KAN, 2610.02084 KAN, KANEL\xC9, BiKA, kan-rust/jaxKAN)"
+    deliverable: results/experiment_9671_v817_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9672-capstone
+    title: 'Exp9672: Reconcile thirteen V817 outcomes under current_milestone_only_v1, preserve V789-V816 lineage without
+      modifying historical_contract_inputs.py, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries'
+    deliverable: results/experiment_9672_v817_capstone.json
+    result: OK
+- id: 2026.12.818
+  title: Single-Pass Unchunked Qwen3.8-27B Parity Qualification, Read-Only V818 Contract Isolation, Victris v19 ORCA Delayed-Stability
+    Conformal Guard, and Frozen 900-Answer Human Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-01'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9673-contract
+    title: 'Exp9673: Qualify 13-task V818 contract with read-only historical_contract_inputs.py (V780-V817 data-driven isolation),
+      retain passed V815/V817 receipts, under current_milestone_only_v1'
+    deliverable: results/experiment_9673_v818_contract.json
+    result: OK
+  - id: exp9674-qwen35-single-pass-parity
+    title: 'Exp9674: Qualify single-pass unchunked (n_batch=1024, n_ubatch=1024) qwen35 forward parity, exact causal prefix
+      invariance, and cuBLAS/MMQ vs single-pass CPU reference on GPU0'
+    deliverable: results/experiment_9674_v818_qwen35_single_pass_parity.json
+    result: OK
+  - id: exp9675-victris-orca-delayed-stability
+    title: 'Exp9675: Advance Victris continuous self-learning to v19 with ORCA Online Reasoning Calibration (2604.01170),
+      Delayed Verification Instability Guard (2606.27409), Conformal Error Attribution Rollback, and 19-Gen Conformal Elo'
+    deliverable: results/experiment_9675_v818_victris_orca_delayed_stability.json
+    result: OK
+  - id: exp9676-logit-runtime
+    title: 'Exp9676: Qualify single-pass unchunked (n_batch=1024) frozen Qwen3.8-27B forwards with Exp9674 verified config
+      and all three shard resource budgets under current_milestone_only_v1'
+    deliverable: results/experiment_9676_v818_logit_runtime.json
+    result: GATE_BLOCKED
+  - id: exp9677-logits-a
+    title: 'Exp9677: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9676 qualified single-pass n_batch=1024
+      qwen35 runtime config'
+    deliverable: results/experiment_9677_v818_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9678-logits-b
+    title: 'Exp9678: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9676 qualified single-pass
+      n_batch=1024 qwen35 runtime config'
+    deliverable: results/experiment_9678_v818_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9679-logits-c
+    title: 'Exp9679: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9676 qualified single-pass
+      n_batch=1024 qwen35 runtime config'
+    deliverable: results/experiment_9679_v818_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9680-logit-admission
+    title: 'Exp9680: Admit the exact 900-answer full cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9680_v818_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9681-static-energy
+    title: 'Exp9681: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9681_v818_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9682-delayed-learning
+    title: 'Exp9682: Measure continuous small-energy learning with E2E-020 recovery, ORCA (2604.01170), Delayed Verification
+      Instability (2606.27409), Conformal Error Attribution, and Retrospective/COP/PACE/PITMonitor shadows'
+    deliverable: results/experiment_9682_v818_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9683-decision-audit
+    title: 'Exp9683: Audit primary gains, ORCA (2604.01170)/Delayed-Instability (2606.27409)/Thermodynamic-Signatures (2606.19404)
+      & Retrospective/COP/PACE slices, and OSCAR/Specification-Guided/CRANE post-panel leads'
+    deliverable: results/experiment_9683_v818_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9684-complete-cost
+    title: "Exp9684: Measure complete single-pass raw-text and durable adaptation service costs with Exp9676 qualified qwen35\
+      \ runtime and operation-matched hardware limits (ORCA/2606.27409 overhead, KANEL\xC9 FPGA'26, 2512.18921, 2604.03345,\
+      \ 2509.05937, 2602.15985, 2604.13985)"
+    deliverable: results/experiment_9684_v818_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9685-capstone
+    title: 'Exp9685: Reconcile thirteen V818 outcomes under current_milestone_only_v1, preserve V789-V817 lineage without
+      modifying historical_contract_inputs.py, enforce <10 MB sidecar compactness, and freeze exact continuation boundaries'
+    deliverable: results/experiment_9685_v818_capstone.json
+    result: OK
+- id: 2026.12.819
+  title: Same-Length Causal Prefix & Cross-Bucket Qwen3.8-27B Parity Qualification (FP32 cuBLAS), Read-Only V819 Contract
+    Isolation, Victris v20 Calibrated Collective Oversight & ProbeGuard, and Frozen 900-Answer Human Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-02'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9686-contract
+    title: 'Exp9686: Qualify 13-task V819 contract with read-only historical_contract_inputs.py (V780-V818 data-driven isolation),
+      retain passed V815/V817/V818 receipts, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9686_v819_contract.json
+    result: OK
+  - id: exp9687-qwen35-single-pass-parity
+    title: 'Exp9687: Qualify single-pass unchunked (n_batch=1024, n_ubatch=1024) qwen35 same-length causal prefix invariance,
+      cross-bucket metric invariance, and FP32 cuBLAS runtime ablation vs single-pass CPU reference on GPU0'
+    deliverable: results/experiment_9687_v819_qwen35_single_pass_parity.json
+    result: OK
+  - id: exp9688-victris-cco-probeguard-conformal
+    title: 'Exp9688: Advance Victris continuous self-learning to v20 with Calibrated Collective Oversight CCO (2605.28807),
+      Inference-Time Conformal Reasoning ITCR (2606.08831), ProbeGuard Certified Consensus Abstention (2610.07570), and 20-Gen
+      Conformal Elo'
+    deliverable: results/experiment_9688_v819_victris_cco_probeguard_conformal.json
+    result: OK
+  - id: exp9689-logit-runtime
+    title: 'Exp9689: Qualify single-pass unchunked (n_batch=1024) frozen Qwen3.8-27B forwards with Exp9687 verified config
+      and all three shard resource budgets under current_milestone_only_v1'
+    deliverable: results/experiment_9689_v819_logit_runtime.json
+    result: OK
+  - id: exp9690-logits-a
+    title: 'Exp9690: Collect complete single-pass unchunked frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9689 qualified
+      qwen35 runtime config'
+    deliverable: results/experiment_9690_v819_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9691-logits-b
+    title: 'Exp9691: Collect complete single-pass unchunked frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9689
+      qualified qwen35 runtime config'
+    deliverable: results/experiment_9691_v819_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9692-logits-c
+    title: 'Exp9692: Collect complete single-pass unchunked frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9689
+      qualified qwen35 runtime config'
+    deliverable: results/experiment_9692_v819_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9693-logit-admission
+    title: 'Exp9693: Admit the exact 900-answer full cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9693_v819_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9694-static-energy
+    title: 'Exp9694: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9694_v819_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9695-delayed-learning
+    title: 'Exp9695: Measure continuous small-energy learning with E2E-020 recovery, CCO (2605.28807), ITCR (2606.08831),
+      ProbeGuard (2610.07570), ORCA (2604.01170), Delayed Verification Instability (2606.27409), Retrospective/COP/PACE/PITMonitor,
+      and carried shadows'
+    deliverable: results/experiment_9695_v819_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9696-decision-audit
+    title: 'Exp9696: Audit primary gains, CCO/ITCR/ProbeGuard (2605.28807/2606.08831/2610.07570), ORCA/2606.27409/2606.19404
+      slices, and VERSE (2610.02616)/EDIT/REVERSE (2504.13169)/OSCAR/CRANE post-panel leads'
+    deliverable: results/experiment_9696_v819_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9697-complete-cost
+    title: "Exp9697: Measure complete single-pass raw-text and durable adaptation service costs with Exp9689 qualified qwen35\
+      \ runtime and operation-matched hardware limits (CCO/ITCR/ProbeGuard/ORCA overhead, 2611.23883 Distributed Digital Ising,\
+      \ KANEL\xC9 2512.12850, FuncCode, 2512.18921, 2604.03345, 2602.15985, jd11111/ising, sc-neurocore, srigas/jaxKAN, wwillchen/ebr)"
+    deliverable: results/experiment_9697_v819_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9698-capstone
+    title: 'Exp9698: Reconcile thirteen V819 outcomes under current_milestone_only_v1, preserve V789-V818 lineage without
+      modifying historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze
+      exact continuation boundaries'
+    deliverable: results/experiment_9698_v819_capstone.json
+    result: OK
+- id: 2026.12.820
+  title: Fixed-Length Right-Padded (L_pad=256) Single-Pass Qwen3.8-27B Runtime Qualification, Read-Only V820 Contract Isolation
+    (Retaining Passed Exp9687 Parity), Victris v21 Continual Calibration & Ledger Guard, and Frozen 900-Answer Human Energy
+    Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-02'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9699-contract
+    title: 'Exp9699: Qualify 12-task V820 contract with read-only historical_contract_inputs.py (V780-V819 data-driven isolation),
+      retain passed V815/V817/V818/V819 receipts including Exp9687 parity pass, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9699_v820_contract.json
+    result: OK
+  - id: exp9700-logit-runtime
+    title: 'Exp9700: Qualify fixed-length right-padded (L_pad=256, cap=1024) single-pass cuda_cublas_fp32 Qwen3.8-27B runtime
+      with bit-exact pad-token & prefix invariance, CPU alignment, 1024-token VRAM envelope, and 900-answer shard budgets
+      on GPU0'
+    deliverable: results/experiment_9700_v820_logit_runtime.json
+    result: OK
+  - id: exp9701-victris-continual-ledger-verify
+    title: 'Exp9701: Advance Victris continuous self-learning to v21 with Continual Calibration Coverage-Collapse Monitor
+      (2604.23987), Ledger Noisy-Constraint Online Guard (2609.06921), Verify-to-Amplify Soundness-Completeness Guard (2603.03538),
+      and 21-Gen Conformal Elo'
+    deliverable: results/experiment_9701_v820_victris_continual_ledger_verify.json
+    result: OK
+  - id: exp9702-logits-a
+    title: 'Exp9702: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9700 qualified padded L_pad=256
+      single-pass runtime config'
+    deliverable: results/experiment_9702_v820_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9703-logits-b
+    title: 'Exp9703: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9700 qualified padded L_pad=256
+      single-pass runtime config'
+    deliverable: results/experiment_9703_v820_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9704-logits-c
+    title: 'Exp9704: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9700 qualified padded L_pad=256
+      single-pass runtime config'
+    deliverable: results/experiment_9704_v820_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9705-logit-admission
+    title: 'Exp9705: Admit the exact 900-answer full padded cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9705_v820_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9706-static-energy
+    title: 'Exp9706: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9706_v820_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9707-delayed-learning
+    title: 'Exp9707: Measure continuous small-energy learning with E2E-020 recovery and Continual Calibration (2604.23987),
+      Ledger (2609.06921), Verify-to-Amplify (2603.03538), CCO, ITCR, ProbeGuard, ORCA, and carried shadows'
+    deliverable: results/experiment_9707_v820_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9708-decision-audit
+    title: 'Exp9708: Audit primary gains, Continual Calibration (2604.23987)/Ledger (2609.06921)/Verify-to-Amplify (2603.03538)/CCO/ITCR/ProbeGuard/ORCA
+      slices, and DiffuTruth/ERM/sAwMIL/VERSE/EDIT/REVERSE post-panel leads'
+    deliverable: results/experiment_9708_v820_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9709-complete-cost
+    title: "Exp9709: Measure complete padded L_pad=256 single-pass raw-text and durable adaptation service costs with Exp9700\
+      \ qualified runtime and operation-matched hardware limits (2604.23987/2609.06921/2603.03538 overhead, 2610.15174/2506.17477/2610.01622/2611.23883\
+      \ Ising, KANEL\xC9, jem-jax/jax-rs/ising-rust/isax/jaxKAN external leads)"
+    deliverable: results/experiment_9709_v820_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9710-capstone
+    title: 'Exp9710: Reconcile twelve V820 outcomes under current_milestone_only_v1, preserve V789-V819 lineage without modifying
+      historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact
+      continuation boundaries'
+    deliverable: results/experiment_9710_v820_capstone.json
+    result: OK
+- id: 2026.12.821
+  title: Deterministic No-Graphs/No-Fusion Padded (L_pad=256) Qwen3.8-27B Runtime Qualification & Isolated CPU Reference,
+    Read-Only V821 Contract Isolation, Victris v22 UP-OCP & Monotone Harmonic Conformal Guard, and Frozen 900-Answer Human
+    Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-02'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9711-contract
+    title: 'Exp9711: Qualify 12-task V821 contract with read-only historical_contract_inputs.py (V780-V820 data-driven isolation),
+      retain passed V815/V819/V820 receipts including Exp9687 parity pass, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9711_v821_contract.json
+    result: OK
+  - id: exp9712-logit-runtime
+    title: 'Exp9712: Eliminate Exp9700''s 3.6 percent L_pad=256 GPU0 glitch via 5-rung 20-repeat boundary-127 determinism
+      canary (GGML_CUDA_DISABLE_GRAPHS/FUSION/n_batch=256/NO_PINNED/GPU1), qualify bit-exact L_pad=256 forwards + isolated
+      CUDA_VISIBLE_DEVICES='''' CPU reference, and verify 1024-token VRAM cap & 3 shard budgets'
+    deliverable: results/experiment_9712_v821_logit_runtime.json
+    result: OK
+  - id: exp9713-victris-universal-monotone-harmonic
+    title: 'Exp9713: Advance Victris continuous self-learning to v22 with Universal Portfolio Online Conformal Prediction
+      (UP-OCP, 2602.03168), Monotone Nested Multi-Level Online Conformal (2605.12668), Harmonic-Weight Online Calibration
+      (2610.07740), and 22-Gen Conformal Elo'
+    deliverable: results/experiment_9713_v821_victris_universal_monotone_harmonic.json
+    result: OK
+  - id: exp9714-logits-a
+    title: 'Exp9714: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9712 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9714_v821_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9715-logits-b
+    title: 'Exp9715: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9712 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9715_v821_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9716-logits-c
+    title: 'Exp9716: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9712 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9716_v821_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9717-logit-admission
+    title: 'Exp9717: Admit the exact 900-answer full deterministic padded cohort and retain separate static/online fit views'
+    deliverable: results/experiment_9717_v821_logit_admission.json
+    result: GATE_BLOCKED
+  - id: exp9718-static-energy
+    title: 'Exp9718: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9718_v821_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9719-delayed-learning
+    title: 'Exp9719: Measure continuous small-energy learning with E2E-020 recovery and UP-OCP (2602.03168), Monotone Nested
+      Conformal (2605.12668), Harmonic Calibration (2610.07740), Continual Calibration, Ledger, Verify-to-Amplify, and carried
+      shadows'
+    deliverable: results/experiment_9719_v821_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9720-decision-audit
+    title: 'Exp9720: Audit primary gains, UP-OCP/Monotone/Harmonic/Moment-Calibrated (2610.15268)/Censoring-Weighted (2610.08602)/Threshold-Compliance
+      (2611.14661) slices, and VeriHarness (2610.00972)/VeriFine/Verification-Horizon/Structural-DAG/Spilled-Energy post-panel
+      leads'
+    deliverable: results/experiment_9720_v821_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9721-complete-cost
+    title: 'Exp9721: Measure complete deterministic L_pad=256 single-pass raw-text and durable adaptation service costs with
+      Exp9712 qualified runtime and operation-matched hardware limits (UP-OCP/2605.12668/2610.07740 overhead, CN101 2608.00754,
+      p-dit 2605.24408, Tractable-KAN 2610.29909, SW-KAN/FHKAN, jaxKAN/ebm/verify-rust-std external leads)'
+    deliverable: results/experiment_9721_v821_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9722-capstone
+    title: 'Exp9722: Reconcile twelve V821 outcomes under current_milestone_only_v1, preserve V789-V820 lineage without modifying
+      historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact
+      continuation boundaries'
+    deliverable: results/experiment_9722_v821_capstone.json
+    result: OK
+- id: 2026.12.822
+  title: All-6-Pilot-Unit Isolated-CPU Aligned Deterministic Padded (L_pad=256) Qwen3.8-27B Runtime Qualification, Read-Only
+    V822 Contract Isolation, Victris v23 COMA/ATTS/GMOCP Conformal Guard, and Frozen 900-Answer Human Energy Decisions
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-02'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9723-contract
+    title: 'Exp9723: Qualify 12-task V822 contract with read-only historical_contract_inputs.py (V780-V821 data-driven isolation),
+      retain passed V815/V819/V821 receipts including Exp9687 parity pass, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9723_v822_contract.json
+    result: OK
+  - id: exp9724-logit-runtime
+    title: 'Exp9724: Run 4-config L_pad=256 CUDA CPU-alignment ablation, qualify bit-exact 20-repeat canary & 83-forward L_pad=256
+      Qwen3.8-27B runtime against ALL 6 pilot units on isolated CUDA_VISIBLE_DEVICES='''' CPU (N=449 tokens), and verify L=1024
+      VRAM cap & 3 shard budgets'
+    deliverable: results/experiment_9724_v822_logit_runtime.json
+    result: OK
+  - id: exp9725-victris-coma-atts-gmocp
+    title: 'Exp9725: Advance Victris continuous self-learning to v23 with Conformal Online Model Aggregation (COMA, 2403.15527),
+      ATTS 3-Stage Conformal Pruning (2509.15148, ICLR 2026), GMOCP Graph-Structured Feedback (2506.20898), and 23-Gen Conformal
+      Elo'
+    deliverable: results/experiment_9725_v822_victris_coma_atts_gmocp.json
+    result: OK
+  - id: exp9726-logits-a
+    title: 'Exp9726: Collect complete frozen Qwen3.8-27B logit shard A (qids 0:100) using Exp9724 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9726_v822_logits_a.json
+    result: OK
+  - id: exp9727-logits-b
+    title: 'Exp9727: Collect complete frozen Qwen3.8-27B logit shard B (qids 100:200) using Exp9724 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9727_v822_logits_b.json
+    result: OK
+  - id: exp9728-logits-c
+    title: 'Exp9728: Collect complete frozen Qwen3.8-27B logit shard C (qids 200:300) using Exp9724 qualified deterministic
+      L_pad=256 single-pass runtime config'
+    deliverable: results/experiment_9728_v822_logits_c.json
+    result: OK
+  - id: exp9729-logit-admission
+    title: 'Exp9729: Admit the exact 900-answer full deterministic padded L_pad=256 cohort and retain separate static/online
+      fit views'
+    deliverable: results/experiment_9729_v822_logit_admission.json
+    result: OK
+  - id: exp9730-static-energy
+    title: 'Exp9730: Train the five fixed calibrated binary-energy human decision arms'
+    deliverable: results/experiment_9730_v822_static_energy.json
+    result: OK
+  - id: exp9731-delayed-learning
+    title: 'Exp9731: Measure continuous small-energy learning with E2E-020 recovery, COMA (2403.15527), ATTS (2509.15148),
+      GMOCP (2506.20898), UP-OCP/Monotone/Harmonic (2602.03168/2605.12668/2610.07740), and carried shadows'
+    deliverable: results/experiment_9731_v822_delayed_learning.json
+    result: OK
+  - id: exp9732-decision-audit
+    title: 'Exp9732: Audit primary gains, COMA/ATTS/GMOCP (2403.15527/2509.15148/2506.20898) & V821 slices, and Distributional-EBM
+      (2605.18871)/EBM-JEPA-Drive/AbeT/HAC/Conformal-RAG/VeriHarness/Spilled-Energy post-panel leads'
+    deliverable: results/experiment_9732_v822_decision_audit.json
+    result: OK
+  - id: exp9733-complete-cost
+    title: "Exp9733: Measure complete deterministic L_pad=256 single-pass raw-text and durable adaptation service costs with\
+      \ Exp9724 qualified runtime and operation-matched hardware limits (COMA/ATTS/GMOCP overhead, 2606.13670 Thermodynamic\
+      \ AI, 2610.18341 Versal PUBO Ising, 2610.13368 Anechoic FPGA Ising, CN101/KANEL\xC9/katgpt-rs/RLX/jaxKAN external leads)"
+    deliverable: results/experiment_9733_v822_complete_cost.json
+    result: FLAGGED
+  - id: exp9734-capstone
+    title: 'Exp9734: Reconcile twelve V822 outcomes under current_milestone_only_v1, preserve V789-V821 lineage without modifying
+      historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact
+      continuation boundaries'
+    deliverable: results/experiment_9734_v822_capstone.json
+    result: OK
+- id: 2026.12.823
+  title: GPU0/GPU1 200-Repeat Determinism Isolation & Exp9733 Cost Repair, Unexposed RAGTruth QA Prospective raw_energy Oracle-Distinct
+    Verification, Low-Dim Continuous Energy Learning, and Victris v24 Semi-Bandit/Corrupted/CSA Conformal Guard
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-03'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9735-contract
+    title: 'Exp9735: Qualify 12-task V823 contract with read-only historical_contract_inputs.py (V780-V822 data-driven isolation),
+      retain passed V822 receipts and Exp9733 forensic receipt, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9735_v823_contract.json
+    result: OK
+  - id: exp9736-runtime-determinism
+    title: 'Exp9736: Isolate Exp9733''s 1.62 percent single-process GPU0 glitch via 5-rung 200-repeat L_pad=256 stress canary
+      (GPU0 vs GPU1, CUDA_LAUNCH_BLOCKING, GGML_CUDA_NO_PINNED) and qualify bit-exact L_pad=256 and L_pad=1024 runtimes with
+      isolated CPU alignment'
+    deliverable: results/experiment_9736_v823_runtime_determinism.json
+    result: OK
+  - id: exp9737-victris-semibandit-corrupted-csa
+    title: 'Exp9737: Advance Victris continuous self-learning to v24 with Adversarial Semi-Bandit Online Conformal (2604.17984),
+      Corrupted-Feedback Online Conformal (2605.20515), Conformal Selective Acting (CSA, 2605.20270), and 24-Gen Conformal
+      Elo'
+    deliverable: results/experiment_9737_v823_victris_semibandit_corrupted_csa.json
+    result: OK
+  - id: exp9738-ragtruth-cohort-authority
+    title: 'Exp9738: Seal 300 completely unexposed, shingle-disjoint human-labeled RAGTruth QA source_ids (900 responses across
+      3 open-weight siblings, <=1024 Qwen3.8-27B tokens) with pre-registered raw_energy primary hypothesis and blind TRAIN/CAL/TEST
+      + online stream partitions'
+    deliverable: results/experiment_9738_v823_ragtruth_cohort_authority.json
+    result: OK
+  - id: exp9739-ragtruth-logits-a
+    title: 'Exp9739: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexposed RAGTruth QA Shard A (qids 0:150,
+      450 answers) using Exp9736 0/200-verified runtime config'
+    deliverable: results/experiment_9739_v823_ragtruth_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9740-ragtruth-logits-b
+    title: 'Exp9740: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexposed RAGTruth QA Shard B (qids 150:300,
+      450 answers) using Exp9736 0/200-verified runtime config'
+    deliverable: results/experiment_9740_v823_ragtruth_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9741-ragtruth-admission
+    title: 'Exp9741: Admit the exact 900-answer / 300-qid unexposed RAGTruth QA cohort, verify uniform Exp9736 deterministic
+      L_pad=1024 provenance and raw-vector cold recompute, and emit separate static and online views'
+    deliverable: results/experiment_9741_v823_ragtruth_admission.json
+    result: GATE_BLOCKED
+  - id: exp9742-prospective-static-energy
+    title: 'Exp9742: Train and seal prospective calibrated binary Gibbs energy arms on unexposed RAGTruth QA (pre-registered
+      primary raw_energy [0,4,5,6] vs probability_length, raw_energy_donor, combined, combined_donor, prevalence, plus 1D-KAN
+      Temperature-Scaled Loss 2503.01195)'
+    deliverable: results/experiment_9742_v823_prospective_static_energy.json
+    result: GATE_BLOCKED
+  - id: exp9743-lowdim-delayed-learning
+    title: 'Exp9743: Advance FR-11 continuous self-learning on unexposed RAGTruth QA with low-dimensional 4-feature adaptive_raw_energy
+      and 2-param energy_scale_bias vs unchanged 6-arm 57-col baselines, E2E-020 recovery, and 2604.17984/2605.20515/2605.20270/2602.13110
+      shadows'
+    deliverable: results/experiment_9743_v823_lowdim_delayed_learning.json
+    result: GATE_BLOCKED
+  - id: exp9744-prospective-decision-audit
+    title: 'Exp9744: Audit prospective raw_energy vs probability_length and raw_energy_donor on unexposed RAGTruth QA TEST100,
+      audit low-dim continuous learning vs frozen/donor/57-col baselines, and compute 2604.17984/2605.20515/2605.20270/2602.13110/2604.15945/2507.07731
+      slices'
+    deliverable: results/experiment_9744_v823_prospective_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9745-complete-cost
+    title: 'Exp9745: Close V822 Exp9733 complete-service cost cleanly on Exp9736 0/200-verified runtime (zero SUBSTRATE_CLASS_MISMATCH),
+      measure optional L_pad=1024 RAGTruth & low-dim adaptation costs, and map 2611.11850/DCAReasoner/2503.01195/artifex/jaxKAN/Extropic/Kona
+      external hardware limits'
+    deliverable: results/experiment_9745_v823_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9746-capstone
+    title: 'Exp9746: Reconcile twelve V823 outcomes under current_milestone_only_v1, preserve V789-V822 lineage without modifying
+      historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact
+      continuation boundaries'
+    deliverable: results/experiment_9746_v823_capstone.json
+    result: OK
+- id: 2026.12.824
+  title: Qwen3.8-27B Flash-Attn & Bit-Exact Consensus-3of7 Determinism Qualification & Exp9733 Cost Repair, Unexposed 3-Task
+    RAGTruth (QA+Data2txt+Summary) Prospective raw_energy Verification, Low-Dim Continuous Energy Learning, and Victris v25
+    Counterfactual/Non-Monotonic/Bandit Conformal Guard
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-03'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9747-contract
+    title: 'Exp9747: Qualify 13-task V824 contract with read-only historical_contract_inputs.py (V780-V823 data-driven isolation),
+      retain V822/V823 receipts, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9747_v824_contract.json
+    result: OK
+  - id: exp9748-runtime-determinism
+    title: 'Exp9748: Qualify bit-exact Qwen3.8-27B L_pad=256 & L_pad=1024 determinism via 3 untested flash_attn=True 200-repeat
+      GPU1 rungs + built-in consensus_3of7 bit-exact fallback and isolated CPU alignment'
+    deliverable: results/experiment_9748_v824_runtime_determinism.json
+    result: OK
+  - id: exp9749-victris-counterfactual-nonmono-bandits
+    title: 'Exp9749: Advance Victris FR-11 continuous self-learning to v25 with Counterfactual IPW OCP (2609.30811), Non-Monotonic
+      CRC (2602.20151), Conformal Bandits (2512.09850), and 25-Gen Elo'
+    deliverable: results/experiment_9749_v824_victris_counterfactual_nonmono_bandits.json
+    result: OK
+  - id: exp9750-ragtruth-cohort-authority
+    title: 'Exp9750: Seal 300 unexposed ID-disjoint and 12-word-prose-disjoint RAGTruth test-split source_ids (900 answers
+      stratified across QA+Data2txt+Summary, <=1024 tok) into 3 shards with raw_energy pre-registration'
+    deliverable: results/experiment_9750_v824_ragtruth_cohort_authority.json
+    result: OK
+  - id: exp9751-ragtruth-logits-a
+    title: 'Exp9751: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexposed RAGTruth Shard A (qids 0:100,
+      300 answers) under Exp9748 verified runtime'
+    deliverable: results/experiment_9751_v824_ragtruth_logits_a.json
+    result: OK
+  - id: exp9752-ragtruth-logits-b
+    title: 'Exp9752: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexposed RAGTruth Shard B (qids 100:200,
+      300 answers) under Exp9748 verified runtime'
+    deliverable: results/experiment_9752_v824_ragtruth_logits_b.json
+    result: OK
+  - id: exp9753-ragtruth-logits-c
+    title: 'Exp9753: Collect deterministic L_pad=1024 frozen Qwen3.8-27B logits for unexposed RAGTruth Shard C (qids 200:300,
+      300 answers) under Exp9748 verified runtime'
+    deliverable: results/experiment_9753_v824_ragtruth_logits_c.json
+    result: OK
+  - id: exp9754-ragtruth-admission
+    title: 'Exp9754: Admit the exact 300-qid / 900-answer unexposed 3-task RAGTruth cohort from Shards A/B/C with cold raw-vector
+      recompute and static/online feature views'
+    deliverable: results/experiment_9754_v824_ragtruth_admission.json
+    result: OK
+  - id: exp9755-prospective-static-energy
+    title: 'Exp9755: Fit and seal 7 prospective calibrated binary-energy arms (primary raw_energy [0,4,5,6] + controls + 1D-KAN
+      TSL 2503.01195) on unexposed RAGTruth TRAIN150/CAL50'
+    deliverable: results/experiment_9755_v824_prospective_static_energy.json
+    result: OK
+  - id: exp9756-lowdim-delayed-learning
+    title: 'Exp9756: Measure FR-11 low-dim continuous self-learning (adaptive_raw_energy & energy_scale_bias) vs 57-col baselines
+      on unexposed RAGTruth with E2E-020 crash recovery and V824 conformal shadows'
+    deliverable: results/experiment_9756_v824_lowdim_delayed_learning.json
+    result: OK
+  - id: exp9757-prospective-decision-audit
+    title: 'Exp9757: One-shot sealed audit of prospective raw_energy (GAP-ORACLE-DISTINCT), per-task_type QA/Data2txt/Summary
+      slices, low-dim self-learning, and V824 conformal shadows'
+    deliverable: results/experiment_9757_v824_prospective_decision_audit.json
+    result: OK
+  - id: exp9758-complete-cost
+    title: 'Exp9758: Repair V822 Exp9733 complete-service cost on Exp9748 0-mismatch runtime (0.0 cross-process drift, zero
+      SUBSTRATE_CLASS_MISMATCH) + optional RAGTruth cost & V824 HW map'
+    deliverable: results/experiment_9758_v824_complete_cost.json
+    result: OK
+  - id: exp9759-capstone
+    title: 'Exp9759: Reconcile thirteen V824 outcomes under current_milestone_only_v1, preserve V789-V823 lineage with read-only
+      historical_contract_inputs.py, and freeze V825 boundaries'
+    deliverable: results/experiment_9759_v824_capstone.json
+    result: OK
+- id: 2026.12.825
+  title: Qwen3.8-27B L_pad=512 Flash-Attn Dual-Pass Determinism & Native Complete-Service Cost, Unexposed HaluEval/general
+    Localized Context-Contrastive Energy Verification (TEST300), Cross-Domain Shifted Continuous Self-Learning, and Victris
+    v26 DASC/Efficiency/Phase-Transition Guard
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-04'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9760-contract
+    title: 'Exp9760: Qualify 13-task V825 contract with read-only historical_contract_inputs.py (V780-V824 data-driven isolation),
+      retain all 13 V824 receipts, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9760_v825_contract.json
+    result: OK
+  - id: exp9761-pad512-runtime-determinism
+    title: 'Exp9761: Qualify Exp9748 flash_attn=True single_pass Qwen3.8-27B runtime at L_pad=512 (200-repeat canary, 3-process
+      bit-exact parity, conditional-vs-unconditional dual-pass isolation, and isolated CPU alignment)'
+    deliverable: results/experiment_9761_v825_pad512_runtime_determinism.json
+    result: OK
+  - id: exp9762-victris-dasc-efficiency-phase
+    title: 'Exp9762: Advance Victris FR-11 continuous self-learning to v26 with Drift-Aware Spectral Conformal (DASC, 2606.15953),
+      Simultaneous Coverage-Efficiency OCP (2607.26577), Long-Run Phase-Transition Guard (2611.21542), and 26-Gen Conformal
+      Elo'
+    deliverable: results/experiment_9762_v825_victris_dasc_efficiency_phase.json
+    result: OK
+  - id: exp9763-halueval-general-cohort-authority
+    title: 'Exp9763: Seal 900 completely unexposed, ID-disjoint and 12-word-prose-disjoint human-labeled HaluEval/general
+      queries (<=512 Qwen3.8-27B tokens, TRAIN450/CAL150/TEST300, 3 balanced 300-item shards) with pre-registered localized_contrastive_energy
+      primary hypothesis'
+    deliverable: results/experiment_9763_v825_halueval_general_cohort_authority.json
+    result: OK
+  - id: exp9764-halueval-logits-a
+    title: 'Exp9764: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits and
+      localized contrastive energy features for unexposed HaluEval/general Shard A (items 0:300)'
+    deliverable: results/experiment_9764_v825_halueval_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9765-halueval-logits-b
+    title: 'Exp9765: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits and
+      localized contrastive energy features for unexposed HaluEval/general Shard B (items 300:600)'
+    deliverable: results/experiment_9765_v825_halueval_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9766-halueval-logits-c
+    title: 'Exp9766: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits and
+      localized contrastive energy features for unexposed HaluEval/general Shard C (items 600:900)'
+    deliverable: results/experiment_9766_v825_halueval_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9767-halueval-admission
+    title: 'Exp9767: Admit all 900 unexposed HaluEval/general dual-pass L_pad=512 feature rows, cold-recompute 90 archived
+      raw logit pairs (0.0 diff), and publish unified static/online views without opening labels'
+    deliverable: results/experiment_9767_v825_halueval_admission.json
+    result: GATE_BLOCKED
+  - id: exp9768-prospective-contrastive-energy
+    title: 'Exp9768: Fit and seal 8 prospective calibrated binary Gibbs energy arms on unexposed HaluEval/general TRAIN450/CAL150
+      (pre-registered primary localized_contrastive_energy vs matched probability_length_rich, energy_donor, legacy raw_energy,
+      combined_rich, prevalence, KAN-TSL 2503.01195, and SVGP-KAN 2512.05306)'
+    deliverable: results/experiment_9768_v825_prospective_contrastive_energy.json
+    result: GATE_BLOCKED
+  - id: exp9769-shifted-stream-self-learning
+    title: 'Exp9769: Advance FR-11 continuous self-learning under genuine cross-domain shift (V824 RAGTruth prior -> unexposed
+      HaluEval/general delayed stream) with low-dim adaptive_localized_energy, real E2E-020 crash recovery, and DASC/PromptShift-CRC/2607.26577/2611.21542
+      shadows'
+    deliverable: results/experiment_9769_v825_shifted_stream_self_learning.json
+    result: GATE_BLOCKED
+  - id: exp9770-prospective-decision-audit
+    title: 'Exp9770: One-shot sealed audit of prospective localized_contrastive_energy vs matched probability_length_rich
+      and energy_donor on unexposed HaluEval/general TEST300 (N=300 independent queries), cross-domain shifted learning audit,
+      and V825 conformal shadows'
+    deliverable: results/experiment_9770_v825_prospective_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9771-complete-cost
+    title: 'Exp9771: Close complete-service cost cleanly on Exp9761 flash_attn=True L_pad=512 native V825 heads (3 fresh processes,
+      0.0 cross-process drift, 100 percent exact probability parity, zero SUBSTRATE_CLASS_MISMATCH) + V825 guard overhead
+      & CPC (2610.31339)/Analogue-KAN (2602.07518)/SVGP-KAN hardware limits'
+    deliverable: results/experiment_9771_v825_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9772-capstone
+    title: 'Exp9772: Reconcile thirteen V825 outcomes under current_milestone_only_v1, preserve V789-V824 lineage without
+      modifying historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze
+      exact V826 continuation boundaries'
+    deliverable: results/experiment_9772_v825_capstone.json
+    result: OK

@@ -1,0 +1,53 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.817",
+  "generated_at": "2026-12-01T15:41:33Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 51.8,
+  "experiments_completed": 4,
+  "compute_bound_experiments_count": 1,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9661: Diagnose qwen35 hybrid Gated DeltaNet serial-vs-chunk128 logit divergen",
+      "duration_minutes": 37.02,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9660: Qualify 13-task V817 contract with read-only historical_contract_inputs",
+      "duration_minutes": 10.71,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9672: Reconcile thirteen V817 outcomes under current_milestone_only_v1, prese",
+      "duration_minutes": 4.07,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9662: Advance Victris continuous self-learning to v18 with Retrospective Adju",
+      "duration_minutes": 0.03,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The 4 completed experiments used 51.8 minutes of milestone wall time, with 1 compute-bound task. Exp9661 was longest at 37.02 minutes; its entry names a serial-versus-chunked logit-divergence diagnosis, but the timing data does not explain the duration. GPU efficiency and parallel-model runner compliance cannot be assessed from the supplied data.",
+  "bottlenecks_identified": [
+    "Exp9661 concentrated the most wall time at 37.02 minutes. The data does not separate model loading, inference, comparison, or waiting.",
+    "GPU monitoring was unavailable, which prevents diagnosis of compute-bound utilization; no data available this milestone.",
+    "Timing reconstructed from disk modification times provides no phase breakdown to explain the dominant runtime."
+  ],
+  "improvements_suggested": [
+    "Add monotonic phase timers for model loading, inference, logit comparison, and artifact writing. Use the phase breakdown to target the longest compute-bound diagnostic.",
+    "Persist GPU utilization samples with each compute-bound run. Record monitor unavailability explicitly so missing telemetry cannot imply efficient utilization.",
+    "Record concurrent model count and runner identity. Check DualGPURunner use only for models loaded in parallel; single-model inference can use one GPU.",
+    "Write a milestone timing manifest with task identities and explicit start/end times to replace disk-mtime reconstruction. Measure any speedup before forecasting savings."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the compute-bound diagnostic with phase timings, then optimize the measured dominant phase.",
+    "Capture per-task GPU telemetry and preserve an explicit unavailable state when monitoring fails.",
+    "Emit explicit milestone timing records with concurrent model count and runner identity, so future reviews can verify runtime attribution and parallel-runner use."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The timing entries do not report acceptance counts, runtime causes, concurrent model loading, or DualGPURunner use. The locked gpu_idle_on_compute_bound_tasks=false remains unchanged; unavailable monitoring leaves GPU efficiency unknown and supports no claim of a runner omission. estimated_time_savings_pct retains an unquantified default rather than a measured savings forecast."
+}

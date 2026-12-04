@@ -122943,6 +122943,12 @@ their original dictionary keys; decoded capstone manifests SHALL also expose
 preserved-path aliases to the same references. Full-object mutation controls and private
 outside-checkout replay SHALL retain their original assertions.
 
+Implementation (2026-12-04): `v815_contract_evidence.py` resolves preserved
+authority and adds decoded manifest aliases. Existing contract/capstone controls
+and added archive/private-copy regressions pass. Combined qualification covers
+1,576/1,576 statements across seventeen modules/CLIs with zero exclusions; receipts
+are in `/tmp/carnot-test-repair/validation-summary.json`.
+
 ### REQ-REPORT-9633-GATES
 
 Require nonempty successful receipts for owned tests and every direct importer
@@ -123210,6 +123216,12 @@ their original dictionary keys; decoded capstone manifests SHALL also expose
 preserved-path aliases to the same references. Full-object mutation controls and private
 outside-checkout replay SHALL retain their original assertions.
 
+Implementation (2026-12-04): `v816_contract_evidence.py` resolves preserved
+authority and adds decoded manifest aliases. Existing contract/capstone controls
+and added archive/private-copy regressions pass. Combined qualification covers
+1,576/1,576 statements across seventeen modules/CLIs with zero exclusions; receipts
+are in `/tmp/carnot-test-repair/validation-summary.json`.
+
 ### REQ-REPORT-9647-GATES
 
 Every readiness artifact declares gate_policy=current_milestone_only_v1.
@@ -123290,3 +123302,2841 @@ Frozen authority: `openspec/change-proposals/v816-capstone-inputs.json`.
 Controls: `tests/python/test_v816_capstone_9659.py`.
 Primary: `results/experiment_9659_v816_capstone.json`.
 
+### REQ-REPORT-9660-AUTHORITY
+
+Exp9660 SHALL authenticate the complete ordered 13-task V817 design and activated
+queue, immutable upstream sources, passed V815 Phase 1 receipts, measured Exp9637
+blocker, Exp9646, and V816 diagnosis/Victris/capstone receipts. V780 through V816
+SHALL be isolated byte-for-byte using V817 config["history"] only.
+historical_contract_inputs.py and all pre-existing shared Python modules SHALL
+remain read-only; history.CAPSTONES[815] SHALL match the pinned Exp9646 receipt.
+
+### SCENARIO-REPORT-9660-AUTHORITY
+
+After roadmap rollover, V817 SHALL read its preserved design and queue. Only
+references to the two original checkout roadmap paths may relocate to these
+preserved copies, and their original SHA256 must still match. Private evidence
+paths SHALL never fall back to checkout copies. The authenticated capstone
+manifest exposes preserved-path aliases while retaining its original keys and
+bytes. V818 continues to authenticate its own activated contract.
+
+Whole-object task mutations, changed hashes, missing historical generations and
+shared-module edits SHALL fail authentication. OWNED excludes the historical
+loader. Exact data-driven generations 780..816 and V815 receipts are checked.
+Module discovery SHALL include changed pre-existing Python modules and current
+OWNED additions. New modules belonging to later tasks SHALL remain outside this
+contract's gate whether staged or untracked. Staged/unstaged shared edits,
+deletions and renames SHALL still be detected alongside those additions, and
+Git discovery errors SHALL fail closed.
+
+Implemented in `v817_contract_evidence.modified_modules`; verified by the original
+live-inspection/isolation controls plus real-Git staged/untracked/shared-change
+regressions in `tests/python/test_v817_contract_9660.py`. Rollover controls also
+reject changed archives/private references and preserve the original manifest
+bytes. All 103 current contract/capstone/Qwen/Victris tests and 35 E2E-018/021
+and fix-erasure tests pass. Real unit/CLI traces cover 1,599/1,599 statements
+across all fourteen V817/V818 implementation and CLI files, with zero exclusions.
+
+### REQ-REPORT-9660-GATES
+
+Under gate_policy = current_milestone_only_v1, readiness SHALL require nonempty
+passing owned tests, discovered direct importers, scoped Ruff check/format,
+strict mypy, spec tracing, 100.0 percent statement coverage of all three new
+Python files with zero missing/excluded statements, and cold replay. Git diff
+and owned-module discovery SHALL prove that no shared Python module changed.
+Wall-clock measurements SHALL never determine readiness or test assertions.
+
+### SCENARIO-REPORT-9660-GATES
+
+Missing, duplicate, failed or empty gating receipts, incomplete coverage, and
+authority drift disqualify. Historical failures and timeouts leave readiness
+unchanged. All gating checks precede the bounded repository health run.
+
+### REQ-REPORT-9660-PUBLICATION
+
+Publish Exp9660 atomically through primary_publication after cold replay,
+adversarial verification and strict verdict-row lint. Primary JSON SHALL be
+strictly below 10,485,760 bytes with authenticated bulky sidecars. Required
+health_run SHALL record older V780..V816 shards and the repository-wide pytest
+command, exact ran/passed/failed/timeouts and duration, affects_gate=false, with
+a total process safety budget at most 600 seconds. No model is loaded.
+
+### SCENARIO-REPORT-9660-PUBLICATION
+
+Private E2E-018/021 CLI replay outside the checkout accepts authenticated bytes
+and rejects headline, sidecar and authority tampering. Recomputing coverage and
+the reduction prevents fabricated ready headlines. Oversized primaries fail.
+
+### REQ-REPORT-9661-AUTHORITY
+
+Exp9661 SHALL authenticate Exp9660's three required scores and pinned Exp9637
+bytes, consume only its six label-blind pilot texts and retained token IDs, and
+use the frozen Q4_K_M qwen35 GGUF. Existing shared modules remain read-only.
+
+### SCENARIO-REPORT-9661-AUTHORITY
+
+Changed source bytes, scores, pilot identity or token counts fail closed before
+measurement. No human labels or split roles are consumed.
+
+### REQ-REPORT-9661-ABLATIONS
+
+Leased GPU0 workers SHALL test legacy/full-memory/fresh resets with repeat and
+cross-prompt controls, CUDA graphs on/off in isolated processes, flash attention
+on/off and chunks 1/2/16/64/128 with matching/128 microbatches on pilot units 0/1.
+An isolated CPU worker SHALL score unit 0 at chunks 1/128. All comparisons SHALL
+retain full-vocabulary max/p99/top64 errors, top1 agreement, frozen Exp9126 token
+and seven-feature deltas, finite float64 reductions and authenticated raw arrays.
+Every load/forward/subprocess SHALL have flushed progress and bounded supervision.
+
+### SCENARIO-REPORT-9661-ABLATIONS
+
+Reset controls compare repeated and other-prompt-then-target logits with fresh
+instances. CPU/GPU and chunk64/chunk128 comparisons expose reduced-statistic
+drift even when raw tail logits dominate. Missing work cannot become success.
+
+### REQ-REPORT-9661-VERDICT
+
+Recommendations SHALL be deterministically derived from measured rows using
+raw allclose atol=1e-5/rtol=1e-4 and reduced CPU bounds 1e-3. Exact, serial CPU
+verified, or chunk128 CPU verified modes require verified cross-prompt isolation
+and all-six-unit verification; otherwise publish blocked numeric divergence.
+Readiness SHALL require all four factors, CPU receipts, current-code/direct
+importer tests, strict lint/types/spec checks, cold replay and 100.0 percent owned
+statement coverage with zero exclusions under current_milestone_only_v1.
+
+### SCENARIO-REPORT-9661-VERDICT
+
+Missing/failed checks, mutated evidence, nonfinite reductions or failed CPU
+bounds fail closed. A 300-second post-gate health run records older tests and
+repository-wide pytest independently of readiness. Atomic primary publication
+requires cold replay, adversarial verification and strict verdict-row lint.
+
+Exp9661's required complete_blocked_qwen35_chunk_parity_diagnosis verdict denotes
+a measured numerical failure, not absence of model execution. Publication SHALL
+retain and explicitly adjudicate only the legacy SUBSTRATE_CLASS_MISMATCH flag
+whose exact detail contradicts this required naming convention, and only with
+completed native load/forward receipts, zero readiness and passed owned checks.
+Any other flag SHALL reject publication. Primary verdict rows SHALL contain the
+CPU comparisons that determine the verdict; per_unit_rows retains every control
+and comparison, including exact-zero isolation controls. A publication-only
+recovery SHALL preserve original measurement code hashes and evidence, rerun
+current gates and cold replay, and retain the already bounded health receipts.
+
+
+## V817 Victris retrospective/COP conformal continuation (Exp9662)
+
+### REQ-VICTRIS-9662-RETRO
+
+Implement a bounded intercept linear smoother with exact leave-one-out residuals
+and Jackknife+ endpoints recomputed after each released outcome (2511.04275).
+Compare with frozen forward residuals on deterministic abrupt and smooth shifts.
+Retain pre-outcome predictions, recovery steps, coverage and widths; observed
+benefit or loss is a measurement, not a prerequisite for methods readiness.
+
+### SCENARIO-VICTRIS-9662-RETRO
+
+LOO arithmetic agrees with explicit deletion/refitting; release changes historical
+scores, while unreleased outcomes cannot change a prediction. Invalid input and
+duplicate predictions/releases fail without corrupting state.
+
+### REQ-VICTRIS-9662-COP
+
+Implement COP Algorithm 1 (2512.07770): primary radius follows released binary
+miscoverage and a predictable empirical conditional CDF refines the next radius.
+Compare coverage and interval width with conservative ACI on adversarially
+ordered, deterministic context streams. Report inaccurate-hint controls honestly.
+
+### SCENARIO-VICTRIS-9662-COP
+
+The primary and refinement equations agree with hand calculations; no hint uses
+future labels. Zero refinement recovers OGD. Invalid scores do not consume state.
+
+### REQ-VICTRIS-9662-DUALITY
+
+Track pinball-loss swap improvements separately for every risk group and action
+bin (2502.10947), report empirical conditional coverage and finite-grid regret.
+Check the forward coverage bound with explicit empirical smoothness constants,
+multiple horizons and an undercoverage control. Finite deterministic transcript
+checks do not establish a general asymptotic or arbitrary-shift guarantee.
+
+### SCENARIO-VICTRIS-9662-DUALITY
+
+Exact finite-grid loss enumeration agrees with the tracker. Calibrated transcripts
+have vanishing normalized regret; an undercovered control exposes positive swap
+regret even if pooled or external diagnostics hide conditional errors.
+
+### REQ-VICTRIS-9662-QUALIFY
+
+Authenticate Exp9649 SHA256 6c23b8e661133419586cd876830b755321eb9af1d6021504ac7f593d032dae4e
+and readiness one. Extend fixture Elo to v18_exp9662, retaining all eighteen
+versions and historical failed generations. No existing shared Victris source
+may change. Gate only new owned code/direct importers, actual 100% statement
+coverage with zero exclusions, scoped lint/format, strict types, spec checks and
+foreign-directory cold replay under current_milestone_only_v1. Only the external
+1000ms reply budget is a timing gate. Run older Victris and repository Python
+suites afterwards as clean-env health, each capped at 300 seconds, with exact
+commands, outcomes and timeouts and affects_gate=false. Publish atomically using
+primary_publication after adversarial and strict verdict-row verification.
+Absent arena_sim means zero held-out matches, empty heldout_rows, null verdict,
+no model loads/tokens, and readiness one when current-code checks pass.
+
+### SCENARIO-VICTRIS-9662-QUALIFY
+
+Missing checks fail readiness; historical failures/timeouts and internal timing
+measurements cannot alter it. Actual CLI works outside the checkout, rejects
+changed evidence, and reproduces deterministic controls and all fixture Elo.
+Implementation and tests: retrospective_cop_conformal.py and
+ test_victris_retrospective_cop_conformal_9662.py; primary artifact:
+results/experiment_9662_v817_victris_retrospective_cop_conformal.json.
+
+The duality rows also SHALL check the reverse group-conditional bound (theorem
+3.5): regret <= T * coverage_error^2 * rho / (alpha^2 * r), under the same
+verified empirical smoothness assumptions. Health receipts SHALL retain exact
+JUnit case outcomes when available, including failures, skips and incomplete
+reports from safety timeouts.
+## V817 unconditional capstone (Exp9672)
+
+### REQ-REPORT-9672-V817
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate
+both complete activated V817 contracts, then account for thirteen ordered tasks
+Exp9660 through Exp9672 using canonical producer bytes or explicit scheduler
+skips. Preserve V789-V816 lineage byte-for-byte, including zero-execution records,
+retained Exp9634/Exp9635 validation, and the actual V817 diagnosis/Victris scope.
+Flagged upstream evidence cannot supply eligible scientific measurements.
+Missing file, missing field, false and observed zero remain distinct operands.
+Absent scientific rows are terminal blocked; administrative completeness can pass.
+
+Readiness uses current_milestone_only_v1: all owned and direct-importer checks,
+100 percent statement coverage including real CLI children, zero exclusions,
+scoped Ruff/format, strict mypy, spec coverage and cold replay. Run bounded old
+and repository-wide health checks afterward; record failures/timeouts honestly
+with affects_gate=false. Durations are measurements, never asserted test bounds.
+Reduce original two static/seven learning/three CES bounds only from eligible
+independent units. Keep all descriptive shadows and exact continuation conditions.
+No current LLM loads, forwards or generation; MODEL_SPECS=[] and counters zero.
+Historical G1-G4 and unmet_gates never authorize an exposed-panel science claim.
+Keep current_science_paper_ready=false and independent_generalization_score=0.
+Store bulky retirement/outcome tables in hashed sidecars with inline counts and
+verdict summaries; primary strictly below 10,485,760 bytes, target below 7 MB.
+Publish through primary_publication after cold replay, adversarial verification
+and strict row checks. Do not change historical_contract_inputs.py, conductor,
+activated queue or exclusion manifest. Ops/BMAD reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9672-V817-CONTROLS
+
+Reject contract drift, unaccounted outcomes, identity drift, source/sidecar/log
+tampering, rehashed aggregate changes, missing checks and incomplete coverage.
+Private E2E-018/021 real CLI children outside checkout without PYTHONPATH accept
+intact evidence and reject invalid dates, missing inputs and changed reductions.
+Historical health failures cannot change readiness. Preserve actual upstream
+blocks and offline Victris null; never invent missing logits, held-out matches,
+static/learning outcomes or independent sample size.
+
+Implementation: `python/carnot/reporting/v817_capstone.py`,
+`python/carnot/reporting/v817_capstone_evidence.py`, and
+`scripts/experiments/experiment_9672_v817_capstone.py`.
+Controls: `tests/python/test_v817_capstone_9672.py`.
+
+### REQ-REPORT-9673-AUTHORITY
+
+Qualify the exact ordered thirteen-task V818 (2026.12.818) contract, Exp9673
+through Exp9685, by comparing the full embedded design YAML, activated queue,
+human task table and frozen task digest. Isolate generations V780 through V817
+byte-for-byte using v818-contract-inputs.json history entries. Keep
+historical_contract_inputs.py and every pre-existing shared Python module
+read-only, including history.CAPSTONES[815]. Authenticate original Exp9097,
+Exp9126, Exp9132, Exp9211/9225/9244, V815 Phase 1 receipts Exp9633/9634/9635,
+measured Exp9637 and Exp9661 diagnostics, and passed Exp9660/9662/9672 receipts.
+Retain V817 preserved design, queue, contract/capstone configs and retrospective.
+Module discovery uses --diff-filter=a for shared trees plus explicit owned paths
+so subsequent V818 additions cannot invalidate live inspection, while shared
+edits, deletions and renames fail closed.
+
+### SCENARIO-REPORT-9673-AUTHORITY
+
+Reject queue prompt/order/table/hash drift, modified historical bytes, changed
+private copies, shared module changes and Git errors. Verify data-driven roots
+cover exactly 780..817 and the shared loader is absent from OWNED. Retain measured
+V817 runtime failures as historical evidence without treating them as current
+code failures or rewriting their verdicts.
+
+After V819 activation, V818 inspection and capstone replay SHALL select the
+byte-preserved V818 design and queue. Relocate only the original checkout
+roadmap paths to those archives and require their original SHA256 hashes;
+private references and changed archives SHALL still fail authentication. The
+authenticated V818 capstone manifest SHALL expose preserved-path aliases while
+retaining its original keys and on-disk bytes. V819 SHALL continue to qualify
+its own active contract. Preserve every existing mutation and replay assertion.
+
+Rollover verification (2026-12-01): all 83 affected contract/capstone/V819
+tests and 36 separate E2E-018/021/fix-erasure/manifest checks pass. Actual
+unit/CLI shards cover all 840 statements in nine V818/V819 files, with no
+missing or excluded statements. Scoped Ruff/format, strict mypy and spec
+tracing pass. Historical V815/V816 baseline failures, the bounded repository
+health timeout and unrelated global reconciliation debt remain unqualified.
+
+### REQ-REPORT-9673-GATES
+
+Use gate_policy=current_milestone_only_v1 on every readiness artifact. Run owned
+tests and all discovered direct importers, scoped ruff check/format, strict mypy,
+spec coverage, SQLite-derived 100.0 percent owned statement coverage for all
+three V818 modules with zero missing or excluded statements, and cold replay.
+No empty, missing, duplicated or failed check qualifies. Discover and record zero
+pre-existing importers while the historical loader remains unmodified. Report
+durations as measurements only; new tests contain no wall-clock assertions.
+
+### SCENARIO-REPORT-9673-GATES
+
+Missing checks, incomplete statement coverage and authority drift disqualify.
+Older test failures/timeouts and measured durations never change any readiness
+score or verdict. Current gates finish before the repository health run starts.
+
+### REQ-REPORT-9673-PUBLICATION
+
+Deliver results/experiment_9673_v818_contract.json with all required identity,
+readiness, checks, coverage, rows, budget and receipt fields. Use MODEL_SPECS=[],
+inference_substrate_class=no_model_load and generated_tokens=0. Store bulky
+tables in authenticated sidecars; the primary is strictly below 10,485,760 bytes.
+After gating, run older V780..V817 and direct-consumer shards plus the repository
+suite under one 600-second safety cap. Required health_run records exact planned,
+ran, passed, failed, timeouts and unrun shards, their test paths and elapsed
+seconds with affects_gate=false. Publish atomically through primary_publication
+after cold replay, adversarial verification and strict verdict-row validation.
+Ops/status/changelog and BMAD reconciliation are conductor-owned for this task.
+
+### SCENARIO-REPORT-9673-PUBLICATION
+
+E2E-018/021-style private CLI children outside the checkout without PYTHONPATH
+accept intact evidence and reject rehashed headline tampering, missing authority,
+sidecar/log tampering and invalid dates. Reject oversized primary publication.
+Cold replay recomputes the deterministic reduction and authenticates actual logs
+and coverage data; health outcomes cannot influence its readiness reduction.
+
+Implementation: `python/carnot/reporting/v818_contract_evidence.py`,
+`python/carnot/reporting/v818_contract.py`, and
+`scripts/experiments/experiment_9673_v818_contract.py`.
+Controls: `tests/python/test_v818_contract_9673.py`.
+
+
+### REQ-REPORT-9674-AUTHORITY
+
+Exp9674 SHALL authenticate Exp9673's contract, source and retained V815 scores
+against pinned bytes, plus the pinned Exp9661 six-unit pilot and native hashes.
+Only new V818 Python files may be created. GPU0 lease ownership SHALL cover each
+GPU model lifetime; GPU1 is outside scope. Every subprocess SHALL clear inherited
+CUDA force flags before selecting default, CUBLAS or MMQ explicitly.
+
+### SCENARIO-REPORT-9674-AUTHORITY
+
+A changed source, model, library, token list or pilot length fails preconditions.
+The pilot lengths are exactly 20, 77, 89, 116, 143 and 183 tokens.
+
+### REQ-REPORT-9674-SINGLEPASS
+
+Each CUDA mode SHALL run baseline, repeat and memory-cleared cross-prompt forwards
+on all six units with n_ctx=2048, n_batch=n_ubatch=chunk_size=1024,
+flash_attn=False, logits_all=True and no generation. One eval call SHALL score
+each complete sequence. Prefix comparisons SHALL cover unit1 k64 and units4/5
+k128. Unit4's legacy two-call chunk128 suffix SHALL document the removed cliff.
+A deterministic frozen 1024-token sequence SHALL test the selected mode's finite
+float64 reductions, absence of OOM, peak sampled VRAM and remaining headroom.
+
+### SCENARIO-REPORT-9674-SINGLEPASS
+
+Repeat, contamination and causal-prefix differences use atol=1e-5, rtol=1e-4.
+The legacy chunk128 contrast is reported evidence and does not gate readiness.
+
+### REQ-REPORT-9674-CPU
+
+Only single-pass CPU(c1024) on units0/1 SHALL provide a reference. Report raw
+logits, top1 agreement, mean/max deltas and token Pearson/Spearman for frozen
+Exp9126 NLL, entropy, marginal energy and spill. Require finite reductions,
+top1>=0.95, nonconstant Pearson>=0.99, and mean NLL delta<=0.05 on both units.
+Choose the admissible mode with lowest token-weighted CPU mean NLL delta;
+ties follow default, CUBLAS, MMQ order. Never gate on CPU(c1).
+
+### SCENARIO-REPORT-9674-CPU
+
+Constant quantities carry explicit correlation applicability. A missing CPU
+unit, nonfinite quantity, low correlation or excessive NLL delta cannot qualify.
+
+### REQ-REPORT-9674-PUBLICATION
+
+Use current_milestone_only_v1 and require owned tests plus every direct importer,
+ruff check/format, strict mypy, spec coverage, cold replay and exactly 100 percent
+owned statement coverage with zero exclusions. Record monotonic model-load,
+inference, comparison, validation and publication timers, concurrent_model_count=1,
+runner_identity=single_gpu0_subprocess and sampled GPU0 telemetry. A post-gate
+300-second health run records all failures/timeouts with affects_gate=false.
+Live success is complete_positive_qwen35_single_pass_parity; live failure is
+complete_null_qwen35_single_pass_parity. Only pre-load precondition failure is
+blocked_precondition_failed. Publish authenticated sidecars and a primary below
+10 MB through primary_publication; generic verifiers must report zero CRITICAL
+flags and strict row consistency. No new test may gate on elapsed wall time.
+
+### SCENARIO-REPORT-9674-PUBLICATION
+
+Both positive and null live artifacts declare model_load_no_generation and avoid
+SUBSTRATE_CLASS_MISMATCH. Missing checks fail readiness; historical failures do
+not change it. Cold replay detects source, raw-array, reduction and claim drift.
+## V818 unconditional capstone (Exp9685)
+
+### REQ-REPORT-9685-V818
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate
+both complete V818 contracts and thirteen ordered tasks Exp9673 through Exp9685.
+Accept canonical primaries or authenticated explicit scheduler skips; preserve
+missing scientific primaries as missing. Preserve V789-V817 byte authority,
+zero-execution records, and retained Exp9634/Exp9635 qualification. Preserve the
+actual single-pass Qwen null and offline ORCA/delayed-stability Victris scope.
+Administrative reconciliation has no positive upstream prerequisite. Missing
+file, missing field, false and observed zero remain separate gate operands.
+
+Use current_milestone_only_v1. Require all owned and direct-importer checks,
+100 percent statements with zero exclusions including real CLI children,
+scoped Ruff/format, strict mypy, spec coverage and authenticated cold replay.
+Run bounded historical and repository health afterward with affects_gate=false;
+record every failure and timeout. Durations are measurements without assertions.
+Keep the original two static, seven learning and three CES bounds unmeasured
+when independently eligible rows are absent; retain descriptive branches and
+exact continuation boundaries. All external absence is terminal blocked.
+MODEL_SPECS=[]; current loads, forwards, invocations and generated tokens are zero.
+Recompute historical publication G1-G4 and unmet_gates; current_science_paper_ready
+remains false and independent_generalization_score remains zero. Bulky historical
+tables stay in authenticated sidecars with counts and verdict summaries inline;
+primary must be strictly below 10,485,760 bytes, target below 7 MB. Publish via
+primary_publication after replay, adversarial and strict-row verification.
+Do not modify historical_contract_inputs.py, research_conductor.py, the queue,
+or exclusion manifest. Ops and BMAD reconciliation remain conductor-owned.
+
+### SCENARIO-REPORT-9685-V818-CONTROLS
+
+Reject contract/producer identity drift, unaccounted outcomes, source/sidecar/log
+tampering, rehashed aggregate mutation, missing checks and incomplete coverage.
+Private E2E-018/021 CLI processes run outside checkout without PYTHONPATH and
+accept intact evidence while rejecting invalid dates, absent inputs and changed
+reductions. Health failures cannot change administrative readiness. Preserve
+Exp9674 diagnosis_ready_score=0, nine blocked downstream slots, offline Victris
+v19 null, and zero invented independent scientific measurements.
+
+Implementation: `python/carnot/reporting/v818_capstone.py`,
+`python/carnot/reporting/v818_capstone_evidence.py`,
+`scripts/experiments/experiment_9685_v818_capstone.py`.
+Controls: `tests/python/test_v818_capstone_9685.py`.
+
+
+
+### Milestone 2026.12.818 — Operational evidence note
+
+`results/operational_retro_2026_12_818.json` records the supplied bounded timing
+evidence with locked fields preserved. Interpretation identifies time
+concentrations without assigning an unsupported runtime cause. GPU utilization:
+no data available this milestone. Parallel-model runner use and acceptance
+outcomes cannot be established from the supplied blocks. This documentation-only
+record changes no implementation requirement, scenario, or research gate.
+
+### REQ-REPORT-9686-AUTHORITY
+
+Qualify the complete ordered thirteen-task V819 execution contract, Exp9686
+through Exp9698, against embedded design YAML, activated queue, human table and
+frozen task digest. Isolate V780..V818 byte-for-byte from data-driven
+v819-contract-inputs.json history entries. historical_contract_inputs.py and all
+pre-existing shared Python modules remain read-only; authenticate CAPSTONES[815].
+Use the V818 --diff-filter=a shared-tree discovery plus explicit OWNED paths:
+later tasks' additions are isolated, shared edits/deletions/renames fail closed.
+Authenticate original Exp9097/9126/9132, Exp9211/9225/9244 reducers/shadows,
+passed Exp9633/9634/9635, measured Exp9637/9661/9674 diagnostics, V817 passes,
+and V818 preserved design/queue/configs, Exp9673/9675/9685 passes and Exp9676
+blocked-gate receipt. Preserve historical nulls and failures without promotion.
+After V820 activation, select the byte-preserved V819 design and queue. Relocate
+references only from the two original checkout roadmap paths to these archives,
+retaining their original SHA256 pins. Private references remain path-bound.
+
+### SCENARIO-REPORT-9686-AUTHORITY
+
+Reject prompt/order/table/hash drift, changed historical originals/private copies,
+shared edits and unavailable Git. OWNED excludes historical_contract_inputs.py;
+isolated generations are exactly 780..818, with zero pre-existing importers.
+The unchanged complete-contract mutations and live inspection pass after rollover;
+changed or missing archives and changed private copies still fail authentication.
+
+### REQ-REPORT-9686-GATES
+
+Every readiness artifact uses gate_policy=current_milestone_only_v1. Require
+owned tests and every discovered importer, scoped Ruff check/format, strict mypy,
+spec coverage, SQLite-derived 100.0 percent statement coverage of all three new
+V819 modules (zero missing/excluded), and cold replay. Empty, absent, duplicated
+or failed checks cannot qualify. Use task_classification=synthesis_only and
+explicit monotonic phase_timings_s: authority_inspection_s, gating_checks_s,
+cold_replay_s, health_run_s, publication_s. Durations are measurements only;
+new tests assert no wall-clock performance bounds.
+
+### SCENARIO-REPORT-9686-GATES
+
+Missing checks, authority drift and incomplete coverage disqualify. Nonnegative
+phase durations derive from ordered monotonic boundaries. Health failures,
+timeouts and elapsed times never influence any gate, readiness score or verdict.
+
+### REQ-REPORT-9686-PUBLICATION
+
+Deliver results/experiment_9686_v819_contract.json with required identity,
+readiness, rows, coverage, receipts and budget fields. MODEL_SPECS=[],
+inference_substrate_class=no_model_load, generated_tokens=0. Authenticate bulky
+sidecars and keep the primary strictly below 10,485,760 bytes. After gating,
+run older V780..V818 and direct-consumer shards plus the repository Python suite
+once under one 600-second safety cap. Required health_run records planned, ran,
+passed, failed, timeouts, unrun tests and elapsed seconds with affects_gate=false.
+Publish atomically through primary_publication after cold replay, adversarial
+verification and strict row consistency. Publication timing measures preparation
+and validation through the final artifact freeze, before the atomic commit.
+Ops/status/changelog and BMAD reconciliation remain conductor-owned.
+
+### SCENARIO-REPORT-9686-PUBLICATION
+
+Private E2E-018/021 CLI children outside checkout without PYTHONPATH accept
+intact evidence and reject headline, sidecar, source and log tampering and bad
+dates. Replay authenticates coverage SQLite and recomputes the reduction.
+Reject oversized primaries; a failed health run cannot change readiness.
+
+Implementation: `python/carnot/reporting/v819_contract_evidence.py`,
+`python/carnot/reporting/v819_contract.py`,
+`scripts/experiments/experiment_9686_v819_contract.py`.
+Controls: `tests/python/test_v819_contract_9686.py`.
+
+### REQ-REPORT-9687-AUTHORITY
+
+Exp9687 SHALL authenticate pinned Exp9686 readiness and Exp9674 forensic bytes,
+the frozen six-unit pilot (20,77,89,116,143,183 tokens), GGUF and native libraries.
+Only four new V819 Python files are owned. Every GPU worker holds the GPU0 lease
+until unload; clean sequential subprocesses keep one model resident at a time.
+
+### SCENARIO-REPORT-9687-AUTHORITY
+
+Reject changed contract, pilot, weights, native libraries and raw evidence. Verify
+compiled FP32 cuBLAS and fusion flags; clear inherited flags before each import.
+
+### REQ-REPORT-9687-CAUSAL
+
+For each GPU mode, require twelve repeat/cross-prompt rows after reset and native
+memory clear, and three same-length suffix-swap rows at (unit,k,L)=(1,64,77),
+(4,128,143),(5,128,183). Every swapped suffix token differs, comes from another
+pilot unit and preserves total length. Compare the complete prefix at raw_parity
+atol=1e-5,rtol=1e-4. This control alone tests future-token leakage.
+
+### SCENARIO-REPORT-9687-CAUSAL
+
+A deterministic donor suffix changes every future token without changing batch
+length. A leaking fixture fails; a causal fixture passes all prefix comparisons.
+
+### REQ-REPORT-9687-METRICS
+
+Separately compare short-prefix and full-prefix answer slices across batch buckets.
+Require finite Exp9126 float64 reductions, top1>=0.95, mean NLL delta<=0.05 and
+Pearson>=0.99 on all four nonconstant series. CPU(c1024) units0/1 use the same
+bounds. Compare cuda_default, cuda_cublas_fp32 (32F=1, workspace=:4096:8), and
+cuda_no_fusion_fp32 (also DISABLE_FUSION=1). Rank admissible modes by token-weighted
+CPU NLL delta, ties: cuda_cublas_fp32,cuda_default,cuda_no_fusion_fp32. Require
+one 1024-token eval with finite reductions, zero OOM and positive sampled VRAM
+headroom on the top admissible mode. Chunk128 and kernel ablations are diagnostic.
+
+### SCENARIO-REPORT-9687-METRICS
+
+Cross-bucket raw differences do not fail metric bounds. Missing series, one-sided
+constants, incomplete rows and threshold failures cannot qualify. A tie picks FP32.
+
+### REQ-REPORT-9687-PUBLICATION
+
+Use current_milestone_only_v1. Require owned tests, zero pre-existing importers,
+100.0 percent owned statements with zero exclusions, Ruff check/format, strict
+mypy, spec coverage and authenticated cold replay. Run historical 9674/9661 and
+repository tests afterward under a 300s health cap; record all failures/timeouts
+with affects_gate=false. Timings are monotonic measurements only. Emit positive
+or null complete_qwen35_single_pass_parity verdicts after live execution; blocking
+is reserved for pre-load preconditions. Publish through primary_publication after
+adversarial verification and strict row lint. Retain telemetry and real receipts.
+Ops/status/changelog and BMAD reconciliation remain conductor-owned.
+
+### SCENARIO-REPORT-9687-PUBLICATION
+
+Cold replay rejects changed arrays, reductions, logs, coverage or headlines.
+Private CLI controls cover bootstrap, date rejection, publication and replay.
+Health failures cannot change readiness; live null never uses complete_blocked.
+
+### REQ-REPORT-9689-AUTHORITY
+
+Exp9689 SHALL authenticate exact Exp9687 diagnosis_ready_score=1, its frozen
+recommended_runtime_config, Exp9686 static_methods_ready_score=1, Exp9126 methods,
+protocol bytes, six label-blind text-length quantile units, GGUF and native build.
+Use embedded llama.cpp tokenization, Question/Answer prefix bytes, caps256/768,
+full vocabulary, GPU0 lease and exact inherited env/kwargs/reset/chunk/mode/bounds.
+GPU1 and pre-existing shared Python files remain untouched. Missing pre-load
+resources produce blocked_no_run with primitive failed preconditions.
+
+### SCENARIO-REPORT-9689-AUTHORITY
+
+Reject byte/hash/score/config/token drift, unavailable imports, CPU/memory/disk,
+GPU support or lease. Never use AutoTokenizer, generation or duration padding.
+
+### REQ-REPORT-9689-NUMERICS
+
+Execute all six pilot answers and synthetic answer lengths1/127/128/129 in one
+native eval per forward. Require exact same-prompt and cross-prompt resets,
+first-answer predecessor alignment, finite Exp9126 float64 reductions and
+same-length suffix-swap prefix controls k=1/64/127/128/129 wherever k<L.
+Require bit-exact same-length raw logits and inherited raw tolerances. Separately
+assess cross-bucket answer metrics using top1>=0.95, mean NLL delta<=0.05,
+Pearson>=0.99 on NLL/H/M/D where those series are identifiable; absent answer
+prefixes and empty/singleton D are explicitly not applicable. All four series
+must have identifiable support across the measured pilot. Verify full1024-token
+single-pass finite output, zero OOM,66/66 GPU0 offload and positive VRAM headroom.
+
+### SCENARIO-REPORT-9689-NUMERICS
+
+Reject state leakage, future-token leakage, nonfinite logits/reductions, incorrect
+answer offsets and missing controls. Cross-bucket raw differences remain reported
+and cannot substitute for the distinct same-length causal test.
+
+### REQ-REPORT-9689-BUDGET
+
+Project lexical qid ranges0:100/100:200/200:300, three answers per qid, from all
+900 capped token lengths and worst measured per-token forward+reduction rate plus
+load/checkpoint/serialization overhead. Record measured memory/storage and free
+disk>=2GiB; projected_shard_s is measurement only,timing_is_gate=false.
+
+### SCENARIO-REPORT-9689-BUDGET
+
+Missing/duplicate workload units, nonpositive memory or insufficient disk fail.
+Arbitrarily large measured/projected durations cannot fail resource feasibility.
+
+### REQ-REPORT-9689-PUBLICATION
+
+Deliver experiment_9689_v819_logit_runtime.json with current_milestone_only_v1,
+all required primitive rows, sources, invocation/validation receipts and schema
+fields. Require owned tests and all direct importers,100.0 percent owned statement
+coverage with zero exclusions, scoped Ruff/format,strict mypy,spec coverage and
+private outside-checkout E2E-018/021 CLI controls/cold reconstruction. Authenticate
+arrays, recompute reductions/headlines, and publish through primary_publication
+after adversarial verification and strict row lint. A model that ran and failed
+uses complete_null_frozen_logit_runtime,never a blocked verdict. Qualified config
+is inherited exactly and only released if both readiness scores are1. Run older
+runtime/reporting tests then the repository Python suite once under a shared300s
+health cap; record failures/timeouts with affects_gate=false. Stop measurement by
+3300s and reserve verification/publication within4800s. Reconciliation of ops and
+BMAD remains conductor-owned.
+
+### SCENARIO-REPORT-9689-PUBLICATION
+
+Reject missing/failed checks, incomplete coverage, changed raw evidence, sources,
+logs or aggregate claims. Failed/timed-out health cannot change readiness.
+
+Implementation: `python/carnot/reporting/logit_runtime_9689.py`,
+`python/carnot/inference/logit_runtime_9689.py`,
+`python/carnot/reporting/logit_runtime_runner_9689.py`,
+`scripts/experiments/experiment_9689_v819_logit_runtime.py`.
+Controls: `tests/python/test_logit_runtime_9689.py`.
+### REQ-REPORT-9698-V819: Unconditional compact V819 reconciliation
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate both
+complete V819 contracts and all thirteen outcomes, Exp9686 through Exp9698.
+Accept canonical primaries or explicit authenticated scheduler skips. Preserve
+original manifest keys and bytes after rollover; authenticated checkout manifests
+also expose preserved-roadmap aliases pointing to the original pinned references.
+Preserve V789-V818 bytes and original verdicts. Keep Exp9634 and Exp9635 as retained
+validation evidence. Missing scientific primaries remain absent. Distinguish
+missing files, missing fields, false and observed zero. No upstream success
+gate applies to administrative accounting.
+
+Use current_milestone_only_v1. Require current owned checks and all direct test
+importers, 100 percent statements with zero exclusions including real CLI
+children, scoped Ruff/format, strict mypy, spec coverage and cold replay.
+Run bounded historical and repository health checks afterward. Record every
+failure and timeout with affects_gate=false. Test duration is measurement only.
+
+Retain bulky historical outcomes and retirement tables in hashed sidecars with
+counts and verdict summaries. Keep the primary below 10,485,760 bytes, targeting
+7 MB. Reduce scientific comparisons only from eligible independent units.
+Absent predictions are terminal blocked, never invented zeros or partial work.
+Report the actual Victris scope separately from the requested planning scope.
+Keep historical G1-G4 publication gates separate from current science readiness.
+Keep historical_contract_inputs.py, research_conductor.py and the exclusion
+manifest unchanged. Declare synthesis_only, no_model_load, empty MODEL_SPECS,
+zero model counters and measured monotonic phase timings. Leave operational
+document reconciliation to the conductor as instructed for this task.
+
+#### SCENARIO-REPORT-9698-V819-CONTROLS
+
+Controls reject changed authority, missing accounting, false/zero conflation,
+failed or unrun current checks, excluded statements, oversized primary bytes,
+rehashed scientific claims and changed log or coverage bytes. A failed health
+run cannot change administrative readiness. Private CLI checks run outside
+the checkout without PYTHONPATH and cover E2E-018/021 replay and tampering.
+
+V819 rollover repair validation (2026-12-02 UTC): all 86 affected contract,
+capstone and V820 tests plus 123 compatibility tests pass. Three additive
+regression cases verify roadmap relocation and unchanged manifest custody;
+all original test-function ASTs remain intact. Unit/real CLI shards cover
+895/895 statements across nine owned files with zero exclusions. Scoped
+Ruff/format, strict mypy and spec tracing pass, along with 50 separate
+E2E-018/021, fix-erasure and manifest checks. Global spec tracing retains
+1,141 unrelated missing references. Evidence: `/tmp/carnot-v819-repair/`.
+Full private E2E-018 passes 91 affected and 106 consumer tests, twelve mutations,
+terminal validators and cold replay. The 180-second repository diagnostic times
+out after 1,872 pass progress markers and one existing skip; whole-repository
+health remains unqualified. Reconciliation retains the stale architecture date.
+
+### REQ-REPORT-9699-AUTHORITY: V820 immutable execution contract
+
+Exp9699 SHALL qualify exactly twelve ordered V820 tasks, Exp9699 through Exp9710,
+by comparing the complete machine-readable design, activated YAML and human table.
+Authenticate immutable Exp9097 human sources, Exp9126 static methods, Exp9132 online
+methods, Exp9211/9225/9244 reducers, passed V815 Exp9633/9634/9635 receipts and
+passed V819 Exp9687 diagnosis_ready_score=1. Retain V819 contract, Victris v20,
+forensic runtime, gate-block and capstone receipts with their original outcomes.
+Isolate generations V780 through V819 byte-for-byte using config["history"] in
+v820-contract-inputs.json. historical_contract_inputs.py and every pre-existing
+shared Python module remain read-only. Verify history.CAPSTONES[815] unchanged.
+Use V819's --diff-filter=a modified_modules() pattern so later task additions
+cannot hide shared edits or invalidate current owned-file qualification.
+
+### SCENARIO-REPORT-9699-AUTHORITY
+
+Reject changed authority bytes, full task object/order/table drift, missing roots,
+changed V815 loader registration and shared edits. OWNED excludes the historical
+loader. Staged and unstaged later additions remain outside current qualification.
+V819 parity retention requires authenticated Exp9687 diagnosis_ready_score=1;
+V819 runtime failure and gate-block receipts remain historical observations.
+
+After V821 activation, V820 inspection selects the byte-preserved V820 design
+and queue. References to the two original checkout roadmap paths resolve only
+to their preserved V820 counterparts and retain the original SHA256 pins.
+Private references remain bound to their own paths; changed or missing archives
+and changed private evidence fail authentication without an active-file fallback.
+
+### REQ-REPORT-9699-GATES: Current milestone qualification
+
+Use gate_policy=current_milestone_only_v1 in every readiness artifact. Require
+nonempty passing owned tests and every existing direct importer (expected zero
+pre-existing importers), scoped Ruff check/format, strict mypy, spec coverage,
+100.0 percent statements across the three owned Python files with zero missing
+or excluded statements, compact sidecar authentication and cold replay. A missing
+or unrun check fails closed. Report monotonic phase_timings_s for authority
+inspection, gating checks, cold replay, health run and publication. Set
+ task_classification=synthesis_only, MODEL_SPECS=[], no_model_load and zero tokens.
+Timing is measurement only; tests SHALL NOT assert wall-clock performance.
+
+### SCENARIO-REPORT-9699-GATES
+
+Failed, absent, duplicate or reordered checks, incomplete coverage and exclusions
+disqualify. Negative/nonfinite or decreasing monotonic phase boundaries fail.
+Health failures and arbitrarily large measured durations cannot change readiness.
+
+### REQ-REPORT-9699-PUBLICATION: Compact replay and bounded health
+
+Finish gating checks before the non-blocking repository health run. Run older
+historical/direct-consumer shards including test_v780_* through test_v819_* and
+the repository Python suite once under a shared 600-second process safety cap.
+Record exact planned, ran, passed, failed, timeout and not-run lists, commands,
+logs and wall_time_s in health_run with affects_gate=false. Publish the primary
+strictly below 10,485,760 bytes using authenticated hashed sidecars and atomic
+primary_publication after adversarial verification, strict verdict-row lint and
+outside-checkout cold replay. Operational and traceability reconciliation remain
+conductor-owned for this task.
+
+### SCENARIO-REPORT-9699-PUBLICATION
+
+Private E2E-018/021 CLI controls exercise valid cold reconstruction and tampered
+aggregate rejection outside the checkout without PYTHONPATH. Reject changed
+sidecars, logs, coverage, work bytes and rehashed readiness claims. Publication
+requires successful validation; health failures never become gate operands.
+
+### REQ-REPORT-9700-AUTHORITY: V820 fixed batch runtime custody
+
+Authenticate Exp9699 contract_ready_score, v819_parity_retained_score and
+static_methods_ready_score=1, pinned passed Exp9687, and the frozen Exp9126
+protocol/Exp9097 roster. Inherit Exp9687 cuda_cublas_fp32 environment, exact
+GPU llama kwargs and memory_clear reset. Pre-existing shared Python files are
+read-only; all implementation belongs to the four Exp9700 owned Python files.
+
+### SCENARIO-REPORT-9700-AUTHORITY
+
+Missing or changed producer bytes, tokenizer/runtime drift or foreign GPU fail
+closed. Record the six frozen pilot identities and zero pre-existing importers.
+A failure before model load is blocked_precondition_failed/blocked_no_run; any
+failure after a completed model load is complete_null_frozen_logit_runtime/null.
+
+### REQ-REPORT-9700-NUMERICS: Constant 256-token causal right padding
+
+For 1<=L<=256, clear native memory, perform exactly one eval(tokens plus EOS
+right padding to256), and retain logits[:L]. Determine EOS and alternate pad
+(0 unless EOS=0, then1) from the embedded model. Under GPU0 GpuLease with one
+resident model and GPU1 untouched, qualify six frozen pilots and synthetic
+answer lengths1/127/128/129. Same-prompt repeats, cross-prompt isolation,
+EOS-versus-alternate padding and every prefix k=1/64/127/128/129 below L must
+be bit-exact, max_abs_logit_error=0, raw_parity=true, top1=1 and NLL delta=0.
+Measure fresh single-call CPU n_batch=n_ubatch=256 references at padded256 on
+pilot units0/1 after GPU unload or in a separate subprocess. Independently
+require top1>=.95, mean NLL delta<=.05 and identifiable Pearson>=.99 for
+NLL/entropy/marginal_energy/spill. Retain diagnostic Exp9687 unpadded CPU
+comparisons. Measure one unchunked1024-token finite float64 cap forward with
+one eval, zero OOM and positive sampled GPU headroom.
+
+### SCENARIO-REPORT-9700-NUMERICS
+
+Reject leakage, state contamination, missing controls, nonfinite arrays, offset
+errors, CPU correlation failure and multiple cap evals. Authenticate raw arrays
+and reconstruct every numerical claim during cold replay.
+
+### REQ-REPORT-9700-BUDGET: Entire roster inside one kernel batch
+
+Tokenize all900 unique answers with embedded tokenizer and require max total
+length<=256. Project three lexical100-qid/300-answer shards using256 evaluated
+tokens per answer, measured costs and disk/memory. No length bucket split is
+permitted. timing_is_gate=false; projected time and all phase durations are
+measurements only. Stop native measurement at3300s. Flush before/after native
+calls and emit a60-second heartbeat. Record monotonic elapsed phase_timings_s
+for authority_inspection_s, model_load_s, gpu_pilot_and_controls_s,
+cpu_reference_s, vram_envelope_s, shard_budget_s, gating_checks_s, health_run_s
+and publication_s, plus runner_identity and GPU telemetry.
+
+### SCENARIO-REPORT-9700-BUDGET
+
+Duplicate/missing units, lengths above256, insufficient disk or memory fail.
+Large timing measurements cannot fail a gate and tests contain no timing bounds.
+
+### REQ-REPORT-9700-PUBLICATION: Current code gates and bounded health
+
+Publish compact experiment_9700_v820_logit_runtime.json with gate_policy=
+current_milestone_only_v1. Both readiness scores require all numerical/resource
+controls and nonempty passing owned tests plus every importer,100.0 percent
+owned statement coverage across all four files with zero exclusions, scoped
+Ruff check/format, strict mypy, spec coverage and cold replay. Run older suites
+and the full Python repository suite once afterward under a shared300s health
+cap; record failures/timeouts with affects_gate=false. Health never alters gates.
+Authenticate bulky sidecars, pass adversarial verification and strict row lint,
+and publish atomically via primary_publication. Only release verified config
+mode=single_pass_padded_n256_cap1024, pad_length=256, cap_length=1024 when ready.
+Operational/BMAD reconciliation is conductor-owned for this task.
+
+### SCENARIO-REPORT-9700-PUBLICATION
+
+E2E-018/021-style private CLI replay outside checkout accepts valid evidence
+and rejects rehashed aggregate tampering, modified arrays/logs/coverage or
+unrun checks. Failed historical health cannot change a current-code verdict.
+### REQ-REPORT-9710-V820: Unconditional compact V820 reconciliation
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate both
+complete V820 contracts and exactly twelve ordered outcomes, Exp9699 through
+Exp9710. Accept canonical primaries or explicit authenticated scheduler skips.
+Preserve V789-V819 original bytes, hashes and verdicts, including retained
+Exp9634/Exp9635 validation. Missing scientific evidence remains terminal blocked.
+Distinguish missing_file, missing_field, false and observed zero. Administrative
+accounting has no positive upstream gate and cannot imply scientific benefit.
+
+Require current owned checks and every direct test importer under
+current_milestone_only_v1, 100 percent owned statements with zero exclusions,
+real outside-checkout CLI E2E-018/021 children, scoped Ruff check/format, strict
+mypy, spec coverage and cold replay. Run bounded older-capstone and repository
+health checks afterward; record every failure and timeout with affects_gate=false.
+Wall-clock measurements never determine a scientific or administrative gate.
+
+Reduce the two static, seven learning and three CES bounds and descriptive
+branches only from independently eligible producer rows. Preserve absence when
+the cohort was never admitted. Report actual Victris v21 continual ledger and
+verification scope separately from requested CFR+ opponent-mixture planning;
+offline checks cannot invent held-out matches. Keep stable historical G1-G4
+publication gates separate from current_science_paper_ready=false.
+
+Store bulky historical outcome and retirement tables in hashed sidecars with
+inline counts and verdict summaries. Keep the primary strictly below 10,485,760
+bytes, targeting 7 MB. Declare synthesis_only, no_model_load, empty MODEL_SPECS,
+zero model counters and monotonic phase durations. Preserve
+historical_contract_inputs.py, research_conductor.py and the exclusion manifest.
+Leave ops/status/traceability reconciliation to the conductor for this task.
+
+#### SCENARIO-REPORT-9710-V820-CONTROLS
+
+Controls reject changed authority, unaccounted tasks, false/zero conflation,
+failed or unrun current checks, excluded statements, oversized primary bytes,
+rehashed scientific claims and altered logs or raw coverage. Health failures
+cannot change readiness. Private CLI children run outside the checkout without
+PYTHONPATH, accept authenticated reconstruction and reject altered evidence.
+
+
+### REQ-REPORT-9722-V821: Unconditional compact V821 reconciliation
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate both
+complete V821 contracts and exactly twelve ordered outcomes, Exp9711 through
+Exp9722. Accept canonical primaries or explicit authenticated scheduler skips.
+Preserve V789-V820 original bytes, hashes and verdicts, including retained
+Exp9634/Exp9635 validation. Missing scientific evidence remains terminal blocked.
+Distinguish missing_file, missing_field, false and observed zero. Administrative
+accounting has no positive upstream gate and cannot imply scientific benefit.
+
+Require current owned tests and every direct test importer under
+current_milestone_only_v1, 100 percent owned statements with zero exclusions,
+real outside-checkout CLI E2E-018/021 children, scoped Ruff check/format, strict
+mypy, spec coverage and cold replay. Run bounded older-capstone and repository
+health checks afterward; record failures and timeouts with affects_gate=false.
+Wall-clock measurements never determine readiness.
+
+Reduce two static, seven learning and three CES bounds and descriptive branches
+only from eligible independent producer units. Preserve absence when the cohort
+was never admitted. Retain historical method authority in hashed sidecars without
+presenting its readiness as current scientific readiness. Report actual Victris
+v22 UP-OCP, monotone nested and harmonic calibration scope separately from
+requested CFR+ opponent-mixture planning; offline checks cannot invent held-out
+matches. Continuation must name Exp9712's actual failed CPU parity operands and
+retain successful deterministic canary and isolated CPU diagnostics.
+
+Recompute stable historical G1-G4 and unmet_gates separately from
+current_science_paper_ready=false. Store bulky historical outcomes and retirement
+tables in hashed sidecars with inline counts and verdict summaries. Keep primary
+bytes strictly below 10,485,760, targeting 7 MB. Declare synthesis_only,
+no_model_load, empty MODEL_SPECS, zero model counters and monotonic phase durations.
+Keep historical_contract_inputs.py, research_conductor.py and the exclusion
+manifest unchanged. Ops/status/traceability reconciliation is conductor-owned.
+
+#### SCENARIO-REPORT-9722-V821-CONTROLS
+
+Reject changed authority, unaccounted tasks, identity and full-contract drift,
+false/zero conflation, failed or unrun current checks, excluded statements,
+oversized primary bytes, rehashed scientific claims and altered logs or raw
+coverage. Health failures cannot change readiness. Private CLI children run
+outside the checkout without PYTHONPATH, accept authenticated reconstruction and
+reject altered evidence. Missing admission leaves all twelve scientific bounds
+unmeasured with zero independent groups; external absence is terminal blocked.
+
+### REQ-REPORT-9711-AUTHORITY: Read-only V821 execution contract
+
+Authenticate exact twelve-task V821 (Exp9711 through Exp9722) parity between
+research-roadmap-vNEXT.md and the activated YAML, including complete task objects.
+Use v821-contract-inputs.json history entries to isolate generations 780..820
+byte-for-byte. historical_contract_inputs.py and all pre-existing shared Python
+modules remain read-only; verify history.CAPSTONES[815] without modifying it.
+Retain original Exp9097 human source, Exp9126 static and Exp9132 online methods,
+Exp9211/9225/9244 reducers, passed V815 Exp9633..9635 validation and passed V819
+Exp9687 parity. Authenticate preserved V820 design/queue, Exp9699 contract,
+Exp9700 forensic null runtime, Exp9701 Victris v21, Exp9702..9704/9709 gate
+blocks, Exp9710 capstone and V820 retro. Historical zeros remain unchanged.
+
+### SCENARIO-REPORT-9711-AUTHORITY
+
+Reject changed authority bytes, shared edits, missing generations, task order,
+prompt/gate changes and altered parity receipts. OWNED excludes the historical
+loader. modified_modules uses --diff-filter=a and ignores later tasks' new files
+while detecting shared modifications, staged edits, removals and renames.
+
+After V822 activation, V821 inspection selects its byte-preserved design and
+queue. Only references to the two original checkout roadmap paths relocate to
+the preserved V821 counterparts; their original SHA256 pins remain mandatory.
+Private evidence retains its own path. Changed or missing archives fail without
+falling back to the active roadmap.
+
+### SCENARIO-REPORT-9722-ROLLOVER
+
+REQ-REPORT-9722-V821 capstone inspection and cold replay remain valid after
+V822 activation. Reading the authenticated checkout V821 capstone manifest
+exposes preserved-path aliases for its original contract keys without changing
+original keys, references, hashes or on-disk bytes. Private manifest copies
+remain unchanged. Original full-contract, outcome and tamper checks still apply;
+V822 continues to authenticate its active contract and preserved V821 roots.
+
+Implementation status (2026-12-02): V821 contract and capstone inspection use
+the preserved V821 design/queue after V822 activation. All 92 affected tests
+pass; fresh unit and real outside-checkout CLI coverage measures 919/919
+statements across nine V821/V822 files, with zero missing or excluded statements.
+Scoped Ruff/format, strict mypy and spec tracing pass. All 35 E2E-018/021 and
+fix-erasure tests and full private E2E-018 qualification pass, including twelve
+mutation controls and cold replay. Original test-function ASTs, pinned manifests,
+roadmap bytes, shared historical loader and conductor remain unchanged.
+
+### REQ-REPORT-9711-GATES: Current milestone qualification
+
+Every readiness artifact declares gate_policy=current_milestone_only_v1.
+Require nonempty passing owned tests plus every existing importer (initially zero),
+scoped Ruff check/format, strict mypy, spec coverage, cold replay and 100.0 percent
+owned statements across all three V821 files with zero missing and zero excluded.
+Fail closed for absent, duplicate, reordered or failed checks. Emit explicit
+phase_timings_s from ordered monotonic boundaries for authority_inspection_s,
+gating_checks_s, cold_replay_s, health_run_s and publication_s. Timing is measured
+only; no wall-clock test assertions. Declare synthesis_only, MODEL_SPECS=[],
+no_model_load, generated_tokens=0 and verifier_is_oracle=false.
+
+### SCENARIO-REPORT-9711-GATES
+
+Missing checks or incomplete coverage disqualify. Negative/nonfinite or decreasing
+phase boundaries fail. Health failures and measured durations never change gates.
+The passed Exp9687 diagnosis receipt remains authenticated byte-for-byte.
+
+### REQ-REPORT-9711-PUBLICATION: Compact atomic publication and bounded health
+
+After gating finishes, run older historical/direct-consumer shards including
+V780..V820 and the Python repository suite once under a shared 600-second safety
+cap. Record exact planned, ran, passed, failed, timeouts, not_run, commands, logs
+and wall_time_s in required health_run with affects_gate=false. Never use health
+as a readiness operand. Publish experiment_9711_v821_contract.json strictly below
+10,485,760 bytes with hashed bulky sidecars, adversarial verification, strict
+verdict-row consistency and atomic primary_publication. Ops and traceability
+reconciliation are conductor-owned for this task.
+
+### SCENARIO-REPORT-9711-PUBLICATION
+
+Private E2E-018/021 CLI replay outside the checkout without PYTHONPATH accepts
+valid cold reconstruction and rejects tampered aggregates, sidecars, raw coverage,
+logs and work bytes. A historical failure cannot change a current-code verdict.
+
+### SCENARIO-REPORT-9710-ROLLOVER
+
+REQ-REPORT-9710-V820 capstone inspection remains valid after V821 activation.
+Reading the authenticated checkout V820 capstone manifest exposes preserved-path
+aliases for its two original contract keys, keeping original keys, references,
+SHA256 pins and on-disk bytes unchanged. Private manifest copies remain unchanged.
+Original full-contract, outcome, drift and outside-checkout replay controls still
+apply. V821 continues to authenticate its own contract and preserved V820 roots.
+
+### REQ-REPORT-9712-CANARY: Serial deterministic runtime ladder
+
+V821 owns only new 9712 modules. Authenticate Exp9711 and the unchanged V820
+baseline. In clean subprocesses with scrubbed CUDA/GGML variables, test boundary-127
+at padded length 256 for twenty consecutive forwards against repeat zero. Try
+GPU0 nographs, nofusion, batch256, nopinned in order; permit GPU1 only after all
+four GPU0 rungs have measured glitches. Stop at the first twenty-for-twenty exact
+rung. Missing runs fail closed; measured failure yields complete_null, never blocked.
+
+### SCENARIO-REPORT-9712-CANARY
+
+Ladder selection rejects incomplete repeats, skips no rung and never lowers the
+zero-error threshold. Reconstruct glitch counts, worst error and first differing
+position from hashed arrays. Zero passing rungs releases no runtime config.
+
+### REQ-REPORT-9712-NUMERICS: Fixed-batch qualification and isolated CPU
+
+Require all six pilot and four boundary units, exact repeats, cross-prompt resets,
+ten alternate-pad controls and thirty-four padded prefix controls. Measure a
+separate single-eval 1024-token cap with batch1024 and three complete fixed256 shard
+budgets. After GPU worker exit, run Units 0 and 1 in a separate CPU process with
+CUDA_VISIBLE_DEVICES="", zero GPU layers and batch256. Authenticate stderr showing
+backend_ptrs.size()==1, no CUDA0 compute buffer and no nonzero GPU offload. Both
+units require top1>=0.95, mean delta NLL<=0.05 and all four Pearson values>=0.99.
+Historical unpadded Exp9687 CPU comparisons are diagnostic only.
+
+### SCENARIO-REPORT-9712-NUMERICS
+
+Reject CUDA-visible CPU workers, missing backend evidence, buffers or GPU layers,
+nonfinite arrays, nonexact controls and unsupported CPU correlations.
+
+### REQ-REPORT-9712-PUBLICATION: Current-code gates and authenticated replay
+
+Emit gate_policy=current_milestone_only_v1, all required monotonic phase durations,
+serial model and lease receipts, telemetry, no generated tokens, strict owned
+checks and 100.0 percent statement coverage over all four files without exclusions.
+Run repository health once after gating under a shared 300-second bound; record
+failures/timeouts with affects_gate=false. Publish compact hashed-sidecar evidence
+atomically after cold replay and generic verifiers. Ops reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9712-PUBLICATION
+
+Reject missing current checks, incomplete coverage and tampered arrays, stderr,
+sidecars or aggregates. Health failures never alter readiness. The private CLI
+supports outside-checkout E2E-018/021 replay without PYTHONPATH.
+
+### SCENARIO-REPORT-9712-FIXTURE-ISOLATION
+
+V821 tests own their deterministic model, work, receipt and runtime fixtures.
+They do not import earlier milestone test modules. Running V821 alongside V820
+must leave V820 authority checks passing with zero external test importers;
+historical runtime sources and existing test assertions remain unchanged.
+
+The pinned V820 artifact actually contains 33 prefix rows (despite the task's
+34-row description). V821 retains all 33 and adds a separately identified
+boundary-1/k=1/alternate-pad prefix intersection before the cap probe, yielding
+34 independently measured prefix controls without duplicating a receipt.
+
+Implementation status (2026-12-02): the four V821-owned 9712 files and
+`tests/python/test_logit_runtime_9712.py` implement these requirements. Eleven
+owned tests, scoped Ruff, strict mypy, spec coverage, zero direct prior importers,
+100.0% statements (465/465, zero exclusions) and cold replay passed. Live GPU0
+rung 1 achieved 20/20 exact repeats and all ten units/34 prefix controls passed.
+The separately isolated CPU backend was verified, but marginal-energy/spill
+Pearson gates failed on both units; the experiment therefore releases no runtime
+configuration. Historical health is recorded separately in the result receipt.
+
+Fixture isolation repair (2026-12-02): V821 owns its test fixture definitions
+instead of importing V820 tests. The added prior-authority regression failed
+before the repair; all eleven original V821 test functions remain unchanged.
+V820 and V821 now pass together (28 tests); fresh unit and outside-checkout CLI
+traces cover all 821 statements across their eight owned files with zero
+exclusions. Both scoped Ruff/format, strict mypy and spec tracing checks pass.
+Historical runtime files and `scripts/research_conductor.py` remain byte-identical.
+
+### REQ-REPORT-9723-AUTHORITY: V822 execution contract and immutable lineage
+
+Exp9723 must authenticate exact full-object, ordered twelve-task parity between
+V822's active YAML and human/machine design (Exp9723 through Exp9734). Isolate
+V780 through V821 byte-for-byte using only config["history"] in the new V822
+manifest. Keep historical_contract_inputs.py and all pre-existing shared Python
+modules unchanged, including history.CAPSTONES[815]. Retain authenticated passed
+V815 Exp9633–Exp9635 and V819 Exp9687 diagnosis_ready_score=1 receipts. Authenticate
+Exp9097, Exp9126, Exp9132, Exp9211, Exp9225, Exp9244 and preserved V821 design,
+queue, manifests, Exp9711 contract, Exp9712 forensic null, Exp9713 Victris v22,
+Exp9714–Exp9716/Exp9721 gate blocks, and Exp9722 capstone without promoting old scores.
+
+### SCENARIO-REPORT-9723-AUTHORITY
+
+Reject authority hash drift, task edits, reordering, shared-module changes and
+Git inspection failure. The --diff-filter=a discovery must isolate later tasks'
+new Python files while detecting modified, deleted and renamed shared modules.
+V822 tests define local fixtures and introduce zero pre-existing test importers.
+
+After roadmap rollover, V822 SHALL select its byte-preserved design and queue.
+Only references to the two original checkout roadmap paths relocate to these
+archives, retaining their original SHA256 pins. Changed or missing archives and
+changed private evidence SHALL still fail authentication, even if the live
+roadmap happens to match the original bytes.
+
+### REQ-REPORT-9723-GATES: Current-code checks and measured phase boundaries
+
+Use gate_policy=current_milestone_only_v1 for every readiness artifact. Require
+nonempty passing owned/importer tests, scoped Ruff check/format, strict mypy,
+spec coverage, cold replay and 100.0 percent owned statement coverage over the
+three new V822 Python files, with zero missing/excluded statements. Missing checks
+fail closed. Emit synthesis_only, no_model_load, MODEL_SPECS=[], generated_tokens=0
+and nonnegative durations from ordered monotonic boundaries for authority_inspection_s,
+gating_checks_s, cold_replay_s, health_run_s and publication_s. Duration is a
+measurement and new tests must not assert real wall-clock performance.
+
+### SCENARIO-REPORT-9723-GATES
+
+Reject absent/duplicate/failed checks, partial or excluded coverage and changed
+coverage data. Retain V819 parity only when its original pinned bytes and passed
+score authenticate. Reject decreasing/nonfinite phase boundaries. Older failures
+and timeouts never alter any current-code gate or verdict.
+
+### REQ-REPORT-9723-PUBLICATION: Compact replay and bounded repository health
+
+After gating, run older V780–V821 and direct-consumer health shards and the
+repository Python suite with one total 600-second safety cap. Record exact planned,
+ran, passed, failed, timeouts, not_run, elapsed time and affects_gate=false in
+health_run. Keep the primary strictly below 10,485,760 bytes using authenticated
+hashed sidecars. Cold replay must reauthenticate operands and reproduce the full
+reduction. Run adversarial_verify and strict verdict-row lint and publish atomically
+through primary_publication. Ops/status/traceability reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9723-PUBLICATION
+
+Accept authentic cold replay from outside the checkout without PYTHONPATH; reject
+tampered primaries, logs, coverage, historical roots and sidecars. Exercise CLI
+publication and invalid-date paths. Health receipts stay separate from current
+gating receipts, including when a shard times out or cannot run within the cap.
+
+### REQ-REPORT-9724-AUTHORITY: Frozen, label-blind V822 runtime authority
+
+Authenticate Exp9723 contract_ready_score, v819_parity_retained_score and
+static_methods_ready_score, the pinned Exp9687 and Exp9712 receipts, frozen
+Exp9126 reducer, cached_current_model(gpu_index=0), GPU0 and 2 GiB private disk.
+Preserve every earlier source. V822 tests use local fixtures and do not name or
+import earlier V821 runtime modules or their experiment. Generate zero tokens.
+
+### SCENARIO-REPORT-9724-AUTHORITY
+
+Reject changed authorities, reducer, native libraries, model or external importers.
+Keep the V821 zero_pre_existing_importers check green.
+
+### REQ-REPORT-9724-ABLATION: Serial isolated CPU and four CUDA configurations
+
+First evaluate all six pinned pilot units at pad_length=256 in a clean CPU child
+with CUDA_VISIBLE_DEVICES="", n_gpu_layers=0, n_batch=n_ubatch=256, n_ctx=2048,
+flash_attn=False and logits_all=True. Require backend_counts=[1], no CUDA compute
+buffer and no offloaded GPU layers. Save authenticated cpu-0.npy through cpu-5.npy.
+Run four clean GPU0 children with graphs disabled: FP32, default, FP32/no-fusion,
+and FP32/batch256. Compare Units 0 and 1 against fresh CPU arrays. Select the first
+configuration with all four per-unit correlations >=0.99, otherwise maximize the
+minimum energy/spill correlation with stable configuration-order ties. Report time.
+
+### SCENARIO-REPORT-9724-ABLATION
+
+Reject missing ablation units, nonfinite correlations and false CPU isolation.
+Exercise strict selection, pooled-energy selection, ties and deterministic fallback.
+
+### REQ-REPORT-9724-CONTROLS: Determinism, causality and resource qualification
+
+Require 20 bit-exact boundary-127 canary repeats with zero glitches. On a glitch,
+try remaining configurations in ablation order and fail closed if none qualifies.
+Retain the frozen 83-forward padded qualification across six pilot and four
+boundary units, EOS/alternate-pad equality, all original padded prefix cutoffs and
+the supplemental alternate-pad boundary-1 prefix. Require every raw error=0.
+Evaluate a separate unpadded 1024-token cap with batch1024, one eval, no OOM, finite
+float64 reductions and timestamped VRAM/headroom. Require three complete 300-answer
+shards with pad256, no length-bucket splits and at least 2 GiB free private disk.
+Projected duration is a measurement, never a numerical gate.
+
+### SCENARIO-REPORT-9724-CONTROLS
+
+Reject any missing primitive, nonzero repeat/prefix/padding error, canary glitch,
+wrong batch or device, incomplete shard or cap failure. Keep one model resident.
+
+### REQ-REPORT-9724-ALIGNMENT: All-six probability, pooled energy and feature bounds
+
+Use all 449 answer tokens and 443 within-answer spill transitions. On each unit,
+require top1>=0.95, NLL MAE<=0.05, NLL/entropy r>=0.99 and energy/spill r>=0.95.
+Pool within-unit statistics without inventing cross-answer transitions: require
+NLL/entropy r>=0.99, energy/spill r>=0.985, energy MAE<=0.30, spill MAE<=0.45.
+Frozen Exp9126 feature MAEs must be <=[0,0.05,0.05,0.25,0.30,0.35,0.05].
+Select strict_per_unit_r99 only when every statistic on all six units clears0.99;
+otherwise label all6_pooled_energy_and_feature_parity. All four checks must pass.
+
+### SCENARIO-REPORT-9724-ALIGNMENT
+
+Accept supported short-answer energy-scale differences only with simultaneous
+probability, per-unit energy floor, pooled and seven-feature evidence. Reject
+missing units, wrong sample counts, nonfinite or threshold-breaking statistics.
+
+### REQ-REPORT-9724-PUBLICATION: Current-code gates and authenticated publication
+
+Use gate_policy=current_milestone_only_v1. Gate on all current-module importers,
+owned tests, zero pre-existing importers, 100.0 percent statement coverage over all
+four owned Python files with zero exclusions/missing statements, Ruff check/format,
+strict mypy, spec coverage and cold replay. Run older runtime and repository tests
+once afterward with a shared 300s safety cap; health_run records failures/timeouts
+and affects_gate=false. Preserve monotonic phase durations, progress/heartbeats,
+current-work receipts and serial runner identity. Live failures emit complete_null_
+frozen_logit_runtime; release a qualified config only for both readiness scores=1.
+Authenticate sidecars, run adversarial verification and strict row lint, and publish
+atomically below10 MB. Ops/status/traceability reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9724-PUBLICATION
+
+Reject changed arrays, stderr, source, coverage, validation logs or headline fields
+on cold replay. Exercise CLI worker, date rejection, replay and atomic publication.
+Historical failures/timeouts and measured wall time do not change current gates.
+
+V822 publication compatibility: retain the requested runtime protocol identifier
+`live_gpu_cuda_qwen35_padded_n256_deterministic_v822` in inference_substrate_id.
+Append `_gguf` in inference_substrate to identify real model execution explicitly;
+the unchanged verifier treats a bare deterministic name without a model-format
+marker as a non-live claim. This annotation changes no qualification gate.
+
+Exact identity controls in primary rows report bit_exact and zero raw/statistical
+errors. Keep their redundant derived top-1 identity rates in the authenticated
+runtime sidecar, since strict row lint interprets a positive agreement paired
+with zero error as a claimed two-sided improvement. CPU/GPU probability agreement
+remains explicit in cpu_reference_rows and ablation_rows.
+### REQ-REPORT-9512-V812: Frozen logit shard custody carried into V822
+
+The reused task identifier was absent from this spec. Its carried-forward obligation
+is explicit here: retain every intended lexical qid and sibling, original roles,
+label-free question/answer features, frozen model custody, and replayable token
+statistics. Failed and empty answers keep their intended slots.
+
+### SCENARIO-REPORT-9512-V812
+
+A missing source, altered model, omitted sibling, changed role, empty forward,
+or changed sidecar prevents shard readiness. No replacement answer is admitted.
+
+### REQ-REPORT-9726-V822: Qualified frozen Qwen shard collection
+
+Exp9726 SHALL authenticate Exp9723 source readiness and Exp9724 runtime and shard
+readiness by exact bytes before loading GPU0. The shared V822 collector supports
+lexical ranges A=0:100, B=100:200 and C=200:300, all three siblings per qid.
+Apply the complete qualified runtime config, clear native memory between answers,
+pad each qualified forward to 256 with embedded EOS, and slice real logits before
+Exp9126 chunk128 float64 reductions. Question/answer caps remain 256/768.
+Retain per-token statistics and designated first20-qid first8-position float64
+vectors under hashed sidecars. Checkpoint each qid and resume only exact matching
+input/config/code hashes, with no duplicate completed unit. Preserve original roles.
+
+### SCENARIO-REPORT-9726-V822
+
+Controls reject source/config/hash drift, missing resources, duplicate or incomplete
+rosters, changed resume ledgers, missing vectors and rehashed statistic tampering.
+Independent scalar recomputation checks raw vectors and sufficient statistics.
+Native failure retains the intended unit and attempted-load receipts. Progress and
+60-second heartbeats supervise calls. Measurement stops at 3300 seconds.
+
+### REQ-REPORT-9726-PUBLICATION: Current-code qualification and honest outcomes
+
+Readiness requires all300 valid nonempty records, exact custody, owned unit and
+real-child statement coverage100 with zero exclusions, scoped Ruff, strict mypy,
+spec tracing and outside-checkout E2E-018/021 success/refusal/tamper replay.
+Run bounded repository health after owned checks; failures/timeouts never alter
+the gate. Publish through primary_publication with all task-required fields,
+current_milestone_only_v1, measured monotonic timings, GPU telemetry, one resident
+model, runner identity and exposed-development independent_generalization_score=0.
+
+### SCENARIO-REPORT-9726-PUBLICATION
+
+Missing authority publishes complete_blocked with blocked_no_run and explicit
+failed operands. Incomplete collected rows never produce readiness1. Private CLI
+replay accepts authentic bytes and rejects changed rows and sidecars. Wall-clock
+measurements have no pass/fail threshold except process safety and substrate floor.
+
+### REQ-REPORT-9513-V812: Complete frozen shard B custody
+
+The carried shard-B identifier SHALL retain all lexical qids 100:200 and their
+three siblings. Keep original TRAIN/CAL/TEST roles, source identities, and failed
+answer slots. Only question and answer text may enter the frozen model.
+
+### SCENARIO-REPORT-9513-V812
+
+Missing siblings, changed roles, changed input bytes, empty forwards, and altered
+statistics SHALL prevent readiness. No difficult answer may be replaced.
+
+### REQ-REPORT-9727-V822: Collect and qualify frozen shard B
+
+Exp9727 SHALL reuse the unchanged Exp9726 collector with authenticated Exp9723
+and Exp9724 bytes. Apply Exp9724's exact qualified_runtime_config, including its
+selected CUDA environment, embedded EOS padding to 256, and memory_clear reset.
+Slice real positions before the frozen chunk128 float64 reductions. Retain
+hashed token statistics, checkpoints, and full vectors for the first 20 lexical
+shard-B qids at their first eight answer positions. Pin shared code as sources.
+Readiness requires all 300 nonempty forwards, current custody, and every owned
+check. Owned unit and actual child-process coverage SHALL cover every statement
+with zero exclusions. Private E2E-018/021 replay SHALL accept authentic evidence
+and reject rehashed tampering. Repository health runs afterward with a timeout
+and never changes readiness. Publish one primary through primary_publication.
+Report phase timings, GPU telemetry, exact runtime config, independent sample
+size, and exposed-development scope with independent_generalization_score=0.
+
+### SCENARIO-REPORT-9727-V822
+
+Missing authority or GPU resources SHALL produce terminal complete_blocked
+evidence with explicit operands and operation-accurate counters. Changed source,
+roster, score, or sidecar bytes SHALL fail cold replay outside the checkout.
+
+### REQ-REPORT-9514-V812: Preserve the complete frozen shard C
+
+Exp9728 SHALL retain lexical qid indices 200:300 from the authenticated original
+900-answer roster, including all three siblings and original TRAIN/CAL/TEST roles.
+Question and answer text alone may enter the model. Missing, failed, or empty
+answers remain in their intended slots and prevent readiness.
+
+### SCENARIO-REPORT-9514-V812
+
+Shard C contains exactly 100 qids and 300 unique answers. Controls SHALL reject
+missing siblings, source identity or role drift, and empty or altered forwards.
+
+### REQ-REPORT-9728-V822: Collect and qualify frozen shard C
+
+Exp9728 SHALL reuse the unchanged Exp9726 collector after byte-authenticating
+Exp9723 source_ready_score=1 and Exp9724 logit_runtime_ready_score=1 and
+shard_feasible_score=1. Apply the exact qualified_runtime_config, including
+selected CUDA environment, GPU0, embedded EOS padding to256 and memory_clear.
+Slice real positions before Exp9126 chunk128 float64 reductions. Retain token
+statistics, hashed checkpoints and full vectors for the first20 lexical shard-C
+qids at their first8 answer positions. Pin unchanged shared code as sources.
+Readiness requires all300 nonempty forwards, current model custody and every
+owned check under gate_policy=current_milestone_only_v1. Require100 percent
+owned statement coverage including real child processes, with zero exclusions.
+Run scoped Ruff, strict mypy, spec coverage and private E2E-018/021 cold replay.
+Run repository health afterward under a timeout and record failures separately.
+Publish through primary_publication after adversarial and strict row checks.
+Report monotonic phase timings, GPU telemetry, one resident model and exposed
+development scope with independent_generalization_score=0. Measurement stops
+at3300s; wall-clock measurements otherwise cannot change a gate.
+
+### SCENARIO-REPORT-9728-V822
+
+Outside-checkout replay accepts authentic private evidence and rejects changed
+sources, roles, roster, statistics, producer identity and rehashed scores. Missing
+resources produce terminal blocked_no_run before loading; attempted loads keep
+their operation-specific receipts. Repository health never changes readiness.
+Missing owned checks SHALL fail the gate. Health failures SHALL remain visible
+without changing a valid current-code gate. Wall-clock timings are measurements;
+only process safety timeouts and the substrate fabrication floor remain gates.
+
+
+### REQ-REPORT-9515-V812: Exact cohort admission and separate fit views
+
+Admit only the original Exp9097 population: 900 answer slots, 300 qids,
+TRAIN150/CAL50/TEST100, with original sibling identities and order. Preserve
+failed and empty slots. Authenticate producer paths, hashes and readiness
+operands. Missing files, missing fields and observed zero are distinct.
+Cold-recompute retained full-vocabulary vectors and all token indexing and
+cross-chunk spill reductions. Reject scoring labels and aggregate-only evidence.
+Static preprocessing fits TRAIN150 only. Online preprocessing fits the frozen
+initial100 only, with stream50 retained separately. Evaluator labels remain in
+private original authority. Retain CES entropy, per-answer upper-tail NLL and
+GURI candidate identities on their exact available raw-vector support.
+
+### SCENARIO-REPORT-9515-V812
+
+Private fixtures accept the full population and reject duplicates, altered roles,
+labels in scoring inputs, token offsets, raw-vector drift and favorable subsets.
+Changing future features cannot change either fitted preprocessing state.
+Outside-checkout CLI replay accepts exact evidence and rejects rehashed tampering.
+
+### REQ-REPORT-9729-V822: Uniform padded custody and current-code qualification
+
+Exp9729 authenticates Exp9726/9727/9728 readiness and Exp9724's exact
+single_pass_padded_n256_cap1024 configuration, model, embedded tokenizer and
+native build hashes for every admitted slot. No model loads or calls occur.
+Admission readiness measures complete custody and parity, independent of gain.
+All owned statements, including child CLI processes, require 100 percent coverage
+with zero exclusions. Current owned checks and direct importers govern readiness
+under current_milestone_only_v1. A subsequent bounded repository health run records
+failures and timeouts without changing gates. Record measured monotonic phase
+boundaries. Publish only through primary_publication after adversarial, strict-row
+and cold-replay checks. External absence produces complete_blocked evidence.
+
+### SCENARIO-REPORT-9729-V822
+
+Controls reject mismatched padded configuration, native hashes, shard gates,
+missing validation, changed sidecars and altered readiness. Health failures do not
+change a valid admission. All declared current model counters remain zero.
+
+### REQ-REPORT-9516-V812: Frozen static human binary-energy training
+
+Train the Exp9126 five binary Gibbs arms with seven frozen features and original
+TRAIN150/CAL50/TEST100 roles. TRAIN alone fits median imputation and population
+scaling; no generator identity or evaluator masks enter a design. Use ridge .01,
+zero-start L-BFGS-B (maxiter2000, gtol1e-7, ftol1e-12), finite parameters and
+gradient infinity norm <=1e-6. Choose CAL logloss temperature from .5,1,2,4,
+ascending ties; accept <=.1, reject >=.9, otherwise escalate, including empties.
+
+#### SCENARIO-REPORT-9516-V812: Label isolation and replayable decisions
+
+Whole TRAIN qids donate cyclic successor labels with sibling positions fixed.
+Report actual label changes. Seal all five arms' TEST raw logits, probabilities,
+typed decisions, transforms and parameters before any evaluator file access.
+Exposed development evidence cannot establish independent generalization.
+
+### REQ-REPORT-9730-V822: Current-code static-energy qualification
+
+Exp9730 SHALL authenticate exact hashes and gates for Exp9729 admission and
+Exp9723 static methods plus Exp9126 frozen protocol. Missing files, missing fields
+and observed zero SHALL remain distinct operands in terminal blocked evidence.
+V822-owned files alone implement new behavior; historical shared modules remain
+unchanged. Readiness depends on complete finite predictions, convergence,
+provenance and all current owned/direct-importer checks; scientific benefit is
+reserved for Exp9732. No LLM load, forward or generation is performed.
+
+#### SCENARIO-REPORT-9730-V822: Checked local publication
+
+Retain 1500 TEST arm slots across 100 independent qids, parameter and prediction
+sidecars, actual donor changes, monotonic phase timings, synthesis_only task
+classification and zero invocation counters. Require 100 percent owned unit and
+child statement coverage with zero exclusions, scoped Ruff/strict mypy/spec
+checks, outside-checkout CLI success/refusal/rehashed-tamper controls and primary
+publication scanners. After gating, record private historical E2E-018/021 and one
+time-limited full Python suite as health_run with affects_gate=false. Every
+readiness artifact declares current_milestone_only_v1. Ops/BMAD reconciliation
+is conductor-owned for this task.
+
+### REQ-REPORT-9517-V812: Frozen delayed-learning lineage carried into V822
+
+Exp9731 SHALL reuse the six Exp9132 arms, original initial100/online50/CAL50/
+TEST100 rosters, fixed 57-column cubic basis, AdaGrad and temperature updates,
+initial-state CAL guard, donor map, and seven benefit bounds without mutation.
+All 18 predictions for a question precede release of the previous question.
+TEST labels SHALL stay outside learner requests, promotion and shadow selection.
+
+### SCENARIO-REPORT-9517-V812: Non-interfering diagnostic streams
+
+Selective-deferral and CA-OCRC authorities are independently pinned. Their
+absence blocks only the corresponding shadow. Shadow updates use separate
+coefficient and accumulator copies. Descriptive paper-inspired diagnostics
+SHALL state their formulas and limitations; they are not theorem replications.
+
+### REQ-REPORT-9731-V822: Recoverable small-head learning and scoped qualification
+
+Authenticate Exp9729 admission_ready_score=1 and Exp9723 online_methods_ready_score=1
+and exact producer bytes before fitting. Fit transforms on initial100 only.
+Persist primary predictions, raw logits, pre/post update snapshots, optimizer
+memory, pending feedback and acknowledgments atomically. Real exit73 children
+at prediction fsync, feedback receipt and replacement SHALL resume to exactly
+the uninterrupted state and predictions. Seal initial and every post-update
+TEST predictions without opening TEST labels; evaluation follows sealing.
+
+Readiness requires causal execution, exact recovery and every executed current
+code check, including 100 percent owned statement coverage with zero exclusions,
+Ruff check/format, strict mypy, spec tracing and outside-checkout CLI replay.
+Readiness SHALL NOT require scientific improvement or elapsed-time thresholds.
+Run older E2E-018/020/021 and one time-limited repository health check afterward;
+record failures and timeouts in health_run with affects_gate=false. Every score
+artifact declares gate_policy=current_milestone_only_v1. MODEL_SPECS is empty,
+with zero model loads, forwards and generated tokens. Publication is local via
+primary_publication; the conductor owns ops and traceability reconciliation.
+
+### SCENARIO-REPORT-9731-V822: Sealed evidence, causal controls and tamper refusal
+
+Private real CLI children SHALL work outside checkout without PYTHONPATH,
+accept valid cold replay and reject changed or rehashed trajectory summaries.
+Tests SHALL check missing and zero gate operands, independent shadow failure,
+future-label isolation, exact frozen learner parity, three hard exits, raw
+logits, finite diagnostic telemetry and label-query counts. Paper-inspired
+observational shadows SHALL use only permitted released labels and CAL residuals;
+they cannot change primary states, promotion or benefit bounds. Report ten
+independent streams, 50 online questions and 100 retained questions separately.
+
+### REQ-REPORT-9518-V812: Frozen decision audit compatibility
+
+SCENARIO-REPORT-9518-V812: A carried audit SHALL keep the original two static
+bounds and seven online bounds. Secondary diagnostics SHALL never rescue them.
+CES uses the pooled A1-correct TRAIN150 token entropy empirical CDF. Its score
+is sqrt(F0(mean entropy) * F0(max entropy)). Freeze F0 before TEST reduction.
+
+### REQ-REPORT-9732-V822: Independent decision audit
+
+SCENARIO-REPORT-9732-V822: Authenticate Exp9729 admission and Exp9730/9731
+predictions separately. Authenticate Exp9211/9225/9244 secondary authorities
+independently. Missing evidence blocks only dependent branches. Record exact
+paths, hashes and gate operands. Recompute static Brier and accepted risk,
+10000 paired qid draws (777121, tail .05/2), exact half-coverage reselection,
+10000 whole-stream seven-bound draws (778135, tail .05/7), exact recovery,
+population Brier moments without clamping, and CES ranking comparisons
+(782190, tail .05/3). Preserve 40 future and 100 unique retention qids.
+
+SCENARIO-REPORT-9732-SLICES: Compute qualified ambiguity, IPW deferral, fixed
+spline support, qid-cluster conformal risk and CA-OCRC descriptive reductions.
+Report partial-verification costs, abstention curves, stability/plasticity,
+rare-error logarithmic floors, carried V812/V822 diagnostic proxies and deferred
+external leads with explicit limits. No diagnostic changes a frozen gate.
+
+SCENARIO-REPORT-9732-VALIDATION: Write tests before implementation. Require
+100 percent owned unit/child statements with zero exclusions, scoped Ruff,
+strict mypy, spec tracing, outside-checkout CLI replay and tamper rejection.
+Record bounded older suites after gating as health_run, affects_gate=false.
+Publish locally through primary_publication with current_milestone_only_v1.
+Use MODEL_SPECS=[] and no model loads, forwards or generation. Emit monotonic
+phase timings. Ops and traceability reconciliation remain conductor-owned.
+
+### REQ-REPORT-9519-V812: Complete service cost boundary (carried into V822)
+
+The cost experiment retains cold model loads, uncached raw-text verification,
+cached heads, durable updates, rejected proposals, CAL guards, and recovery.
+Only measured, nonoverlapping fractions support Amdahl limits. External hardware
+references never establish local FPGA, TSU, optical, ASIC, or GPU-CFR speedups.
+
+#### SCENARIO-REPORT-9519-V812
+
+An unavailable operand remains named and unmeasured. A ready static service can
+run when online evidence is unavailable. Scientific benefit is not eligibility.
+
+### REQ-REPORT-9733-V822: Qualified padded complete cost measurement
+
+Authenticate exact producer hashes and integer readiness fields before loading.
+Bind Exp9724's complete qualified runtime configuration without changing its
+batch size or CUDA environment. Use its embedded EOS padding token at L_pad=256.
+Use only GPU0 under an exclusive lease. Resolve the requested cached Qwen GGUF
+and authenticate its bytes and native libraries. Leave GPU1 untouched.
+
+Freeze original first20 TEST qids and all60 siblings before seeded ordering
+(seed776108). Three fresh serial processes measure each available static and
+online arm independently. Compare probabilities with atol1e-5/rtol1e-4 and typed
+decisions exactly. Retain failed and censored denominators. Count actual loads
+and teacher-forced forwards; generated_tokens=0. Report clocks without latency
+gates. Nested component clocks must not overlap. Durable six-arm adaptation
+includes guards, proposals, rollback, acknowledgment, serialization, atomic
+write/fsync, final drain, and genuine hard-exit recovery. Monitoring clocks name
+descriptive proxy scope and shared work rather than allocating invented costs.
+
+#### SCENARIO-REPORT-9733-V822-CONTROLS
+
+Missing bytes, changed hashes, boolean readiness, absent fields, runtime drift,
+output mismatch, incomplete measurement, and missing validation prevent the
+corresponding readiness claim. A blocked-no-run result has no invented clocks.
+Health failures and timeouts never change a current-code gate. Replay rejects
+modified evidence, even if a summary checksum is recomputed.
+
+#### SCENARIO-REPORT-9733-V822-CLI
+
+Private outside-checkout CLI controls cover valid replay, tampering, date
+rejection, blocked publication, and child execution. Owned unit and subprocess
+coverage has100 percent statements and zero exclusions. Scoped Ruff, strict
+mypy, spec tracing, adversarial verification and strict row consistency must
+run. A time-limited repository health run follows gating checks. Publish only
+through primary_publication. Report gate_policy=current_milestone_only_v1.
+
+#### SCENARIO-REPORT-9733-V822-POST-LOAD-BLOCK
+
+A failed output-matching gate after an authenticated model attempt remains
+blocked with model_load_no_generation. It cannot become blocked_no_run.
+Retain the unchanged adversarial scanner's exact contrary flag and exit code.
+The V822 publisher may adjudicate only this single flag using validated current
+operation receipts under the operator policy. Any additional flag, altered log,
+missing attempt, invalid receipt, or failed replay still rejects publication.
+
+### REQ-REPORT-9734-V822: Unconditional twelve-outcome reconciliation
+
+Extends REQ-REPORT-9520-V812 and SCENARIO-REPORT-9520-V812. Authenticate both
+complete V822 contracts and eleven upstream outcomes before adding the owned
+capstone outcome. Preserve V789-V821 references and original hashes inside
+v822-capstone-inputs.json. Keep historical_contract_inputs.py unchanged.
+Recompute the two static, seven learning and three CES bounds from authenticated
+eligible rows through existing audit reducers. Keep descriptive branches separate
+from primary benefit. Exclude flagged or blocked producers from scientific claims.
+Keep Exp9733's failed operands and costs as retained observations only. Preserve
+Exp9634/9635 validation and distinguish Victris offline COMA/ATTS/GMOCP checks
+from the requested CFR+ opponent-mixture search and unavailable held-out matches.
+
+Require current owned checks and every direct test importer under
+current_milestone_only_v1. Require 100 percent new statements with zero exclusions,
+including private outside-checkout E2E-018/021 CLI children, scoped Ruff, strict
+mypy and spec tracing. Run historical and repository health once afterward under
+safety timeouts. Record all failures and timeouts with affects_gate=false.
+Wall-clock measurements never decide readiness. Publish checked bytes through
+primary_publication. Keep historical G1-G4 separate from current science readiness.
+Store bulky outcome, retirement and scientific tables in hashed sidecars. Keep
+primary bytes below 10485760, targeting 7 MB. Declare synthesis_only, no_model_load,
+empty MODEL_SPECS, zero invocation counters and monotonic phase durations.
+The conductor owns ops/status, ops/changelog and BMAD reconciliation for this task.
+
+#### SCENARIO-REPORT-9734-V822-CONTROLS
+
+Tests first reject changed contracts, missing accounting, wrong identity, false/zero
+conflation, failed or missing current checks, excluded statements, oversized bytes,
+rehashed claims and altered logs or coverage. Failed health never changes the gate.
+Recomputation must agree with Exp9732's retained bounds. A blocked or flagged cost
+producer cannot supply an eligible hardware benefit. Private CLI replay accepts
+valid evidence and rejects rehashed claims without PYTHONPATH outside checkout.
+
+#### SCENARIO-REPORT-9734-ROLLOVER: Preserve capstone authority after V823 activation
+
+The authenticated checkout V822 capstone manifest SHALL expose preserved-path
+aliases for its original contract keys without changing original keys, references,
+hashes or file bytes. Private manifest copies remain unchanged. Contract and
+capstone inspection and outside-checkout CLI replay SHALL continue to authenticate
+the V822 contracts after the active roadmap advances to V823.
+
+#### REQ-REPORT-9734-PRIVATE-OUTPUT: Private capstone invocation custody
+
+The V815–V821 capstone commands and their V822 driver consumer SHALL locate
+invocation scratch under the requested output directory when `--output` is
+provided. Without that option, scratch remains under the canonical results
+directory. Private qualification must not write intermediate candidates to the
+repository or depend on a rename across filesystems under parallel test isolation.
+
+#### SCENARIO-REPORT-9734-PRIVATE-OUTPUT
+
+For each capstone command, capture the raw path passed to inspection both with
+and without a private output. Require the selected results root in each case.
+The unchanged orchestration/publication tests must also pass with xdist workers
+and the repository's normal artifact guards enabled.
+
+Repair verification (2026-12-02 UTC): all 704 focused tests pass, including the
+unchanged contract/capstone assertions, added rollover controls and private-output
+checks under xdist. Unit and outside-checkout CLI traces cover all 1,661 statements
+in fourteen affected/consumer files with zero exclusions. Scoped Ruff/format,
+strict mypy and spec tracing pass. AST checks preserve all 119 original functions
+across seven test modules; pinned manifests, active roadmap, historical loader and
+conductor retain their original hashes. Global suite/traceability limitations are
+recorded separately in ops/status.md and do not constitute a whole-repository pass.
+
+
+### REQ-REPORT-9735-AUTHORITY: V823 parity and read-only historical receipts
+
+Qualify exactly the twelve activated V823 tasks Exp9735–Exp9746 by comparing
+complete machine-readable design/YAML objects, ordered IDs, task digests and
+human task rows. Authenticate immutable upstream Exp9097, Exp9126, Exp9132,
+Exp9211/9225/9244, Exp9633–9635 and Exp9687 receipts. Isolate V780–V822
+byte-for-byte through v823-contract-inputs.json and private copies. Read
+historical_contract_inputs.py and history.CAPSTONES[815] without mutation.
+Create only V823-owned Python modules, CLI and local test fixtures; later task
+additions must not be mistaken for edits of pre-existing shared modules.
+Authenticate V822 preserved design/queue, contract/capstone inputs, operational
+retro and Exp9723–Exp9734. v822_lineage_retained_score is one only when all
+V822 preservation and passed receipts plus Exp9733 forensic failure authenticate.
+
+### SCENARIO-REPORT-9735-AUTHORITY
+
+Reject changed hashes, reordered tasks, changed task fields, shared module edits
+and missing V822 receipts. Preserve the eleven passed receipts including null
+scientific verdicts, and retain Exp9733 service_cost_ready_score=0 with its
+flagged forensic receipt. Historical and private source bytes must match.
+
+#### SCENARIO-REPORT-9735-ROLLOVER: Retain V823 authority after V824 activation
+
+After activation advances the live roadmap, V823 SHALL read its byte-preserved
+design and queue. Only the two original checkout roadmap references SHALL
+relocate, retaining their original SHA256 pins. Missing or changed archives and
+changed private evidence SHALL fail closed. Reading the authenticated checkout
+V823 capstone manifest SHALL expose preserved-path aliases in memory while
+retaining original keys, references and file bytes. All original complete-contract
+mutation assertions SHALL remain unchanged.
+
+Implementation status (2026-12-03): preserved authority selection and strict
+reference relocation are implemented in v823_contract_evidence.py; the V823
+capstone authenticates canonical relocation entries while retaining manifest
+aliases. All 132 current tests, 305 V817–V822 compatibility tests and 35
+E2E/fix-erasure tests pass. Unit and actual subprocess coverage across the nine
+current modules/CLIs is 851/851 statements, with zero exclusions. All original
+V823 test functions, pinned manifests, roadmap bytes, conductor and shared
+historical loader are preserved.
+
+### REQ-REPORT-9735-GATES: Current milestone checks and monotonic phases
+
+Use gate_policy=current_milestone_only_v1 in every scored artifact. Readiness
+requires V823-owned tests plus every direct importer (zero pre-existing), scoped
+Ruff check/format, strict mypy, spec coverage, measured 100.0 percent owned
+statement coverage with zero exclusions, and cold replay. Missing or unrun
+checks fail closed. Emit nonnegative durations from ordered monotonic boundaries
+for authority_inspection_s, gating_checks_s, cold_replay_s, health_run_s and
+publication_s. Timing is measurement only; tests shall not assert wall time.
+The task is synthesis_only, MODEL_SPECS=[], no_model_load and generated_tokens=0.
+
+### SCENARIO-REPORT-9735-GATES
+
+An absent, failed or duplicated current check, missing statement, excluded line
+or pre-existing importer disqualifies readiness. Ordered monotonic boundaries
+permit zero durations and reject nonfinite or backward boundaries. Historical
+failures and timeouts never change current gates or verdicts.
+
+### REQ-REPORT-9735-PUBLICATION: Compact replay and bounded health
+
+After all gating checks, run historical/consumer shards and the repository
+Python suite within a shared 600-second safety budget. Record exact planned,
+ran, passed, failed, timeout and not-run lists, commands, logs and elapsed
+seconds in health_run with affects_gate=false. Keep the primary strictly below
+10,485,760 bytes using hashed sidecars. Authenticate replay operands and recompute
+the full reduction. Run adversarial_verify.py and strict verdict-row lint before
+atomic primary publication. Ops/status/traceability reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9735-PUBLICATION
+
+Outside-checkout E2E-018/021 CLI replay accepts authentic evidence and rejects
+tampered primaries, coverage, logs, roots and sidecars. CLI invalid-date and
+publication failure paths fail closed. Health records every failed or timed-out
+shard without affecting readiness; no model is loaded.
+
+## V823 runtime determinism isolation (Exp9736)
+
+### REQ-REPORT-9736-ISOLATION: Five serial device and synchronization controls
+
+Measure 200 boundary-127 forwards padded to 256 on all five ordered rungs:
+GPU0 FP32, GPU0 FP32 blocking/no-pinned, GPU1 default, GPU1 FP32, and GPU1
+ default blocking/no-pinned. Disable CUDA graphs and set the CUBLAS workspace.
+Use clean subprocess environments, one resident model, and a lease for the
+physical device. Retain repeat-zero hashes, exact errors, glitch indices,
+temperature, clocks, VRAM, monotonic phases, and flushed 25-repeat progress.
+Use a 60-second heartbeat and a 3300-second measurement safety timeout.
+
+### SCENARIO-REPORT-9736-ISOLATION
+
+Missing rungs, incomplete repeats, nonfinite logits, any nonzero error, changed
+source bytes, wrong devices, or leaked environment variables cannot qualify.
+A clean 200-repeat observation is evidence within this sample, not proof of
+zero population fault probability. Device and synchronization contrasts support
+only the root cause distinction observed; do not claim physical memory proof.
+
+### REQ-REPORT-9736-ALIGNMENT: Qualified 256 and 1024 padding
+
+Choose a zero-glitch rung by maximum minimum energy/spill Pearson correlation
+against isolated CPU on two units, with GPU1 default first for exact ties.
+At pad256 require all six units (449 tokens): top1 >=0.95, NLL MAE <=0.05,
+NLL/entropy Pearson >=0.99, per-unit energy/spill Pearson >=0.95, pooled
+energy/spill Pearson >=0.985, energy/spill MAE <=0.30/0.45, and frozen
+seven-feature MAE bounds [0,0.05,0.05,0.25,0.30,0.35,0.05]. Require six repeat
+and cross-prompt controls and ten pad-token controls to be bit exact.
+On the same rung at pad1024 use batch/ubatch1024 and context2048: require
+50 bit-exact repeats, four pad-token controls, two isolated CPU comparisons,
+zero OOMs, and measured free VRAM >=4096 MiB. Authenticate raw sidecars.
+
+### SCENARIO-REPORT-9736-ALIGNMENT
+
+Reject missing units, wrong sample counts, constant or nonfinite correlations,
+feature-bound failures, nonzero exact-control errors, wrong configuration,
+insufficient VRAM or CPU isolation. No zero-glitch rung releases no config.
+
+### REQ-REPORT-9736-PUBLICATION: Current-code gates and honest live nulls
+
+Create only the four owned runtime/worker/runner/CLI Python files and their local
+test module. Tests never import historical runtime modules. Require nonempty
+owned tests, zero pre-existing importers, 100 percent owned statement coverage
+without exclusions, scoped Ruff check/format, strict mypy, spec coverage and
+private CLI replay/tamper controls. Run historical runtime and repository health
+once afterward under a shared 300-second timeout. Health never changes readiness.
+Publish compact experiment_9736_v823_runtime_determinism.json with hashed
+sidecars, current-work receipts, gate_policy=current_milestone_only_v1,
+health_run and both readiness scores. Positive requires both qualifications and
+all current gates. Any failed live measurement emits complete_null_v823_runtime_
+determinism with verdict_class=null, never blocked. Generate zero tokens.
+Ops and traceability reconciliation belongs to the conductor for this task.
+
+### SCENARIO-REPORT-9736-PUBLICATION
+
+Reject artifact, array, source or receipt tampering on replay. Missing checks
+fail readiness. Record health failures and timeouts without affecting scores.
+Exercise positive, null, subprocess failure, worker cleanup, CLI date rejection,
+publication and replay without wall-clock pass/fail assertions.
+
+## V823 prospective RAGTruth cohort authority (Exp9738)
+
+### REQ-REPORT-9738-BLIND: Exposure exclusion and label-blind selection
+
+Hash the pinned RAGTruth source and response JSONL bytes before selection.
+Project only public response fields without decoding annotations. Inventory
+Exp7994, Exp3669, Exp8084, realistic factual corpora and Exp9097; exclude all
+recorded source identities and normalized NFKC/casefold/whitespace five-word
+source shingles. Record missing historical references as provenance limitations.
+Only QA sources with three distinct good open-weight siblings qualify. Require
+zero excluded-source and excluded-shingle overlap and mutual source disjointness.
+Never substitute a smaller cohort or relax exclusions to obtain 300 questions.
+
+### SCENARIO-REPORT-9738-BLIND
+
+Local fixtures reject identity exposure, normalized overlap, missing/bad or
+duplicate siblings and duplicate passages. Annotation payloads must remain
+undecoded until public roles and protocol hashes have been durably sealed.
+Insufficient independent candidates yields an honest null without reading labels.
+
+### REQ-REPORT-9738-TOKENS: Embedded CPU tokenizer and deterministic roles
+
+Load unsloth/Qwen3.8-27B-GGUF Q4_K_M using llama.cpp vocab_only=True and
+n_gpu_layers=0. Tokenize the literal Question/newline/prompt/Answer/newline/response
+with add_bos=False, special=False, no template, generation or truncation. Require
+all three answers have at least two tokens and full concatenations <=1024 tokens.
+Sort eligible source IDs by SHA256(v823-ragtruth-qa|ID), selecting exactly the
+first300. Reject mutual five-word overlap without replacing selected questions.
+Assign static TRAIN150/CAL50/TEST100; independent SHA256(v823-ragtruth-online|ID)
+assigns TRAIN100, ten STREAM05 blocks, CAL50 and TEST100. Seal public900 and
+shard450/450 manifests before evaluator label access; y=int(len(labels)>0).
+Check both classes >=15 percent in static roles and online init/guard/retention.
+
+### SCENARIO-REPORT-9738-TOKENS
+
+Fixtures check exact literal tokenizer inputs, no BOS/template/truncation,
+boundaries1024 and answer2, independent deterministic hashes, shard membership,
+seal-before-read ordering, immutable drift rejection and class imbalance.
+
+### REQ-REPORT-9738-PROTOCOL: Prospective static and online registration
+
+Before label access seal protocol hashes: primary raw_energy [0,4,5,6]; matched
+probability_length [0,1,2,3] and donor-label raw_energy_donor [0,4,5,6]; secondary
+combined [0..6], combined_donor, prevalence and kan_tsl_energy (1D B-spline KAN
+with Temperature-Scaled Loss, arXiv:2503.01195). Static primary acceptance requires
+both paired qid bootstrap Brier improvement lower bounds >0 (10000 TEST100 draws,
+tail0.05/2) and no accepted-risk increase. Online release occurs after prediction;
+CAL guard and TEST retention never update weights. No V776 result changes roles
+or hypotheses, and this authority makes no verifier-superiority claim.
+
+### SCENARIO-REPORT-9738-PROTOCOL
+
+Changing a role, arm, bootstrap rule, corpus hash or sealed roster fails cold
+replay. Labels are stored only in a separate evaluator file, never public features.
+
+### REQ-REPORT-9738-GATES: Owned checks, compact publication and bounded health
+
+Create only the four V823-owned Python files and local test fixtures. Readiness
+uses current_milestone_only_v1: nonempty owned tests, all existing importers,
+100.0 percent owned statement coverage without exclusions, Ruff check/format,
+strict mypy, spec coverage and cold replay. Missing checks fail closed. After
+these checks run pytest tests/python -q once with a180-second process safety
+limit, recording failures/timeouts in health_run with affects_gate=false.
+Publish experiment_9738_v823_ragtruth_cohort_authority.json under10MB, hashed
+sidecars, actual counts, monotonic timings, CPU tokenizer receipt and required
+schema. Positive requires all300 independent qids and all checks; otherwise
+complete_null_v823_ragtruth_cohort with readiness0. Run adversarial verification
+and strict row lint. Timings never determine scientific or validation success.
+Ops/status/traceability reconciliation is conductor-owned for this task.
+
+### SCENARIO-REPORT-9738-GATES
+
+Private CLI replay accepts authentic authority and rejects rehashed tampering.
+Null fixtures publish actual counts and never fabricate tokens, labels or checks.
+Health failures cannot change current gates. Emit flushed phase boundaries and
+60-second heartbeats around native loads, scans and child processes.
+
+### REQ-REPORT-9738-IMPORTERS: Distinguish code imports from evidence references
+
+The V823 importer gate SHALL inspect Python import statements and literal
+dynamic imports of owned modules. Mentions in comments, docstrings and artifact
+paths SHALL NOT count as imports. Preserve detection of aliased, nested and
+relative imports and imports of the standalone entrypoint. Candidate source
+that cannot be parsed SHALL fail closed. Owned files and the owned test module
+remain excluded from the consumer inventory.
+
+### SCENARIO-REPORT-9738-IMPORTERS
+
+V824's historical exposure-inventory path does not make V824 a V823 code
+importer. Private fixtures still identify real imports, including aliases,
+relative imports and literal dynamic imports; malformed candidate source
+cannot silently pass the gate. All original V823 and V824 assertions remain.
+
+Implementation evidence (2026-12-03): all 33 V823/V824 tests and all seven
+real V823 qualification checks pass. Unit and standalone-entrypoint traces
+cover 692/692 production statements across six files, with zero exclusions.
+Original V823 test bytes are retained before the eleven additive cases;
+V824 code/tests and conductor SHA256 values remain unchanged.
+The original 923-test subset plus these eleven regressions passes in full:
+934 passed, two existing warnings, 858.87 seconds. All 35 E2E-018/021 and
+repair-gate checks and the full private authority CLI also pass. Receipts:
+`/tmp/carnot-ragtruth-import-repair/validation-summary.json`.
+
+## V823 unconditional capstone (Exp9746)
+
+### REQ-REPORT-9746-AUTHORITY: Immutable twelve-outcome accounting
+
+Exp9746 SHALL account for Exp9735–Exp9746 in contract order, accepting authenticated
+producer primaries, conductor pre-gate receipts, or explicit conductor skip events.
+Missing evidence SHALL fail closed. Flagged, null, or blocked outcomes SHALL retain
+their original status. Preserve V789–V822 lineage references and exact bytes using
+v823-capstone-inputs.json, without changing historical_contract_inputs.py or any
+pre-existing shared implementation. Preserved roadmap paths SHALL support relocation
+when an active roadmap advances, while requiring the same original hash.
+
+### REQ-REPORT-9746-GATES: Current-code qualification and separate health
+
+Readiness SHALL depend only on executed owned tests, all existing direct importers,
+100.0 percent owned statement coverage without exclusions, ruff, strict mypy, spec
+coverage, and cold replay. An absent or failed current check SHALL disqualify.
+Every readiness-bearing artifact SHALL declare current_milestone_only_v1. Run one
+180-second repository health run after current checks, recording commands, failures,
+and timeouts with affects_gate=false. Timing SHALL be measured from monotonic phase
+boundaries and SHALL never determine readiness.
+
+### REQ-REPORT-9746-PUBLICATION: Compact honest reconciliation
+
+Publish results/experiment_9746_v823_capstone.json strictly below 10,485,760 bytes.
+Hashed sidecars SHALL retain bulky tables. Recompute historical G1–G4 with
+scripts/publication_gate.py --json and report unmet_gates. Explicit summaries SHALL
+cover exact runtime determinism, unexposed oracle-distinct RAGTruth generalization,
+low-dimensional continuous learning, Victris v24, and complete-cost repair status.
+No skipped experiment SHALL become a scientific success. Reconciliation SHALL use
+MODEL_SPECS=[], no_model_load, generated_tokens=0, verifier_is_oracle=false.
+
+### SCENARIO-REPORT-9746-ACCOUNTING: Gate blocks and flags remain visible
+
+Given four primaries and seven authenticated skips, account for all twelve slots
+including self. Reject an absent skip, wrong identity, changed source hash, and a
+flagged primary presented as clean. Health failures do not alter readiness.
+
+### SCENARIO-REPORT-9746-REPLAY: Compactness, relocation, and tamper rejection
+
+Authenticate historical lineage and sidecars, accept byte-identical preserved
+roadmaps, reject altered preserved bytes, enforce the strict primary size limit,
+and reject rehashed claim edits during cold CLI replay outside the checkout.
+Verify monotonic boundary ordering using synthetic inputs, without latency assertions.
+
+Implementation: python/carnot/reporting/v823_capstone_evidence.py,
+python/carnot/reporting/v823_capstone.py,
+scripts/experiments/experiment_9746_v823_capstone.py.
+Tests: tests/python/test_v823_capstone_9746.py.
+
+## V824 execution contract (Exp9747)
+
+### REQ-REPORT-9747-AUTHORITY: Read-only authenticated lineage
+
+Exp9747 SHALL qualify exact full-object and human-table parity for the thirteen
+activated V824 tasks Exp9747–Exp9759. V824-owned configuration SHALL isolate
+V780–V823 execution inputs byte-for-byte, authenticate upstream authorities,
+V822 Exp9723–Exp9734 including Exp9733's forensic receipt, V823 preserved design,
+queue, contract/capstone inputs, Exp9735–Exp9738, Exp9739, Exp9740, Exp9745,
+Exp9746 and its operational retrospective. Read history.CAPSTONES[815] without
+modifying historical_contract_inputs.py or any pre-existing shared Python module.
+V823 and V822 lineage retention SHALL require every corresponding receipt.
+
+### REQ-REPORT-9747-GATES: Current milestone qualification
+
+All readiness gates SHALL use gate_policy=current_milestone_only_v1 and require
+executed owned tests, every direct importing test (zero pre-existing importers),
+scoped Ruff check/format, strict mypy, spec coverage, 100.0 percent owned statement
+coverage with zero exclusions, and cold replay. Missing checks SHALL disqualify.
+Run older historical/consumer shards and the repository Python suite afterward
+under a 600-second safety budget. Record commands, passed/failed/timeouts and
+elapsed seconds in health_run with affects_gate=false. Health never changes gates.
+
+### REQ-REPORT-9747-PUBLICATION: Compact measured synthesis
+
+Publish results/experiment_9747_v824_contract.json atomically below 10,485,760
+bytes, retaining bulky tables in hashed sidecars. Record synthesis_only,
+MODEL_SPECS=[], no_model_load, generated_tokens=0 and verifier_is_oracle=false.
+Measure authority_inspection_s, gating_checks_s, cold_replay_s, health_run_s and
+publication_s using ordered monotonic boundaries; timing never gates readiness.
+Require adversarial verification and strict verdict-row consistency before publication.
+
+### SCENARIO-REPORT-9747-AUTHORITY: Isolation and retention
+
+Later tasks' new Python files SHALL not expand OWNED, while shared edits fail
+closed. Reject altered historical bytes, task prompts/order/table, V822 receipts,
+V823 passes and forensic null receipts; preserve historical failures unchanged.
+
+#### SCENARIO-REPORT-9747-ROLLOVER: Preserve V824 authority after V825 activation
+
+After the active roadmap advances, V824 SHALL inspect its preserved design and
+queue with their original SHA256 pins. Only exact original checkout roadmap
+references SHALL relocate. Missing or altered archives and altered private
+copies SHALL fail authentication. V824 capstone resolution SHALL accept these
+same preserved authorities without modifying pinned manifests or historical
+receipts. All existing complete-contract mutation assertions SHALL remain intact.
+
+Implementation status (2026-12-03): V824 contract archive selection and exact
+checkout-reference authentication are implemented in v824_contract_evidence.py;
+the capstone reuses that authentication after explicit relocation checks. Five
+added regressions and all original tests pass: 164 affected tests, 103
+E2E-018/021/V823/fix-erasure checks and fourteen real qualification checks.
+Coverage is 531/531 statements across six owned modules/CLIs, with zero
+missing/excluded lines. All original test functions, pinned manifests, active
+V825 roadmap bytes, V825 implementation, shared loader and conductor are intact.
+
+### SCENARIO-REPORT-9747-GATES: Fail closed without timing gates
+
+Absent/failed/duplicate checks, nonzero importers, missing owned statements or
+excluded statements SHALL disqualify. Health failures and timeouts SHALL not.
+Synthetic ordered monotonic boundaries SHALL yield nonnegative phase durations.
+
+### SCENARIO-REPORT-9747-PUBLICATION: Cold replay and tamper rejection
+
+The standalone CLI SHALL replay from outside the checkout without PYTHONPATH,
+reauthenticate all sidecars and inputs, and reject rehashed headline tampering.
+Reject oversized primaries and retain process logs with authenticated hashes.
+
+Implementation: python/carnot/reporting/v824_contract_evidence.py,
+python/carnot/reporting/v824_contract.py,
+scripts/experiments/experiment_9747_v824_contract.py.
+Tests: tests/python/test_v824_contract_9747.py.
+
+## V824 bit-exact runtime qualification (Exp9748)
+
+### REQ-REPORT-9748-ABLATION: Fresh flash-attention controls
+
+The V824-owned implementation SHALL leave all earlier Python files unchanged.
+It SHALL authenticate the frozen Q4_K_M qwen35 model, native libraries and
+Exp9724 pilot before serial GPU1 work under an exclusive GpuLease. Stage A
+SHALL test the three ordered flash_attn=True, graphs-disabled, nb256 rungs
+(default, FP32, FP32 without fusion), each with 200 boundary-127 forwards.
+Glitches SHALL be determined against the majority SHA256, including repeat zero.
+A clean rung with two-unit isolated CPU alignment MAY stop Stage A early.
+
+### SCENARIO-REPORT-9748-ABLATION
+
+A glitched repeat zero followed by clean repeats is itself counted as a glitch;
+all exact hashes, indices and distinct counts remain auditable in hashed sidecars.
+
+### REQ-REPORT-9748-CONSENSUS: Bounded exact three-match fallback
+
+If all three Stage A rungs glitch, Stage B SHALL select the strongest CPU-aligned
+base configuration with a default-config preference on ties. consensus_3of7
+SHALL clear context and recurrent memory before every raw forward, return only
+a vector with three identical SHA256 occurrences, and fail after seven attempts
+without a three-match. The 100 independent pad256 consensus canaries SHALL
+match the base canonical hash exactly. Record raw hashes, total forwards,
+mean/max passes, single-pass glitch rate and retry overhead. This is finite
+observed evidence and SHALL NOT certify a population error probability.
+
+### SCENARIO-REPORT-9748-CONSENSUS
+
+Tests exercise clean three-pass, one-glitch four-pass, duplicate-glitch resistance,
+and seven-attempt exhaustion. Two identical glitches do not form a quorum.
+
+### REQ-REPORT-9748-ALIGNMENT: Dual-padding isolated qualification
+
+The same selected execution mode SHALL qualify pad256 on all six pilot units
+(449 answer tokens), three fresh subprocesses, and alternate pad-token equality.
+Isolated CPU children SHALL use CUDA_VISIBLE_DEVICES="", n_gpu_layers=0,
+backend_counts=[1], no offloaded layers and zero CUDA compute buffers.
+Each unit requires top1>=.95, mean absolute delta NLL<=.05, NLL/entropy r>=.99,
+energy/spill r>=.95 and pooled r>=.985. pad1024 requires 30 independent exact
+canaries, alternate pad-token equality, zero OOM, measured positive free VRAM
+headroom, and two-unit isolated CPU alignment. Missing evidence fails closed.
+
+### SCENARIO-REPORT-9748-ALIGNMENT
+
+Reject CPU stderr with missing or multiple backends, CUDA compute buffers, or
+layer offloads. A pad-only drift, cross-process mismatch, CPU misalignment,
+missing measurement or quorum failure prevents qualification.
+
+### REQ-REPORT-9748-PUBLICATION: Owned checks and complete live verdicts
+
+All readiness artifacts SHALL declare gate_policy=current_milestone_only_v1.
+Require owned pytest, zero pre-existing importers, 100.0 percent statement
+coverage of the four owned production files without exclusions, Ruff check and
+format, strict mypy, spec tracing, authenticated cold replay, adversarial_verify
+and strict verdict-row lint. A 300-second repository health run follows gating;
+record every failure and timeout with affects_gate=false. Durations are reports,
+not performance gates. Stop live work by 3300 seconds, emit flushed boundaries
+and 60-second heartbeats, and publish atomically within the 4800-second budget.
+Publish complete_positive_v824_runtime_determinism only when both padding
+scores equal one; otherwise use complete_null_v824_runtime_determinism.
+Never use blocked_* after live forwards. Keep the primary JSON below 10 MB;
+retain authenticated sidecars, receipts, coverage and exact model provenance.
+
+### SCENARIO-REPORT-9748-PUBLICATION
+
+Failed or unrun owned checks force zero readiness. Historical failures and
+health timeouts do not alter scores. Outside-checkout CLI replay accepts intact
+private evidence and rejects changed sidecar bytes or rehashed score tampering.
+
+### REQ-REPORT-9750-EXPOSURE: V824 multi-task independent authority
+
+Exp9750 SHALL inspect all 39 authenticated exposure files recorded by Exp9738
+and all 2,515 exposed RAGTruth train source_ids without decoding annotations.
+Only ID-disjoint test-split QA, Data2txt and Summary sources qualify. NFKC,
+casefolded, whitespace-normalized exact 12-word prose-body shingles SHALL have
+zero intersection with exposed prose. Recursively retain string values, including
+questions, passages, articles and reviews, while excluding JSON schema keys.
+Use the frozen unsloth/Qwen3.8-27B-GGUF Q4_K_M CPU vocab_only tokenizer,
+no GPU layers, no generation, to measure prompt + "\n\n" + response literally.
+Require three good open-weight siblings, selected in order llama-2-7b-chat,
+llama-2-13b-chat, llama-2-70b-chat, mistral-7B-instruct, each <=1024 tokens.
+
+### SCENARIO-REPORT-9750-EXPOSURE
+
+A copied 12-word passage or an exposed source ID is rejected; a common five-word
+phrase and shared Data2txt keys alone do not exclude distinct prose. Train rows,
+bad-quality siblings and a complete string of 1025 tokens cannot qualify.
+
+### REQ-REPORT-9750-BLIND: Stratified roles and three collection shards
+
+Before annotation decoding, select exactly 300 qids / 900 answers by
+SHA256("v824-ragtruth-select|" + source_id), with fixed prospective quotas
+QA=140, Data2txt=80, Summary=80. Stratify static TRAIN150/CAL50/TEST100 and
+online TRAIN100/ten five-qid blocks/CAL50/TEST100; both protocols SHALL share
+CAL50 and TEST100. Balance task representation in each contiguous 100-qid shard
+and each role. Public and shard rosters SHALL contain text and metadata only.
+Persist and authenticate all public rosters, protocol and role seals before
+opening labels. Store int(len(labels)>0) only in the separate sealed evaluator
+file. A short pool SHALL publish an honest null without reading labels.
+
+### SCENARIO-REPORT-9750-BLIND
+
+Input permutation and annotation changes cannot change selection or roles.
+Shards a/b/c contain qids 0:100/100:200/200:300, each 300 answers, with disjoint
+qid sets whose union is the complete roster. A tampered public seal prevents
+label access. The evaluator sidecar is never an input to collection or training.
+
+### REQ-REPORT-9750-PROTOCOL: Pure binary Gibbs primary and owned gates
+
+Seal raw_energy [0,4,5,6] as the pure binary Gibbs primary, anchored to
+2512.15605 ARM-EBM and 2602.18671 Spilled Energy. Match probability_length and
+raw_energy_donor controls; register combined, combined_donor, prevalence and
+1D-KAN TSL (2503.01195) as secondary, with descriptive per-task slices.
+Freeze static fitting, calibration, paired-qid bootstrap and online delayed
+label release rules before labels. Report current_milestone_only_v1; require
+owned tests, every pre-existing importer, 100.0% owned statement coverage with
+no exclusions, Ruff check/format, strict mypy, spec coverage, and artifact QA.
+Record monotonic-clock phase durations and cumulative boundaries. Run the full
+Python suite once as a 180-second health run after gates; record failures and
+timeouts with affects_gate=false. Atomically publish complete positive/null
+with exact input, tokenizer, public roster and code hashes. Pre-existing Python
+files and conductor-managed ops/traceability files SHALL remain untouched.
+
+### SCENARIO-REPORT-9750-PROTOCOL
+
+Missing, empty or failed owned checks force readiness zero. Historical health
+failures and elapsed durations never change gates. Cold seal verification
+rejects altered sidecars. Flushed phase boundaries and 60-second heartbeats
+make long hashing, filtering and subprocess work observable.
+
+V824 implementation evidence: `test_ragtruth_cohort_v824_9750.py` exercises
+annotation-blind fixtures and the real script entrypoint; all eight tests pass
+with 100.0% owned production statement coverage and no exclusions. Exp9750 seals
+300 qids / 900 answers (140 QA, 80 Data2txt, 80 Summary), three disjoint balanced
+100-qid shards and shared blind CAL50/TEST100 roles. The literal CPU vocabulary
+measurement retains 309 eligible candidates and bounds selected text at 1022
+tokens. Stable-source qualification receipts are retained under
+`results/raw/experiment_9750_v824_ragtruth_cohort_authority/final_checks/`.
+The single repository-wide health run reached its 180-second safety deadline;
+this is recorded independently of readiness under current_milestone_only_v1.
+
+## V824 blind Shard A teacher-forced collection (Exp9751)
+
+### REQ-REPORT-9751-BLIND: Authenticated public-only runtime inputs
+
+Authenticate pinned Exp9748 and Exp9750 bytes and their required readiness
+scores before reading only shard_a_roster_reference. Reject annotation fields,
+duplicate identities, wrong shard order and changed model/native bytes. Use the
+exact qualified pad1024 environment, llama kwargs and execution mode on the
+verified GPU UUID under an exclusive GpuLease. Tokenize literal prompt plus two
+newlines plus response without truncation, clear recurrent memory per forward,
+and right-pad to 1024. No generation or evaluator-label file access is allowed.
+
+### SCENARIO-REPORT-9751-BLIND
+
+Fixtures reject tampered authorities, labels, duplicate identities and token
+boundary drift; all 100 qids / 300 siblings retain their intended slots.
+
+### REQ-REPORT-9751-COLLECT: Durable features, raw vectors and exact spot checks
+
+Atomically checkpoint after every qid. Preserve the exact Exp9126 seven-feature
+vector and separately name mean/max/std NLL, mean entropy, mean marginal energy,
+and mean/max signed adjacent-token spill. Save token counts and answer-slice
+SHA256; archive full answer vectors for the first ten qids (30 answers).
+Re-run all three answers for the first five qids at shard end and require
+bit-exact equality and max_abs_diff=0. Record every raw forward and full consensus
+telemetry in either single_pass or consensus_3of7 mode. Stop live work at the
+3300-second process safety limit and retain incomplete evidence as complete_null.
+
+### SCENARIO-REPORT-9751-COLLECT
+
+Scripted collection exercises both modes, quorum failure, partial collection,
+raw archival, per-qid checkpointing and changed end-of-shard vectors. No test
+asserts elapsed wall-clock performance.
+
+### REQ-REPORT-9751-GATES: Owned qualification and atomic terminal publication
+
+Declare gate_policy=current_milestone_only_v1. Require all tests importing new
+code, 100.0 percent owned statements without exclusions, Ruff check/format,
+strict mypy, spec tracing, authenticated replay and artifact QA. Run the full
+Python suite once afterward with a 180-second process timeout; record commands,
+failures and timeouts in health_run with affects_gate=false. Health and measured
+durations never change readiness. Publish a checksummed primary below 10 MB
+with hashed feature/raw sidecars, current-work receipts, GPU telemetry and
+monotonic phase timings. Only complete_positive_v824_ragtruth_logits_a and
+complete_null_v824_ragtruth_logits_a are allowed after live forwards.
+Existing Python and conductor-managed ops/traceability files remain untouched.
+
+### SCENARIO-REPORT-9751-GATES
+
+Missing or failed owned checks force readiness zero; failed historical health
+does not. Outside-checkout CLI replay accepts authentic private fixtures and
+rejects changed sidecar bytes and rehashed readiness tampering.
+
+Exp9751 implementation: `python/carnot/reporting/ragtruth_logits_a_v824.py` and
+`scripts/experiments/experiment_9751_v824_ragtruth_logits_a.py`.
+`tests/python/test_ragtruth_logits_a_v824_9751.py` supplies eight passing fixture
+tests, including an outside-checkout CLI replay, with 100.0 percent owned
+statement coverage and zero exclusions. The 20261203 live GPU1 collection saved
+all 100 qids / 300 answers and 30 full raw answer matrices. Its 15 end-of-shard
+answer repeats were bit-exact with maximum absolute difference 0.0; all 315 raw
+forwards used one pass. Owned lint/type/spec checks and authenticated replay
+passed; adversarial verification reported zero flags and strict row lint passed.
+The bounded historical health receipt is recorded separately in the artifact.
+
+## V824 blind Shard B teacher-forced collection (Exp9752)
+
+### REQ-REPORT-9752-BLIND: Authenticate only Shard B public text
+
+Authenticate pinned Exp9748 and Exp9750 bytes, requiring runtime_determinism_ready_score,
+pad1024_ready_score and cohort_authority_ready_score equal one. Decode only
+shard_b_roster_reference: 100 unique qids at orders 100 through 199, shard 1,
+with three unique response slots each. Reject annotations, identity drift and
+changed model/native bytes. Never follow evaluator-label references. Use the
+exact qualified pad1024 environment, llama kwargs, execution mode and verified
+GPU UUID under exclusive GpuLease; clear recurrent memory and right-pad every
+literal teacher-forced input to 1024. generated_tokens SHALL equal zero.
+
+### SCENARIO-REPORT-9752-BLIND
+
+Local fixtures reject altered hashes, unready authorities, wrong shard/order,
+duplicate identities, annotation fields and literal token boundary drift.
+A forbidden evaluator reference is present but is never opened.
+
+### REQ-REPORT-9752-COLLECT: Durable logits, exact features and repeated vectors
+
+Atomically checkpoint each completed qid. Preserve the Exp9126 feature vector
+and separately report mean/max/std NLL, mean entropy, mean marginal energy,
+mean/max signed spill, token count and answer-logit SHA256. Archive full raw
+answer vectors for the first ten qids (30 answers) for Exp9754 cold recompute.
+Repeat all three answers for five designated qids after collection; require
+bit-exact vectors and max_abs_diff=0. Record full consensus telemetry, actual
+raw forwards, GPU telemetry and monotonic phase timings. Flush phase boundaries,
+every slow call and every five qids, with 60-second long-operation heartbeats.
+Enforce a 3300-second live process safety deadline. Preserve attempted and
+unattempted slots on failure; live work terminates as complete_positive or
+complete_null_v824_ragtruth_logits_b, never blocked.
+
+### SCENARIO-REPORT-9752-COLLECT
+
+Scripted native fixtures exercise single-pass and consensus modes, a corrupt
+first pass, forward failure, checkpoint ordering, raw archives, exact repeats,
+repeat drift and process safety recovery. Tests do not assert elapsed time.
+
+### REQ-REPORT-9752-GATES: Current checks, bounded health and atomic publication
+
+Use gate_policy=current_milestone_only_v1. Require all tests importing owned
+code, 100.0 percent owned statement coverage with no exclusions, Ruff check and
+format, strict mypy, spec coverage, authenticated replay and artifact QA.
+Missing or unrun checks fail closed. After gates, run .venv/bin/pytest
+tests/python -q once with a 180-second safety timeout. Record all health
+commands, failures and timeouts in health_run with affects_gate=false; health
+and measured durations never affect scores. Atomically publish a primary JSON
+under 10 MB with hashed feature/raw-vector sidecars, independent-qid rows,
+answer rows, all required provenance, current-work receipts and QA evidence.
+Only new Shard B Python files are owned; earlier Python files and conductor
+ops/status/traceability files remain unchanged.
+
+### SCENARIO-REPORT-9752-GATES
+
+Missing or failed owned checks force readiness zero; failed historical health
+does not. Outside-checkout CLI replay accepts sealed fixtures and rejects
+changed sources, sidecars, raw features and rehashed readiness tampering.
+
+Exp9752 implementation: `python/carnot/reporting/ragtruth_logits_b_v824.py`
+and `scripts/experiments/experiment_9752_v824_ragtruth_logits_b.py`.
+`tests/python/test_ragtruth_logits_b_v824_9752.py` supplies eight passing local
+fixture tests, including outside-checkout authenticated CLI replay, covering
+all 352 owned production statements with no exclusions. Actual collection,
+qualification, health and terminal QA receipts are recorded in the deliverable
+`results/experiment_9752_v824_ragtruth_logits_b.json` and hashed sidecars.
+
+
+## V824 blind Shard C teacher-forced collection (Exp9753)
+
+### REQ-REPORT-9753-BLIND: Authenticate only Shard C public text
+
+Authenticate pinned Exp9748 and Exp9750 bytes and require runtime_determinism_ready_score,
+pad1024_ready_score and cohort_authority_ready_score equal to one. Read only
+shard_c_roster_reference, with 100 distinct source_ids ordered 200:300 and three
+unique answer slots per qid. Reject annotation fields and roster identity drift.
+Verify frozen model/native hashes and the qualified physical device. Preserve
+Exp9748 execution_mode, environment, llama_kwargs and L_pad=1024 exactly.
+
+### SCENARIO-REPORT-9753-BLIND
+
+Local sealed public fixtures pass without opening evaluator references. Changed
+hashes, annotation keys, wrong shard/order, missing readiness and invalid modes fail.
+
+### REQ-REPORT-9753-COLLECT: Durable logits, exact features and repeat checks
+
+Under one exclusive GpuLease, load one frozen unsloth/Qwen3.8-27B-GGUF Q4_K_M
+model without generation. Clear native recurrent memory before each right-padded
+forward. Extract the exact Exp9126 seven-feature vector, separately named mean,
+max and std NLL, mean entropy, mean marginal energy, mean/max spill, token length
+and SHA256 of answer logit slices. Atomically checkpoint after every qid. Archive
+first-ten-qid raw answer vectors (30 answers) for Exp9754 and repeat all three
+answers of the first five qids at shard end, requiring bit identity and zero
+maximum absolute difference. Retain failed and unattempted slots and all consensus
+passes. Record GPU telemetry, monotonic timings and actual invocation receipts.
+Stop live collection at the 3300s process safety limit; after live forwards publish
+only complete_positive_v824_ragtruth_logits_c or complete_null_v824_ragtruth_logits_c.
+Print flushed phase/call boundaries, every five qids, and a 60s heartbeat.
+
+### SCENARIO-REPORT-9753-COLLECT
+
+A scripted full collection persists 100 qid checkpoints, archives 30 vectors and
+repeats 15 answer slices. Scripted consensus glitches, native failures, wrong GPU,
+wrong environment, token drift, nonidentical repeats and the safety stop retain
+honest evidence and prevent positive readiness. Tests do not assert elapsed time.
+
+### REQ-REPORT-9753-GATES: Current checks, bounded health and atomic publication
+
+Use gate_policy=current_milestone_only_v1. Readiness requires executed owned tests
+and every existing importer test, 100.0 percent owned statement coverage without
+exclusions, ruff check/format, strict mypy, spec coverage, authenticated cold
+replay, adversarial verification and strict verdict row lint. No missing check
+passes. Run the repository Python suite once after gates with a 180s safety bound;
+record commands, every observed failure and timeout in health_run with affects_gate=false.
+Health never changes readiness. Timing is measurement only. Hash feature/raw
+sidecars, keep the primary artifact below 10 MB, bind source/code/current-work
+receipts, and publish atomically with all required Exp9753 schema fields.
+
+### SCENARIO-REPORT-9753-GATES
+
+Fixture tests exercise the standalone CLI, parent/worker publication, killed-worker
+recovery, sidecar and checksum tampering, missing gates and a failing historical
+health run. Cold replay authenticates sources and recomputes archived features and
+readiness. Historical failures do not alter a passing current milestone verdict.
+
+Exp9753 implementation: `python/carnot/reporting/ragtruth_logits_c_v824.py` and
+`scripts/experiments/experiment_9753_v824_ragtruth_logits_c.py`.
+`tests/python/test_ragtruth_logits_c_v824_9753.py` supplies eight passing local
+fixture tests, covering all 352 owned production statements without exclusions.
+The 20261203 live run collected all 100 qids / 300 answers, archived 30 raw
+answer matrices, and passed all 15 end-of-shard answer repeats with bit identity
+and maximum absolute difference 0.0. All 315 raw forwards used one pass. Final
+gate and bounded repository health receipts belong to
+`results/experiment_9753_v824_ragtruth_logits_c.json` and its hashed sidecars.
+Ops and traceability reconciliation is delegated to the conductor by the task.
+
+### REQ-REPORT-9759-AUTHORITY: Authenticate every V824 outcome and preserved lineage
+
+Exp9759 must authenticate all twelve Exp9747–Exp9758 primaries, the exact pinned
+Exp9746 V823 capstone, preserved V823 design and queue, and V789–V823 lineage.
+Keep historical_contract_inputs.py and all pre-existing shared Python unchanged.
+Retain exact task identities, verdicts, verdict classes, readiness operands and
+SHA256 references. Include the capstone as the thirteenth outcome regardless of
+upstream null, blocked or failed outcomes. Hash bulky tables in sidecars.
+
+### SCENARIO-REPORT-9759-AUTHORITY
+
+Local fixtures accept all twelve outcomes including blocked/null/failed tasks.
+Missing bytes, altered pins, task identities and queue contracts fail closed.
+Authenticated preserved bytes remain usable after the active roadmap advances.
+
+### REQ-REPORT-9759-GATES: Qualify only current code before bounded repository health
+
+Use gate_policy=current_milestone_only_v1 on every readiness-bearing object.
+Require executed owned tests, all existing importers (zero expected), exactly
+100.0 percent owned statement coverage with no exclusions, ruff check/format,
+strict mypy, spec coverage and authenticated cold replay. Missing checks fail.
+Successful complete reconciliation is positive even with upstream null/blocked
+outcomes; failed current gates disqualify. Never emit a partial capstone verdict.
+Run .venv/bin/pytest tests/python -q once afterward with a 180s process safety
+limit. Retain every observed failure and timeout in non-gating health_run.
+Timing is measurement only; tests make no elapsed-time assertions.
+
+### SCENARIO-REPORT-9759-GATES
+
+Failed and timed-out historical health runs do not change readiness or verdict.
+Missing, failed, unrun current checks and incomplete owned coverage disqualify.
+Private invocation scratch remains beside explicit outputs, including xdist runs.
+
+### REQ-REPORT-9759-PUBLICATION: Freeze honest V825 continuation boundaries
+
+Recompute stable historical G1–G4 using scripts/publication_gate.py --json and
+keep current_science_paper_ready separate. Preserve exact runtime single_pass vs
+consensus_3of7 measurements, glitches, CPU alignment and L_pad=1024; independent
+300-qid three-task cohort and prospective raw_energy/control/task_type results;
+GAP-ORACLE-DISTINCT status; lowdim adaptive_raw_energy/energy_scale_bias versus
+legacy baselines, CAL50 acceptance and E2E-020 recovery; Victris v25's 25-generation
+Elo, external 1000ms budget and offline boundary; Exp9733 cost repair, drift,
+consensus overhead, Amdahl ceilings and external hardware lead limitations.
+Publish atomically below 10 MB, with monotonic phase measurements, zero model
+loads/tokens, all required schema fields, adversarial and strict row checks.
+Cold replay must reject changed sources, sidecars and rehashed aggregate claims.
+
+### SCENARIO-REPORT-9759-PUBLICATION
+
+Outside-checkout CLI replay reproduces authenticated science and all thirteen
+outcomes. Rehashed summary tampering fails. Synthetic ordered phase boundaries
+pass; nonfinite/reversed boundaries and oversized primary artifacts fail.
+
+Exp9759 implementation uses only the two V824 capstone modules, its standalone
+CLI, one test module and the pinned V824 capstone input manifest. Thirteen tests
+cover all 225 owned production statements with no exclusions. The authenticated
+Exp9753 primary has a producer task_id typo (`exp9753-ragtruth-logits-b`); its
+original hash and reported identity are retained beside the scheduled C slot,
+with task_identity_matches=false. A declared exact-byte producer defect does not
+prevent complete administrative reconciliation. Undeclared identity drift fails.
+V825 continuation decisions preserve prospective scientific nulls, exact recovery,
+offline Victris limits and unqualified service/hardware claims. Ops and traceability
+reconciliation is delegated to the conductor by the task's final instruction.
+
+
+### REQ-REPORT-9760-AUTHORITY: Read-only V825 execution contract
+
+Exp9760 shall authenticate exact full-object and human-table parity for thirteen
+V825 tasks Exp9760–Exp9772. V780–V824 authority recipes shall be data-driven in
+v825-contract-inputs.json and copied byte-for-byte to private roots. Existing
+shared Python modules, especially historical_contract_inputs.py, remain unchanged;
+history.CAPSTONES[815] is read-only. Retain passed V815/V819/V822/V823 receipts,
+V824 preserved design/queue, all thirteen Exp9747–Exp9759 artifacts and its
+operational retrospective, including Exp9748 flash_attn=True single_pass
+qualification. Historical scientific nulls and cost failures retain their values.
+
+### SCENARIO-REPORT-9760-AUTHORITY
+
+Changed or missing authority bytes fail authentication. Each V824 receipt and
+retrospective is necessary for v824_lineage_retained_score=1. Exact task prompt,
+order, count, milestone and human-table mutations fail. OWNED excludes the shared
+loader. Git inspection includes shared edits but isolates later tasks' new files.
+
+### SCENARIO-REPORT-9760-ROLLOVER: Retain V825 authority after V826 planning
+
+Authenticate V825's preserved 20261204 design and queue under their original
+SHA256 pins after later planning replaces live roadmap bytes. Relocate only
+exact original checkout paths; private evidence and missing/changed archives
+fail closed. The V825 capstone SHALL also resolve these original paths when
+older manifest relocation suggestions are absent, without rewriting manifests.
+Keep all complete-contract mutations and outside-checkout replay controls.
+
+Implementation (2026-12-04): `v825_contract_evidence.py` and
+`v825_capstone_9772.py` preserve original pins and manifest bytes. Complete
+qualification passes 1,448 regression tests and 196 focused coverage tests;
+1,576/1,576 statements across seventeen modules/CLIs, zero exclusions. Private
+V815/V816 invocation custody also passes unchanged parallel orchestration.
+Receipts: `/tmp/carnot-test-repair/validation-summary.json`.
+
+### REQ-REPORT-9760-GATES: Current code qualification and AST consumers
+
+Every readiness artifact declares gate_policy=current_milestone_only_v1. Require
+owned tests and direct importers discovered through Python AST imports, zero
+pre-existing consumers, scoped Ruff check/format, strict mypy, spec traceability,
+100.0 percent owned statement coverage with zero exclusions, cold replay and a
+primary smaller than 10,485,760 bytes. Absent or unrun current checks disqualify.
+Record runner_identity, synthesis_only, no_model_load, MODEL_SPECS=[] and zero
+generated tokens. Use ordered finite monotonic phase boundaries for explicit
+authority_inspection_s, gating_checks_s, cold_replay_s, health_run_s and
+publication_s measurements. Timing never gates readiness.
+
+### SCENARIO-REPORT-9760-GATES
+
+Real static and dynamic AST importers are detected; strings and comments naming
+historical files are ignored. Failed, missing and incomplete current checks or
+coverage disqualify. Synthetic monotonic boundaries yield nonnegative phase
+durations; nonfinite or reversed boundaries fail without latency assertions.
+
+### REQ-REPORT-9760-PUBLICATION: Replay, health and atomic evidence
+
+Run historical/consumer shards and the repository Python suite after current
+gates within one 600-second safety budget. health_run records exact planned,
+ran, passed, failed, timeouts and unrun lists with elapsed seconds and
+affects_gate=false. Health outcomes never change scores or verdicts. Hash bulky
+authority tables as sidecars, cold-recompute the reduction outside the checkout,
+run adversarial_verify.py and strict verdict row lint, then publish atomically.
+Ops/status/traceability reconciliation is delegated to the conductor by the
+operator's final task instruction.
+
+### SCENARIO-REPORT-9760-PUBLICATION
+
+Authentic outside-checkout replay passes. Source, private copy, coverage and
+rehashed aggregate tampering fails. Oversized primaries fail before publication.
+Historical failures/timeouts leave current qualification unchanged.
+
+Exp9760 implementation adds only the two V825 contract modules, standalone CLI,
+local test module and pinned input manifest. All 82 owned tests pass and execute
+all 299 owned production statements with zero exclusions. AST discovery reports
+zero pre-existing importers. Scoped Ruff check/format, strict mypy, spec coverage
+and fresh-process cold replay pass. The shared historical loader retains
+sha256:80792d39d2a0d069f87c8dd14d86dfdcd8a793c5c344ce57cb2b49179bb03c6c.
+### REQ-REPORT-9761-AUTHORITY: Frozen V825 pad512 runtime
+
+Authenticate Exp9748 at sha256:3bff26ee4d84b3745d63b86417569cac3e0fe19b407e4828fe438d02413ab172;
+retain its pad256/pad1024 receipts without importing or changing V824 modules.
+Pin the GGUF (including its embedded tokenizer), all native libraries and pilot
+tokens. Use GPU1 exclusively through GpuLease, flash_attn=True, graphs disabled,
+CUBLAS_WORKSPACE_CONFIG=:4096:8, memory_clear, n_batch=n_ubatch=pad_length=512,
+n_ctx=2048, single_pass and generated_tokens=0.
+
+### SCENARIO-REPORT-9761-AUTHORITY
+
+Changed authority, model or native bytes fail admission. Local fixture tests
+import only V825 runtime modules; an AST gate detects pre-existing importers.
+
+### REQ-REPORT-9761-EXACT: Repeatability and independent dual-pass state
+
+Require 200 majority-reference exact canary hashes, three fresh-process parity
+checks on each of six pilot units, and distinct-pad-token invariance on answer
+logits. Compare conditional query+answer and unconditional response-only passes
+in both AB and BA order against each other and against separate fresh-process
+references for each unit/pass. Unconditional scoring uses response tokens only:
+response[:-1] predicts response[1:], with no invented prefix or first-token score.
+Every pass clears native recurrent/KV memory before evaluating exactly 512 tokens.
+Each exact check requires identical bytes and max_abs_logit_error=0.0.
+
+### SCENARIO-REPORT-9761-EXACT
+
+A corrupt initial canary cannot become the reference. Shape/nonfinite inputs,
+missing units, changed pass order, padding sensitivity or recurrent state bleed
+fail qualification. Save authenticated full-vocabulary answer logit sidecars.
+
+### REQ-REPORT-9761-CPU: Isolated alignment and measured resource envelope
+
+Run all six pilots in a clean CUDA_VISIBLE_DEVICES="" subprocess, requiring
+backend_ptrs.size()==1 and zero CUDA compute buffers. For each pass/unit require
+top1>=0.95, mean_abs_delta_nll<=0.05, NLL/entropy r>=0.99 and marginal-energy/spill
+r>=0.95; pooled marginal-energy/spill r>=0.985. Record actual VRAM observations,
+zero OOM, and a measured 600-forward shard estimate without a timing gate.
+
+### SCENARIO-REPORT-9761-CPU
+
+Environment labels alone do not prove isolation. Missing/constant correlations
+and incomplete panels fail. Missing nvidia-smi is explicitly unavailable, never
+invented telemetry. Queue/load/inference/validation/write durations use monotonic
+time. Flush around slow calls and emit at least a 60-second subprocess heartbeat.
+
+### REQ-REPORT-9761-PUBLICATION: Current-code gates and atomic replay
+
+Require owned pytest, 100.0 percent owned statement coverage without exclusions,
+AST zero consumers, Ruff check/format, strict mypy, spec traceability, cold replay,
+adversarial verification and strict row lint. Declare current_milestone_only_v1.
+Run the full Python suite once after gates with a 300-second safety deadline;
+record all failures/timeouts in health_run with affects_gate=false. Measurement
+stops by 3300 seconds. Atomically publish an authenticated primary under 10 MB.
+After live work verdict is complete_positive_v825_pad512_runtime when both scores
+are one, otherwise complete_null_v825_pad512_runtime. Ops reconciliation is
+delegated to the conductor by the operator's final instruction.
+
+### SCENARIO-REPORT-9761-PUBLICATION
+
+Unrun/failed current checks and incomplete coverage fail readiness. Historical
+health failures never change readiness. Replay authenticates sidecars, recomputes
+exact comparisons and alignment, and rejects rehashed reduction tampering.
+
+
+### REQ-VICTRIS-9762-DASC: Causal spectral calibration
+
+V825 adds only dasc_efficiency_phase_9762.py, its standalone experiment runner,
+and local tests; every pre-existing Victris module remains byte-identical.
+Implement normalized Fourier band-power features, Gaussian spectral-similarity
+weights, transport-distance diagnostics, drift-gated calibration and unprojected
+adaptive miscoverage updates. Follow arXiv:2606.15953v3 Section 3.3: transport
+changes the calibration pool, and observed misses update the adaptive level.
+The retracted projected-update theorem and unconditional coverage guarantees
+must not be claimed. Evaluate stationary, abrupt-shift and recurring regimes.
+
+### SCENARIO-VICTRIS-9762-DASC
+
+Hand-computed weighted ranks and Fourier frequencies agree; recurrent spectra
+receive higher weight. Issues precede residual releases, poisoned inputs leave
+state unchanged, and future residual changes cannot alter issued thresholds.
+Transport diagnostics bound the barycentre drift by the triangle inequality.
+
+### REQ-VICTRIS-9762-EFFICIENCY: Non-cancelling coverage and efficiency
+
+Implement arXiv:2607.26577 Section 3.1's sliding-window empirical quantile.
+Report both signed realized miscoverage and absolute conditional CDF error,
+plus prediction-set width and tracking error against the dynamic quantile.
+Known CDFs belong only to the synthetic evaluator, never to the controller.
+
+### SCENARIO-VICTRIS-9762-EFFICIENCY
+
+Opposing conditional errors cancel in a signed sum but remain in the absolute
+sum. Full-set prediction has excess width. Past-only sliding windows recover
+following shifts without access to the population quantile.
+
+### REQ-VICTRIS-9762-PHASE: Coverage-rate guard
+
+Use the unprojected ACI recursion q[t+1]=q[t]+eta[t]*(miss-alpha), with
+eta[t]=c*t**(-(1-beta)), following arXiv:2611.21542 Section 3. Production
+requires 0<=beta<=0.5; larger beta values are diagnostic comparisons only.
+Report stationary oscillation, the pathwise long-run coverage bound and drift
+recovery. The phase transition concerns coverage-rate constraints, rather than
+an assertion that all schedules above 0.5 diverge.
+
+### SCENARIO-VICTRIS-9762-PHASE
+
+Independent recurrence calculations agree at beta=0, 0.5 and 1. Invalid
+parameters fail. Stable schedules have bounded stationary fluctuations and
+recover after shifts; diagnostic high-beta schedules report their measured
+oscillations without asserting a universal empirical separation theorem.
+
+### REQ-VICTRIS-9762-ARCHIVE: Honest archive and optional arena
+
+Authenticate Exp9749 sha256:57564c67ed8037ffab7c2316db4fd06a7625bc43041c05db8387ea3b694fe724.
+Preserve its 25 generation entries and append v26_exp9762 with a synthetic
+Conformal Elo ladder. Detect and authenticate the optional arena-sim wheel;
+absence produces complete_null_victris_v26_dasc_efficiency_phase, zero held-out
+matches and no arena strength claim. Authenticated installation permits only
+local held-out matches, with the external 1000 ms reply limit enforced.
+
+### SCENARIO-VICTRIS-9762-ARCHIVE
+
+Missing/tampered archive bytes or wheel bytes fail authentication. Installed
+package files must match authenticated wheel contents. Fixtures never count
+as matches. Only the external 1000 ms reply budget gates timing.
+
+### REQ-VICTRIS-9762-PUBLICATION: Current-code evidence
+
+Require owned pytest with 100.0 percent statement coverage and zero exclusions,
+AST zero pre-existing importers, Ruff check/format, strict mypy with an isolated
+configuration, spec coverage, fresh-process cold replay, adversarial verification
+and strict row lint. All readiness artifacts declare current_milestone_only_v1.
+After gating, run the repository Python suite once with a 180-second safety
+budget; health_run records all failures/timeouts and affects_gate=false.
+Use monotonic phase intervals, runner identity, source/log receipts, deterministic
+checksums and atomic publication below 10 MB. MODEL_SPECS=[], generated_tokens=0,
+synthesis_only and no_model_load. Ops/status/traceability reconciliation is
+explicitly delegated to the conductor by the operator's final instruction.
+
+### SCENARIO-VICTRIS-9762-PUBLICATION
+
+Failed, missing or unrun current checks disqualify. Cold replay rejects altered
+work and score reductions. Historical failures/timeouts never alter readiness.
+Tests contain no internal wall-clock assertions; progress flushes surround slow
+calls and subprocess waits emit a heartbeat at least once per 60 seconds.
+
+### REQ-REPORT-9763-BLIND: Independent HaluEval/general authority
+
+Authenticate the pinned general Parquet SHA256 before reading columns. Read only
+ID, user_query and chatgpt_response until public files and their seal are durable.
+Inventory all recorded historical corpus, manifest and roster files, including
+V824's 300 RAGTruth queries and the exposed HaluEval QA manifest. Exclude matching
+IDs and normalized twelve-word prose shingles. Normalize NFKC, casefold and word
+boundaries within individual prose strings; never include JSON key boilerplate.
+Record all input hashes and the inventory's scope and limitations.
+
+### SCENARIO-REPORT-9763-BLIND
+
+Tampered inputs fail. Poisoned label readers cannot run before authentic public,
+shard and protocol seals exist. Historical IDs, response prose and query prose
+exclude candidates. Unrecorded exposure and model pretraining remain unknown.
+
+### REQ-REPORT-9763-TOKENS: Exact CPU vocabulary tokenization
+
+Load unsloth/Qwen3.8-27B-GGUF Q4_K_M with vocab_only=True and n_gpu_layers=0.
+Use fixed conditional query/response and response-only templates, special=False,
+add_bos=False. Record full token IDs, answer start positions and answer lengths.
+Require exact prefix alignment, four answer tokens, ten characters per text and
+at most 512 tokens in both inputs. Do not generate or run model forwards.
+
+### SCENARIO-REPORT-9763-TOKENS
+
+A tokenizer fixture catches cross-boundary merges and overlength inputs. CPU
+load kwargs forbid GPU weights. Both recorded answer ranges reproduce exactly.
+
+### REQ-REPORT-9763-ROLES: Seal roles before evaluator access
+
+Rank clean independent queries by SHA256(str(seed)||item_id), seed 9763. Select
+900: TRAIN450/CAL150/TEST300 and three contiguous 300-item collection shards.
+Online STREAM450 is the TRAIN set sorted by answer length then selection rank,
+with fifteen blocks of thirty; labels release after each whole block's prediction.
+Publish zero-label public/shard files and protocol, then their immutable seal.
+Only then read hallucination/spans into a hashed evaluator sidecar linked to the
+public seal hash. Record monotonic ordering evidence. Never stratify by labels.
+
+### SCENARIO-REPORT-9763-ROLES
+
+Role counts and identity disjointness hold without labels. Reversing source rows
+preserves selection. Duplicate queries and public label fields fail. Rehashed
+role, stream, shard, source or protocol drift fails cold replay.
+
+### REQ-REPORT-9763-PROTOCOL: Localized and contrastive hypothesis
+
+Freeze the requested sixteen raw-energy features without softmax inputs and
+fourteen rich probability/length controls. Define answer-only positions, spill,
+context alignment, quantiles, fixed TRAIN fitting and CAL calibration. Require
+paired TEST300 independent-query bootstrap with 10000 draws, two-sided 95 percent
+intervals, tail 0.025, positive lower AUROC and Brier improvement bounds and no
+accepted-risk increase for both future generalization and energy-increment scores.
+This authority reports no downstream scientific efficacy scores.
+
+### SCENARIO-REPORT-9763-PROTOCOL
+
+Feature order, dimensions, formulas, fit/calibration isolation and exact bootstrap
+acceptance remain sealed before labels. No TEST-based tuning is permitted.
+
+### REQ-REPORT-9763-GATES: Owned checks and honest publication
+
+Require tests first, 100 percent owned statements without exclusions, AST zero
+pre-existing importers, Ruff check/format, strict mypy, spec coverage and cold
+replay. Record progress and monotonic timings. Readiness uses only current code
+checks under current_milestone_only_v1. Run the full Python suite once after
+gates with a 300-second safety limit. Record failures and timeouts as health_run,
+affects_gate=false. Atomically publish the primary under 10 MB after adversarial
+verification and strict verdict-row lint. Ops reconciliation belongs to the
+conductor under the operator's final stop rule.
+
+### SCENARIO-REPORT-9763-GATES
+
+Unrun or failed owned checks fail readiness. Health failures never change a gate.
+Public and evaluator hash tampering fails. Missing or insufficient eligible data
+cannot produce a positive result. New tests have no wall-clock assertions.
+
+#### Exp9763 identity clarification (2026-12-03)
+
+HaluEval/general uses corpus-local numeric row IDs. Historical unrelated corpora
+reuse all 4,504 numeric values. Global item identities are halueval/general:<ID>;
+preserve source_row_id verbatim in public rows. Compare global IDs directly and
+qualify raw historical IDs only when their record/path declares HaluEval/general.
+Prose exclusion applies across every corpus without qualification. Reject blank
+IDs and the upstream column-header record before tokenization. This identity
+interpretation prevents unrelated local counters from masquerading as exposure.
+
+### SCENARIO-REPORT-9763-IDENTITY
+
+Unrelated corpus ID 1 does not exclude halueval/general:1. A declared general
+record with raw ID 1, or a global halueval/general:1 ID, excludes it. Identical
+prose excludes across namespaces. The literal numerical collision count remains
+reported separately and cannot be presented as an exposure event.
+
+### REQ-REPORT-9772-AUTHORITY: Honest unconditional V825 reconciliation
+
+Exp9772 reads all twelve preceding V825 task slots and emits thirteen outcome
+rows including its own administrative result. Pin exact SHA256 bytes, preserve
+reported verdicts and all scores, and explicitly distinguish passed, null,
+blocked, disqualified and missing. Conductor blocked receipts may use experiment
+instead of experiment_id and omit verdict_class; retain that omission and report
+the inferred blocked disposition separately. No upstream null, block or absence
+becomes a scientific success. Preserve V789–V824 lineage through authenticated
+JSON references without modifying historical or shared Python. Only the new
+module, CLI, tests and v825-capstone-inputs.json belong to this implementation.
+
+### SCENARIO-REPORT-9772-AUTHORITY
+
+Local fixtures cover every disposition, identity/hash drift and missing files.
+Changed active roadmaps resolve only to exact preserved bytes at V826 rollover.
+Cold replay reconstructs outcomes, summaries and decisions from authenticated
+inputs and rejects altered claims even after a fresh artifact checksum.
+
+### REQ-REPORT-9772-SCIENCE: Separate publication and continuation boundaries
+
+Run publication_gate.py --json in a supervised subprocess and retain its exact
+G1–G4 JSON and stdout/stderr receipt. Do not emit a publication_blocker_count
+field. Historical FoVer paper_ready is distinct from current_science_paper_ready,
+which is true iff integer Exp9770 independent_generalization_score and integer
+Exp9771 service_cost_ready_score both equal one. Freeze explicit V826 reopen
+conditions for pad512_runtime, halueval_contrastive_energy, shifted_stream_learning,
+victris_v26 and complete_cost. Preserve offline and hardware claim limits.
+
+### SCENARIO-REPORT-9772-SCIENCE
+
+Historical publication success does not establish V825 science. Null Victris
+outcomes remain null even with a ready implementation. Missing audit/cost results
+cannot establish current science. Boolean/string scores cannot replace integers.
+
+### REQ-REPORT-9772-GATES: Executed current checks and atomic publication
+
+Readiness requires executed owned tests, 100.0 percent owned statement coverage
+without exclusions, an AST inventory of importers including existing consumers,
+Ruff check/format, strict mypy, spec coverage and cold replay. Run adversarial
+verification and strict verdict-row lint before atomic publication. Gate only
+current work under current_milestone_only_v1. Then run the full Python health
+suite once with a 600-second safety timeout and applicable historical E2E checks
+within that budget; record every failure and timeout with affects_gate=false.
+Report ordered cumulative monotonic phase timings and runner identity; timing
+never determines test success. Model specs are empty and no models load or tokens
+generate. Hashed sidecars keep the primary below 10,485,760 bytes. Invocation
+scratch follows explicit --output. The conductor owns ops/status/changelog and
+traceability reconciliation under the operator's final stop instruction.
+
+### SCENARIO-REPORT-9772-GATES
+
+Failed, absent or unrun current checks disqualify. Health failures/timeouts never
+alter readiness. Replay authenticates code, source files, sidecars and check logs.
+Tests assert no wall-clock performance thresholds. Progress flushes at phase and
+subprocess boundaries, with a heartbeat every sixty seconds during long waits.
+
+### Milestone 2026.12.825 — Timing evidence reconciliation
+
+The documentation-only retrospective in
+`results/operational_retro_2026_12_825.json` retains the supplied locked fields
+associated with `REQ-REPORT-5164`. It adds no runtime requirement or behavior.
+Exp9761 is the longest supplied compute-bound entry. Reconstructed totals do
+not establish the causes of duration differences.
+
+GPU utilization and concurrent model/runner records: no data available this
+milestone. The locked false GPU-idle flag does not establish utilization
+efficiency. Neither DualGPURunner noncompliance nor a measured time saving is
+supported. Acceptance criteria and outcomes are absent from the supplied blocks.
+
+## V826 execution contract (Exp9773)
+
+### REQ-REPORT-9773-AUTHORITY: Read-only execution authority
+
+Exp9773 SHALL authenticate exact ordered object and human-table parity for the
+12 V826 tasks, Exp9773–Exp9784. It SHALL isolate V780–V825 byte-for-byte using
+v826-contract-inputs.json and read history.CAPSTONES[815] without changing
+historical_contract_inputs.py or any pre-existing shared Python module.
+Authenticate retained V815/V819 and V822/V823/V824 authorities, plus V825 preserved
+design/queue, both manifests, Exp9760–Exp9763, Exp9772 and operational retro.
+Historical measured nulls SHALL remain historical without score promotion.
+
+### SCENARIO-REPORT-9773-AUTHORITY
+
+Reject changed source hashes, private copies, receipts, task fields, ordering,
+counts and shared edits. Discover owned additions while ignoring later tasks'
+new files, including staged additions. All 46 historical roots authenticate.
+
+### REQ-REPORT-9773-COHORT: Retain the unopened Exp9763 cohort
+
+v825_cohort_retained_score SHALL require exact SHA256 authentication of Exp9763,
+public_roster.json, shard_a.json, shard_b.json, shard_c.json, seal.json and
+evaluator_labels.json. Hash label bytes without decoding or inspecting TEST300
+label values. Require zero label-opening audit artifacts from Exp9764–Exp9770.
+
+### SCENARIO-REPORT-9773-COHORT
+
+Every one of the seven pins is necessary. Missing or changed bytes fail closed;
+label decoding is forbidden. An older task's label-opening audit fails retention.
+
+### REQ-REPORT-9773-GATES: Current milestone qualification
+
+Use gate_policy=current_milestone_only_v1. Require nonempty owned tests, all
+AST-discovered direct importers (zero pre-existing), scoped ruff check/format,
+strict mypy, spec coverage, 100.0 percent owned statement coverage with zero
+exclusions, cold replay and a primary strictly below 10,485,760 bytes. OWNED
+SHALL exclude historical_contract_inputs.py. No test asserts wall-clock limits.
+
+### SCENARIO-REPORT-9773-GATES
+
+Missing, failed, duplicate or unexecuted gates disqualify readiness. Static and
+dynamic AST imports count; artifact paths and comments do not. Older failures
+and timeouts have no effect on readiness. Preserve immutable historical scores.
+
+### REQ-REPORT-9773-PUBLICATION: Observable atomic evidence
+
+Record nonnegative phase_timings_s from ordered monotonic boundaries for
+inspection, gates, replay, health and publication. Declare runner_identity,
+synthesis_only, no_model_load, MODEL_SPECS=[], generated_tokens=0. Run older
+historical/consumer shards and the repository suite after gates within one
+600-second safety budget; retain exact ran/passed/failed/timeouts lists and
+wall_time_s with affects_gate=false. Hash bulky sidecars, authenticate cold
+reduction, run adversarial verification and strict row lint, publish atomically.
+
+### SCENARIO-REPORT-9773-PUBLICATION
+
+Replay from outside the checkout succeeds on valid evidence and rejects
+rehashed headline changes or sidecar drift. Invalid phase boundaries and
+oversized primaries fail closed. Health failures remain visible and non-gating.

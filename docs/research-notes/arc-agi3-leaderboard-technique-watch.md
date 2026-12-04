@@ -892,3 +892,23 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 - **Team Turducken — newly discovered cache-reuse failure; (b), general-purpose.** Reconstructing post-trim caches from existing cache entries improved speed, but only tied offline and lost on Kaggle **three attempts out of three**. Repeated splices accumulated drift, requiring a depth cap. This serving technique requires neither game-source access nor per-game rules. [Writeup, §2.4](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-5th-stuffing-the-turducken).
 
+## 2026-12-01 14:34 UTC -- NEW
+
+- **Team Turducken — newly located perception failure; (b), general-purpose.** Advice to ignore segmented screen-edge bars backfired: one bar encoded the goal, and the agent dismissed it as decoration in **two of four traces**. This is observation-based prompt overfitting, without game-source access or hardcoded solutions. Its isolated score impact was not measured. [Paper, §4](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/new-writeup-1794166748883).
+
+- **Tufa Labs — newly located strategy-audit negative result; (b), general-purpose.** A stall-triggered reasoning audit, tested initially at **75K tokens and every 50K thereafter**, consumed **5.9% of generated tokens**. Subsequently, **31/54** stalled levels cleared, versus **53%** in the reference run (**p=0.65**): no established completion benefit from this single-pass comparison. The audit uses gameplay observations, without source reading or per-game hardcoding. [Experiment record, “The side turns”](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/evidence.md#the-side-turns).
+
+## 2026-12-02 14:37 UTC -- NEW
+
+- **Yi-Chia Chen — newly located RL memory objective; mixed provenance.** Episodes end at the first context rollover. Uncleared attempts receive rewards for useful handoff notes, capped by estimated actions needed to finish; premature rollover earns zero. **(b)** The memory-learning objective is general-purpose. **(a), training-only dependency:** its judge receives public-game rulebooks checked against source; the player does not. This establishes privileged training supervision, without establishing runtime source exploitation or hidden-game transfer. [Judge](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/training/work/qwen38fn_rl/arc3_note_judge.py), [reward implementation](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/training/src/arcforge/arc3_note.py), [rulebook provenance](https://github.com/ycchen-tw/ARC-Forge-2026/blob/main/training/work/arc_agi3/public_rules/en/README.md).
+
+- **The Last Dance — newly located oracle diagnostic; (a), per-game rule injection.** Supplying written rules and level-specific hints raised its 25-public-game score **64.4→85.7**, with **70% more levels cleared on the hardest games**. This was a diagnostic experiment, not its submitted technique or evidence of unseen-game generalization. [Writeup, §5](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-7-short-overview).
+
+- **The Last Dance — newly located expert-steering negative result; (b), general-purpose.** Activating experts associated with shorter responses shortened gameplay responses **40%**, without increasing levels cleared. Steering toward experts associated with better-graded responses also failed to improve response quality. Neither mechanism requires game source or per-game rules. [Writeup, §6](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/public-lb-7-short-overview).
+
+## 2026-12-03 14:32 UTC -- NEW
+
+- **Tufa Labs — newly located failed-attempt memory; (b), general-purpose.** Its released Seal harness detects when a RESET closes an action sequence identical to an earlier attempt from that level’s start. It names the repeated sequence and directs the agent to retained history and assumption review. Replays that branch into new experiments remain allowed. Enabled by default; no isolated score gain is reported. The detector uses action history, without game-source access or per-game hardcoding. [Implementation](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/src/seal/agent.py#L819), [behavior tests](https://github.com/Tufalabs/arc-prize-2026/blob/main/arc3/packages/seal/tests/test_seal_replay_reminder.py).
+
+  **POSSIBLE CARNOT LEVER:** Retain reset-to-reset attempt signatures and surface duplicates to induction, catching repeated unsuccessful experiments beyond individual no-op moves.
+

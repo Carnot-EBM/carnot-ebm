@@ -13,28 +13,293 @@ snapshots and detect writes to the parent's coverage file.
 Validation receipts are in `/tmp/carnot-repair-current/`. Focused verification
 and statement coverage are in progress; whole-repository coverage is unverified.
 
-## 2026-12-04 UTC — V825 rollover and private capstone custody
+## 2026-12-04 UTC — Reporting regression repairs verified
 
-Continue the rollover repair for V825 after V826 planning advances the live
-design. Preserve V825's 20261204 archives under unchanged pins and add an exact
-original-path fallback for capstone manifests with obsolete relocation names.
-V815/V816 private capstone outputs now keep invocation scratch beside the
-requested output, following REQ-REPORT-9734-PRIVATE-OUTPUT. The first broader
-sweep identified 46 V825 authority failures and two cross-device private-write
-failures; focused controls are being qualified before the next full sweep.
-No original assertions, pinned manifests or conductor code are changed.
+V815, V816 and V825 authenticate their preserved roadmaps under unchanged
+SHA256 pins. Exact original checkout paths may relocate; changed archives and
+private evidence still fail. V825 capstone resolution also accepts the correct
+20261204 archives when frozen manifest relocation suggestions are obsolete.
+V815/V816 private outputs now keep invocation scratch beside the requested
+output, following REQ-REPORT-9734-PRIVATE-OUTPUT.
 
-## V815/V816 contract rollover repair — 2026-12-03 UTC
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| SCENARIO-REPORT-9633-ROLLOVER / SCENARIO-REPORT-9647-ROLLOVER | V815/V816 contract evidence selects preserved roadmaps and decoded capstone aliases | Complete-contract mutations, private evidence drift, unchanged manifest bytes and cold CLI replay |
+| SCENARIO-REPORT-9760-ROLLOVER | V825 contract evidence and capstone resolve exact archived authority under original pins | Original V825 assertions plus archive/private drift controls and real manifest resolution |
+| REQ-REPORT-9734-PRIVATE-OUTPUT | V815/V816 capstone invocation scratch follows private output | Both output modes and unchanged parallel orchestration/publication tests |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve original functions/assertions, manifests and conductor | Prefix/AST receipts, full regression selection and fix-erasure tests |
+
+All 1,448 tests across the 70-module conductor/consumer regression selection
+pass, including all original failure nodes. All 196 focused tests pass with
+1,576/1,576 covered statements across seventeen modules and real CLI children,
+zero missing lines and zero exclusions. Scoped Ruff/format, strict mypy, spec
+tracing, applicable commit hooks and private E2E-018/021 checks pass. E2E-018
+also passes seven validation commands, twelve mutations, terminal validators
+and outside-checkout cold replay.
+
+Original assertions remain; five test files retain their original byte prefixes.
+The V816 historical-root test retains its byte-equality, private-copy and tamper
+assertions while using explicit generic V815 projection paths. Pinned manifests
+and conductor code are unchanged by the repair. Source commits: `f417ce74da`
+and `c4728ee4dc`; V825 changes remain with the existing untracked V825 work.
+Three mutation-marker receipts with no attributed test writes are preserved
+and acknowledged; authored workspace changes remain intact.
+
+Whole-repository coverage is unverified: pytest reaches its 180-second limit
+during collection. Global checks retain existing lint/format debt, 1,141
+missing test spec references and a stale architecture date. Receipts:
+`/tmp/carnot-test-repair/validation-summary.json`.
+
+## V815/V816 contract rollover repair — 2026-12-04 UTC
 
 | Requirement / scenario | Implementation | Verification |
 |---|---|---|
 | SCENARIO-REPORT-9633-ROLLOVER / SCENARIO-REPORT-9647-ROLLOVER | Authenticate preserved design/queue aliases; expose capstone manifest aliases in memory while retaining original keys and bytes | Original full-contract and outside-checkout replay controls plus six added archive/private-drift and manifest-preservation cases |
 | REQ-CONDUCTOR-FIXGATE-1 | Preserve conductor, existing roadmap work and all test assertions | Historical-root test uses explicit generic V815 projection paths after V816 public constants select the V816 archive; no assertions removed |
 
-Validation receipts are recorded in `/tmp/carnot-test-repair/`; final coverage,
-consumer and E2E qualification is in progress.
+All 84 focused tests and 86 consumer/E2E/fix-erasure checks pass. Coverage is
+1,014/1,014 statements across twelve contract/capstone modules and real CLIs,
+with zero missing or excluded lines. Scoped Ruff/format, strict mypy, spec
+tracing and all applicable commit hooks pass. Private E2E-018 passes seven
+validation commands, twelve mutations, terminal validators and cold replay
+outside the checkout. Repair commit: `f417ce74da`.
 
-**Last Updated:** 2026-11-30 (V814 frozen-input and projection cache repair)
+The final 70-module sweep passes all 1,448 tests. Repository-wide pytest reaches its
+180-second limit during collection; global verification also retains existing
+lint, formatting, spec-reference and architecture-date debt. Receipts:
+`/tmp/carnot-test-repair/validation-summary.json`.
+
+**Last Updated:** 2026-12-04 (reporting regression repairs)
+
+## V824 preserved contract repair — 2026-12-03 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9747-AUTHORITY / SCENARIO-REPORT-9747-ROLLOVER | Select preserved V824 design/queue and relocate only exact original checkout references under unchanged SHA256 pins; capstone reuses contract authentication | Five added regression cases reject changed/missing archives and changed private evidence, and verify original manifest bytes; all original complete-contract mutation assertions pass |
+| REQ-REPORT-9747-GATES / REQ-REPORT-9759-GATES | Preserve qualification, coverage, importer and replay gates | 164 affected tests and 103 E2E-018/021, V823 compatibility and fix-erasure checks pass |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve original tests, pinned inputs, V825 implementation, shared historical loader and conductor | All 140 original functions across five test modules retain identical ASTs and original byte prefixes; protected files match repair-start SHA256 snapshots |
+
+Receipts: `/tmp/carnot-v824-rollover-repair/`. Older V815/V816 complete-contract
+failures match `/tmp/carnot-contract-before.log` and remain historical issues.
+All fourteen real qualification checks pass; coverage is 531/531 statements
+across six production modules/CLIs, with zero missing/excluded lines. Scoped
+Ruff/format, strict mypy, importer checks and spec tracing pass. Full private
+E2E-018 passes all seven validation commands, twelve mutations, terminal
+validators and outside-checkout cold replay. Repository health times out during
+collection at its 180-second limit; whole-repository coverage is unverified.
+Both V824 standalone CLIs pass independent cold replay outside the checkout,
+adversarial/strict row validation and rehashed headline-tamper rejection. Global
+reconciliation retains the existing stale architecture date and missing test
+spec references. Final receipts:
+`/tmp/carnot-v824-rollover-repair/validation-summary.json`.
+
+## V824 online cohort isolation repair — 2026-12-03 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9756-INDEPENDENT-6 / SCENARIO-REPORT-9756-INDEPENDENT-6 | Exp9756 owns its unchanged cohort/admission pins, identity validation and decision cuts; no dependency on the sealed static experiment | Fourteen appended regressions cover helper ownership, exact pins, six invalid populations and seven empty/boundary decisions; all original tests remain byte-identical |
+| REQ-REPORT-9755-GATES-4 / REQ-REPORT-9756-GATES-5 | Both actual importer inventories are empty; every existing readiness check remains active | All fifteen real qualification checks pass; 612/612 statements across five production files, with zero missing/excluded lines |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve static implementation/tests, original online test bytes and conductor | SHA256 checks verify the protected files; the online test file retains the complete original byte prefix |
+
+All 32 affected tests and 41 E2E-018/020/021 plus repair-gate tests pass. Scoped
+Ruff/format, strict mypy and spec tracing pass. Full private E2E-018 qualification
+passes all twelve authority mutations, terminal validators and outside-checkout
+cold replay. The 87,540-test repository health run reaches its 180-second safety
+limit with no observed failures; no repository-wide pass or coverage is claimed.
+Global reconciliation retains the existing stale architecture date and 1,141
+missing spec references. All 1,016 tests in the 50-module conductor regression
+subset pass (967.34 seconds, two existing warnings). All eighteen original
+online functions are unchanged. Final receipts:
+`/tmp/carnot-v824-learning-repair/validation-summary.json`.
+
+## V823 RAGTruth importer repair — 2026-12-03 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9738-IMPORTERS / SCENARIO-REPORT-9738-IMPORTERS | Inspect import ASTs and literal dynamic import calls; artifact-path mentions do not create code dependencies; malformed candidates fail closed | Eleven added regression cases cover genuine imports, aliases, nested/relative imports, dynamic imports, malformed source and historical evidence mentions |
+| REQ-REPORT-9738-GATES | Keep every owned validation and coverage gate active | All seven real qualification checks pass; V823/V824 unit and CLI traces cover 692/692 statements across six production files with zero exclusions |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve all original V823 test bytes before appended regressions, all V824 code/tests and conductor bytes | Protected-file SHA256 checks and all ten repair-gate tests pass |
+
+All 934 tests in the original 923-test subset plus eleven regressions pass
+(858.87 seconds, two existing warnings). All 33 V823/V824 tests and 35
+E2E-018/021 plus repair-gate checks also pass independently.
+The full private E2E-018 CLI passes all twelve mutations, validation receipts,
+terminal validators and outside-checkout cold replay. Scoped Ruff/format,
+strict mypy and spec tracing pass. Global reconciliation retains the existing
+stale architecture date and 1,141 missing spec references. These results qualify
+the original failing subset and affected coverage, not whole-repository tests
+or coverage. Receipts: `/tmp/carnot-ragtruth-import-repair/validation-summary.json`.
+
+## V822 preserved roadmap repair — 2026-12-02 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9723-AUTHORITY / SCENARIO-REPORT-9723-AUTHORITY | V822 selects its preserved design/queue; only the two original checkout roadmap paths relocate with unchanged SHA256 pins | Original contract mutations and inspection pass; new controls reject changed private bytes and changed/missing archives even when live bytes match |
+| REQ-REPORT-9734-V822 / SCENARIO-REPORT-9734-ROLLOVER | Authenticated checkout capstone manifests expose preserved-path aliases while retaining original keys, references, hashes and bytes | Original outcome and private CLI replay checks pass; the added custody regression preserves original and private manifests |
+| REQ-REPORT-9734-PRIVATE-OUTPUT / SCENARIO-REPORT-9734-PRIVATE-OUTPUT | V817–V821 capstones and the V822 driver consumer place invocation scratch beside an explicit output | Ten new default/private path controls and five unchanged publication tests pass under xdist with artifact isolation enabled |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve previous implementation, original tests, pinned manifests, shared historical loader and conductor | AST comparison preserves all 119 original functions across seven test modules; eight protected-file hashes remain unchanged |
+
+Final verification: all 704 focused tests pass (106 V822/V823, 563 compatibility,
+35 E2E-018/021 plus fix-erasure). Unit and real CLI traces cover 1,661/1,661
+statements across fourteen files, with zero missing/excluded statements. Scoped
+Ruff/format, strict mypy and spec tracing pass. Full private E2E-018 qualification
+passes all twelve mutation controls, validators and cold replay.
+
+The 87,264-test repository run reaches its 600-second safety limit after 2,798
+passes, two failures and three setup errors. The two historical hash targets
+match HEAD and reproduce independently. Global spec tracing retains 1,141
+missing references; reconciliation retains the stale architecture date and spec
+debt. Two pre-existing December 1 mutation markers remain untouched. No whole
+repository pass or coverage result is claimed. Raw receipts and preservation
+proofs: `/tmp/carnot-v822-rollover-repair/validation-summary.json`.
+
+## V821 preserved roadmap repair — 2026-12-02 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9711-AUTHORITY / SCENARIO-REPORT-9711-AUTHORITY | V821 selects its preserved design/queue; only original checkout roadmap paths relocate with unchanged SHA256 pins | Original contract checks pass; new controls reject changed private evidence and changed/missing archives without an active-file fallback |
+| REQ-REPORT-9722-V821 / SCENARIO-REPORT-9722-ROLLOVER | Authenticated checkout capstone manifests expose preserved-path aliases while retaining original keys, references and bytes | Original outcome, drift and outside-checkout replay checks pass; manifest custody regression preserves private copies |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve original tests, prior implementation, pinned manifests, shared historical loader and conductor | AST comparison preserves all 45 original functions across the two affected test modules; protected-file SHA256 checks and ten fix-erasure tests pass |
+
+All 92 affected tests pass. Fresh unit and real CLI coverage measures 919/919
+statements across nine V821/V822 Python files, with zero missing or excluded
+statements. Scoped Ruff/format, strict mypy and spec tracing pass. All 35
+E2E-018/021 and fix-erasure checks pass; full private E2E-018 qualification
+also passes its affected/consumer suites, twelve mutations, validators and
+cold replay. Evidence: `/tmp/carnot-v821-rollover-repair/`.
+All 316 tests in the nineteen other new research suites pass, for 443 focused
+passing tests including E2E/fix-erasure checks. The 87,013-test repository run
+reaches its 600-second safety limit: 2,862 passed, three failed, five setup errors
+and six existing skips (608.07 seconds including interrupt cleanup, exit 124).
+Historical Exp8406/Exp8637 hash-pin targets and tests remain byte-identical to
+HEAD; Exp8437 passes alone and with tracing when parent coverage data is set
+without exporting COVERAGE_FILE into its children. Exp8348 has an older authority
+fixture error. Global spec tracing reports 1,141 missing references, and
+reconciliation reports the stale architecture date plus that spec debt.
+Whole-repository tests and 100 percent coverage remain unqualified. Exact
+commands, logs and scopes are indexed in `validation-summary.json` in the
+evidence directory above.
+
+## V821 runtime fixture isolation repair — 2026-12-02 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9712-PUBLICATION / SCENARIO-REPORT-9712-FIXTURE-ISOLATION | V821 defines its own deterministic model, work, receipt and runtime fixtures | New prior-authority regression fails before repair; all 28 V820/V821 tests pass together and earlier authority retains zero importers |
+| REQ-REPORT-9700-PUBLICATION / REQ-REPORT-9712-PUBLICATION | Preserve immutable runtime files and current-code gates | Fresh unit/CLI coverage covers 821/821 statements across eight owned files, zero exclusions; scoped Ruff/format, strict mypy and spec tracing pass |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve every original assertion and test function, historical runtime and conductor | AST comparison preserves all eleven original V821 tests; historical source/test and conductor SHA256 checks pass |
+
+The 56 earlier runtime/parity compatibility tests and all 35 E2E-018/021 and
+fix-erasure checks also pass (119 focused tests total). Evidence is retained
+under `/tmp/carnot-v821-import-repair/`. Global spec tracing retains 1,141
+previously recorded missing references; these scoped results do not establish
+whole-repository test coverage.
+Repository health timed out at 300 seconds after 2,750 passing progress markers,
+two failures, three errors and one existing skip. Global reconciliation reports
+the stale architecture date and missing spec references. See
+`/tmp/carnot-v821-import-repair/validation-summary.json` for the measured scope.
+
+## V820 preserved roadmap repair — 2026-12-02 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9699-AUTHORITY / SCENARIO-REPORT-9699-AUTHORITY | V820 selects its preserved design/queue; only original checkout roadmap references relocate, retaining original SHA256 pins | Original full-contract mutations and inspection pass; new design/queue controls reject private drift and changed/missing archives |
+| REQ-REPORT-9710-V820 / SCENARIO-REPORT-9710-ROLLOVER | Authenticated checkout capstone manifests expose preserved-path aliases without changing original keys, references or on-disk bytes | New manifest custody regression and original capstone outcomes, drift controls and outside-checkout replay |
+| REQ-REPORT-9711-AUTHORITY | V821 continues to authenticate the active contract and preserved V820 roots | All original V821 contract tests pass |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve every existing test-function AST, prior implementation, conductor, shared historical loader and pinned manifests | Baseline SHA256/AST checks pass; ten fix-erasure tests pass within the 35-test E2E-018/021 run |
+
+All 88 affected tests pass. Fresh unit/subprocess coverage measures 903/903
+statements across nine V820 contract/capstone and V821 contract Python files,
+with zero missing or excluded statements. Scoped Ruff/format, strict mypy and
+spec tracing pass. Evidence: `/tmp/carnot-v820-repair/`.
+All 141 V817..V819 compatibility tests pass. The full private E2E-018 CLI
+also passes its affected and consumer suites, all twelve mutation controls,
+terminal validators and cold replay with contract_ready_score=1.
+The global spec audit still reports 1,141 unrelated missing references;
+V815/V816 roadmap failures were independently reproduced before this repair.
+The remaining nine new-module suites pass all 105 tests, bringing focused
+validation to 369 passing tests. The repository diagnostic was interrupted
+after 260.86 seconds to inspect two failures and three errors alongside 2,574
+passes and six existing skips. Its historical pins disagree with unchanged HEAD
+bytes for experiment_template.py and test_arc_observer_report_8624.py.
+Reconciliation also retains the stale 2026-10-11 architecture date. These are
+not whole-repository passing results; details are in validation-summary.json
+and historical-failure-evidence.json under the evidence directory above.
+
+## V819 preserved roadmap repair — 2026-12-02 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9686-AUTHORITY / SCENARIO-REPORT-9686-AUTHORITY | V819 selects its preserved design/queue and relocates only original checkout roadmap references while retaining SHA256 pins | Original complete-contract mutations and inspection pass; new controls reject changed private copies and changed/missing archives |
+| REQ-REPORT-9698-V819 / SCENARIO-REPORT-9698-V819-CONTROLS | Authenticated checkout manifests expose preserved-path aliases while retaining original keys, references and file bytes | New manifest custody regression plus original capstone publication, contract-drift and outside-checkout replay controls |
+| REQ-CONDUCTOR-FIXGATE-1 | All original test-function ASTs, conductor, shared historical loader and pinned manifests preserved | Ten fix-erasure tests pass within the 50-test E2E-018/021 and manifest run; baseline SHA256 checks pass |
+
+All 86 affected tests and 123 compatibility tests pass. Real unit/CLI coverage
+measures 895/895 statements across nine V819 contract/capstone and V820 contract
+files, with zero missing or excluded statements. Scoped Ruff/format, strict mypy
+and spec traceability pass. Evidence: `/tmp/carnot-v819-repair/`.
+The global spec audit still reports 1,141 unrelated missing references.
+Full private E2E-018 also passes 91 affected and 106 consumer tests, twelve
+mutations, terminal validators and cold replay, with contract_ready_score=1.
+The 180-second repository diagnostic times out after 1,872 passing progress
+markers and one existing skip, without reaching a final result. Global
+reconciliation retains the stale 2026-10-11 architecture date; no whole-suite
+pass is claimed.
+
+## V818 preserved roadmap repair — 2026-12-01
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9673-AUTHORITY / SCENARIO-REPORT-9673-AUTHORITY | V818 selects its preserved design/queue after V819 activation and relocates only original checkout paths with the same SHA256 | Existing complete-contract mutations, live inspection and cold replay; new design/queue controls reject private drift and changed/missing archives |
+| REQ-REPORT-9685-V818 / SCENARIO-REPORT-9685-V818-CONTROLS | Authenticated capstone manifests expose preserved-path aliases without altering original keys, private references or manifest bytes | New manifest custody regression and existing capstone outcome/contract/replay tests |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve existing assertions and prior changes; conductor and shared historical loader untouched | 36 E2E-018/021, fix-erasure and manifest checks pass; source hashes checked against the task baseline |
+
+The final affected suite passes all 83 tests. Its real unit/CLI coverage shards
+cover 840/840 statements across nine V818/V819 contract, capstone and CLI files,
+with zero exclusions. Scoped Ruff/format, strict mypy and spec tracing pass.
+The separate 36-test E2E/fix-erasure run also passes. Validation logs and raw
+coverage: `/tmp/carnot-v818-repair/`.
+
+Repository health is not qualified: the 180-second whole-suite diagnostic
+times out after 2,579 pass progress markers and one existing skip. The initial
+baseline independently reproduces nine historical V815/V816 roadmap failures.
+The global spec audit retains 1,141 missing references outside these suites;
+reconciliation also identifies the stale architecture date.
+
+## V817 preserved roadmap repair — 2026-12-01
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9660-AUTHORITY / SCENARIO-REPORT-9660-AUTHORITY | V817 selects its preserved design and queue; original checkout references relocate only to the same SHA256 bytes | All 79 contract/capstone/V818 checks pass, including two added rollover regressions; changed archives and private references still fail |
+| REQ-REPORT-9672-V817 / SCENARIO-REPORT-9672-V817-CONTROLS | Authenticated V817 capstone manifests expose preserved-path aliases without changing the manifest file or original keys | Original capstone outcome, publication, cold replay and contract-drift assertions remain intact |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve original tests and all prior implementation changes; conductor untouched | Only additive test controls; conductor SHA256 remains `dcba236e25d284a5f015f8f215c36ad6c2adea24dd048689b99860727813a46f` |
+
+Validation: all 103 affected tests and 35 E2E-018/021/fix-erasure tests pass.
+Eight real unit/CLI coverage shards cover all 1,599 statements in fourteen
+V817/V818 implementation and CLI files, with zero missing or excluded statements.
+Scoped Ruff, formatting, strict mypy and spec tracing pass. The full private
+E2E-018 CLI passes 91 affected and 106 consumer tests, twelve mutations,
+terminal validators and cold replay. Logs and coverage are retained under
+`/tmp/carnot-repair-coverage/` and `/tmp/carnot-repair-e2e018/`.
+
+Repository health remains unqualified: the interrupted broader run reports
+2,826 passes, six existing skips and two historical hash failures. Exp8406 pins
+older `scripts/experiment_template.py` bytes; Exp8637 pins older
+`test_arc_observer_report_8624.py` bytes. Both files are unchanged by this repair;
+Exp8406 also fails independently. Global reconciliation retains the stale
+architecture date and 1,141 missing spec references outside these suites.
+
+## V817 module discovery repair — 2026-12-01
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9660-AUTHORITY / SCENARIO-REPORT-9660-AUTHORITY | `v817_contract_evidence.modified_modules` separates pre-existing module changes and owned additions from later tasks' new modules | `test_module_discovery_separates_new_tasks_from_shared_edits` uses real Git repositories for staged/untracked additions, staged/unstaged shared edits, deletion and rename; original live inspection and isolation assertions remain intact |
+| REQ-REPORT-9660-GATES / SCENARIO-REPORT-9660-AUTHORITY | Git failures remain fatal; all original authority, hash, coverage and replay gates remain required | `test_module_discovery_fails_on_git_errors` and unchanged `test_shared_edit_disqualifies` verify failure handling; contract and Qwen diagnosis suites cover direct consumers |
+| REQ-CONDUCTOR-FIXGATE-1 | Retain original test assertions and implementation; add only regression tests; keep conductor bytes unchanged | `scripts/research_conductor.py` SHA256 remains `dcba236e25d284a5f015f8f215c36ad6c2adea24dd048689b99860727813a46f` |
+
+Validation: 51 contract/Qwen tests and 25 E2E-018/021 tests passed. All six V817
+implementation files have 100% statement coverage (714/714, no exclusions).
+Scoped Ruff, strict mypy and spec tracing passed. The repository-wide spec audit
+reports 1,141 missing references outside these suites.
 
 ## V814 frozen-input and projection cache repair — 2026-11-30
 
@@ -5355,3 +5620,67 @@ Planning only; no new implementation or scientific result.
 |---|---|---|---|
 | REQ-REPORT-9577-V811 / SCENARIO-REPORT-9577-V811-REPLAY-REUSE | FR-09, FR-12 | `python/carnot/reporting/v811_contract.py`, `python/carnot/reporting/v811_contract_evidence.py`, `python/carnot/reporting/historical_contract_inputs.py` | Implemented; cache regressions run in the frozen core shard and inventory without changing V810 targets, and `authority(ROOT)` recognizes conductor pre-gate blocked artifacts (`results/experiment_<number>_<slug>.json`) alongside declared V811 deliverables on `ROOT`. 69 focused tests passed; exact five-file coverage is 1,054/1,054 statements with zero exclusions. Original V811 assertions and conductor preserved; 106 core/E2E and ten fix-erasure tests passed |
 | REQ-VICTRIS-9580-V811 / SCENARIO-VICTRIS-9580-V811 | FR-06, FR-11 | `python/carnot/victris/optimal_alt_regret.py`, `scripts/experiments/experiment_9580_v811_victris_optimal_alt_regret.py`, `results/experiment_9580_v811_victris_optimal_alt_regret.json` | Implemented; `tests/python/test_victris_optimal_alt_regret_9580.py` (7 tests, 100% coverage) verifies AA-Hedge optimal alternating regret (`2608.24731`), Pooled Cost Projection (`PCP`), Audit-Certified Conformal Routing (`ACR`), standalone bundle parity, and 12-generation Conformal Elo |
+
+
+### Milestone 2026.12.818 — Operational reporting evidence
+
+Documentation-only reconciliation: `results/operational_retro_2026_12_818.json`
+preserves the supplied locked fields and adds interpretation from the bounded
+timing and GPU evidence. Narrative and ops summaries are appended to
+`docs/research-log.md`, `ops/status.md`, and `ops/changelog.md`.
+No implementation requirement or acceptance outcome changes. GPU efficiency,
+parallel-model runner routing, and measured savings remain unassessed.
+
+Verification: artifact structure, locked fields, evidence bounds, append-only
+updates, protected files, and focused spec-checker unit tests pass.
+
+## 2026-12-03 — V824 code importer inventory repair
+
+| Requirement / Scenario | Implementation | Verification |
+|---|---|---|
+| REQ-REPORT-9755-GATES-4 / SCENARIO-REPORT-9755-IMPORTERS | `python/carnot/testing/code_importers.py`; static producer `importers()` | Python AST and literal dynamic import inventory ignores data references, retains real consumers and fails closed on malformed candidate code; all original test function ASTs preserved |
+| REQ-REPORT-9756-GATES-5 / SCENARIO-REPORT-9756-IMPORTERS | Shared inventory; online producer `importers()` | Both zero-importer gates and all fifteen real qualification checks pass, including genuine hard-exit/resume; 40 helper/static/online/audit tests pass |
+
+Coverage: 645/645 statements across six production files, zero exclusions.
+Receipts: `/tmp/carnot-v824-importer-repair/coverage.json`, qualification summaries
+and `preservation.json`. Conductor bytes and all other producer function ASTs
+remain unchanged.
+The 52-module conductor selection adds 1,024 passes and E2E/conductor/fix-erasure
+checks add 177 passes. Private E2E-018 passes twelve mutation controls, terminal
+validation and outside-checkout replay. Full health times out at 180 seconds
+during collection; global reconciliation retains the pre-existing architecture
+date and 1,141 missing spec references. Final summary:
+`/tmp/carnot-v824-importer-repair/validation-summary.json`.
+
+## 2026-12-03 — V823 preserved roadmap authority
+
+| Requirement / Scenario | FR | Implementation | Verification |
+|---|---|---|---|
+| REQ-REPORT-9735-AUTHORITY / SCENARIO-REPORT-9735-ROLLOVER; REQ-REPORT-9746-AUTHORITY | FR-09 | `python/carnot/reporting/v823_contract_evidence.py`, `python/carnot/reporting/v823_capstone_evidence.py` | Implemented; unchanged complete-contract mutations, new archive/private/manifest custody controls, live inspection and cold CLI replay pass in the V823 contract/capstone and V824 contract suites (132 tests). V817–V822 compatibility adds 305 passes; E2E/fix-erasure adds 35. Original test functions and pinned inputs retain their bytes/ASTs. |
+
+Coverage: 851/851 statements across the nine current modules/CLIs, zero exclusions,
+including real subprocesses. Evidence: `/tmp/carnot-v823-rollover-repair/coverage.json`.
+
+
+## Milestone 2026.12.820 operational record — 2026-12-02 UTC
+
+- Recorded the bounded timing analysis in `results/operational_retro_2026_12_820.json`, with append-only summaries in `ops/changelog.md`, `ops/status.md`, and `docs/research-log.md`.
+- This documentation update preserves the pre-filled measurements. It changes no implementation behavior or OpenSpec requirement. GPU efficiency, runtime causes, parallel-model runner compliance, and acceptance outcomes remain unverified.
+
+## Milestone 2026.12.825 — Operational retrospective evidence
+
+The existing `REQ-REPORT-5164` timing fallback contract supplies the context for
+`results/operational_retro_2026_12_825.json`. This documentation-only update
+preserves all locked timing fields and ranks only the supplied experiments.
+No timing helper, conductor, or runtime behavior changes.
+
+The matching evidence note in `openspec/capabilities/research-reporting/spec.md`,
+`ops/status.md`, `ops/changelog.md`, and `docs/research-log.md` records the same
+limits. GPU efficiency, parallel-model runner compliance, acceptance, and time
+savings remain unmeasured. Validation checks locked-field preservation,
+append-only updates, protected-file hashes, and the existing timing fallback tests.
+
+Verification result: artifact consistency and whitespace checks pass. The timing
+fallback suite reports historical reconstruction failures. Repository-wide spec
+coverage reports missing requirement references. Reconciliation reports stale
+architecture documentation. No runtime E2E scenario applies to this update.

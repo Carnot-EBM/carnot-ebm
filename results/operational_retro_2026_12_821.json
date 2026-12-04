@@ -1,0 +1,54 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.821",
+  "generated_at": "2026-12-02T10:08:00Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 31.2,
+  "experiments_completed": 4,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9711: Qualify 12-task V821 contract with read-only historical_contract_inputs",
+      "duration_minutes": 11.17,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9712: Eliminate Exp9700's 3.6 percent L_pad=256 GPU0 glitch via 5-rung 20-rep",
+      "duration_minutes": 10.17,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9713: Advance Victris continuous self-learning to v22 with Universal Portfoli",
+      "duration_minutes": 5.94,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9722: Reconcile twelve V821 outcomes under current_milestone_only_v1, preserv",
+      "duration_minutes": 3.9,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked timing record reports 31.2 minutes across 4 completed experiments, including 2 compute-bound tasks. Exp9711 took 11.17 minutes and Exp9712 took 10.17 minutes, making them the longest recorded tasks. Missing GPU telemetry and phase timings prevent conclusions about utilization efficiency or the causes of their duration.",
+  "bottlenecks_identified": [
+    "Exp9711 is the largest recorded time contributor at 11.17 minutes; Exp9712 follows at 10.17 minutes. Their titles describe contract qualification and a repeated runtime ladder, respectively; neither provides phase timings that establish a cause of delay or wasted work.",
+    "Timing uses disk modification-time reconstruction. It supports ranking the supplied entries, but cannot separate setup, validation, device execution, waiting, and artifact writing.",
+    "GPU monitor not available: no data available this milestone for measured utilization. Preserve the locked gpu_idle_on_compute_bound_tasks=false value; it does not prove efficient utilization or measured absence of idle time.",
+    "No data available this milestone for concurrent model counts or runner selection. A compute-bound task failing to engage DualGPURunner cannot be established from these blocks."
+  ],
+  "improvements_suggested": [
+    "Add monotonic phase durations to per-experiment run receipts, starting with contract qualification and the runtime ladder. Use those measurements to target the dominant phase before changing execution.",
+    "Capture timestamped GPU utilization and memory samples during compute-bound phases. Record monitor availability explicitly and distinguish unavailable telemetry from measured idle time; synthesis-only tasks do not require GPU activity.",
+    "Record concurrent model count and runner identity in each compute-bound receipt. Check DualGPURunner use only when multiple models run in parallel; allow a single-model task to use a single GPU.",
+    "Use direct launcher start and end receipts with timing-source provenance to reduce dependence on disk modification times. Retain the existing failure-ledger pre-launch check; its blocks save work and are not evidenced delays here."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument contract qualification and runtime-ladder phases so the longest recorded tasks reveal where execution time goes.",
+    "Restore GPU monitoring for compute-bound phases and record telemetry availability explicitly.",
+    "Record concurrent model count and runner identity, then check parallel-model routing only where it applies."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The supplied data ranks elapsed time but does not measure avoidable overhead, utilization, parallel-model routing, or acceptance outcomes. Treat the title-based explanations as workload descriptions; the savings estimate of 0 is a conservative placeholder because no measured saving is available. Missing telemetry supports a tooling recommendation, not a GPU-idle finding or a claim that the runtime glitch was fixed."
+}

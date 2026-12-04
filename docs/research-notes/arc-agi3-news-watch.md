@@ -1034,3 +1034,23 @@ Private standings remain unverified; the public ranks above are team-reported.
 
 - **September 3 — GPT-6 Astra analysis:** ARC Prize reported fewer actions than the median human baseline on **96% of completed levels**, averaging **51.7% fewer actions**, using the Provider Adapter harness at max effort. [Official blog](https://arcprize.org/blog/astra)
 
+## 2026-12-01 14:10 UTC -- NEW
+
+- **October 1 — Milestone #2 winners:** Daniel Franzen placed first (27.9%, $25K), Lord Han Solo second (23.8%, $7.5K), and Lohit Siriki third (22.5%, $5K). All three open-sourced their solutions. [Official announcement](https://x.com/arcprize/status/2105737436450201734)
+
+- **November 9 — Claude Fable 5.2:** Recorded the highest listed Semi-Private **Standard score, 81.2% (xhigh)**, plus **97.7% Provider Adapter (high)**. ARC notes that the evaluated checkpoint differs from the released model’s medium/xhigh tuning. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+
+- **November 17 — GPT-6.2 Sol:** Recorded **98.2% Provider Adapter** and **54.9% Standard** on Semi-Private, both at max effort. [Official results](https://arcprize.org/results/openai-gpt-6-2-sol)
+
+## 2026-12-02 14:10 UTC -- NEW
+
+- **November 17 — GPT-6.2 Astra:** Reached **100.0% Provider Adapter** on Semi-Private at xhigh effort, plus **70.3% Standard** at max effort. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+- **November 10 — Gemini 4 Carbon:** Scored **99.1% Provider Adapter** (medium) and **65.1% Standard** (low) on Semi-Private. Its highest-effort Standard evaluation was omitted after session expirations left it incomplete. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+- **September 3 — GPT-6 Astra:** ARC announced **99.9% Provider Adapter** (high) and **62.7% Standard** (max) on Semi-Private. At max effort with Provider Adapter, it used fewer actions than the human baseline on **96% of levels**. [Official announcement](https://arcprize.org/blog/astra)
+
+## 2026-12-03 14:12 UTC -- NEW
+
+- **October 1 — Milestone #2 winners:** Daniel Franzen **27.9%, $25K**; Lord Han Solo **23.8%, $7.5K**; Lohit Siriki **22.5%, $5K**. [Official announcement, mirrored](https://teapawt.org/arcprize/status/2105737436450201734)
+- **November 9 — Claude Fable 5.2:** Scored **81.2% Standard** (xhigh) and **97.7% Provider Adapter** (high) on Semi-Private. The evaluated checkpoint’s xhigh tuning differs from the released model. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+- **November 17 — GPT-6.2 Sol:** Scored **54.9% Standard** and **98.2% Provider Adapter**, both at max effort on Semi-Private. ARC flags incomplete coverage across the published evaluations. [Official results](https://arcprize.org/results/openai-gpt-6-2-sol)
+

@@ -12,18 +12,37 @@ The initial conductor selection passed 1,298 tests. The broader run recorded
 verification and coverage are in progress; whole-repository coverage is
 unverified. Receipts: `/tmp/carnot-repair-current/`.
 
-## 2026-12-04 UTC — V825 rollover and private capstone custody
+## 2026-12-04 UTC — Reporting regression repairs verified
 
-Continue the rollover repair for V825 after V826 planning advances the live
-design. Preserve V825's 20261204 archives under unchanged pins and add an exact
-original-path fallback for capstone manifests with obsolete relocation names.
-V815/V816 private capstone outputs now keep invocation scratch beside the
-requested output, following REQ-REPORT-9734-PRIVATE-OUTPUT. The first broader
-sweep identified 46 V825 authority failures and two cross-device private-write
-failures; focused controls are being qualified before the next full sweep.
-No original assertions, pinned manifests or conductor code are changed.
+V815, V816 and V825 authenticate their preserved roadmaps under unchanged
+SHA256 pins. Exact original checkout paths may relocate; changed archives and
+private evidence still fail. V825 capstone resolution also accepts the correct
+20261204 archives when frozen manifest relocation suggestions are obsolete.
+V815/V816 private outputs now keep invocation scratch beside the requested
+output, following REQ-REPORT-9734-PRIVATE-OUTPUT.
 
-## 2026-12-03 UTC — V815/V816 contract rollover repair
+All 1,448 tests across the 70-module conductor/consumer regression selection
+pass, including all original failure nodes. All 196 focused tests pass with
+1,576/1,576 covered statements across seventeen modules and real CLI children,
+zero missing lines and zero exclusions. Scoped Ruff/format, strict mypy, spec
+tracing, applicable commit hooks and private E2E-018/021 checks pass. E2E-018
+also passes seven validation commands, twelve mutations, terminal validators
+and outside-checkout cold replay.
+
+Original assertions remain; five test files retain their original byte prefixes.
+The V816 historical-root test retains its byte-equality, private-copy and tamper
+assertions while using explicit generic V815 projection paths. Pinned manifests
+and conductor code are unchanged by the repair. Source commits: `f417ce74da`
+and `c4728ee4dc`; V825 changes remain with the existing untracked V825 work.
+Three mutation-marker receipts with no attributed test writes are preserved
+and acknowledged; authored workspace changes remain intact.
+
+Whole-repository coverage is unverified: pytest reaches its 180-second limit
+during collection. Global checks retain existing lint/format debt, 1,141
+missing test spec references and a stale architecture date. Receipts:
+`/tmp/carnot-test-repair/validation-summary.json`.
+
+## 2026-12-04 UTC — V815/V816 contract rollover repair
 
 V815/V816 now authenticate their preserved designs and queues under unchanged
 SHA256 pins. Decoded capstone manifests retain their original keys and expose
@@ -32,12 +51,355 @@ root test keeps its byte-equality, private-copy and tamper checks, using explici
 generic projection paths after V816 selects its own archive. No tests are skipped
 or removed, and `scripts/research_conductor.py` is unchanged.
 
-Validation is in progress; receipts are in `/tmp/carnot-test-repair/`.
-The newer milestone isolation checks require shared source repairs to be
-committed before consumer qualification. Only this repair is being committed;
-all pre-existing workspace changes remain in place.
+All 84 focused tests and 86 consumer/E2E/fix-erasure checks pass. Coverage is
+1,014/1,014 statements across twelve modules/CLIs, zero exclusions. Scoped
+Ruff/format, strict mypy, spec tracing and applicable commit hooks pass. Private
+E2E-018 passes seven validation commands, twelve mutations, terminal validators
+and outside-checkout replay. The newer isolation tests require shared source
+repairs to be committed; `f417ce74da` contains only this repair's source, tests
+and scoped documentation changes. Existing workspace work remains intact.
 
-**Last Updated:** 2026-12-01 (Milestone 2026.12.817 research plan proposed)
+The final 70-module sweep passes all 1,448 tests. The repository-wide coverage run
+hits its 180-second limit during collection. Existing global debt includes
+3,937 Ruff errors, 5,493 files needing formatting, 1,141 missing test spec
+references and the stale architecture date; no whole-repository pass is claimed.
+Receipts: `/tmp/carnot-test-repair/validation-summary.json`.
+
+**Last Updated:** 2026-12-04 (Milestone 2026.12.826 research plan proposed)
+
+## 2026-12-04 UTC — Milestone 2026.12.826 research plan proposed
+
+Planned milestone `2026.12.826` (`Exp9773`–`Exp9784`, 12 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:3f26ab67f94fe5a50730b07cf65c8ff21a764f143d64ee1ae7892dda4f23e5e3`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:6aba9d51f31fc7cfbb83b4f7f84eb75bac0b370a3ff96385088d9c92c11c5a7e`) with exact byte-for-byte embedded YAML parity. Preserved V825 byte-for-byte in `openspec/change-proposals/research-roadmap-v825-preserved-20261204.md` (`sha256:3733de0d7b765781580e310b2b53a9efce918a3441b647977f0e252ea064d5a7`) and `openspec/change-proposals/research-roadmap-v825-queue-preserved-20261204.yaml` (`sha256:8f4bb60f9ba0b8b74de466ed95f8001fcb61e2ee829fe147c31ee033f0f0ac59`). Appended the 2026-12-04 V826 literature scan (`2611.28579` Adversarial-Injection Mistake-Abstention, `2610.28937` Inference-Time Model-Shift Conformal Audit NeurIPS 2026, `2610.27740` Streaming Residual-Quantile OCP, `2611.02856` KAN vs MLP, `2611.14383` EBM Perspective, `2606.19404` Thermodynamic Signatures, `2508.14496` Semantic Energy, `2606.12478` Boltzmann Attention, `2512.12850` KANELÉ FPGA '26, `2604.03345` KAN HW Complexity, `2610.31339` CPC FPGA, `VlaDexa/burn-efficient-kan`, `srigas/jaxKAN`, `stergiosba/kanx`, `remigenet/KAMoE`/`TKAN`, OpenReview `2604.20098`/DC-EBM/Energy-DAG, HF Papers Conformal Factuality/MACI/CLIFT, Extropic `Z1`/`TSU`/`THRML`/`Torx`, Logical Intelligence `Kona`/`Aleph`) plus V825 `Exp9761` raw-tensor forensic findings to `research-references.md`. What's working: V825 completed 5 tasks cleanly in `62.0 min` with zero adversarial flags (`Exp9760` contract, `Exp9762` Victris `v26_exp9762`, `Exp9763` sealed unopened 900-item `HaluEval/general` cohort, and `Exp9772` capstone passed; `Exp9761` proved `0/200` canary glitches and `0.0` 3-process/pad/dual-pass parity at `L_pad=512` with pooled `N=892` CPU `r=0.9982..0.9996`, failing only two scale-unadjusted single-row CPU checks while leaving `GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F=1` untested). What's next: activate `2026.12.826` so `Exp9773` retains `Exp9763` directly, `Exp9774` qualifies `L_pad=512` via FP32-vs-default ablation + scale-aware CPU/feature parity, `Exp9775` advances Victris to `v27_exp9775`, `Exp9776`–`Exp9782` execute the full unexposed `HaluEval/general` `TEST300` prospective energy & cross-domain shifted FR-11 self-learning audit, `Exp9783` closes native `flash_attn=True` `service_cost_ready_score=1`, and `Exp9784` reconciles all 12 outcomes. All four roadmap linters passed (`exclusion_manifest_lint.py`, `overdue_priority_lint.py --strict`, `harness_fit_lint.py`, `audit_roadmap_gates.py`). Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-03 UTC — V824 preserved contract repair
+
+V824 contract inspection now reads its preserved design and queue after V825
+activation. Exact original checkout references relocate under their original
+SHA256 pins, and the capstone uses the same authentication fallback. Changed
+archives and private copies still fail. Pinned manifests, active V825 roadmaps,
+all original test functions and conductor bytes are preserved.
+
+All 164 affected tests and 103 E2E-018/021, V823 compatibility and fix-erasure
+checks pass. All fourteen real qualification checks pass, with 531/531 covered
+statements across six modules/CLIs and zero missing/excluded lines. Scoped
+Ruff/format, strict mypy, importer checks and spec tracing pass. Full private
+E2E-018 passes seven validation commands, twelve authority mutations, terminal
+validators and outside-checkout cold replay. Validation receipts are in
+`/tmp/carnot-v824-rollover-repair/`.
+The broader complete-contract sweep reproduces the pre-existing V815/V816
+failures recorded in `/tmp/carnot-contract-before.log`; no repository-wide
+test pass is claimed. Full Python health reaches its 180-second limit during
+collection, with no observed test failures.
+Both V824 standalone CLIs also pass independent outside-checkout cold replay,
+adversarial verification, strict row lint and rehashed headline-tamper rejection.
+Global reconciliation retains the pre-existing stale architecture date and
+missing test spec references. Final receipts:
+`/tmp/carnot-v824-rollover-repair/validation-summary.json`.
+
+## 2026-12-03 UTC — V824 import inventory repair
+
+Static and online validation use a shared Python AST inventory. Exp9757's pinned
+artifact filenames no longer count as executable consumers; static/dynamic
+imports and malformed candidate code retain the original fail-closed gate.
+All 40 focused/downstream tests and fifteen real qualification checks pass.
+Coverage is 645/645 statements across six production files, zero exclusions,
+including both CLIs and real exit-73 recovery. Original test function ASTs and
+conductor bytes are preserved. Receipts: `/tmp/carnot-v824-importer-repair/`.
+
+Private E2E-018 qualification passes all twelve mutation controls, terminal
+validators and outside-checkout cold replay. The full Python health check reaches
+its required 180-second deadline during collection, with no observed failures;
+no whole-repository test or coverage pass is claimed. Global reconciliation
+reports the existing stale architecture date and 1,141 missing spec references.
+The complete 52-module conductor regression selection passes 1,024 tests;
+E2E-018/020/021, conductor and fix-erasure checks pass another 177 tests.
+Final summary: `/tmp/carnot-v824-importer-repair/validation-summary.json`.
+
+## 2026-12-03 UTC — V824 online cohort isolation repair
+
+Exp9756 now owns its input pins, cohort validator and decision mapping. Importing
+online learning no longer makes it a consumer of the separately sealed Exp9755
+static experiment. Both zero-importer gates pass without changing either gate.
+Static code/tests and the conductor are unchanged; all original online test
+bytes are preserved before fourteen appended regression cases.
+
+All 32 affected tests and fifteen real qualification checks pass. Coverage is
+612/612 statements across the static/online modules, online shadows and both
+CLIs, with zero missing or excluded lines. All 41 E2E-018/020/021 plus repair-gate
+tests pass. Scoped Ruff/format, strict mypy and spec tracing pass. Full private
+E2E-018 qualification passes all twelve mutation controls, terminal validators
+and outside-checkout cold replay. The 87,540-test health run reaches its 180-second
+safety limit with no observed failures; repository-wide tests and coverage are
+not claimed. Global reconciliation retains the stale architecture date and
+1,141 missing spec references. All 1,016 tests in the complete 50-module conductor
+regression subset pass (967.34 seconds, two existing warnings). All eighteen
+original online functions remain unchanged. Final receipts:
+`/tmp/carnot-v824-learning-repair/validation-summary.json`.
+
+## 2026-12-03 UTC — V823 RAGTruth importer repair
+
+V823's importer gate now inspects Python imports instead of treating every
+filename mention as a dependency. V824's historical exposure-inventory path
+remains unchanged and no longer falsely fails V823 qualification. Genuine
+static and literal dynamic imports remain gating; malformed candidates fail
+closed. All prior V823 assertions remain byte-identical before appended
+regressions; V824 implementation/tests and the conductor remain untouched.
+
+All 33 V823/V824 tests pass, including eleven new importer controls. All seven
+real V823 qualification checks pass. Unit and CLI coverage is 692/692 statements
+across six production files, with no missing or excluded statements. Scoped
+Ruff/format, strict mypy and spec tracing pass. All 35 E2E-018/021 and repair-gate
+checks pass; the full private E2E-018 CLI passes twelve mutations, validation,
+terminal checks and outside-checkout cold replay.
+
+The complete original 923-test subset plus eleven regressions passes: 934 passed,
+two existing warnings, 858.87 seconds. Global reconciliation retains the stale
+architecture date and 1,141 missing spec references. Whole-repository tests and
+whole-repository coverage are not claimed. Receipts:
+`/tmp/carnot-ragtruth-import-repair/validation-summary.json`.
+
+## 2026-12-03 UTC — V823 roadmap rollover repair
+
+V823 now validates its preserved design and queue after V824 activation. Only
+the original checkout roadmap references relocate, with their original hashes.
+Private drift and changed/missing archives still fail closed. Manifest aliases
+exist only in memory; the capstone authenticates the canonical roadmap entries
+through the existing pinned relocation map.
+
+All 472 focused tests pass: 132 current, 305 V817–V822 compatibility, and 35
+E2E-018/021 plus fix-erasure checks. The full private E2E-018 CLI passes its
+twelve mutations, validation receipts and publication checks. Scoped Ruff,
+format, strict mypy and spec tracing pass. The conductor, shared historical
+loader, roadmap and manifest pins remain unchanged, as do all 34 original
+V823 test/fixture function ASTs. Receipts: `/tmp/carnot-v823-rollover-repair/`.
+
+Combined unit and real subprocess coverage is 851/851 statements (100 percent)
+across the nine current modules and CLIs, with zero exclusions. Cold replay of
+the private E2E-018 publication also passes from outside the checkout.
+
+The initial broader probe also exposes nine existing V815/V816 failures in
+unchanged tracked modules. Global spec tracing still reports 1,141 missing
+references, and reconciliation reports the stale architecture date. These
+results do not establish a whole-repository pass or whole-repository coverage.
+
+The full Python run reaches its 600-second safety limit (606.02 seconds including
+interrupt cleanup, exit 124): 2,808 passes, five failures, fifteen setup errors
+and six existing skips. Failures concern older Exp8406, Exp8070 and Exp8637
+authority/custody tests; setup errors concern Exp8406 and Exp8348. Reconciliation
+finishes with the two existing documentation/spec issues above.
+
+## 2026-12-03 UTC — Milestone 2026.12.824 research plan proposed
+
+Planned milestone `2026.12.824` (`Exp9747`–`Exp9759`, 13 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:8bc49c4d831e77b2d09b5b162c9667d0aba8c12ecb44c694c2917834ec9e8122`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:a66e39a86c206232d39ad8516d632259a39e380f6f1434fc487cc56a852d1a65`) with byte-identical embedded YAML parity. Preserved V823 byte-for-byte in `openspec/change-proposals/research-roadmap-v823-preserved-20261203.md` (`sha256:e86cec6c35d80e74e2e27448e708040e41017313c82055072f2aba98374a5ffa`) and `openspec/change-proposals/research-roadmap-v823-queue-preserved-20261203.yaml` (`sha256:14adb4101a92535ebf322084ff7afcc1b951f4861dc4f99d51f943d5dd7df94b`). Appended the 2026-12-03 V824 literature scan (`2609.30811` Counterfactual IPW OCP, `2602.20151` Non-Monotonic CRC, `2512.09850` Conformal Bandits, `2602.18671` Spilled Energy ICLR 2026, `2603.24704` SCoRE, `2606.08158` CCHD, `2605.03971` LaaB ACL 2026, `2604.17109` Parallel Inertia PIM, `2512.24558` Multi-FPGA Sparse NQS Boltzmann, `AndresCdo/kan-rust`, `srigas/jaxKAN`, `NRGPT`, OpenReview Concept-Level EBM, Extropic Summer 2026 / $75M CHIPS LOI / `THRML`, Logical Intelligence `Kona`) plus V823 `Exp9736`/`Exp9738` forensic findings to `research-references.md`. What's working: V823 completed 5 executed tasks cleanly in `43.8 min` with zero adversarial flags (`Exp9735` read-only contract, `Exp9737` Victris `v24_exp9737`, and `Exp9746` capstone passed). Forensic inspection solved both V823 null blockers: (1) `Exp9736` proved GPU0 and GPU1 share an identical ~3.5–5.5% sporadic odd-position glitch rate and identical majority SHA256 (`962/1000` clean, 45/45 odd onsets, bit-identical repeat glitches `67`/`122`), isolating an upstream `llama.cpp 0.3.33` `qwen35` CUDA kernel race rather than GPU0 hardware faults; and (2) `Exp9738` exposed RAGTruth QA-only's 150-source test ceiling and 5-gram collision, while disk verification across all 3 RAGTruth `test` tasks (`QA`+`Data2txt`+`Summary`) with 12-word prose-body exclusion confirmed `307 >= 300` clean `<=1024`-token `source_id`s (`40.8%` hallucination rate). What's next: activate `2026.12.824` so `Exp9747` qualifies the read-only 13-task contract, `Exp9748` tests 3 untested `flash_attn=True` GPU1 rungs + built-in bit-exact `consensus_3of7` fallback for `L_pad=256` & `L_pad=1024`, `Exp9749` advances Victris to `v25_exp9749`, `Exp9750`–`Exp9757` run the 3-shard unexposed 3-task RAGTruth prospective `raw_energy` & low-dim self-learning audit, `Exp9758` repairs V822 `Exp9733` cleanly, and `Exp9759` reconciles all 13 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-02 UTC — V822 preserved roadmap repair
+
+V823 activation exposed V822's remaining live-roadmap references. V822 now
+authenticates its byte-preserved design and queue with the original SHA256 pins.
+Only the two original checkout roadmap paths relocate. Changed/missing archives
+and changed private evidence still fail closed. Authenticated checkout capstone
+manifests add preserved-path aliases in memory, retaining all original keys,
+references and file bytes.
+
+All 704 focused tests pass: 106 V822/V823, 563 compatibility, and 35 E2E-018/021
+plus fix-erasure checks. Coverage is 1,661/1,661 statements across fourteen files,
+with zero exclusions. Scoped Ruff/format, strict mypy and spec tracing pass.
+All 119 original functions across seven test modules are unchanged; conductor, active roadmap,
+manifests and shared historical loader retain their pre-repair hashes.
+Verification receipts: `/tmp/carnot-v822-rollover-repair/`.
+
+Parallel qualification also exposed cross-filesystem atomic renames when V817–V821
+capstones received a private `--output` but retained canonical scratch paths.
+Invocation scratch now follows the requested output directory; the V822 shared
+driver inherits the correction. Ten new path controls and all five unchanged
+orchestration/publication tests pass under xdist with artifact guards enabled.
+
+The full 87,264-test run stops at its 600-second safety limit after 2,798 passes,
+two historical hash failures and three related setup errors. Both hash targets
+match HEAD and the failures reproduce independently. Whole-repository coverage
+is unestablished. Global tracing retains 1,141 missing spec references; final
+reconciliation retains the stale architecture date and spec debt. Two December 1
+mutation markers remain untouched. Full evidence is recorded in
+`/tmp/carnot-v822-rollover-repair/validation-summary.json`.
+
+## 2026-12-02 UTC — Milestone 2026.12.823 research plan proposed
+
+Planned milestone `2026.12.823` (`Exp9735`–`Exp9746`, 12 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:14adb4101a92535ebf322084ff7afcc1b951f4861dc4f99d51f943d5dd7df94b`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:e86cec6c35d80e74e2e27448e708040e41017313c82055072f2aba98374a5ffa`) with byte-identical embedded YAML parity. Preserved V822 byte-for-byte in `openspec/change-proposals/research-roadmap-v822-preserved-20261202.md` (`sha256:af8b071c15db924e69d9acfac3151efd77a7ebc91796c1e6ef624ce429151fd4`) and `openspec/change-proposals/research-roadmap-v822-queue-preserved-20261202.yaml` (`sha256:aed4c285dec6b2a8cd92ce90689c9e0ec01d681138500f2aecd8e6f5912f8833`). Appended the 2026-12-02 V823 literature scan (`2604.17984` Adversarial Semi-Bandit OCP, `2605.20515` Corrupted-Feedback OCP, `2605.20270` Conformal Selective Acting CSA, `2602.13110` SCOPE, `2503.01195` KAN Temperature-Scaled Loss, `2604.15945` RAGognizer, `2507.07731` Energy-Guided Decoding, `2611.11850` Cycle-Space Partition Sampling, `DCAReasoner` `QvsDTpf4yF`, `avitai/artifex`, `srigas/jaxKAN`, `edisanch/extropic-thrml-exploration`, `rmems/metabolic-ledger`, Extropic `XTR-0`/`Z1`/`THRML`/`Torx`, Logical Intelligence `Kona 1.0`/`Aleph`) plus V822 forensic findings to `research-references.md`. What's working: V822 completed all 12 tasks (`112.9 min`, 11 clean, 1 flagged `Exp9733`), clearing the 900-answer frozen `unsloth/Qwen3.8-27B-GGUF` pipeline (`Exp9723`–`Exp9732` + `Exp9734`) and discovering on exposed `TEST100` that pure binary Gibbs `raw_energy` (`[0,4,5,6]`) reaches `AUROC=0.7204` and `Brier=0.2120`, beating `probability_length` (`+8.50pp` AUROC, Brier gain `+0.02363`, CI95 `[+0.00285, +0.04373]`) and `combined_donor` (`+12.11pp` AUROC, Brier gain `+0.02712`, CI95 `[+0.00690, +0.04723]`). Forensic audit also isolated `Exp9733`'s `1.62%` (`32/1980`) single-process GPU0 glitch rate + `SUBSTRATE_CLASS_MISMATCH` verdict bug and `Exp9731`'s `86%` (`43/50`) `CAL50` rejection of 57-col splines. What's next: activate `2026.12.823` so `Exp9735` clears read-only V823 contract qualification, `Exp9736` isolates GPU0 vs GPU1 on a 5-rung 200-repeat canary and qualifies `L_pad=256` & `L_pad=1024`, `Exp9737` advances Victris to `v24_exp9737`, `Exp9738`–`Exp9744` run prospective `raw_energy` and low-dimensional continuous learning on 300 completely unexposed RAGTruth QA `source_id`s (900 responses), `Exp9745` repairs V822 complete service cost cleanly with zero adversarial flags, and `Exp9746` reconciles all 12 outcomes. All four roadmap linters passed (`overdue_priority_lint.py`, `harness_fit_lint.py`, `exclusion_manifest_lint.py`, `audit_roadmap_gates.py`). Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-02 UTC — V821 preserved roadmap repair
+
+Fixed V821 contract/capstone failures after V822 activation. Inspection selects
+the preserved V821 design/queue; only original checkout roadmap references
+relocate, retaining their original SHA256 pins. Changed/missing archives and
+changed private evidence still fail. Authenticated capstone manifests expose
+preserved-path aliases without modifying original references or on-disk bytes.
+All original test functions, prior changes, pinned evidence, active V822 roadmap,
+shared historical loader and `scripts/research_conductor.py` remain intact.
+
+All 92 affected tests pass. Fresh unit and outside-checkout CLI traces cover
+919/919 statements across nine V821/V822 files with zero exclusions. Scoped
+Ruff/format, strict mypy and spec tracing pass, as do all 35 E2E-018/021 and
+fix-erasure tests. Full private E2E-018 qualification passes its affected and
+consumer suites, twelve mutation controls, terminal validators and cold replay.
+Evidence is retained under `/tmp/carnot-v821-rollover-repair/`.
+All 316 tests in the nineteen other new research suites pass (443 focused
+passing tests including E2E/fix-erasure). The full 87,013-test run exceeds its
+600-second safety limit with 2,862 passes, three failures, five setup errors and
+six existing skips; interrupt cleanup finishes at 608.07 seconds, exit 124.
+Older Exp8406/Exp8637 hash-pin failures concern files unchanged from HEAD;
+Exp8437 passes alone and under tracing once inherited COVERAGE_FILE is removed
+from its children; Exp8348 has an older authority fixture error.
+Global spec tracing retains 1,141 missing references.
+Reconciliation reports that spec debt and the stale architecture date.
+Whole-repository tests and 100 percent coverage remain unqualified; see the
+evidence directory's `validation-summary.json` for exact results and scopes.
+
+## 2026-12-02 UTC — Milestone 2026.12.822 research plan proposed
+
+Planned milestone `2026.12.822` (`Exp9723`–`Exp9734`, 12 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:aed4c285dec6b2a8cd92ce90689c9e0ec01d681138500f2aecd8e6f5912f8833`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:af8b071c15db924e69d9acfac3151efd77a7ebc91796c1e6ef624ce429151fd4`) with byte-identical embedded YAML parity. Preserved V821 byte-for-byte in `openspec/change-proposals/research-roadmap-v821-preserved-20261202.md` (`sha256:45e94d87e04466e5acab140552ff2ffab983fe53279cc965ac193e823901c863`) and `openspec/change-proposals/research-roadmap-v821-queue-preserved-20261202.yaml` (`sha256:6cb17b8bc1619b81a65d025c4cde01bf60519b79457ef3b311786234bab791ce`). Appended the 2026-12-02 V822 literature scan (`2403.15527` COMA, `2509.15148` ATTS ICLR 2026, `2506.20898` GMOCP/EGMOCP, `2605.18871` Distributional EBM, `2606.13670` Thermodynamic AI, `2610.18341` Versal PUBO Ising, `2610.13368` Anechoic FPGA Ising, `EBM-JEPA-Drive`, `AbeT`, `HAC`, `Conformal-RAG`, `katgpt-rs`, `RLX`, `jaxKAN`/`KANX`/`TKAN`) plus V821 `Exp9712` forensic findings to `research-references.md`. What's working: V821 completed 4 tasks cleanly in `31.2 min` with zero adversarial flags (`Exp9711` read-only contract, `Exp9713` Victris `v22_exp9713`, and `Exp9722` capstone passed; `Exp9712` passed 35/36 checks proving `GGML_CUDA_DISABLE_GRAPHS=1` achieves 103/103 bit-exact `0.000000` `L_pad=256` GPU0 forwards and verified true `CUDA_VISIBLE_DEVICES=""` CPU isolation, failing only on 2-short-unit cuBLAS-vs-CPU raw-LSE `r>=0.99` on 7-token Unit 0 `r=0.9574` and 43-token Unit 1 `r=0.9895` while `top1=1.0000` and `nll/entropy r>=0.999`). What's next: activate `2026.12.822` so `Exp9723` clears read-only contract qualification, `Exp9724` runs the 4-config `L_pad=256` CUDA ablation + strict bit-exact 103-forward GPU qualification + all-6-pilot-unit isolated CPU verification (`N=449` tokens) with local test fixtures, `Exp9725` advances Victris to `v23_exp9725`, `Exp9726`–`Exp9733` execute the full 900-answer frozen `unsloth/Qwen3.8-27B-GGUF` benchmark, and `Exp9734` reconciles all 12 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-02 UTC — V821 runtime fixture isolation repair
+
+V821's test-fixture import violated V820's zero-external-importer authority gate.
+V821 now owns its fixtures. The new regression reproduces the original failure
+and passes after repair; all eleven original V821 test functions and assertions,
+historical runtime files/tests, pins and conductor remain unchanged.
+
+All 28 affected and 56 earlier runtime/parity tests pass. Fresh unit and real
+outside-checkout CLI traces cover 821/821 statements across eight owned files,
+with zero exclusions. Both scoped Ruff/format, strict mypy and spec tracing
+pass. Evidence is retained in `/tmp/carnot-v821-import-repair/`. Global spec
+tracing still reports 1,141 previously recorded missing references; no
+whole-repository passing claim follows from these scoped results.
+All 35 E2E-018/021 and fix-erasure checks also pass (119 focused tests total).
+The broad health run times out at 300 seconds after 2,750 passing progress
+markers, two failures, three errors and one existing skip. Reconciliation
+reports the stale architecture date and missing spec references. The complete
+scope and receipts are indexed in the evidence directory's validation-summary.json.
+
+## 2026-12-02 UTC — V820 preserved roadmap repair
+
+Fixed seven reproduced V820 failures after V821 replaced the active roadmap.
+V820 inspection selects its byte-preserved design and queue. Authentication
+relocates only the two original checkout roadmap paths with their existing
+SHA256 pins; changed private evidence and changed/missing archives still fail.
+Authenticated capstone manifests expose preserved-path aliases without changing
+original keys, references or file bytes. V821 still authenticates its active
+contract. Existing test functions, prior changes, conductor, historical loader
+and pinned manifests remain intact.
+
+All 88 affected tests and 35 E2E-018/021/fix-erasure checks pass. Fresh real
+unit/CLI coverage is 903/903 statements across nine files, with zero exclusions.
+Scoped Ruff/format, strict mypy and spec tracing pass. Validation evidence is
+retained under `/tmp/carnot-v820-repair/`. The global spec audit retains 1,141
+unrelated missing references, and older V815/V816 roadmap failures reproduce
+at baseline; these scoped results are not a whole-repository passing claim.
+All 141 V817..V819 compatibility tests also pass. Full private E2E-018 CLI
+qualification passes the affected/consumer suites, twelve mutation controls,
+terminal validators and cold replay with contract_ready_score=1.
+All 105 tests in the other nine new-module suites pass (369 focused tests
+total). The repository diagnostic was interrupted after 260.86 seconds to
+inspect two failures and three errors, with 2,574 passes and six existing skips.
+Both failing historical hash pins disagree with unchanged HEAD bytes in
+experiment_template.py and test_arc_observer_report_8624.py. Reconciliation
+also flags the stale 2026-10-11 architecture date. Full evidence is in
+validation-summary.json and historical-failure-evidence.json in the directory above.
+
+## 2026-12-02 UTC — Milestone 2026.12.821 research plan proposed
+
+Planned milestone `2026.12.821` (`Exp9711`–`Exp9722`, 12 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:6cb17b8bc1619b81a65d025c4cde01bf60519b79457ef3b311786234bab791ce`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:45e94d87e04466e5acab140552ff2ffab983fe53279cc965ac193e823901c863`) with byte-identical embedded YAML parity. Preserved V820 byte-for-byte in `openspec/change-proposals/research-roadmap-v820-preserved-20261202.md` (`sha256:b5cf98d5baa5fe7b505cff1dab7a0a34d3a930b10d3c458ce50bf6059a586d57`) and `openspec/change-proposals/research-roadmap-v820-queue-preserved-20261202.yaml` (`sha256:c330a3e1b29adbf72906a4e48436a01a9e8d6cc9bf0112e346a2cdc31141f342`). Appended the 2026-12-02 V821 literature scan (`2602.03168` UP-OCP, `2605.12668` Monotone Nested Online Conformal, `2610.07740` Harmonic-Weight Online Calibration, `2610.15268`, `2610.08602`, `2611.14661`, `2610.29909` Tractable KAN, `2610.00050` SW-KAN, `2610.25148` FHKAN, `2608.00754` CN101, `2605.24408` p-dit Ising, `2610.00972` VeriHarness, `VeriFine`, `The Verification Horizon`, ICML 2026 Structural Reasoning DAG, ICLR 2026 Spilled Energy, `srigas/jaxKAN`, `dirmeier/ebm`, `verify-rust-std`) plus V820 `Exp9700` forensic findings to `research-references.md`. What's working: V820 completed 4 tasks cleanly in `30.1 min` with zero adversarial flags (`Exp9699` read-only contract, `Exp9701` Victris `v21_exp9701`, and `Exp9710` capstone passed; `Exp9700` passed 32/34 gates proving `L_pad=256` kills the `422/259/219` GEMM confound, and forensic audit pinpointed the exact two bugs: `3/83` sporadic mid-sequence glitches from omitted `GGML_CUDA_DISABLE_GRAPHS=1`/`GGML_CUDA_DISABLE_FUSION=1` plus non-isolated `cpu_reference` keeping `CUDA_VISIBLE_DEVICES=0`). What's next: activate `2026.12.821` so `Exp9711` clears read-only contract qualification, `Exp9712` runs the 5-rung 20-repeat `boundary-127` determinism canary + strict bit-exact `L_pad=256` qualification + truly isolated `CUDA_VISIBLE_DEVICES=""` CPU reference, `Exp9713` advances Victris to `v22_exp9713`, `Exp9714`–`Exp9721` run the full 900-answer frozen `unsloth/Qwen3.8-27B-GGUF` benchmark, and `Exp9722` reconciles all 12 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-02 UTC — V819 preserved roadmap repair
+
+Reproduced six V819 failures after V820 replaced the active roadmap. V819 now
+selects its preserved design and queue, retaining original SHA256 pins and
+relocating only the two original checkout roadmap references. Changed private
+copies and changed/missing archives still fail. Authenticated V819 capstone
+manifests expose preserved-path aliases without changing original keys or bytes.
+Original test functions, previous work, conductor, historical loader and pinned
+manifests remain intact.
+
+All 86 affected and 123 compatibility tests pass, together with 50 E2E-018/021,
+fix-erasure and manifest checks. Real unit/CLI traces cover 895/895 statements
+across nine V819 contract/capstone and V820 contract files with zero exclusions.
+Scoped Ruff/format, strict mypy and spec traceability pass. Logs and coverage:
+`/tmp/carnot-v819-repair/`. Global spec tracing still reports the previously
+recorded 1,141 missing references outside these suites.
+Full private E2E-018 additionally passes 91 affected and 106 consumer tests,
+twelve mutations, terminal validators and published-artifact cold replay.
+The 180-second repository diagnostic times out after 1,872 passing progress
+markers and one existing skip. It is not a whole-suite pass. Global
+reconciliation retains the previously recorded stale architecture date.
+
+## 2026-12-02 UTC — Milestone 2026.12.820 research plan proposed
+
+Planned milestone `2026.12.820` (`Exp9699`–`Exp9710`, 12 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:c330a3e1b29adbf72906a4e48436a01a9e8d6cc9bf0112e346a2cdc31141f342`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:b5cf98d5baa5fe7b505cff1dab7a0a34d3a930b10d3c458ce50bf6059a586d57`) with byte-identical embedded YAML parity. Preserved V819 byte-for-byte in `openspec/change-proposals/research-roadmap-v819-preserved-20261202.md` (`sha256:fe9d956508b9811480997c8a909687cb645e5c57e40ea71205c2d41db6c3052c`) and `openspec/change-proposals/research-roadmap-v819-queue-preserved-20261202.yaml` (`sha256:d6a856893c8e635040d329ff3b722c0b53adf4937a2207fa54721e567a011453`). Appended the 2026-12-02 V820 literature scan (`2604.23987` Continual Calibration, `2609.06921` Ledger Noisy-Constraint Online Learning, `2603.03538` Verify to Amplify, `DiffuTruth`, `ERM`, `sAwMIL`, `2506.17477`/`2610.15174`/`2610.01622` FPGA Higher-Order Ising, `GreatDrake/jem-jax`, `cryptopatrick/jax-rs`, `dbittman/ising-rust`, `lockwo/isax`) plus V819 `Exp9689` forensic findings to `research-references.md`. What's working: V819 completed 5 tasks cleanly in `42.7 min` with zero adversarial flags (`Exp9686` contract, `Exp9687` `qwen35` single-pass `cuda_cublas_fp32` parity pass, `Exp9688` Victris `v20_exp9688`, and `Exp9698` capstone passed; `Exp9689` passed 28/30 gates including 34/34 bit-exact same-length causal rows, 1024-token VRAM headroom, and 3 shard budgets, and its `lengths.json` proved all 900 answers have `total_tokens <= 183` split across 3 GEMM buckets `422/259/219`). What's next: activate `2026.12.820` so `Exp9699` retains passed `Exp9687` and clears read-only contract qualification, `Exp9700` qualifies fixed-length right-padded (`L_pad=256`, `mode="single_pass_padded_n256_cap1024"`) single-pass `cuda_cublas_fp32` forwards with bit-exact pad-token and prefix invariance plus CPU alignment, `Exp9701` advances Victris to `v21_exp9701`, `Exp9702`–`Exp9709` execute the full 900-answer frozen `unsloth/Qwen3.8-27B-GGUF` benchmark with zero GEMM length-bucket confound, and `Exp9710` reconciles all 12 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-01 UTC — V818 preserved roadmap repair
+
+V818 inspection now selects its byte-preserved design and queue after V819
+activation. Authentication relocates only the two original checkout roadmap
+paths and retains their original hashes; changed or missing archives and changed
+private evidence still fail. V818 capstone manifests expose preserved-path
+aliases without altering original keys, private references or on-disk bytes.
+V819 continues to authenticate the active contract. Original assertions, prior
+implementation changes, conductor and shared historical loader remain intact.
+
+All 83 affected tests pass, with 840/840 statements covered across nine
+V818/V819 contract, capstone and CLI files and zero exclusions. Scoped
+Ruff/format, strict mypy and spec tracing pass, as do all 36 E2E-018/021,
+fix-erasure and manifest checks. Logs and raw coverage are retained under
+`/tmp/carnot-v818-repair/`. The 180-second whole-suite diagnostic times out
+after 2,579 pass progress markers and one existing skip. Baseline V815/V816
+historical suites still have nine roadmap authority failures; the global spec
+audit retains 1,141 unrelated missing references and reconciliation identifies
+the stale architecture date. These are not whole-repository passing results.
+
+## 2026-12-01 UTC — Milestone 2026.12.819 research plan proposed
+
+Planned milestone `2026.12.819` (`Exp9686`–`Exp9698`, 13 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:d6a856893c8e635040d329ff3b722c0b53adf4937a2207fa54721e567a011453`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:fe9d956508b9811480997c8a909687cb645e5c57e40ea71205c2d41db6c3052c`) with byte-identical embedded YAML parity. Preserved V818 byte-for-byte in `openspec/change-proposals/research-roadmap-v818-preserved-20261201.md` (`sha256:126a9cd2002fc217d6d02915ccc7157e16cc1495a2efab43f5e6079bd862cc65`) and `openspec/change-proposals/research-roadmap-v818-queue-preserved-20261201.yaml` (`sha256:5cd6d60d95ad2f112de45dd2f54405ded7b3a271d727bfef6b0f13cbcbeefbfa`). Appended the 2026-12-01 V819 literature scan (`2605.28807` Calibrated Collective Oversight ICML 2026, `2606.08831` Inference-Time Conformal Reasoning, `2610.07570` ProbeGuard Certified Consensus Abstention, `2610.02616` VERSE, OpenReview `EDIT`, `2504.13169` REVERSE, `2611.23883` Accelerating Distributed Digital Ising Machines, `jd11111/ising`, `sc-neurocore`, and `llama.cpp` `ggml_cuda_should_use_mmq` / `GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F` analysis) plus V818 `Exp9674` `.npy` forensic findings to `research-references.md`. What's working: V818 completed all four runnable tasks cleanly in `23.9 min` with zero retries and zero adversarial flags (`Exp9673` read-only contract, `Exp9675` Victris `v19_exp9675`, `Exp9685` V818 capstone passed; `Exp9674` passed CPU-vs-GPU single-pass parity, 1024-token VRAM headroom, and `12/12` `cuda_default` repeat/cross-prompt isolation, and its saved `.npy` arrays proved `tok_pos=0` shifts across four `ggml_cuda_should_use_mmq` batch-size buckets while cross-bucket answer slices already hit `top1=0.9855..0.9895`, `mean_dNLL=0.0226..0.0340`, `r=0.9982..0.9996`). What's next: activate `2026.12.819` so `Exp9686` clears read-only V819 contract qualification with monotonic `phase_timings_s`, `Exp9687` separates same-length causal prefix invariance (`raw_parity=True`) from cross-bucket metric invariance (`top1>=0.95, mean_dNLL<=0.05, r>=0.99`) and ablates real compiled `libggml-cuda.so` flags (`GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F=1`, `GGML_CUDA_DISABLE_FUSION=1`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`), `Exp9688` advances Victris to `v20_exp9688`, `Exp9689` consumes `mode="single_pass_unchunked_n1024"` cleanly to unlock 900-answer frozen `unsloth/Qwen3.8-27B-GGUF` evaluation (`Exp9690`–`Exp9697`), and `Exp9698` reconciles all 13 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-01 UTC — V817 preserved roadmap repair
+
+V817 contract inspection and capstone replay now select the byte-preserved V817
+design and queue after V818 activation. Only the two original checkout roadmap
+paths relocate; the original SHA256 remains mandatory, and changed private
+evidence or archives fail. Frozen capstone manifests retain their original bytes
+and keys while exposing preserved-path aliases. All 103 affected tests and 35
+E2E-018/021/fix-erasure tests pass. Actual unit/CLI coverage is 1,599/1,599
+statements across fourteen V817/V818 files, with zero exclusions. Scoped Ruff,
+formatting, strict mypy and spec tracing pass. The full private E2E-018 CLI passes
+91 affected and 106 consumer tests, twelve mutations, terminal validators and
+cold replay. The conductor and shared historical loader remain unchanged.
+
+The interrupted broader suite reports 2,826 passes, six existing skips and two
+historical hash failures: Exp8406 rejects the old `experiment_template.py` pin;
+Exp8637 rejects the old `test_arc_observer_report_8624.py` pin. These files are
+unchanged by this repair, and Exp8406 fails independently. Global reconciliation
+still reports the stale architecture date and 1,141 unrelated missing spec
+references. Validation logs: `/tmp/carnot-repair-coverage/`,
+`/tmp/carnot-repair-e2e018/`, `/tmp/carnot-repair-repository.log`, and
+`/tmp/carnot-repair-reconciliation.log`.
+
+## 2026-12-01 UTC — Milestone 2026.12.818 research plan proposed
+
+Planned milestone `2026.12.818` (`Exp9673`–`Exp9685`, 13 tasks across 4 phases) in `research-roadmap-next.yaml` (`sha256:5cd6d60d95ad2f112de45dd2f54405ded7b3a271d727bfef6b0f13cbcbeefbfa`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:126a9cd2002fc217d6d02915ccc7157e16cc1495a2efab43f5e6079bd862cc65`) with byte-identical embedded YAML parity. Preserved V817 byte-for-byte in `openspec/change-proposals/research-roadmap-v817-preserved-20261201.md` (`sha256:dc83df1353c9b37f03f3d4976e62a6c2bc177924433b8cf25d762d3d5e80cfa2`) and `openspec/change-proposals/research-roadmap-v817-queue-preserved-20261201.yaml` (`sha256:0cdfae5f98b98fafcc62e35f8b5261515227503050018ca285c69dfbe279b539`). Appended the 2026-12-01 V818 literature scan (`2604.01170` ORCA, `2606.27409` Delayed Verification Instability, `2606.19404` Thermodynamic Signatures of Reasoning, Conformal Agent Error Attribution, `OSCAR`, `llama.cpp` `GGML_OP_GATED_DELTA_NET`/`GGML_CUDA_FORCE_CUBLAS`, `KANELÉ` FPGA '26 Best Paper `2512.12850`, `2512.18921`, `2604.03345`, `2509.05937`, `2602.15985`, `2604.13985`) plus V817 `Exp9661` forensic findings to `research-references.md`. What's working: V817 passed read-only contract qualification (`Exp9660`), Victris `v18_exp9662` (`Exp9662`), and V817 capstone (`Exp9672`) cleanly under `current_milestone_only_v1`; `Exp9661` ruled out reset leakage, CUDA Graphs, and `n_ubatch` (`0.00000` error) and proved that `qwen35` single-pass `model.eval()` is bit-exact (`0.00000` on `tok_pos=34..63`) while multi-call chunk splits jump at `tok_pos=64` (`0.40903..5.80457`). What's next: activate `2026.12.818` so `Exp9673` clears read-only V818 contract qualification, `Exp9674` qualifies single-pass unchunked (`n_batch=1024, n_ubatch=1024`, zero chunk boundaries for all `<=1024`-token panel texts) `qwen35` forwards against single-pass `CPU(c=1024)` without `Exp9661`'s triangle-inequality gate or `SUBSTRATE_CLASS_MISMATCH` verdict bug, `Exp9675` advances Victris to `v19_exp9675`, `Exp9676`–`Exp9684` execute the frozen 900-answer human-panel energy and delayed self-learning benchmark, and `Exp9685` reconciles all 13 outcomes. Active `research-roadmap.yaml` and `scripts/research_conductor.py` stay unchanged.
+
+## 2026-12-01 — V817 module discovery test repair
+
+Fixed Exp9660's live-inspection and owned-isolation failures: module discovery now
+checks changes to pre-existing Python modules and additions to the three owned
+files without treating later tasks' new files as shared-code edits. Staged and
+untracked later additions are isolated; shared edits, deletions, renames and Git
+errors still fail closed. All original assertions and conductor bytes remain.
+
+Validation: 51 V817 contract/Qwen diagnosis tests passed; all six implementation
+files have 100% statement coverage (714/714, zero exclusions). E2E-018/021 suites
+passed 25 tests, including actual private CLI replay and tamper controls. Scoped
+Ruff check/format, strict mypy and spec tracing passed. The repository-wide spec
+audit still reports 1,141 missing references in unrelated tests; this repair does
+not establish a passing repository-wide test suite. Full reconciliation also
+flags the existing architecture reconciliation date (2026-10-11) as stale.
 
 ## 2026-12-01 UTC — Milestone 2026.12.817 research plan proposed
 
@@ -20079,3 +20441,120 @@ The retrospective records 3 completed experiments in the locked 44.4-minute wind
 Retrospective-edit validation: JSON structure, locked-field equality, bounded experiment references, append-only records, protected-file hashes, and whitespace checks passed. Timing-fallback tests failed in historical reconstruction cases; lint and formatting checks found existing issues in the unchanged fallback module, and global spec coverage reported missing references in unchanged tests. The E2E plan was reviewed; none of its execution paths apply to this documentation-only update.
 
 The broad reconciliation check reported stale architecture documentation and was stopped during its repository-wide freshness scan; the full reconciliation check did not complete.
+
+## Milestone 2026.12.817 — Operational retrospective recorded
+
+The [operational retrospective](../results/operational_retro_2026_12_817.json) preserves the locked timing fields.
+GPU efficiency, parallel-runner compliance, acceptance counts, and time savings remain unmeasured in the supplied data.
+Next: add compute-phase timers, GPU telemetry, and explicit timing records with model concurrency and runner identity.
+No implementation behavior changed; existing capability requirements and traceability remain applicable.
+
+
+### Milestone 2026.12.818 — Operational retrospective
+
+The bounded operational retrospective is recorded in
+`results/operational_retro_2026_12_818.json`. Locked timing and classification
+fields remain intact. GPU utilization: no data available this milestone.
+The retained GPU-idle flag does not establish efficient use. No parallel-model
+runner failure is supported. Suggested follow-up is explicit phase timing,
+profiling qualification and reconciliation, and compute-phase GPU telemetry.
+Acceptance outcomes and measured savings remain unavailable.
+
+Validation: JSON and locked-field checks, append-only and protected-file checks,
+whitespace checks, and the focused spec-checker unit tests pass. The global spec
+audit reports existing missing references. No runtime E2E scenario in
+`ops/e2e-test-plan.md` applies to this documentation-only change.
+Repository reconciliation also reports a stale architecture date in an unchanged file.
+
+
+### Milestone 2026.12.819 — Operational retrospective recorded
+
+The retrospective is in `results/operational_retro_2026_12_819.json`.
+It preserves the supplied timing fields and records no quantified savings.
+GPU efficiency and parallel-model runner compliance remain unverified.
+Next steps are phase timing, task-scoped GPU monitoring, and synthesis profiling.
+This documentation update changes no runtime behavior or capability requirements.
+
+Validation: JSON, locked-field, numeric-provenance, and append-only checks passed.
+The repository-wide spec check reports existing missing requirement references.
+Reconciliation reports an existing stale architecture document.
+
+
+## 2026-12-02 UTC — Milestone 2026.12.820 operational retrospective
+
+- What's working: `results/operational_retro_2026_12_820.json` preserves the supplied timing fields and records the operational analysis. The record covers 4 completed experiments in 30.1 minutes, including 1 compute-bound entry.
+- Known limits: GPU monitoring was unavailable. The preserved false GPU-idle flag supplies no utilization measurement. Runtime causes, concurrent model counts, runner selection, and acceptance outcomes remain unknown.
+- What's next: Export phase timings, task-scoped GPU telemetry, and model-concurrency receipts into retrospective inputs. Profile contract preparation before choosing a speed optimization; time savings remain unquantified.
+- Verification: Artifact round-trip, bounded citations, append-only history, protected-file hashes, and whitespace checks passed. Historical timing-fallback tests failed to reconstruct their expected fixtures. Repository-wide spec coverage reported missing references. Reconciliation reported stale architecture documentation. These checks changed no implementation files.
+
+
+### 2026-12-02 — Milestone 2026.12.821 operational retrospective
+
+- `results/operational_retro_2026_12_821.json` preserves the locked timing fields and records the operational analysis.
+- The timing record reports 31.2 minutes across 4 experiments, including 2 compute-bound tasks. Exp9711 and Exp9712 are the longest entries.
+- GPU telemetry, concurrent model counts, runner selection, and acceptance outcomes: no data available this milestone. The locked GPU-idle value does not establish utilization efficiency.
+- Next tooling work: capture phase durations, GPU samples, and concurrent model/runner records. Savings remain unquantified; no execution behavior changed in this retrospective.
+- Validation: artifact structure, locked fields, append-only logs, protected-file hashes, and whitespace checks pass. Historical timing tests and repository spec-coverage checks fail; architecture documentation is stale.
+
+
+### Milestone 2026.12.823 — operational retrospective recorded
+
+The retrospective is in `results/operational_retro_2026_12_823.json`.
+It preserves the prefilled timing fields and compute classifications.
+The slowest compute task was Exp9736; synthesis-only Exp9735 also warrants profiling.
+GPU utilization, concurrent model counts, runner selection, and acceptance criteria have no data available this milestone.
+The preserved false GPU-idle flag does not establish efficient GPU use.
+Next steps are durable phase timings, targeted profiling, and task-scoped GPU telemetry.
+Savings remain unmeasured. This reporting update changes no implementation or capability contract.
+
+Verification for this reporting update: saved-JSON structure, locked-field preservation,
+bounded numerical claims, append-only logs, protected-file hashes, and whitespace checks passed.
+The focused timing tests retain valid spec references.
+The timing fallback suite failed in historical reconstruction cases that returned no experiment records.
+Repository-wide spec coverage found existing tests without requirement references.
+The report's acceptance entry remains unknown because the supplied timing data contains no acceptance criteria.
+No implementation-specific scenario in `ops/e2e-test-plan.md` applies to this reporting-only update.
+The report checks validate the saved artifact and its log entries end to end.
+
+Repository reconciliation also failed on the existing stale architecture date and missing spec references.
+These repository-wide checks remain unresolved; the reporting artifact passed its scoped validation.
+
+
+## Milestone 2026.12.824 — Operational retrospective recorded
+
+The operational artifact records 13 completed experiments in 119 minutes,
+including 9 compute-bound tasks. Exp9758 was the longest listed task at
+20 minutes. Missing phase timings prevent root-cause attribution. GPU monitoring
+was unavailable, so utilization and DualGPURunner engagement remain unknown.
+The locked GPU-idle value is preserved and does not establish measured efficiency.
+
+Recommended next work: add runner phase receipts, restore GPU telemetry with
+model-concurrency metadata, and assess validated reuse of frozen-logit outputs.
+Savings remain unquantified. Acceptance counts and the full experiment range
+are unavailable in the supplied data. No implementation or spec behavior changed.
+See `results/operational_retro_2026_12_824.json`.
+
+Validation: artifact contract, locked-field preservation, append-only logs,
+protected-file hashes, JSON syntax, whitespace, and scoped spec tracing pass.
+History-dependent timing regressions fail in this checkout; global spec tracing
+reports existing gaps. The E2E plan has no case for this artifact-only update.
+
+## Milestone 2026.12.825 — Operational retrospective
+
+The retrospective is complete in `results/operational_retro_2026_12_825.json`.
+Its locked timing fields remain unchanged: 5 compute-bound experiments completed
+across 62 minutes. Exp9761 has the longest recorded duration. The supplied
+blocks do not identify the cause.
+
+GPU utilization, concurrent model loading, runner dispatch, and acceptance:
+no data available this milestone. The locked false GPU-idle flag is preserved;
+it does not establish efficiency. Phase timings and GPU/model/runner telemetry
+are recommendations for future work. No implementation change or measured time
+saving is claimed. The changelog and research log contain the same evidence limits.
+
+Validation of this documentation update: artifact invariants, append-only history,
+protected-file hashes, and whitespace checks pass. The timing fallback tests
+report historical reconstruction failures. The repository-wide spec audit
+reports missing requirement references. Reconciliation reports stale architecture
+documentation. These check results supply no milestone experiment metrics.
+The E2E plan has no scenario for this documentation-only update.

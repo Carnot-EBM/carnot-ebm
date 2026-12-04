@@ -360,3 +360,10 @@ of truth, not this line.)
 | 2026-12-01 | qa_layer_authenticity_audit | adversarial_verify.py::_is_chance_floor_score | REAL_BUG | OPEN | |
 | 2026-12-01 | experiment_claim_audit | experiment_9646_v815_capstone.json | CLAIM_OVERSTATED | OPEN | |
 | 2026-12-01 | experiment_claim_audit | experiment_9659_v816_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-01 | experiment_claim_audit | experiment_9672_v817_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-01 | experiment_claim_audit | experiment_9685_v818_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-02 | experiment_claim_audit | experiment_9710_v820_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-02 | experiment_claim_audit | experiment_9722_v821_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-02 | experiment_claim_audit | experiment_9734_v822_capstone.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-03 | experiment_claim_audit | experiment_9756_v824_lowdim_delayed_learning.json | CLAIM_REFUTED_BY_OWN_DATA | OPEN | |
+| 2026-12-03 | qa_layer_authenticity_audit | adversarial_verify.py::_has_positive_top_level_metric | REAL_BUG | OPEN | |

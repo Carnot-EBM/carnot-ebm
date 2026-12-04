@@ -1,0 +1,3730 @@
+{
+  "MODEL_SPECS": [
+    {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ragtruth_cohort_v823.py",
+      "sha256": "sha256:223598c160c5ee2888c2efe30fc2ae671a81d6c162842e7c0833f23cafd30f22"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+      "sha256": "sha256:43589040b6c406a33cb160bf68fa9783519355b3dc20ff1d37e563fcd95d54bc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+      "sha256": "sha256:0dec27ee582a6dbdd19c17298372195b945568e06d8668bfc854e4d735227661"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_ragtruth_cohort_9738.py",
+      "sha256": "sha256:dba11ce28381a5fc9caa27d5aed4a33dcdfc29523b6fb005f4586d230b5989d7"
+    }
+  ],
+  "cohort_authority_ready_score": 0,
+  "current_work_receipts": [
+    {
+      "generated_tokens": 0,
+      "kwargs": {
+        "n_gpu_layers": 0,
+        "vocab_only": true
+      },
+      "model_reference": {
+        "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "operation": "model_load",
+      "scope": "current",
+      "state": "completed"
+    }
+  ],
+  "duration_s": 220.4837192289997,
+  "evaluator_label_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/evaluator_labels.json",
+    "sha256": "sha256:45c58aaa3386309195edd75633b371f2c8f98e1ce3549cb98a5d91b3bb0a7a2c"
+  },
+  "excluded_source_count": 2515,
+  "experiment_id": 9738,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/ragtruth_cohort_v823.py,python/carnot/reporting/ragtruth_cohort_runner_v823.py,scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "tests/python/test_ragtruth_cohort_9738.py",
+        "-q"
+      ],
+      "name": "owned_tests",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/owned_tests.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/owned_tests.stdout",
+        "sha256": "sha256:fe7c21f35c3d0fae43b1dd70c56815e52e3f7d034006c0cd1c496bacb1f819cc"
+      },
+      "timed_out": false,
+      "wall_time_s": 17.573414145037532
+    },
+    {
+      "importers": [],
+      "name": "zero_preexisting_importers",
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "check",
+        "python/carnot/reporting/ragtruth_cohort_v823.py",
+        "python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+        "scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+        "tests/python/test_ragtruth_cohort_9738.py"
+      ],
+      "name": "ruff",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.016348378965631127
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/ragtruth_cohort_v823.py",
+        "python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+        "scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+        "tests/python/test_ragtruth_cohort_9738.py"
+      ],
+      "name": "format",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/format.stdout",
+        "sha256": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.016234264010563493
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/mypy",
+        "--strict",
+        "--follow-imports=silent",
+        "python/carnot/reporting/ragtruth_cohort_v823.py",
+        "python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+        "scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py"
+      ],
+      "name": "mypy",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/mypy.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/mypy.stdout",
+        "sha256": "sha256:d0af0623182d2fa945889ffba2047ba7ad4247947b7eaca7bd8093aa00e1721b"
+      },
+      "timed_out": false,
+      "wall_time_s": 2.269739205017686
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_ragtruth_cohort_9738.py"
+      ],
+      "name": "spec_coverage",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/spec_coverage.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/spec_coverage.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.064661277923733
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "data_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/coverage",
+          "sha256": "sha256:3a2c5d6247d31262cd1fe4f0aa36a8e301162b3b477250f564b8406e900372ef"
+        },
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ragtruth_cohort_v823.py",
+            "statements": 216
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+            "statements": 115
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+            "statements": 6
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+        "--cold-replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/work.json"
+      ],
+      "name": "cold_replay",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/validation/cold_replay.stdout",
+        "sha256": "sha256:697367b6042d6b77ddc19de682061a4afd81220050637456d2820436a348107c"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.26512609398923814
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [],
+    "observed_test_failures": [],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "name": "health_run",
+        "passed": false,
+        "returncode": -9,
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/health/health_run.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/health/health_run.stdout",
+          "sha256": "sha256:8f95f5f785c685d510c6987298c5cafb8710d25b8b1133be6008b8db5055c7a1"
+        },
+        "timed_out": true,
+        "wall_time_s": 180.0597822139971
+      }
+    ],
+    "timeouts": [
+      "health_run"
+    ],
+    "wall_time_s": 180.0597822139971
+  },
+  "honest_verdict": "complete_null_v823_ragtruth_cohort",
+  "independent_cohort_verified": false,
+  "inference_substrate": "cpu_gguf_tokenizer_vocab_only_v823",
+  "inference_substrate_class": "model_load_no_generation",
+  "intended_question_count": 300,
+  "intended_response_count": 900,
+  "max_total_tokens": 801,
+  "methodology": "Embedded llama.cpp CPU vocabulary load; literal complete text tokenization; no forward or generation. Prospective authority only; no measured verifier benefit.",
+  "milestone": "2026.12.823",
+  "null_reasons": [
+    "required independent300 cohort or current gates failed"
+  ],
+  "observed_candidate_count": 49,
+  "owned_statement_coverage": {
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/coverage",
+      "sha256": "sha256:3a2c5d6247d31262cd1fe4f0aa36a8e301162b3b477250f564b8406e900372ef"
+    },
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ragtruth_cohort_v823.py",
+        "statements": 216
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ragtruth_cohort_runner_v823.py",
+        "statements": 115
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9738_v823_ragtruth_cohort_authority.py",
+        "statements": 6
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16466",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 364,
+      "unit_id": "ragtruth:16466"
+    },
+    {
+      "answer_tokens": 184,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16467",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 414,
+      "unit_id": "ragtruth:16467"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16468",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 429,
+      "unit_id": "ragtruth:16468"
+    },
+    {
+      "answer_tokens": 237,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15104",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 593,
+      "unit_id": "ragtruth:15104"
+    },
+    {
+      "answer_tokens": 207,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15105",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 563,
+      "unit_id": "ragtruth:15105"
+    },
+    {
+      "answer_tokens": 296,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15106",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 652,
+      "unit_id": "ragtruth:15106"
+    },
+    {
+      "answer_tokens": 114,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16904",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 440,
+      "unit_id": "ragtruth:16904"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16905",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 539,
+      "unit_id": "ragtruth:16905"
+    },
+    {
+      "answer_tokens": 150,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16906",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 476,
+      "unit_id": "ragtruth:16906"
+    },
+    {
+      "answer_tokens": 115,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15482",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 619,
+      "unit_id": "ragtruth:15482"
+    },
+    {
+      "answer_tokens": 142,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15483",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:15483"
+    },
+    {
+      "answer_tokens": 152,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15484",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 656,
+      "unit_id": "ragtruth:15484"
+    },
+    {
+      "answer_tokens": 87,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15650",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 558,
+      "unit_id": "ragtruth:15650"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15651",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 627,
+      "unit_id": "ragtruth:15651"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15652",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 571,
+      "unit_id": "ragtruth:15652"
+    },
+    {
+      "answer_tokens": 120,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12218",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 428,
+      "unit_id": "ragtruth:12218"
+    },
+    {
+      "answer_tokens": 281,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12219",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 589,
+      "unit_id": "ragtruth:12219"
+    },
+    {
+      "answer_tokens": 155,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12220",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 463,
+      "unit_id": "ragtruth:12220"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14132",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 395,
+      "unit_id": "ragtruth:14132"
+    },
+    {
+      "answer_tokens": 206,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14133",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 500,
+      "unit_id": "ragtruth:14133"
+    },
+    {
+      "answer_tokens": 148,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14134",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 442,
+      "unit_id": "ragtruth:14134"
+    },
+    {
+      "answer_tokens": 150,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13262",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 533,
+      "unit_id": "ragtruth:13262"
+    },
+    {
+      "answer_tokens": 168,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13263",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 551,
+      "unit_id": "ragtruth:13263"
+    },
+    {
+      "answer_tokens": 119,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13264",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 502,
+      "unit_id": "ragtruth:13264"
+    },
+    {
+      "answer_tokens": 120,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13154",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 393,
+      "unit_id": "ragtruth:13154"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13155",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 486,
+      "unit_id": "ragtruth:13155"
+    },
+    {
+      "answer_tokens": 189,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13156",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 462,
+      "unit_id": "ragtruth:13156"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12602",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 608,
+      "unit_id": "ragtruth:12602"
+    },
+    {
+      "answer_tokens": 108,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12603",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 620,
+      "unit_id": "ragtruth:12603"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12604",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 625,
+      "unit_id": "ragtruth:12604"
+    },
+    {
+      "answer_tokens": 112,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16850",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:16850"
+    },
+    {
+      "answer_tokens": 306,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16851",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 720,
+      "unit_id": "ragtruth:16851"
+    },
+    {
+      "answer_tokens": 162,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16852",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 576,
+      "unit_id": "ragtruth:16852"
+    },
+    {
+      "answer_tokens": 75,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15554",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 438,
+      "unit_id": "ragtruth:15554"
+    },
+    {
+      "answer_tokens": 285,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15555",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 648,
+      "unit_id": "ragtruth:15555"
+    },
+    {
+      "answer_tokens": 340,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15556",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 703,
+      "unit_id": "ragtruth:15556"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14762",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 577,
+      "unit_id": "ragtruth:14762"
+    },
+    {
+      "answer_tokens": 107,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14763",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 571,
+      "unit_id": "ragtruth:14763"
+    },
+    {
+      "answer_tokens": 216,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14764",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 680,
+      "unit_id": "ragtruth:14764"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16898",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 613,
+      "unit_id": "ragtruth:16898"
+    },
+    {
+      "answer_tokens": 264,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16899",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 678,
+      "unit_id": "ragtruth:16899"
+    },
+    {
+      "answer_tokens": 138,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16900",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 552,
+      "unit_id": "ragtruth:16900"
+    },
+    {
+      "answer_tokens": 52,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16796",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 338,
+      "unit_id": "ragtruth:16796"
+    },
+    {
+      "answer_tokens": 231,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16797",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 517,
+      "unit_id": "ragtruth:16797"
+    },
+    {
+      "answer_tokens": 241,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16798",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 527,
+      "unit_id": "ragtruth:16798"
+    },
+    {
+      "answer_tokens": 102,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16892",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 352,
+      "unit_id": "ragtruth:16892"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16893",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 355,
+      "unit_id": "ragtruth:16893"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16894",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 449,
+      "unit_id": "ragtruth:16894"
+    },
+    {
+      "answer_tokens": 338,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16418",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 661,
+      "unit_id": "ragtruth:16418"
+    },
+    {
+      "answer_tokens": 278,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16419",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 601,
+      "unit_id": "ragtruth:16419"
+    },
+    {
+      "answer_tokens": 225,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16420",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 548,
+      "unit_id": "ragtruth:16420"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17054",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 595,
+      "unit_id": "ragtruth:17054"
+    },
+    {
+      "answer_tokens": 201,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17055",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 691,
+      "unit_id": "ragtruth:17055"
+    },
+    {
+      "answer_tokens": 109,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17056",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 599,
+      "unit_id": "ragtruth:17056"
+    },
+    {
+      "answer_tokens": 85,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14774",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 624,
+      "unit_id": "ragtruth:14774"
+    },
+    {
+      "answer_tokens": 197,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14775",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 736,
+      "unit_id": "ragtruth:14775"
+    },
+    {
+      "answer_tokens": 262,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14776",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 801,
+      "unit_id": "ragtruth:14776"
+    },
+    {
+      "answer_tokens": 167,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13232",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:13232"
+    },
+    {
+      "answer_tokens": 321,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13233",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 800,
+      "unit_id": "ragtruth:13233"
+    },
+    {
+      "answer_tokens": 222,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13234",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 701,
+      "unit_id": "ragtruth:13234"
+    },
+    {
+      "answer_tokens": 94,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16358",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 379,
+      "unit_id": "ragtruth:16358"
+    },
+    {
+      "answer_tokens": 186,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16359",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 471,
+      "unit_id": "ragtruth:16359"
+    },
+    {
+      "answer_tokens": 70,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16360",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 355,
+      "unit_id": "ragtruth:16360"
+    },
+    {
+      "answer_tokens": 111,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16664",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:16664"
+    },
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16665",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 393,
+      "unit_id": "ragtruth:16665"
+    },
+    {
+      "answer_tokens": 90,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16666",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 349,
+      "unit_id": "ragtruth:16666"
+    },
+    {
+      "answer_tokens": 76,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14294",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 451,
+      "unit_id": "ragtruth:14294"
+    },
+    {
+      "answer_tokens": 171,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14295",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 546,
+      "unit_id": "ragtruth:14295"
+    },
+    {
+      "answer_tokens": 116,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14296",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 491,
+      "unit_id": "ragtruth:14296"
+    },
+    {
+      "answer_tokens": 117,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14510",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:14510"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14511",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 445,
+      "unit_id": "ragtruth:14511"
+    },
+    {
+      "answer_tokens": 157,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14512",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 410,
+      "unit_id": "ragtruth:14512"
+    },
+    {
+      "answer_tokens": 109,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15458",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 374,
+      "unit_id": "ragtruth:15458"
+    },
+    {
+      "answer_tokens": 157,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15459",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 422,
+      "unit_id": "ragtruth:15459"
+    },
+    {
+      "answer_tokens": 118,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15460",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 383,
+      "unit_id": "ragtruth:15460"
+    },
+    {
+      "answer_tokens": 78,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15926",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 469,
+      "unit_id": "ragtruth:15926"
+    },
+    {
+      "answer_tokens": 84,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15927",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 475,
+      "unit_id": "ragtruth:15927"
+    },
+    {
+      "answer_tokens": 46,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15928",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 437,
+      "unit_id": "ragtruth:15928"
+    },
+    {
+      "answer_tokens": 92,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14468",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 407,
+      "unit_id": "ragtruth:14468"
+    },
+    {
+      "answer_tokens": 229,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14469",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 544,
+      "unit_id": "ragtruth:14469"
+    },
+    {
+      "answer_tokens": 211,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14470",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:14470"
+    },
+    {
+      "answer_tokens": 142,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15902",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 563,
+      "unit_id": "ragtruth:15902"
+    },
+    {
+      "answer_tokens": 255,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15903",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 676,
+      "unit_id": "ragtruth:15903"
+    },
+    {
+      "answer_tokens": 329,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15904",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 750,
+      "unit_id": "ragtruth:15904"
+    },
+    {
+      "answer_tokens": 91,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13940",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 598,
+      "unit_id": "ragtruth:13940"
+    },
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13941",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 641,
+      "unit_id": "ragtruth:13941"
+    },
+    {
+      "answer_tokens": 54,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13942",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 561,
+      "unit_id": "ragtruth:13942"
+    },
+    {
+      "answer_tokens": 169,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15008",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 525,
+      "unit_id": "ragtruth:15008"
+    },
+    {
+      "answer_tokens": 228,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15009",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 584,
+      "unit_id": "ragtruth:15009"
+    },
+    {
+      "answer_tokens": 165,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15010",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 521,
+      "unit_id": "ragtruth:15010"
+    },
+    {
+      "answer_tokens": 185,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13340",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 609,
+      "unit_id": "ragtruth:13340"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13341",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 616,
+      "unit_id": "ragtruth:13341"
+    },
+    {
+      "answer_tokens": 234,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13342",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 658,
+      "unit_id": "ragtruth:13342"
+    },
+    {
+      "answer_tokens": 39,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15674",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 544,
+      "unit_id": "ragtruth:15674"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15675",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 704,
+      "unit_id": "ragtruth:15675"
+    },
+    {
+      "answer_tokens": 141,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15676",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:15676"
+    },
+    {
+      "answer_tokens": 94,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15686",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:15686"
+    },
+    {
+      "answer_tokens": 171,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15687",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 603,
+      "unit_id": "ragtruth:15687"
+    },
+    {
+      "answer_tokens": 242,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15688",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 674,
+      "unit_id": "ragtruth:15688"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12692",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 522,
+      "unit_id": "ragtruth:12692"
+    },
+    {
+      "answer_tokens": 209,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12693",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 630,
+      "unit_id": "ragtruth:12693"
+    },
+    {
+      "answer_tokens": 204,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12694",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 625,
+      "unit_id": "ragtruth:12694"
+    },
+    {
+      "answer_tokens": 122,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12446",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 623,
+      "unit_id": "ragtruth:12446"
+    },
+    {
+      "answer_tokens": 212,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12447",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 713,
+      "unit_id": "ragtruth:12447"
+    },
+    {
+      "answer_tokens": 210,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12448",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 711,
+      "unit_id": "ragtruth:12448"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12518",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 346,
+      "unit_id": "ragtruth:12518"
+    },
+    {
+      "answer_tokens": 345,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12519",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 595,
+      "unit_id": "ragtruth:12519"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12520",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 350,
+      "unit_id": "ragtruth:12520"
+    },
+    {
+      "answer_tokens": 99,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12020",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 579,
+      "unit_id": "ragtruth:12020"
+    },
+    {
+      "answer_tokens": 184,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12021",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 664,
+      "unit_id": "ragtruth:12021"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12022",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 585,
+      "unit_id": "ragtruth:12022"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12068",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 482,
+      "unit_id": "ragtruth:12068"
+    },
+    {
+      "answer_tokens": 170,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12069",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 496,
+      "unit_id": "ragtruth:12069"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12070",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 427,
+      "unit_id": "ragtruth:12070"
+    },
+    {
+      "answer_tokens": 73,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14504",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 375,
+      "unit_id": "ragtruth:14504"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14505",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 458,
+      "unit_id": "ragtruth:14505"
+    },
+    {
+      "answer_tokens": 128,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14506",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 430,
+      "unit_id": "ragtruth:14506"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16154",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 367,
+      "unit_id": "ragtruth:16154"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16155",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 368,
+      "unit_id": "ragtruth:16155"
+    },
+    {
+      "answer_tokens": 16,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16156",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 283,
+      "unit_id": "ragtruth:16156"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12260",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 496,
+      "unit_id": "ragtruth:12260"
+    },
+    {
+      "answer_tokens": 314,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12261",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 705,
+      "unit_id": "ragtruth:12261"
+    },
+    {
+      "answer_tokens": 228,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12262",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 619,
+      "unit_id": "ragtruth:12262"
+    },
+    {
+      "answer_tokens": 42,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15272",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 305,
+      "unit_id": "ragtruth:15272"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15273",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 455,
+      "unit_id": "ragtruth:15273"
+    },
+    {
+      "answer_tokens": 82,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15274",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 345,
+      "unit_id": "ragtruth:15274"
+    },
+    {
+      "answer_tokens": 47,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13916",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 315,
+      "unit_id": "ragtruth:13916"
+    },
+    {
+      "answer_tokens": 124,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13917",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 392,
+      "unit_id": "ragtruth:13917"
+    },
+    {
+      "answer_tokens": 114,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13918",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 382,
+      "unit_id": "ragtruth:13918"
+    },
+    {
+      "answer_tokens": 176,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14324",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 566,
+      "unit_id": "ragtruth:14324"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14325",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 503,
+      "unit_id": "ragtruth:14325"
+    },
+    {
+      "answer_tokens": 284,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14326",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 674,
+      "unit_id": "ragtruth:14326"
+    },
+    {
+      "answer_tokens": 65,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14396",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 495,
+      "unit_id": "ragtruth:14396"
+    },
+    {
+      "answer_tokens": 116,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14397",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 546,
+      "unit_id": "ragtruth:14397"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14398",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:14398"
+    },
+    {
+      "answer_tokens": 123,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16148",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:16148"
+    },
+    {
+      "answer_tokens": 123,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16149",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:16149"
+    },
+    {
+      "answer_tokens": 124,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16150",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 406,
+      "unit_id": "ragtruth:16150"
+    },
+    {
+      "answer_tokens": 103,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13910",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 365,
+      "unit_id": "ragtruth:13910"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13911",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 475,
+      "unit_id": "ragtruth:13911"
+    },
+    {
+      "answer_tokens": 204,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13912",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 466,
+      "unit_id": "ragtruth:13912"
+    },
+    {
+      "answer_tokens": 69,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14714",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:14714"
+    },
+    {
+      "answer_tokens": 341,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14715",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 677,
+      "unit_id": "ragtruth:14715"
+    },
+    {
+      "answer_tokens": 165,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14716",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 501,
+      "unit_id": "ragtruth:14716"
+    },
+    {
+      "answer_tokens": 108,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12914",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 437,
+      "unit_id": "ragtruth:12914"
+    },
+    {
+      "answer_tokens": 99,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12915",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 428,
+      "unit_id": "ragtruth:12915"
+    },
+    {
+      "answer_tokens": 41,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12916",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:12916"
+    }
+  ],
+  "phase_timings_s": {
+    "exclusion_scan_s": 5.886461292160675,
+    "gating_checks_s": 21.585497970925644,
+    "health_run_s": 180.0597822139971,
+    "token_filter_and_seal_s": 0.6572773209773004,
+    "tokenizer_load_s": 1.2696491989772767
+  },
+  "preconditions_checked": {
+    "pinned_corpus_hashes": [
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/data/ragtruth/source_info.jsonl",
+        "sha256": "sha256:0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/data/ragtruth/response.jsonl",
+        "sha256": "sha256:e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073"
+      }
+    ],
+    "public_seal": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/seal.json",
+      "sha256": "sha256:866abdc7db2febb71cea546e3e1e1a5340304f2382236ef733613a01d7509caf"
+    }
+  },
+  "preregistered_protocol": {
+    "generated_tokens": 0,
+    "online": {
+      "controls": [
+        "probability_length",
+        "raw_energy_donor"
+      ],
+      "evaluation": "fixed guard and retention after each block; no TEST-based selection",
+      "guard": 50,
+      "init": 100,
+      "order": "SHA256(v823-ragtruth-online|source_id)",
+      "primary": "raw_energy",
+      "release": "predict all3 siblings before each qid label release",
+      "retention": 100,
+      "seed": 9738,
+      "streams": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "updates": "TRAIN100 init then released STREAM labels only; guard/retention never train"
+    },
+    "online_hash": "58d359514ddccce2bf6f10fded553ac9031cf8e6c705ceb9dccfc22b65dca245",
+    "static": {
+      "acceptance": {
+        "accepted_risk": "hallucination fraction at fixed calibrated p(error)<=0.1",
+        "bootstrap_draws": 10000,
+        "brier_improvement": "control minus raw_energy",
+        "no_accepted_risk_increase": true,
+        "require_both_lower_bounds_gt": 0,
+        "risk_comparison": "raw_energy TEST risk <= each matched control TEST risk",
+        "sampling_unit": "TEST100 qid with all3 siblings",
+        "tail": 0.025
+      },
+      "binary_energy": "E(0)=0; E(1)=-theta.phi; p(error)=sigmoid(theta.phi)",
+      "bootstrap_seed": 9738,
+      "calibration": {
+        "accept_lte": 0.1,
+        "criterion": "CAL logloss; ascending ties",
+        "reject_gte": 0.9,
+        "temperatures": [
+          0.5,
+          1,
+          2,
+          4
+        ],
+        "zero_accepted": "undefined risk fails acceptance"
+      },
+      "donor_labels": "sorted whole TRAIN qids cyclic successor, siblings fixed, never CAL/TEST",
+      "feature_names": [
+        "log1p_answer_length",
+        "mean_nll",
+        "mean_entropy",
+        "max_entropy",
+        "mean_marginal_energy",
+        "mean_absolute_spill",
+        "no_adjacent_pair"
+      ],
+      "fit": {
+        "ftol": 1e-12,
+        "gtol": 1e-07,
+        "initialization": "zeros",
+        "maxiter": 2000,
+        "objective": "mean binary logloss + .005*sum(nonintercept theta^2)",
+        "optimizer": "L-BFGS-B",
+        "transform": "TRAIN-only mean/std ddof0, constant scale1"
+      },
+      "matched_controls": {
+        "probability_length": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "raw_energy_donor": [
+          0,
+          4,
+          5,
+          6
+        ]
+      },
+      "primary": {
+        "arm": "raw_energy",
+        "features": [
+          0,
+          4,
+          5,
+          6
+        ]
+      },
+      "prior_panel": "V776 exposed development; no independent evidence or retargeting",
+      "secondary": {
+        "combined": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "combined_donor": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "kan_tsl_energy": {
+          "architecture": "1D-KAN cubic B-spline",
+          "citation": "https://arxiv.org/abs/2503.01195",
+          "input": "raw_energy scalar",
+          "loss": "Temperature-Scaled Loss"
+        },
+        "prevalence": []
+      },
+      "selection": "fit TRAIN150 only; tune/calibrate CAL50 only; evaluate TEST100 once"
+    },
+    "static_hash": "bb44be5f1c3d9a8c1a063ef551900b5e4b4d539ccbd07ab7aacdc57769e071c8"
+  },
+  "public_roster_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/public_roster.json",
+    "sha256": "sha256:eaf96ee8685f42eac2fd5ec270daf525462988e9c75c5c998f116f56cc2db71c"
+  },
+  "question_count": 49,
+  "random_seed": 9738,
+  "rejection_counts": {
+    "exposure": 930,
+    "siblings": 10,
+    "tokens": 0
+  },
+  "reproducibility_checksum": "95b97ae78976a36e1fd35d63b87cc191d032872d5f9c5efdc13a22bbf848f61a",
+  "response_count": 147,
+  "rows": [
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16466",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 364,
+      "unit_id": "ragtruth:16466"
+    },
+    {
+      "answer_tokens": 184,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16467",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 414,
+      "unit_id": "ragtruth:16467"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 0,
+      "qid": "12236",
+      "response_id": "16468",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 429,
+      "unit_id": "ragtruth:16468"
+    },
+    {
+      "answer_tokens": 237,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15104",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 593,
+      "unit_id": "ragtruth:15104"
+    },
+    {
+      "answer_tokens": 207,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15105",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 563,
+      "unit_id": "ragtruth:15105"
+    },
+    {
+      "answer_tokens": 296,
+      "online_role": "TRAIN100",
+      "order": 1,
+      "qid": "15438",
+      "response_id": "15106",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 652,
+      "unit_id": "ragtruth:15106"
+    },
+    {
+      "answer_tokens": 114,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16904",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 440,
+      "unit_id": "ragtruth:16904"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16905",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 539,
+      "unit_id": "ragtruth:16905"
+    },
+    {
+      "answer_tokens": 150,
+      "online_role": "TRAIN100",
+      "order": 2,
+      "qid": "12309",
+      "response_id": "16906",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 476,
+      "unit_id": "ragtruth:16906"
+    },
+    {
+      "answer_tokens": 115,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15482",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 619,
+      "unit_id": "ragtruth:15482"
+    },
+    {
+      "answer_tokens": 142,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15483",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:15483"
+    },
+    {
+      "answer_tokens": 152,
+      "online_role": "TRAIN100",
+      "order": 3,
+      "qid": "15501",
+      "response_id": "15484",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 656,
+      "unit_id": "ragtruth:15484"
+    },
+    {
+      "answer_tokens": 87,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15650",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 558,
+      "unit_id": "ragtruth:15650"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15651",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 627,
+      "unit_id": "ragtruth:15651"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 4,
+      "qid": "15529",
+      "response_id": "15652",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 571,
+      "unit_id": "ragtruth:15652"
+    },
+    {
+      "answer_tokens": 120,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12218",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 428,
+      "unit_id": "ragtruth:12218"
+    },
+    {
+      "answer_tokens": 281,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12219",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 589,
+      "unit_id": "ragtruth:12219"
+    },
+    {
+      "answer_tokens": 155,
+      "online_role": "TRAIN100",
+      "order": 5,
+      "qid": "14353",
+      "response_id": "12220",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 463,
+      "unit_id": "ragtruth:12220"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14132",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 395,
+      "unit_id": "ragtruth:14132"
+    },
+    {
+      "answer_tokens": 206,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14133",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 500,
+      "unit_id": "ragtruth:14133"
+    },
+    {
+      "answer_tokens": 148,
+      "online_role": "TRAIN100",
+      "order": 6,
+      "qid": "15275",
+      "response_id": "14134",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 442,
+      "unit_id": "ragtruth:14134"
+    },
+    {
+      "answer_tokens": 150,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13262",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 533,
+      "unit_id": "ragtruth:13262"
+    },
+    {
+      "answer_tokens": 168,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13263",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 551,
+      "unit_id": "ragtruth:13263"
+    },
+    {
+      "answer_tokens": 119,
+      "online_role": "TRAIN100",
+      "order": 7,
+      "qid": "15130",
+      "response_id": "13264",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 502,
+      "unit_id": "ragtruth:13264"
+    },
+    {
+      "answer_tokens": 120,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13154",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 393,
+      "unit_id": "ragtruth:13154"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13155",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 486,
+      "unit_id": "ragtruth:13155"
+    },
+    {
+      "answer_tokens": 189,
+      "online_role": "TRAIN100",
+      "order": 8,
+      "qid": "15111",
+      "response_id": "13156",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 462,
+      "unit_id": "ragtruth:13156"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12602",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 608,
+      "unit_id": "ragtruth:12602"
+    },
+    {
+      "answer_tokens": 108,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12603",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 620,
+      "unit_id": "ragtruth:12603"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 9,
+      "qid": "14418",
+      "response_id": "12604",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 625,
+      "unit_id": "ragtruth:12604"
+    },
+    {
+      "answer_tokens": 112,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16850",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:16850"
+    },
+    {
+      "answer_tokens": 306,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16851",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 720,
+      "unit_id": "ragtruth:16851"
+    },
+    {
+      "answer_tokens": 162,
+      "online_role": "TRAIN100",
+      "order": 10,
+      "qid": "12300",
+      "response_id": "16852",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 576,
+      "unit_id": "ragtruth:16852"
+    },
+    {
+      "answer_tokens": 75,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15554",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 438,
+      "unit_id": "ragtruth:15554"
+    },
+    {
+      "answer_tokens": 285,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15555",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 648,
+      "unit_id": "ragtruth:15555"
+    },
+    {
+      "answer_tokens": 340,
+      "online_role": "TRAIN100",
+      "order": 11,
+      "qid": "15513",
+      "response_id": "15556",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 703,
+      "unit_id": "ragtruth:15556"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14762",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 577,
+      "unit_id": "ragtruth:14762"
+    },
+    {
+      "answer_tokens": 107,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14763",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 571,
+      "unit_id": "ragtruth:14763"
+    },
+    {
+      "answer_tokens": 216,
+      "online_role": "TRAIN100",
+      "order": 12,
+      "qid": "15381",
+      "response_id": "14764",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 680,
+      "unit_id": "ragtruth:14764"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16898",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 613,
+      "unit_id": "ragtruth:16898"
+    },
+    {
+      "answer_tokens": 264,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16899",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 678,
+      "unit_id": "ragtruth:16899"
+    },
+    {
+      "answer_tokens": 138,
+      "online_role": "TRAIN100",
+      "order": 13,
+      "qid": "12308",
+      "response_id": "16900",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 552,
+      "unit_id": "ragtruth:16900"
+    },
+    {
+      "answer_tokens": 52,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16796",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 338,
+      "unit_id": "ragtruth:16796"
+    },
+    {
+      "answer_tokens": 231,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16797",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 517,
+      "unit_id": "ragtruth:16797"
+    },
+    {
+      "answer_tokens": 241,
+      "online_role": "TRAIN100",
+      "order": 14,
+      "qid": "12291",
+      "response_id": "16798",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 527,
+      "unit_id": "ragtruth:16798"
+    },
+    {
+      "answer_tokens": 102,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16892",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 352,
+      "unit_id": "ragtruth:16892"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16893",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 355,
+      "unit_id": "ragtruth:16893"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 15,
+      "qid": "12307",
+      "response_id": "16894",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 449,
+      "unit_id": "ragtruth:16894"
+    },
+    {
+      "answer_tokens": 338,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16418",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 661,
+      "unit_id": "ragtruth:16418"
+    },
+    {
+      "answer_tokens": 278,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16419",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 601,
+      "unit_id": "ragtruth:16419"
+    },
+    {
+      "answer_tokens": 225,
+      "online_role": "TRAIN100",
+      "order": 16,
+      "qid": "12228",
+      "response_id": "16420",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 548,
+      "unit_id": "ragtruth:16420"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17054",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 595,
+      "unit_id": "ragtruth:17054"
+    },
+    {
+      "answer_tokens": 201,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17055",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 691,
+      "unit_id": "ragtruth:17055"
+    },
+    {
+      "answer_tokens": 109,
+      "online_role": "TRAIN100",
+      "order": 17,
+      "qid": "12334",
+      "response_id": "17056",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 599,
+      "unit_id": "ragtruth:17056"
+    },
+    {
+      "answer_tokens": 85,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14774",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 624,
+      "unit_id": "ragtruth:14774"
+    },
+    {
+      "answer_tokens": 197,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14775",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 736,
+      "unit_id": "ragtruth:14775"
+    },
+    {
+      "answer_tokens": 262,
+      "online_role": "TRAIN100",
+      "order": 18,
+      "qid": "15383",
+      "response_id": "14776",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 801,
+      "unit_id": "ragtruth:14776"
+    },
+    {
+      "answer_tokens": 167,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13232",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:13232"
+    },
+    {
+      "answer_tokens": 321,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13233",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 800,
+      "unit_id": "ragtruth:13233"
+    },
+    {
+      "answer_tokens": 222,
+      "online_role": "TRAIN100",
+      "order": 19,
+      "qid": "15124",
+      "response_id": "13234",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 701,
+      "unit_id": "ragtruth:13234"
+    },
+    {
+      "answer_tokens": 94,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16358",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 379,
+      "unit_id": "ragtruth:16358"
+    },
+    {
+      "answer_tokens": 186,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16359",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 471,
+      "unit_id": "ragtruth:16359"
+    },
+    {
+      "answer_tokens": 70,
+      "online_role": "TRAIN100",
+      "order": 20,
+      "qid": "12218",
+      "response_id": "16360",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 355,
+      "unit_id": "ragtruth:16360"
+    },
+    {
+      "answer_tokens": 111,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16664",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:16664"
+    },
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16665",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 393,
+      "unit_id": "ragtruth:16665"
+    },
+    {
+      "answer_tokens": 90,
+      "online_role": "TRAIN100",
+      "order": 21,
+      "qid": "12269",
+      "response_id": "16666",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 349,
+      "unit_id": "ragtruth:16666"
+    },
+    {
+      "answer_tokens": 76,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14294",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 451,
+      "unit_id": "ragtruth:14294"
+    },
+    {
+      "answer_tokens": 171,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14295",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 546,
+      "unit_id": "ragtruth:14295"
+    },
+    {
+      "answer_tokens": 116,
+      "online_role": "TRAIN100",
+      "order": 22,
+      "qid": "15302",
+      "response_id": "14296",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 491,
+      "unit_id": "ragtruth:14296"
+    },
+    {
+      "answer_tokens": 117,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14510",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:14510"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14511",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 445,
+      "unit_id": "ragtruth:14511"
+    },
+    {
+      "answer_tokens": 157,
+      "online_role": "TRAIN100",
+      "order": 23,
+      "qid": "15339",
+      "response_id": "14512",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 410,
+      "unit_id": "ragtruth:14512"
+    },
+    {
+      "answer_tokens": 109,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15458",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 374,
+      "unit_id": "ragtruth:15458"
+    },
+    {
+      "answer_tokens": 157,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15459",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 422,
+      "unit_id": "ragtruth:15459"
+    },
+    {
+      "answer_tokens": 118,
+      "online_role": "TRAIN100",
+      "order": 24,
+      "qid": "15497",
+      "response_id": "15460",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 383,
+      "unit_id": "ragtruth:15460"
+    },
+    {
+      "answer_tokens": 78,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15926",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 469,
+      "unit_id": "ragtruth:15926"
+    },
+    {
+      "answer_tokens": 84,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15927",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 475,
+      "unit_id": "ragtruth:15927"
+    },
+    {
+      "answer_tokens": 46,
+      "online_role": "TRAIN100",
+      "order": 25,
+      "qid": "15576",
+      "response_id": "15928",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 437,
+      "unit_id": "ragtruth:15928"
+    },
+    {
+      "answer_tokens": 92,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14468",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 407,
+      "unit_id": "ragtruth:14468"
+    },
+    {
+      "answer_tokens": 229,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14469",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 544,
+      "unit_id": "ragtruth:14469"
+    },
+    {
+      "answer_tokens": 211,
+      "online_role": "TRAIN100",
+      "order": 26,
+      "qid": "15332",
+      "response_id": "14470",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:14470"
+    },
+    {
+      "answer_tokens": 142,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15902",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 563,
+      "unit_id": "ragtruth:15902"
+    },
+    {
+      "answer_tokens": 255,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15903",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 676,
+      "unit_id": "ragtruth:15903"
+    },
+    {
+      "answer_tokens": 329,
+      "online_role": "TRAIN100",
+      "order": 27,
+      "qid": "15572",
+      "response_id": "15904",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 750,
+      "unit_id": "ragtruth:15904"
+    },
+    {
+      "answer_tokens": 91,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13940",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 598,
+      "unit_id": "ragtruth:13940"
+    },
+    {
+      "answer_tokens": 134,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13941",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 641,
+      "unit_id": "ragtruth:13941"
+    },
+    {
+      "answer_tokens": 54,
+      "online_role": "TRAIN100",
+      "order": 28,
+      "qid": "15243",
+      "response_id": "13942",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 561,
+      "unit_id": "ragtruth:13942"
+    },
+    {
+      "answer_tokens": 169,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15008",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 525,
+      "unit_id": "ragtruth:15008"
+    },
+    {
+      "answer_tokens": 228,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15009",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 584,
+      "unit_id": "ragtruth:15009"
+    },
+    {
+      "answer_tokens": 165,
+      "online_role": "TRAIN100",
+      "order": 29,
+      "qid": "15422",
+      "response_id": "15010",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 521,
+      "unit_id": "ragtruth:15010"
+    },
+    {
+      "answer_tokens": 185,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13340",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 609,
+      "unit_id": "ragtruth:13340"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13341",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 616,
+      "unit_id": "ragtruth:13341"
+    },
+    {
+      "answer_tokens": 234,
+      "online_role": "TRAIN100",
+      "order": 30,
+      "qid": "15143",
+      "response_id": "13342",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 658,
+      "unit_id": "ragtruth:13342"
+    },
+    {
+      "answer_tokens": 39,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15674",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 544,
+      "unit_id": "ragtruth:15674"
+    },
+    {
+      "answer_tokens": 199,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15675",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 704,
+      "unit_id": "ragtruth:15675"
+    },
+    {
+      "answer_tokens": 141,
+      "online_role": "TRAIN100",
+      "order": 31,
+      "qid": "15533",
+      "response_id": "15676",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 646,
+      "unit_id": "ragtruth:15676"
+    },
+    {
+      "answer_tokens": 94,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15686",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:15686"
+    },
+    {
+      "answer_tokens": 171,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15687",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 603,
+      "unit_id": "ragtruth:15687"
+    },
+    {
+      "answer_tokens": 242,
+      "online_role": "TRAIN100",
+      "order": 32,
+      "qid": "15535",
+      "response_id": "15688",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 674,
+      "unit_id": "ragtruth:15688"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12692",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 522,
+      "unit_id": "ragtruth:12692"
+    },
+    {
+      "answer_tokens": 209,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12693",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 630,
+      "unit_id": "ragtruth:12693"
+    },
+    {
+      "answer_tokens": 204,
+      "online_role": "TRAIN100",
+      "order": 33,
+      "qid": "14433",
+      "response_id": "12694",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 625,
+      "unit_id": "ragtruth:12694"
+    },
+    {
+      "answer_tokens": 122,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12446",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 623,
+      "unit_id": "ragtruth:12446"
+    },
+    {
+      "answer_tokens": 212,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12447",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 713,
+      "unit_id": "ragtruth:12447"
+    },
+    {
+      "answer_tokens": 210,
+      "online_role": "TRAIN100",
+      "order": 34,
+      "qid": "14392",
+      "response_id": "12448",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 711,
+      "unit_id": "ragtruth:12448"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12518",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 346,
+      "unit_id": "ragtruth:12518"
+    },
+    {
+      "answer_tokens": 345,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12519",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 595,
+      "unit_id": "ragtruth:12519"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 35,
+      "qid": "14404",
+      "response_id": "12520",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 350,
+      "unit_id": "ragtruth:12520"
+    },
+    {
+      "answer_tokens": 99,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12020",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 579,
+      "unit_id": "ragtruth:12020"
+    },
+    {
+      "answer_tokens": 184,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12021",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 664,
+      "unit_id": "ragtruth:12021"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 36,
+      "qid": "14319",
+      "response_id": "12022",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 585,
+      "unit_id": "ragtruth:12022"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12068",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 482,
+      "unit_id": "ragtruth:12068"
+    },
+    {
+      "answer_tokens": 170,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12069",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 496,
+      "unit_id": "ragtruth:12069"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 37,
+      "qid": "14327",
+      "response_id": "12070",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 427,
+      "unit_id": "ragtruth:12070"
+    },
+    {
+      "answer_tokens": 73,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14504",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 375,
+      "unit_id": "ragtruth:14504"
+    },
+    {
+      "answer_tokens": 156,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14505",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 458,
+      "unit_id": "ragtruth:14505"
+    },
+    {
+      "answer_tokens": 128,
+      "online_role": "TRAIN100",
+      "order": 38,
+      "qid": "15338",
+      "response_id": "14506",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 430,
+      "unit_id": "ragtruth:14506"
+    },
+    {
+      "answer_tokens": 100,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16154",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 367,
+      "unit_id": "ragtruth:16154"
+    },
+    {
+      "answer_tokens": 101,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16155",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 368,
+      "unit_id": "ragtruth:16155"
+    },
+    {
+      "answer_tokens": 16,
+      "online_role": "TRAIN100",
+      "order": 39,
+      "qid": "12183",
+      "response_id": "16156",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 283,
+      "unit_id": "ragtruth:16156"
+    },
+    {
+      "answer_tokens": 105,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12260",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 496,
+      "unit_id": "ragtruth:12260"
+    },
+    {
+      "answer_tokens": 314,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12261",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 705,
+      "unit_id": "ragtruth:12261"
+    },
+    {
+      "answer_tokens": 228,
+      "online_role": "TRAIN100",
+      "order": 40,
+      "qid": "14360",
+      "response_id": "12262",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 619,
+      "unit_id": "ragtruth:12262"
+    },
+    {
+      "answer_tokens": 42,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15272",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 305,
+      "unit_id": "ragtruth:15272"
+    },
+    {
+      "answer_tokens": 192,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15273",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 455,
+      "unit_id": "ragtruth:15273"
+    },
+    {
+      "answer_tokens": 82,
+      "online_role": "TRAIN100",
+      "order": 41,
+      "qid": "15466",
+      "response_id": "15274",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 345,
+      "unit_id": "ragtruth:15274"
+    },
+    {
+      "answer_tokens": 47,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13916",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 315,
+      "unit_id": "ragtruth:13916"
+    },
+    {
+      "answer_tokens": 124,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13917",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 392,
+      "unit_id": "ragtruth:13917"
+    },
+    {
+      "answer_tokens": 114,
+      "online_role": "TRAIN100",
+      "order": 42,
+      "qid": "15239",
+      "response_id": "13918",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 382,
+      "unit_id": "ragtruth:13918"
+    },
+    {
+      "answer_tokens": 176,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14324",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 566,
+      "unit_id": "ragtruth:14324"
+    },
+    {
+      "answer_tokens": 113,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14325",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 503,
+      "unit_id": "ragtruth:14325"
+    },
+    {
+      "answer_tokens": 284,
+      "online_role": "TRAIN100",
+      "order": 43,
+      "qid": "15308",
+      "response_id": "14326",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 674,
+      "unit_id": "ragtruth:14326"
+    },
+    {
+      "answer_tokens": 65,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14396",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 495,
+      "unit_id": "ragtruth:14396"
+    },
+    {
+      "answer_tokens": 116,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14397",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 546,
+      "unit_id": "ragtruth:14397"
+    },
+    {
+      "answer_tokens": 96,
+      "online_role": "TRAIN100",
+      "order": 44,
+      "qid": "15320",
+      "response_id": "14398",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 526,
+      "unit_id": "ragtruth:14398"
+    },
+    {
+      "answer_tokens": 123,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16148",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:16148"
+    },
+    {
+      "answer_tokens": 123,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16149",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:16149"
+    },
+    {
+      "answer_tokens": 124,
+      "online_role": "TRAIN100",
+      "order": 45,
+      "qid": "12182",
+      "response_id": "16150",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 406,
+      "unit_id": "ragtruth:16150"
+    },
+    {
+      "answer_tokens": 103,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13910",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 365,
+      "unit_id": "ragtruth:13910"
+    },
+    {
+      "answer_tokens": 213,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13911",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 475,
+      "unit_id": "ragtruth:13911"
+    },
+    {
+      "answer_tokens": 204,
+      "online_role": "TRAIN100",
+      "order": 46,
+      "qid": "15238",
+      "response_id": "13912",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 466,
+      "unit_id": "ragtruth:13912"
+    },
+    {
+      "answer_tokens": 69,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14714",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 405,
+      "unit_id": "ragtruth:14714"
+    },
+    {
+      "answer_tokens": 341,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14715",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 677,
+      "unit_id": "ragtruth:14715"
+    },
+    {
+      "answer_tokens": 165,
+      "online_role": "TRAIN100",
+      "order": 47,
+      "qid": "15373",
+      "response_id": "14716",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 501,
+      "unit_id": "ragtruth:14716"
+    },
+    {
+      "answer_tokens": 108,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12914",
+      "sibling": "mistral-7B-instruct",
+      "static_role": "TRAIN150",
+      "total_tokens": 437,
+      "unit_id": "ragtruth:12914"
+    },
+    {
+      "answer_tokens": 99,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12915",
+      "sibling": "llama-2-7b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 428,
+      "unit_id": "ragtruth:12915"
+    },
+    {
+      "answer_tokens": 41,
+      "online_role": "TRAIN100",
+      "order": 48,
+      "qid": "14470",
+      "response_id": "12916",
+      "sibling": "llama-2-13b-chat",
+      "static_role": "TRAIN150",
+      "total_tokens": 370,
+      "unit_id": "ragtruth:12916"
+    }
+  ],
+  "run_date": "20261203",
+  "shard_a_roster_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/shard_a.json",
+    "sha256": "sha256:aea6890f6f870c8a735a173ee1051a427e42b13de69281621b894ccce755785e"
+  },
+  "shard_b_roster_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/shard_b.json",
+    "sha256": "sha256:fb2989323b717f2e869a06272d8ee4b35b4e516d6a555f4ce3d19f9ee3606ff0"
+  },
+  "task_classification": "synthesis_only",
+  "task_id": "exp9738-ragtruth-cohort-authority",
+  "verdict_class": "null",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9738_v823_ragtruth_cohort_authority/work.json",
+    "sha256": "sha256:1a1e695cce71c5ef683630470cea9556cd627790d4a547d5510b708ab7180441"
+  }
+}
