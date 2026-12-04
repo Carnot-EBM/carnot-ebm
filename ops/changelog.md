@@ -1,5 +1,16 @@
 # Carnot — Changelog
 
+## 2026-12-04 UTC — Repair historical sources and child coverage
+
+- Bind Exp8406's historical source snapshots from its pinned producer instead
+  of comparing historical hashes to current checkout code.
+- Retain the original Exp8624 observer-test bytes from commit `14aced2813` and
+  resolve only their exact original path/SHA256 pair.
+- Isolate Exp8437 validation child coverage from inherited parent paths.
+- Preserve all original assertions, add snapshot and coverage isolation
+  controls, and include tests in the private V724 CLI fixture.
+- Verification is in progress; receipts: `/tmp/carnot-repair-current/`.
+
 ## 2026-12-04 UTC — V825 rollover and private capstone custody
 
 Continue the rollover repair for V825 after V826 planning advances the live

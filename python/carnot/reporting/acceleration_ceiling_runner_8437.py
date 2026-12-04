@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
+import os
 from pathlib import Path
 import shutil
 import signal
@@ -41,7 +42,12 @@ def run(root: Path, output: Path, private: Path, control: bool) -> int:
             full_repository_suite="not_run",
         ),
     )
-    receipts = execute(plan, raw / "validation")
+    with patch.dict(
+        os.environ,
+        COVERAGE_FILE=str(private / ".coverage"),
+        COVERAGE_RCFILE=str(private / "coverage.ini"),
+    ):
+        receipts = execute(plan, raw / "validation")
     if (private / "coverage.json").is_file():
         shards = raw / "coverage_shards"
         shards.mkdir()

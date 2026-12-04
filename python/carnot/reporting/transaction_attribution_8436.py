@@ -51,7 +51,12 @@ GUARDS = [
     "scripts/adversarial_verify.py",
     "scripts/verdict_row_consistency_lint.py",
 ]
-HISTORICAL_GUARDS = {
+HISTORICAL_GUARDS: dict[tuple[Path, str], Path] = {
+    (
+        ROOT / "tests/python/test_arc_observer_report_8624.py",
+        "sha256:5b7ad89305392ad1fd7aad1850a6959490a0845b8e9fbf4d4257555994de22e0",
+    ): ROOT
+    / "results/raw/experiment_8637_v741_arc_observer_transfer/baseline/test_arc_observer_report_8624.bin",
     (
         ROOT / "python/carnot/agentic/arc_competition_agent.py",
         "sha256:8b90bb770f971493ab081280abf6608541f6cab73db6cd525f21a4d295832d08",

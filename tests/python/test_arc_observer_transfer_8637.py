@@ -20,6 +20,32 @@ def test_registered_panel_and_original_authentication():
     assert all(u["max_actions"] == 512 and u["max_seconds"] == 120 for u in units)
 
 
+@pytest.mark.parametrize("mutation", ["none", "changed", "missing"])
+def test_retained_observer_test_source(tmp_path, monkeypatch, mutation):
+    """SCENARIO-REPORT-8637-HISTORICAL-SOURCE-CUSTODY: retain exact test bytes."""
+    from carnot.reporting import transaction_attribution_8436 as history
+    from carnot.reporting.current_work_receipt import sha256_file
+
+    original = e.ROOT / "tests/python/test_arc_observer_report_8624.py"
+    digest = "sha256:5b7ad89305392ad1fd7aad1850a6959490a0845b8e9fbf4d4257555994de22e0"
+    retained = history.historical_guard(dict(path=str(original), sha256=digest))
+    assert retained != original
+    assert sha256_file(retained) == digest
+    assert history.historical_guard(dict(path=str(original), sha256="unknown")) == original
+    private = tmp_path / "retained.py"
+    private.write_bytes(retained.read_bytes())
+    monkeypatch.setitem(history.HISTORICAL_GUARDS, (original, digest), private)
+    if mutation == "changed":
+        private.write_text("changed = True\n")
+    elif mutation == "missing":
+        private.unlink()
+    if mutation == "none":
+        assert e.authenticate(e.ROOT)["protocol"]
+    else:
+        with pytest.raises((ValueError, FileNotFoundError)):
+            e.authenticate(e.ROOT)
+
+
 def test_missing_and_rehashed_original_rejected(tmp_path):
     """SCENARIO-VERIFY-8637-REPLAY: envelope hashes do not replace original pins."""
     with pytest.raises(OSError):

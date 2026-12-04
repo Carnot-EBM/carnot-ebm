@@ -1,5 +1,18 @@
 # Carnot — Traceability Matrix
 
+## 2026-12-04 UTC — Historical source and coverage isolation repairs
+
+`SCENARIO-REPORT-8406-RETAINED-INPUTS` binds the pinned direct-state producer's
+retained source snapshots; the private V724 fixture includes tests for real CLI
+provenance. `SCENARIO-REPORT-8637-HISTORICAL-SOURCE-CUSTODY` resolves the original
+observer test source through an exact path/SHA256 baseline entry.
+`SCENARIO-REPORT-8437-CUSTODY` isolates validation child coverage from the parent's
+environment. Original assertions remain; new controls reject changed or missing
+snapshots and detect writes to the parent's coverage file.
+
+Validation receipts are in `/tmp/carnot-repair-current/`. Focused verification
+and statement coverage are in progress; whole-repository coverage is unverified.
+
 ## 2026-12-04 UTC — V825 rollover and private capstone custody
 
 Continue the rollover repair for V825 after V826 planning advances the live

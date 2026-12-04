@@ -99240,10 +99240,11 @@ pairs, missing baselines and changed baseline bytes SHALL fail closed.
 V724 regression tests SHALL use the original authenticated design and activation
 snapshots in a private root after the live queue advances. All original natural
 slot, head, gate, crash, replay and tamper assertions SHALL remain intact.
-The historical direct-state producer's template and receipt sources SHALL be
-resolved only for their exact original path/digest pairs to retained git bytes.
-Other references SHALL retain their existing authentication. Changed retained
-bytes SHALL fail closed, and the live roadmap SHALL remain unchanged.
+The historical direct-state producer's template and receipt sources SHALL use
+the retained source snapshots named by the pinned producer, with their original
+SHA256 digests. Later checkout edits SHALL NOT replace these historical operands.
+Other references SHALL retain their existing authentication. Missing or changed
+retained bytes SHALL fail closed, and the live roadmap SHALL remain unchanged.
 
 ## REQ-REPORT-8437: Source-bound acceleration feasibility report
 
@@ -99271,6 +99272,9 @@ does not authorize current model work or change the live queue.
 Private CLI and fresh bounded replay exercise valid operands, missing operands,
 deliberate errors and self-consistently rehashed tampering. Unchanged publication,
 adversarial and strict row consumers check exact terminal bytes atomically.
+Validation children SHALL use invocation-private coverage configuration and data
+paths even when their parent defines COVERAGE_FILE or COVERAGE_RCFILE. Restore
+the parent environment after validation and preserve its coverage bytes.
 Retain command, exit, duration and log hashes. Private E2E-018/E2E-021, Ruff,
 strict mypy, spec coverage and genuine child Coverage.py shards cover100 percent
 newly owned statements. The conductor owns ops/status/BMAD reconciliation.
@@ -102711,8 +102715,8 @@ inference separately. Preserve all sixteen episode slots and public observations
 ### SCENARIO-REPORT-8637-HISTORICAL-SOURCE-CUSTODY
 
 Authentication of the closed Exp8624 producer SHALL read its exact original
-agent source from a digest-bound retained baseline when that recorded path has
-changed in the live checkout. The original digest SHALL remain unchanged, and
+agent and observer-test sources from digest-bound retained baselines when their
+recorded paths have changed in the live checkout. Original digests SHALL remain unchanged, and
 unknown source-path/digest pairs or altered baseline bytes SHALL fail closed.
 
 ### SCENARIO-VERIFY-8624-RETAINED-AUTHORITY

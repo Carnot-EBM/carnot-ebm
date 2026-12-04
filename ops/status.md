@@ -1,5 +1,17 @@
 # Carnot — Operational Status
 
+## 2026-12-04 UTC — Historical source and coverage isolation repairs
+
+V724 direct learning now authenticates retained producer source snapshots.
+The ARC observer's original test source resolves under its unchanged SHA256 pin.
+Acceleration validation children use private coverage paths and restore the
+parent environment. No original assertions or conductor code were removed.
+
+The initial conductor selection passed 1,298 tests. The broader run recorded
+2,421 passes and three failures before interruption for these repairs. Focused
+verification and coverage are in progress; whole-repository coverage is
+unverified. Receipts: `/tmp/carnot-repair-current/`.
+
 ## 2026-12-04 UTC — V825 rollover and private capstone custody
 
 Continue the rollover repair for V825 after V826 planning advances the live

@@ -8,6 +8,7 @@ import sys
 
 import numpy as np
 import pytest
+from coverage import Coverage
 
 from carnot.reporting import acceleration_ceiling_8437 as r
 from carnot.reporting import acceleration_ceiling_runner_8437 as runner
@@ -99,6 +100,9 @@ def test_actual_reduction(actual_work, tmp_path):
 def test_real_private_cli(tmp_path):
     """SCENARIO-REPORT-8437-CUSTODY: real children test valid and missing dependencies."""
     argv = [sys.executable, "-u", str(r.ROOT / r.CLI)]
+    measured = Coverage.current()
+    if measured is not None:
+        argv[1:2] = ["-m", "coverage", "run", "--rcfile=" + str(measured.config.config_file)]
     for root, expected in [(r.ROOT, "disqualified"), (tmp_path / "missing", "blocked")]:
         output = tmp_path / expected / "results" / (r.NAME + ".json")
         child = subprocess.run(
@@ -225,6 +229,8 @@ def test_missing_and_substituted_primitive(actual_work, tmp_path):
 
 def test_manifest_and_actual_coverage_child(tmp_path, monkeypatch):
     """SCENARIO-REPORT-8437-CUSTODY: genuine child shards exercise the validation adapter."""
+    parent_coverage = tmp_path / "parent.coverage"
+    monkeypatch.setenv("COVERAGE_FILE", str(parent_coverage))
     private = tmp_path / "coverage"
     private.mkdir(mode=0o700)
     plan = runner.manifest(private)
@@ -260,6 +266,7 @@ def test_manifest_and_actual_coverage_child(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "manifest", lambda p: own)
     output = tmp_path / "results" / (r.NAME + ".json")
     assert runner.run(tmp_path / "missing", output, private, False) == 0
+    assert not parent_coverage.exists()
     value = json.loads(output.read_bytes())
     assert value["owned_coverage"]["covered_lines"] > 0
     assert any(Path(ref["path"]).name.startswith(".coverage") for ref in value["raw_shard_hashes"])

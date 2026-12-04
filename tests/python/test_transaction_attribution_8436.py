@@ -73,6 +73,17 @@ def test_complete_partition():
     ) == pytest.approx(out["complete_wall_s"])
 
 
+def test_changed_historical_authority_snapshot(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-8437-HISTORICAL-AUTHORITY: retained bytes stay pinned."""
+    primary = json.loads((r.ROOT / "results" / (r.NAME + ".json")).read_bytes())
+    work = r.read(primary["work_reference"])
+    source = Path(work["authority"]["authority_snapshots"]["design"]["snapshot_path"])
+    digest = r.sha256_file
+    monkeypatch.setattr(r, "sha256_file", lambda p: "changed" if p == source else digest(p))
+    with pytest.raises(ValueError, match="historical_authority_hash"):
+        r.historical_authority(r.ROOT, tmp_path)
+
+
 @pytest.mark.parametrize(
     "mutation", ["double", "tail", "identity", "negative", "transaction", "stage", "missing_stage"]
 )

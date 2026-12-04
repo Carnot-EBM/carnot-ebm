@@ -107,7 +107,7 @@ def authenticate(root: Path, raw: Path, work: Json) -> Json:
         bind(ref, raw, work, parse=False)
     for ref in direct["source_artifact_hashes"]:
         if str(ref.get("source_path", "")).endswith(".py"):
-            bind(dict(path=ref["source_path"], sha256=ref["sha256"]), raw, work, parse=False)
+            bind(ref, raw, work, parse=False)
     old = primaries[next(n for n in PINS if "8348_" in n)]
     measured = bind(old["measurement_reference"], raw, work)
     for ref in measured["refs"]:

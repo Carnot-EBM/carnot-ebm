@@ -1,5 +1,20 @@
 # Carnot — E2E Test Plan
 
+## Historical source and coverage isolation regressions
+
+For `SCENARIO-REPORT-8406-RETAINED-INPUTS`,
+`SCENARIO-REPORT-8637-HISTORICAL-SOURCE-CUSTODY` and
+`SCENARIO-REPORT-8437-CUSTODY`, run the complete direct-learning, observer-transfer,
+transaction-attribution and acceleration-ceiling test modules. Include
+`test_arc_supervisor_live_panel_8384.py::test_schedule` to load their shared runtime
+during collection, as the full suite does. Keep the existing RSS watchdog active.
+Require retained snapshot hash/tamper checks, real exit73/73/0 recovery, private
+publication and cold replay controls, and unchanged E2E-018/021 tests. Run with
+Coverage.py subprocess/_exit tracing, zero exclusions, and require 100% statements
+across the changed reporting modules. The acceleration child must leave an
+inherited parent coverage path untouched. Preserve every original assertion and
+`scripts/research_conductor.py` bytes.
+
 ## V815/V816 rollover regression qualification
 
 For `SCENARIO-REPORT-9633-ROLLOVER` and `SCENARIO-REPORT-9647-ROLLOVER`, run

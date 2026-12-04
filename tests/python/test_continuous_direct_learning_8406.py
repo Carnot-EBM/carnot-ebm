@@ -30,16 +30,21 @@ def original_v724_root(tmp_path_factory):
         ).read_bytes()
     )
     for ref in original["refs"]:
-        if ref["path"] in [str(production / e.authority.DESIGN), str(production / e.authority.ACTIVE)]:
+        if ref["path"] in [
+            str(production / e.authority.DESIGN),
+            str(production / e.authority.ACTIVE),
+        ]:
             target = root / Path(ref["path"]).relative_to(production)
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(e.authority.checked(Path(ref["snapshot_path"]), ref["sha256"]).read_bytes())
+            target.write_bytes(
+                e.authority.checked(Path(ref["snapshot_path"]), ref["sha256"]).read_bytes()
+            )
     proposals = root / "openspec/change-proposals"
     for source in (production / "openspec/change-proposals").iterdir():
         target = proposals / source.name
         if not target.exists():
             target.symlink_to(source, target_is_directory=source.is_dir())
-    for name in ("results", "scripts", "python", ".venv", "ops", "docs", "_bmad"):
+    for name in ("results", "scripts", "python", "tests", ".venv", "ops", "docs", "_bmad"):
         (root / name).symlink_to(production / name, target_is_directory=True)
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(e, "ROOT", root)
@@ -157,6 +162,31 @@ def test_authenticate_pinned_natural_inputs(tmp_path):
     assert sum(r["x"] is None for r in natural["slots"][:96]) == 22
     assert work["current_authority"]["activated"]
     assert natural["head"]["arm"] == "spline34"
+
+
+@pytest.mark.parametrize("mutation", ["none", "changed", "missing"])
+def test_retained_source_custody(tmp_path, mutation):
+    """SCENARIO-REPORT-8406-RETAINED-INPUTS: source snapshots stay hash-bound."""
+    live = tmp_path / "live.py"
+    live.write_text("current = True\n")
+    snapshot = tmp_path / "historical.bin"
+    snapshot.write_text("historical = True\n")
+    ref = dict(e.reference(snapshot), source_path=str(live))
+    work = dict(refs=[], gate_check_summary=[])
+    if mutation == "changed":
+        snapshot.write_text("altered = True\n")
+    elif mutation == "missing":
+        snapshot.unlink()
+    if mutation == "none":
+        retained = e.bind(ref, tmp_path / "raw", work, parse=False)
+        assert Path(retained["path"]).read_text() == "historical = True\n"
+        assert retained["sha256"] == ref["sha256"]
+        assert not work["gate_check_summary"]
+    else:
+        with pytest.raises((ValueError, FileNotFoundError)):
+            e.bind(ref, tmp_path / "raw", work, parse=False)
+        assert work["gate_check_summary"]
+    assert live.read_text() == "current = True\n"
 
 
 @pytest.fixture
