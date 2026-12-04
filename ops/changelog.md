@@ -1,5 +1,18 @@
 # Carnot — Changelog
 
+## 2026-12-04 UTC — Repair Exp9794 published tokenizer provenance
+
+- Add the missing `target_model` field to dialogue authority publications,
+  bound to `work.model_reference`, with the tokenizer-only role and explicit
+  false values for inference invocation and inference weight loading.
+- Preserve every existing test and the conductor; clarify
+  `REQ-REPORT-9794-GATES` and document its CLI checks in the E2E plan.
+- Pass all 13 owned tests, 403/403 statements with zero exclusions, scoped
+  Ruff/format, strict mypy, spec tracing and real CLI seal verification.
+  All 80 related regression/E2E/fix-erasure checks pass. Repository health
+  times out at 120 seconds after observing a failure; global spec/doc debt
+  remains. Verification receipts: `/tmp/carnot-9794-repair/`.
+
 ## 2026-12-04 UTC — Plan milestone 2026.12.827 (Exp9785–Exp9795)
 
 - Triggered by user instruction to plan the next research milestone after `2026.12.826` completed (`experiments_completed=7` in `results/operational_retro_2026_12_826.json`, `95.3 min`, zero adversarial warnings or criticals; `Exp9773` read-only contract, `Exp9774` `L_pad=512` `flash_attn=True` GPU1 runtime, `Exp9775` Victris `v27_exp9775`, `Exp9777` Shard B, `Exp9778` Shard C, and `Exp9784` capstone passed under `current_milestone_only_v1`).

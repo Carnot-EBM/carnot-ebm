@@ -386,6 +386,15 @@ Run the real V823 `qualify` gate with private scratch and require all seven
 checks, 100% owned statement coverage and zero exclusions. Spec refs:
 `REQ-REPORT-9738-GATES`, `SCENARIO-REPORT-9738-IMPORTERS`.
 
+For V827 HaluEval/dialogue publication changes, run
+`pytest -n0 -o addopts= --no-cov -q tests/python/test_halueval_dialogue_cohort_9794.py`.
+Require positive/null publication, health isolation, replay, subprocess safety
+and the real CLI entrypoint to pass. Published `target_model` provenance must
+identify the embedded tokenizer metadata source and explicitly record that
+inference was not invoked and inference weights were not loaded. Measure both
+owned production files with zero exclusions and 100% statement coverage.
+Spec refs: `REQ-REPORT-9794-GATES`, `SCENARIO-REPORT-9794-GATES`.
+
 ### E2E-022: Exp8213 scripted prospective request boundary (CPU)
 
 Spec refs: REQ-VERIFY-8213, REQ-REPORT-8213 and SCENARIO-REPORT-8213-CLI.

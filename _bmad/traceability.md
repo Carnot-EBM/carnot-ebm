@@ -1,5 +1,21 @@
 # Carnot — Traceability Matrix
 
+## 2026-12-04 UTC — Exp9794 tokenizer provenance repair
+
+`REQ-REPORT-9794-GATES` and `SCENARIO-REPORT-9794-GATES` require the dialogue
+runner's published `target_model` provenance to identify the authenticated
+tokenizer metadata reference and explicitly deny inference invocation and
+inference weight loading. The original `test_runner_main` verifies the role
+and both flags; all 13 owned tests pass with 403/403 production statements
+covered, zero exclusions. Scoped lint/format, strict mypy, spec tracing and
+real seal-verification CLI pass. `REQ-CONDUCTOR-FIXGATE-1` is preserved:
+the original test file and conductor retain their repair-start SHA256 hashes.
+All 80 related regression/E2E/fix-erasure checks pass. Whole-repository tests
+and coverage remain unverified: the 120-second health run times out after
+observing a failure. Global spec tracing retains 1,141 missing references;
+reconciliation reports a stale architecture date. Verification receipts:
+`/tmp/carnot-9794-repair/`.
+
 ## 2026-12-04 UTC — Historical source and coverage isolation repairs
 
 `SCENARIO-REPORT-8406-RETAINED-INPUTS` binds the pinned direct-state producer's

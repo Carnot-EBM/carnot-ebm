@@ -1,5 +1,24 @@
 # Carnot — Operational Status
 
+## 2026-12-04 UTC — Exp9794 tokenizer provenance repair
+
+The dialogue authority runner now publishes `target_model` bound to its
+authenticated model reference, explicitly identifying tokenizer metadata use,
+with inference invocation and inference weight loading both false. Positive
+and null publications retain this provenance. Existing tests and
+`scripts/research_conductor.py` are unchanged.
+
+All 13 owned tests pass with 403/403 statements covered across both production
+files, zero exclusions. All 80 related regression/E2E/fix-erasure checks,
+scoped Ruff/format, strict mypy, spec tracing and real seal-verification CLI
+pass. The repository health run timed out at 120 seconds after observing a
+failure; whole-repository tests and coverage remain unverified. Global checks
+retain 1,141 missing spec references and a stale architecture date. Receipts:
+`/tmp/carnot-9794-repair/`. The mutation guard's unattributed E2E-plan change
+was this repair's intended documentation edit during the regression run; its
+marker is preserved in the receipt directory and acknowledged without reverting
+the authored documentation.
+
 ## 2026-12-04 UTC — Historical source and coverage isolation repairs
 
 V724 direct learning now authenticates retained producer source snapshots.

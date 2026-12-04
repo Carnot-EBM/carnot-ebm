@@ -126602,3 +126602,86 @@ timeouts with affects_gate=false. Health and timing never change readiness.
 Fixtures exercise absent/failed checks, orchestration, replay and publication;
 readiness remains independent of health failures and elapsed time.
 
+
+
+## Exp9794 — V827 HaluEval/dialogue cohort authority
+
+### REQ-REPORT-9794-BLIND
+Authenticate the pinned dialogue parquet (dcade191fe15536a0e833d642f3566fe1352b0cf8df3b984d62ad5f312725ced).
+Assign one response per zero-based parquet row using SHA256(UTF8("9794:" + row_id)),
+low bit of the first digest byte. Candidate selection uses text, exact lengths,
+and fixed ID-derived strata only. Seal public roster, TRAIN450/CAL150/TEST300,
+three balanced shards, protocol and exposure inventory before deriving evaluator
+outcomes. Each role and shard balances the two preassigned strata. Persist
+outcomes only in evaluator_labels.json; never open that vault during authority
+verification. Blinding is procedural, not cryptographic: deterministic selection
+and the original labelled source allow an informed evaluator to reconstruct it.
+
+### REQ-REPORT-9794-EXPOSURE
+Audit all prior structured data files, canonical results corpus/manifest/cohort/
+authority files and raw exposure/roster/shard files, including Exp9763, RAGTruth
+and TruthfulQA. Authenticate every scanned file and recursive inventory reference;
+reject corpus-qualified dialogue IDs and any NFKC/casefold 12-word prose-body
+shingle shared with historical text. Exclude only the current experiment and
+preserved noncanonical snapshots. Exclude repeated dialogue queries and internal
+12-word prose overlap. Unrecorded access and pretraining remain unknown.
+
+### REQ-REPORT-9794-TOKENS
+Use only the pinned Qwen3.8-27B GGUF embedded vocabulary on CPU, with no inference
+weights, GPU allocation, forward passes or generation. Literal prompts are
+"Knowledge: {knowledge}\nDialogue:\n{dialogue_history}\nAssistant: {response}\n"
+and "Assistant: {response}\n". Require both full prompt lengths <=512, matching
+answer token sequences and >=4 response tokens excluding the terminal newline.
+Select exactly 900 independent rows with seed 9794; retain exact token arrays.
+
+### REQ-REPORT-9794-PROTOCOL
+Freeze localized_contrastive_energy (16) and probability_length_rich (14), exact
+formulas and TRAIN-only fitting/CAL-only calibration from Exp9763; paired
+10,000-draw bootstrap, seed 9794, tail .025. Preregister conditional versus
+response-only passes, frozen V827/general -> V828/dialogue transfer and
+2606.29054v2 feasibility/certification diagnostics under shift. No scientific
+efficacy or risk certificate is measured by this synthesis-only authority.
+
+### REQ-REPORT-9794-GATES
+Only current owned checks (including any pre-existing importers) affect readiness;
+missing checks fail. Require 100% statements with zero exclusions for both new
+production files, ruff/format, strict mypy, spec traceability, cold replay,
+adversarial max_severity=0 and strict verdict-row consistency. Run repository
+pytest once with a 120-second safety limit as non-gating health, retaining every
+observed failure/timeout. Publish atomic hash-bound primary with
+MODEL_SPECS=[], inference_substrate_class=no_model_load, generated_tokens=0,
+gate_policy=current_milestone_only_v1 and explicit receipts. Timing is descriptive.
+Include target_model provenance bound to the authenticated model_reference,
+with role="embedded tokenizer metadata source only", inference_invoked=false
+and inference_weights_loaded=false in both positive and null publications.
+
+### SCENARIO-REPORT-9794-BLIND
+Local parquet fixtures prove one response per row, exact role/shard strata,
+no public labels, seal-before-outcome derivation and unopened evaluator replay.
+
+### SCENARIO-REPORT-9794-EXPOSURE
+Fixtures cover prior general authority, raw shards, namespaced/local IDs,
+normalized body shingles, nested encoded inventories and changed-history rejection.
+
+### SCENARIO-REPORT-9794-TOKENS
+CPU fixture tokens verify literal prompts, newline exclusion, 512/513 boundaries,
+short answers, prefix merging and deterministic role reconstruction.
+
+### SCENARIO-REPORT-9794-PROTOCOL
+Assert exact inherited feature lists and bootstrap settings plus cross-dataset
+risk diagnostics and no claim of target-domain certification.
+
+### SCENARIO-REPORT-9794-GATES
+Exercise positive/failed checks, AST import discovery, coverage accounting,
+runner replay, bounded health reporting and tamper failures. Execute real CLI
+build and independent cold replay before publishing readiness.
+
+Implementation: `python/carnot/reporting/halueval_dialogue_cohort_9794.py` and
+`scripts/experiments/experiment_9794_v827_halueval_dialogue_cohort_authority.py`.
+Verification: `tests/python/test_halueval_dialogue_cohort_9794.py` (13 local
+fixture tests; 100% owned statements, zero exclusions), strict mypy, ruff and
+spec traceability. Real build/replay and terminal receipts are recorded in
+`results/experiment_9794_v827_halueval_dialogue_cohort_authority.json`.
+The 120-second repository health run is explicitly non-gating. The tokenizer
+provenance repair passes all 13 original tests with 403/403 statements and zero
+exclusions; ops and BMAD record its checks in `/tmp/carnot-9794-repair/`.
