@@ -518,7 +518,8 @@ def main(argv: list[str] | None = None) -> int:
             value = build(work, [], {}, {}, {}, time.monotonic() - started)
             atomic_json(args.output, value)
             return 0
-        raw = ROOT / "results/raw" / NAME / "invocations" / str(time.time_ns())
+        results = args.output.parent if args.output else ROOT / "results"
+        raw = results / "raw" / NAME / "invocations" / str(time.time_ns())
         work = ev.inspect(ROOT, raw)
         checks, coverage = qualify(raw)
         python = str(ROOT / ".venv/bin/python")

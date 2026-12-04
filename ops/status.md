@@ -1,5 +1,16 @@
 # Carnot — Operational Status
 
+## 2026-12-04 UTC — V825 rollover and private capstone custody
+
+Continue the rollover repair for V825 after V826 planning advances the live
+design. Preserve V825's 20261204 archives under unchanged pins and add an exact
+original-path fallback for capstone manifests with obsolete relocation names.
+V815/V816 private capstone outputs now keep invocation scratch beside the
+requested output, following REQ-REPORT-9734-PRIVATE-OUTPUT. The first broader
+sweep identified 46 V825 authority failures and two cross-device private-write
+failures; focused controls are being qualified before the next full sweep.
+No original assertions, pinned manifests or conductor code are changed.
+
 ## 2026-12-03 UTC — V815/V816 contract rollover repair
 
 V815/V816 now authenticate their preserved designs and queues under unchanged

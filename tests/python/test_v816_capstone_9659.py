@@ -330,3 +330,20 @@ def test_publication_gate_and_contract_drift(work, tmp_path):
     design = m.ev.e.authenticated(config["contracts"][m.ev.e.DESIGN]).read_text()
     checks = m.ev.e.authority(design, queue, m.ev.e.read(config["contract_config"]))
     assert not checks[0]["passed"]
+
+
+@pytest.mark.parametrize("private_output", [False, True])
+def test_invocation_scratch_follows_output(tmp_path, monkeypatch, private_output):
+    """REQ-REPORT-9734-PRIVATE-OUTPUT: private candidates stay beside their output."""
+    observed = []
+
+    def inspect(root, raw):
+        observed.append(raw)
+        raise ValueError("inspection_boundary")
+
+    monkeypatch.setattr(m.ev, "inspect", inspect)
+    output = tmp_path / "private" / (m.NAME + ".json")
+    assert m.main(["--output", str(output)] if private_output else []) == 1
+    results = output.parent if private_output else m.ROOT / "results"
+    assert len(observed) == 1
+    assert observed[0].parent == results / "raw" / m.NAME / "invocations"
