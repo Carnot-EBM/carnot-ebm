@@ -127172,3 +127172,37 @@ Exercise missing and failed gates, incomplete coverage, info-only verifier outpu
 health failure and timeout isolation, outside-checkout cold replay and rehashed
 scientific or evidence tamper rejection. Never emit a blocked verdict after live work.
 
+### REQ-REPORT-9803-PARITY: Portable zero-unsafe energy heads
+
+Evaluate the authenticated Exp9799 localized linear/Platt and cubic B-spline KAN
+heads against all 900 admitted Exp9797 feature rows using Python and a standalone
+Rust f64 binary with forbid(unsafe_code), without changing existing implementation
+files or Cargo dependencies. Preserve standardization, clipped Cox-de Boor basis,
+training/calibration temperatures, conformal intervals, probability cuts and empty
+answer abstention. Maximum probability differences for each arm and sealed TEST300
+must be at most 1e-12; all 1800 decisions must agree. Never read evaluator labels.
+
+### SCENARIO-REPORT-9803-PARITY
+
+Check spline endpoints, repeated knots, clipping, logistic tails, exact decision
+boundaries, empty answers, malformed inputs and all real rows against independently
+sealed Python predictions. A missing, reordered or altered prediction fails replay.
+
+### REQ-REPORT-9803-GATES: Current-code qualification and honest measurements
+
+Require owned tests, 100% owned statements with zero exclusions, AST importer
+inventory, Ruff, formatting, strict mypy, spec coverage, cold replay, Rust formatting,
+Clippy, unit tests and release build. Require verifier_check with max_severity zero
+and no warnings/criticals, and strict row consistency lint. Publish required no-model
+provenance, monotonic cumulative phase timings, runner identity, source/code receipts
+and checksum under current_milestone_only_v1. Python/Rust batch times and observed
+speedup are measurements only. Run the full historical Python suite once afterward
+with a 600-second cap and affects_gate=false; record failures/timeouts honestly.
+The conductor reconciles ops and traceability after this task exits.
+
+### SCENARIO-REPORT-9803-GATES
+
+Missing/failed current checks close readiness; health failures or timeouts never
+change readiness or verdict. Reject changed source bytes, incomplete population,
+nonfinite metrics, decision drift and artifact tampering during outside-checkout replay.
+
