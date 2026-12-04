@@ -97443,3 +97443,75 @@ milestones:
       exact V826 continuation boundaries'
     deliverable: results/experiment_9772_v825_capstone.json
     result: OK
+- id: 2026.12.826
+  title: Qwen3.8-27B L_pad=512 FP32/Default Flash-Attn Dual-Pass Qualification & Native Service Cost, Retained Unexposed HaluEval/general
+    Localized Context-Contrastive Energy Verification (TEST300), Cross-Domain Shifted Continuous Self-Learning, and Victris
+    v27 Adversarial-Abstention/Model-Shift/Stream-OCP Guard
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-04'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9773-contract
+    title: 'Exp9773: Qualify 12-task V826 contract with read-only historical_contract_inputs.py (V780-V825 data-driven isolation),
+      retain Exp9763 sealed HaluEval/general cohort and V825 receipts, and emit monotonic phase_timings_s under current_milestone_only_v1'
+    deliverable: results/experiment_9773_v826_contract.json
+    result: OK
+  - id: exp9774-pad512-runtime-determinism
+    title: 'Exp9774: Qualify GPU1 flash_attn=True L_pad=512 dual-pass Qwen3.8-27B runtime via FP32-vs-default ablation (0/200
+      canary, 0.0 3-process/dual-pass parity, scale-aware CPU alignment, and Exp9763 feature MAE bounds)'
+    deliverable: results/experiment_9774_v826_pad512_runtime_determinism.json
+    result: OK
+  - id: exp9775-victris-adversarial-shift-stream
+    title: 'Exp9775: Advance Victris FR-11 continuous self-learning to v27 with Adversarial-Injection Mistake-Abstention (2611.28579),
+      Inference-Time Model-Shift Conformal Audit (2610.28937), Streaming Residual-Quantile OCP (2610.27740), and 27-Gen Elo'
+    deliverable: results/experiment_9775_v826_victris_adversarial_shift_stream.json
+    result: OK
+  - id: exp9776-halueval-logits-a
+    title: 'Exp9776: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits for
+      retained Exp9763 HaluEval/general Shard A (items 0:300, 600 forwards) under Exp9774 verified runtime'
+    deliverable: results/experiment_9776_v826_halueval_logits_a.json
+    result: OK
+  - id: exp9777-halueval-logits-b
+    title: 'Exp9777: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits for
+      retained Exp9763 HaluEval/general Shard B (items 300:600, 600 forwards) under Exp9774 verified runtime'
+    deliverable: results/experiment_9777_v826_halueval_logits_b.json
+    result: OK
+  - id: exp9778-halueval-logits-c
+    title: 'Exp9778: Collect deterministic dual-pass (conditional + unconditional) L_pad=512 frozen Qwen3.8-27B logits for
+      retained Exp9763 HaluEval/general Shard C (items 600:900, 600 forwards) under Exp9774 verified runtime'
+    deliverable: results/experiment_9778_v826_halueval_logits_c.json
+    result: OK
+  - id: exp9779-halueval-admission
+    title: 'Exp9779: Admit all 900 unexposed HaluEval/general dual-pass items from Shards A/B/C, cold-recompute 90 archived
+      raw logit pairs (diff<=1e-12), and publish unified static and online views without opening labels'
+    deliverable: results/experiment_9779_v826_halueval_admission.json
+    result: GATE_BLOCKED
+  - id: exp9780-prospective-contrastive-energy
+    title: 'Exp9780: Fit and seal 8 prospective calibrated binary-energy arms on unexposed HaluEval/general TRAIN450/CAL150
+      (pre-registered localized_contrastive_energy vs fair probability_length_rich, controls, KAN-TSL 2503.01195, and SVGP-KAN
+      2512.05306)'
+    deliverable: results/experiment_9780_v826_prospective_contrastive_energy.json
+    result: GATE_BLOCKED
+  - id: exp9781-shifted-stream-self-learning
+    title: 'Exp9781: Advance FR-11 continuous self-learning under genuine cross-domain shift (V824 RAGTruth prior -> 15-block
+      length-shifted HaluEval/general STREAM450) with E2E-020 exit-73 recovery and V826/V825 conformal shadows'
+    deliverable: results/experiment_9781_v826_shifted_stream_self_learning.json
+    result: GATE_BLOCKED
+  - id: exp9782-prospective-decision-audit
+    title: 'Exp9782: One-shot sealed audit of prospective localized_contrastive_energy on unexposed HaluEval/general TEST300
+      (N=300, 10k bootstrap, seed=9763, GAP-ORACLE-DISTINCT), cross-domain shifted self-learning, length-tertile slices, and
+      V826 shadows'
+    deliverable: results/experiment_9782_v826_prospective_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9783-complete-cost
+    title: "Exp9783: Close complete-service cost cleanly on Exp9774 native flash_attn=True L_pad=512 runtime (3 fresh GPU1\
+      \ processes, 0.0 drift, 100% native head parity, zero SUBSTRATE_CLASS_MISMATCH) + V826 guard overhead & CPC/KANEL\xC9\
+      /Boltzmann-Attn/Burn-KAN HW map"
+    deliverable: results/experiment_9783_v826_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9784-capstone
+    title: 'Exp9784: Reconcile twelve V826 outcomes under current_milestone_only_v1, preserve V789-V825 lineage without modifying
+      historical_contract_inputs.py, emit monotonic phase_timings_s, enforce <10 MB sidecar compactness, and freeze exact
+      V827 continuation boundaries'
+    deliverable: results/experiment_9784_v826_capstone.json
+    result: OK
