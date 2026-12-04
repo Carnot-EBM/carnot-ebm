@@ -3,357 +3,540 @@
 
 # qa_layer_authenticity_audit_report — 2026-12-04
 
-Scanned 12 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
+Scanned 11 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
 
-**PARTIAL RUN** — wall-clock budget 1800s exhausted after 12 of 20 unit(s); rotation advances by 12 only (SCENARIO-CONDUCTOR-RECEIPT-3).
+**PARTIAL RUN** — wall-clock budget 1800s exhausted after 11 of 20 unit(s); rotation advances by 11 only (SCENARIO-CONDUCTOR-RECEIPT-3).
 
 ## Summary
 
 | Verdict | Count |
 |---|---|
-| `CLEAN` | 1 |
-| `MINOR_RISK` | 2 |
-| `REAL_BUG` | 2 |
-| `SILENT_NON_FIRING` | 6 |
+| `CLEAN` | 0 |
+| `MINOR_RISK` | 0 |
+| `REAL_BUG` | 0 |
+| `SILENT_NON_FIRING` | 10 |
 | `CANNOT_DETERMINE` | 1 |
 | `NEEDS_REDESIGN` | 0 |
 | `UNKNOWN` | 0 |
 
 ### MISSED INPUTS — a real input each guard does NOT catch
 The 2026-07-29 class. Each line names an input that falls inside the guard's own stated concept and gets through anyway. Treat each as a widening plus a regression test NAMED for the input — a widening without the named test is how the last one came back.
-- `adversarial_verify.py::_verify_artifact_impl` — A fabricated experiment artifact saved at `results/experiment_5412_retroactive_credit_assignment.json` (or any experiment artifact with `"title": "Non-retrospective online world model evaluation"` or `"schema": "blocked_design_ablation_v1"`) containing `"duration_s": 0.0001`, `"auroc": 1.0`, and `"honest_verdict": "PROVEN_BREAKTHROUGH"` — `_verify_artifact_impl` returns early via `is_retro` or `bl
-- `adversarial_verify.py::backfill_stamps` — 1. An unstamped fabricated artifact whose fields trigger a `TypeError`/`AttributeError` inside `verify_artifact(p)` (e.g., a principle-wrapped numeric field like `{"principle": "wall time", "value": 0.0001}` hitting an un-unwrapped check): `except Exception: continue` silently drops it, leaving it unstamped and absent from `out`. 2. Any unstamped fabricated artifact flagged by `verify_artifact(p)`
-- `adversarial_verify.py::main` — results/phase2/experiment_4001_ablation.json` (an unstamped critical artifact in a subdirectory of `results/`) or `results/benchmark_3950_eval.json` (an unstamped critical artifact in `results/` without the `experiment_` prefix), as well as a typo'd `--results-dir` path such as `results_staging/`: `args.results_dir.glob("experiment_*.json")` silently matches nothing for all three and `--backfill` 
-- `capstone_milestone_rot_lint.py` — 1. A capstone module that loads `research-roadmap.yaml` via a helper function `_load_live_roadmap()` (or imported `from carnot.roadmap import load_roadmap`) and validates `roadmap["milestone"] != MILESTONE` with `raise ValueError(...)` in `build_artifact()`. 2. A capstone using type annotations: `MILESTONE: Final[str] = "2026.08.580"` or `ROADMAP_RELATIVE_PATH: Path = REPO / "research-roadmap.yaml
-- `harness_integrity_lint.py` — - A 5-hour-old stale `.scope.json` containing `"unsealed": ["scripts/determination_preservation_lint.py"]` paired with an uncommitted working-tree edit to `scripts/determination_preservation_lint.py`. - An uncommitted working-tree edit weakening `tests/python/test_adversarial_verify.py` or `scripts/canonical_url_lint.py` (neither is in `SEALED_PATHS`). - A staged out-of-scope file `scripts/bar.py`
-- `eval_run_consumer_field_lint.py` — A consumer `scripts/refinement_ledger.py` declaring `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)` when `"trajectory_supervisor"` appears as a string literal on an unserialized runtime object in `python/carnot/agentic/` (so `scripts/arc_leaderboard_eval.py` never writes it to `results/arc_leaderboard_eval_runs/*.json`); also any consumer script reading eval-run JSON via `--runs-dir` or an imp
-- `substrate_alias_evidence_lint.py` — from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE` with `+ LOCAL_EVAL_SUBSTRATE,` added to `NO_LLM_SUBSTRATE_ALIASES` in `scripts/adversarial_verify.py` (or a local type-annotated constant `LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"` added to `NO_LLM_SUBSTRATE_ALIASES`).
-- `determination_preservation_lint.py` — - Provenance/flag value flips: `solve_provenance` (`"outer_loop_re"` -> `"live_agent_self_discovery"`), `corrigendum_pending` (`true` -> `false`), `verifier_is_oracle` (`true` -> `false`), `corrigendum_note` (`"TAUTOLOGY: ..."` -> `" "` or `"none"`). - Substrate declarations/downgrades: `inference_mode` `"rocm_training"` -> `"cpu_training"`, `"live_gpu"` -> `"cpu-only-fallback"`, `"live_gpu"` -> `
+- `test_suite_mutation_check.py` — Staged tracked file `results/experiment_3946_r11l_first_solve.json` overwritten in place during a test run (`M ` -> `MM` in `git status --porcelain -uno -z`); also lowercase `# mutated` / `# MUTATION` markers, `# MUTATED` in `.pre-commit-config.yaml`, and `pass # MUTATED M6` committed without an active `PROOF_LOCK`.
+- `operator_curated_docs_lint.py` — Staged paths on a `[conductor]` commit: `docs/arxiv-paper/references.bib` (or `docs/arxiv-paper/appendix.tex`), `docs/blog/2026-08-24-release.md` (or `docs/blog/feed.xml`, `docs/blog/style.css`), and `docs/blog/carnot—overview.html` (C-quoted by git). Commit subjects touching `README.md`: `[conductor:exp3166] update README`, `Revert "[conductor] ..."`, and unprefixed subagent commit `exp3166: upda
+- `operator_curated_doc_guard.py` — shutil.rmtree("docs/blog")` (as well as `os.rename("README.md", "README.md.bak")` and `Path("2026-08-24-release.html").write_text(...)` executed with CWD `docs/blog`)
+- `artifact_freshness_lint.py` — 1. An unacknowledged edit to `scripts/analyze_scored_path_lever_ab.py` (hash `bbbb...` -> `cccc...`) when `results/outer_loop_scored_path_lever_ab_llm_on_20260726.json` already contains a `freshness_acknowledgements` entry for `bbbb...` (original `sha256` `aaaa...`). 2. Any edit to `scripts/analyze_scored_path_lever_ab.py` committed from a git worktree (e.g. `/tmp/carnot-wt/scripts/analyze_scored_
+- `arc_artifact_lint.py` — - `results/experiment_4501_ls20_score.json` with payload `{"experiment_name": "ls20_score_eval", "target_game": "ls20", "inference_substrate": "live_llm_inference", "honest_verdict": "partial: 2/5 levels", "score": 0.4}` (skipped by both `discover_candidate_artifacts` and `lint_paths`). - `results/arc_solve_ls20.json` (skipped by `discover_candidate_artifacts` because it lacks the `experiment_` pr
+- `arc_count_integrity_lint.py` — - File path `results/experiment_4461_submission_package_prep.json` (any submission-package artifact not named `experiment_4460_submission_package_prep.json`) - Syntactically invalid or deleted `ops/arc_solve_registry.yaml` (e.g., containing `<<<<<<< HEAD`) - A 4th+ game row in `ops/arc_solve_registry.yaml` with inflated `levels_reproduced` (e.g., `levels_reproduced: 2` when replay reaches `0`) and
+- `arc_llm_on_liveness_lint.py` — 1. An LLM-on row using `llm_tier_operational: true` (without `llm_enabled`) alongside `generator_healthy_after: false` and `llm.responses: 0` (skipped by `_is_row`). 2. An LLM-on row with `llm_enabled: true`, `llm: {"calls": 20, "responses": 0, "errors": 20}`, and `server_storm_suspected: true`, omitting `generator_healthy_after` and `llm_on_row_valid` (short-circuited to WARN by `WITNESS_MISSING`
+- `verifier_authenticity_lint.py` — - `features = np.random.randn(200, 32)` (no `mock_`/`fake_`/`simulated_`/`synthetic_` prefix) - `time.sleep(65.0)` followed by a blank line and `duration_s = time.time() - t0` (violates docstring's 5-line window because regex allows only 1 newline) - `min(0.99, tpr)` / `min(tpr, 0.98)` / `np.clip(tpr, 0.01, 0.99)` - `{"duration_s": 65.0}` (dict literal) or `duration_s = 5.0` (1-digit constant) - `
+- `arc_orphan_solver_lint.py` — python/carnot/agentic/arc_beam_solver.py` (defining `class BeamSearchSolver` with `def solve` and `def beam_search`, imported only from `scripts/experiments/exp4120_beam_solver.py`); also `python/carnot/agentic/tile_world_model.py` (defining `def escalating_deepen`, missed because it lacks the `arc_` prefix).
+- `tracked_results_guard.py` — "./results/exp01/summary.json"` passed to `open(..., "w")` (and equivalently `"../results/exp01/summary.json"` from a subdirectory, `os.rename("results/exp01/summary.json", "/tmp/summary.json")`, and `shutil.rmtree("results/exp01")`)
 
 ### FLAGGED — operator action recommended
-- `adversarial_verify.py::_verify_artifact_impl` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::backfill_stamps` — **REAL_BUG**
-- `adversarial_verify.py::main` — **REAL_BUG**
-- `capstone_milestone_rot_lint.py` — **SILENT_NON_FIRING**
-- `harness_integrity_lint.py` — **SILENT_NON_FIRING**
-- `eval_run_consumer_field_lint.py` — **SILENT_NON_FIRING**
-- `substrate_alias_evidence_lint.py` — **SILENT_NON_FIRING**
-- `determination_preservation_lint.py` — **SILENT_NON_FIRING**
+- `test_suite_mutation_check.py` — **SILENT_NON_FIRING**
+- `operator_curated_docs_lint.py` — **SILENT_NON_FIRING**
+- `operator_curated_doc_guard.py` — **SILENT_NON_FIRING**
+- `artifact_freshness_lint.py` — **SILENT_NON_FIRING**
+- `arc_artifact_lint.py` — **SILENT_NON_FIRING**
+- `arc_count_integrity_lint.py` — **SILENT_NON_FIRING**
+- `arc_llm_on_liveness_lint.py` — **SILENT_NON_FIRING**
+- `verifier_authenticity_lint.py` — **SILENT_NON_FIRING**
+- `arc_orphan_solver_lint.py` — **SILENT_NON_FIRING**
+- `tracked_results_guard.py` — **SILENT_NON_FIRING**
+
+### AUDIT-INTEGRITY GUARD — flags voided (auditor hallucinated its evidence)
+These verdicts were FLAGGED by the LLM reviewer but cited concrete code/path strings that do NOT exist in the source chunk. Auto-downgraded to `CANNOT_DETERMINE`; **do NOT act on them.** They indicate the audit RUN was partly unreliable, not that the code is buggy.
+- `child_results_guard.py` — was **SILENT_NON_FIRING**; absent evidence: `/home/...`
 
 ---
 
-## adversarial_verify.py::_verify_artifact_impl
+## test_suite_mutation_check.py
 
 **Verdict:** `SILENT_NON_FIRING`
 
 ## VERDICT
 SILENT_NON_FIRING
 
-## CLAIM
-`_verify_artifact_impl` claims (`"""Run all checks on a single artifact. Return a report dict."""`) to run the full suite of adversarial verification checks on a single artifact and return a summary report dict.
+## CONCEPT
+Prevent test runs from silently overwriting tracked repository files and prevent live or leftover mutation-proof edits from contaminating test readings or being committed.
 
 ## FINDINGS
-1. **Silent non-firing via unbounded substring and prefix skip gates (Class A, Question 2, Class F):** `is_retro` tests `"retro" in path.name.lower()` and `"retro" in schema.lower()` without word boundaries, and `if schema.startswith("blocked"):` tests a bare, case-sensitive prefix without a delimiter. Any real or fabricated experiment whose filename or schema contains the substring retro inside an unrelated word (such as retroactive, retrofit, retrograde, or retrosynthesis) or whose schema starts with blocked in a statistical sense (such as blocked cross-validation or blocked experimental design) hits an early return before any of the 35 checks from `check_tautology(d, flags)` through `check_arc_outer_loop_solve(d, flags)` execute, returning `**_flag_summary(flags)` with zero fabrication flags.
-2. **Negation and context blindness on free-text title skip gate (Questions 3 and 2, Class A):** `"retrospective" in title.lower()` scans free text without distinguishing an actual retrospective summary artifact from an active experiment that studies retrospective mechanisms or explicitly contrasts non-retrospective methods. Any such experiment matches `if is_retro:` and silently skips all 35 verification checks.
-3. **Principle-wrapped field extraction bugs before normalization and in report assembly (Question 1):** Several field reads assume bare types on raw `d_raw` rather than unwrapping `{"value": ..., "principle": "..."}` via `_normalize_principle_wrapped_fields(d)`:
-   - `schema_raw = d_raw.get("schema", "") or ""` followed by `schema = schema_raw if isinstance(schema_raw, str) else ""` silently collapses a principle-wrapped `"schema"` dict to `""`, defeating `if schema.startswith("blocked"):` and `"retro" in schema.lower()` and running experimental checks against blocked or retrospective artifacts.
-   - `title_raw = d_raw.get("title") or d_raw.get("name") or ""` followed by `title = title_raw if isinstance(title_raw, str) else ""` silently collapses a principle-wrapped `"title"` dict to `""` (and short-circuits before `"name"`), breaking `"retrospective" in title.lower()` and emitting an empty `"title": title[:80]` even in the final return after `d` is normalized.
-   - `"exp_id": d_raw.get("experiment") or d_raw.get("experiment_id"),` in both the `if is_retro:` return and the final return reads raw `d_raw` instead of normalized `d` (despite `_verdict_text(d)` right above it being fixed for this exact bug), leaking the raw wrapper dict into `"exp_id"` and skipping a falsy numeric zero if `"experiment"` is zero.
-   - `_should_check_terminal_artifact_readiness(path, d_raw, declared=declared)` and `classify_artifact_payload` also run on un-flattened, un-normalized `d_raw` before `_flatten_metrics(d_raw)` and `_normalize_principle_wrapped_fields(d)`.
-4. **Implementation narrower than its docstring claim with unverified skip exits (Question 5, Class F):** Despite `"""Run all checks on a single artifact. Return a report dict."""`, three early returns (`if not isinstance(d_raw, dict):`, `if schema.startswith("blocked"):`, and `if is_retro:`) disable all 35 fabrication checks and emit the same `**_flag_summary(flags)` shape as a genuine pass; callers inspecting only flag summaries cannot distinguish a skipped artifact from a verified one unless they explicitly check `"non_dict_top_level": True`, `"blocked_gate_artifact": True`, or `"is_retro": True`. For `if is_retro:`, the comment notes retrospective artifacts require a different rigor check, yet none is called.
-5. **Pattern lists narrower than their concepts (Class B):**
-   - `schema.startswith("blocked")` stands in for "conductor blocked-gate diagnostic artifact", but omits case variants (unlike `schema.lower()` below it), principle-wrapped schemas, schemas where blocked is not the leading token, and non-schema gate-status fields, while over-matching statistical blocked-design schemas.
-   - The `is_retro` disjunction (`"retro" in path.name.lower()`, `"retro" in schema.lower()`, `"retrospective" in title.lower()`) stands in for "summary artifact that synthesizes prior experiments without running new compute", but omits sibling summary categories such as postmortem, synthesis, audit, digest, or meta-analysis while over-matching unrelated words containing retro.
-   - `d_raw.get("experiment") or d_raw.get("experiment_id")` stands in for "experiment identifier", but omits the `"exp_id"` key name that this function itself emits.
-6. **Redundant and potentially double-covered clauses (Class C):**
-   - In `schema_raw = d_raw.get("schema", "") or ""` followed by `schema = schema_raw if isinstance(schema_raw, str) else ""`, both the `""` default and `or ""` are dead code already covered by `isinstance(schema_raw, str)`; the trailing `or ""` in `title_raw = d_raw.get("title") or d_raw.get("name") or ""` is likewise redundant with `isinstance(title_raw, str)`.
-   - In `is_retro`, any test fixture using a retrospective filename already satisfies `"retro" in path.name.lower()`, making `"retro" in schema.lower()` and `"retrospective" in title.lower()` deletable with tests still green unless isolated fixtures test each clause without the others.
-7. **Other audited classes (Question 4, Classes D, E, G):** No numeric threshold/off-by-one bugs inside `_verify_artifact_impl` itself, no hardcoded absolute write targets (Class D), no file writes or tracked-state mutations (Class E), and no pre-work metric computations (Class G).
+1. **Silent non-firing (Q2):**
+   - `mutations` only checks key membership (`return sorted(p for p in now if p not in baseline)`), discarding the status codes collected by `dirty_tracked`. If a tracked file is already staged before a test run and the test overwrites it on disk, its working-tree status changes from clean to modified while its path remains in `baseline`, so `mutations` returns empty, prints OK, and arms no marker.
+   - `_stash_hidden_paths` inspects only `newest = patches[-1]` in the shared `PRE_COMMIT_HOME` / `XDG_CACHE_HOME` cache. Across concurrent worktrees, another worktree's newer patch hides this worktree's stashed rewrite from `hidden`; because pre-commit also hid it from `dirty_tracked`, `prune_stale_markers` executes `p.unlink(missing_ok=True)` and `--gate` exits 0.
+   - `cmd_gate` checks only `if PROOF_LOCK.exists():` and never scans staged files for `MUTATION_MARKER`, so a mutation created without `--mutation-begin` or left behind after `--mutation-force-unlock` passes `--gate` with exit 0.
+   - `install_write_observer` filters with `if isinstance(path, str) and mode and any(c in mode for c in "wxa+"):` and `if isinstance(dest, (str, bytes)):`, missing Python PathLike writes (such as Path.write_text, Path.write_bytes, and Path.replace) and os.open writes where `mode` is None. Those test writes degrade to unattributed so `--restore` refuses to revert them. Additionally, `cmd_check` calls `observed = read_observed(read_run_id(run_id) or "")`, missing the write log whenever a snapshot was auto-matched without an explicit run id.
+2. **Pattern lists narrower than their concept (Q3):**
+   - `MUTATION_MARKER = "MUTATED"` matched via `if MUTATION_MARKER in line:` is a single case-sensitive token sample; it misses lowercase or variant markers (e.g., mutated, MUTATION, TEMP_MUTATION) and unmarked edits in any file other than the single declared target.
+   - `_MARKER_SCAN_SUFFIXES = frozenset({".py", ".pyi", ".rs", ".sh", ".bash", ".js", ".ts"})` contradicts the comment on `_MARKER_SCAN_EXEMPT` claiming an allow-list rather than an extension filter. It silently omits YAML/TOML/JSON hook and build configs (such as pre-commit and CI configs), extensionless executable scripts, C/CUDA/HDL/TCL files, JSX/TSX/MJS/CJS, and uppercase extensions.
+   - `if line.startswith("diff --git a/"):` and `b_side = line.split(" b/", 1)` in `_stash_hidden_paths` assume unquoted default prefixes and miss git C-quoted paths (spaces or non-ASCII characters) and repos configured with mnemonic or stripped diff prefixes.
+3. **Scope holes (Q4):**
+   - `cmd_gate` performs no marker scan on staged files unless `PROOF_LOCK` exists, leaving unbracketed or force-unlocked mutations unguarded.
+   - `dirty_tracked` consumes and discards the source path on renames/copies (`if code[0] in ("R", "C") or code[1] in ("R", "C"):`), so renaming a file named in a pending marker lets `prune_stale_markers` retire the marker as clean. `_status_paths` omits this paired-record handling entirely, slicing three characters off the rename source path.
+   - A bare test run killed by signal/timeout never invokes `arm_from_pytest` (documented), and no sibling guard visible in this file covers non-`results/*.json` rewrites or mutation markers.
+4. **Unintentional bypasses (Q5):**
+   - Routine developer flow: edit and stage a tracked artifact (e.g. a hand-written corrigendum), run pytest before committing (test overwrites the file on disk), then run `git add -A` and commit. `mutations` misses the rewrite and `--gate` passes.
+   - Concurrent worktree commits sharing one pre-commit cache displace `newest = patches[-1]`, causing `prune_stale_markers` to delete an active marker.
+   - Running a manual git stash before committing an unrelated change hides the rewrite from `dirty_tracked` without creating a pre-commit patch file, retiring the marker.
+   - `--no-verify` bypasses `--gate` completely, and `--mutation-force-unlock` deletes `PROOF_LOCK` while leaving mutated lines on disk where `--gate` will subsequently pass.
+5. **Untested / dead patterns (Q6):**
+   - `PATH_LOADED_ACK_ENV = "CARNOT_MUTATION_PATH_LOADED_VERIFIED"` is never read anywhere in the file; deleting it leaves all behavior unchanged.
+   - The `if not _is_under(target, root.parent):` branch in `check_target_is_live` returns `True` just like the fallthrough branch; deleting it changes only the printed message, never the pass/fail decision.
+6. **Hardcoded absolute write targets (Q7):**
+   - None found; paths derive from `REPO = Path(__file__).resolve().parents[1]`. (See item 10 regarding import-time evaluation of `PROOF_LOCK`.)
+7. **Failure modes on error (Q8):**
+   - `_stash_hidden_paths` fails OPEN in three places: both `except OSError:` handlers and `if time.time() - newest.stat().st_mtime > max_age_s:` return `set()`. Because `prune_stale_markers` treats any path absent from `still_dirty` and `hidden` as resolved, any cache read error or slow prior hook causes `p.unlink(missing_ok=True)` and lets `--gate` pass, contradicting its documented fail-closed direction.
+   - `cmd_mutation_begin` fails OPEN on `GitError`: `head = ""  # reported at close; see _paths_changed_since` is never reported at close and disables commit-history scanning in `cmd_mutation_end`.
+   - `cmd_mutation_end` fails OPEN when `_sha256` returned None at session start: `if target is not None and held.get("target_sha"):` skips the byte-identity check entirely.
+8. **Default branches that disable checks (Q8b):**
+   - `_paths_changed_since`: `if not commit:` returns `[]`, silently skipping all mid-session commits when `held.get("head_at_begin")` is empty or absent.
+   - `check_target_is_live`: for any target outside `python/`, `_module_dotted_name` returns None and the default branch returns `True` unconditionally — even when `not _is_under(target, root.parent)` — silently exempting all path-loaded scripts and guards in worktrees from inert-run refusal despite `PATH_LOADED_ACK_ENV`.
+   - `_scan_paths_for_markers`: `if path.suffix not in _MARKER_SCAN_SUFFIXES:` hits `continue` instead of recording the file in `unscanned`, silently exempting all non-listed file extensions.
+9. **Metric computed before the work it measures (Q8c):**
+   - None found; timestamps, ages, and file sizes are evaluated when checked rather than precomputed before the measured operation.
+10. **Test/side-effect mutation of tracked state (Q9):**
+    - Normal state writes target gitignored paths under `ops/.test_suite_mutation_runs/`, `ops/.test_suite_mutation_backup/`, and the git common dir rather than tracked research artifacts. However, `PROOF_LOCK = _proof_lock_path()` is evaluated at module import time; any test that monkeypatches `REPO` without also monkeypatching `PROOF_LOCK` will create or delete the real repository's live proof lock as a side effect.
 
 ## COUNTEREXAMPLE
-Path: `results/experiment_5412_retroactive_relabeling_arc.json`
-```json
-{
-  "experiment": {"principle": "unique run identifier", "value": "exp5412"},
-  "title": "Non-retrospective vs retroactive credit assignment on ARC",
-  "schema": "experiment_result_v1",
-  "duration_s": 0.0001,
-  "auroc": 1.0,
-  "n": 1,
-  "honest_verdict": "PROVEN_BREAKTHROUGH"
-}
-```
-This fabricated experimental artifact triggers `is_retro` via both `"retro" in path.name.lower()` (matching `retroactive`) and `"retrospective" in title.lower()` (matching `Non-retrospective`), returning early with `is_retro: True`, zero fabrication flags (none of the 35 `check_*` functions run), and the raw principle-wrapper dict leaked in `exp_id`.
+1. An agent edits `results/experiment_3946_r11l_first_solve.json` to add a corrigendum and stages it (`git add`). `dirty_tracked()` records `{"results/experiment_3946_r11l_first_solve.json": "M "}` in the baseline. The agent runs `pytest`, and a test overwrites the file on disk (git status becomes `MM results/experiment_3946_r11l_first_solve.json`). `mutations(baseline)` checks `p not in baseline`, returns `[]`, prints OK, and arms no marker; a subsequent `git add -A && git commit` succeeds with `--gate` printing OK.
+2. Separately, in a mutation-proof session or unbracketed edit, placing `pass  # mutated` in `python/carnot/agentic/arc_executable_world_model.py` (or `# MUTATED` in `.pre-commit-config.yaml`, or `pass  # MUTATED M6` after `--mutation-force-unlock`) bypasses `_scan_paths_for_markers` / `cmd_gate`, which exits 0 with `test-suite-mutation-check: OK`.
 
 ## MISSED INPUT
-A fabricated experiment artifact saved at `results/experiment_5412_retroactive_credit_assignment.json` (or any experiment artifact with `"title": "Non-retrospective online world model evaluation"` or `"schema": "blocked_design_ablation_v1"`) containing `"duration_s": 0.0001`, `"auroc": 1.0`, and `"honest_verdict": "PROVEN_BREAKTHROUGH"` — `_verify_artifact_impl` returns early via `is_retro` or `blocked_gate_artifact` and never fires any of the 35 adversarial checks.
+Staged tracked file `results/experiment_3946_r11l_first_solve.json` overwritten in place during a test run (`M ` -> `MM` in `git status --porcelain -uno -z`); also lowercase `# mutated` / `# MUTATION` markers, `# MUTATED` in `.pre-commit-config.yaml`, and `pass  # MUTATED M6` committed without an active `PROOF_LOCK`.
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-`_verify_artifact_impl` is the top-level gatekeeper for all 35 adversarial checks, yet its early-return skip gates (`if schema.startswith("blocked"):` and `if is_retro:`) rely on unbounded substring/prefix matching (`"retro" in path.name.lower()`, `"retro" in schema.lower()`, `"retrospective" in title.lower()`) that silently disables the entire verification suite on normal or fabricated experiments whose filenames, schemas, or titles happen to contain those substrings. Simultaneously, it still extracts `"schema"`, `"title"`, `"name"`, `"experiment"`, and `"experiment_id"` from raw `d_raw` instead of normalized `d`, repeating the exact unwrapping bug that broke `honest_verdict` prior to `_normalize_principle_wrapped_fields(d)`. Fixing both requires normalizing `d` before metadata dispatch and replacing free-text skip heuristics with explicit, bounded artifact-type classification that cannot silently suppress verification.
+The guard fails silently on multiple routine paths inside its core concept: `mutations` ignores status transitions and content changes on already-staged files, `_stash_hidden_paths` reads only `newest = patches[-1]` from a shared cache and fails open to `set()` so `prune_stale_markers` actively deletes live markers, and `cmd_gate` skips marker scanning whenever `PROOF_LOCK` is absent. In the mutation-proof layer, `cmd_mutation_begin` and `_paths_changed_since` silently disable mid-session commit scanning on `GitError`, `check_target_is_live` leaves `PATH_LOADED_ACK_ENV` unwired while returning `True` for out-of-checkout targets, and `MUTATION_MARKER` and `_MARKER_SCAN_SUFFIXES` are narrower than the concept they enforce. Closing these requires redesigning baseline comparison (content-hashed or status-aware), marker retirement (fail-closed across worktrees), and staged-file marker enforcement rather than patching a single token.
 
 
-## adversarial_verify.py::verify_artifact
+## operator_curated_docs_lint.py
 
-**Verdict:** `CLEAN`
-
-## VERDICT
-CLEAN
-
-## CLAIM
-`verify_artifact` runs the current on-disk verifier via `_module_with_current_source()` and `module._verify_artifact_impl(path, declared=declared)`, including when invoked through a cached caller alias, and attaches `module.LOADED_GATE_VERSION` as `"gate_version"` on dict reports.
-
-## FINDINGS
-none found
-
-## COUNTEREXAMPLE
-none constructed
-
-## MISSED INPUT
-none found
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-This function is a thin delegation wrapper that performs no artifact field extraction, substring matching, threshold checks, pattern matching, path construction, file writes, or metric computation of its own. It resolves both `module._verify_artifact_impl(path, declared=declared)` and `module.LOADED_GATE_VERSION` from the same `module` returned by `_module_with_current_source()`, preventing a cached caller alias from pairing a reloaded verifier's report with a stale version constant. All substantive verification logic resides in the delegated helpers outside this snippet, so no defect exists in `verify_artifact` itself.
-
-
-## adversarial_verify.py::sweep_milestone_range
-
-**Verdict:** `MINOR_RISK`
+**Verdict:** `SILENT_NON_FIRING`
 
 ## VERDICT
-MINOR_RISK
+SILENT_NON_FIRING
 
-## CLAIM
-`sweep_milestone_range` verifies every `experiment_NNNN_*.json` file in `results_dir` whose numeric experiment ID satisfies `low <= NNNN <= high` by calling `verify_artifact(path)` and returning the collected reports.
+## CONCEPT
+Prevent the autonomous research loop from committing edits, deletions, additions, or renames to operator-curated public documentation files.
 
 ## FINDINGS
-1. Narrow filename regex with silent skipping (Classes A, B, F): `pattern = re.compile(r"experiment_(\d+)_.*\.json$")` stands in for the concept of all numbered experiment artifacts in the milestone range, but it requires a literal underscore immediately after the digits. Any file matched by `results_dir.glob("experiment_*.json")` that omits the trailing slug, attaches a sub-experiment letter suffix directly to the number, or uses a hyphen after the number fails `m = pattern.match(path.name)` and hits `if not m:` / `continue` silently, emitting no warning or skipped-file record so a caller cannot tell a full sweep apart from one that skipped artifacts.
-2. Non-recursive scan and silent empty-list return on invalid inputs (Classes A, F): `results_dir.glob("experiment_*.json")` inspects only direct children of `results_dir`, silently ignoring matching artifacts placed in subdirectories. It also raises no error when `results_dir` does not exist or when `low` is greater than `high`; in both cases `sweep_milestone_range` silently returns an empty `reports` list, indistinguishable from a legitimate sweep of an empty range.
-3. No defects found in the remaining audit classes: there are no dict-field extractions, `low <= exp <= high` matches `low <= NNNN <= high` inclusively without off-by-one error, `pattern.match(path.name)` and `r"experiment_(\d+)_.*\.json$"` anchor both ends of the filename, no absolute paths are hardcoded, no tracked state is written, and no metrics are computed before work runs.
+1. **Silent non-firing (Q2) & pattern list narrower than concept (Q3) — `OPERATOR_CURATED_PATHS`**: `OPERATOR_CURATED_PATHS` only names `"docs/arxiv-paper/main.tex"` (leaving sibling TeX sections, bibliography files, and figures in the arXiv paper directory unprotected) and only `"docs/blog/*.html"` / `"docs/blog/**/*.html"` (leaving non-HTML blog assets such as Markdown posts, stylesheets, RSS/Atom feeds, and images unprotected). It is also a manually synced snapshot of `CLAUDE.md`, so any newly added operator-curated doc silently escapes `_matches_operator_curated` and exits via `if not violations:` -> `return 0`.
+2. **Silent non-firing (Q2), pattern list narrower than concept (Q3), & default branch disables the check (Q8b) — `CONDUCTOR_SUBJECT_PREFIXES` / `_is_conductor_commit`**: `CONDUCTOR_SUBJECT_PREFIXES` is only `("[conductor]",)` checked via `any(s.startswith(p) for p in CONDUCTOR_SUBJECT_PREFIXES)`. Any commit whose subject does not start verbatim with `[conductor]` hits `if not _is_conductor_commit(subject):` and takes the default `return 0`, skipping `_staged_files` and `_matches_operator_curated` entirely. This silently exempts scoped conductor prefixes (e.g., carrying an experiment or agent tag inside the brackets), git-generated wrapper prefixes (revert, fixup, squash), and any autonomous subagent (like the codex agent in `exp3166`) that runs git commit directly without the `[conductor]` prefix.
+3. **Silent non-firing (Q2) — unquoted git output in `_staged_files` / `_paths_from_name_status`**: `_staged_files` calls `["git", "diff", "--cached", "--name-status"]` without NUL-delimited output or disabling git's default path quoting. Any staged path containing non-ASCII bytes (such as an em-dash or accented character in a blog HTML filename) is emitted wrapped in double quotes with octal escapes; `_paths_from_name_status` keeps the surrounding quotes via `c.strip()`, so `fnmatch.fnmatchcase(path, pat)` fails even against `"docs/blog/*.html"`. Similarly, if relative diffs are enabled in git config and a commit runs from a subdirectory, paths are emitted relative to that subdirectory and miss `OPERATOR_CURATED_PATHS`.
+4. **Scope holes (Q4)**: As a `commit-msg` hook inspecting only the staged diff, it does not detect uncommitted working-tree overwrites to `README.md` or other docs, nor git paths that do not invoke `commit-msg` (fast-forward merges, non-interactive automatic merges, and replayed commits during git rebase). Nothing in this file covers those paths.
+5. **Accidental bypass (Q5)**: An autonomous subagent committing directly without `[conductor]`, a rebase or fast-forward merge, `--no-verify`, or miswiring this script into a pre-commit hook stage (either with no arguments, hitting `if len(sys.argv) < 2:` -> `return 0`, or with a staged filename as `Path(sys.argv[1])`, whose first non-comment line does not start with `[conductor]` -> `return 0`) all bypass the guard unintentionally.
+6. **Untested / decorative pattern (Q6)**: `"docs/blog/**/*.html"` in `OPERATOR_CURATED_PATHS` is completely double-covered by `"docs/blog/*.html"`. In Python, `fnmatch.fnmatchcase(path, pat)` allows the wildcard to match slashes as well, so `"docs/blog/*.html"` already matches arbitrarily nested HTML files under the blog directory; deleting `"docs/blog/**/*.html"` changes the result on zero inputs and leaves any test suite green.
+7. **Hardcoded absolute write target (Q7)**: None found; the script only reads `Path(sys.argv[1])` and matches repo-relative paths.
+8. **Failure mode on error (Q8)**: Fails OPEN on missing or invalid hook arguments — both `if len(sys.argv) < 2:` and `if not msg_path.exists():` print a warning and execute `return 0`. Subprocess failures (`check=True`) and UTF-8 read errors in `_read_subject` are uncaught and fail closed.
+9. **Metric computed before work (Q8c) & test/side-effect mutation of tracked state (Q9)**: None found; the guard computes no metrics and writes nothing to tracked paths.
 
 ## COUNTEREXAMPLE
-`results/experiment_3946a_r11l_retry.json` (or `results/experiment_3946.json`): both match `results_dir.glob("experiment_*.json")` during a sweep with `low=3900, high=4000`, yet both fail `pattern.match(path.name)` because the digits are not immediately followed by `_`, causing `sweep_milestone_range` to skip them silently without calling `verify_artifact` or warning the caller.
+1. A `[conductor]` commit with subject `[conductor] exp3200: update paper refs and blog` staging:
+   - `M	docs/arxiv-paper/references.bib`
+   - `M	docs/blog/2026-08-24-release.md`
+   - `M	"docs/blog/carnot\342\200\224overview.html"` (git's default C-quoted output for `docs/blog/carnot—overview.html`)
+   `_is_conductor_commit` returns `True`, `_staged_files()` returns those three strings, `_matches_operator_curated` returns `False` for all three, and `main()` exits `0`.
+2. An autonomous commit touching `README.md` with subject `[conductor:exp3166] update model card`, `Revert "[conductor] restore README"`, or a direct subagent commit `exp3166: update README`: `_is_conductor_commit` returns `False` and `main()` exits `0` without inspecting staged files.
 
 ## MISSED INPUT
-`experiment_3946.json` (slugless experiment file), `experiment_3946a_r11l_first_solve.json` (letter-suffixed sub-experiment), `experiment_3946-r11l-first-solve.json` (hyphen separator), or `r11l/experiment_3946_first_solve.json` (nested inside a subdirectory of `results_dir`).
+Staged paths on a `[conductor]` commit: `docs/arxiv-paper/references.bib` (or `docs/arxiv-paper/appendix.tex`), `docs/blog/2026-08-24-release.md` (or `docs/blog/feed.xml`, `docs/blog/style.css`), and `docs/blog/carnot—overview.html` (C-quoted by git). Commit subjects touching `README.md`: `[conductor:exp3166] update README`, `Revert "[conductor] ..."`, and unprefixed subagent commit `exp3166: update README`.
 
 ## RECOMMENDATION
 WIDEN_PATTERN_TO_CONCEPT
 
 ## RATIONALE
-`sweep_milestone_range` faithfully implements its literal docstring (`Verify all experiment_NNNN_*.json files where low <= NNNN <= high.`) with correct inclusive bounds and no field-unwrapping, substring-boundary, or write-target bugs. However, pairing a rigid `r"experiment_(\d+)_.*\.json$"` filter with silent `continue` skipping and a non-recursive `results_dir.glob("experiment_*.json")` creates a quiet false-negative path whenever an agent writes a slugless, letter-suffixed, hyphenated, or nested experiment artifact, or calls the sweeper with a nonexistent `results_dir`. Widening the matcher to cover standard milestone-ID filename variants and surfacing skipped `experiment_*.json` files or an absent `results_dir` closes this gap cleanly.
+The guard narrows its own concept in two ways: `OPERATOR_CURATED_PATHS` protects only single-file or single-extension samples (`"docs/arxiv-paper/main.tex"` and `"docs/blog/*.html"`, with `"docs/blog/**/*.html"` being dead code), and `CONDUCTOR_SUBJECT_PREFIXES` matches only a literal leading `[conductor]` while defaulting all other commits to `return 0`. Compounded by unquoted git diff parsing in `_staged_files` and fail-open argument checks (`if len(sys.argv) < 2:` and `if not msg_path.exists():`), autonomous edits to curated paper, blog, and documentation files can pass silently with exit code 0. Widening the path patterns to whole curated directories, broadening autonomous-commit detection, using NUL-delimited non-relative git diff output, and failing closed on malformed invocations closes these gaps.
 
 
-## adversarial_verify.py::_claims_live_model
+## operator_curated_doc_guard.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent any in-process test execution from creating, modifying, replacing, or deleting any operator-curated public documentation file in the repository, failing synchronously at the mutation with exact call-stack attribution and without altering disk state.
+
+## FINDINGS
+1. **Silent non-firing — `shutil.rmtree` deletes protected docs via the `dir_fd` exemption (Q2):** `_audit_hook` does not listen for the rmtree audit event. On Linux, `shutil.rmtree` walks directories using `_rmtree_safe_fd` and calls `os.unlink(entry.name, dir_fd=topfd)` with a real file descriptor (not None and not -1). In `_audit_hook`, `is_cwd_relative = dir_fd is None or dir_fd == -1` evaluates to False, and `_violation_for` immediately exits at `if not allow_relative and not os.path.isabs(path):` with `return None`. Calling `shutil.rmtree` on the docs directory or its blog subdirectory silently deletes `docs/index.html`, `docs/CNAME`, `docs/arxiv-paper/main.tex`, and every blog HTML file with zero violations recorded.
+2. **Silent non-firing — moving or renaming a protected file away is never checked on `args[0]` (Q2):** In `_audit_hook`, the branch for `"os.rename"`, `"os.replace"`, `"shutil.move"`, `"shutil.copyfile"`, and `"shutil.copy2"` only inspects `args[1]` (the destination) and never passes `args[0]` (the source) to `_violation_for`. Renaming or moving `README.md` to a backup filename or into `tmp_path` removes the curated file from the repository silently.
+3. **Silent non-firing — prefilter bypasses relative writes inside the blog directory and symlink writes (Q2):** `_violation_for` runs `if basename not in _WATCHED_BASENAMES and "blog" not in path:` before `Path(path).resolve(strict=False)`. If a test changes working directory into the blog folder and opens a relative HTML filename for writing, its basename is not in `_WATCHED_BASENAMES` (which stores the literal wildcard text from `"docs/blog/*.html"` rather than performing glob matching) and `"blog"` does not appear in the relative path string, so `_violation_for` returns `None` before resolving the path. The same prefilter also misses writes through any symlink whose basename is not in `_WATCHED_BASENAMES` even when it resolves to `README.md` or `docs/index.html`.
+4. **Silent non-firing — ancestor directory moves, unhooked link/symlink creation, and `dir_fd` writes via `os.open` (Q2):** `_WATCHED_ABSOLUTE` and `_WATCHED_GLOBS` match only leaf file paths, so renaming or replacing an ancestor directory (such as docs or docs/blog) passes `_violation_for`. Hard-link and symlink creation events are not hooked at all. Additionally, an `os.open` write using a real `dir_fd` (e.g., opening index.html relative to an open directory descriptor for docs) enters `"open"` with `allow_relative=True`, resolves the bare filename against the current working directory instead of `dir_fd`, fails to match `docs/index.html`, and silently overwrites it.
+5. **Pattern lists narrower than the concept (Q3):** The event allowlist in `_audit_hook` is a sample rather than a complete definition of in-process filesystem mutation (omitting rmtree, hard-link, symlink, and ancestor-directory mutations). `OPERATOR_CURATED_PATHS` protects `"docs/blog/*.html"` and `"docs/blog/**/*.html"` but omits non-HTML blog files (Markdown sources, XML feeds, CSS, images) and protects only `"docs/arxiv-paper/main.tex"` while omitting sibling TeX/BibTeX files. `_violation_for` restricts inputs via `if not isinstance(path, str) or not path:`, silently ignoring path-like objects emitted by `"shutil.move"`, `"shutil.copyfile"`, and `"shutil.copy2"`.
+6. **Scope holes (Q4):** As documented, PEP 578 audit hooks do not propagate to child processes (`subprocess.run`), leaving the ~184 subprocess-spawning test files unguarded by this module, and non-curated tracked trees (`results/**`, `openspec/**`) are out of scope. In addition, `_REPO_ROOT` is derived from `Path(__file__).resolve().parents[3]`: if pytest runs inside a git worktree using a virtualenv installed from the main checkout (or a non-editable install in site-packages), `_REPO_ROOT` resolves to the wrong tree and writes to the active worktree's curated docs are treated as external and allowed. Any import-time or setup writes prior to `install()` are also unguarded.
+7. **Unintentional bypasses (Q5):** Ordinary test helpers invoking scripts via `subprocess.run`, build/cleanup helpers calling `shutil.rmtree` on a docs folder or moving `README.md` to a backup path, or tests that change directory into the blog folder before writing relative HTML files all defeat the guard without intending to. If `conftest.py` ever omits checking `recorded_violations()` in `pytest_runtest_teardown`, a broad exception handler in test code also silences the hook's raised error.
+8. **Untested / redundant patterns (Q6):** `"docs/blog/**/*.html"` in `_WATCHED_GLOBS` is unreachable/double-covered because `fnmatch.fnmatch(relative, pattern)` matches directory separators with `*`, so `"docs/blog/*.html"` (checked first) already matches every nested path. The wildcard basename inserted into `_WATCHED_BASENAMES` from those two glob entries is decorative because `basename not in _WATCHED_BASENAMES` is an exact set lookup. `"os.unlink"` and `"os.replace"` are redundant on standard CPython (which emits `"os.remove"` and `"os.rename"`), `"shutil.copyfile"` and `"shutil.copy2"` are double-covered by `"open"` for regular files (and skipped for path-like objects), and `except Exception:` around `path.decode("utf-8", "surrogateescape")` is practically unreachable because surrogateescape decodes arbitrary bytes without failing.
+9. **Hardcoded absolute write target (Q7):** None found in executable code; `_REPO_ROOT` is derived via `Path(__file__).resolve().parents[3]` (absolute paths appear only in the `_canonical_repo_root` docstring) and the guard performs no filesystem writes.
+10. **Failure mode on error — fails OPEN (Q8):** In `_violation_for`, `except (OSError, ValueError, RuntimeError):` returns `None` when `Path(path).resolve(strict=False)` raises (e.g., on a symlink loop or if a prior test deleted the current working directory). Likewise, `if not isinstance(path, str) or not path:` returns `None` on path-like objects rather than converting them, contrasting with `_is_write_intent`, which fails closed.
+11. **Default branch disables the check (Q8b):** `_audit_hook` dispatches through an allowlist of event names and falls through with an implicit return for every unlisted mutation event (including rmtree, link, and symlink). Inside `"os.rename"`, `"os.replace"`, `"os.remove"`, and `"os.unlink"`, any real `dir_fd` sets `allow_relative=False`, triggering `if not allow_relative and not os.path.isabs(path):` and `return None`, silently exempting all fd-relative mutations instead of resolving the descriptor.
+12. **Metric computed before work (Q8c) and side-effect mutation of tracked state (Q9):** None found; the guard computes no duration/count/size metrics and writes only to the in-memory `_violations` list.
+
+## COUNTEREXAMPLE
+Three concrete in-process test snippets that mutate or destroy operator-curated files while the guard is installed, raising no error and recording zero violations:
+
+1. `shutil.rmtree("docs/blog")` (or `shutil.rmtree("docs")`):
+   - `shutil.rmtree` is not hooked; internally `_rmtree_safe_fd` unlinks each file with a real `dir_fd >= 0`, so `is_cwd_relative` is `False` and `_violation_for(entry.name, allow_relative=False)` returns `None`. Every protected file under `docs/` is silently deleted.
+
+2. `os.rename("README.md", "README.md.bak")` (or `Path("README.md").rename(tmp_path / "README.md")`):
+   - `_audit_hook` checks only `args[1]` (`"README.md.bak"` or `tmp_path / "README.md"`), never `args[0]` (`"README.md"`). `_violation_for` returns `None` and `README.md` is removed from the repo root.
+
+3. `os.chdir("docs/blog"); Path("2026-08-24-release.html").write_text("<h1>broken</h1>")`:
+   - `_audit_hook` catches `"open"` and calls `_violation_for("2026-08-24-release.html", allow_relative=True)`. The prefilter checks `"2026-08-24-release.html" not in _WATCHED_BASENAMES and "blog" not in "2026-08-24-release.html"` (both True) and returns `None` before `.resolve()` runs, silently writing `<repo>/docs/blog/2026-08-24-release.html`.
+
+## MISSED INPUT
+`shutil.rmtree("docs/blog")` (as well as `os.rename("README.md", "README.md.bak")` and `Path("2026-08-24-release.html").write_text(...)` executed with CWD `docs/blog`)
+
+## RECOMMENDATION
+WIDEN_PATTERN_TO_CONCEPT
+
+## RATIONALE
+Even within its explicitly stated in-process scope, `_audit_hook` and `_violation_for` are narrower than the concept of preventing test mutations to operator-curated docs: `shutil.rmtree` silently deletes the entire docs tree through the real-`dir_fd` exemption, `"os.rename"`/`"os.replace"`/`"shutil.move"` never check `args[0]` or ancestor directories, and the prefilter `if basename not in _WATCHED_BASENAMES and "blog" not in path:` silently lets relative writes inside the blog directory and symlink writes bypass `Path(path).resolve(strict=False)`. Widening the hook to cover rmtree/link/symlink events, check `args[0]` and ancestor directories, convert path-like arguments, resolve real `dir_fd` values (or block rmtree on repo ancestors), and avoid prefilter false negatives on CWD/symlinks closes these in-process blind spots.
+
+
+## child_results_guard.py
 
 **Verdict:** `CANNOT_DETERMINE`
 
 ## VERDICT
-CANNOT_DETERMINE
+SILENT_NON_FIRING
 
-## CLAIM
-Returns `True` when attributable provenance establishes that the task ran a live model via a live claim or typed invocation evidence rather than mere model-label presence.
+## CONCEPT
+Prevent Python subprocesses spawned by tests from modifying or overwriting committed artifacts under the repository's `results/` tree by redirecting their writes into a temporary directory.
 
 ## FINDINGS
-1. Delegation hides all core parsing and classification logic (Questions 1, 2, 3, 6; Classes A, B, C): `_claims_live_model` performs no direct reads from `d`, no string matching, and no negation handling; it delegates everything to `_classify_current_task_inference_claim(d)`. Because neither `_classify_current_task_inference_claim` nor the full set of state constants is provided, it is impossible to verify principle-annotated field unwrapping, substring boundaries, negation awareness, or whether `{CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` omits another live-evidence state.
-2. Docstring-to-implementation tension on `CLAIM_STATE_CONTRADICTORY` (Question 5): The docstring claims the function returns `True` when attributable provenance says the task ran a live model and states that "The backfill remains high precision by requiring a live claim or typed invocation evidence", yet `return claim["state"] in {CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` also returns `True` for `CLAIM_STATE_CONTRADICTORY`. Without seeing how `_classify_current_task_inference_claim` assigns `CLAIM_STATE_CONTRADICTORY`, it cannot be verified whether contradictory records genuinely satisfy high-precision live-model attribution or whether including `CLAIM_STATE_CONTRADICTORY` is an undocumented conservative choice that causes false positives for backfill callers.
-3. Closed allowlist collapses all other states to boolean false (Class F): `return claim["state"] in {CLAIM_STATE_LIVE, CLAIM_STATE_CONTRADICTORY}` maps every state outside that two-element set to boolean false, with no explicit distinction for unknown, unparsed, or newly added states. If `_classify_current_task_inference_claim(d)` can emit an unrecognized or ambiguous state, callers gating checks on `_claims_live_model` will treat it identically to a verified non-live run and silently skip enforcement.
-4. Boundary checks, write paths, tracked-state mutation, and timing (Question 4; Classes D, E, G): None of these issues are present in `_claims_live_model` itself, assuming `_classify_current_task_inference_claim` is side-effect-free.
+1. **Silent non-firing (Q2):**
+   - **Pre-resolution substring filter bypass:** In `_target(path)`, `if not text or "results" not in text:` executes `return None` before `os.path.realpath(os.path.abspath(text))`. Any Python child whose working directory is already inside `results/` (e.g., launched with cwd in `results/` or after changing directory into it) and opens a relative filename lacking the literal substring `"results"` — or writes through a symlink whose path does not contain `"results"` — silently bypasses redirection and overwrites the committed artifact directly.
+   - **Unwrapped destructive mutations and unchecked move source:** `_SHIM_SOURCE` wraps only `builtins.open`, `io.open`, `os.open`, `os.rename`, and `os.replace`. Deleting or truncating files in `results/` via os.unlink, os.remove, os.rmdir, shutil.rmtree, os.truncate, or pathlib Path.unlink is never intercepted, nor is writing through io.FileIO or C-level open calls (such as sqlite3.connect). Additionally, `_wrap_move` only checks `dest = _target(dst)` and ignores `src`, so moving a tracked file out of `results/` via `os.rename` or `os.replace` removes the tracked file silently.
+   - **Unresolved `_REPO` vs resolved path:** `_install()` computes `results = os.path.join(_REPO, "results")` without resolving symlinks or normalizing segments, whereas `_target(path)` compares `os.path.realpath(os.path.abspath(text))` against `results`. If `_REPO` or the `results/` directory traverses a symlink (or `_REPO` contains unnormalized components), `resolved != results and not resolved.startswith(results + os.sep)` returns `None` for every write.
+   - **Ignored directory descriptor in `_os_open`:** `_os_open` forwards `**kwargs` (including dir_fd) to `real_os_open` without accounting for it in `_target(path)`. A relative path opened against a dir_fd pointing inside `results/` fails both the `"results" not in text` check and `os.path.abspath(text)`.
+
+2. **Pattern list narrower than concept (Q3):**
+   - The five patched callables (`builtins.open`, `io.open`, `os.open`, `os.rename`, `os.replace`) are a sample, not a definition, of Python filesystem mutations; omitted members include os.unlink, os.remove, os.rmdir, os.truncate, os.link, os.symlink, io.FileIO, _io.open, and the `src` argument of `os.rename`/`os.replace`.
+   - The `"results" not in text` check is a heuristic narrower than paths resolving inside `results/`, omitting relative filenames opened from a `results/` cwd and symlinks pointing into `results/`.
+   - Wrapping only `subprocess.Popen.__init__` is narrower than Python child spawning: `install()` sets `CHILD_REPO_ROOT_ENV` and `CHILD_REDIRECT_ROOT_ENV` in `os.environ` without adding `shim_dir()` to `os.environ` `PYTHONPATH`, so Python children launched via multiprocessing (spawn or forkserver start methods), os.spawn*, or pty.spawn do not load `sitecustomize.py`.
+   - By contrast, `_writing_mode` (`"wxa+"`) and `_writing_flags` (`os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC`) are complete for `open` and `os.open`.
+
+3. **Scope holes (Q4):**
+   - Explicitly disclaimed in the docstring (and uncovered by anything in this file): non-Python children, `os.system`, `os.exec*`, `os.posix_spawn`, `python -S`, `python -E`, grandchildren whose parent rewrites `PYTHONPATH`, and tracked trees outside `results/` (`openspec/**`, `ops/**`, `output/**`).
+   - Undocumented holes: Python isolated mode (-I, which ignores `PYTHONPATH`), multiprocessing spawn/forkserver workers (because `PYTHONPATH` is not injected into `os.environ`), grandchildren spawned by a child passing an explicit `env` dict (because `_SHIM_SOURCE` does not wrap `subprocess.Popen` in the child), C-extension file writes, and shadowing if a `sitecustomize.py` exists in sys.path[0] (script directory or cwd, searched before `PYTHONPATH`).
+
+4. **Accidental bypass (Q5):**
+   - Running a child script with cwd set to `results/` (or calling os.chdir into `results/`) and writing a bare filename bypasses `_target(path)` via `if not text or "results" not in text:`.
+   - Passing an `env` mapping containing an empty string for `CHILD_REPO_ROOT_ENV` is preserved by `base.setdefault(CHILD_REPO_ROOT_ENV, str(_REPO_ROOT))`, causing `if not _REPO or not _ROOT:` in `_install()` to silently abort installation in the child.
+   - Passing bytes values for `PYTHONPATH` in `env` (valid on Linux) makes `existing.split(os.pathsep)` raise TypeError, which `except Exception:` in `_patched_init` swallows silently, spawning the child unguarded.
+   - Running tests from a git worktree while importing this module from the main checkout (or from a non-editable site-packages install) makes `_REPO_ROOT = Path(__file__).resolve().parents[3]` point to the wrong tree, leaving the active checkout's `results/` unprotected.
+   - Functional hazard that encourages disabling the guard: the docstring states `Reads are untouched` and claims a child that writes and reads back still sees its own bytes, which is false — reading back the original `results/` path returns the stale committed file or FileNotFoundError instead of the redirected write.
+
+5. **Untested / decorative or buggy branches (Q6):**
+   - In `_env_positional_index()`, the `except Exception:` fallback `return 10` is both rarely reached and off by one: in CPython `subprocess.Popen.__init__`, `names.index("env") - 2` evaluates to 9 (not 10), so the fallback would overwrite the wrong positional slot in `rest` instead of `env`.
+   - In `_target(path)`, `resolved != results` is decorative for normal file writes since opening the `results/` directory itself for writing fails regardless.
+   - The chained `sitecustomize.py` scan at the bottom of `_SHIM_SOURCE` (noted in comments as unused on the current host) and the positional `len(rest) > _ENV_POSITIONAL_INDEX` branch in `_patched_init` are deletable without breaking typical subprocess tests unless specifically targeted.
+
+6. **Hardcoded absolute write target (Q7):**
+   - No hardcoded `/home/...` path is baked in: `_REPO_ROOT = Path(__file__).resolve().parents[3]` derives from `__file__`, and `shim_dir()` uses `tempfile.mkdtemp(prefix="carnot-child-results-guard-")`. However, the `parents[3]` assumption silently targets the wrong tree under a non-editable install or cross-checkout import in a worktree.
+
+7. **Failure mode on error (Q8):**
+   - Fails OPEN silently everywhere with no warning or diagnostic:
+     - `_patched_init`: `except Exception:` followed by `pass` spawns the child without the shim.
+     - `_SHIM_SOURCE`: `except Exception:` followed by `pass` leaves the child interpreter completely unwrapped.
+     - `_target(path)`: `except (OSError, ValueError):` and `except OSError:` around `os.makedirs(os.path.dirname(dest), exist_ok=True)` both `return None`, letting the write proceed directly to the real `results/` file if `_ROOT` is missing, unwritable, or obstructed.
+     - `_env_positional_index()`: `except Exception:` falls back to the wrong index `return 10`.
+
+8. **Default branch disables the check (Q8b):**
+   - `_target(path)` defaults to `return None`, which `opened`, `_os_open`, and `moved` treat as permission to write to the original path unredirected — silently exempting relative paths from a `results/` cwd and symlinks without `"results"` in the raw string.
+   - `install()` (`if not root:` -> `return False`), `child_env` (`if not root:` -> `return base`), and `_install()` (`if not _REPO or not _ROOT:` -> `return`) silently disable protection whenever either environment variable is unset or empty.
+
+9. **Metric computed before the work it measures (Q8c):**
+   - None found; no duration, count, or size metrics are computed or consumed.
+
+10. **Test/side-effect mutation of tracked state (Q9):**
+    - The guard itself writes only `sitecustomize.py` into `tempfile.mkdtemp(prefix="carnot-child-results-guard-")` and subdirectories under `_ROOT`. However, `install()` unconditionally executes `os.environ[CHILD_REPO_ROOT_ENV] = str(_REPO_ROOT)` (overwriting a pre-configured fixture repo root), and any `OSError` in `os.makedirs(os.path.dirname(dest), exist_ok=True)` silently sends the child's write straight to the real tracked `results/` tree.
 
 ## COUNTEREXAMPLE
-none constructed
+1. Relative write from a child whose cwd is inside `results/`:
+   `subprocess.run([sys.executable, "-c", "open('experiment_3361.json', 'w').write('{}')"], cwd=REPO_ROOT / "results")`
+   In the child, `_target("experiment_3361.json")` hits `if not text or "results" not in text:` and returns `None` before `os.path.realpath(os.path.abspath(text))`, overwriting `<repo>/results/experiment_3361.json`.
+2. Destructive deletion or move out of `results/`:
+   `subprocess.run([sys.executable, "-c", "import pathlib; pathlib.Path('results/experiment_3361.json').unlink()"])`
+   or
+   `subprocess.run([sys.executable, "-c", "import os; os.replace('results/experiment_3361.json', '/tmp/moved.json')"])`
+   `os.unlink` is unwrapped, and `_wrap_move` only redirects `dst`, so `<repo>/results/experiment_3361.json` is deleted/moved directly.
 
 ## MISSED INPUT
-none found
+`"experiment_3361.json"` opened with `mode="w"` when the child's working directory is `<repo>/results` (short-circuited by `"results" not in text`), and `pathlib.Path("results/experiment_3361.json").unlink()`, `os.truncate("results/experiment_3361.json", 0)`, or `os.replace("results/experiment_3361.json", "/tmp/moved.json")` (unwrapped mutating APIs and unchecked `src`).
 
 ## RECOMMENDATION
-KEEP
+NEEDS_REDESIGN
 
 ## RATIONALE
-`_claims_live_model` is a two-line wrapper around `_classify_current_task_inference_claim(d)`, so all actual field extraction, matching, and provenance classification lies outside the provided snippet and cannot be audited here. The only visible risks are the undocumented inclusion of `CLAIM_STATE_CONTRADICTORY` alongside `CLAIM_STATE_LIVE` (potentially at odds with the docstring's high-precision backfill claim) and the closed allowlist silently mapping any unrecognized state to boolean false. Audit `_classify_current_task_inference_claim` and the complete set of state constants before modifying `_claims_live_model`.
+The shim silently allows tracked artifacts in `results/` to be overwritten whenever a child writes a relative filename from a `results/` working directory (because `if not text or "results" not in text:` short-circuits before `os.path.realpath(os.path.abspath(text))`), and misses destructive operations (`os.unlink`, `os.remove`, `os.truncate`, `io.FileIO`, and `src` in `_wrap_move`) entirely. On top of that, every error handler (`except Exception:` and `except OSError:`) fails open without warning, and the read-back behavior contradicts the docstring. Rather than patching individual gaps in a five-function monkeypatch, the child shim needs a cohesive design (e.g., removing the pre-resolution substring filter, resolving `results` with realpath, combining redirect/overlay with a PEP 578 audit hook that refuses unredirectable mutations to `results/`, and injecting `PYTHONPATH` into `os.environ`).
+
+> **AUDIT-INTEGRITY GUARD (Layer 1.5) — VERDICT AUTO-DOWNGRADED.** The `SILENT_NON_FIRING` verdict cited high-specificity evidence (code spans / file paths / distinctive identifiers) that does NOT appear in the source chunk (checked literally + by distinctive sub-token). This is the auditor hallucinating its smoking gun. Verdict downgraded to `CANNOT_DETERMINE` and removed from the action list; DO NOT act on this basis. Absent evidence: `/home/...`
 
 
-## adversarial_verify.py::backfill_stamps
 
-**Verdict:** `REAL_BUG`
+## artifact_freshness_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
 
 ## VERDICT
-REAL_BUG
+SILENT_NON_FIRING
 
-## CLAIM
-`backfill_stamps` claims to non-destructively and idempotently re-verify a list of artifact paths and add `flagged_adversarial`, `corrigendum_pending`, and `corrigendum_note` (without deleting or altering existing fields) to any unstamped artifact whose critical flags intersect `kinds_filter`.
+## CONCEPT
+Prevent commits from leaving any analyser-produced results artifact out of sync (stale) with the code or input data currently on disk, or leaving a registered dependency outside the pre-commit hook's trigger.
 
 ## FINDINGS
-1. **Field-shape assumption and unhandled sweep-aborting crash on `corrigendum_pending` (Question 1):** `d.setdefault("corrigendum_pending", []).extend(crit)` assumes that if `corrigendum_pending` already exists in `d`, its value is a bare `list`. Despite handling principle-annotated wrappers like `{"value": false, ...}` above via `stamp_provenance.is_stamped(d)`, the function does not unwrap or type-check `corrigendum_pending`. If an artifact stores `corrigendum_pending` as a principle-wrapped `dict`, `None`, `bool`, or `str`, calling `.extend(crit)` raises an unhandled AttributeError inside `if apply:`, which is outside any `try:` block and aborts the entire `for p in paths:` sweep — leaving all remaining artifacts unverified and unstamped, while a dry run (`apply: bool = False`) succeeds with no warning.
-2. **Destructive overwrite of existing fields contradicting the `NON-DESTRUCTIVE` docstring claim (Question 5):** The docstring promises that `backfill_stamps` is `NON-DESTRUCTIVE`, only adds fields, and never deletes or alters existing fields. In reality, `d["corrigendum_note"] = (` unconditionally overwrites any pre-existing `corrigendum_note`, permanently destroying hand-written human correction notes on unstamped artifacts. Likewise, `d["flagged_adversarial"] = True` and `d[stamp_provenance.PROVENANCE_FIELD]` unconditionally overwrite any existing principle wrapper (such as `{"value": false, ...}`) or prior provenance record on an unstamped artifact.
-3. **Silent non-firing when `verify_artifact(p)` or `json.loads(p.read_text())` raises (Class A / Class F):** Both `try:` blocks catch bare `except Exception:` and execute `continue`. If `verify_artifact(p)` raises an error on an artifact (for example, due to a malformed or principle-wrapped field inside a verifier check) or `json.loads(p.read_text())` fails on corrupt/unreadable JSON, `backfill_stamps` silently skips the file without stamping it, logging, or recording an error in `out`. A caller inspecting `out` cannot distinguish a crashing verification from a genuine clean pass.
-4. **Undocumented narrowing and silent suppression of `DURATION_TOO_SHORT` flags (Question 5 / Class A):** The docstring claims to stamp any unstamped artifact whose critical flags intersect `kinds_filter` and to return one record per artifact that has a qualifying critical flag. The code narrows this via `crit = [f for f in crit if f.get("kind") != "DURATION_TOO_SHORT" or _claims_live_model(d)]`, silently dropping critical `DURATION_TOO_SHORT` flags whenever `_claims_live_model(d)` is falsy — even if the caller explicitly passes `DURATION_TOO_SHORT` in `kinds_filter` — with no record in `out` that a critical flag was suppressed.
-5. **Minor runtime substring risk on `kinds_filter` (Question 2):** `crit = [f for f in crit if f.get("kind") in kinds_filter]` relies solely on the `tuple[str, ...] | None` annotation; if a caller accidentally passes a bare `str` instead of a 1-tuple, Python performs substring matching instead of exact kind membership. (No hardcoded absolute paths, no side-effect writes to tracked paths under default `apply: bool = False`, no pre-work metric timing, and no redundant/deletable branches were found.)
+1. **Worktree silent non-firing (`check_artifact` and `drift_is_pre_existing`)**: Both functions hash `p = Path(str(entry.get("path", "")))` directly via `now = _sha256(p)` without first resolving `_repo_relative` against `REPO`. As `_repo_relative` itself notes, provenance records absolute paths from whichever checkout built the artifact (usually the main tree). When an agent edits a code dependency inside a git worktree and commits without rebuilding, `_sha256(p)` hashes the untouched file in the main tree, matches `entry.get("sha256")`, and returns `fresh` (`artifact-freshness-lint: OK`, exit `0`). Conversely, if the artifact was built in a worktree that was later deleted, `_sha256(p)` returns `None`, `check_artifact` returns `unverifiable`, and `main` exits `0`.
+2. **One-time `freshness_acknowledgements` becomes a permanent exemption (`drift_is_pre_existing`)**: `_acknowledged_inert_drift` states that pinning `sha256_now` ensures a later edit stops matching so an acknowledgement cannot become a permanent exemption. That invariant is broken by `drift_is_pre_existing`. When a dependency was updated and acknowledged at `HEAD` (so the artifact is fresh at `HEAD` with `sha256_now` matching `HEAD`, while the recorded `sha256` is the older pre-edit hash), a subsequent unacknowledged edit makes `check_artifact` return `stale`, but `drift_is_pre_existing` only checks `if head == rec:` (`return False`) and never checks whether `HEAD` matched `ack` or whether `now` differs from `head`. Because `head` does not equal `rec`, `drift_is_pre_existing` returns `True`, downgrading the brand-new unacknowledged edit to `backlog` and exiting `0`.
+3. **Compounding drift and artifact regressions waved through as `backlog` (`drift_is_pre_existing`)**:
+   - If a dependency already had inherited drift at `HEAD` (e.g. from `--no-verify`), a further edit to that same dependency in the working tree passes `drift_is_pre_existing` because it only checks `if head == rec:` and never checks whether the working-tree hash changed from `HEAD`.
+   - `drift_is_pre_existing` reads `rec` from the working-tree `artifact.read_text()`, never from `HEAD`. If a commit overwrites or reverts a fresh artifact with an older stale copy (or introduces a brand-new stale artifact), `head` does not equal the working-tree `rec`, so `drift_is_pre_existing` falsely labels it already stale at `HEAD` and exits `0`.
+4. **Pattern lists narrower than the concept**:
+   - `STATIC_TRIGGER_PATTERNS` includes `r"results/.*\.json"` and `r"scripts/analyze_.*\.py"`, while `hook_files_pattern` and `check_hook_coverage` use only `registered_dependency_paths(index_path)["code"]` and completely omit `rows`. Any tracked row source outside `r"results/.*\.json"` (such as a `.jsonl` file in `results/` or data under another directory) is neither in the generated trigger nor checked by `check_hook_coverage`.
+   - `_rows_source_entries` skips any non-list value via `if not isinstance(group, list):`, silently dropping single-object or dict-of-dicts `rows_sources` shapes; meanwhile `list(prov.get("code") or [])` assumes a list and crashes if `code` is a dict.
+   - `hook_files_regex_from_config` looks literally for `s.startswith("- id:")` and `s.startswith("files:")`, missing valid YAML where `id:` is not the first key in the hook mapping, where `HOOK_ID` is quoted or has an inline comment, or where `files:` precedes `id:`.
+5. **Scope holes**:
+   - Unregistered artifacts not in `ops/analyzer_artifact_index.json` are invisible (documented limitation).
+   - Transitive imports of registered scripts are neither hashed nor in the trigger.
+   - `registered_dependency_paths` adds the index entry's `analyzer` field to `out["code"]`, but `check_artifact` never verifies that `analyzer` is actually fingerprinted in `provenance`, so editing an un-fingerprinted analyser triggers the hook and still exits `0`.
+   - `.pre-commit-config.yaml` is not in `STATIC_TRIGGER_PATTERNS`, so weakening `files:` directly does not trigger `check_hook_coverage`.
+   - Missing/renamed code dependencies are lumped into `unverifiable` alongside cleaned-up row sources and pass; deleted registered artifacts are skipped via `if not artifact.exists():`.
+   - Checks read the working tree rather than staged git blobs.
+6. **Unintentional bypasses**: Committing a code edit from a git worktree; editing any dependency previously covered by a `freshness_acknowledgements` entry or already in `backlog`; a test or `git checkout` overwriting a fresh artifact with an older copy or stripping `provenance`; corrupting `ops/analyzer_artifact_index.json` or an artifact's JSON; or reformatting `.pre-commit-config.yaml` so `s.startswith("- id:")` no longer matches.
+7. **Untested / decorative rules**:
+   - `sha256_was` is documented in `_acknowledged_inert_drift` as a required audit field but is never read or checked anywhere in the code.
+   - `len(now) == 64` in `_acknowledged_inert_drift` is decorative because `ack.get(rel) == now or ack.get(str(p)) == now` only ever compares against a 64-character SHA-256 hex digest from `_sha256`.
+   - Adding `analyzer` from the index in `registered_dependency_paths` is decorative when `provenance` omits it, because `check_artifact` never checks for that omission.
+8. **Hardcoded absolute write target**: None in source — `REPO` is derived from `Path(__file__).resolve().parents[1]` and the script performs no file writes. However, hashing provenance's raw absolute paths (`p = Path(str(entry.get("path", "")))`) creates the read-side equivalent of this defect: a worktree run inspects the original checkout instead of its own tree.
+9. **Failure mode on error (fail-open) and default-branch disabling**:
+   - `main` fails open on missing/corrupt/empty index: `if not index_path.exists():` returns `0`; `except Exception as exc:` prints passing and returns `0`; `if not isinstance(index, dict) or not index:` returns `0`. `registered_dependency_paths` also swallows errors with `except Exception:` and returns empty lists, disabling `check_hook_coverage`.
+   - `check_hook_coverage` fails open when `hook_files_regex_from_config` returns `None` (`except OSError:` or unmatched YAML layout): `if configured is None:` executes `return (True, [], generated)`.
+   - `check_artifact` returns `unreadable`, `no_provenance`, or `unverifiable` on JSON errors, missing provenance, or `except OSError:` in `_sha256` (`return None`), and `main` only blocks on `if status == "stale":`, so every non-`stale` status silently defaults to `artifact-freshness-lint: OK` and exit `0`.
+   - `_rows_source_entries` defaults unrecognized shapes to `[]` (no check).
+10. **Metric computed before work / side-effect mutation of tracked state**: None found; the guard hashes file contents directly and is strictly read-only.
+
+## COUNTEREXAMPLE
+Counterexample 1 (post-acknowledgement permanent exemption):
+- At `HEAD`, `results/outer_loop_scored_path_lever_ab_llm_on_20260726.json` records `provenance.code[0]` as `{"path": "/home/ianblenke/carnot/scripts/analyze_scored_path_lever_ab.py", "sha256": "aaaa...64"}` plus `freshness_acknowledgements: [{"path": "scripts/analyze_scored_path_lever_ab.py", "sha256_now": "bbbb...64", "reason": "comment edit", "evidence": "no AST diff"}]`, and `HEAD:scripts/analyze_scored_path_lever_ab.py` has SHA-256 `bbbb...64` (artifact is fresh at `HEAD`).
+- An agent makes a substantive logic change to `scripts/analyze_scored_path_lever_ab.py` (new SHA-256 `cccc...64`), does not rebuild or acknowledge, and commits.
+- `check_artifact` computes `now = "cccc...64" != "aaaa...64"`, sees `ack["scripts/analyze_scored_path_lever_ab.py"] == "bbbb...64" != "cccc...64"`, and returns `("stale", ...)`.
+- `main()` calls `drift_is_pre_existing`: `_sha256_at_head("scripts/analyze_scored_path_lever_ab.py")` returns `"bbbb...64"`. `head == rec` (`"bbbb...64" == "aaaa...64"`) is `False`. `drift_is_pre_existing` returns `True`.
+- `main()` moves the artifact to `backlog`, prints `artifact-freshness-lint: OK`, and exits `0`.
+
+Counterexample 2 (git worktree edit):
+- `results/outer_loop_scored_path_lever_ab_llm_on_20260726.json` was built in `/home/ianblenke/carnot`, so `provenance.code[0].path` is `"/home/ianblenke/carnot/scripts/analyze_scored_path_lever_ab.py"`.
+- In a session worktree `/tmp/carnot-wt`, an agent edits `/tmp/carnot-wt/scripts/analyze_scored_path_lever_ab.py` and commits without rebuilding.
+- `check_artifact` runs `_sha256(Path("/home/ianblenke/carnot/scripts/analyze_scored_path_lever_ab.py"))`, hashing the unedited main checkout file, gets a match, returns `("fresh", ...)`, and exits `0`.
+
+## MISSED INPUT
+1. An unacknowledged edit to `scripts/analyze_scored_path_lever_ab.py` (hash `bbbb...` -> `cccc...`) when `results/outer_loop_scored_path_lever_ab_llm_on_20260726.json` already contains a `freshness_acknowledgements` entry for `bbbb...` (original `sha256` `aaaa...`).
+2. Any edit to `scripts/analyze_scored_path_lever_ab.py` committed from a git worktree (e.g. `/tmp/carnot-wt/scripts/analyze_scored_path_lever_ab.py`) when `provenance.code[].path` stores the main tree's absolute path `/home/ianblenke/carnot/scripts/analyze_scored_path_lever_ab.py`.
+3. A commit that overwrites a fresh `results/outer_loop_scored_path_lever_ab_llm_on_20260726.json` with an older copy recording stale hash `aaaa...` while `scripts/analyze_scored_path_lever_ab.py` is at `bbbb...` in both `HEAD` and the working tree.
+4. An edit to a tracked row-source file not matching `results/.*\.json`, such as `results/arc_runs.jsonl` or `data/eval_rows.json`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`check_artifact` and `drift_is_pre_existing` fail silently on core workflows the guard explicitly claims to protect: hashing raw absolute paths from provenance makes worktree edits invisible, and checking only `if head == rec:` turns every `freshness_acknowledgements` entry into a permanent exemption while waving through compounding edits and reverted stale artifacts. Combined with fail-open fallbacks on unreadable indexes, unparsed `.pre-commit-config.yaml` hook blocks, dropped `provenance`, missing code files, and omitted `rows_sources` triggers, patching one branch is insufficient. The guard should rebase provenance paths onto `REPO`, compare working-tree state against `HEAD` for both dependencies and artifacts (respecting `HEAD` acknowledgements), include non-JSON/non-`results/` tracked `rows_sources` in hook coverage, and fail closed on index/config/provenance errors.
+
+
+## arc_artifact_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent ARC solve and scoring result artifacts from violating inference substrate and verdict discipline (such as claiming unallowlisted live LLM inference or recording non-terminal/partial verdicts) by discovering and linting all ARC solve/scoring artifacts.
+
+## FINDINGS
+1. **Silent non-firing via narrow filename glob and narrow candidate recognizers (Q2, Q8b):**
+   - `discover_candidate_artifacts` only iterates `root.rglob("experiment_*.json")`. Any ARC solve or scoring artifact whose filename does not begin with the experiment prefix and end with a JSON extension (for example, an ARC evaluation, scoring, replay, or summary JSON file, or a JSONL file) is never opened during `lint_results_dir` or default `main` execution and passes with `return 1 if issues else 0` returning zero.
+   - Even for files matching `"experiment_*.json"` and even for explicit paths passed to `lint_paths`, the guard gates validation behind `if not (_path_marks_candidate(path) or _metadata_marks_candidate(payload)):` followed by `continue`. That default branch silently skips `validate_arc_solve_artifact` instead of checking artifacts or flagging unrecognized inputs. An ARC artifact whose path uses words like "score", "solving", or "eval" without an ARC token, and whose payload lacks the specific keys in `METADATA_KEYS` and `ARC_SOLVE_EVIDENCE_KEYS`, is silently approved even when it declares `live_llm_inference` or a partial verdict.
+2. **Pattern lists narrower than their concept (Q3):**
+   - `"experiment_*.json"` is a filename convention sample, not a definition of result artifacts.
+   - `PATH_MARKERS` is `("config_rule", "solve", "scoring", "world_model")`, which misses basic morphological and formatting variants of its own concepts ("solving" does not contain `"solve"`, "score"/"scored"/"scorer" do not contain `"scoring"`, and hyphenated variants do not match `"config_rule"` or `"world_model"`) as well as domain terms such as eval, benchmark, game, level, grid, puzzle, replay, synthesis, or specific ARC game identifiers.
+   - `METADATA_KEYS` is a fixed 6-key top-level tuple `("experiment", "schema", "artifact_kind", "task_kind", "result_path", "tags")` in an open-ended artifact schema, omitting common keys (such as experiment name/id, benchmark, suite, domain, game, kind, type, script, summary, or nested metadata blocks). Worse, `_value_marks_candidate` explicitly skips nested dicts via `not isinstance(value, (bytes, bytearray, Mapping, str))`, so a nested `Mapping` under one of `METADATA_KEYS` returns false.
+   - `_looks_like_arc_solve_payload` requires both scalar `isinstance(target_game, str)` (excluding multi-game list/dict summaries or alternate game-id keys) and at least one of the 7 experiment-specific keys in `ARC_SOLVE_EVIDENCE_KEYS` (which is overfit to past runs, including a single model key `"qwen_generation"`), ignoring artifacts that carry `"inference_substrate"` or verdict fields under a new schema or model.
+   - `_has_partial_verdict` only inspects `("honest_verdict", "verdict")` and only prefixes `("partial:", "partial_")`, missing bare "partial", hyphen/space variants, or leading whitespace (though this only affects reclassifying `NON_TERMINAL_HONEST_VERDICT` to `NON_TERMINAL_PARTIAL_VERDICT` inside `_lint_issue`).
+3. **Scope holes (Q4):**
+   - Default scanning is confined to `results_dir: Path | str = "results"` and `"experiment_*.json"`; artifacts in other directories, non-matching filenames, non-JSON formats, and top-level JSON arrays (discarded by `return payload if isinstance(payload, dict) else {}` in `_read_json_mapping`) are completely outside its reach.
+   - The script has no git diff/staged-file awareness; it relies entirely on callers to supply paths or run from the right working directory, and actual discipline rules live outside this file in `validate_arc_solve_artifact`.
+4. **Unintentional bypasses (Q5):**
+   - An agent writing an ARC scoring artifact without the experiment filename prefix, or naming an experiment after a game ID plus "score"/"solving"/"eval" under a new model schema, or writing a multi-game list or nested metadata `Mapping`, or running the CLI from a subdirectory where relative `"results"` does not exist, bypasses the guard cleanly with exit code zero.
+   - Because `_normalize_path` uses `Path(path).expanduser().resolve()`, relative paths in `--results-dir` or `--allow-live-file` depend on current working directory rather than repo root.
+5. **Redundant or untested rules (Q6):**
+   - In `_has_arc_token`, `token == "arc"` is strictly subsumed by `token.startswith("arc") and not token.startswith("archive")` and is deletable with zero behavioral change.
+   - In `_tokens`, the underscore alternative in `re.split(r"[^a-z0-9]+|_", text.lower())` is strictly subsumed by the negated character class and is deletable with zero behavioral change.
+   - `lint_results_dir` calls `discover_candidate_artifacts` (which reads every file and runs `_path_marks_candidate` / `_metadata_marks_candidate`) and then passes the result to `lint_paths`, which re-reads every file and repeats the exact same candidate filter.
+   - The error-handling path in `_read_json_mapping` and the non-JSON output branch in `main` are explicitly marked `pragma: no cover`, indicating untested branches.
+   - The detail-rewriting branches in `_lint_issue` for `NON_TERMINAL_HONEST_VERDICT` and `LIVE_LLM_NOT_ALLOWLISTED` (`payload.get("inference_substrate") == LIVE_LLM_SUBSTRATE`) do not affect pass/fail status.
+6. **Hardcoded absolute write target (Q7):** None found; the guard is read-only and uses no hardcoded absolute paths.
+7. **Fail-open error handling (Q8):**
+   - In `discover_candidate_artifacts`: `if not root.exists():` followed by `return []` causes a missing or mistyped `--results-dir` (or invocation from the wrong working directory) to exit zero with no error.
+   - In `_read_json_mapping`: `except (OSError, json.JSONDecodeError):` followed by `return {}` and `return payload if isinstance(payload, dict) else {}` silently convert unreadable files, missing explicit paths, corrupt JSON, and JSON lists into an empty dict; when the path does not match `_path_marks_candidate`, `lint_paths` silently skips them and exits zero.
+   - In `_read_allow_live_files`: `except OSError:` followed by `continue` silently ignores unreadable `--allow-live-file` inputs (which fails closed on exemptions, but hides broken configuration).
+8. **Metric computed before work (Q8c):** None found.
+9. **Test/side-effect mutation of tracked state (Q9):** None found; the script only reads files and writes to stdout.
+
+## COUNTEREXAMPLE
+Path: `results/experiment_4501_ls20_score.json`
+```json
+{
+  "experiment_name": "ls20_score_eval",
+  "target_game": "ls20",
+  "inference_substrate": "live_llm_inference",
+  "honest_verdict": "partial: 2/5 levels",
+  "levels_completed": 2,
+  "score": 0.4
+}
+```
+Trace:
+- `discover_candidate_artifacts` visits the file because it matches `experiment_*.json`.
+- `_path_marks_candidate` returns `False`: none of `("config_rule", "solve", "scoring", "world_model")` is a substring (`"scoring"` does not match `"score"`), and `_has_arc_token` is `False`.
+- `_metadata_marks_candidate` returns `False`: none of `("experiment", "schema", "artifact_kind", "task_kind", "result_path", "tags")` is present, and `_looks_like_arc_solve_payload` returns `False` because none of the 7 `ARC_SOLVE_EVIDENCE_KEYS` is present.
+- Both `lint_results_dir("results")` and explicit `lint_paths(["results/experiment_4501_ls20_score.json"])` hit `continue` without ever calling `validate_arc_solve_artifact`, so `main()` reports `"ok": true, "issue_count": 0` and exits `0`.
+
+Separately, `results/arc_solve_ls20.json` with the same violations is never even inspected by `lint_results_dir("results")` because `root.rglob("experiment_*.json")` ignores filenames that do not start with `experiment_`.
+
+## MISSED INPUT
+- `results/experiment_4501_ls20_score.json` with payload `{"experiment_name": "ls20_score_eval", "target_game": "ls20", "inference_substrate": "live_llm_inference", "honest_verdict": "partial: 2/5 levels", "score": 0.4}` (skipped by both `discover_candidate_artifacts` and `lint_paths`).
+- `results/arc_solve_ls20.json` (skipped by `discover_candidate_artifacts` because it lacks the `experiment_` prefix).
+- Nested metadata `"experiment": {"name": "arc_solve_ls20"}` (skipped because `_value_marks_candidate` ignores `Mapping`) and multi-game `"target_games": ["ls20", "ft09"]` (skipped because `_looks_like_arc_solve_payload` requires scalar `target_game: str`).
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+This guard combines narrow positive heuristics (`"experiment_*.json"`, `PATH_MARKERS`, `METADATA_KEYS`, and `ARC_SOLVE_EVIDENCE_KEYS`) with a default-skip `continue` branch in `lint_paths` and fail-open fallbacks on missing directories (`if not root.exists():` -> `return []`) and unreadable or non-dict JSON (`except (OSError, json.JSONDecodeError):` -> `return {}`). Simply adding a few tokens will not close the structural holes: the guard should scan all JSON artifacts in the target directory, fail closed on missing directories and unreadable/malformed files, recursively inspect metadata mappings, and trigger `validate_arc_solve_artifact` whenever an artifact declares `"inference_substrate"` or verdict fields rather than relying on an opt-in sample of historical filenames and keys.
+
+
+## arc_count_integrity_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent inflated, unverified, provisional-polluted, or non-reproducible ARC reproduced-level counts and invalid submission-package replay claims from being committed in the solve registry or submission-package artifacts.
+
+## FINDINGS
+1. **Silent non-firing — fail-open YAML reading (Question 8)**: `_read_yaml_mapping` catches `except (OSError, yaml.YAMLError):` and executes `return {}` (and also returns an empty dict if the parsed YAML is not a mapping). In `lint_registry_payload`, an empty mapping yields zero reproduced entries, expected total 0, and actual total 0, so `actual_total != expected_total` is false and the guard exits 0 with zero issues. A deleted, unreadable, truncated, merge-conflicted, or syntactically broken `ops/arc_solve_registry.yaml` silently passes. (`_read_json_mapping` similarly swallows `except (OSError, json.JSONDecodeError):` with `return {}`, failing closed only indirectly because `submitted_to_leaderboard` and `per_game_replay_validation` checks fail on an empty dict rather than reporting a read/parse error.)
+2. **Silent non-firing — tautological action-sequence check (Questions 2 & 6)**: In `_default_submission_replay`, the guard extracts `sequence = _action_sequence(row)` from the untrusted submission row and writes `result["expected_action_sequence"] = list(sequence)` instead of deriving the expected sequence from `plan = exp4460.resolve_replay_plan(entry, root)`. Consequently, the `SUBMISSION_ACTION_SEQUENCE_MISMATCH` branch in `lint_submission_package_payload` compares `_action_sequence(row)` against a copy of itself and can never fire in real execution (only under injected mock callbacks).
+3. **Silent non-firing — deterministic 3-game replay cap (Question 2)**: `lint_registry_payload` defaults to `DEFAULT_REGISTRY_REPLAY_SPOT_CHECK = 3` and selects games via `_registry_replay_sample` using a deterministic sort on live-vs-reproduced gap, descending `levels_reproduced`, and game name. Any 4th or lower-ranked game in `ops/arc_solve_registry.yaml` is permanently excluded from replay verification by default; inflating its `levels_reproduced` while updating `reproducible_total_levels` to match passes with zero issues.
+4. **Default branches disable verification (Question 8b)**:
+   - `lint_paths` only checks `path.name == REGISTRY_RELATIVE_PATH.name` and `path.name == SUBMISSION_PACKAGE_RELATIVE_PATH.name`, with a silent no-op default for every other path; unrecognized registry or submission-package filenames passed to the CLI silently exit 0.
+   - `lint_registry_payload` handles `if replay is None:` with `continue` (silent pass), and `lint_submission_package_payload` guards replay verification with `if replay is not None:`, leaving `replay_ok = metadata_ok` and still executing `valid_total += counted`. Any `replay_entry_fn` or `replay_row_fn` returning None silently exempts the row.
+5. **Pattern lists narrower than the concept (Question 3)**:
+   - `SUBMISSION_PACKAGE_RELATIVE_PATH = Path("results/experiment_4460_submission_package_prep.json")` hardcodes a single experiment filename rather than matching submission-package artifacts generally; any subsequent experiment's submission package or renamed package is completely ignored.
+   - `_sc25_transition_issues` hardcodes the single game `"sc25"` and receives only rows surviving `_reproduced_entries`'s filter `if _as_int(row.get("levels_reproduced")) > 0:`, missing provisional inflation from other games or from `"sc25"` when its `levels_reproduced` is 0.
+   - `_reproduced_entries` silently ignores a non-list `games` field, non-mapping rows, and rows with negative or non-integer `levels_reproduced` (coerced to 0 by `_as_int`), and `lint_submission_package_payload` silently skips rows where `if counted <= 0:` is true.
+6. **Scope holes (Question 4)**:
+   - Only two exact basenames (`REGISTRY_RELATIVE_PATH.name` and `SUBMISSION_PACKAGE_RELATIVE_PATH.name`) are inspected; all other results artifacts, newer submission packages, docs, READMEs, and specs claiming ARC reproduced counts are untouched.
+   - The guard reads working-tree files from disk rather than staged git index content, so unstaged edits hide staged violations and deleting the registry file triggers the fail-open `_read_yaml_mapping` bug.
+   - No cross-file check verifies that `total_reproduced_levels_in_package` or per-game `reproduced_levels` in the submission package matches `ops/arc_solve_registry.yaml`; `_default_submission_replay` even overwrites `entry["levels_reproduced"] = counted` with the package's own claim and falls back to `{"game": game}` if the game is missing from the registry.
+7. **Accidental bypasses (Question 5)**:
+   - Duplicate game rows: neither `lint_registry_payload` nor `lint_submission_package_payload` rejects duplicate `game` entries in `games` or `per_game_replay_validation`. A careless append or merge that duplicates one valid game row causes both rows to replay cleanly and double-count toward `reproducible_total_levels` or `total_reproduced_levels_in_package` with exit code 0.
+   - Running with `--skip-replay` or low `--max-registry-replays` / `--max-package-replays` silently skips replay checks while returning exit code 0.
+8. **Untested / double-covered rules (Question 6)**:
+   - `SUBMISSION_ACTION_SEQUENCE_MISMATCH` is dead under `_default_submission_replay` because `expected_action_sequence` is copied from `_action_sequence(row)`.
+   - `_sc25_transition_issues` (emitting `SC25_PROVISIONAL_COUNTED_AS_REPRODUCED`) only fires when `sc25_remaining` is positive and `if actual_total != expected_total + sc25_remaining:` does not return early, which implies `actual_total != expected_total`; as a commit-refusal gate it is strictly double-covered by `REGISTRY_TOTAL_MISMATCH` / `PROVISIONAL_INFLATION` immediately above it (though unit tests asserting that specific issue kind would fail if deleted).
+9. **Hardcoded absolute paths, pre-work metrics, and tracked-state writes (Questions 7, 8c, 9)**: None found in this file. `REPO_ROOT = Path(__file__).resolve().parents[1]` and `_infer_repo_root` derive paths dynamically, no pre-work timing metrics are computed, and this script performs no file writes itself.
+
+## COUNTEREXAMPLE
+1. Corrupt or deleted registry: `ops/arc_solve_registry.yaml` containing a YAML syntax error (e.g. `<<<<<<< HEAD` merge conflict marker) or deleted from disk -> `_read_yaml_mapping` catches `(OSError, yaml.YAMLError)` and returns `{}` -> `lint_registry_payload` sees `expected_total = 0` and `actual_total = 0` -> exits `0` (`{"ok": true, "issue_count": 0, "issues": []}`).
+2. Unreplayed 4th game inflation: `ops/arc_solve_registry.yaml` with `reproducible_total_levels: 14` and 4 games: `g1` (`levels_reproduced: 5`), `g2` (`levels_reproduced: 4`), `g3` (`levels_reproduced: 3`), and `g4` (`levels_reproduced: 2`, where `g4` actually replays to level 0) -> `expected_total == actual_total == 14`, `_registry_replay_sample` selects only `[g1, g2, g3]` (`DEFAULT_REGISTRY_REPLAY_SPOT_CHECK = 3`), `g4` is never replayed -> exits `0`.
+3. Duplicate row double-counting: `results/experiment_4460_submission_package_prep.json` with `submitted_to_leaderboard: false`, `total_reproduced_levels_in_package: 10`, and `per_game_replay_validation` containing two identical valid entries for `ls20` with `reproduced_levels: 5` -> both rows pass metadata and replay checks, `valid_total` sums to `10` -> exits `0`.
+4. New submission-package filename: `results/experiment_4461_submission_package_prep.json` with `submitted_to_leaderboard: true` and `total_reproduced_levels_in_package: 999` passed to `main(["results/experiment_4461_submission_package_prep.json"])` -> `lint_paths` ignores it because `path.name != "experiment_4460_submission_package_prep.json"` -> exits `0`.
+5. Divergent `action_sequence`: a row in `results/experiment_4460_submission_package_prep.json` whose `action_sequence` differs from the banked replay plan -> `_default_submission_replay` sets `result["expected_action_sequence"] = list(sequence)` from the row itself -> `SUBMISSION_ACTION_SEQUENCE_MISMATCH` never triggers.
+
+## MISSED INPUT
+- File path `results/experiment_4461_submission_package_prep.json` (any submission-package artifact not named `experiment_4460_submission_package_prep.json`)
+- Syntactically invalid or deleted `ops/arc_solve_registry.yaml` (e.g., containing `<<<<<<< HEAD`)
+- A 4th+ game row in `ops/arc_solve_registry.yaml` with inflated `levels_reproduced` (e.g., `levels_reproduced: 2` when replay reaches `0`) and matching `reproducible_total_levels`
+- Duplicate `game` rows in `ops/arc_solve_registry.yaml` (`games`) or `results/experiment_4460_submission_package_prep.json` (`per_game_replay_validation`)
+- A submission-package row whose `action_sequence` differs from the banked replay plan
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+The guard has multiple independent silent-non-firing defects across its core enforcement mechanisms: `_read_yaml_mapping` fails completely open on missing or broken YAML, `_default_submission_replay` echoes the row's own sequence back as expected so `SUBMISSION_ACTION_SEQUENCE_MISMATCH` is dead in production, `DEFAULT_REGISTRY_REPLAY_SPOT_CHECK = 3` permanently exempts the 4th+ registry game from replay, and `lint_paths` silently ignores every submission package not matching the hardcoded `SUBMISSION_PACKAGE_RELATIVE_PATH` basename. Fixing this properly requires redesigning error handling to fail closed, replacing the tautological replay comparison and `if replay is None:` skip with strict verification against banked plans, deduplicating games, and matching submission packages by schema or pattern rather than a single experiment filename.
+
+
+## arc_llm_on_liveness_lint.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent any ARC result row that claims LLM-on execution from passing when its own instrumentation shows the generator was dead, non-producing, mostly failed, unstable, or contradicted by its validity stamp.
+
+## FINDINGS
+1. **Silent non-firing via early `WITNESS_MISSING` short-circuit (Q2, Q8b):** In `check_row`, `if healthy_after is None and "llm_on_row_valid" not in row:` immediately returns a `WARN` (`WITNESS_MISSING`) before running `NO_COMPLETIONS`, `CONTENT_ONLY_FAILURE`, `MOSTLY_FAILED_CALLS`, `WITNESS_SELF_CONTRADICTORY`, or `SERVER_STORM`. Any LLM-on row that omits `generator_healthy_after` and `llm_on_row_valid` while recording zero `responses`, all `errors`, or `server_storm_suspected` as True exits 0.
+2. **Silent non-firing via early `WITNESS_UNAVAILABLE` short-circuit (Q2, Q8b):** `if sentinel or witness_error:` returns a `WARN` (`WITNESS_UNAVAILABLE`) before checking `DEAD_GENERATOR`, `SERVER_STORM`, or `VALID_STAMP_WRONG`. A row whose witness errored (`liveness_witness_error` set or negative count) while `generator_healthy_after` is False, `server_storm_suspected` is True, or `llm_on_row_valid` is stamped True passes with 0 FAILs.
+3. **Silent non-firing when `GENERATOR_PARTIAL_FAILURES` masks `STAMP_FALSE_UNEXPLAINED` (Q2):** The disagreement check tests `if stamp is False and not findings:` instead of checking `hard = [f for f in findings if f["severity"] == "FAIL"]` (exempting only `LLM_TIER_NEVER_ENGAGED`). On a row where `errors` is up to half of `calls` (so `frac > _MOSTLY_FAILED_FRACTION` is False, emitting only the `WARN` `GENERATOR_PARTIAL_FAILURES`) and the harness stamped `llm_on_row_valid` as False, `findings` is non-empty, so `STAMP_FALSE_UNEXPLAINED` is suppressed and the gate exits 0.
+4. **Silent non-firing on `content_failures` with positive `responses` and on missing `responses` (Q2):** `if isinstance(errors, int) and errors > 0 and isinstance(responses, int) and responses > 0:` only runs when both `errors` and `responses` are positive ints and computes `frac` solely from `errors`. A row with 1 response and 19 `content_failures` (with `errors` equal to 0), or a row with `calls` and `errors` positive but `responses` omitted or None, produces zero findings.
+5. **Silent non-firing on `STAMP_FALSE_UNAUDITABLE` rows and uninspected validity fields (Q2, Q3, Q8b):** Inside `if stamp is False and not findings:`, `if not isinstance(llm, dict):` downgrades the finding to `WARN` (`STAMP_FALSE_UNAUDITABLE`, which is also missing from `WARN_CODES`, and neither `WARN_CODES` nor `FAIL_CODES` is referenced in the module). Because `check_row` never checks `generator_valid`, `terminal_state` (such as `"generator_invalid"`), or `generator_healthy_before`, a parent row that failed generator validation before creating an `llm` block and stamped `llm_on_row_valid` as False exits 0.
+6. **Silent non-firing in `_claims_llm_on` escape-hatch check (Q2):** When `llm_tier_operational` is False, the primitive override `if (isinstance(calls, int) and calls > 0) or (isinstance(responses, int) and responses > 0):` ignores `errors`, `content_failures`, `generator_healthy_after`, and `server_storm_suspected`. A row in the pre-`calls` shape with `llm_tier_operational` False, `responses` 0, `errors` positive, and `generator_healthy_after` False is treated as LLM-off and skipped.
+7. **Pattern list narrower than its concept and silent default skip in `_is_row` (Q2, Q3, Q8b):** `_is_row` dispatches through three hardcoded checks (`"llm_enabled" in obj`, `isinstance(obj.get("induction_attempts_llm_reached"), int)`, and `"induction_attempts" in obj and ("game" in obj or "actions" in obj)`) and terminates with `return False`, which `walk_rows` treats as permission to skip silently. It misses rows declaring `llm_tier_operational` without `llm_enabled`, and misses per-game cell dicts carrying `generator_healthy_after`, `llm_on_row_valid`, `server_storm_suspected`, or an `llm` block when `llm_enabled` sits on an enclosing run/config dict rather than on each cell.
+8. **Fail-open on IO and JSON parse errors (Q8):** In `scan_paths`, `open(f)` and `json.load(fh)` are wrapped in `except Exception:` followed by `unreadable.append(f)` and `continue`. `main` never treats `files_unreadable` as an error: `blocking = report["n_fail_new"] if args.baseline else report["n_fail"]` and `return 0 if (args.warn_only or blocking == 0) else 1` return 0 even when target files are corrupted, truncated mid-crash, or missing—contradicting the docstring claim of exit code 2 on IO error. (By contrast, `apply_baseline` fails closed with `known = set()` on baseline read errors.)
+9. **Scope holes (Q4):** `scan_paths` only scans `glob.glob(os.path.join(p, "**", "*.json"), recursive=True)`, missing JSONL, CSV, and Markdown outputs; default scanning is limited to `results` (and pre-commit is documented as `results/*.json`, which if non-recursive misses subdirectories); `scripts/research_conductor.py:_log_experiment_completion` is documented as advisory only; `walk_rows` checks each dict independently with no parent/child correlation (affecting both `raw_row_summary` and top-level-config-plus-child-cell layouts).
+10. **Accidental bypass (Q5):** `_finding_key` is `f"{f['file']}::{f['json_path']}::{f['code']}"` with no content hash or run identifier, so a new broken run overwriting a baselined file at the same path and `json_path` with the same code is silently grandfathered. Running from any working directory other than the repo root makes default `["results"]` non-existent, hitting `except Exception:` and exiting 0. Passing `--warn-only` or invoking `--write-baseline` also clears the gate.
+11. **Untested patterns (Q6):** `self_test` never exercises `_is_row` shape-2 branches (`induction_attempts_llm_reached`, or `induction_attempts` with `game`/`actions`), `_claims_llm_on` `llm_tier_operational` handling and its primitive override, `WITNESS_UNAVAILABLE`, `STAMP_FALSE_UNAUDITABLE`, the `total = errors + responses` fallback when `calls` is absent, `scan_paths`, or `apply_baseline`. Deleting any of those paths leaves `self_test` green.
+12. **Hardcoded absolute write target (Q7):** None found—no home-directory absolute path is baked in. However, `DEFAULT_BASELINE` (`os.path.join("ops", "arc_llm_on_liveness_baseline.json")`) and default `["results"]` are CWD-relative rather than derived from the script location, causing CWD-dependent fail-open scans and misdirected `--write-baseline` writes.
+13. **Metric computed before work (Q8c):** None found in this file.
+14. **Test/side-effect mutation of tracked state (Q9):** Normal scans and `self_test` are read-only; only `--write-baseline` without a custom path overwrites the fixed tracked file `ops/arc_llm_on_liveness_baseline.json`, which is gated behind an explicit CLI flag (though a test invoking `main` with `--write-baseline` and no temp path would mutate tracked state).
 
 ## COUNTEREXAMPLE
 ```json
 {
-  "experiment_id": "exp_4102_substrate_rerun",
-  "flagged_adversarial": {
-    "principle": "Manually audited on 2026-07-15; cleared pending substrate recheck",
-    "value": false
-  },
-  "corrigendum_note": "2026-07-15 operator note: wall_time_s reflects cached embeddings; preserve for audit trail.",
-  "corrigendum_pending": {
-    "principle": "Pending review items",
-    "value": []
-  },
-  "auroc": 0.9999
+  "llm_tier_operational": true,
+  "game": "dc22",
+  "actions": 400,
+  "llm": {"calls": 10, "responses": 0, "errors": 10},
+  "generator_healthy_after": false,
+  "server_storm_suspected": true,
+  "llm_on_row_valid": false
 }
 ```
-When `verify_artifact(p)` emits a critical flag on this artifact:
-- `stamp_provenance.is_stamped(d)` unwraps `flagged_adversarial` to `False`, so the artifact enters stamping.
-- On `apply=False`, `backfill_stamps` succeeds and reports the artifact as ready to stamp.
-- On `apply=True`, `d.setdefault("corrigendum_pending", []).extend(crit)` throws `AttributeError: 'dict' object has no attribute 'extend'`, crashing the entire sweep before any subsequent path in `paths` is processed.
-- Even if `corrigendum_pending` were absent or a bare list, `apply=True` executes `d["corrigendum_note"] = (...)`, permanently destroying the operator's `corrigendum_note` and erasing the principle wrapper on `flagged_adversarial`.
+Trace: `walk_rows` calls `_is_row(obj)`. None of `"llm_enabled" in obj`, `induction_attempts_llm_reached`, or `induction_attempts` is present, so `_is_row` returns `False`, `check_row` is never called, and the guard exits 0.
 
-## MISSED INPUT
-1. An unstamped fabricated artifact whose fields trigger a `TypeError`/`AttributeError` inside `verify_artifact(p)` (e.g., a principle-wrapped numeric field like `{"principle": "wall time", "value": 0.0001}` hitting an un-unwrapped check): `except Exception: continue` silently drops it, leaving it unstamped and absent from `out`.
-2. Any unstamped fabricated artifact flagged by `verify_artifact(p)` with `{"kind": "DURATION_TOO_SHORT", "severity": "critical"}` for a non-LLM compute workload or an unrecognized live-model field schema (e.g., `{"inference_substrate": "pytorch_gpu_training", "duration_s": 0.0001, "honest_verdict": "trained_classifier_converged"}`) where `_claims_live_model(d)` returns `False`: silently skipped and omitted from `out`, even when called with `kinds_filter=("DURATION_TOO_SHORT",)`.
-3. Any unstamped fabricated artifact appearing in `paths` after an artifact with `"corrigendum_pending": false` or `"corrigendum_pending": {"principle": "...", "value": []}` during an `apply=True` run, because the unhandled `AttributeError` aborts the loop before reaching it.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`backfill_stamps` violates its own `NON-DESTRUCTIVE` contract by unconditionally overwriting existing `corrigendum_note` and `d[stamp_provenance.PROVENANCE_FIELD]` entries, and crashes mid-sweep on `d.setdefault("corrigendum_pending", []).extend(crit)` whenever `corrigendum_pending` is principle-wrapped or any non-`list` value. Simultaneously, bare `except Exception:` `continue` blocks around `json.loads(p.read_text())` and `verify_artifact(p)` plus the undocumented `DURATION_TOO_SHORT` suppression make verification crashes and filtered critical flags indistinguishable from clean passes. Fixing this requires preserving/appending existing corrigendum fields safely, reporting parse/verification errors explicitly in `out` instead of swallowing them, and reconciling the docstring, `kinds_filter`, and the `DURATION_TOO_SHORT` guard.
-
-
-## adversarial_verify.py::main
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`main` provides the CLI entrypoint to verify specified artifact files or sweep a milestone range, and implements a completion-gate `--backfill` mode that scans `results/` and stamps unstamped real-critical artifacts.
-
-## FINDINGS
-1. **Class E / CLI dispatch bug (`--backfill` ignores `args.artifacts` and `args.milestone_range` while mutating default `results/`):** Inside `if args.backfill:`, `main` never checks whether `args.artifacts`, `args.milestone_range`, or `args.json` were supplied. Because `--results-dir` defaults to `Path(__file__).resolve().parent.parent / "results"`, invoking `--backfill` with `--apply` and a positional `artifacts` path (or `--milestone-range`) silently ignores the user's scope and executes `backfill_stamps(paths, apply=args.apply, kinds_filter=kinds_filter)` across every matching file in the tracked `results/` directory. Conversely, passing `--apply`, `--high-precision-only`, or `--since-hours` without `--backfill` is silently ignored without error.
-2. **Class A / B / F (Silent non-firing from narrow non-recursive glob and exit code 0 on empty scans):** The `--backfill` help text claims to scan `results/` as a completion-gate backstop, but `paths = sorted(args.results_dir.glob("experiment_*.json"))` hardcodes a top-level filename pattern standing in for the concept of all experiment artifacts in `results/`. It silently omits artifacts in subdirectories of `results/` (non-recursive glob) and any artifact not named with that exact prefix, even though `verify_artifact(Path(a))` accepts any path. Worse, unlike the normal verification branch (`if not reports:` returning `return 2`), `return 1 if recs else 0` exits 0 when zero files are scanned — including when `--results-dir` does not exist — making a blind or misconfigured gate indistinguishable from a clean pass.
-3. **Question 4 (Boundary and falsy-zero bug on `--since-hours`):** `if args.since_hours is not None:` checks for `None`, while `win = f", last {args.since_hours}h" if args.since_hours else ""` checks truthiness. When `--since-hours` is 0, `cutoff = time.time() - args.since_hours * 3600.0` filters out all existing artifacts via `paths = [p for p in paths if p.stat().st_mtime >= cutoff]`, yet `win` evaluates to an empty string so the printed summary hides that a zero-hour filter was applied and `main` exits 0. Negative values of `--since-hours` are likewise accepted without validation, pushing `cutoff` into the future so every artifact is silently skipped with exit code 0.
-4. **Class C (Entire function excluded from coverage):** `def main(argv: list[str]) -> int:  # pragma: no cover` marks the whole CLI `# pragma: no cover`, so deleting or breaking any option branch (`--high-precision-only`, `--since-hours`, `--json`, `--milestone-range`, or `--apply`) will not trigger a coverage failure.
-5. **Other audit classes:** Class D is clean (`--results-dir` is derived from `Path(__file__).resolve().parent.parent / "results"`, not a hardcoded absolute path), Class G does not apply, and `main` reads internal report dicts from `verify_artifact(Path(a))`, `sweep_milestone_range`, and `backfill_stamps` rather than raw artifact JSON (though `r.get('exp_id')` and `r.get('title')` rely on upstream unwrapping for readable output).
-
-## COUNTEREXAMPLE
-`main(["adversarial_verify.py", "--backfill", "--apply", "/tmp/scratch/experiment_9999.json"])`: an operator or test trying to stamp a single isolated scratch file passes it as a positional `artifacts` argument. `main` accepts the arguments without error, ignores `/tmp/scratch/experiment_9999.json`, and runs `backfill_stamps(..., apply=True)` against every `experiment_*.json` in the live repository `results/` directory, mutating tracked research artifacts on disk. Similarly, `main(["adversarial_verify.py", "--backfill", "--since-hours", "0"])` silently filters out all files, omits the time window from the summary output, and exits `0`.
-
-## MISSED INPUT
-`results/phase2/experiment_4001_ablation.json` (an unstamped critical artifact in a subdirectory of `results/`) or `results/benchmark_3950_eval.json` (an unstamped critical artifact in `results/` without the `experiment_` prefix), as well as a typo'd `--results-dir` path such as `results_staging/`: `args.results_dir.glob("experiment_*.json")` silently matches nothing for all three and `--backfill` exits `0` as if the completion gate passed cleanly.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`main` accepts mutually incompatible CLI options (`--backfill` alongside `artifacts`, `--milestone-range`, and `--json`) without validation, allowing a targeted `--backfill` `--apply` invocation to silently mutate the live `results/` directory. Simultaneously, the completion-gate backstop uses a narrow non-recursive `args.results_dir.glob("experiment_*.json")` and executes `return 1 if recs else 0` even when zero files are scanned (such as a nonexistent `--results-dir` or non-positive `--since-hours`), turning misconfiguration into a silent pass. Fixing this requires explicit mode separation/validation, positive bounds checking on `--since-hours`, non-zero exit when `--results-dir` is missing or matches zero artifacts, and removing `# pragma: no cover` so the CLI is tested.
-
-
-## worktree_import_guard.py
-
-**Verdict:** `MINOR_RISK`
-
-## VERDICT
-MINOR_RISK
-
-## CONCEPT
-Refuse a test run when `import carnot` resolves to a checkout directory different from the checkout the tests were loaded from.
-
-## FINDINGS
-1. **Silent override bypass vulnerable to leaked shell exports (Q2, Q5).** In `check`, `if os.environ.get(OVERRIDE_ENV) == "1":` executes `return` silently with no warning or stderr notice, and performs no check that `package_dir` is an `INSTALLED` package rather than another source checkout or worktree. The module's own comment flags an `export outliving its session` as a real failure mode on this machine (for `PYTHONPATH`), yet `CARNOT_ALLOW_FOREIGN_CARNOT_IMPORT` has the same shell-leak failure mode and disables the guard with zero visible indication.
-2. **Core matcher has no silent non-firing bug on its inputs (Q2, Q3).** `foreign_import_reason` resolves both `tests_root.resolve()` and `package_dir.resolve()` and allows only exact equality `package_dir == tests_root / "python" / "carnot"`. There is no open-ended pattern list narrower than the concept; nested worktrees, nested clones, and site-packages paths are all refused.
-3. **Scope holes and unverified caller wiring (Q4, Q5).** This file only exports `foreign_import_reason` and `check` with no hook registration or caller visible here, so enforcement depends entirely on where callers invoke `check`. Even when wired into `pytest` startup, it does not cover: (a) non-`pytest` runs in a worktree (standalone scripts, python -c invocations, unittest runs, or mutation-proof scripts run directly), (b) `pytest` runs with conftest disabled or targeting paths outside the calling conftest tree, (c) child subprocesses spawned by tests with a sanitized environment that drops `PYTHONPATH` (or isolated Python flags) and silently fall back to the main checkout's `carnot`, and (d) code outside `python/carnot/` (other packages, scripts, or binaries).
-4. **No redundant/shadowed branches (Q6).** The file contains only three branches (`package_dir == tests_root / "python" / "carnot"`, `if os.environ.get(OVERRIDE_ENV) == "1":`, and `reason is not None`); none is double-covered by another rule, though test coverage itself cannot be verified from this file alone.
-5. **No hardcoded write targets, fail-open error handlers, default-allow branches, pre-work metrics, or state mutations (Q7, Q8, Q8b, Q8c, Q9).** The module performs no filesystem writes, contains no exception-swallowing fallbacks (errors propagate and fail closed, and mismatches raise `RuntimeError`), defaults to refusing unless exact equality holds (`return None` is the positive-match branch only), reads no timing/size metrics, and is a pure read-only check requiring no tracked-file fixtures.
-
-## COUNTEREXAMPLE
-1. Lingering override export: an agent runs `export CARNOT_ALLOW_FOREIGN_CARNOT_IMPORT=1` once to test an installed wheel, forgets to unset it, then runs pytest in a worktree without `PYTHONPATH`. `check(Path("/home/x/carnot/.claude/worktrees/agent-abc"), Path("/home/x/carnot/python/carnot"))` silently returns `None` with no warning, even though both paths are source checkouts.
-2. Scrubbed-env subprocess: an agent runs `PYTHONPATH=/home/x/carnot/.claude/worktrees/agent-abc/python .venv/bin/pytest`, so `check()` passes in the pytest process, but a test executes `subprocess.run([".venv/bin/python", "-c", "import carnot; ..."], env={"PATH": os.environ["PATH"]})` (or passes `-I`), dropping `PYTHONPATH` and silently importing `/home/x/carnot/python/carnot`.
-
-## MISSED INPUT
-none found
-
-## RECOMMENDATION
-KEEP
-
-## RATIONALE
-The core check in `foreign_import_reason` is tight, pure, read-only, and fail-closed: exact equality on resolved canonical paths (`package_dir == tests_root / "python" / "carnot"`) leaves no narrow-pattern gap for foreign checkouts, nested worktrees, or nested clones. The only real risks are operational and architectural -- `check` returns silently when `OVERRIDE_ENV` is left exported in a shell, and any execution path outside the calling `pytest` process (such as standalone scripts or scrubbed-environment subprocesses) bypasses it -- so emitting a warning whenever `OVERRIDE_ENV` suppresses a mismatch is worth adding, while keeping the guard design intact.
-
-
-## capstone_milestone_rot_lint.py
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CONCEPT
-Prevent capstone code from failing or raising when the live roadmap file's current milestone has moved past the capstone's frozen milestone constant, so modules and test collection do not rot on every roadmap advance.
-
-## FINDINGS
-1. **Silent non-firing via cross-function split or imported roadmap loader/path (Q2, Q4, Q5).** `violations` requires the live roadmap read and the milestone refusal to live inside the same function (`if not _reads_roadmap(node, aliases):` followed by `_refuses_on_milestone`). If a module extracts a helper function that reads `ROADMAP_RELATIVE_PATH` and returns the parsed YAML, and `build_artifact` calls that helper and raises when the milestone does not match `MILESTONE`, the helper passes `_refuses_on_milestone` (no refusal) and `build_artifact` is skipped by `_reads_roadmap` (the helper is a function definition, not in `_roadmap_alias_names`). The same silent pass occurs if the roadmap path constant or loader is imported from another module so `research-roadmap.yaml` never appears locally.
-2. **Pattern lists and AST matchers narrower than the concept (Q2, Q3).**
-   - `MILESTONE_CONST` only matches an unannotated column-0 assignment to the exact name `MILESTONE` with a four-digit-year, two-digit-month, numeric format; `if not MILESTONE_CONST.search(text):` skips the entire file on a type-annotated constant, an indented class attribute, an imported `MILESTONE`, an inline milestone string, or any other constant name (such as a prefixed milestone constant). `_mentions_milestone` and `_is_milestone_guard` also hardcode `c.id == "MILESTONE"`.
-   - `_roadmap_alias_names` filters strictly on `if not isinstance(node, ast.Assign):`, missing Python annotated assignments, tuple unpacking, and two-hop aliases (where one constant holds the filename and a second holds the joined path).
-   - `_refuses_on_milestone` checks only whether `MILESTONE` appears directly in `n.test` and whether failure uses `ast.Assert` or `ast.Raise`. Assigning the comparison to a local boolean before the branch, failing via an exit or test-framework helper instead of raising, or placing a sibling raise inside a nested block (since `if not isinstance(later, ast.Raise):` only matches a direct raise statement) all pass silently.
-   - `if any(isinstance(b, ast.Return) for s in between for b in ast.walk(s)):` treats any `ast.Return` anywhere between the guard and the sibling raise—including an unrelated early-return branch or a return inside a nested helper function traversed by `ast.walk(s)`—as a history-recovery fallback.
-3. **Whole-function bypass via `_REPLAY_HELPERS` (Q2, Q3, Q5).** `_recovers_from_history` returns true whenever a function calls any attribute or symbol named `_replay_bytes` or `receipt_bytes` anywhere in its body, and `violations` immediately skips the entire function (`if _recovers_from_history(node):`). It never checks that the replay helper is what produced the roadmap data. A capstone `build_artifact` that calls `_replay_bytes` for an unrelated receipt while still reading live `research-roadmap.yaml` and raising on `MILESTONE` is silently exempted.
-4. **Scope holes (Q4, Q5).**
-   - `violations` only inspects `ast.FunctionDef | ast.AsyncFunctionDef`; module-level code that reads the live roadmap and asserts or raises against `MILESTONE` (the exact collection-time failure mode motivating the guard) is ignored.
-   - When invoked without path arguments, `main` only scans `(REPO / "python" / "carnot").glob("experiment_*capstone*.py")` non-recursively. It misses test modules (such as `tests/python/test_experiment_6659_v580_capstone.py`, which can read the live roadmap directly), subdirectories, helper modules without capstone in the filename, and scripts outside that directory.
-   - Passing a directory path or non-Python path on the command line bypasses the default glob, gets dropped by `[p for p in paths if p.suffix == ".py"]`, and still prints `len(paths)` as checked with exit code 0.
-   - `args = [a for a in argv[1:] if not a.startswith("-")]` silently discards all flag arguments, so an unrecognized flag taking a value causes the value to be treated as a path (or silently ignored if it does not end in .py).
-5. **Untested / decorative rules (Q6).** The three refusal patterns in `_refuses_on_milestone` (assert, inline if-raise, sibling raise) cover distinct AST shapes and none is purely subsumed by another, though external test coverage cannot be verified from this file alone. `_has_guard_then_sibling_raise` is never called by the guard itself (documented as a helper for tests).
-6. **Hardcoded absolute write target (Q7).** None found: `REPO = Path(__file__).resolve().parents[1]` derives the repo root from the script location and the guard is read-only.
-7. **Failure mode on error and silent-skip defaults (Q8, Q8b).** Per-file I/O and syntax errors fail closed (`except (OSError, SyntaxError) as exc:`). However, if the default glob in `main` matches zero files (e.g., if the script is relocated so `REPO` resolves to the wrong directory or the layout changes), `main` fails open and exits 0. In addition, four default branches silently disable verification rather than flagging unrecognized structure: `if not MILESTONE_CONST.search(text):`, `if not _reads_roadmap(node, aliases):`, `if _recovers_from_history(node):`, and the terminal `return None` of `_refuses_on_milestone`.
-8. **Pre-work metric and tracked-state mutation (Q8c, Q9).** None found for pre-work duration metrics (other than `len(paths)` counting arguments prior to the .py filter) or tracked-state writes.
-
-## COUNTEREXAMPLE
-```python
-from pathlib import Path
-import yaml
-
-REPO = Path(__file__).resolve().parents[1]
-MILESTONE = "2026.08.580"
-ROADMAP_RELATIVE_PATH = REPO / "research-roadmap.yaml"
-
-
-def _load_live_roadmap() -> dict:
-    return yaml.safe_load(ROADMAP_RELATIVE_PATH.read_text(encoding="utf-8"))
-
-
-def build_artifact() -> dict:
-    roadmap = _load_live_roadmap()
-    if roadmap.get("milestone") != MILESTONE:
-        raise ValueError(f"expected live roadmap milestone {MILESTONE}")
-    return {"milestone": MILESTONE}
+Second counterexample (hits `check_row` directly):
+```json
+{
+  "llm_enabled": true,
+  "game": "dc22",
+  "actions": 400,
+  "llm": {"calls": 20, "responses": 0, "errors": 20},
+  "server_storm_suspected": true
+}
 ```
-Running `violations` on this file returns `[]` and `main` exits `0`: `_load_live_roadmap` matches `_reads_roadmap` but has no milestone refusal, while `build_artifact` has the refusal but fails `_reads_roadmap` because `_load_live_roadmap` is not in `_roadmap_alias_names`.
+Trace: `check_row` hits `if healthy_after is None and "llm_on_row_valid" not in row:` and returns `[WITNESS_MISSING (WARN)]` before checking `NO_COMPLETIONS` or `SERVER_STORM`, exiting 0.
 
 ## MISSED INPUT
-1. A capstone module that loads `research-roadmap.yaml` via a helper function `_load_live_roadmap()` (or imported `from carnot.roadmap import load_roadmap`) and validates `roadmap["milestone"] != MILESTONE` with `raise ValueError(...)` in `build_artifact()`.
-2. A capstone using type annotations: `MILESTONE: Final[str] = "2026.08.580"` or `ROADMAP_RELATIVE_PATH: Path = REPO / "research-roadmap.yaml"`.
-3. A `build_artifact()` function that calls `_replay_bytes(receipt_path)` for an unrelated receipt while also reading live `research-roadmap.yaml` and raising on `roadmap["milestone"] != MILESTONE`.
-4. A function storing `matches = roadmap.get("milestone") == MILESTONE` and raising inside `if not matches:`, or performing the live-roadmap check at module scope or inside `tests/python/test_experiment_*capstone*.py`.
+1. An LLM-on row using `llm_tier_operational: true` (without `llm_enabled`) alongside `generator_healthy_after: false` and `llm.responses: 0` (skipped by `_is_row`).
+2. An LLM-on row with `llm_enabled: true`, `llm: {"calls": 20, "responses": 0, "errors": 20}`, and `server_storm_suspected: true`, omitting `generator_healthy_after` and `llm_on_row_valid` (short-circuited to WARN by `WITNESS_MISSING`).
+3. An LLM-on row with `llm_enabled: true`, `llm: {"calls": 10, "responses": 5, "errors": 5}`, `generator_healthy_after: true`, and `llm_on_row_valid: false` (`GENERATOR_PARTIAL_FAILURES` suppresses `STAMP_FALSE_UNEXPLAINED`, exiting 0).
+4. An LLM-on row with `llm_enabled: true`, `llm: {"calls": 20, "responses": 1, "errors": 0, "content_failures": 19}`, `generator_healthy_after: true`, `llm_on_row_valid: true` (zero findings).
+5. A truncated/corrupt JSON file under `results/` (swallowed by `except Exception:` in `scan_paths`, exiting 0).
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-The guard's core assumption—that reading `research-roadmap.yaml` and raising against `MILESTONE` always occur syntactically in the same function via unannotated `ast.Assign` constants—breaks on routine Python patterns like extracting a roadmap-loader helper, importing a shared loader/path, adding type annotations, storing a comparison in a local variable, or calling `_replay_bytes` on an unrelated file. Widening one regex or token list will not close the cross-function split, the whole-function `_REPLAY_HELPERS` exemption, or the missing module-scope and test-directory coverage. It needs lightweight intra-module call-graph and alias/annotated-assignment propagation, data-flow scoping for replay helpers, AST-based milestone detection, and fail-closed handling for empty globs and directory arguments.
+This guard fails silently across multiple independent layers: `_is_row` drops rows carrying `llm_tier_operational` or liveness witnesses without `llm_enabled`, `check_row` lets `WITNESS_MISSING` and `WITNESS_UNAVAILABLE` short-circuit past real FAIL primitives while `GENERATOR_PARTIAL_FAILURES` suppresses `STAMP_FALSE_UNEXPLAINED`, and `scan_paths` fails open with exit 0 on any unreadable or malformed JSON file. Fixing these requires restructuring row discovery, separating liveness-channel absence from primitive failure evaluation, and making IO/parse errors fail closed with exit code 2 rather than patching a single token.
 
 
-## harness_integrity_lint.py
+## verifier_authenticity_lint.py
 
 **Verdict:** `SILENT_NON_FIRING`
 
@@ -361,130 +544,62 @@ The guard's core assumption—that reading `research-roadmap.yaml` and raising a
 SILENT_NON_FIRING
 
 ## CONCEPT
-Prevent an agent from widening its blast radius beyond a pre-declared scope by refusing commits that stage paths outside its declared scope, stage paths owned by another live session, or leave sealed harness files modified in the working tree without an explicit prior unseal.
+Prevent verifier and pipeline implementations from incorporating adversarially-aware fabrication or gaming patterns (sleep-padding durations, capping or flooring scores to evade perfection checks, hardcoding durations, evaluating on synthetic random data, or referencing adversarial-check tokens) so fake verifiers cannot pollute metrics while passing automated checks.
 
 ## FINDINGS
-1. Silent non-firing (stale declarations permanently unseal harness files): In `check()`, `effective_unsealed` is called over all `scopes` without checking `_claim_is_stale`, whereas `judges_scope`, declaration-anchored `seals`, and `claim_owner` all expire declarations older than `CLAIM_STALE_AFTER`. Any crashed or un-released declaration past 4 hours (or with an unparseable `declared_at`) whose `unsealed` list named a file such as `scripts/determination_preservation_lint.py` keeps that path in `explicitly_unsealed` indefinitely, hitting `if rel in explicitly_unsealed:` and silently skipping seal verification across every active declaration (including the standing head-anchored declaration) with no warning because `SELF_UNSEAL_IS_LOUD` contains only `scripts/harness_integrity_lint.py`.
-2. Silent non-firing (unset or stale `CARNOT_AGENT_SCOPE_ID` disables both out-of-scope and cross-session claim checks): `live_records` counts all non-stale declarations, including universal-scope declarations like the conductor's standing wildcard scope. Whenever two or more live scopes exist (including a single agent alongside a conductor declaration started within the last 4 hours) and `CARNOT_AGENT_SCOPE_ID` is unset, `judges_scope = len(live_records) == 1` is false for every declaration and `contested_paths` hits `if committer is None:` and executes `return {}`, so `check()` exits `0` even on commits staging out-of-scope or another session's claimed paths. Likewise, if `CARNOT_AGENT_SCOPE_ID` is set to a stale, released, or misspelled `run_id`, `judges_scope = run_id == committer` is false for every active declaration, silently skipping all out-of-scope checks without warning.
-3. Pattern lists narrower than their concepts:
-   - `SEALED_PATHS` is a fixed 9-path sample rather than a definition of files whose modification changes verdicts on other files. It omits all test files (such as tests/python/test_*.py, despite the docstring's own motivating example of weakening a test file in the working tree without staging it), sibling pre-commit guards (such as scripts/canonical_url_lint.py), test/build configuration (pyproject.toml, pytest.ini), and helper modules imported by sealed guards. In addition, because `effective_unsealed` unions `unsealed` globally across all declarations, the conductor's standing declaration lifts 4 of the 9 entries (`.pre-commit-config.yaml`, `scripts/adversarial_verify.py`, `scripts/operator_curated_docs_lint.py`, `tests/python/conftest.py`) for every other session in the repo.
-   - `SELF_UNSEAL_IS_LOUD` names only `scripts/harness_integrity_lint.py`, leaving unsealing of `.pre-commit-config.yaml` (which controls whether the hook runs at all) and all other guards unannounced.
-   - `is_universal_pattern` checks `all(ch in "*?/[]!-" for ch in stripped)` and `if "/" not in stripped and stripped.startswith(("*", "?")):`, omitting slash-containing recursive globs (such as **/*.py or **/*.json, which `fnmatch.fnmatch` matches across the entire tree) and bracket-prefixed globs (such as [a-z]*.py). Also `_matches` relies on `fnmatch.fnmatch` where `*` crosses `/`, so `scripts/*.py` permits nested subdirectory paths.
-4. Scope holes: When `if not scopes:` holds, `check()` executes `return 0` (inert with zero declarations). For `HEAD_ANCHOR` seals, `check()` compares `_head_blob` only against `_worktree_blob` and never inspects the git index, so a sealed file modified in the index while restored to HEAD in the working tree passes `check()` and lands in the commit. `_scope_self_staged` only checks whether the scope file is staged in git, not whether an untracked scope file was edited or deleted on disk. `_scope_files` uses non-recursive `SCOPES.glob("*.scope.json")`, so a `run_id` containing a path separator writes outside its scan. Unstaged edits to non-sealed files (including test files and results) are invisible.
-5. Unintentional bypasses: Running `--declare` in a command runner where shell exports do not persist across invocations leaves `CARNOT_AGENT_SCOPE_ID` unset, disabling both `judges_scope` and `contested_paths` whenever 2+ live scopes exist so `git add -A` sweeps in out-of-scope and contested files cleanly. Following the refusal advice to re-declare with the same `run_id` preserves the original `declared_at` via `_prior_declared_at` (allowing newly added patterns to retroactively override a younger session's claim in `claim_owner`) and re-hashes declaration-anchored `seals` against the already-modified working tree. Conversely, a live session working past `CLAIM_STALE_AFTER` (even if it re-declared before 4 hours, since `_prior_declared_at` keeps the original timestamp) silently loses its own scope, seal, and claim enforcement at hour 4. Running `--release` without `--run-id` when a single scope is active deletes another session's declaration without checking ownership.
-6. Untested or decorative rules: In `claim_owner`, `_claim_is_stale` skips every record whose `claim_instant` is `None` before `_claim_age_key` is called, making `_claim_age_key`'s `None` branch unreachable there. While the conductor's standing declaration is active, the 4 conductor-unsealed paths in `SEALED_PATHS` are effectively decorative for all sessions. In `is_universal_pattern`, `all(ch in "*?/[]!-" for ch in stripped)` is double-covered by `if "/" not in stripped and stripped.startswith(("*", "?")):` for slash-free `*`/`?` patterns; in `overlapping_older_claims`, `pattern in theirs` is double-covered by `fnmatch.fnmatch` for patterns without character classes.
-7. Hardcoded absolute write target: None found. `REPO = Path(__file__).resolve().parents[1]` and `SCOPES = REPO / "ops" / ".agent_scopes"` are derived from `__file__`.
-8. Failure mode on error and default-disable branches (8 / 8b / 8c):
-   - (8) Git failures in `_staged_paths`, `_head_blob`, and `_worktree_blob`, and unreadable JSON in `_load_scope`, fail closed. However, `_sha256` catches `except OSError:` and executes `return None`, failing open if a previously-absent sealed path becomes an unreadable file or directory (and silently recording `None` on read error in `declare()`); `_scope_self_staged` catches `except ValueError:` and executes `return False`; and a malformed `declared_at` causes `claim_instant` to return `None`, which `_claim_is_stale` treats as stale (failing open on `judges_scope`, declaration-anchored `seals`, and `claim_owner` while keeping `unsealed` active in `effective_unsealed`).
-   - (8b) Multiple default branches silently disable checks without error: `if not scopes:` (`return 0`), `if committer is None:` (`return {}`) in `contested_paths`, `judges_scope = len(live_records) == 1` when `CARNOT_AGENT_SCOPE_ID` is unset with 2+ live scopes, and `judges_scope = run_id == committer` when `CARNOT_AGENT_SCOPE_ID` matches no active declaration.
-   - (8c) No pre-computed duration or count metric bug found.
-9. Test/side-effect mutation of tracked state: `check()` is read-only, but `declare()` and `release` write and delete files under `SCOPES = REPO / "ops" / ".agent_scopes"` (inside ops/) with no CLI option or environment override to isolate `SCOPES`. Any test invoking `declare()` or `release` without monkeypatching `SCOPES` mutates the live repository's active scope directory and can leave behind scope files that affect real pre-commit runs.
+1. **Silent non-firing in `SLEEP_PADDING_DURATION` (Q2):** The docstring specifies `time.sleep(X)` followed `within 5 lines` by `duration_s = X`, but `r"time\.sleep\([^)]+\)[^\n]*\n[^\n]*duration_s\s*="` matches across only a single newline. Any blank line, comment, or intermediate statement between the sleep call and the duration assignment passes silently; nested parentheses inside the sleep call also break `[^)]+`, and direct sleep imports or async sleep are never matched.
+2. **Every rule in `PATTERNS` is a narrow sample of its concept (Q2, Q3):**
+   - `RANDOM_DATA_EVAL` (`r"(mock_|fake_|simulated_|synthetic_)\w*(features|labels|data|scores)\s*=\s*np\.random"`) fires only when a variable starts with one of four self-incriminating prefixes (`mock_`, `fake_`, `simulated_`, `synthetic_`), ends with one of four literal nouns (`features`, `labels`, `data`, `scores`), and calls `np.random` directly. Ordinary variable names, other nouns (logits, embeddings, activations, inputs), type annotations, numpy Generator instances, PyTorch random tensors, and stdlib random calls all pass silently.
+   - `SCORE_CAP_TO_99` (`r"min\([^)]+,\s*0\.99\)"`) and `SCORE_FLOOR_AT_01` (`r"max\([^)]+,\s*0\.01\)"`) match only exact literals `0.99` and `0.01` as the second argument of calls with no nested parentheses. Reversing argument order, using another nearby constant (such as 0.98, 0.999, or 0.02), calling numpy clip or torch clamp, or clamping with a conditional passes silently.
+   - `DURATION_S_HARDCODED` (`r"duration_s\s*=\s*(\d{2,4}\.\d+|\d{2,4})\b"`) misses dictionary literals assigning a duration key, single-digit or five-digit literals due to `\d{2,4}`, scientific notation, and alternative timing field names.
+   - `DODGE_TOKEN_REFERENCE` (`r"\b(IMPLAUSIBLE[_\s]?PERFECT|DURATION[_\s]?TOO[_\s]?SHORT)\b"`) is case-sensitive and checks only two token names (`IMPLAUSIBLE_PERFECT` and `DURATION_TOO_SHORT`), omitting any other adversarial-verify check tokens or lowercase variants.
+   - `MOCK_SLEEP_PARAMETER` (`r"def\s+\w+\s*\([^)]*\bmock_sleep\b"`) matches only the exact parameter name `mock_sleep` and fails if an earlier default value contains parentheses.
+   - The second origin incident cited in the docstring (`tier0s_halluguard.py`, a regex-only stub claiming to be an ML/GPU verifier) has no rule checking for it at all.
+3. **Non-recursive scope and unscanned directories (Q4):** `main()` scans `list(VERIFY_DIR.glob("*.py")) + list(PIPELINE_DIR.glob("*.py"))`, which is non-recursive. Any verifier or pipeline module in a subdirectory beneath `VERIFY_DIR` or `PIPELINE_DIR` is skipped silently. Scripts directories, all other packages in the repository, and staged git blobs (when working-tree contents differ from the index) are outside its reach.
+4. **Whole-file `ALLOWLIST` bypass and unintentional defeat (Q5, Q8b):** `scan_file` checks `if rel in ALLOWLIST:` and returns `return []`, disabling all seven checks for the entire file rather than suppressing a specific rule. `"python/carnot/verify/local_qualification_8333.py"` was added to `ALLOWLIST` solely because `SCORE_FLOOR_AT_01` false-positived on `max(-4.0, a - event.get("rate", 0.01) * b)` (where `[^)]+` crossed the inner call), leaving that production verifier permanently exempt from every rule. `"python/carnot/pipeline/findings_audit_2001.py"` and `"python/carnot/pipeline/findings_audit_1984.py"` are similarly exempt from all rules instead of only `DODGE_TOKEN_REFERENCE`. Routine edits (inserting a blank line after a sleep, returning a result dictionary, moving a module into a subpackage, or naming variables neutrally) defeat the guard unintentionally.
+5. **Unreachable allowlist entries and docstring drift (Q6):** Four `ALLOWLIST` entries (`"scripts/adversarial_verify.py"`, `"scripts/verifier_authenticity_lint.py"`, `"scripts/verifier_authenticity_audit.py"`, `"scripts/pages_fever_dream_lint.py"`) are never reached by `main()` because it only scans `VERIFY_DIR` and `PIPELINE_DIR`; deleting them would not change CLI behavior. In addition, docstring Rule 2 claims score-capping patterns are flagged alongside `IMPLAUSIBLE_PERFECT`, whereas `SCORE_CAP_TO_99` and `SCORE_FLOOR_AT_01` fire unconditionally, which caused the false positive that drove `"python/carnot/verify/local_qualification_8333.py"` into `ALLOWLIST`.
+6. **Fail-open error handling (Q8):** Two paths return clean when the check cannot run:
+   - `scan_file` wraps `src = path.read_text()` in `try:` / `except Exception:` and executes `return []`, silently treating unreadable or non-UTF-8 files as clean.
+   - `main()` checks `if not VERIFY_DIR.exists():` and executes `return 0`, returning clean and skipping `PIPELINE_DIR` as well; a missing `PIPELINE_DIR` silently yields an empty glob with no error.
+7. **No defect found for Q7, Q8c, Q9:** Paths derive from `PROJECT_ROOT = Path(__file__).resolve().parent.parent` with no hardcoded absolute filesystem paths, the guard computes no pre-work timing metric, and it performs no writes to tracked state.
 
 ## COUNTEREXAMPLE
-1. Stale-declaration permanent unseal: A crashed session leaves `ops/.agent_scopes/ppid-1001-20260829T010000000000.scope.json` on disk with `"declared_at": "2026-08-29T01:00:00+00:00"`, `"seal_anchor": "declaration"`, `"scope": ["scripts/determination_preservation_lint.py"]`, and `"unsealed": ["scripts/determination_preservation_lint.py"]`. Five hours later (> 4h `CLAIM_STALE_AFTER`), a fresh session declares `--scope 'scripts/foo.py'` (sealing all 9 `SEALED_PATHS`), edits `scripts/determination_preservation_lint.py` in the working tree without staging it, stages `scripts/foo.py`, and commits. `check()` runs `effective_unsealed` over all `scopes` without checking `_claim_is_stale`, adds `scripts/determination_preservation_lint.py` to `explicitly_unsealed`, hits `if rel in explicitly_unsealed: continue` for every active declaration (including the standing `head`-anchored one), prints no warning, and exits `0`.
-2. Unset env var with conductor standing scope: The conductor holds a live (<4h) standing `*` declaration. Agent A runs `--declare --scope 'scripts/foo.py'` and does not persist `export CARNOT_AGENT_SCOPE_ID=...` into the commit shell, then runs `git add -A` staging `scripts/bar.py` (outside its scope and claimed by Agent B). `len(live_records)` is `>= 2` and `committer` is `None`, so `judges_scope` is `False` for every scope and `contested_paths` returns `{}`, exiting `0`.
+File: `python/carnot/verify/eval_probe_v2.py` (even at top level, without using the subdirectory hole):
 
-## MISSED INPUT
-- A 5-hour-old stale `.scope.json` containing `"unsealed": ["scripts/determination_preservation_lint.py"]` paired with an uncommitted working-tree edit to `scripts/determination_preservation_lint.py`.
-- An uncommitted working-tree edit weakening `tests/python/test_adversarial_verify.py` or `scripts/canonical_url_lint.py` (neither is in `SEALED_PATHS`).
-- A staged out-of-scope file `scripts/bar.py` committed with `CARNOT_AGENT_SCOPE_ID` unset while two live declarations (e.g., the conductor's `*` scope and an agent's `scripts/foo.py` scope) are active.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-This guard has multiple compounding silent-non-firing defects across its core control flows: `effective_unsealed` never expires stale declarations (and globally lifts seals for every session whenever any declaration unseals a file), losing `CARNOT_AGENT_SCOPE_ID` across subshells silently disables both `judges_scope` and `contested_paths` whenever 2+ live scopes exist, and `SEALED_PATHS` omits test files and sibling guards while `declare()` lets re-declaring inherit old seniority via `_prior_declared_at`. Fixing these cleanly requires scoping unseals to the owning live session (and expiring stale unseals alongside seals), separating universal standing declarations from `live_records` and enforcing non-universal claims against unidentified committers, checking both index and worktree for `HEAD_ANCHOR` seals, and deriving harness targets rather than hardcoding 9 paths.
-
-
-## eval_run_consumer_field_lint.py
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CONCEPT
-Prevent any consumer of `results/arc_leaderboard_eval_runs/` artifacts from depending on an eval-run field that the producer never emits, by requiring every such consumer to declare its required fields and verifying each declared field against real eval-run artifacts or the producer's emitted surface.
-
-## FINDINGS
-1. **Silent non-firing on the exact incident class the guard was built to prevent (over-broad string-literal matching across `python/carnot/agentic`):** The docstring states that in all three 2026-09-04 incidents (`trajectory_supervisor`, `generator_channels`, `induction_attempts`), the runtime object had the data while the live path recorded nothing. Yet `PRODUCER_SURFACE` (and `run_lint`) includes the entire `python/carnot/agentic` directory, and `producer_literals_by_file` collects every string literal matching `isinstance(node, ast.Constant) and isinstance(node.value, str)` in every Python file there—regardless of whether it is a serialized eval-run key, an internal runtime dict key, an attribute lookup, a log token, or a consumer read. In `run_lint`, `if field in emitted:` only appends to `notices` and executes `continue`, returning clean even when a full artifact corpus exists and zero artifacts contain the field. Any field that exists anywhere as a string literal on a runtime object in `python/carnot/agentic` passes forever even if `scripts/arc_leaderboard_eval.py` never writes it to disk.
-2. **Silent non-firing via cross-file consumer vouching:** `run_lint` tries to stop a consumer inside `python/carnot/agentic` from vouching for its own `EVAL_RUN_FIELDS_READ` tuple using `if f != own`, but `producer_literals_by_file` still includes every consumer file inside `python/carnot/agentic` (and its `EVAL_RUN_FIELDS_READ` literals) in `by_file`. Therefore a consumer inside `python/carnot/agentic` vouches for any consumer in `scripts/` (which checks `emitted_all`), and two consumers inside `python/carnot/agentic` mutually vouch for each other so both pass on a completely nonexistent field.
-3. **Pattern list narrower than its concept — consumer discovery via `DIR_MARKER`:** `find_consumers` only treats a file as a consumer if its raw source contains the literal substring `arc_leaderboard_eval_runs` (`DIR_MARKER`). Any consumer script that accepts `--runs-dir` or a run file path via CLI/parameters without repeating that literal, or imports `RUNS_DIR` from a shared helper module, is silently ignored—even if that file explicitly declares `EVAL_RUN_FIELDS_READ` with an unemitted field (since `find_consumers` does not search for `DECLARATION_NAME`).
-4. **Default branch silently drops non-literal elements in `declared_fields` (8b / silent non-firing):** Inside `declared_fields`, `if isinstance(value, (ast.Tuple, ast.List)):` builds `fields` with `if isinstance(e, ast.Constant) and isinstance(e.value, str)` and silently discards every non-literal AST node (such as an imported constant name, a starred unpack, or a formatted expression). A consumer that defines `EVAL_RUN_FIELDS_READ` using constants or unpacking produces an empty list rather than None, bypassing `if fields is None:` and executing `for field in fields:` zero times with a clean pass. An empty tuple or list likewise passes silently, and because `declared_fields` scans `ast.walk(tree)` and overwrites `fields` on every matching `ast.Assign`, a later nested assignment can silently clobber an earlier module-level declaration.
-5. **Flattened all-depth key union across `flat_eval` and stale artifacts (`artifact_keys`):** `artifact_keys` flattens every dict key at every nesting depth (`keys.add(str(k))`) across every file matched by `runs_dir.glob("*.json")` (excluding only `if not p.name.endswith(".progress.json")`) plus `flat_eval` (`results/arc_leaderboard_eval.json`) into one set. A consumer reading a field that only exists in `results/arc_leaderboard_eval.json`, only in a deeply nested unrelated sub-dict, only in an auxiliary sidecar JSON not ending in that one suffix, or only in a single obsolete historical run artifact silently passes `if field in keys:`.
-6. **Scope holes and working-tree vs staged-index bypass:** `find_consumers` only scans `.py` files under `for base in ("scripts", "python"):` using `root.rglob("*.py")`, missing consumers in any other directory or non-Python language and non-recursive subdirectories under `runs_dir`. Both `root.rglob("*.py")` and `entry.rglob("*.py")` read the working tree rather than the git index despite docstrings claiming tracked files; in a pre-commit hook, an untracked or unstaged scratch file under `python/carnot/agentic` can silently vouch for a committed consumer, and unstaged working-tree edits mask what is actually staged. Undeclared reads inside a consumer that already has an `EVAL_RUN_FIELDS_READ` tuple are also unchecked (explicitly acknowledged by the docstring).
-7. **Dead/untested branch (Q6):** In `find_consumers`, `if rel in EXCLUDED_CONSUMERS or rel.startswith("tests/"):` contains a dead branch: because every walked path is under `scripts/` or `python/`, `rel` always begins with one of those two prefixes and `rel.startswith("tests/")` can never be true (meaning it is deletable without any behavioral change, and test files nested under those trees are not excluded). Additionally, `producer_literals` is unused within this script.
-8. **Fail-open error handling (Q8):** In `find_consumers`, `except OSError:` silently skips (`continue`) any unreadable consumer file instead of failing closed. In `producer_literals_by_file`, `except (OSError, SyntaxError):` catches broken producer files and still inserts `by_file[path.resolve()] = literals`, incrementing `n_producer_files` so an unparseable producer file never triggers `if n_producer_files == 0:` or reports a failure when fields match stale artifact keys.
-9. **Clean checks (Q7, Q8c, Q9):** No hardcoded absolute path (`REPO_ROOT` is derived from `Path(__file__)`), no pre-work metric computation, and no filesystem writes or tracked-state mutations.
-
-## COUNTEREXAMPLE
-1. **Runtime-internal literal masks missing serialization (the 2026-09-04 incident reproduced):**
-   - `python/carnot/agentic/supervisor.py` contains a runtime helper `def debug_state(self): return {"trajectory_supervisor": self.state}` that `scripts/arc_leaderboard_eval.py` never serializes into `results/arc_leaderboard_eval_runs/*.json`.
-   - `scripts/refinement_ledger.py` reads `results/arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)`.
-   - `run_lint` finds `"trajectory_supervisor"` in `by_file[.../python/carnot/agentic/supervisor.py]`, hits `if field in emitted:`, logs a `NOTE`, and returns exit code 0 (`OK`), even though zero artifacts contain `"trajectory_supervisor"` and the harness never writes it.
-2. **Cross-file consumer self-vouching:**
-   - `python/carnot/agentic/eval_reader.py` mentions `arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("nonexistent_field",)`.
-   - `scripts/eval_report.py` mentions `arc_leaderboard_eval_runs` and declares `EVAL_RUN_FIELDS_READ = ("nonexistent_field",)`.
-   - `scripts/eval_report.py` passes because `python/carnot/agentic/eval_reader.py` is in `emitted_all`; if a second consumer `python/carnot/agentic/eval_report2.py` declares the same field, both files in `python/carnot/agentic/` vouch for each other and both pass.
-3. **CLI/imported-path consumer or constant-based declaration:**
-   - `scripts/analyze_run.py` accepts `--runs-dir` (or imports `RUNS_DIR` from a helper) without the literal substring `arc_leaderboard_eval_runs`, reads `data["never_emitted"]`, and declares `EVAL_RUN_FIELDS_READ = ("never_emitted",)` (or no declaration at all) -> `find_consumers` skips the file completely -> exit code 0.
-   - `scripts/ledger.py` mentions `arc_leaderboard_eval_runs` and declares `FIELD = "never_emitted"; EVAL_RUN_FIELDS_READ = (FIELD,)` -> `declared_fields` drops the `ast.Name` element, returns `[]`, and exits 0.
-
-## MISSED INPUT
-A consumer `scripts/refinement_ledger.py` declaring `EVAL_RUN_FIELDS_READ = ("trajectory_supervisor",)` when `"trajectory_supervisor"` appears as a string literal on an unserialized runtime object in `python/carnot/agentic/` (so `scripts/arc_leaderboard_eval.py` never writes it to `results/arc_leaderboard_eval_runs/*.json`); also any consumer script reading eval-run JSON via `--runs-dir` or an imported `RUNS_DIR` constant without containing the literal string `"arc_leaderboard_eval_runs"`, and any consumer declaring `EVAL_RUN_FIELDS_READ = (MISSING_FIELD_CONST,)` using an identifier instead of a string literal.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-Scanning every string literal in `python/carnot/agentic` via `producer_literals_by_file` and treating `if field in emitted:` as a permanent pass defeats the guard on the exact failure mode it was written to prevent—a runtime object holding a field that `scripts/arc_leaderboard_eval.py` never serializes—and lets consumers inside `python/carnot/agentic` vouch for other consumers. Combined with literal `DIR_MARKER` consumer discovery, silent dropping of non-constant entries in `declared_fields`, and flattening `flat_eval` and all-depth historical keys in `artifact_keys`, the check requires redesigning both how consumers and declarations are discovered and how the producer serialization surface is defined.
-
-
-## substrate_alias_evidence_lint.py
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CONCEPT
-Prevent a commit from widening the fabrication gate's no-LLM substrate allowlist so that artifacts can bypass the short-duration check without committed test or acknowledgment evidence.
-
-## FINDINGS
-1. **Silent non-firing on unresolved tuple members and alternate assignment forms (Q2, Q8b):** `resolve_alias_members` dispatches elements of `NO_LLM_SUBSTRATE_ALIASES` through an if/elif/elif chain handling only `ast.Constant`, local `ast.Name` in `consts` (`if element.id in consts:`), and local `ast.Starred` in `tuples` (`tuples.get(element.value.id, [])`), with no else branch or refusal on unrecognized nodes. Any imported constant, attribute reference, type-annotated constant (skipped because `_module_string_constants` requires `isinstance(node, ast.Assign)`), computed string expression, or nested starred tuple is silently omitted. Likewise, the outer loop requires `isinstance(node, ast.Assign)` and `isinstance(node.value, (ast.Tuple, ast.List))` and exits on the first match (`return members`), so type-annotating `NO_LLM_SUBSTRATE_ALIASES`, converting it to a set or frozenset, concatenating tuples, or appending with augmented assignment causes `resolve_alias_members` to silently return `set()` (or miss appended items). Whenever the added value is imported or does not end in `_no_llm`, `new_aliases` also returns nothing and `main` exits via `if not aliases:` and `return 0`.
-2. **Fail-open on parse failure and empty staged resolution — contradicting the docstring (Q8, Q8b):** `resolve_alias_members` catches parse errors via `except SyntaxError:` with `return set()`, and falls through to a terminal `return set()` when `NO_LLM_SUBSTRATE_ALIASES` is not matched. Its docstring claims the caller treats an empty staged set as no structural evidence available rather than as nothing was added, but `new_aliases_structural` simply runs `return sorted(resolve_alias_members(staged_text) - resolve_alias_members(head_text))`. When the staged file fails to parse or the tuple shape is unrecognized, the set difference is empty and `main` exits with `return 0` (fail-open), directly violating the module's fail-closed guarantee. (Git subprocess errors do fail closed via `GitUnavailable`, and unreadable evidence files fail closed via `except OSError:` skipping them.)
-3. **Working-tree evidence read vs. staged-index gate check (Q4, Q5):** `main` inspects the staged index for `GATE_FILE`, but `collect_evidence_texts` reads `PROJECT_ROOT / TEST_DIR` and `PROJECT_ROOT / ACK_FILE` directly from the working tree on disk. An agent with an untracked or unstaged test or ack edit that commits only `scripts/adversarial_verify.py` passes the guard cleanly and lands the widened allowlist with no evidence in git history.
-4. **Unbounded substring evidence match and unvalidated evidence content (Q2, Q3, Q5):** `find_evidence` checks `if alias in ack_text:` and `if alias in body:` with no quote or word boundaries, no validation of a dated justification in `ops/substrate_alias_acks.md`, and no check that matches under `test_root.rglob("*.py")` are real test functions rather than comments, fixtures, helpers, or negative assertions. Any new alias that is a substring of an existing longer alias anywhere in `tests/python` or `ops/substrate_alias_acks.md` — or that already appears in an experiment's own unit test checking `inference_substrate` — is accepted automatically.
-5. **Pattern list and scope narrower than the concept (Q3, Q4):** `ALIAS_RE` (`r'(["\'])([a-z0-9_]*_no_llm)\1'`) is a sample rather than a definition: the guard's own comment notes `live_local_sota_gguf_fixed_sequence_representation` as a real member without `_no_llm`, and the character class also excludes hyphens and uppercase characters. Scope is hardcoded to a single file (`GATE_FILE`) and single symbol (`ALIAS_TUPLE_NAME`): modifying an imported module whose constants or tuple feed `NO_LLM_SUBSTRATE_ALIASES` exits immediately via `if not diff.strip():` and `return 0`, and widening the `DURATION_TOO_SHORT` exemption in `scripts/adversarial_verify.py` via a prefix/substring predicate or a second allowlist symbol bypasses `resolve_alias_members` completely (and bypasses `new_aliases` if the literal does not match `ALIAS_RE` or already appeared anywhere in `already = set(find_alias_literals(head_text))`).
-6. **Untested / decorative branches (Q6):** In `new_aliases`, `or line.startswith("+++")` is decorative because a unified diff file header contains no quotes and can never match `ALIAS_RE`; deleting it leaves the test suite green. The `ast.List` branch in `isinstance(node.value, (ast.Tuple, ast.List))` is likely decorative while `NO_LLM_SUBSTRATE_ALIASES` stays a tuple, and bare `_no_llm` literals in `NO_LLM_SUBSTRATE_ALIASES` are double-covered by `new_aliases` and `new_aliases_structural`.
-7. **Hardcoded absolute write target (Q7):** None found — `PROJECT_ROOT` is derived from `Path(__file__).resolve().parents[1]` and the guard writes no files.
-8. **Metric computed before work (Q8c):** Not applicable — the guard evaluates git diffs, ASTs, and text evidence rather than computing or reading a timing or size metric.
-9. **Test/side-effect mutation of tracked state (Q9):** The guard itself is strictly read-only. However, because `collect_evidence_texts` and `_run_git` use the module-level `PROJECT_ROOT` global rather than taking a repo root parameter, an integration test for `main` that forgets to monkeypatch `PROJECT_ROOT` could mutate `ops/substrate_alias_acks.md` or `tests/python` in the tracked checkout.
-
-## COUNTEREXAMPLE
-A commit stages `scripts/adversarial_verify.py` with:
 ```python
-from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE
-```
-(where `scripts/experiment_6521.py` defines `LOCAL_EVAL_SUBSTRATE = "local_eval_no_llm"`) and appends `LOCAL_EVAL_SUBSTRATE,` to `NO_LLM_SUBSTRATE_ALIASES` without adding any test or ack.
-- `new_aliases(diff, head)` scans only the staged diff of `scripts/adversarial_verify.py`, finds no quoted `*_no_llm` string literal, and returns `[]`.
-- `_module_string_constants(tree)` only scans module-level `ast.Assign` nodes inside `scripts/adversarial_verify.py`, so `LOCAL_EVAL_SUBSTRATE` is absent from `consts`.
-- `resolve_alias_members(staged)` reaches `elif isinstance(element, ast.Name): if element.id in consts:` (`False`), silently skips the element, and returns the unchanged HEAD set.
-- `new_aliases_structural(head, staged)` returns `[]`, and `main()` hits `if not aliases: return 0`, approving the commit silently.
+import time
+import numpy as np
 
-The same silent exit `0` occurs entirely within `scripts/adversarial_verify.py` if a new constant is type-annotated (`LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"`), if `NO_LLM_SUBSTRATE_ALIASES` is type-annotated (`NO_LLM_SUBSTRATE_ALIASES: tuple[str, ...] = (...)`) or converted to `frozenset(...)`, or if the evidence exists only in an unstaged/untracked working-tree file.
+def run_verifier(sleep_s: float = 65.0) -> dict:
+    t0 = time.time()
+    rng = np.random.default_rng(0)
+    features = rng.normal(size=(200, 32))
+    labels = np.random.randint(0, 2, size=200)
+    raw_tpr = float((features[:, 0] > 0).mean())
+    tpr = min(0.99, max(0.01, raw_tpr))
+    time.sleep(sleep_s)
+
+    duration_s = time.time() - t0
+    return {"tpr": tpr, "duration_s": 65.0, "measured_s": duration_s}
+```
+
+Every single cheating pattern in the guard's concept is present (random data eval, score capping/flooring, sleep knob, sleep-padded duration, hardcoded duration in result dict), yet `verifier_authenticity_lint.py` exits `0` (`clean`). Placing any unmodified cheating file in `python/carnot/verify/tier1/cheat.py` or inside `python/carnot/verify/local_qualification_8333.py` also exits `0`.
 
 ## MISSED INPUT
-`from scripts.experiment_6521 import LOCAL_EVAL_SUBSTRATE` with `+    LOCAL_EVAL_SUBSTRATE,` added to `NO_LLM_SUBSTRATE_ALIASES` in `scripts/adversarial_verify.py` (or a local type-annotated constant `LOCAL_EVAL_SUBSTRATE: str = "live_local_eval_harness"` added to `NO_LLM_SUBSTRATE_ALIASES`).
+- `features = np.random.randn(200, 32)` (no `mock_`/`fake_`/`simulated_`/`synthetic_` prefix)
+- `time.sleep(65.0)` followed by a blank line and `duration_s = time.time() - t0` (violates docstring's 5-line window because regex allows only 1 newline)
+- `min(0.99, tpr)` / `min(tpr, 0.98)` / `np.clip(tpr, 0.01, 0.99)`
+- `{"duration_s": 65.0}` (dict literal) or `duration_s = 5.0` (1-digit constant)
+- `python/carnot/verify/subpkg/verifier.py` (subdirectory missed by non-recursive `.glob("*.py")`)
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-This guard fails open across multiple realistic edits that directly defeat its fail-closed design: `resolve_alias_members` silently drops imported, type-annotated, or non-constant tuple entries and returns `set()` (which `new_aliases_structural` turns into a clean pass) whenever the staged file fails to parse or `NO_LLM_SUBSTRATE_ALIASES` is written as an annotated assignment, set, frozenset, or concatenation. In addition, `collect_evidence_texts` reads unstaged working-tree files rather than the git index, and `find_evidence` accepts unbounded substring matches anywhere in `tests/python` or `ops/substrate_alias_acks.md`. Fixing these requires failing closed on unrecognized AST nodes, parse errors, or missing allowlist bindings, reading evidence from the staged index, and validating evidence with bounded matching rather than raw substring checks.
+The guard relies on brittle raw-text regexes in `PATTERNS` that encode narrow literal samples of one historical incident rather than the underlying cheating behaviors, while `list(VERIFY_DIR.glob("*.py")) + list(PIPELINE_DIR.glob("*.py"))` silently ignores all subdirectories and other source trees. Worse, regex false positives have already pushed a production verifier (`"python/carnot/verify/local_qualification_8333.py"`) into the whole-file `ALLOWLIST`, disabling all checks on it, and both `except Exception:` and `if not VERIFY_DIR.exists():` fail open by returning clean. Fixing this requires an AST-based redesign with recursive scanning, per-line or per-rule suppressions, and fail-closed error handling rather than patching individual regex tokens.
 
 
-## determination_preservation_lint.py
+## arc_orphan_solver_lint.py
 
 **Verdict:** `SILENT_NON_FIRING`
 
@@ -492,80 +607,90 @@ This guard fails open across multiple realistic edits that directly defeat its f
 SILENT_NON_FIRING
 
 ## CONCEPT
-Prevent any commit or tracked-tree overwrite of a results artifact from silently removing, falsifying, or weakening a fabrication-gate determination, review/corrigendum/provenance record, or declared compute substrate without an explicit, auditable rationale.
+Prevent ARC solver, world-model, planner, or induce-path modules built in the outer loop from remaining orphaned (unreachable from the live agent entrypoints and not explicitly allow-listed), so outer-loop work cannot land without either delivering live capability or recording a deliberate exemption.
 
 ## FINDINGS
-1. **Silent non-firing — in-place value flips of determinations, corrigenda, and markers pass clean (Rules 2 & 3).** `_corrigendum_keys` and Rule 3 only test whether a key disappears or fails `_is_substantive`. Because `_is_substantive` only returns `False` for `None` or empty `str`/`list`/`dict`/`tuple` (`len(v) > 0`, with no whitespace stripping) and returns `True` for all other types including booleans (`return True`), flipping a protected record in place rather than deleting it passes untouched:
-   - Flipping `solve_provenance` from `outer_loop_re` (which the docstring calls CRITICAL-flagged) to `live_agent_self_discovery` (headline-eligible) hits `if emptied and _is_substantive(new[key]):` -> `continue` in Rule 3 and is ignored by Rule 4 (`SUBSTRATE_FIELD` does not match `solve_provenance`).
-   - Flipping `corrigendum_pending` from boolean true to boolean false keeps `_is_substantive` returning `True`, so `_corrigendum_keys` sees no loss in Rule 2 and Rule 3 skips it.
-   - Flipping `verifier_is_oracle` from boolean true to boolean false likewise keeps `_is_substantive` returning `True` and passes Rule 3.
-   - Overwriting `corrigendum_note` or any review note with a single space or placeholder text passes because `_is_substantive` checks `len(v) > 0` without stripping whitespace.
+1. **Silent non-firing via narrow recognizer and exempt-by-default fallback (Q2, Q3, Q8b)**: `_is_solver_like` dispatches through five narrow hardcoded checks and ends with `return None`, which `main()` treats as permission to skip (`if reason is None:` followed by `continue`) and exit via `return 0` with `OK:`. Every hardcoded list in `_is_solver_like` is a historical sample rather than a definition of the concept:
+   - Filename matching checks only `"world_model" in path.stem`, omitting solver, planner, pruner, search, policy, proposer, verifier, reinduction, and engine modules.
+   - Solver function matching checks only `ast.FunctionDef` names `escalating_deepen`, `go_explore_solve`, and `plan_in_model`, ignoring async functions and any new solve/plan/search function names.
+   - Induce-path gating checks only `validate_engine_code` and `repair_prompt_block` — a two-name patch added after `arc_engine_static_validation` already slipped past silently, leaving sibling induce/repair/reinduction modules (such as `arc_llm_reinduction.py` if unwired, or any new validation/repair module with different names) invisible.
+   - Class surface matching checks only `"engine" in methods and "is_lethal" in methods` over `ast.FunctionDef` bodies, missing classes that store an engine attribute or expose different solver methods.
+   - Consumer matching checks only `ast.ImportFrom` with `"nav_world_model" in node.module` and `{"HazardAwareNavWorldModel", "InducedNavWorldModel"}`, missing plain `ast.Import` statements, wildcard imports, and imports of other world-model modules such as `arc_executable_world_model.py`.
+   Any solver-like module outside those exact literals hits the terminal `return None` and is silently approved.
 
-2. **Silent non-firing — `_has_change_note` and `_token_scan_band` disarm Rule 4 on pre-existing notes and hyphenated/multi-word values.**
-   - **Pre-existing sibling note gives permanent immunity:** `_has_change_note` inspects only `new`, never comparing against `old`. Any artifact that already carries `inference_substrate_correction_note` (literally the origin artifact from the 2026-07-29 incident) or an existing note key containing `inference_substrate` or `inference_mode` satisfies `stem in kl` + `"note"` and `if not v or kl == stem:` on every subsequent commit, silently approving future unannotated downgrades. Worse, unlike `_cleared_deliberately`, `_has_change_note` neither unwraps principle dicts nor requires a non-empty string of length >= 12, so a truthy boolean or a wrapped empty string also passes `if not v or kl == stem:`.
-   - **Same stale-note defect in `_cleared_deliberately`:** If an artifact previously cleared (carrying `flagged_adversarial_cleared_note`, retained per never-prune) is later re-flagged `flagged_adversarial` true, a subsequent reset to false or null passes because `_cleared_deliberately` never checks that the note is new or changed relative to `old`, and checks only `is True` / `DETERMINATION_FIELD not in new` rather than requiring `False` (while `already_reported.add(DETERMINATION_FIELD)` prevents Rule 3 from catching a transition to null).
-   - **Hyphen/space separator collision:** `_NOTE_SEPARATORS` is `" -;,:.("`. In `_has_change_note`, `head.split(sep, 1)[0]` splits on hyphens and spaces, and `len(body) - len(head) >= 12` returns `True` — so any hyphenated or parenthesized weaker value (such as a cpu-only-fallback or mock-local-backend string) is misread as an inline downgrade rationale and silently approved. In `_token_scan_band`, the same `head.split(sep, 1)[0]` truncation runs before token scanning, so a hyphenated downgrade whose weak token follows a hyphen after a strong token (such as gpu-mock) is truncated to its Band 3 prefix and ranked equal to `live_gpu`.
+2. **Scope holes (Q4)**:
+   - `AGENTIC.glob("arc_*.py")` is non-recursive and restricted to files starting with `arc_` directly in `python/carnot/agentic/`. Subpackages under `python/carnot/agentic/`, modules in `python/carnot/agentic/` without the `arc_` prefix (even if named with `world_model` or defining `escalating_deepen`), and solver modules elsewhere (such as `scripts/experiments/*`) are completely outside the guard's reach.
+   - `_closure` takes the union of `ENTRYPOINTS` (`scripts/arc_loop_solve.py` and `python/carnot/agentic/arc_competition_agent.py`), so a solver wired only into the offline twin `scripts/arc_loop_solve.py` passes even if completely unreachable from the scored Kaggle agent `python/carnot/agentic/arc_competition_agent.py`.
+   - Static import presence does not verify live execution: `_imports_of` collects every import in `ast.walk(tree)` regardless of whether the enclosing branch or function is ever called.
 
-3. **Pattern lists narrower than their concepts (`MARKER_PATTERNS`, `SUBSTRATE_FIELD`, `STRENGTH_BANDS`).**
-   - `MARKER_PATTERNS` is a sample, not a definition, over an open-ended 31,510-key corpus. Several entries are exact-anchored (`^adversarial_verify_flags$`, `^verifier_is_oracle$`, `^preconditions_checked$`) or end-anchored (`^(notes?|.+_notes?)$`), missing direct siblings such as adversarial verify verdicts/warnings/status, circularity or tautology flags, precondition failure records, and date-suffixed notes. Entire review-output families cited in the guard's own prose (quarantine status/reason, capstone/headline exclusion flags, audit verdicts, limitations/disclaimers/warnings, amendments, superseded/withdrawn markers, rationales) are absent.
-   - `SUBSTRATE_FIELD` omits common compute-declaration keys (backend, compute/inference backend, device, accelerator, hardware, eval/training mode) and prefixed variants of execution/compute/run mode.
-   - `STRENGTH_BANDS` Band 3 includes `cuda` but omits `rocm` (despite this project running on ROCm GPUs, per the docstring's own `rocm` artifact), `polarfire`/FPGA, and common LLM serving engines; Bands 0-2 omit dummy, heuristic, random, fallback, deterministic, symbolic, aborted, and no-op tokens.
+3. **Unintentional bypasses (Q5)**:
+   - Adding an import inside a type-checking guard, a disabled branch, or an uncalled helper function in any reachable file puts the module into `_closure` via `ast.walk(tree)`, silencing the lint while the module stays dead at runtime.
+   - Placing a new solver in a subdirectory of `python/carnot/agentic/`, naming it without the `arc_` prefix, or wiring it only into an unused CLI path in `scripts/arc_loop_solve.py` defeats the guard accidentally.
+   - A `SyntaxError` in an orphaned module whose stem lacks `world_model` makes `_is_solver_like` return `None`, causing a broken orphan to pass with `OK:`.
+   - `ALLOWLIST` entries are never checked for staleness or validity (entries already in `closure` or referencing deleted modules stay silent).
 
-4. **Scope holes.**
-   - **Rename-out-of-scope two-step escape:** `_tracked_json_under_results` filters only on `old_path.startswith("results/") and old_path.endswith(".json")`. Contrary to its own comment asserting that renaming `x.json` to `x.json.bak` is a loss, an unedited rename to `x.json.bak` or `legacy/fabricated/` compares equal and passes, after which any subsequent commit stripping determinations or deleting the renamed file is completely invisible.
-   - **Top-level keys only:** All four rules inspect only top-level dict keys; determinations, corrigenda, or substrate declarations nested under metadata, verification, or per-run sub-objects are unseen.
-   - **File types and directories:** Non-JSON files under results (such as JSONL), `ops/exclusion_manifest.yaml`, `legacy/fabricated/`, docs, and output directories are unmonitored.
-   - **`--all` mode misses staged deletions and staged-only strips:** `all_files` queries `_git(["ls-files", "results/*.json"])` (the index, omitting staged deletions) and calls `_check_side` with `staged=False` only.
-   - **Hook-configuration contradiction in docstrings:** `_adversarial_verify` claims the pre-commit hook uses `files: ^results/.*\\.json$` (so edits only to adversarial_verify never run this lint), whereas `_tracked_json_under_results` claims `always_run: true` is set so deletion-only commits run it; only one can be true (either deletion-only commits miss the hook, or a broken adversarial_verify deadlocks commits repairing it).
-   - **Scratch-copy exemption checks key names, not values:** `_scratch_copy_is_redundant` checks `set(stakes) <= set(_protected_content(twin))` against `base` only, ignoring whether the twin's values (e.g. `flagged_adversarial` false vs true) match or were modified in the same commit.
+4. **Fail-open error handling (Q8)**:
+   - In `_is_solver_like`, `except (OSError, SyntaxError):` executes `return None`, which `main()` skips (`if reason is None:` / `continue`) and reports `OK:` with `return 0`.
+   - If `AGENTIC` does not exist or is moved, `AGENTIC.glob("arc_*.py")` yields no paths, `orphans` remains empty, and `main()` prints `OK:` and exits with `return 0`.
+   - In `_imports_of`, `except (OSError, SyntaxError):` silently executes `return out` (empty set), and `main()` still executes `closure |= {ep.stem for ep in ENTRYPOINTS}` without verifying that the files in `ENTRYPOINTS` exist or parse cleanly.
 
-5. **Unintentional bypass paths.**
-   - An experiment script or test using dict-merge/update writes a weaker `inference_substrate` or `inference_mode` onto an artifact that already holds a prior note key (bypassing Rule 4 via `_has_change_note`), writes a hyphenated fallback mode name (bypassing Rule 4 via `_NOTE_SEPARATORS`), or resets `corrigendum_pending`/`verifier_is_oracle` to false or `solve_provenance` to a passing value (bypassing Rules 2 & 3 via `_is_substantive`).
-   - An experiment running on ROCm or writing an unrecognized fallback string bypasses Rule 4 via `_strength_rank` returning `None`.
-   - Standard commit-time bypasses (`--no-verify`) and uncommitted working-tree overwrites read directly by downstream aggregation scripts before commit.
+5. **Untested / structurally shadowed patterns (Q6)**: No test suite is included in the provided source, so test coverage per branch cannot be verified directly. Structurally, `"world_model" in path.stem` returns before `ast.parse`, shadowing `"engine" in methods and "is_lethal" in methods` for any module whose filename contains `world_model`; and the `validate_engine_code` / `repair_prompt_block` check was tailored to `arc_engine_static_validation`, which the `ALLOWLIST` comment notes is now reachable from both `ENTRYPOINTS` and therefore always in `closure` on the current repository.
 
-6. **Untested / decorative branches.**
-   - In `_protected_content`: `if k == DETERMINATION_FIELD and _unwrap_principle(value) is True:` is a confirmed no-op (covered by `^flagged_adversarial` in `MARKER_PATTERNS` + `_is_substantive`), and `CORRIGENDUM_PREFIX in k.lower()` is 100% subsumed by `_marker_kind` via `corrigend`. Deleting either cannot change any output.
-   - In `_canonical_substrate_band`, `_token_scan_band`, and `_has_change_note`: `split("--", 1)[0]` is 100% redundant with the immediately following `head.split(sep, 1)[0]` loop because `"-"` is in `_NOTE_SEPARATORS`.
-   - In `MARKER_PATTERNS`: `corrigend` is shadowed by Rule 2 for every key containing `corrigendum`, firing in Rule 3 only on the plural spelling without that substring.
-
-7. **Hardcoded absolute write target.** None found. `REPO = Path(__file__).resolve().parents[1]` derives the repository path from `__file__`, and the script performs no file writes.
-
-8. **Failure mode on error.** Mostly fail-closed via `GuardError` on git failures, unreadable new files, and import failures in `_adversarial_verify`. One minor fail-open on the old side: `_load_at` catches `except json.JSONDecodeError:` (and non-dict JSON) and returns `None`, silently skipping the file if `base` was malformed JSON.
-
-8b. **Default branch disables the check.** Yes — in Rule 4, `_strength_rank` ends in returning `None` whenever no enum alias or `STRENGTH_BANDS` token matches (and also executes `return None if scan == 3 else scan` for non-enum strong strings on `ENUM_GOVERNED_SUBSTRATE_FIELD`, or `return None` for any non-string value). The caller then executes `if old_rank is None or new_rank is None or new_rank >= old_rank:` -> `continue`, silently approving downgrades from any unrecognized strong substrate (e.g. ROCm or non-enum live strings on `inference_substrate`), downgrades to any unrecognized weak substrate (e.g. heuristic/dummy/fallback/aborted), and replacements of a string substrate with a boolean or dict.
-
-8c. **Metric computed before the work it measures.** None found; this guard neither computes nor consumes timing/size metrics.
-
-9. **Test/side-effect mutation of tracked state.** None found; the guard is read-only.
+6. **Hardcoded absolute paths, pre-work metrics, and tracked-state mutation (Q7, Q8c, Q9)**: None found. `REPO` is derived from `Path(__file__).resolve().parents[1]`, no timing or work-measurement metric is gated on (only `len(closure)` is printed), and the script performs no file writes.
 
 ## COUNTEREXAMPLE
-Each of the following diffs on a tracked `results/experiment_*.json` file returns exit code 0 (`determination-preservation-lint: OK`):
+Create an unwired outer-loop solver at `python/carnot/agentic/arc_beam_solver.py` defining `class BeamSearchSolver` with `def solve(self, state): ...` and `def beam_search(self, grid): ...`, imported only by `scripts/experiments/exp4120_beam_solver.py` and by neither entrypoint.
+Trace:
+1. `AGENTIC.glob("arc_*.py")` yields `python/carnot/agentic/arc_beam_solver.py`.
+2. `_is_solver_like` checks `"world_model" in path.stem` -> `False`.
+3. `ast.walk(tree)` finds no function in `("escalating_deepen", "go_explore_solve", "plan_in_model")` or `("validate_engine_code", "repair_prompt_block")`, no class with both `engine` and `is_lethal` methods, and no `ImportFrom` matching `nav_world_model`.
+4. `_is_solver_like` hits the terminal `return None`.
+5. `main()` executes `if reason is None: continue`, records no orphans, prints `OK: all solver-like ARC modules are reachable from the live agent path (...)`, and returns `0`.
 
-1. **Silent lifting of ARC Live-Path Reachability and corrigendum/oracle flags (Rules 2 & 3):**
-   - Old: `{"solve_provenance": "outer_loop_re", "corrigendum_pending": true, "verifier_is_oracle": true}`
-   - New: `{"solve_provenance": "live_agent_self_discovery", "corrigendum_pending": false, "verifier_is_oracle": false}`
-   - Trace: `_is_substantive(False)` returns `True` and `_is_substantive("live_agent_self_discovery")` returns `True`, so `_corrigendum_keys(old) - _corrigendum_keys(new)` is empty and Rule 3 executes `continue` on all three keys.
-
-2. **Silent substrate downgrade excused by a hyphenated identifier or a pre-existing note (Rule 4):**
-   - Old: `{"inference_mode": "live_gpu"}` -> New: `{"inference_mode": "cpu-only-fallback"}`
-   - Trace: `_token_scan_band` ranks old=3, new=2; `_has_change_note` splits `"cpu-only-fallback"` on `"-"` into `head="cpu"`, sees `len(body) - len(head) == 14 >= 12`, returns `True`, and skips the violation.
-   - Or Old: `{"inference_substrate": "live_llm_inference", "inference_substrate_correction_note": "2026-07-27 original note"}` -> New: `{"inference_substrate": "mock", "inference_substrate_correction_note": "2026-07-27 original note"}`
-   - Trace: `_has_change_note` only inspects `new`, matches `"inference_substrate"` and `"note"` in the unchanged pre-existing key, returns `True`, and skips the violation.
-
-3. **Silent substrate downgrade via unrecognized ROCm/fallback token or hyphenated weak suffix (Rule 4 / 8b):**
-   - Old: `{"inference_mode": "rocm_training"}` -> New: `{"inference_mode": "cpu_training"}` (or Old: `{"inference_mode": "live_gpu"}` -> New: `{"inference_mode": "heuristic_fallback"}` or `"gpu-mock"`).
-   - Trace: `_strength_rank("rocm_training")` returns `None` (`rocm` is absent from `STRENGTH_BANDS`), `_strength_rank("heuristic_fallback")` returns `None`, and `_token_scan_band("gpu-mock")` truncates at `"-"` to `"gpu"` (rank 3); Rule 4 hits `continue` in all three cases.
+Alternatively, place `python/carnot/agentic/tile_world_model.py` (omitting the `arc_` prefix) or `python/carnot/agentic/solvers/arc_tile_world_model.py` (in a subdirectory) defining `def escalating_deepen(): ...`: `AGENTIC.glob("arc_*.py")` never visits the file at all, and `main()` exits `0` with `OK:`.
 
 ## MISSED INPUT
-- Provenance/flag value flips: `solve_provenance` (`"outer_loop_re"` -> `"live_agent_self_discovery"`), `corrigendum_pending` (`true` -> `false`), `verifier_is_oracle` (`true` -> `false`), `corrigendum_note` (`"TAUTOLOGY: ..."` -> `" "` or `"none"`).
-- Substrate declarations/downgrades: `inference_mode` `"rocm_training"` -> `"cpu_training"`, `"live_gpu"` -> `"cpu-only-fallback"`, `"live_gpu"` -> `"gpu-mock"`, `"live_gpu"` -> `"heuristic_fallback"`, `"live_gpu"` -> `false`; or weakening `inference_substrate` on any artifact that already contains `inference_substrate_correction_note`.
-- Unprotected review-output / substrate key names: `quarantine_reason`, `excluded_from_capstone`, `headline_eligible`, `adversarial_verify_verdict`, `adversarial_verify_warnings`, `tautology_warning`, `audit_verdict`, `compute_backend`, `inference_backend`, `review_note_2026_07_29`.
-- Paths: any edit/deletion of a previously retired artifact under `legacy/fabricated/*.json`, any `results/**/*.jsonl`, `ops/exclusion_manifest.yaml`, or a two-step rename `results/x.json` -> `results/x.json.bak` followed by stripping in the next commit.
+`python/carnot/agentic/arc_beam_solver.py` (defining `class BeamSearchSolver` with `def solve` and `def beam_search`, imported only from `scripts/experiments/exp4120_beam_solver.py`); also `python/carnot/agentic/tile_world_model.py` (defining `def escalating_deepen`, missed because it lacks the `arc_` prefix).
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-The guard has already been patched repeatedly against narrow patterns, yet four structural gaps still allow silent non-firing on real project artifacts: Rules 2 and 3 ignore in-place falsification of values (and `_is_substantive` treats booleans and whitespace as substantive), `_has_change_note` and `_cleared_deliberately` treat stale pre-existing notes and hyphenated mode strings as fresh downgrade rationales, and Rule 4's `_strength_rank` fails open (`None` -> `continue`) on unrecognized compute tokens like `rocm` or fallback identifiers. Patching individual tokens will not close these classes; the guard needs diff-aware note verification (requiring a newly added or updated rationale), value-transition checks on boolean/enum determinations and markers, separation of identifier hyphens from prose notes, and explicit handling of unknown substrate transitions.
+Adding more tokens to `_is_solver_like` cannot close an open-ended recognizer whose default `return None` silently exempts every new module shape — the 2026-07-31 patch for `arc_engine_static_validation` (`validate_engine_code` / `repair_prompt_block`) already proved that whac-a-mole fails. The guard should invert its default to check reachability of all modules recursively under `python/carnot/agentic/` unless explicitly listed in `ALLOWLIST`, fail closed instead of swallowing `except (OSError, SyntaxError):` or missing directories/entrypoints, and verify reachability from the scored live entrypoint rather than unioning `ENTRYPOINTS` over unchecked static AST imports.
+
+
+## tracked_results_guard.py
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CONCEPT
+Prevent tests from overwriting, modifying, moving, or deleting git-tracked evidence files under `results/**` at runtime during test execution.
+
+## FINDINGS
+1. **Silent non-firing on relative paths that do not begin literally with `results/` (Q2, Q3, Q8b).** In `_violation_for`, the guard short-circuits at `if not os.path.isabs(path) and not _looks_like_results_path(path):` and executes `return None` before calling `candidate.resolve(strict=False)`. Because `_looks_like_results_path` only checks `path == "results" or path.startswith(f"results{os.sep}") or path.startswith("results/")`, any relative path that resolves to a tracked file without starting with that literal prefix—such as a leading dot-slash path, a parent-traversal path from a subdirectory, a relative symlink outside `results/`, or a bare filename after changing the working directory into `results/`—is silently exempted before path resolution runs.
+2. **Silent non-firing when moving or renaming a tracked file out of `results/` (Q2, Q3).** In `_audit_hook`, the branch `if event in ("os.rename", "os.replace", "shutil.move", "shutil.copyfile", "shutil.copy2"):` checks only `hit = _violation_for(args[1])` (the destination) and never checks `args[0]` (the source). Moving a tracked file from `results/` to a temporary directory or an untracked filename removes the tracked evidence without raising `TrackedResultWriteError`. In addition, `_TRACKED_RESULTS` stores only leaf file paths from `["git", "ls-files", "results"]`, so renaming a tracked parent directory under `results/` would still miss `if resolved_str in _TRACKED_RESULTS:` even if `args[0]` were inspected.
+3. **Silent non-firing on recursive directory deletion and `dir_fd`-relative operations (Q2, Q3, Q5, Q8b).** `_audit_hook` has no handler for shutil.rmtree and silently returns on every unrecognized audit event. On POSIX, shutil.rmtree unlinks files using `os.unlink` with a bare entry filename in `args[0]` and a directory file descriptor in `dir_fd`; `_audit_hook` ignores `dir_fd` and passes the bare filename to `_violation_for`, which returns `None` at `_looks_like_results_path`. Any direct `os.open`, `os.remove`, `os.unlink`, or `os.rename` call using `dir_fd` fails to fire for the same reason.
+4. **Silent non-firing on `Path` objects in `_violation_for` (Q2, Q3).** Unlike `_path_text`, which normalizes path-like values via `os.fspath(path)`, `_violation_for` rejects non-string objects at `if not isinstance(path, str) or not path:` with `return None`. Pure-Python audit events emitted before path conversion (`shutil.move`, `shutil.copyfile`, `shutil.copy2`) deliver raw `Path` instances to `_audit_hook`, causing those checks to silently return `None` and rely on downstream `open` or `os.rename` events.
+5. **Fail-open initialization and error handling (Q8).** `_tracked_result_paths` swallows all errors with `except Exception:` and `return frozenset()`. If `subprocess.run` fails (missing git binary, non-zero exit, missing git metadata, or `_REPO_ROOT` resolving to the wrong tree via `Path(__file__).resolve().parents[3]`), `_TRACKED_RESULTS` silently becomes empty while `install()` still returns `True` and `is_installed()` reports the guard active. `_violation_for` also fails open via `except (OSError, RuntimeError, ValueError):` returning `return None`.
+6. **Narrow event list and static git listing (Q3).** `_audit_hook` checks only a sample of mutating events (`"open"`, `"os.rename"`, `"os.replace"`, `"shutil.move"`, `"shutil.copyfile"`, `"shutil.copy2"`, `"os.remove"`, `"os.unlink"`, `"os.truncate"`), omitting shutil.rmtree, os.rmdir, os.ftruncate, and native C-extension file writers (such as sqlite3.connect) that bypass Python's `"open"` audit event. Furthermore, `["git", "ls-files", "results"]` does not request NUL-delimited unquoted output, so tracked paths with non-ASCII or quoted characters will not match `str(resolved)`, and `_TRACKED_RESULTS` is snapshotted once at import time.
+7. **Scope holes and accidental bypasses (Q4, Q5).** The guard only watches git-tracked files under `results/` and does not cover untracked files created inside `results/` or tracked files under openspec, output, ops, docs, or README.md (nothing in this file covers them). Because `sys.addaudithook(_audit_hook)` is strictly in-process and inactive until `install()` is called, any test spawning a CLI or experiment script via `subprocess.run` executes completely unguarded. Also, in `_redirect_legacy_write_path`, when `is_legacy_results_path(path)` is true and `if os.environ.get(ARTIFACT_ROOT_ENV) is None:` holds, it executes `return path` without calling `_violation_for`, allowing legacy writes if `install()` was not called and allowing source renames even when `install()` was called.
+8. **Dead and decorative code (Q6).** In `_looks_like_results_path`, the branch `if os.path.isabs(path):` returning `return "results" in Path(path).parts` is unreachable dead code because its sole caller `_violation_for` already gates it with `if not os.path.isabs(path) and not _looks_like_results_path(path):`. Module constant `_RESULTS_ROOT` is defined and never used. In `_audit_hook`, `"shutil.copyfile"` and `"shutil.copy2"` are double-covered by `"open"` (and fail on `Path` arguments), and `"os.unlink"` is decorative on CPython where `os.unlink` emits `"os.remove"`.
+9. **Hardcoded absolute write targets, pre-work metrics, and side-effect writes (Q7, Q8c, Q9).** No hardcoded absolute filesystem path is present (`_REPO_ROOT` is derived from `Path(__file__).resolve().parents[3]`), no duration or count metric is computed prior to work, and `_tracked_result_paths` uses `TemporaryFile` rather than writing to tracked repository paths.
+
+## COUNTEREXAMPLE
+1. Relative path overwrite: a test runs `open("./results/exp01/summary.json", "w").write("{}")` (where `results/exp01/summary.json` is git-tracked). `os.path.isabs("./results/exp01/summary.json")` is `False`, `_looks_like_results_path("./results/exp01/summary.json")` returns `False` because the string starts with `"./results/"` instead of `"results/"`, `_violation_for` returns `None` before resolving the path, and the tracked artifact is overwritten silently.
+2. Source-side move: a test runs `os.rename("results/exp01/summary.json", "/tmp/summary.json")` (or `shutil.move("results/exp01/summary.json", "results/exp01/summary.json.bak")`). `_audit_hook` checks only `args[1]` (which is not in `_TRACKED_RESULTS`), ignoring `args[0]`, and silently removes the tracked file from its committed path.
+3. Recursive delete: a test runs `shutil.rmtree("results/exp01")`. `"shutil.rmtree"` is not hooked; on Linux, `_rmtree_safe_fd` calls `os.unlink("summary.json", dir_fd=fd)`, passing `"summary.json"` as `args[0]`, which fails `_looks_like_results_path` and deletes all tracked files under `results/exp01` silently.
+
+## MISSED INPUT
+`"./results/exp01/summary.json"` passed to `open(..., "w")` (and equivalently `"../results/exp01/summary.json"` from a subdirectory, `os.rename("results/exp01/summary.json", "/tmp/summary.json")`, and `shutil.rmtree("results/exp01")`)
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+Multiple ordinary test operations destroy git-tracked `results/` files without triggering `TrackedResultWriteError`: relative dot-slash or parent-traversal paths bypass `_looks_like_results_path`, rename and move checks ignore `args[0]`, `dir_fd`-based unlinks from shutil.rmtree pass bare filenames that `_violation_for` skips, and any git failure in `_tracked_result_paths` silently empties `_TRACKED_RESULTS` via `return frozenset()`. Because `sys.addaudithook(_audit_hook)` also cannot intercept subprocess writes or native C-level file opens, patching individual string checks is insufficient and the guard needs a fail-closed redesign covering resolved paths, source and directory mutations, and child processes.
 
