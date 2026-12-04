@@ -126216,3 +126216,53 @@ Implementation: `pad512_runtime_9774.py`, `pad512_runtime_worker_9774.py`,
 `tests/python/test_pad512_runtime_9774.py` cover all owned statements with zero
 exclusions. The experiment artifact records the measured scientific verdict;
 repository health remains separate from qualification.
+## V826 retained HaluEval Shard A collection (Exp9776)
+
+### REQ-REPORT-9776-AUTH: Authenticate public inputs before GPU ownership
+Authenticate Exp9774 and its exact qualified_runtime_config_pad512, the retained
+Exp9763 authority and Shard A SHA256, GGUF and all native library hashes before
+loading one model under an exclusive GPU1 GpuLease. Never open any label file;
+reject annotation fields and report label_access_count=0.
+
+### SCENARIO-REPORT-9776-AUTH
+Local fixtures reject changed authority, shard, model, library, token alignment,
+annotation fields and label-file references before loading a model.
+
+### REQ-REPORT-9776-FEATURES: Exact dual-pass answer statistics
+Collect all 300 sealed items in selection order, with conditional and literal
+Assistant response newline unconditional inputs, right-padded to512. Clear native
+memory before every forward, generate zero tokens, and reduce answer logits in
+float64 using Exp9763's exact16 localized energy and14 probability features,
+linear quantiles and population standard deviations. Retain legacy raw_energy
+as log1p(T), mean marginal energy, mean absolute spill and no-adjacent-pair.
+
+### SCENARIO-REPORT-9776-FEATURES
+Independent small vocabulary fixtures verify every feature, context sign and
+next-position spill; nonfinite, misaligned and out-of-range inputs fail closed.
+
+### REQ-REPORT-9776-ARCHIVE: Durable checkpoints and exact repeat checks
+Atomically checkpoint each10 items. Archive float32 conditional/unconditional
+answer slices for indices0,10,...,290 with SHA256 manifests. Repeat both passes
+for five archived items at shard end, requiring max_abs_logit_error=0.0. Report
+600 collection forwards separately from10 spot-check forwards. Stop live work
+by3300s, retain current invocation receipts and never emit blocked after forwards.
+
+### SCENARIO-REPORT-9776-ARCHIVE
+Fixture collection exercises30 pairs, five bit-exact checks, checkpoints, lease
+cleanup and honest null publication for failures. Cold replay authenticates every
+sidecar and recomputes all archived feature vectors, rejecting rehashed tampering.
+
+### REQ-REPORT-9776-GATES: Current code validation and atomic publication
+Require owned tests, every existing importer test, zero pre-existing importers
+by AST,100 percent new statement coverage without exclusions, scoped Ruff,
+strict mypy, spec coverage, outside-checkout replay and artifact QA. Record
+monotonic setup/model-load/inference/spot-check/validation/write timings and GPU
+telemetry. Publish primary JSON below10MB with gate_policy
+current_milestone_only_v1. Run the repository Python suite once with a120s cap
+after gates; record all failures/timeouts in health_run, affects_gate=false.
+
+### SCENARIO-REPORT-9776-GATES
+Local CLI tests cover valid and tampered cold replay, missing checks, null and
+positive reduction, and health timeouts without changing readiness. Timing is
+measured and never asserted as a performance gate.
+
