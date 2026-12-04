@@ -127031,3 +127031,72 @@ phase times, runner identity and authenticated current-work receipts.
 ### SCENARIO-REPORT-9800-GATES
 Missing or failed current checks close readiness; historical failures and measured
 wall times do not alter readiness or the stream-only scientific verdict.
+### REQ-REPORT-9801-SEALS: Authenticate before the one evaluator opening
+
+The V828 prospective audit shall authenticate pinned Exp9763, Exp9797 admission,
+Exp9799 static predictions and Exp9800 final online predictions without importing
+either prediction producer. Both producer and prediction seals must declare
+TEST300 labels unopened. Validate hashes, roles, identities, complete arm support
+and the original protocol before creating an exclusive durable opening receipt.
+Record monotonic authentication and label-open timestamps, read the evaluator
+exactly once, and retain only the 300 authorized labels for cold replay.
+
+### SCENARIO-REPORT-9801-SEALS
+
+An altered hash, exposure declaration, role, identity or arm rejects authentication
+without evaluator IO. A second opening fails even in a new process. Cold replay
+authenticates retained labels and inputs without reopening the evaluator. Recovery
+from a retained candidate may repeat current-code checks, but must reuse the
+authenticated original opening receipt and completed health receipt; it cannot
+open the evaluator or rerun the repository health suite.
+
+### REQ-REPORT-9801-SCIENCE: Preserve the prospective acceptance conjunction
+
+Use 10,000 shared paired independent-query bootstrap draws, seed 9763,
+replacement, linear 0.025/0.975 quantiles; redraw single-class draws as registered.
+Report localized contrastive energy against all seven static alternatives,
+including the fair probability_length_rich primary and energy_donor controls.
+Both AUROC and Brier lower bounds must exceed zero against both matched controls,
+with nonempty acceptance and no greater accepted error. Preserve frozen producer
+decisions; report probability-cut acceptance separately and require nonempty
+sealed-policy acceptance as well. A failed conjunction yields both energy scores
+zero and verdict_class=null, regardless of online success.
+Report both adaptive_localized_energy and adaptive_scale_bias against frozen
+RAGTruth and adaptive_probability_length_rich; an online arm passes only when
+both TEST300 Brier-gain lower bounds exceed zero. Never tune on TEST300.
+
+### SCENARIO-REPORT-9801-SCIENCE
+
+Exact ties, a zero confidence lower bound, an empty acceptance set or worse
+accepted risk cannot pass. Independent reference calculations agree with point
+metrics and bootstrap draws, including tied AUROC ranks and single-class redraws.
+
+### REQ-REPORT-9801-REPORT: Complete rows and bounded descriptive evidence
+
+Emit all 300 non-null item rows, all static and online metrics, deterministic
+short/medium/long token tertiles, and a descriptive CRC feasibility phase diagram
+for Hoeffding, empirical Bernstein and betting e-CRC inspired by 2606.29054.
+Retain V828/V827/V826/V825 noninterfering shadows and all requested deferred leads
+without converting diagnostics into scientific gates or claiming certification.
+
+### SCENARIO-REPORT-9801-REPORT
+
+Row losses reproduce headline metrics; slices partition all 300 identities;
+zero-support risk is explicitly undefined. Descriptive fields cannot change gates.
+
+### REQ-REPORT-9801-GATES: Current-code checks and independent health reporting
+
+Require owned pytest and 100% statements with zero exclusions, AST consumer
+inventory, ruff, formatting, strict mypy, spec coverage, cold replay, verifier_check
+(max_severity zero, info allowed) and strict row lint. Record current-work receipts,
+runner identity, monotonic cumulative phase times, explicit no-model provenance,
+gate_policy=current_milestone_only_v1 and a reproducibility checksum. Run the full
+Python suite after gates as a health run capped at 600 seconds, recording failures
+and timeouts with affects_gate=false. Change no pre-existing Python module.
+
+### SCENARIO-REPORT-9801-GATES
+
+Missing or failed current checks close audit readiness. Historical health results
+and measured latency never change a scientific score or verdict. Cold replay
+rejects modified scientific fields, row data, code or authenticated evidence.
+
