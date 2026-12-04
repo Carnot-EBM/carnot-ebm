@@ -23799,3 +23799,7 @@ code |
 | 2026-12-04 10:56 UTC | Exp9787: Advance Victris continuous self-learning  | OK | 101 passed, 1 warning in 22.26s |
 | 2026-12-04 11:16 UTC | Exp9788: Admit all 900 unexposed HaluEval/general  | OK | 103 passed, 1 warning in 21.30s |
 | 2026-12-04 11:18 UTC | Exp9789: Fit and seal 8 prospective calibrated arm | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9788-halueval-admission.admission_ready_score (actual=0 == expected=1) |
+| 2026-12-04 11:21 UTC | Exp9790: Run cross-domain shifted FR-11 continuous | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9788-halueval-admission.admission_ready_score (actual=0 == expected=1) |
+| 2026-12-04 11:23 UTC | Exp9791: Authenticate Exp9789/Exp9790 prediction s | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9789-prospective-contrastive-energy, exp9790-shifted-stream-self-learning) |
+| 2026-12-04 11:23 UTC | Exp9792: Benchmark native flash_attn=True L_pad=51 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9789-prospective-contrastive-energy, exp9790-shifted-stream-self-learning) |
+| 2026-12-04 11:23 UTC | Exp9793: Implement pure-Rust calibrated localized_ | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9789-prospective-contrastive-energy) |
