@@ -1094,6 +1094,20 @@ It SHALL NOT kill any other process.
 - **When** the conductor kills the subagent
 - **Then** the background command is dead and unrelated processes still run
 
+### REQ-CONDUCTOR-STALELOCK-1: A stale git index lock SHALL be reported
+
+When a conductor commit fails and `.git/index.lock` is more than 10 minutes old, the conductor
+SHALL write an OPERATOR-ATTENTION record to the conductor log. It SHALL NOT remove the lock.
+
+#### SCENARIO-CONDUCTOR-STALELOCK-1: old lock after a failed commit
+
+- **Given** a commit that fails while an old `.git/index.lock` exists
+- **When** the conductor handles the failure
+- **Then** the conductor log names the lock and the lock still exists
+
+**Implementation status:** IMPLEMENTED 2026-12-03 for `git_commit_and_push` only. Other commit
+call sites do not report. The record goes to the log; nothing sends a notification.
+
 ### REQ-CONDUCTOR-GATESCOPE-1: Readiness gates SHALL cover current-milestone work only
 
 Operator decision 2026-11-30. Gates and verdicts SHALL depend only on checks of code that the

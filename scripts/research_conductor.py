@@ -2701,6 +2701,27 @@ def _push_origin_main() -> bool:
     return False
 
 
+# A healthy commit holds the index lock for seconds, so ten minutes means it was left behind.
+_STALE_INDEX_LOCK_S = 600
+
+
+def _report_stale_index_lock() -> None:
+    """Tell the operator when an old git lock blocks commits. Never removes the lock."""
+    lock = PROJECT_ROOT / ".git" / "index.lock"
+    try:
+        age = time.time() - lock.stat().st_mtime
+    except OSError:
+        return
+    if age < _STALE_INDEX_LOCK_S:
+        return
+    detail = (
+        f"{lock} is {age / 3600:.1f}h old and blocks every commit. "
+        "Confirm no process holds it, then move it aside."
+    )
+    logger.error(detail)
+    log_step("OPERATOR-ATTENTION: GIT_INDEX_LOCK_STALE", "BLOCK", detail)
+
+
 def git_commit_and_push(message: str, push: bool = True) -> bool:
     """Stage, commit, and optionally push.
 
@@ -2735,6 +2756,7 @@ def git_commit_and_push(message: str, push: bool = True) -> bool:
     rc, _, stderr = run_cmd(["git", "commit", "--no-verify", "-m", full_message])
     if rc != 0:
         logger.warning("Commit failed: %s", stderr[:200])
+        _report_stale_index_lock()
         return False
     logger.info("Committed (--no-verify): %s", message.splitlines()[0][:80])
     if push:
