@@ -126385,3 +126385,44 @@ Local CLI fixtures verify complete positive/null reduction, missing checks,
 checksummed outside-checkout replay, size bounds and non-gating health failures.
 Informational verifier findings remain auditable; warnings/errors and absent
 reports fail. New tests contain no wall-clock performance assertions.
+
+### Exp9784 — unconditional V826 capstone reconciliation
+
+- **REQ-REPORT-9784-AUTHORITY:** Reconcile exactly Exp9773–Exp9784 (twelve rows),
+  authenticating present outcomes by SHA256 and retaining missing, blocked, null,
+  partial and disqualified dispositions without inferring scientific success.
+  Authenticate V789–V825 lineage, preserved V825 design/queue and Exp9772
+  (`sha256:7bf0a79adc9fe64381b017fb4335ac0e0a3507f7e0c9801753f0639611891c55`).
+  Original manifest keys and bytes remain unchanged during preserved-path rollover.
+  Historical Python and every pre-existing shared Python module remain read-only.
+- **REQ-REPORT-9784-GATES:** Readiness uses only executed checks of new V826-owned
+  code and every existing test importer discovered through AST inspection. Require
+  100.0% owned statement coverage with zero exclusions, ruff check/format, strict
+  mypy, spec coverage, cold replay, adversarial verification and strict row lint.
+  Emit `gate_policy=current_milestone_only_v1`; run repository health after gates
+  within a 600-second process safety budget and record all failures/timeouts with
+  `affects_gate=false`. No wall-clock performance assertion determines readiness.
+- **REQ-REPORT-9784-SCIENCE:** Execute `scripts/publication_gate.py --json` and
+  retain its exact G1–G4 gates and `unmet_gates`. Paper readiness requires all four
+  gates plus integer Exp9782 independent_generalization_score=1 and Exp9783
+  service_cost_ready_score=1; absent or blocked evidence cannot satisfy either.
+- **REQ-REPORT-9784-PUBLICATION:** Publish atomically with a reproducibility
+  checksum, authenticated sidecars and primary JSON strictly below 10,485,760
+  bytes. Record monotonic cumulative authority_s, gating_s, replay_s, health_s,
+  publication_s, runner identity, synthesis_only, no_model_load and zero tokens.
+- **REQ-REPORT-9784-CONTINUATION:** Freeze V827 boundaries for pad512_runtime,
+  halueval_contrastive_energy, shifted_learning, complete_cost and victris_v27,
+  retaining native runtime qualification, unopened TEST labels, delayed block
+  feedback, complete cost accounting and external arena/1000ms requirements.
+- **SCENARIO-REPORT-9784-AUTHORITY:** Local fixtures cover missing/blocked/null
+  producers, lineage/identity drift, unchanged manifest rollover, and rehashed
+  tamper rejection through cold replay without historical-module imports.
+- **SCENARIO-REPORT-9784-GATES:** Failed, unrun or absent current checks disqualify;
+  historical suite failures/timeouts do not. Real subprocess fixtures cover
+  failures, safety termination and flushed heartbeats without timing assertions.
+- **SCENARIO-REPORT-9784-SCIENCE:** Integer scores alone never override an unmet
+  G1–G4 gate; boolean/string scores and blocked or missing operands fail closed.
+- **SCENARIO-REPORT-9784-PUBLICATION:** Sidecar hashes, byte limit, ordered phase
+  measurements and authenticated publication/coverage logs survive cold replay.
+- **SCENARIO-REPORT-9784-CONTINUATION:** All five exact V827 continuation keys
+  retain authenticated source dispositions and frozen reopening conditions.

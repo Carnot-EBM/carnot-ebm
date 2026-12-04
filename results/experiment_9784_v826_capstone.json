@@ -1,0 +1,1227 @@
+{
+  "MODEL_SPECS": [],
+  "claim_scope": "Administrative reconciliation only; upstream nulls, blocks and missing measurements remain unchanged.",
+  "compact_table_references": {
+    "lineage": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/lineage.json",
+      "sha256": "sha256:1b4438d9302c531d5ab2aa076082963a4065f6f1a3a5db66f940f14bbdf51b2c"
+    },
+    "preserved_v825_outcomes": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/preserved_v825_outcomes.json",
+      "sha256": "sha256:527430d7d5bd174dff532d5912a9eb587a563aef4cfce77d87b9fc0ecfc6abe1"
+    },
+    "sources": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/sources.json",
+      "sha256": "sha256:ca5c8f7f217989a3cf8529894cd01d8489bd8b00726db6de882f2f8c3d2e0c84"
+    }
+  },
+  "continuation_decisions": {
+    "complete_cost": {
+      "disposition": "missing",
+      "reopen_conditions": [
+        "Require Exp9774 native flash_attn=True L_pad=512 runtime and authenticated V826 static and fixed-block online heads plus sealed TEST predictions. Never compare against V822 flash_attn=False expected probabilities.",
+        "Measure full conditional/unconditional service on first 100 sealed TEST queries in three fresh GPU1 processes: exact 0.0 cross-process probability drift, 100% native-head parity within 1e-6 and zero SUBSTRATE_CLASS_MISMATCH. Account for cold load, uncached/cached service, durable adaptation, guard overhead, Amdahl ceilings and hardware operation limits.",
+        "Only measured Exp9783 service_cost_ready_score=1 closes service qualification. Paper readiness additionally requires G1-G4 and Exp9782 independent_generalization_score=1. No hardware speedup claim without direct external hardware measurements; internal latency is a measurement."
+      ],
+      "source_experiment": 9783
+    },
+    "halueval_contrastive_energy": {
+      "disposition": "missing",
+      "reopen_conditions": [
+        "Resume after authenticated runtime, all three logits_a/b/c_ready_score=1 shards and Exp9779 raw-tensor recomputation admission. Exp9779 blocked and Exp9780/Exp9782 missing are not null efficacy measurements.",
+        "Retain authenticated Exp9763 TRAIN450/CAL150/TEST300 roster, protocol and label seal. Seal all eight static arm predictions before opening TEST300 labels; if any TEST labels were exposed, preregister a fresh unexposed independent-query cohort and never retune on exposed labels.",
+        "Compare localized_contrastive_energy with probability_length_rich using 10000 paired independent-query bootstrap draws, seed=9763, tail=0.025, positive lower 95% AUROC and Brier improvement bounds and no accepted-risk increase. Close GAP-ORACLE-DISTINCT only when Exp9782 independent_generalization_score=1 and prospective_energy_increment_score=1 are measured."
+      ],
+      "source_experiment": 9782
+    },
+    "pad512_runtime": {
+      "disposition": "passed",
+      "reopen_conditions": [
+        "Retain Exp9774 pad512_runtime_ready_score=1 and dual_pass_isolation_ready_score=1 only for its authenticated native L_pad=512 runtime; retain Exp9776 logits_a_ready_score=0 as a null raw-tensor replay result, not a failed runtime qualification.",
+        "Preserve selected rung, GPU1 flash_attn=True, single_pass, GGML_CUDA_DISABLE_GRAPHS=1, CUBLAS_WORKSPACE_CONFIG=:4096:8, exact conditional/unconditional L_pad=512 templates and all isolated CPU/GPU alignment receipts. A runtime or padding change requires fresh qualification and three-process exact 0.0 drift.",
+        "Diagnose Exp9776 cold raw-pair replay mismatch before collecting or admitting a replacement Shard A; authenticate all 300 raw pairs per shard and require independent raw-tensor recomputation parity. Timing is reported only."
+      ],
+      "source_experiment": 9774
+    },
+    "shifted_learning": {
+      "disposition": "missing",
+      "reopen_conditions": [
+        "Resume only after runtime, admission and sealed static heads qualify. Preserve cross-domain RAGTruth to HaluEval/general shift, length-sorted STREAM450, fifteen blocks of thirty and label release only after whole-block predictions.",
+        "Require E2E-020 exit-73 exact durable recovery, fixed block-14 snapshot, frozen/donor controls, CAL guard acceptance and no accepted-risk increase. Keep V826/V825 conformal shadows and no best-snapshot selection.",
+        "Seal online TEST300 predictions before label access and require preregistered paired improvement confidence bounds over frozen/donor controls. Missing Exp9781 and Exp9782 do not establish shifted-learning efficacy; exposed TEST labels require a fresh cohort."
+      ],
+      "source_experiment": 9781
+    },
+    "victris_v27": {
+      "disposition": "null",
+      "reopen_conditions": [
+        "Retain Exp9775 complete_null_victris_v27_adversarial_shift_stream as offline-only even with victris_v27_ready_score=1. Preserve all 27 archive generations and authenticated injection, model-shift, abstention and stream-OCP guard fixtures.",
+        "Arena strength requires an authenticated installed simulator, genuinely held-out matches and a measured external 1000 ms reply-budget pass. Synthetic Elo, deterministic fixture utility and internal tick timing establish no arena strength."
+      ],
+      "source_experiment": 9775
+    }
+  },
+  "cost_summary": {
+    "current_measurement": false,
+    "disposition": "missing",
+    "gate_policy": "current_milestone_only_v1",
+    "measurements": {},
+    "source_experiment": 9783
+  },
+  "current_science_paper_ready": false,
+  "current_work_receipts": [
+    {
+      "forward_calls": 0,
+      "generated_tokens": 0,
+      "model_loads": 0,
+      "operation": "authenticate_and_reconcile_eleven_upstream_slots",
+      "work_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/work.json",
+        "sha256": "sha256:3fe07dbae688c3718f7e8358e74d395a4516d8a775f6852104c5a9d9d8b0797b"
+      }
+    }
+  ],
+  "duration_s": 617.1834783500526,
+  "experiment_id": 9784,
+  "flagged_adversarial": false,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "-u",
+        "COVERAGE_PROCESS_START",
+        "-u",
+        "COVERAGE_CORE",
+        "-u",
+        "PYTEST_ADDOPTS",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/.coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/coverage.ini",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v826_capstone_9784.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_tests",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/owned_tests.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/owned_tests.stdout",
+        "sha256": "sha256:571d588a1a023336f5cbe2570e8b3435bcda2ac27c9c3f51e3e1a11c1e920114"
+      },
+      "timed_out": false,
+      "wall_time_s": 14.61239619506523
+    },
+    {
+      "exit_code": 0,
+      "importers": [],
+      "name": "zero_preexisting_importers",
+      "passed": true,
+      "preexisting_importer_count": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/v826_capstone_9784.py",
+        "scripts/experiments/experiment_9784_v826_capstone.py",
+        "tests/python/test_v826_capstone_9784.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06531133013777435
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/v826_capstone_9784.py",
+        "scripts/experiments/experiment_9784_v826_capstone.py",
+        "tests/python/test_v826_capstone_9784.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03243670891970396
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--strict",
+        "--follow-imports=silent",
+        "python/carnot/reporting/v826_capstone_9784.py",
+        "scripts/experiments/experiment_9784_v826_capstone.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/mypy.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/mypy.stdout",
+        "sha256": "sha256:a848646a0d83ccfa15aabcf4cf144a397ed425f6880d658336305b283bcbb54a"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.26552095101214945
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v826_capstone_9784.py"
+      ],
+      "exit_code": 0,
+      "name": "spec_coverage",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/spec_coverage.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/spec_coverage.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03252668702043593
+    },
+    {
+      "exit_code": 0,
+      "name": "owned_coverage",
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-C",
+        "/tmp",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9784_v826_capstone.py",
+        "--replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/experiment_9784_v826_capstone.candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/cold_replay.stdout",
+        "sha256": "sha256:3b22375c9687e7cc18b7454d52780d7d35852a032d2f4c00716268c44cec0e7f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.5652763778343797
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/experiment_9784_v826_capstone.candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "adversarial",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/adversarial.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/adversarial.stdout",
+        "sha256": "sha256:c5f7d447a1d56d4adaf8e1cb923be4347111a32a73805c7b65defa46347fd98e"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.2150992639362812
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/experiment_9784_v826_capstone.candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "strict_rows",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/strict_rows.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/strict_rows.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.1143709768075496
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "halueval_science_summary": {
+    "current_measurement": false,
+    "disposition": "missing",
+    "gate_policy": "current_milestone_only_v1",
+    "measurements": {},
+    "source_experiment": 9782
+  },
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v815_contract_9633.py",
+          "tests/python/test_v816_contract_9647.py",
+          "tests/python/test_v815_capstone_9646.py",
+          "tests/python/test_v816_capstone_9659.py",
+          "tests/python/test_v825_contract_9760.py",
+          "tests/python/test_v825_capstone_9772.py",
+          "tests/python/test_v826_contract_9773.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stdout",
+          "sha256": "sha256:aab4328fcc097f94913bcfde79c77c4bf39eac8a36fe1838fdd17e6f05cb9c61"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.03772737085819
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stdout",
+          "sha256": "sha256:bbf6c8262c2e3ca06094eb483d62662857f6f03095fe524ff93562e344d2be5d"
+        },
+        "timed_out": true,
+        "wall_time_s": 480.0354192110244
+      }
+    ],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v815_contract_9633.py",
+          "tests/python/test_v816_contract_9647.py",
+          "tests/python/test_v815_capstone_9646.py",
+          "tests/python/test_v816_capstone_9659.py",
+          "tests/python/test_v825_contract_9760.py",
+          "tests/python/test_v825_capstone_9772.py",
+          "tests/python/test_v826_contract_9773.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stdout",
+          "sha256": "sha256:aab4328fcc097f94913bcfde79c77c4bf39eac8a36fe1838fdd17e6f05cb9c61"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.03772737085819
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stdout",
+          "sha256": "sha256:bbf6c8262c2e3ca06094eb483d62662857f6f03095fe524ff93562e344d2be5d"
+        },
+        "timed_out": true,
+        "wall_time_s": 480.0354192110244
+      }
+    ],
+    "timeouts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v815_contract_9633.py",
+          "tests/python/test_v816_contract_9647.py",
+          "tests/python/test_v815_capstone_9646.py",
+          "tests/python/test_v816_capstone_9659.py",
+          "tests/python/test_v825_contract_9760.py",
+          "tests/python/test_v825_capstone_9772.py",
+          "tests/python/test_v826_contract_9773.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/historical_e2e.stdout",
+          "sha256": "sha256:aab4328fcc097f94913bcfde79c77c4bf39eac8a36fe1838fdd17e6f05cb9c61"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.03772737085819
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/health/repository_health.stdout",
+          "sha256": "sha256:bbf6c8262c2e3ca06094eb483d62662857f6f03095fe524ff93562e344d2be5d"
+        },
+        "timed_out": true,
+        "wall_time_s": 480.0354192110244
+      }
+    ],
+    "wall_time_s": 600.0736517708283
+  },
+  "historical_lineage_count": 189,
+  "honest_verdict": "complete_positive_v826_reconciliation",
+  "inference_substrate": "cpu_v826_capstone_reconciliation",
+  "inference_substrate_class": "no_model_load",
+  "milestone": "2026.12.826",
+  "outcome_rows": [
+    {
+      "disposition": "passed",
+      "experiment_id": 9773,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_contract",
+      "readiness": {
+        "contract_ready_score": 1,
+        "online_methods_ready_score": 1,
+        "replay_authority_ready_score": 1,
+        "source_ready_score": 1,
+        "static_methods_ready_score": 1,
+        "v815_validation_retained_score": 1,
+        "v819_parity_retained_score": 1,
+        "v822_lineage_retained_score": 1,
+        "v823_lineage_retained_score": 1,
+        "v824_lineage_retained_score": 1,
+        "v825_cohort_retained_score": 1,
+        "v825_lineage_retained_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9773_v826_contract.json",
+        "sha256": "sha256:f6aa7bb3a53e8ff34ba996a07fd26c70ef53e94256a9d2024e4c50dd453a68ef"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9773-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9774,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_pad512_runtime",
+      "readiness": {
+        "dual_pass_isolation_ready_score": 1,
+        "pad512_runtime_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9774_v826_pad512_runtime_determinism.json",
+        "sha256": "sha256:d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9774-pad512-runtime-determinism",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "null",
+      "experiment_id": 9775,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v27_adversarial_shift_stream",
+      "readiness": {
+        "victris_v27_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9775_v826_victris_adversarial_shift_stream.json",
+        "sha256": "sha256:f237801645bd72c721f0f514831ce5c150c2be3cf3aa947a4ef189c3776882e3"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9775-victris-adversarial-shift-stream",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9776,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v826_halueval_logits_a",
+      "readiness": {
+        "logits_a_ready_score": 0
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9776_v826_halueval_logits_a.json",
+        "sha256": "sha256:4d23b4d6774147c748a066908faede90b361420fe776047be5f3d3de55c94ccf"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9776-halueval-logits-a",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9777,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_b",
+      "readiness": {
+        "logits_b_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9777_v826_halueval_logits_b.json",
+        "sha256": "sha256:df74f867ba2b779cd129f493bbb40457566ad7c0b0d218ff7603c0a8f627fc33"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9777-halueval-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9778,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_c",
+      "readiness": {
+        "logits_c_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9778_v826_halueval_logits_c.json",
+        "sha256": "sha256:93536446ae3f678a0d58eff48bb9241607c08e3abe7183161b1fd940c8e76fc4"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9778-halueval-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9779,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9779_halueval_admission.json",
+        "sha256": "sha256:4045073b87c388b18074d8ad286cba14d94d97f4c9bfabce2cd43551838145bb"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9779-halueval-admission",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9780,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9780_v826_prospective_contrastive_energy.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9780-prospective-contrastive-energy",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9781,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9781_v826_shifted_stream_self_learning.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9781-shifted-stream-self-learning",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9782,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9782_v826_prospective_decision_audit.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9782-prospective-decision-audit",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9783,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9783_v826_complete_cost.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9783-complete-cost",
+      "verdict_class": null
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9784,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_reconciliation",
+      "readiness": {
+        "reconciliation_ready_score": 1
+      },
+      "reference": null,
+      "scientific_success_inferred": false,
+      "task_id": "exp9784-capstone",
+      "verdict_class": "positive"
+    }
+  ],
+  "owned_statement_coverage": {
+    "complete": true,
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/validation/.coverage",
+      "sha256": "sha256:05c0a047c732d0d86711a6a902bff3d28700a4194a69e73221efd5f64b47aa85"
+    },
+    "files": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/v826_capstone_9784.py",
+        "statements": 252
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9784_v826_capstone.py",
+        "statements": 7
+      }
+    ],
+    "percent": 100.0
+  },
+  "pad512_runtime_summary": {
+    "current_measurement": false,
+    "disposition": "passed",
+    "gate_policy": "current_milestone_only_v1",
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/pad512_runtime_summary.json",
+      "sha256": "sha256:41ef9d75f88b5a86b6dfa96512ef5d02dfdb405e2685beb48ad9ce48b58f4a6d"
+    },
+    "source_experiment": 9774
+  },
+  "per_unit_rows": [
+    {
+      "disposition": "passed",
+      "experiment_id": 9773,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_contract",
+      "readiness": {
+        "contract_ready_score": 1,
+        "online_methods_ready_score": 1,
+        "replay_authority_ready_score": 1,
+        "source_ready_score": 1,
+        "static_methods_ready_score": 1,
+        "v815_validation_retained_score": 1,
+        "v819_parity_retained_score": 1,
+        "v822_lineage_retained_score": 1,
+        "v823_lineage_retained_score": 1,
+        "v824_lineage_retained_score": 1,
+        "v825_cohort_retained_score": 1,
+        "v825_lineage_retained_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9773_v826_contract.json",
+        "sha256": "sha256:f6aa7bb3a53e8ff34ba996a07fd26c70ef53e94256a9d2024e4c50dd453a68ef"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9773-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9774,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_pad512_runtime",
+      "readiness": {
+        "dual_pass_isolation_ready_score": 1,
+        "pad512_runtime_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9774_v826_pad512_runtime_determinism.json",
+        "sha256": "sha256:d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9774-pad512-runtime-determinism",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "null",
+      "experiment_id": 9775,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v27_adversarial_shift_stream",
+      "readiness": {
+        "victris_v27_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9775_v826_victris_adversarial_shift_stream.json",
+        "sha256": "sha256:f237801645bd72c721f0f514831ce5c150c2be3cf3aa947a4ef189c3776882e3"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9775-victris-adversarial-shift-stream",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9776,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v826_halueval_logits_a",
+      "readiness": {
+        "logits_a_ready_score": 0
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9776_v826_halueval_logits_a.json",
+        "sha256": "sha256:4d23b4d6774147c748a066908faede90b361420fe776047be5f3d3de55c94ccf"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9776-halueval-logits-a",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9777,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_b",
+      "readiness": {
+        "logits_b_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9777_v826_halueval_logits_b.json",
+        "sha256": "sha256:df74f867ba2b779cd129f493bbb40457566ad7c0b0d218ff7603c0a8f627fc33"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9777-halueval-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9778,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_c",
+      "readiness": {
+        "logits_c_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9778_v826_halueval_logits_c.json",
+        "sha256": "sha256:93536446ae3f678a0d58eff48bb9241607c08e3abe7183161b1fd940c8e76fc4"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9778-halueval-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9779,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9779_halueval_admission.json",
+        "sha256": "sha256:4045073b87c388b18074d8ad286cba14d94d97f4c9bfabce2cd43551838145bb"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9779-halueval-admission",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9780,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9780_v826_prospective_contrastive_energy.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9780-prospective-contrastive-energy",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9781,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9781_v826_shifted_stream_self_learning.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9781-shifted-stream-self-learning",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9782,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9782_v826_prospective_decision_audit.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9782-prospective-decision-audit",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9783,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9783_v826_complete_cost.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9783-complete-cost",
+      "verdict_class": null
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9784,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_reconciliation",
+      "readiness": {
+        "reconciliation_ready_score": 1
+      },
+      "reference": null,
+      "scientific_success_inferred": false,
+      "task_id": "exp9784-capstone",
+      "verdict_class": "positive"
+    }
+  ],
+  "phase_timings_s": {
+    "authority_s": 0.29246954899281263,
+    "gating_s": 16.043802602915093,
+    "health_s": 617.1834743919317,
+    "publication_s": 617.1834783500526,
+    "replay_s": 17.109818855067715
+  },
+  "preconditions_checked": {
+    "authenticated_inputs": true,
+    "gate_scope": "current_owned_code_only",
+    "historical_python_imported": false,
+    "inference_required": false,
+    "missing_upstream_slots": [
+      9780,
+      9781,
+      9782,
+      9783
+    ]
+  },
+  "preserved_v825_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9772_v825_capstone.json",
+    "sha256": "sha256:7bf0a79adc9fe64381b017fb4335ac0e0a3507f7e0c9801753f0639611891c55"
+  },
+  "publication_gates": {
+    "gates": {
+      "G1": {
+        "detail": "FoVer dual-condition AUROC artifact present (experiment_2850_fover_dual_condition_integrity_v4.json); CI reported=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      },
+      "G2": {
+        "detail": "reproducer confirmed: GitHub Actions workflow 'FoVer Headline Independent Reproducer' (.github/workflows/reproduce-fover-headline.yml), run 26725185125 on Carnot-EBM/carnot-ebm, 2026-05-31, conclusion=success. Clean ubuntu-latest runner, fresh CPU-only install from a clean checkout (non-operator environment), recomputed the FoVer headline AUROC via scripts/reproduce_fover_headline.py and asserted the published CIs: condition_A (production) AUROC in [0.9027, 0.9235] and learning_contribution in [0.0125, 0.0245] \u2014 both PASS. This is a CI-run independent reproducer per the Phase-1 ship gate ('could be a teammate, a CI run, or an external user'). Internally further de-risked by exp3430 (fresh git worktree + venv) and the local run on 2026-05-31 (AUROC 0.9131 within CI). NOTE: G2 attests the FoVer verifier-ensemble headline reproduces; it does NOT attest the broader energy-descent existential claim, which remains an honest-negative (Route-1/Route-2 bounded). Run: https://github.com/Carnot-EBM/carnot-ebm/actions/runs/26725185125",
+        "pass": true
+      },
+      "G3": {
+        "detail": "no retracted phrasings asserted as live claims",
+        "hits": [],
+        "pass": true
+      },
+      "G4": {
+        "detail": "experiment_2850_fover_dual_condition_integrity_v4.json: random_seed/seeds=True, reproducibility_checksum=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      }
+    },
+    "measurement_receipt": {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/publication_gate.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "historical_publication_gates",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/historical_publication_gates.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/historical_publication_gates.stdout",
+        "sha256": "sha256:e1b5f037271823dc0bcb132094749a1a0ce08f27d22c7f17573e052379a2a725"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.16425970196723938
+    },
+    "note": "Stable 4-condition gate (ops/north-star.md \u00a72). Replaces the redefinable publication_blocker_count. Report unmet_gates, not a count.",
+    "paper_ready": true,
+    "unmet_gates": []
+  },
+  "random_seed": 8269784,
+  "reconciliation_ready_score": 1,
+  "reproducibility_checksum": "sha256:03f882ff379a5e59eb0271e6be1faea269d4509fdf1e6090a4017c2e72c91d9c",
+  "rows": [
+    {
+      "disposition": "passed",
+      "experiment_id": 9773,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_contract",
+      "readiness": {
+        "contract_ready_score": 1,
+        "online_methods_ready_score": 1,
+        "replay_authority_ready_score": 1,
+        "source_ready_score": 1,
+        "static_methods_ready_score": 1,
+        "v815_validation_retained_score": 1,
+        "v819_parity_retained_score": 1,
+        "v822_lineage_retained_score": 1,
+        "v823_lineage_retained_score": 1,
+        "v824_lineage_retained_score": 1,
+        "v825_cohort_retained_score": 1,
+        "v825_lineage_retained_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9773_v826_contract.json",
+        "sha256": "sha256:f6aa7bb3a53e8ff34ba996a07fd26c70ef53e94256a9d2024e4c50dd453a68ef"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9773-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9774,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_pad512_runtime",
+      "readiness": {
+        "dual_pass_isolation_ready_score": 1,
+        "pad512_runtime_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9774_v826_pad512_runtime_determinism.json",
+        "sha256": "sha256:d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9774-pad512-runtime-determinism",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "null",
+      "experiment_id": 9775,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v27_adversarial_shift_stream",
+      "readiness": {
+        "victris_v27_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9775_v826_victris_adversarial_shift_stream.json",
+        "sha256": "sha256:f237801645bd72c721f0f514831ce5c150c2be3cf3aa947a4ef189c3776882e3"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9775-victris-adversarial-shift-stream",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9776,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v826_halueval_logits_a",
+      "readiness": {
+        "logits_a_ready_score": 0
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9776_v826_halueval_logits_a.json",
+        "sha256": "sha256:4d23b4d6774147c748a066908faede90b361420fe776047be5f3d3de55c94ccf"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9776-halueval-logits-a",
+      "verdict_class": "null"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9777,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_b",
+      "readiness": {
+        "logits_b_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9777_v826_halueval_logits_b.json",
+        "sha256": "sha256:df74f867ba2b779cd129f493bbb40457566ad7c0b0d218ff7603c0a8f627fc33"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9777-halueval-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9778,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_halueval_logits_c",
+      "readiness": {
+        "logits_c_ready_score": 1
+      },
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9778_v826_halueval_logits_c.json",
+        "sha256": "sha256:93536446ae3f678a0d58eff48bb9241607c08e3abe7183161b1fd940c8e76fc4"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9778-halueval-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "disposition": "blocked",
+      "experiment_id": 9779,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9779_halueval_admission.json",
+        "sha256": "sha256:4045073b87c388b18074d8ad286cba14d94d97f4c9bfabce2cd43551838145bb"
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9779-halueval-admission",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9780,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9780_v826_prospective_contrastive_energy.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9780-prospective-contrastive-energy",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9781,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9781_v826_shifted_stream_self_learning.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9781-shifted-stream-self-learning",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9782,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9782_v826_prospective_decision_audit.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9782-prospective-decision-audit",
+      "verdict_class": null
+    },
+    {
+      "disposition": "missing",
+      "experiment_id": 9783,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": null,
+      "readiness": {},
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9783_v826_complete_cost.json",
+        "sha256": null
+      },
+      "scientific_success_inferred": false,
+      "task_id": "exp9783-complete-cost",
+      "verdict_class": null
+    },
+    {
+      "disposition": "passed",
+      "experiment_id": 9784,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v826_reconciliation",
+      "readiness": {
+        "reconciliation_ready_score": 1
+      },
+      "reference": null,
+      "scientific_success_inferred": false,
+      "task_id": "exp9784-capstone",
+      "verdict_class": "positive"
+    }
+  ],
+  "run_date": "20261204",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "pid": 436578,
+    "platform": "Linux-7.3.3-1-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.12.13"
+  },
+  "sample_size_budget": {
+    "attempted": 12,
+    "censored": 0,
+    "completed": 12,
+    "effective_independent_groups": 0,
+    "failed": 0,
+    "intended": 12,
+    "unit": "administrative outcome slots"
+  },
+  "science_operands": {
+    "independent_generalization_score": null,
+    "service_cost_ready_score": null
+  },
+  "shifted_learning_summary": {
+    "current_measurement": false,
+    "disposition": "missing",
+    "gate_policy": "current_milestone_only_v1",
+    "measurements": {},
+    "source_experiment": 9781
+  },
+  "task_classification": "synthesis_only",
+  "task_id": "exp9784-capstone",
+  "unmet_gates": [],
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "victris_summary": {
+    "current_measurement": false,
+    "disposition": "null",
+    "gate_policy": "current_milestone_only_v1",
+    "measurements": {
+      "arena_sim_installed": false,
+      "arena_strength_established": false,
+      "claim_scope": "offline mathematical qualification; offline synthetic Elo is not arena strength",
+      "heldout_matches_played": 0,
+      "victris_v27_ready_score": 1,
+      "within_1000ms_budget": true
+    },
+    "source_experiment": 9775
+  },
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9784_v826_capstone/invocations/1796367218790474015/work.json",
+    "sha256": "sha256:3fe07dbae688c3718f7e8358e74d395a4516d8a775f6852104c5a9d9d8b0797b"
+  }
+}
