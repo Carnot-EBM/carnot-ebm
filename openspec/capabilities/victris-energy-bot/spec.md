@@ -404,3 +404,79 @@ strict row consistency, then publish atomically. Conductor owns ops reconciliati
 SCENARIO-VICTRIS-9749-QUALIFY: missing checks, incomplete coverage, source or
 lineage tampering and wheel mismatch fail closed; health results never change
 readiness; exercise CLI failure paths and foreign-directory deterministic replay.
+
+## REQ-VICTRIS-9775-INJECTION
+
+Implement arXiv:2611.28579 Algorithm 1 for a finite threshold class (VC dimension
+one), known uniform clean distribution on [0,1], realizable labels and arbitrary
+injected instances. Compute the exact weighted shattering potential
+Theta(V)=1+beta*(max(V)-min(V)), zero for empty V. Abstain when both restricted
+potentials exceed 3*Theta/4; otherwise predict the larger branch and restrict
+only on mistakes. Qualify the pathwise log(Theta_initial)/log(4/3) mistake bound
+and exact clean-abstention probability bound 2/beta. Report empirical mistakes,
+clean false abstentions and injected abstentions separately, with nonzero
+prediction activity. This specialization does not cover corrupted labels.
+
+SCENARIO-VICTRIS-9775-INJECTION: independently compute branch potentials,
+mistake contractions, no-update abstentions, unrealizable feedback rejection,
+clean and adaptive-injection traces and nondegenerate prediction rates.
+
+## REQ-VICTRIS-9775-SHIFT
+
+Audit arXiv:2610.28937 inference-configuration shift with exact empirical KS,
+one-dimensional Wasserstein and upward residual-quantile drift, including tied
+and unequal samples. Inflate the conformal margin by their maximum on bounded
+scores, never decrease it. Report runtime/policy/quantization synthetic shifts
+and matched controls; finite-sample diagnostics and margin inflation are a
+conservative heuristic, not a restored exchangeability or coverage theorem.
+
+SCENARIO-VICTRIS-9775-SHIFT: exact distances, matched streams, upward and
+downward shifts, invalid scores, and nondecreasing margins are checked locally.
+
+## REQ-VICTRIS-9775-STREAM
+
+Implement arXiv:2610.27740 equations 4 and 9-11 using ridge-initialized recursive
+least squares with forgetting and projected pinball residual-quantile updates.
+Freeze predictions before released targets, reject duplicate/invalid feedback
+without mutation, and compare against fixed-window conformal residuals using
+the same adaptive predictor and data. Report coverage and width on stationary,
+gradual, abrupt and recurring drift, without requiring empirical superiority.
+
+SCENARIO-VICTRIS-9775-STREAM: compare RLS to batch discounted normal equations,
+check gradient steps and projection, causal feedback, and paired baseline data.
+
+## REQ-VICTRIS-9775-ARCHIVE
+
+Authenticate Exp9762 SHA-256
+0534ec96d8f79518f31a180829f84c31e4a8b34bdbaf58a98c63a3ea630baa42;
+preserve v1_exp9258..v26_exp9762 exactly and append v27_exp9775. Fit all 351
+pairwise Bradley-Terry matchups from explicitly offline synthetic self-play
+traces derived from archived tactical utilities. Separate fitting, calibration
+and evaluation random draws; conformal probability intervals assume exchangeable
+synthetic residuals and imply no arena strength. Preserve original archive rows.
+
+SCENARIO-VICTRIS-9775-ARCHIVE: local authenticated fixtures, tampered bytes,
+malformed lineage, 27 ratings, all pairings and held-out synthetic calibration.
+
+## REQ-VICTRIS-9775-QUALIFY
+
+Create only V826-owned module, runner and tests, this spec and generated evidence;
+freeze pre-existing Victris/reporting files. Gate current code only, including
+every existing AST importer (zero expected), owned pytest, 100% statements in
+both implementation files with zero exclusions, Ruff check/format, strict mypy,
+spec coverage and cold replay. Missing/unrun checks fail closed. The only
+latency gate is the external Victris reply budget: max_tick_ms < 1000.0 and
+within_1000ms_budget=true. All other times are measurements; process safety
+deadlines remain. Use gate_policy=current_milestone_only_v1 in all readiness
+artifacts. Run adversarial verification and strict row lint; then run the full
+Python suite once with a 120s bound and record every failure/timeout in
+health_run, affects_gate=false. No model loads, MODEL_SPECS=[], zero tokens.
+Absent arena_sim requires verdict_class="null", zero heldout games, no arena
+strength claim, and complete_null_victris_v27_adversarial_shift_stream when
+owned checks pass. Publish finite JSON atomically. Conductor owns ops/status
+and traceability reconciliation. Flush phase boundaries and subprocess heartbeats.
+
+SCENARIO-VICTRIS-9775-QUALIFY: missing gates/coverage, source and replay tampering,
+budget boundary and absent simulator are checked; health never changes readiness.
+The actual full-policy benchmark and foreign-directory fresh-process replay
+provide this isolated Python milestone's applicable end-to-end checks.
