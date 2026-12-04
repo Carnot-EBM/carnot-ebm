@@ -24971,3 +24971,4 @@ Savings remain unquantified; locked timing fields are unchanged.
 Validation of this documentation update: artifact and whitespace checks pass.
 Broader checks report historical reconstruction failures, missing spec references,
 and stale architecture documentation. No runtime E2E scenario applies.
+- 2026-12-04: Exp9774: Qualify GPU1 flash_attn=True L_pad=512 dual-pass Qwen3.8-27B runtime via FP32-vs-default ablation (0/200 canary, 0.0 3-process/dual-pass parity, scale-aware CPU alignment, and Exp9763 feature MAE bounds) (✅ Complete) — honest_verdict=complete_positive_v826_pad512_runtime; results/experiment_9774_v826_pad512_runtime_determinism.json
