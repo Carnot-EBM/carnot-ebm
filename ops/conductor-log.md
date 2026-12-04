@@ -23798,3 +23798,4 @@ code |
 | 2026-12-04 10:39 UTC | Exp9786: Collect deterministic dual-pass L_pad=512 | OK | 94 passed, 1 warning in 33.76s |
 | 2026-12-04 10:56 UTC | Exp9787: Advance Victris continuous self-learning  | OK | 101 passed, 1 warning in 22.26s |
 | 2026-12-04 11:16 UTC | Exp9788: Admit all 900 unexposed HaluEval/general  | OK | 103 passed, 1 warning in 21.30s |
+| 2026-12-04 11:18 UTC | Exp9789: Fit and seal 8 prospective calibrated arm | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9788-halueval-admission.admission_ready_score (actual=0 == expected=1) |
