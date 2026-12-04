@@ -127400,3 +127400,65 @@ Missing/failed current checks close readiness; historical failures never affect
 it. Exercise publication, size limits, CLI entrypoint, malformed verifier JSON,
 info-only findings, warning/critical findings and timeouts. Live work never
 produces a blocked verdict. Timing measurements are never unit-test gates.
+
+### REQ-REPORT-9807-AUTH: Unopened dialogue Shard C
+
+Authenticate Exp9796, retained Exp9774, Exp9804 and its public shard_c_reference
+against frozen SHA256 pins. Read JSON directly without importing Exp9804 or
+opening any evaluator labels. Preserve all pre-existing python/carnot files.
+Reject label fields, identity/order drift and mismatched response token slices.
+
+### SCENARIO-REPORT-9807-AUTH
+
+Private fixtures reject authority/config/shard/model/native hash drift and
+label paths before hashing. Retokenization must reproduce both literal prompts,
+response boundaries and the excluded terminal newline.
+
+### REQ-REPORT-9807-FEATURES: Exact sealed float64 features
+
+Collect conditional knowledge/dialogue/response and unconditional response-only
+full-vocabulary logits for items 600:900. Compute Exp9804 localized_contrastive_energy
+and probability_length_rich in float64 with linear quantiles, population standard
+deviation and next-row spill normalization. Archive every tenth raw float32 pair
+with SHA256; five repeat pairs require bit-exact logits and zero maximum error.
+
+### SCENARIO-REPORT-9807-FEATURES
+
+Compare every feature to independent formulas, including single-token spill,
+nonfinite and invalid-shape rejection. Cold replay recomputes all 30 archived
+pairs and rejects rehashed feature, token, source, code and readiness drift.
+
+### REQ-REPORT-9807-ARCHIVE: Exclusive verified runtime
+
+Use one exclusive GPU1 GpuLease and the unchanged Exp9774
+ gpu1_fa_fp32_nographs_nb512 configuration: flash attention, disabled graphs,
+FP32 CUBLAS, workspace :4096:8, n_batch=n_ubatch=pad_length=512 and memory_clear
+before every forward. Complete 600 collection forwards plus ten repeat forwards,
+zero generated tokens and zero label access. Retain checkpoints and invocation
+receipts on failure; release the model and lease. Emit progress per phase, model
+load, forward and every ten items. Stop measurement by 3300 seconds.
+
+### SCENARIO-REPORT-9807-ARCHIVE
+
+Exercise all 300 slots, 30 archives and five repeats, failed load/forward,
+deadline, device/environment drift, deterministic mismatch and lease release.
+
+### REQ-REPORT-9807-GATES: Current milestone collection readiness
+
+Require owned pytest, AST zero_preexisting_importers, 100% owned statement
+coverage with zero exclusions, Ruff, format, strict mypy, spec coverage,
+outside-checkout cold replay, verifier_check max_severity=0 with no warnings
+or criticals (info passes), and strict verdict row lint. Missing checks fail.
+Emit complete_positive_v828_dialogue_logits_c or complete_null_v828_dialogue_logits_c,
+current_milestone_only_v1, all model/runtime fields, cumulative monotonic phase
+timings, runner identity and authenticated work receipts. Historical tests run
+once afterward, including pytest tests/python -q, under a shared 600-second cap;
+health_run records failures/timeouts and affects_gate=false. The conductor
+handles ops/status/traceability reconciliation after this task exits.
+
+### SCENARIO-REPORT-9807-GATES
+
+Missing/failed current checks close readiness; historical failures never affect
+it. Exercise publication, size limits, CLI entrypoint, malformed verifier JSON,
+info-only findings, warning/critical findings and timeouts. Live work never
+produces a blocked verdict. Timing measurements are never unit-test gates.
