@@ -122928,6 +122928,17 @@ registration in `historical_contract_inputs.py` without rewriting history.
 Matching complete contracts and retained sources authenticate; changed tasks,
 order, fields, source bytes, private copies, and sidecars fail closed.
 
+### SCENARIO-REPORT-9633-ROLLOVER: Preserve authority after activation
+
+After a later milestone replaces the active design or queue, inspection SHALL
+read this milestone's preserved design and queue under the original SHA256
+pins. Only exact original checkout paths may relocate to those archives;
+changed or missing archives and changed private copies SHALL fail closed.
+Contract and capstone manifests SHALL remain byte-for-byte unchanged, including
+their original dictionary keys; decoded capstone manifests SHALL also expose
+preserved-path aliases to the same references. Full-object mutation controls and private
+outside-checkout replay SHALL retain their original assertions.
+
 ### REQ-REPORT-9633-GATES
 
 Require nonempty successful receipts for owned tests and every direct importer
@@ -123183,6 +123194,17 @@ Register V815 in historical_contract_inputs without changing older recipes.
 Task order, task fields, counts, human table, milestone, source hashes, private
 copies and upstream receipts reject drift. False and missing differ from zero.
 Private V815 roots use preserved authority even after activation of V816.
+
+### SCENARIO-REPORT-9647-ROLLOVER: Preserve authority after activation
+
+After a later milestone replaces the active design or queue, inspection SHALL
+read this milestone's preserved design and queue under the original SHA256
+pins. Only exact original checkout paths may relocate to those archives;
+changed or missing archives and changed private copies SHALL fail closed.
+Contract and capstone manifests SHALL remain byte-for-byte unchanged, including
+their original dictionary keys; decoded capstone manifests SHALL also expose
+preserved-path aliases to the same references. Full-object mutation controls and private
+outside-checkout replay SHALL retain their original assertions.
 
 ### REQ-REPORT-9647-GATES
 

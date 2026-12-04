@@ -361,12 +361,19 @@ def test_v815_historical_loader_and_independent_roots(tmp_path):
     assert h.CAPSTONES[815][0] == "experiment_9646_v815_capstone.json"
     first = h.original_root(tmp_path / "first", 815)
     frozen = e.ROOT / "openspec/change-proposals/research-roadmap-v815-preserved-20261201.md"
-    assert (first / e.DESIGN).read_bytes() == frozen.read_bytes()
-    assert e.yaml.safe_load((first / e.ACTIVE).read_bytes())["milestone"] == "2026.12.815"
-    (first / e.DESIGN).write_text("private edit")
+    assert (
+        first / "openspec/change-proposals/research-roadmap-vNEXT.md"
+    ).read_bytes() == frozen.read_bytes()
+    assert (
+        e.yaml.safe_load((first / "research-roadmap.yaml").read_bytes())["milestone"]
+        == "2026.12.815"
+    )
+    (first / "openspec/change-proposals/research-roadmap-vNEXT.md").write_text("private edit")
     assert frozen.read_bytes() != b"private edit"
     second = h.original_root(tmp_path / "second", 815)
-    assert (second / e.DESIGN).read_bytes() == frozen.read_bytes()
+    assert (
+        second / "openspec/change-proposals/research-roadmap-vNEXT.md"
+    ).read_bytes() == frozen.read_bytes()
     with pytest.raises(ValueError, match="historical_input_drift"):
         h.original_root(first, 815)
 
@@ -392,3 +399,59 @@ def test_v815_receipt_retention_requires_each_pass(tmp_path, monkeypatch, number
     result = e.inspect(e.ROOT, tmp_path)
     assert result["authority_scores"]["v815_validation_retained_score"] == 0
     assert not all(r["passed"] for r in result["checks"])
+
+
+@pytest.mark.parametrize("kind", ["design", "queue"])
+def test_rollover_relocates_only_original_authority(tmp_path, monkeypatch, kind):
+    """SCENARIO-REPORT-9647-ROLLOVER: archives cannot hide private evidence drift."""
+    original, preserved = {
+        "design": (
+            "openspec/change-proposals/research-roadmap-vNEXT.md",
+            "openspec/change-proposals/research-roadmap-v816-preserved-20261201.md",
+        ),
+        "queue": (
+            "research-roadmap.yaml",
+            "openspec/change-proposals/research-roadmap-v816-queue-preserved-20261201.yaml",
+        ),
+    }[kind]
+    assert {"design": e.DESIGN, "queue": e.ACTIVE}[kind] == preserved
+    archive = tmp_path / preserved
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text("original V816")
+    pin = e.ref(archive)["sha256"]
+    active = tmp_path / original
+    active.write_text("successor V817")
+    monkeypatch.setattr(e, "ROOT", tmp_path)
+    reference = dict(path=str(active), sha256=pin)
+    assert e.authenticated(reference) == archive
+    target = tmp_path / "retained" / Path(original).name
+    retained = e.retain(reference, target)
+    assert target.read_bytes() == archive.read_bytes()
+    target.write_text("changed private bytes")
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(retained)
+    archive.write_text("changed archive")
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(reference)
+    archive.unlink()
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(reference)
+
+
+def test_rollover_preserves_pinned_manifest_bytes():
+    """SCENARIO-REPORT-9647-ROLLOVER: original pins bind the preserved authority."""
+    config_path = e.ROOT / e.CONFIG
+    capstone_path = e.ROOT / "openspec/change-proposals/v816-capstone-inputs.json"
+    before = [config_path.read_bytes(), capstone_path.read_bytes()]
+    config = json.loads(before[0])
+    capstone = e.read(e.ref(capstone_path))
+    for original, preserved in [
+        ("openspec/change-proposals/research-roadmap-vNEXT.md", e.DESIGN),
+        ("research-roadmap.yaml", e.ACTIVE),
+    ]:
+        reference = capstone["contracts"][original]
+        assert capstone["contracts"][preserved] is reference
+        assert reference["sha256"] == config["pins"][original]
+        assert e.authenticated(reference) == e.ROOT / preserved
+        assert e.ref(e.ROOT / preserved)["sha256"] == reference["sha256"]
+    assert [config_path.read_bytes(), capstone_path.read_bytes()] == before

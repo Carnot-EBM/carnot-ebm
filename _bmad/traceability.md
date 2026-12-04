@@ -1,5 +1,15 @@
 # Carnot — Traceability Matrix
 
+## V815/V816 contract rollover repair — 2026-12-03 UTC
+
+| Requirement / scenario | Implementation | Verification |
+|---|---|---|
+| SCENARIO-REPORT-9633-ROLLOVER / SCENARIO-REPORT-9647-ROLLOVER | Authenticate preserved design/queue aliases; expose capstone manifest aliases in memory while retaining original keys and bytes | Original full-contract and outside-checkout replay controls plus six added archive/private-drift and manifest-preservation cases |
+| REQ-CONDUCTOR-FIXGATE-1 | Preserve conductor, existing roadmap work and all test assertions | Historical-root test uses explicit generic V815 projection paths after V816 public constants select the V816 archive; no assertions removed |
+
+Validation receipts are recorded in `/tmp/carnot-test-repair/`; final coverage,
+consumer and E2E qualification is in progress.
+
 **Last Updated:** 2026-11-30 (V814 frozen-input and projection cache repair)
 
 ## V814 frozen-input and projection cache repair — 2026-11-30

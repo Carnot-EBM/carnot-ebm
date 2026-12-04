@@ -351,3 +351,59 @@ def test_outside_checkout_cold_replay(tmp_path, checks):
             argv, cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120
         )
         assert result.returncode == int(tampered), result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("kind", ["design", "queue"])
+def test_rollover_relocates_only_original_authority(tmp_path, monkeypatch, kind):
+    """SCENARIO-REPORT-9633-ROLLOVER: archives cannot hide private evidence drift."""
+    original, preserved = {
+        "design": (
+            "openspec/change-proposals/research-roadmap-vNEXT.md",
+            "openspec/change-proposals/research-roadmap-v815-preserved-20261201.md",
+        ),
+        "queue": (
+            "research-roadmap.yaml",
+            "openspec/change-proposals/research-roadmap-v815-queue-preserved-20261201.yaml",
+        ),
+    }[kind]
+    assert {"design": e.DESIGN, "queue": e.ACTIVE}[kind] == preserved
+    archive = tmp_path / preserved
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text("original V815")
+    pin = e.ref(archive)["sha256"]
+    active = tmp_path / original
+    active.write_text("successor V816")
+    monkeypatch.setattr(e, "ROOT", tmp_path)
+    reference = dict(path=str(active), sha256=pin)
+    assert e.authenticated(reference) == archive
+    target = tmp_path / "retained" / Path(original).name
+    retained = e.retain(reference, target)
+    assert target.read_bytes() == archive.read_bytes()
+    target.write_text("changed private bytes")
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(retained)
+    archive.write_text("changed archive")
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(reference)
+    archive.unlink()
+    with pytest.raises(ValueError, match="input_drift"):
+        e.authenticated(reference)
+
+
+def test_rollover_preserves_pinned_manifest_bytes():
+    """SCENARIO-REPORT-9633-ROLLOVER: original pins bind the preserved authority."""
+    config_path = e.ROOT / e.CONFIG
+    capstone_path = e.ROOT / "openspec/change-proposals/v815-capstone-inputs.json"
+    before = [config_path.read_bytes(), capstone_path.read_bytes()]
+    config = json.loads(before[0])
+    capstone = e.read(e.ref(capstone_path))
+    for original, preserved in [
+        ("openspec/change-proposals/research-roadmap-vNEXT.md", e.DESIGN),
+        ("research-roadmap.yaml", e.ACTIVE),
+    ]:
+        reference = capstone["contracts"][original]
+        assert capstone["contracts"][preserved] is reference
+        assert reference["sha256"] == config["pins"][original]
+        assert e.authenticated(reference) == Path(reference["path"])
+        assert e.ref(e.ROOT / preserved)["sha256"] == reference["sha256"]
+    assert [config_path.read_bytes(), capstone_path.read_bytes()] == before

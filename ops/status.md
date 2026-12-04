@@ -1,5 +1,19 @@
 # Carnot — Operational Status
 
+## 2026-12-03 UTC — V815/V816 contract rollover repair
+
+V815/V816 now authenticate their preserved designs and queues under unchanged
+SHA256 pins. Decoded capstone manifests retain their original keys and expose
+preserved-path aliases without changing manifest bytes. The historical V815
+root test keeps its byte-equality, private-copy and tamper checks, using explicit
+generic projection paths after V816 selects its own archive. No tests are skipped
+or removed, and `scripts/research_conductor.py` is unchanged.
+
+Validation is in progress; receipts are in `/tmp/carnot-test-repair/`.
+The newer milestone isolation checks require shared source repairs to be
+committed before consumer qualification. Only this repair is being committed;
+all pre-existing workspace changes remain in place.
+
 **Last Updated:** 2026-12-01 (Milestone 2026.12.817 research plan proposed)
 
 ## 2026-12-01 UTC — Milestone 2026.12.817 research plan proposed

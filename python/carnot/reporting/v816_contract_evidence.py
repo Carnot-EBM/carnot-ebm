@@ -15,8 +15,12 @@ NAME = "experiment_9647_v816_contract"
 CLI = f"scripts/experiments/{NAME}.py"
 TEST = "tests/python/test_v816_contract_9647.py"
 CONFIG = "openspec/change-proposals/v816-contract-inputs.json"
-DESIGN = "openspec/change-proposals/research-roadmap-vNEXT.md"
-ACTIVE = "research-roadmap.yaml"
+DESIGN = "openspec/change-proposals/research-roadmap-v816-preserved-20261201.md"
+ACTIVE = "openspec/change-proposals/research-roadmap-v816-queue-preserved-20261201.yaml"
+ORIGINAL_CONTRACTS = {
+    "openspec/change-proposals/research-roadmap-vNEXT.md": DESIGN,
+    "research-roadmap.yaml": ACTIVE,
+}
 POLICY = "current_milestone_only_v1"
 MAX_BYTES = 10_485_760
 OWNED = [
@@ -40,6 +44,9 @@ def ref(path: Path) -> Json:
 def authenticated(reference: Json) -> Path:
     """A missing file and a changed hash both invalidate the original authority."""
     path = Path(reference["path"])
+    for original, preserved in ORIGINAL_CONTRACTS.items():
+        if path == ROOT / original:
+            path = ROOT / preserved
     if not path.is_file() or sha256_file(path) != reference["sha256"]:
         raise ValueError("input_drift:" + str(path))
     return path
@@ -47,7 +54,11 @@ def authenticated(reference: Json) -> Path:
 
 def read(reference: Json) -> Any:
     """Authenticate complete bytes before decoding any authority or sidecar."""
-    return json.loads(authenticated(reference).read_bytes())
+    value = json.loads(authenticated(reference).read_bytes())
+    if Path(reference["path"]) == ROOT / "openspec/change-proposals/v816-capstone-inputs.json":
+        for original, preserved in ORIGINAL_CONTRACTS.items():
+            value["contracts"][preserved] = value["contracts"][original]
+    return value
 
 
 def retain(reference: Json, target: Path) -> Json:

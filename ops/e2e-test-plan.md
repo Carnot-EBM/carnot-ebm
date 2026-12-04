@@ -1,5 +1,15 @@
 # Carnot — E2E Test Plan
 
+## V815/V816 rollover regression qualification
+
+For `SCENARIO-REPORT-9633-ROLLOVER` and `SCENARIO-REPORT-9647-ROLLOVER`, run
+`tests/python/test_v815_contract_9633.py`, `tests/python/test_v816_contract_9647.py`,
+`tests/python/test_v815_capstone_9646.py` and `tests/python/test_v816_capstone_9659.py`.
+Keep full-object mutations, outside-checkout replay, rehashed tamper rejection,
+original manifest keys/bytes and private historical-root isolation active.
+Require 100% statements with zero exclusions across both contracts/capstones
+and real CLI children, plus unchanged E2E-018/021 and fix-erasure checks.
+
 **Last Updated:** 2026-10-06
 
 ## E2E Test Strategy

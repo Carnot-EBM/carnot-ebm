@@ -1,5 +1,16 @@
 # Carnot — Changelog
 
+## 2026-12-03 UTC — Repair V815/V816 authority rollover
+
+- Select byte-preserved V815/V816 roadmaps and relocate only exact original
+  checkout references while retaining original SHA256 pins.
+- Add capstone dictionary aliases in memory; preserve original manifest bytes,
+  keys, private-copy validation and all original test assertions.
+- Add six archive/private-drift and manifest controls; retain V815 historical
+  projection checks with explicit generic path names.
+- Qualify focused coverage, consumers and E2E checks; receipts are in
+  `/tmp/carnot-test-repair/` (validation in progress).
+
 ## 2026-12-01 UTC — Plan milestone 2026.12.817 (Exp9660–Exp9672)
 
 - Triggered by user instruction to plan the next research milestone after `2026.12.816` completed (`experiments_completed=3` in `results/operational_retro_2026_12_816.json`; `Exp9649` Victris v17 and `Exp9659` V816 capstone passed under `current_milestone_only_v1`, and `Exp9647` passed 7/8 gating checks and all 5 authority scores while failing solely on `direct_importers` at `1800.08s` after editing `historical_contract_inputs.py`).
