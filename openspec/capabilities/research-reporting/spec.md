@@ -127206,3 +127206,73 @@ Missing/failed current checks close readiness; health failures or timeouts never
 change readiness or verdict. Reject changed source bytes, incomplete population,
 nonfinite metrics, decision drift and artifact tampering during outside-checkout replay.
 
+
+
+### REQ-REPORT-9804-BLIND: Fresh dialogue authority
+
+Authenticate the HaluEval/dialogue parquet, Qwen3.8-27B GGUF and Exp9763
+against their pinned SHA256 values. Use seed 9804 and one ID-selected response
+per row. Seal 900 distinct rows as TRAIN450/CAL150/TEST300 and three balanced
+300-row shards before deriving evaluator outcomes. Never open the evaluator
+vault. Preserve every pre-existing production file.
+
+### SCENARIO-REPORT-9804-BLIND
+
+Check deterministic response selection and role/shard balance, durable public
+seal before label derivation, unopened vault replay and source/model/general
+hash rejection.
+
+### REQ-REPORT-9804-EXPOSURE: All recorded historical exposures
+
+Scan structured data files, all canonical results primaries and raw corpus
+rosters. Include Exp9763 and Exp9794, excluding only this task's raw directory,
+primary and evaluator vaults. Reject namespaced dialogue IDs and shared
+normalized 12-word prose shingles, including intra-cohort duplicates.
+
+### SCENARIO-REPORT-9804-EXPOSURE
+
+Verify canonical primary discovery, prior Exp9794 ID/prose exclusion, encoded
+legacy prose, historical reference authentication and cold inventory replay.
+Follow structured data/results references, not old implementation/spec checksum
+receipts. Match candidate shingles without constructing unrelated numeric shingles.
+
+### REQ-REPORT-9804-TOKENS: Exact metadata-only tokenization
+
+Use authenticated GGUF vocabulary metadata only, zero inference weight loading
+and zero forward passes. Both literal knowledge/dialogue/response and
+Assistant-response templates must have at most 512 tokens, identical answer
+slices and at least four answer tokens. Emit target_model with the authenticated
+reference, role=gguf_tokenizer_metadata_only, inference_invoked=false and
+inference_weights_loaded=false.
+
+### SCENARIO-REPORT-9804-TOKENS
+
+Check exact prompts, inclusive 512-token bound, 513 rejection, boundary merge
+rejection and explicit target_model provenance in published artifacts.
+
+### REQ-REPORT-9804-PROTOCOL: Preregistered primary comparison
+
+Freeze localized_contrastive_energy formulas and fair baselines before label
+access, TEST N=300 and 10000 paired bootstrap draws with seed 9804. Preserve
+TRAIN-only fit, CAL-only calibration and unopened TEST outcomes.
+
+### SCENARIO-REPORT-9804-PROTOCOL
+
+Compare frozen feature formulas, templates, bootstrap draws/seed and role rules.
+
+### REQ-REPORT-9804-GATES: Current milestone qualification
+
+Require owned tests, AST zero_preexisting_importers, 100% owned statements with
+zero exclusions, Ruff, format, strict mypy, spec coverage, cold replay,
+verifier_check of adversarial JSON (max_severity=0 and zero warnings/criticals;
+info alone passes) and strict verdict row lint. Missing checks fail readiness.
+Run the historical Python suite once afterward with a 600-second safety cap;
+record ran/passed/failed/timeouts/wall_time_s and affects_gate=false. Emit
+current_milestone_only_v1, runner identity, cumulative monotonic phase timings,
+receipts and checksum. The conductor handles ops/traceability reconciliation.
+
+### SCENARIO-REPORT-9804-GATES
+
+Exercise missing/failed gates, verifier JSON warning and info-only handling,
+positive/null publication, health failure/timeout isolation, real subprocess
+safety, CLI entrypoint and rehashed token/role/evidence tamper rejection.
