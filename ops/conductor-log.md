@@ -23782,3 +23782,4 @@ code |
 | 2026-12-04 04:24 UTC | Exp9773: Qualify 12-task V826 contract with read-o | OK | Deliverable already exists in repo |
 | 2026-12-04 04:59 UTC | Exp9774: Qualify GPU1 flash_attn=True L_pad=512 du | OK | 96 passed, 1 warning in 16.98s |
 | 2026-12-04 05:17 UTC | Exp9775: Advance Victris FR-11 continuous self-lea | OK | 102 passed, 1 warning in 18.66s |
+| 2026-12-04 05:45 UTC | Exp9776: Collect deterministic dual-pass (conditio | OK | 88 passed, 1 warning in 20.69s |
