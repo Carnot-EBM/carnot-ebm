@@ -126901,3 +126901,74 @@ sqrt(log(1/delta)/(2*n)) with delta=0.05 raises the requested residual quantile
 above 1-alpha. Report this conservative rank and empirical held-out coverage.
 The default calibrator retains the ordinary split-conformal rank. Verifier
 max_severity=-1 (no flags) is normalized to zero with the raw value retained.
+
+### REQ-REPORT-9799-AUTH: Restricted prospective label access
+Authenticate the pinned Exp9796, Exp9763 and Exp9797 artifacts and public feature
+and roster sidecars before label access. Decode evaluator scalar labels only for
+the 450 TRAIN450 and 150 CAL150 identities. Treat the rest of the evaluator file
+as opaque bytes for hashing and mapping. Record every decoded identity and role.
+Reject duplicate identities, invalid labels, changed hashes and roster drift.
+Never load a generator or decode a TEST300 label. Preserve all older Python files.
+
+### SCENARIO-REPORT-9799-AUTH
+Use a vault with poisoned TEST labels. Inspect scalar slices and reject altered
+hashes, missing or duplicate allowed identities, invalid targets and role drift.
+
+### REQ-REPORT-9799-FIT: Eight frozen binary Gibbs heads
+Use seed 9763 and the exact Exp9763 localized and rich probability feature lists.
+Fit TRAIN450 mean/std and ridge logistic heads with the registered optimizer.
+Fit localized_contrastive_energy, probability_length_rich, shuffled-TRAIN-label
+energy_donor, legacy_raw_energy, combined_rich, prevalence, kan_tsl_energy and
+svgp_kan_energy. The cubic spline uses the frozen primary linear logit as its
+one-dimensional input. Jointly fit its coefficients and positive TSL temperature.
+The SVGP control uses Gaussian interdomain inducing spline coefficients, a
+diagonal variational posterior and a learned spline noise variance. Fit its
+Bernoulli expected likelihood by fixed Gaussian quadrature plus Gaussian KL.
+Describe both as binary adaptations, not reproductions of paper benchmarks.
+
+### SCENARIO-REPORT-9799-FIT
+Check objective gradients independently, TRAIN-only transforms and donor labels,
+all eight arms, spline endpoints, heteroscedastic posterior variance, frozen
+prediction replay and exact float64 parameter round trips.
+
+### REQ-REPORT-9799-CAL: Independent finite-sample calibration
+Split ordered CAL150 alternately into temperature75 and conformal75 before
+reading labels. Select the registered temperature grid by logloss and ascending
+ties on temperature75. Keep identity Platt scalars explicit. Calibrate absolute
+binary residual intervals on conformal75 with ceil((n+1)*(1-alpha)), alpha=0.1.
+Normalize SVGP residuals by its frozen predictive spread. Report apparent CAL150
+coverage and width separately from future marginal coverage under exchangeability.
+Export fixed accept<=0.1, reject>=0.9 and interval-consistency abstention rules.
+Report CAL150 Brier/ECE/AUROC, parameter counts and correct-versus-error confidence
+survival differences inspired by Pause and Reflect. Make no TEST efficacy claim.
+
+### SCENARIO-REPORT-9799-CAL
+Check exact quantile rank, temperature ties, disjoint calibration IDs, small-sample
+fallback, single-class metrics, interval decisions and separability arithmetic.
+
+### REQ-REPORT-9799-SEAL: Export and independently replay frozen heads
+Publish fitted_heads.json with exact decimal and hexadecimal float64 parameters.
+Seal 300 blinded TEST items and all 900 items, each with eight predictions, in
+prediction_seal.json using SHA256 file references. Include source and code hashes,
+cumulative phase timings, runner identity and explicit no-model provenance.
+Cold replay must refit from authenticated restricted inputs and reject rehashed
+head, prediction, diagnostic, aggregate and methodology tampering.
+
+### SCENARIO-REPORT-9799-SEAL
+Run the CLI from outside the checkout, compare deterministic head/prediction
+bytes, verify both population counts and reject source and artifact tampering.
+
+### REQ-REPORT-9799-GATES: Current milestone validation only
+Require executed owned tests and AST-discovered importers, zero pre-existing
+importers, 100 percent owned production statement coverage with zero exclusions,
+Ruff check/format, strict mypy, spec coverage, cold replay, verifier_check with
+normalized max_severity=0 and zero warnings/criticals, and strict verdict-row lint.
+Missing checks fail readiness. Every readiness artifact uses gate_policy
+current_milestone_only_v1. Run the full historical Python suite once afterward,
+with a 600-second cap. Record all failures and timeouts with affects_gate=false.
+Duration is a measurement only. Conductor handles ops and traceability updates.
+
+### SCENARIO-REPORT-9799-GATES
+Exercise absent and failed checks, incomplete or excluded coverage, AST importer
+inventory, verifier info-only handling, real subprocess receipts, CLI modes and
+health failure/timeout isolation. Publish positive only for prediction readiness.
