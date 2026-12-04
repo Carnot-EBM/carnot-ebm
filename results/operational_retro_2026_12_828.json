@@ -1,0 +1,62 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.828",
+  "generated_at": "2026-12-04T21:42:51Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 205.2,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9804: Seal 900 completely unexposed, single-response-per-dialogue HaluEval/di",
+      "duration_minutes": 41.32,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9806: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 20.82,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9805: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 20.78,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9807: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 20.76,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9802: Benchmark native flash_attn=True L_pad=512 complete-service cost across",
+      "duration_minutes": 18.9,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.12.828 completed 13 experiments in 205.2 minutes, including 5 compute-bound tasks. Exp9804 was the longest listed task; missing phase timings and GPU monitoring prevent reliable cause attribution or utilization assessment.",
+  "bottlenecks_identified": [
+    "Exp9804 was the longest compute-bound task at 41.32 minutes. Its title describes sealing work, but no phase breakdown explains the duration.",
+    "Exp9806 (20.82 minutes), Exp9805 (20.78 minutes), and Exp9807 (20.76 minutes) followed. Their dual-pass collection titles identify a shared profiling target; repeated setup or inference overhead is not established.",
+    "Exp9802 took 18.9 minutes for a complete-service benchmark. No breakdown distinguishes model loading, inference, validation, or persistence costs.",
+    "Disk-mtime reconstruction provides elapsed durations without execution traces. It cannot distinguish useful compute from preparation, waiting, validation, or artifact writes.",
+    "GPU monitor not available: no data available this milestone for compute-bound GPU utilization. The locked false idle flag does not demonstrate efficient utilization."
+  ],
+  "improvements_suggested": [
+    "Add per-experiment monotonic phase timings for preparation, model loading, each inference pass, validation, and durable writes. Profile the sealing path in Exp9804 first.",
+    "Restore GPU monitoring and join samples to experiment IDs and compute-bound markers. Treat synthesis-only GPU inactivity as correct behavior.",
+    "Record concurrent loaded-model counts, device assignments, and runner selection. Require DualGPURunner only when multiple models load in parallel; a single GGUF task can correctly use one GPU.",
+    "Profile shared preparation in Exp9806, Exp9805, and Exp9807 before changing collection. Consider identity-checked reuse of immutable preparation outputs while preserving sealed-cohort and dual-pass boundaries.",
+    "Keep the failure-ledger pre-launch check enabled. Doomed-rerun blocks save work and must not be classified as slow experiments.",
+    "Measure a comparable execution before forecasting time savings. The supplied data cannot support a positive savings percentage."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add structured phase timing receipts and use them to locate the expensive phase in Exp9804.",
+    "Restore experiment-linked GPU telemetry and record model concurrency plus runner selection to assess compute efficiency.",
+    "Profile the shared dual-pass collection preparation in Exp9806, Exp9805, and Exp9807; test safe reuse only after locating avoidable work."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime durations identify elapsed-time hotspots without establishing causes. GPU efficiency and parallel model counts or DualGPURunner engagement have no data available this milestone; no runner failure can be established. The savings estimate is 0 because no measured change supports a positive forecast; it means unquantified savings, not a measured result."
+}

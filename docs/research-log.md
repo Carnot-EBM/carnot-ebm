@@ -8089,3 +8089,10 @@ See [the operational retrospective](../results/operational_retro_2026_12_817.jso
 - theme: Operational efficiency of logit collection, dialogue sealing, qualification, and reconciliation.
 - key result: Recorded 6 completed experiments in 66.7 minutes; runtime causes, GPU efficiency, and parallel-model runner use remain unverified.
 - acceptance: no data available this milestone (criteria met/total were not supplied; experiment completion does not establish acceptance).
+
+### Milestone 2026.12.828
+
+- exp_range: exp9802-exp9807 (bounds of timing-listed experiments only; the full milestone range is unavailable).
+- theme: Find execution hotspots and the telemetry needed to improve milestone efficiency.
+- key result: Completed 13 experiments in 205.2 minutes, including 5 compute-bound tasks; Exp9804 was longest at 41.32 minutes. Causes, GPU efficiency, and parallel runner engagement remain unknown.
+- acceptance: no data available this milestone; M/N criteria met cannot be determined from the supplied timing and GPU blocks.

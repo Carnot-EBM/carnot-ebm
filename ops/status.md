@@ -20609,3 +20609,14 @@ GPU utilization: no data available this milestone. The preserved false idle flag
 Next: collect direct phase timings, compute-task GPU samples, and runner/concurrency receipts. Trial immutable-input reuse only when profiles show repeated qualification or reconciliation work. Savings and research acceptance remain unmeasured. This update changes operational records only; capability requirements and implementation status remain unchanged.
 
 Validation: artifact structure, locked fields, bounded source values, append-only histories, protected-file hashes, and whitespace checks passed. Repository-wide spec coverage and reconciliation fail on missing references in unchanged tests and stale architecture documentation. No runtime E2E scenario applies to this artifact and documentation update.
+
+### Milestone 2026.12.828 — operational retrospective
+
+- The retrospective artifact preserves the supplied locked timing fields and compute-bound flags.
+- Exp9804 is the longest listed task. Phase timings are absent, so its cause remains unknown.
+- GPU monitor not available: no data available this milestone for compute-bound GPU efficiency or parallel model and runner usage.
+- Next tooling work: add phase timing receipts, restore experiment-linked GPU monitoring, and profile shared dual-pass preparation before changing execution.
+- This update records operational evidence only. It changes no implementation, requirements, or scientific acceptance status; existing specifications and traceability remain applicable.
+- Validation: artifact checks, append-only history checks, protected-file hashes, document-protection unit tests, and whitespace lint passed.
+- Repository-wide spec coverage failed on pre-existing missing references. Full reconciliation reported stale architecture documentation; its repeated scan was stopped.
+- Runtime E2E checks are inapplicable because this update changes only operational data and prose.
