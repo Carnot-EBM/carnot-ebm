@@ -126266,3 +126266,62 @@ Local CLI tests cover valid and tampered cold replay, missing checks, null and
 positive reduction, and health timeouts without changing readiness. Timing is
 measured and never asserted as a performance gate.
 
+
+
+## V826 retained HaluEval Shard B collection (Exp9777)
+
+### REQ-REPORT-9777-AUTH: Authenticate the retained public Shard B
+Authenticate pinned Exp9774 qualified_runtime_config_pad512, Exp9763 authority,
+Shard B sha256:51ec92c2d690d00adb3962940e973b5d23c72fc50cfca031304b4739e469269c,
+and GGUF/native library bytes before one exclusive GPU1 GpuLease model load.
+Require public selection_order 300 through 599, exact token boundaries and no
+annotation fields. Reject label paths before hashing or reading any bytes;
+evaluator labels remain unopened and label_access_count is zero.
+
+### SCENARIO-REPORT-9777-AUTH
+Local fixtures reject authority/shard/native drift, wrong order, duplicate IDs,
+annotations and token drift. A forbidden label reference fails before file access.
+
+### REQ-REPORT-9777-FEATURES: Frozen dual-pass float64 features
+Collect 300 items using the qualified single_pass flash_attn=True configuration,
+right pad to512 and memory_clear before each forward. Generate zero tokens.
+Reduce full-vocabulary answer slices in float64 using the exact Exp9763 formulas:
+16 localized_contrastive_energy,14 probability_length_rich and4 legacy raw_energy
+features. Use conditional minus unconditional context signs, next-position spill,
+linear quantiles and population standard deviations.
+
+### SCENARIO-REPORT-9777-FEATURES
+Independent vocabulary fixtures verify all34 scalars and single-token behavior;
+nonfinite, misaligned and invalid token arrays fail without live model work.
+
+### REQ-REPORT-9777-ARCHIVE: Checkpoints, raw pairs and deterministic repeats
+Atomically checkpoint every10 items. Archive float32 dual-pass answer slices for
+shard-local indices0,10,...,290 with hashes. Repeat five archived items at shard
+end and require max_abs_logit_error==0.0. Report600 collection forwards separately
+from10 repeat forwards. Retain current-work receipts, GPU telemetry and exclusive
+lease cleanup on errors. Stop measurement by3300s. Emit flushed progress at phase,
+load and forward boundaries, every25 items, and at least every60s during long work.
+Never emit a blocked verdict after live forwards.
+
+### SCENARIO-REPORT-9777-ARCHIVE
+Fixture collection verifies all300 rows,30 pairs, five repeats, checkpoints and
+lease release; drift produces an honest null. Cold replay recomputes every
+archived feature vector and rejects changed evidence and rehashed claims.
+
+### REQ-REPORT-9777-GATES: Owned checks and atomic publication
+Require owned pytest and every existing importer test, zero pre-existing AST
+importers,100.0 percent owned statement coverage without exclusions, Ruff check
+and format, strict mypy, spec coverage, cold replay and artifact QA. Preserve
+verifier informational findings; warnings/errors or unreadable reports fail.
+Publish a checksummed primary JSON below10MB with hashed sidecars, all required
+schema fields, monotonic phase timings and gate_policy=current_milestone_only_v1.
+Run the repository Python suite once after gates with a120s process bound;
+record all failures/timeouts in health_run with affects_gate=false. Neither
+health outcomes nor elapsed performance changes readiness. Existing Python,
+research_conductor.py and conductor-managed reconciliation files stay untouched.
+
+### SCENARIO-REPORT-9777-GATES
+Private CLI fixtures test positive/null reduction, missing checks, valid and
+tampered replay, size bounds and non-gating health failures. Informational-only
+QA is retained and accepted; warnings, errors and absent reports fail closed.
+No new test asserts wall-clock performance.
