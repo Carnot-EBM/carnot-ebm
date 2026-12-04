@@ -126972,3 +126972,62 @@ Duration is a measurement only. Conductor handles ops and traceability updates.
 Exercise absent and failed checks, incomplete or excluded coverage, AST importer
 inventory, verifier info-only handling, real subprocess receipts, CLI modes and
 health failure/timeout isolation. Publish positive only for prediction readiness.
+
+### REQ-REPORT-9800-AUTH: Isolated cross-domain stream authority
+Exp9800 shall own feature, cohort and decision helpers locally, import no Exp9799
+code, and leave all pre-existing Python implementation files unchanged. Authenticate
+Exp9796, Exp9763, Exp9797 and Exp9755 plus public sidecars by fixed SHA256 pins.
+Validate 900 unique items, TRAIN450/CAL150/TEST300 roles and fifteen length-ordered
+30-item blocks. Decode evaluator scalars only for CAL150 and released TRAIN450.
+
+### SCENARIO-REPORT-9800-AUTH
+Reject corrupt authorities, duplicate or reordered identities, invalid features,
+forbidden TEST roles and missing/nonbinary evaluator scalars before fitting.
+
+### REQ-REPORT-9800-LEARN: Delayed guarded adaptation
+Preserve the V824 raw-energy transform and coefficients as the initial logit.
+Fit localized residual logistic, two-parameter scale/bias, cubic B-spline plus
+learned temperature, matched probability/length, and high-dimensional spline
+controls using only released TRAIN450 blocks. Accept candidates only when CAL150
+logloss does not increase. Frozen HaluEval controls use block-one feedback, then
+remain fixed; their first-block predictions use the RAGTruth prior. Seal every
+block's predictions durably before reading its labels and export final heads and
+blinded TEST300 predictions. No TEST efficacy claim is permitted.
+
+### SCENARIO-REPORT-9800-LEARN
+Initial adaptive logits equal the prior; future label changes cannot affect past
+predictions. Rejected updates preserve coefficients. Exported heads exactly replay
+TEST predictions, including empty-answer abstention and probability cut boundaries.
+
+### REQ-REPORT-9800-RECOVERY: Genuine exit-73 recovery
+Run uninterrupted, crashing and resumed fresh subprocesses. Crash with os._exit(73)
+after block seven and after durably sealing block eight predictions. Resume from
+an authenticated, fsynced JSON checkpoint and require exact complete-state equality
+and maximum prediction difference 0.0. Refuse mismatched requests or checkpoints.
+
+### SCENARIO-REPORT-9800-RECOVERY
+Observe exit sequence 0/73/0, seven completed blocks at crash, no duplicate release,
+and bit-exact resumed predictions and fitted parameters.
+
+### REQ-REPORT-9800-SHADOW: Read-only conformal diagnostics
+Log all thirteen requested V828/V827/V826/V825 paper-named shadows using explicit
+causal descriptive proxy formulas, prior released residual quantiles and current
+scores. Keep shadows outside prediction and update paths. State that these are
+paper-inspired diagnostics, without paper reproduction or coverage guarantees.
+
+### SCENARIO-REPORT-9800-SHADOW
+All tracks have fifteen block traces and declared formulas; hashing learner state
+before and after shadow evaluation proves non-interference.
+
+### REQ-REPORT-9800-GATES: Executed current-code qualification
+Publish all required Exp9800 provenance and readiness fields under
+current_milestone_only_v1. Require owned pytest, 100% owned statements with zero
+exclusions, AST consumer inventory, ruff, formatting, strict mypy, spec references,
+cold replay, exit recovery, adversarial verifier (info allowed) and strict row lint.
+Run the repository suite afterward as a health run with a 600-second cap; record
+all failures/timeouts without affecting any gate. Record monotonic cumulative
+phase times, runner identity and authenticated current-work receipts.
+
+### SCENARIO-REPORT-9800-GATES
+Missing or failed current checks close readiness; historical failures and measured
+wall times do not alter readiness or the stream-only scientific verdict.
