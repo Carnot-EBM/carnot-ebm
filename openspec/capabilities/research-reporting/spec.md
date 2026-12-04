@@ -126140,3 +126140,79 @@ reduction, run adversarial verification and strict row lint, publish atomically.
 Replay from outside the checkout succeeds on valid evidence and rejects
 rehashed headline changes or sidecar drift. Invalid phase boundaries and
 oversized primaries fail closed. Health failures remain visible and non-gating.
+
+## V826 pad512 FP32 runtime qualification (Exp9774)
+
+### REQ-REPORT-9774-AUTHORITY: Immutable runtime and serial GPU1 ownership
+
+Create only V826-owned implementation modules. Authenticate Exp9761 at
+sha256:242abe7d051e6235445c7a101a7d08d4d3b9d6482b29e0fb638a4176b4a025d9,
+the frozen Qwen3.8-27B Q4_K_M GGUF, its embedded tokenizer and libggml libraries.
+Use exclusive GpuLease, CUDA_VISIBLE_DEVICES=1, single_pass, generated_tokens=0,
+pad_length=n_batch=n_ubatch=512, n_ctx=2048, flash_attn=True, graphs disabled,
+and CUBLAS_WORKSPACE_CONFIG=:4096:8. Keep concurrent_model_count=1.
+
+### SCENARIO-REPORT-9774-AUTHORITY
+
+Changed pins, unexpected CUDA environment or tokenizer drift fail qualification.
+CPU references use CUDA_VISIBLE_DEVICES="", n_gpu_layers=0, backend_counts=[1],
+zero CUDA compute buffers and no layer offload evidence.
+
+### REQ-REPORT-9774-EXACT: Two-rung bit-exact qualification
+
+First fully qualify gpu1_fa_fp32_nographs_nb512 with
+GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F=1. Require 0/200 majority-hash canary glitches,
+36/36 three-process comparisons, 12/12 alternate pad comparisons and 48/48
+AB/BA/fresh-process dual-pass isolation comparisons with bit-exact bytes and
+max_abs_logit_error=0.0, and oom_count=0. Fully qualify the default rung only
+if FP32 glitches or fails CPU/feature parity. Otherwise measure its six-unit,
+twelve-row comparison pass. Select only a fully qualified rung.
+
+### SCENARIO-REPORT-9774-EXACT
+
+A corrupt first repeat cannot define the majority. Any nonzero exact error
+fails. Test successful FP32 selection, default fallback and neither qualified.
+
+### REQ-REPORT-9774-CPU: Scale-aware alignment and downstream feature parity
+
+Require twelve isolated CPU rows, N=892 tokens. Pooled Pearson floors for
+nll/entropy/marginal_energy/spill are .999/.998/.995/.995, NLL MAE <=.045 and
+top1 >=.97. Each row needs top1 >=.95, nll/entropy r>=.99, NLL MAE <=.06 AND
+NLL MAE/mean_cpu_nll <=.05. Energy/spill r>=.95 for T>=20 and >=.90 for T<20.
+Across six answers, Exp9763 feature MAE bounds are mean_nll .02, mean_entropy
+.03, mean_delta_nll_ctx .02, mean_M .15, p95_M .20, mean_E_tok .15,
+mean_delta_M_ctx .15, mean_delta_E_tok_ctx .15, mean_abs_D .20. Use float64,
+linear quantiles, response-only D and conditional-minus-unconditional context
+at matching token indices (omit the first conditional token for BOS-free
+unconditional alignment).
+
+### SCENARIO-REPORT-9774-CPU
+
+Check both sides of T=20, relative and absolute NLL limits, pooled floors,
+missing/nonfinite data, analytic feature values and one-feature bound failure.
+
+### REQ-REPORT-9774-PUBLICATION: Current code gates and runtime-shift telemetry
+
+Use gate_policy=current_milestone_only_v1. Gate on owned tests, all existing
+AST importers, 100.0 percent owned statement coverage with no exclusions,
+ruff check/format, strict mypy, spec coverage, cold replay, adversarial verify
+and strict row lint. Report FP32-versus-default per-answer feature and per-mode
+score shifts with arXiv:2610.28937 provenance; do not infer conformal coverage.
+Record monotonic setup/load/inference/validation/write timings, GPU1 telemetry
+or explicit unavailable status, runner identity and actual invocation receipts.
+Flush phase boundaries and 60-second subprocess heartbeats; stop measurement
+by 3300 seconds. Run repository health after gates once with a 180-second cap;
+record every failure and timeout with affects_gate=false. Publish atomically
+with complete_positive_v826_pad512_runtime or complete_null_v826_pad512_runtime.
+
+### SCENARIO-REPORT-9774-PUBLICATION
+
+Missing checks or coverage fail readiness. Health and elapsed time never change
+scores. Outside-checkout cold replay authenticates raw arrays and recomputes
+selection, features and all readiness fields; reject rehashed evidence drift.
+
+Implementation: `pad512_runtime_9774.py`, `pad512_runtime_worker_9774.py`,
+`pad512_runtime_runner_9774.py` and the dated Exp9774 CLI. Local tests in
+`tests/python/test_pad512_runtime_9774.py` cover all owned statements with zero
+exclusions. The experiment artifact records the measured scientific verdict;
+repository health remains separate from qualification.
