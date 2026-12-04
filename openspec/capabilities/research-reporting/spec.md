@@ -126426,3 +126426,68 @@ reports fail. New tests contain no wall-clock performance assertions.
   measurements and authenticated publication/coverage logs survive cold replay.
 - **SCENARIO-REPORT-9784-CONTINUATION:** All five exact V827 continuation keys
   retain authenticated source dispositions and frozen reopening conditions.
+
+
+## V827 read-only execution contract (Exp9785)
+
+### REQ-REPORT-9785-AUTHORITY: Immutable data-driven lineage
+Qualify exactly the eleven ordered Exp9785–Exp9795 full task objects and human
+table against the activated queue. Isolate V780–V826 byte-for-byte using
+v827-contract-inputs.json; authenticate V826 design, queue, contract/capstone
+inputs, retrospective and executed Exp9773–Exp9779/Exp9784 receipts, plus
+V822–V825 and immutable Exp9097/9126/9132/9633–9635/9687 authorities.
+historical_contract_inputs.py and every pre-existing shared Python module SHALL
+remain unmodified; inspect history.CAPSTONES[815] read-only.
+
+### SCENARIO-REPORT-9785-AUTHORITY
+Reject changed full tasks, hashes, shared edits and missing receipts. Local
+fixtures SHALL isolate later tasks' new files from changes to shared modules.
+
+### REQ-REPORT-9785-COHORT: Retain opaque unopened labels
+Authenticate all seven Exp9763 pins without decoding evaluator_labels.json.
+Exp9764–Exp9770 and Exp9780–Exp9782 SHALL have zero label-opening audit artifacts.
+
+### SCENARIO-REPORT-9785-COHORT
+Retain v825_cohort_retained_score=1 only with exact pins and no opening audits;
+reject each changed pin and any blocked-task label-opening audit.
+
+### REQ-REPORT-9785-RETENTION: Direct V826 asset retention
+Authenticate Exp9774, require both runtime readiness scores and rung
+ gpu1_fa_fp32_nographs_nb512, and bind its runtime_reference_sidecar hash.
+Authenticate Exp9777/9778 primaries, feature tables and raw-pair manifests;
+require each logits readiness score=1, 300 items, 30 raw pairs, zero label access
+and exactly 0.0 maximum spot-check error. Preserve historical Shard A's zero.
+
+### SCENARIO-REPORT-9785-RETENTION
+Exact retained operands yield runtime and Shards B/C retention scores of one;
+changed scores, metadata, sidecar hashes or opaque cohort pins fail closed.
+
+### REQ-REPORT-9785-GATES: Current milestone only
+Every readiness score SHALL use gate_policy=current_milestone_only_v1. Require
+V827-owned tests and every AST-discovered direct importer (zero pre-existing),
+scoped Ruff check/format, strict mypy, spec coverage, 100.0 percent owned
+statement coverage with zero exclusions, and cold replay before health work.
+Empty, missing or unrun checks fail. Durations are measurements only.
+
+### SCENARIO-REPORT-9785-GATES
+Missing checks or coverage disqualify every readiness score. AST inspection
+recognizes executable imports and ignores comments and data paths. Monotonic
+finite phase boundaries yield non-negative phase_timings_s without speed gates.
+
+### REQ-REPORT-9785-PUBLICATION: Compact observable evidence
+Use flushed phase/subprocess boundaries and at most 60-second heartbeats.
+Retain hashed bulky sidecars and a primary strictly below 10,485,760 bytes.
+After gating, run older historical/consumer and repository tests within a
+600-second health budget, recording exact ran/passed/failed/timeouts and elapsed
+seconds with affects_gate=false. Health never changes readiness or verdicts.
+Authenticate cold replay, severity-based adversarial verification and strict
+verdict rows before atomic publication, with no model load or generated tokens.
+
+### SCENARIO-REPORT-9785-PUBLICATION
+Outside-checkout CLI replay accepts valid evidence and rejects tampering.
+Information-only verifier output passes; warnings and criticals reject.
+Failed or timed-out older tests remain recorded health evidence only.
+
+Exp9785 SHALL explicitly declare target_model=not_applicable_no_model_load while
+retaining MODEL_SPECS=[] so generic methodology readers recognize the absence
+of model inference without inventing a model.
