@@ -20594,3 +20594,14 @@ No runtime behavior or capability requirements changed.
 Artifact, locked-field, append-only, protected-file, and whitespace checks passed.
 Repository-wide spec coverage found missing references in unchanged tests.
 No runtime E2E checks apply to this artifact and documentation update.
+
+
+## Milestone 2026.12.827 — operational retrospective recorded
+
+[The operational artifact](../results/operational_retro_2026_12_827.json) preserves the locked timing and GPU fields. The record contains 6 completed experiments in 66.7 minutes, including 2 compute-bound tasks. Compute-bound Exp9794 took 21.04 minutes and Exp9786 took 16.68 minutes; the data does not explain their runtime causes.
+
+GPU utilization: no data available this milestone. The preserved false idle flag supplies no efficiency measurement. Concurrent model loading and actual runner choice are unreported; DualGPURunner eligibility and use remain unknown.
+
+Next: collect direct phase timings, compute-task GPU samples, and runner/concurrency receipts. Trial immutable-input reuse only when profiles show repeated qualification or reconciliation work. Savings and research acceptance remain unmeasured. This update changes operational records only; capability requirements and implementation status remain unchanged.
+
+Validation: artifact structure, locked fields, bounded source values, append-only histories, protected-file hashes, and whitespace checks passed. Repository-wide spec coverage and reconciliation fail on missing references in unchanged tests and stale architecture documentation. No runtime E2E scenario applies to this artifact and documentation update.

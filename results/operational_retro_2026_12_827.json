@@ -1,0 +1,57 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.827",
+  "generated_at": "2026-12-04T12:29:40Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 66.7,
+  "experiments_completed": 6,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9794: Seal 900 completely unexposed, single-response-per-dialogue HaluEval/di",
+      "duration_minutes": 21.04,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9786: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 16.68,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9785: Qualify 11-task V827 contract with read-only historical_contract_inputs",
+      "duration_minutes": 11.39,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9795: Unconditionally reconcile all 11 V827 outcomes (Exp9785-Exp9795), recom",
+      "duration_minutes": 10.3,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9788: Admit all 900 unexposed HaluEval/general dual-pass items (Exp9786 Shard",
+      "duration_minutes": 4.41,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked timing record reports 6 completed experiments in 66.7 minutes, including 2 compute-bound tasks. Exp9794 (21.04 minutes) and Exp9786 (16.68 minutes) were the longest compute-bound entries; their runtime causes are unmeasured. GPU monitoring is unavailable, so utilization efficiency and any missing DualGPURunner use remain undetermined.",
+  "bottlenecks_identified": [
+    "Compute-bound Exp9794 took 21.04 minutes for dialogue sealing; Exp9786 took 16.68 minutes for frozen-model dual-pass logit collection. These are the largest recorded durations. Their titles describe the work, but no phase measurements explain why it took this long.",
+    "Synthesis-only Exp9785 qualification took 11.39 minutes and Exp9795 reconciliation took 10.3 minutes. Profile their CPU and artifact phases before selecting an optimization; synthesis work does not require GPU utilization.",
+    "Disk-mtime reconstruction supplies elapsed-time rankings without a phase timeline. It cannot establish execution overlap, critical-path delays, or the source of time within an experiment."
+  ],
+  "improvements_suggested": [
+    "Write per-experiment timing receipts with monotonic elapsed durations for preparation, model loading, inference, verification, and artifact publication. Use direct receipts as timing authority and label disk-mtime fallback explicitly.",
+    "Attach GPU samples and monitor-availability status to compute-bound receipts. Record model identities, concurrent model count, and actual runner. The supplied data contains no concurrency or runner evidence, so a DualGPURunner omission cannot be established. Check its use only when multiple models load in parallel; dual-pass collection alone does not establish that condition.",
+    "If phase receipts show repeated read-only qualification or reconciliation work, trial content-addressed reuse of verified inputs. Recheck changed authorities and measure elapsed time before adopting reuse or assigning a savings forecast."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument sealing and logit collection with phase timing receipts to locate the cost in Exp9794 and Exp9786.",
+    "Enable compute-task GPU monitoring and record model concurrency and runner choice so utilization and DualGPURunner eligibility can be assessed.",
+    "Profile qualification and reconciliation, then trial safe reuse of repeated immutable-input checks with a measured before-and-after comparison."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Elapsed-time ranks identify profiling priorities; they do not establish runtime causes or research acceptance. GPU utilization: no data available this milestone; the locked false idle flag records no confirmed idle finding, and efficiency remains unknown. The savings estimate is a conservative placeholder because no measured optimization comparison supports a forecast."
+}

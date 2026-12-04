@@ -5700,3 +5700,10 @@ Verification result: artifact consistency and whitespace checks pass. The timing
 fallback suite reports historical reconstruction failures. Repository-wide spec
 coverage reports missing requirement references. Reconciliation reports stale
 architecture documentation. No runtime E2E scenario applies to this update.
+
+
+## Milestone 2026.12.827 — operational record reconciliation
+
+Recorded [the retrospective artifact](../results/operational_retro_2026_12_827.json), its changelog summary, its research-log entry, and its operational status. The supplied timing data and locked artifact fields bound all milestone measurements. GPU monitoring, model concurrency, runner selection, and acceptance counts are unavailable. No capability behavior changed; existing OpenSpec requirements and implementation status remain unchanged. Suggested tooling remains proposed work.
+
+Validation: artifact structure, locked fields, bounded source values, append-only histories, protected-file hashes, and whitespace checks passed. Repository-wide spec coverage and reconciliation fail on missing references in unchanged tests and stale architecture documentation. No runtime E2E scenario applies to this artifact and documentation update.

@@ -25015,3 +25015,13 @@ and stale architecture documentation. No runtime E2E scenario applies.
 - 2026-12-04: Exp9788: Admit all 900 unexposed HaluEval/general dual-pass items (Exp9786 Shard A + retained Exp9777 Shard B + retained Exp9778 Shard C), cold-recompute all 90 archived raw logit pairs (diff<=1e-12), and publish unified static and online views without opening labels (⚠️ Research Finding) — honest_verdict=complete_null_v827_halueval_admission; results/experiment_9788_v827_halueval_admission.json
 - 2026-12-04: Exp9794: Seal 900 completely unexposed, single-response-per-dialogue HaluEval/dialogue items (<=512 Qwen3.8-27B tokens, zero ID/12-word-shingle overlap, TRAIN450/CAL150/TEST300, strictly unopened labels) for V828 cross-dataset generalization (⚠️ Research Finding) — honest_verdict=complete_null_v827_halueval_dialogue_cohort_authority; results/experiment_9794_v827_halueval_dialogue_cohort_authority.json
 - 2026-12-04: Exp9795: Unconditionally reconcile all 11 V827 outcomes (Exp9785-Exp9795), recompute stable G1-G4 via publication_gate.py --json, preserve V789-V826 lineage read-only, and freeze honest continuation boundaries for V828 under current_milestone_only_v1 (✅ Complete) — honest_verdict=complete_positive_v827_reconciliation; results/experiment_9795_v827_capstone.json
+
+
+### Milestone 2026.12.827 — operational retrospective
+
+- Recorded [the operational retrospective](../results/operational_retro_2026_12_827.json) with the locked fields preserved: 6 completed experiments in 66.7 minutes, including 2 compute-bound tasks.
+- Compute-bound Exp9794 took 21.04 minutes; Exp9786 took 16.68 minutes. Their runtime causes remain unknown because phase measurements are absent.
+- GPU utilization: no data available this milestone. The locked false idle flag is retained; utilization efficiency remains unknown. Model concurrency and runner use are unreported, so no DualGPURunner omission is established.
+- Proposed direct phase receipts, compute-task GPU and runner telemetry, and measured reuse of immutable qualification inputs where profiling supports it. Savings remain unmeasured; the required estimate is a conservative placeholder.
+
+Validation: artifact structure, locked fields, bounded source values, append-only histories, protected-file hashes, and whitespace checks passed. Repository-wide spec coverage and reconciliation fail on missing references in unchanged tests and stale architecture documentation. No runtime E2E scenario applies to this artifact and documentation update.
