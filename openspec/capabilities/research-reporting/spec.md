@@ -127100,3 +127100,75 @@ Missing or failed current checks close audit readiness. Historical health result
 and measured latency never change a scientific score or verdict. Cold replay
 rejects modified scientific fields, row data, code or authenticated evidence.
 
+### REQ-REPORT-9802-AUTH: Native sealed cost operands
+
+Authenticate retained Exp9774 by SHA256 d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7.
+Load Exp9799 and Exp9800 JSON heads and sealed probabilities directly without
+importing their producers. Preserve all pre-existing Python implementation bytes.
+Use the first 100 public TEST300 identities in sealed order. Never decode TEST labels.
+
+### SCENARIO-REPORT-9802-AUTH
+
+Reject source hash, runtime, population, order and arm-support drift. Replay every
+exported static and online head against its authenticated sealed predictions.
+
+### REQ-REPORT-9802-LIVE: Three fresh exclusive GPU1 services
+
+Use one exclusive GpuLease per fresh child and CUDA_VISIBLE_DEVICES=1. Preserve
+gpu1_fa_fp32_nographs_nb512, flash attention, disabled graphs, float32 cuBLAS,
+:4096:8 workspace, n_batch=n_ubatch=pad_length=512 and memory_clear reset.
+Measure 100 dual-pass warm services and cached head services per process.
+Require 600 completed forwards, three distinct child PIDs, zero cross-process
+probability drift and sealed native-head agreement within 1e-6. Emit flushed
+load, forward, ten-item and validation heartbeats. Stop measurement by 3300 seconds.
+
+### SCENARIO-REPORT-9802-LIVE
+
+Exercise actual padded/reset worker calls, cleanup after errors, missing processes,
+duplicate rows, changed probabilities, incomplete forwards and the safety deadline.
+
+### REQ-REPORT-9802-ADAPT: Durable update and guard costs
+
+Measure CPU online proposals, CAL guards, prediction sealing, fsync, atomic state
+publication and authenticated readback on released TRAIN450 blocks. Retain explicit
+paper-inspired descriptive overhead for ExAUL 2506.14067, Geometry-CA 2604.27914,
+Conformalized-KANs 2504.15240, SHIFT-JEV 2610.34329, Pause-and-Reflect 2605.14098
+and D2D-CP 2611.06320 plus V827/V826/V825 diagnostic tracks. No theorem or paper
+reproduction claim follows from these proxies. Timing never affects test pass/fail.
+
+### SCENARIO-REPORT-9802-ADAPT
+
+Seal predictions before permitted feedback, reject TEST label requests, preserve
+parameters on rejected updates and verify durable readback and shadow noninterference.
+
+### REQ-REPORT-9802-MAP: Operation-matched ceilings and external leads
+
+Compute Amdahl ceilings from nonoverlapping measured service components. Map
+verifier operations to external 2025–2026 FPGA, Ising, KAN, Extropic, Logical
+Intelligence and the six requested Rust/JAX repositories. Cite primary URLs and
+state conversion, precision, transfer and deployment gaps. All external estimates
+remain external; claim zero local FPGA, analogue or TSU acceleration.
+
+### SCENARIO-REPORT-9802-MAP
+
+Reject invalid or overlapping component clocks. Check finite ceiling arithmetic,
+undefined empty support and explicit no-local-speedup fields on every lead.
+
+### REQ-REPORT-9802-GATES: Owned validation and stable publication
+
+Require owned pytest and all AST-discovered consumer tests, zero pre-existing
+importers, 100% owned statements with zero exclusions, Ruff, format, strict mypy,
+spec coverage, cold replay, verifier_check with max_severity=0 and no warnings or
+criticals, and strict row lint. Missing current checks fail every readiness score.
+Run the full Python suite once afterward with a 600-second non-gating health cap.
+Publish all required provenance, cumulative monotonic timings, runner identity,
+rows, receipts and checksum with gate_policy=current_milestone_only_v1.
+Use only complete_positive_v828_complete_cost or complete_null_v828_complete_cost.
+The conductor reconciles ops and traceability after this task exits.
+
+### SCENARIO-REPORT-9802-GATES
+
+Exercise missing and failed gates, incomplete coverage, info-only verifier output,
+health failure and timeout isolation, outside-checkout cold replay and rehashed
+scientific or evidence tamper rejection. Never emit a blocked verdict after live work.
+
