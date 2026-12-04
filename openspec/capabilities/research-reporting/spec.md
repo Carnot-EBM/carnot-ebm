@@ -126830,3 +126830,74 @@ Health and measured duration never change readiness or verdicts.
 Fixtures cover missing/failed checks, absent coverage, AST inventory, severity
 normalization, malformed verifier reports and historical health failure/timeout.
 The real runner executes all gates before bounded health and publication.
+
+### REQ-VICTRIS-9798-EXAUL: Causal partial-feedback self-learning
+Implement CPU ExAUL Exp3-IX feedback unlocking (2506.14067), with normalized
+inefficiency/risk loss, eta=2*gamma=sqrt(log(H)/T), lambda=sqrt(T), and a seeded
+threshold draw. Only answered rounds reveal binary error; reject labels for
+abstentions and missing labels for answers without changing state. Audit regret
+against the best fixed threshold, answering coverage, selective risk and its
+violation on stationary, drifted and non-anticipating adversarial streams at
+multiple horizons. Report the paper's sublinear high-probability bounds and
+regret-to-risk identity separately from empirical measurements.
+
+### SCENARIO-VICTRIS-9798-EXAUL
+Independently calculate unlocked importance-weighted updates and regret/risk
+identities, test feedback isolation and invalid releases, and exercise all three
+stream families with deterministic seeds and increasing horizons.
+
+### REQ-VICTRIS-9798-GEOMETRY: Geometry-adjusted selective error guard
+Use frozen reference nearest-neighbor distances to adjust nonconformity scores
+and define dense/sparse strata. Certify prespecified thresholds using simultaneous
+finite-sample Hoeffding bounds on conditional error and participation. State IID
+within-stratum assumptions, report held-out errors/coverage, and identify this
+as a CPU adaptation rather than the paper's internal language-model geometry.
+
+### SCENARIO-VICTRIS-9798-GEOMETRY
+Verify distance penalties, independent bound arithmetic, sparse/dense selection,
+no-evidence abstention, malformed observations, and held-out group controls.
+
+### REQ-VICTRIS-9798-KAN: Split-conformal cubic spline intervals
+Fit a 1D cubic B-spline ensemble on training data only; use independent calibration
+residuals divided by frozen ensemble spread. Quantiles use ceil((n+1)*(1-alpha)),
+with infinite radius if insufficient evidence. Qualify finite-sample marginal
+coverage under exchangeability and held-out fold coverage >=1-alpha; do not claim
+arbitrary conditional or adversarial interval guarantees.
+
+### SCENARIO-VICTRIS-9798-KAN
+Check partition of unity/endpoints, cubic reproduction, held-out rank arithmetic,
+independent ensemble fits, invalid inputs, small-sample fallback and fold coverage.
+
+### REQ-VICTRIS-9798-ARCHIVE: Immutable 29-generation offline qualification
+Authenticate Exp9787 SHA-256 602a8907c442b2b6f621fde849f6d529b1e229534c7e315d6ab270a3f6da4796,
+preserve all 28 historical versions/utilities and append v29_exp9798. Run legal
+full-policy ticks using all new controllers and synthetic Conformal Elo over all
+406 pairs. Preserve every older Victris source. Only the external 1000 ms reply
+budget gates timing. Absent arena-sim means honest null, no held-out arena matches
+and no established strength. Declare no model load and MODEL_SPECS=[].
+
+### SCENARIO-VICTRIS-9798-ARCHIVE
+Verify byte custody, archive validation, legal tactical turns, all pairings,
+finite ratings and fresh-process deterministic replay with tamper rejection.
+
+### REQ-VICTRIS-9798-QUALIFY: Owned gates and bounded historical health
+Publish experiment_9798_v828_victris_exau_geom_conformal_kan.json with all required
+provenance, receipts, rows, monotonic cumulative phase timings, runner identity,
+and gate_policy=current_milestone_only_v1. Require executed owned/importer tests,
+100.0 percent owned statement coverage with zero exclusions, AST zero-preexisting
+importers, Ruff check/format, strict mypy, spec coverage, cold replay,
+verifier_check max_severity=0 with zero warnings/criticals, and strict row lint.
+Info alone passes. Missing checks fail closed. Run the full historical Python
+suite once afterward under a 600-second cap; record all failures/timeouts in
+health_run with affects_gate=false. Primary artifact stays below 10 MB.
+
+### SCENARIO-VICTRIS-9798-QUALIFY
+Exercise CLI orchestration, complete/missing gates, malformed verifier reports,
+source/work/row tampering, health failure and timeout, real subprocess receipts,
+atomic publication, and absent/incomplete/excluded statement coverage.
+
+For REQ-VICTRIS-9798-KAN qualification folds, an explicit DKW correction
+sqrt(log(1/delta)/(2*n)) with delta=0.05 raises the requested residual quantile
+above 1-alpha. Report this conservative rank and empirical held-out coverage.
+The default calibrator retains the ordinary split-conformal rank. Verifier
+max_severity=-1 (no flags) is normalized to zero with the raw value retained.
