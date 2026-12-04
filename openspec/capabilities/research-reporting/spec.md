@@ -126491,3 +126491,66 @@ Failed or timed-out older tests remain recorded health evidence only.
 Exp9785 SHALL explicitly declare target_model=not_applicable_no_model_load while
 retaining MODEL_SPECS=[] so generic methodology readers recognize the absence
 of model inference without inventing a model.
+
+
+## V827 retained HaluEval Shard A recollection (Exp9786)
+
+### REQ-REPORT-9786-AUTH: Authenticate retained inputs without labels
+Authenticate Exp9785's positive execution contract, pinned Exp9774 runtime,
+Exp9763 authority, Shard A sha256:f2acbd5f92e89fd07ab54d711cca38d3d0680f586fb18f1eceb269780751aaef,
+and all GGUF/libggml library bytes before loading one exclusive GPU1 model.
+Authenticate Exp9776 only as the source of the pinned archived feature table.
+Reject label paths before hashing or reading; label_access_count stays zero.
+Create only the three new Exp9786 Python files; preserve all existing Python.
+
+### SCENARIO-REPORT-9786-AUTH
+Local fixtures reject unqualified contracts, altered pins, native libraries,
+public roster order, token alignment, annotations and attempted label access.
+
+### REQ-REPORT-9786-FEATURES: Frozen dual-pass float64 features
+Collect all300 public selection_order0:300 items with the exact Exp9763 literal
+templates and34 float64 features. Use retained gpu1_fa_fp32_nographs_nb512,
+right-padding512, memory_clear before each forward and generated_tokens=0.
+Require all300 feature vectors to match the pinned Exp9776 table within1e-12;
+report cross_run_vs_exp9776_max_abs_diff as descriptive reproducibility evidence.
+
+### SCENARIO-REPORT-9786-FEATURES
+Independent vocabulary fixtures check every feature formula. Cross-run fixtures
+reject missing, reordered, nonfinite, malformed or changed feature vectors and
+verify zero difference without opening evaluator labels.
+
+### REQ-REPORT-9786-ARCHIVE: Checkpoint every item and retain raw pairs
+Checkpoint each completed item atomically. Archive30 float32 conditional and
+unconditional pairs at indices0,10,...,290. Repeat indices0,60,120,180,240 after
+collection and require max_abs_logit_error==0.0. Report600 collection and10 repeat
+forwards separately, actual telemetry, monotonic phases and invocation receipts.
+Release GpuLease on errors; enforce3300s process safety measurement budget.
+Emit flushed phase/load/forward boundaries, every25 items and a60s heartbeat.
+
+### SCENARIO-REPORT-9786-ARCHIVE
+Local collection verifies all checkpoints,300 rows,30 pairs, five exact repeats,
+610 forwards and cleanup. Cold replay recomputes all archived pairs and all300
+cross-run feature differences, rejecting tampered evidence and rehashed claims.
+
+### REQ-REPORT-9786-GATES: Current code qualification and honest publication
+Require owned tests plus every existing changed-module importer, zero prior AST
+importers,100.0 percent owned statement coverage without exclusions, scoped Ruff
+check/format, strict mypy, spec coverage, cold replay and artifact QA. Apply
+verifier_check: loaded reports with max_severity==0 and only info flags pass,
+even when subprocess exit_code==1; warnings, criticals and unreadable reports fail.
+Publish compact checksummed JSON and hashed sidecars atomically with required
+fields and gate_policy=current_milestone_only_v1. Missing checks fail closed.
+Run the complete Python suite once after owned gates within a shared120s health
+budget, recording every failure and timeout with affects_gate=false. Health and
+wall-clock performance never change readiness. Conductor owns ops reconciliation.
+
+### SCENARIO-REPORT-9786-GATES
+Local CLI, AST, coverage and tamper fixtures verify positive/null readiness,
+info-only verifier acceptance, rejection of every warning/critical flag,
+non-gating health failures and atomic publication. Tests do not assert latency.
+
+Exp9786 implementation: `python/carnot/reporting/halueval_logits_a_9786.py`,
+`scripts/experiments/experiment_9786_v827_halueval_logits_a.py` and
+`tests/python/test_halueval_logits_a_9786.py`. Recorded owned qualification passes
+13 tests with100.0 percent statement coverage and zero exclusions. Live collection,
+cold replay and artifact QA receipts are recorded in the Exp9786 primary artifact.
