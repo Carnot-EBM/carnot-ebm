@@ -8096,3 +8096,12 @@ See [the operational retrospective](../results/operational_retro_2026_12_817.jso
 - theme: Find execution hotspots and the telemetry needed to improve milestone efficiency.
 - key result: Completed 13 experiments in 205.2 minutes, including 5 compute-bound tasks; Exp9804 was longest at 41.32 minutes. Causes, GPU efficiency, and parallel runner engagement remain unknown.
 - acceptance: no data available this milestone; M/N criteria met cannot be determined from the supplied timing and GPU blocks.
+
+### Milestone 2026.12.829
+
+- exp_range: exp9815-exp9820 (listed compute-bound entries only; complete milestone range: no data available this milestone)
+- theme: Operational efficiency of corpus sealing, logit collection, and service-cost benchmarking.
+- key result: Exp9817 was longest at 41.86 minutes; the supplied record cannot establish its cause, GPU efficiency, or missed DualGPURunner use.
+- acceptance: no data available this milestone (M/N criteria met are not reported).
+
+The locked record reports 13 completed experiments over 192.8 minutes, including 5 compute-bound tasks. GPU monitoring: no data available this milestone. Next, capture phase durations and task-linked GPU and runner evidence, then profile the longest task before testing setup reuse. The retrospective supports no quantified time-savings claim.

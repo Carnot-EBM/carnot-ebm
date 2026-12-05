@@ -1,0 +1,61 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.829",
+  "generated_at": "2026-12-05T06:41:59Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 192.8,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9817: Seal 900 completely unexposed, single-response-per-question HaluEval/qa",
+      "duration_minutes": 41.86,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9819: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 18.24,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9818: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 17.9,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9815: Benchmark native flash_attn=True L_pad=512 complete-service cost on Hal",
+      "duration_minutes": 17.82,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9820: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 17.65,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked timing record reports 13 completed experiments over 192.8 minutes, including 5 compute-bound tasks. Exp9817 was longest at 41.86 minutes; Exp9819, Exp9818, Exp9815 and Exp9820 follow in the preserved ranking. GPU utilization efficiency and DualGPURunner engagement cannot be verified from the supplied data.",
+  "bottlenecks_identified": [
+    "Exp9817 has the largest reconstructed task interval at 41.86 minutes. Its title describes corpus sealing, but no phase measurements explain the longer duration.",
+    "The remaining compute-bound intervals are Exp9819 at 18.24 minutes, Exp9818 at 17.9 minutes, Exp9815 at 17.82 minutes and Exp9820 at 17.65 minutes. These intervals identify profiling candidates, not proven waste or a measured critical path.",
+    "GPU monitoring: no data available this milestone. This measurement gap prevents an efficiency assessment; the locked false GPU-idle field does not establish efficient utilization.",
+    "Parallel model loading and runner identity: no data available this milestone. No missed DualGPURunner use can be established; dual-pass collection does not establish parallel models.",
+    "Disk-mtime reconstruction does not isolate active compute, setup, waiting, validation or artifact writes. Root causes and scheduling overlap remain unknown."
+  ],
+  "improvements_suggested": [
+    "Persist task start and finish receipts with monotonic phase durations. Separate setup, model loading, inference, validation and artifact writes from reconstructed timestamps.",
+    "Restore GPU utilization sampling tied to each active task and device. Record unavailable monitoring explicitly; assess GPU idle only during compute-bound work.",
+    "Record concurrently loaded models, device assignments and runner identity. Use DualGPURunner only when multiple models execute in parallel; a single-model GGUF task can correctly use a single GPU.",
+    "Profile Exp9817 first, then the remaining compute-bound tasks in the preserved ranking. Compare any optimization with a measured baseline before claiming savings.",
+    "Check whether the logit-collection tasks share compatible setup or model loads. Reuse setup only if profiling finds repeated cost and configuration and output checks confirm equivalence."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add phase-timed task receipts and profile Exp9817 to explain the longest reconstructed interval.",
+    "Restore per-task GPU telemetry with concurrent model count, device assignments and runner identity so utilization and runner choice can be audited.",
+    "Evaluate setup reuse for compatible logit-collection tasks only after profiling confirms repeated cost and output checks confirm equivalence."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Reconstructed intervals rank profiling candidates but cannot establish root causes or GPU efficiency. Synthesis-only work does not require GPU activity, and dual-pass wording does not prove concurrent model loads. The savings value is a conservative placeholder because no quantified reduction is supported; it is neither a measured benefit nor a prediction."
+}

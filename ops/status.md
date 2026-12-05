@@ -20624,3 +20624,12 @@ Validation: artifact structure, locked fields, bounded source values, append-onl
 - Validation: artifact checks, append-only history checks, protected-file hashes, document-protection unit tests, and whitespace lint passed.
 - Repository-wide spec coverage failed on pre-existing missing references. Full reconciliation reported stale architecture documentation; its repeated scan was stopped.
 - Runtime E2E checks are inapplicable because this update changes only operational data and prose.
+
+## 2026-12-05 UTC — Milestone 2026.12.829 operational retrospective recorded
+
+The [retrospective artifact](../results/operational_retro_2026_12_829.json) preserves all locked timing fields and the supplied GPU-idle flag. GPU monitoring: no data available this milestone. The flag does not resolve utilization efficiency, and no evidence establishes parallel model loading or missed DualGPURunner use. Phase timing, task-linked GPU telemetry, and profiling Exp9817 are proposed follow-up work. The savings estimate is an unquantified placeholder. This artifact and documentation update changes no implementation behavior or capability requirements.
+
+- Validation passed for artifact content, numeric provenance, locked fields, append-only history, protected-file hashes, whitespace, and adversarial artifact verification.
+- The timing fallback regression suite failed on historical reconstruction expectations. The scoped spec-reference check passed; repository-wide spec coverage found existing missing references.
+- Full reconciliation reported stale architecture documentation before reaching the time limit. No implementation or test code changed.
+- Runtime checks in the E2E test plan do not apply to this artifact and documentation update. The deliverable checks cover the saved JSON and appended records.
