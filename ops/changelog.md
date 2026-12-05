@@ -25138,3 +25138,4 @@ unavailable. GPU efficiency and parallel-model runner use remain unassessed
 because monitoring and concurrency evidence are absent. The next tooling
 priority is a complete phase-timing ledger with GPU and runner metadata.
 Time savings remain unquantified; the artifact uses a zero placeholder.
+- 2026-12-05: Exp9848: Qualify 13-task V832 contract with read-only historical_contract_inputs.py (V780-V831 isolation) and retain Exp9774 runtime plus all four passed transfer head authorities (Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general) (✅ Complete) — honest_verdict=complete_positive_v832_contract; results/experiment_9848_v832_contract.json
