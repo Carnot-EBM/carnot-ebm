@@ -128073,3 +128073,46 @@ Live collection and independent replay validate the final authenticated artifact
 - **SCENARIO-REPORT-9821-PUBLICATION:** Assert milestone == "2026.12.829",
   explicit no-model fields, sidecar hashes, ordered timings, private scratch,
   outside-checkout replay, claim tampering and primary size rejection.
+
+### Exp9822 — V830 read-only contract and seven retained assets
+
+- **REQ-REPORT-9822-AUTHORITY:** Qualify exactly thirteen ordered Exp9822–Exp9834
+  tasks by comparing complete V830 design YAML, activated queue, task digest,
+  milestone, and human task table. Resolve later rollover only through identical
+  preserved V830 design/queue bytes. Isolate V780–V829 byte-for-byte in
+  v830-contract-inputs.json and private historical roots. Authenticate preserved
+  V829 design/queue, both input manifests, Exp9809–Exp9821 and operational retro.
+  Preserve Exp9816 as quarantined, with its original zero readiness and flag.
+  Read history.CAPSTONES[815] without modifying historical_contract_inputs.py or
+  any pre-existing shared Python module.
+- **REQ-REPORT-9822-RETENTION:** Directly authenticate seven passed assets across
+  five retention scores: Exp9774 runtime (both readiness flags and selected rung),
+  Exp9817 QA cohort (public roster, three shards, seal and opaque label SHA256),
+  all three 300-item Exp9818–Exp9820 QA shards (feature and raw-pair manifests),
+  Exp9812 frozen dialogue heads, and Exp9799 frozen general heads. Bind nested
+  references to producer metadata. Never decode evaluator_labels.json.
+- **REQ-REPORT-9822-GATES:** Apply current_milestone_only_v1 to every readiness
+  artifact. Use Python AST import inspection to discover every current consumer
+  and prove zero pre-existing importers. Require owned tests, 100.0 percent
+  owned statement coverage with zero exclusions, Ruff lint/format, strict mypy,
+  spec coverage, independent cold replay, adversarial max_severity zero with
+  zero warnings/criticals, and strict verdict rows. Missing checks fail closed.
+  Run older suites and the full Python suite afterward as a bounded 600-second
+  health_run recording ran/passed/failed/timeouts/wall_time_s/affects_gate=false.
+  Historical failures and measured wall-clock times never change readiness.
+- **REQ-REPORT-9822-PUBLICATION:** Publish experiment_9822_v830_contract.json below
+  10,485,760 bytes, using hashed sidecars for bulky tables. Emit runner_identity,
+  monotonic cumulative phase_timings_s, target_model=not_applicable_no_model_load,
+  MODEL_SPECS=[], zero generated tokens, and all explicit retained references.
+  Recompute deterministic gate reductions in cold replay; publish only validated
+  complete_positive_v830_contract or complete_disqualified_v830_contract evidence.
+- **SCENARIO-REPORT-9822-AUTHORITY:** Reject task/order/table/milestone mutations,
+  shared edits, changed historical bytes, and nonidentical rollover archives;
+  retain all fifty historical generations and quarantined Exp9816 honestly.
+- **SCENARIO-REPORT-9822-RETENTION:** Reject changed readiness and nested references
+  for all seven assets; authenticate label bytes without decoding their contents.
+- **SCENARIO-REPORT-9822-GATES:** Exercise AST imports, absent/failed/duplicate gates,
+  coverage omissions/exclusions, health independence, and measurement-only timing.
+- **SCENARIO-REPORT-9822-PUBLICATION:** Exercise outside-checkout replay, rehashed
+  headline tampering, changed logs/sidecars, compact size limits and verifier
+  info/warning/timeout controls with explicit model provenance.
