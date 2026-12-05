@@ -23864,3 +23864,4 @@ code |
 | 2026-12-05 00:09 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9774_v826_pad512_runtime_determinism.json age-week 0: OPEN 1 days: CL |
 | 2026-12-05 00:09 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::main age-week 0: OPEN 1 days: REAL_BUG on adversarial_ver |
 | 2026-12-05 00:26 UTC | Exp9809: Qualify 13-task V829 contract with read-o | OK | 155 passed, 1 warning in 98.31s (0:01:38) |
+| 2026-12-05 00:42 UTC | Exp9810: Admit all 900 unexposed HaluEval/dialogue | OK | 107 passed, 1 warning in 26.52s |
