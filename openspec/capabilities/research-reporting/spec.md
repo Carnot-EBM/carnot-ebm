@@ -127864,3 +127864,58 @@ runner_identity. Publish complete schema with hashed sidecars below 10 MB.
 AST imports and dynamic literal imports are distinguished from string mentions.
 Positive/null publication reflects owned checks only. Failed or timed-out health
 does not alter readiness. Real CLI replay and publication validate the artifact.
+
+## Exp9818 — V829 label-blind QA Shard A logits
+
+### REQ-REPORT-9818-AUTH: Authenticate unopened public QA authority
+Authenticate pinned Exp9809, Exp9774 and Exp9817 plus shard_a_reference, GGUF
+and native library bytes before GPU ownership. Reject annotation keys and label
+paths before hashing or opening them. Require all 300 ordered halueval/qa IDs,
+TRAIN450 role, explicit Knowledge/Question grounding and exact answer boundaries.
+
+### SCENARIO-REPORT-9818-AUTH
+Local fixtures reject contract, runtime, shard, model, library, role, annotation
+and token-boundary drift. A label-path read fails before any byte access.
+
+### REQ-REPORT-9818-FEATURES: Exact preregistered float64 vectors
+Compute all Exp9817 localized_contrastive_energy and probability_length_rich
+features from complete-vocabulary answer-slice logits, converting to float64
+before reductions. Preserve next-position spill normalizers, linear quantiles,
+population standard deviation and log1p answer length in a hashed feature table.
+
+### SCENARIO-REPORT-9818-FEATURES
+Independent small-vocabulary calculations cover every feature and invalid inputs.
+Cold replay recomputes all archived feature vectors and rejects rehashed drift.
+
+### REQ-REPORT-9818-ARCHIVE: Exclusive deterministic GPU1 collection
+Use unchanged gpu1_fa_fp32_nographs_nb512 configuration, one exclusive GpuLease,
+CUDA_VISIBLE_DEVICES=1, flash attention, disabled graphs, forced float32 cuBLAS
+and workspace :4096:8. Clear memory before every pad512 teacher-forced forward.
+Collect 600 forwards for 300 items, archive every tenth float32 answer pair,
+and repeat five archived items in ten forwards with exactly zero logit error.
+Generate zero tokens, open zero labels, report concurrent_model_count=1 and
+runner_selection=single_gpu_leased_gpu1. Keep partial evidence on failure and
+never emit a blocked verdict after invoking the model.
+
+### SCENARIO-REPORT-9818-ARCHIVE
+Fixtures exercise 610 forward receipts, 30 raw pairs, five exact repeats,
+checkpoint retention, deadline, device/environment/model errors and lease release.
+
+### REQ-REPORT-9818-GATES: Owned checks and profiled publication
+Use current_milestone_only_v1. Require owned pytest and all AST-discovered test
+importers, zero preexisting importers, 100 percent owned statement coverage with
+zero exclusions, Ruff lint/format, strict mypy, spec coverage, independent cold
+replay, adversarial verifier_check max_severity=0 with zero warnings/criticals,
+and strict row consistency. Missing checks fail. Run older shard and repository
+suites afterward in one nonblocking health_run capped at 600 seconds, recording
+ran/passed/failed/timeouts/wall_time_s and affects_gate=false. Never gate latency.
+Emit experiment-linked GPU samples and cumulative monotonic phase_timings_s
+separating preparation, model_load, collection_forwards, spot_checks, owned_gates,
+artifact_gates, health_run and publication, plus runner_identity in JSON evidence.
+Publish the complete required Exp9818 schema under 10 MB with hashed sidecars,
+complete_positive_v829_qa_logits_a or complete_null_v829_qa_logits_a.
+
+### SCENARIO-REPORT-9818-GATES
+Tests cover real orchestration, CLI replay, informational verifier findings,
+missing checks, coverage exclusions, readiness tampering and health failures.
+Live collection and outside-checkout replay validate the final hashed artifact.
