@@ -1,0 +1,321 @@
+"""REQ-REPORT-9835-AUTHORITY/RETENTION/GATES: contract qualification and tamper controls."""
+
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+
+import pytest
+
+from carnot.reporting import v831_contract as c
+from carnot.reporting import v831_contract_evidence as e
+
+
+def config():
+    return json.loads((e.ROOT / e.CONFIG).read_bytes())
+
+
+@pytest.fixture(scope="module")
+def inspected(tmp_path_factory):
+    return e.inspect(e.ROOT, tmp_path_factory.mktemp("v831"))
+
+
+@pytest.fixture
+def checks(tmp_path):
+    result = []
+    for name in c.REQUIRED:
+        path = tmp_path / name
+        path.write_text("{}")
+        result.append(
+            dict(
+                name=name,
+                passed=True,
+                timed_out=False,
+                exit_code=0,
+                stdout_reference=e.ref(path),
+                stderr_reference=e.ref(path),
+            )
+        )
+    return result
+
+
+@pytest.fixture
+def covered(tmp_path):
+    return dict(
+        raw=str(tmp_path),
+        percent=100.0,
+        complete=True,
+        importer_tests=c.importers(e.ROOT),
+        files=[dict(path=p, statements=1, missing=[], excluded=[]) for p in e.OWNED],
+    )
+
+
+def test_authority_and_eight_assets(inspected):
+    """REQ-REPORT-9835-RETENTION: authentic operands need no model or evaluator access."""
+    assert all(row["passed"] for row in inspected["checks"])
+    assert all(value == 1 for value in inspected["authority_scores"].values())
+    assert inspected["historical_contract_inputs_unmodified"] is True
+    assert [r["generation"] for r in config()["history"]] == list(range(780, 831))
+    assert len(inspected["retained_assets"]) == 8
+    assert e.inspect(e.ROOT, Path(inspected["inspection_raw"])) == inspected
+    prior = json.loads(
+        (e.ROOT / "openspec/change-proposals/v830-contract-inputs.json").read_bytes()
+    )
+    assert config()["history"][:-1] == prior["history"]
+
+
+@pytest.mark.parametrize(
+    "mutation", ["none", "bytes", "milestone", "count", "order", "field", "gate"]
+)
+def test_contract_mutations(mutation):
+    """SCENARIO-REPORT-9835-AUTHORITY: whole bytes and declared gate fields bind."""
+    cfg = config()
+    text = e.authenticated(e.resolve_pin(e.ROOT, e.DESIGN, cfg["pins"][e.DESIGN])).read_bytes()
+    queue = e.authenticated(e.resolve_pin(e.ROOT, e.ACTIVE, cfg["pins"][e.ACTIVE])).read_bytes()
+    obj = e.yaml.safe_load(queue)
+    if mutation == "bytes":
+        queue += b"\n"
+    elif mutation == "milestone":
+        obj["milestone"] = "2026.12.832"
+    elif mutation == "count":
+        obj["tasks"].pop()
+    elif mutation == "order":
+        obj["tasks"].reverse()
+    elif mutation == "field":
+        obj["tasks"][0]["max_turns"] = 1
+    elif mutation == "gate":
+        obj["tasks"][1]["gated_on"][0]["artifact_field"] = "invented_ready_score"
+    if mutation not in {"none", "bytes"}:
+        queue = e.yaml.safe_dump(obj).encode()
+    rows = e.authority(text, queue, cfg)
+    assert all(r["passed"] for r in rows) is (mutation == "none")
+
+
+def test_rollover_and_missing_archive(tmp_path):
+    """SCENARIO-REPORT-9835-AUTHORITY: archives replace names but never authority bytes."""
+    for name, pattern in [
+        (e.DESIGN, "research-roadmap-v831-preserved-20261205.md"),
+        (e.ACTIVE, "research-roadmap-v831-queue-preserved-20261205.yaml"),
+    ]:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("original")
+        pin = e.ref(path)["sha256"]
+        assert e.resolve_pin(tmp_path, name, pin) == e.ref(path)
+        archive = tmp_path / "openspec/change-proposals" / pattern
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_bytes(path.read_bytes())
+        path.write_text("V832")
+        assert e.resolve_pin(tmp_path, name, pin) == e.ref(archive)
+        archive.write_text("tampered")
+        with pytest.raises(ValueError, match="input_drift"):
+            e.resolve_pin(tmp_path, name, pin)
+    with pytest.raises(ValueError):
+        e.resolve_pin(tmp_path, "missing.json", "sha256:bad")
+
+
+def test_unopened_labels_and_sidecar_tamper(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9835-RETENTION: even hash readers may not open evaluator labels."""
+    original = Path.open
+
+    def guarded(path, *args, **kwargs):
+        assert path.name != "evaluator_labels.json"
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", guarded)
+    assert all(e.inspect(e.ROOT, tmp_path)["authority_scores"].values())
+    with pytest.raises(ValueError, match="sealed_labels"):
+        e.authenticate_operand(dict(path="evaluator_labels.json", sha256="unused"))
+
+
+@pytest.mark.parametrize("number", [9774, 9799, 9812, 9825, 9830, 9831, 9832, 9833])
+@pytest.mark.parametrize("mutation", ["readiness", "binding"])
+def test_retained_operand_mutations(tmp_path, monkeypatch, number, mutation):
+    """SCENARIO-REPORT-9835-RETENTION: every asset rejects substituted metadata or sidecars."""
+    original = e.read
+    producer = next(p for p in config()["authorities"] if p["experiment_id"] == number)
+
+    def changed(pin):
+        value = original(pin)
+        if pin == producer["reference"]:
+            if mutation == "readiness":
+                value[next(iter(producer["expected"]))] = "changed"
+            else:
+                value[producer["references"][0]["field"]] = {}
+        return value
+
+    monkeypatch.setattr(e, "read", changed)
+    assert not all(e.inspect(e.ROOT, tmp_path)["authority_scores"].values())
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "none",
+        "empty",
+        "missing",
+        "failed",
+        "duplicate",
+        "coverage",
+        "excluded",
+        "paths",
+        "authority",
+    ],
+)
+def test_gate_reduction(inspected, checks, covered, bad):
+    """SCENARIO-REPORT-9835-GATES: historical failures and measured duration never gate."""
+    work = deepcopy(inspected)
+    if bad == "empty":
+        checks = []
+    elif bad == "missing":
+        checks.pop()
+    elif bad == "failed":
+        checks[0]["passed"] = False
+    elif bad == "duplicate":
+        checks.append(checks[0])
+    elif bad == "coverage":
+        covered["files"][0]["missing"] = [1]
+    elif bad == "excluded":
+        covered["files"][0]["excluded"] = [1]
+    elif bad == "paths":
+        covered["files"].pop()
+    elif bad == "authority":
+        work["checks"][0]["passed"] = False
+    value = c.build(
+        work, checks, covered, dict(failed=["historical"], timeouts=["old"]), "20261205", 999999, {}
+    )
+    assert value["contract_ready_score"] == int(bad == "none")
+    assert all(v == int(bad == "none") for k, v in value.items() if k.endswith("_score"))
+    assert value["health_run"]["affects_gate"] is False
+    assert value["inference_substrate"] == "no_model_load_v831_contract"
+    assert value["MODEL_SPECS"] == [] and value["generated_tokens"] == 0
+
+
+def test_ast_importers_and_git(tmp_path):
+    """SCENARIO-REPORT-9835-AUTHORITY: imports are executable AST nodes, not filenames."""
+    folder = tmp_path / "tests/python"
+    folder.mkdir(parents=True)
+    for name, source in {
+        "static": "from carnot.reporting import v831_contract",
+        "dynamic": "__import__('carnot.reporting.v831_contract_evidence')",
+        "data": "path='v831_contract'",
+    }.items():
+        (folder / f"test_{name}.py").write_text(source)
+    assert c.importers(tmp_path) == sorted(
+        [e.TEST, "tests/python/test_static.py", "tests/python/test_dynamic.py"]
+    )
+    assert e.modified_modules(e.ROOT) == []
+
+
+def test_label_audit_paths(tmp_path):
+    """SCENARIO-REPORT-9835-RETENTION: detect label-opening evidence without opening files."""
+    assert e.label_audits(tmp_path) == []
+    p = (
+        tmp_path
+        / "results/raw/experiment_9830_v830_fever_gold_cohort_authority/test300_label_opening_audit.json"
+    )
+    p.parent.mkdir(parents=True)
+    p.write_text("{}")
+    assert e.label_audits(tmp_path) == [str(p.relative_to(tmp_path))]
+
+
+def test_coverage_and_qualification(tmp_path, monkeypatch):
+    """REQ-REPORT-9835-GATES: measure SQLite statements, not a supplied percentage."""
+    tracer = c.Coverage(data_file=str(tmp_path / ".coverage"), config_file=False)
+    tracer.get_data().add_lines({str(e.ROOT / e.OWNED[0]): {1}})
+    tracer.save()
+    measured = c.coverage_result(tmp_path)
+    assert not measured["complete"] and measured["percent"] < 100
+    monkeypatch.setattr(c, "run", lambda name, *a, **kw: dict(name=name, passed=True))
+    rows, observed = c.qualify(tmp_path)
+    assert [r["name"] for r in rows] == list(c.REQUIRED[:7])
+    assert observed == measured
+
+
+def test_health_run(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9835-GATES: health always records failures/timeouts separately."""
+    monkeypatch.setattr(c, "run", lambda *a, **kw: dict(name=a[0], passed=False, timed_out=True))
+    value = c.health_run(tmp_path, 1)
+    assert value["timeouts"] and value["affects_gate"] is False
+    monkeypatch.setattr(c, "run", lambda *a, **kw: dict(name=a[0], passed=False, timed_out=False))
+    assert c.health_run(tmp_path, 1)["failed"]
+    monkeypatch.setattr(c, "run", lambda *a, **kw: dict(name=a[0], passed=True, timed_out=False))
+    assert c.health_run(tmp_path, 1)["passed"]
+
+
+def test_replay_tampering(inspected, checks, covered, tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9835-GATES: rehashing an aggregate cannot change its reduction."""
+    work = deepcopy(inspected)
+    c.atomic_json(tmp_path / "work.json", work)
+    value = c.build(work, checks, covered, {}, "20261205", 0, {})
+    value["work_reference"] = e.ref(tmp_path / "work.json")
+    path = tmp_path / "candidate.json"
+    c.atomic_json(path, value)
+    monkeypatch.setattr(c, "coverage_result", lambda _: covered)
+    assert c.replay(path)["passed"]
+    value["contract_ready_score"] = 0
+    c.atomic_json(path, value)
+    assert not c.replay(path)["passed"]
+    monkeypatch.setattr(e, "inspect", lambda *a: {})
+    assert not c.replay(path)["passed"]
+    path.write_text("invalid")
+    assert not c.replay(path)["passed"]
+
+
+def test_cli_routes_and_orchestration(inspected, checks, covered, monkeypatch, tmp_path):
+    """REQ-REPORT-9835-GATES: exercise real orchestration with isolated publication."""
+    monkeypatch.setattr(e, "ROOT", tmp_path)
+    monkeypatch.setattr(e, "inspect", lambda *a: inspected)
+    monkeypatch.setattr(c, "qualify", lambda _: (checks[:7], covered))
+    monkeypatch.setattr(c, "health_run", lambda _: dict(failed=["old"]))
+    log_paths = []
+
+    def recorded_run(name, argv, logs, **kwargs):
+        log_paths.append((name, str(logs)))
+        return dict(checks[-1], name=name)
+
+    monkeypatch.setattr(c, "run", recorded_run)
+    monkeypatch.setattr(c, "verifier_check", lambda x: x)
+    monkeypatch.setattr(c, "replay", lambda _: dict(passed=True))
+    monkeypatch.setattr(c, "publish_primary", lambda path, value, validator: validator(path))
+    assert c.main([]) == 0
+    assert len(log_paths) == len(set(log_paths)), "Publication must retain original gate log bytes"
+    assert c.main(["--date", "invalid"]) == 1
+    assert c.main(["--replay", "anything"]) == 0
+    monkeypatch.setattr(c, "replay", lambda _: dict(passed=False))
+    assert c.main(["--replay", "anything"]) == 1
+    monkeypatch.setattr(c, "run", lambda name, *a, **kw: dict(checks[-1], name=name, passed=False))
+    assert c.main([]) == 1
+    monkeypatch.setattr(c, "main", lambda: 0)
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(Path(__file__).resolve().parents[2] / e.CLI), run_name="__main__")
+    assert exc.value.code == 0
+
+
+def test_outside_checkout_replay(inspected, checks, tmp_path):
+    """SCENARIO-REPORT-9835-GATES: E2E-018/021 use a fresh process outside the checkout."""
+    raw = Path(inspected["inspection_raw"])
+    tracer = c.Coverage(data_file=str(raw / ".coverage"), config_file=False)
+    tracer.get_data().add_lines({str(e.ROOT / e.OWNED[0]): {1}})
+    tracer.save()
+    value = c.build(inspected, checks, c.coverage_result(raw), {}, "20261205", 0, {})
+    c.atomic_json(tmp_path / "work.json", inspected)
+    value["work_reference"] = e.ref(tmp_path / "work.json")
+    path = tmp_path / "candidate.json"
+    env = {
+        k: v for k, v in os.environ.items() if k != "PYTHONPATH" and not k.startswith("COVERAGE_")
+    }
+    for tampered in [False, True]:
+        value["contract_ready_score"] = int(tampered)
+        c.atomic_json(path, value)
+        result = subprocess.run(
+            [str(e.ROOT / ".venv/bin/python"), str(e.ROOT / e.CLI), "--replay", str(path)],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        assert result.returncode == int(tampered), result.stdout + result.stderr

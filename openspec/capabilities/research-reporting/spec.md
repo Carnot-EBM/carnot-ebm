@@ -128663,3 +128663,31 @@ retains command output hashes and bounds long subprocesses with heartbeats.
 - **SCENARIO-REPORT-9834-GATES:** Exercise real CLI routing, unexcluded owned
   coverage, AST consumer discovery, failed/unrun checks, semantic verifier
   severity, process timeouts, phase metadata and health/verdict independence.
+
+### Exp9835: V831 contract and eight retained upstream assets
+
+- **REQ-REPORT-9835-AUTHORITY:** Authenticate byte-exact embedded YAML and the
+  thirteen Exp9835–Exp9847 task objects for milestone `2026.12.831`. Resolve
+  later rollover through SHA256-identical V831 preserved archives. Each gate
+  names an earlier task and an explicitly required artifact field.
+- **SCENARIO-REPORT-9835-AUTHORITY:** Reject byte, task, milestone, gate and
+  archive drift; use Python AST to discover executable importing consumers.
+- **REQ-REPORT-9835-RETENTION:** Preserve V780–V830 lineage data-driven in
+  v831-contract-inputs.json. Authenticate and directly retain Exp9774 runtime,
+  Exp9799/9812/9825 fitted heads, Exp9830 cohort and all Exp9831–9833 shards.
+  Require zero spot-check error and zero label access for each FEVER shard.
+  Never open evaluator_labels.json; bind its pin through authenticated cohort
+  metadata. Authenticate V830 capstone, preserved design/queue and method
+  authorities. Pin historical_contract_inputs.py and require no shared edits.
+- **SCENARIO-REPORT-9835-RETENTION:** Reject every substituted producer or
+  sidecar, preserve historical nulls, and detect label-opening audit paths.
+- **REQ-REPORT-9835-GATES:** current_milestone_only_v1 requires owned tests,
+  every AST-discovered importing test, 100% owned statements without exclusions,
+  ruff check/format, strict mypy, spec coverage, outside-checkout cold replay,
+  verifier max_severity zero and strict verdict row lint before publication.
+  Missing checks fail all readiness scores. Run the full Python suite once
+  afterward within a safety timeout; health_run records failures and timeouts
+  with affects_gate=false. Timing is measured and never gates readiness.
+- **SCENARIO-REPORT-9835-GATES:** Reject missing or failed current checks and
+  rehashed replay tampering; health failures and durations leave gates intact.
+  Keep the primary below 10,485,760 bytes with all required provenance fields.

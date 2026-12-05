@@ -1,0 +1,251 @@
+"""REQ-REPORT-9835-AUTHORITY/RETENTION: bind V831 to immutable upstream evidence."""
+
+import json
+from pathlib import Path
+import re
+import subprocess
+from typing import Any
+
+import yaml
+
+from carnot.reporting.current_work_receipt import canonical_hash, sha256_file
+from carnot.reporting.v830_contract_evidence import authenticated as authenticated
+from carnot.reporting.v830_contract_evidence import check as check
+from carnot.reporting.v830_contract_evidence import read as read
+from carnot.reporting.v830_contract_evidence import ref as ref
+from carnot.reporting.v830_contract_evidence import retain as retain
+from carnot.reporting.v830_contract_evidence import table as table
+
+Json = dict[str, Any]
+ROOT = Path(__file__).resolve().parents[3]
+NAME = "experiment_9835_v831_contract"
+CLI = f"scripts/experiments/{NAME}.py"
+TEST = "tests/python/test_v831_contract_9835.py"
+CONFIG = "openspec/change-proposals/v831-contract-inputs.json"
+DESIGN = "openspec/change-proposals/research-roadmap-vNEXT.md"
+ACTIVE = "research-roadmap.yaml"
+POLICY = "current_milestone_only_v1"
+OWNED = [
+    "python/carnot/reporting/v831_contract_evidence.py",
+    "python/carnot/reporting/v831_contract.py",
+    CLI,
+]
+SCORE_ASSETS = {
+    "v826_runtime_retained_score": [9774],
+    "v828_general_heads_retained_score": [9799],
+    "v829_dialogue_heads_retained_score": [9812],
+    "v830_qa_heads_retained_score": [9825],
+    "v830_fever_cohort_retained_score": [9830],
+    "v830_all_fever_shards_retained_score": [9831, 9832, 9833],
+    "v830_lineage_retained_score": [9822, 9834],
+    "source_ready_score": [9097, 9822],
+    "static_methods_ready_score": [9126, 9822],
+    "online_methods_ready_score": [9132, 9822],
+}
+
+
+def progress(phase: str) -> None:
+    """Flush boundaries so operators can distinguish work from a stalled process."""
+    print(f"[exp9835] phase={phase}", flush=True)
+
+
+def resolve_pin(root: Path, name: str, pin: str) -> Json:
+    """A later active milestone may replace names, but cannot replace V831 bytes."""
+    patterns = {
+        DESIGN: "research-roadmap-v831-preserved-*.md",
+        ACTIVE: "research-roadmap-v831-queue-preserved-*.yaml",
+    }
+    candidates = [
+        root / name,
+        *sorted((root / "openspec/change-proposals").glob(patterns.get(name, "__no_archive__"))),
+    ]
+    for path in candidates:
+        if path.is_file() and sha256_file(path) == pin:
+            return dict(path=str(path.absolute()), sha256=pin)
+    raise ValueError("input_drift:" + name)
+
+
+def authenticate_operand(reference: Json) -> Path:
+    """Labels stay sealed even to hash readers; the authenticated producer binds their pin."""
+    if Path(reference["path"]).name == "evaluator_labels.json":
+        raise ValueError("sealed_labels")
+    return authenticated(reference)
+
+
+def modified_modules(root: Path) -> list[str]:
+    """Git compares tracked Python bytes with HEAD, including staged changes."""
+    progress("git_diff_before")
+    result = subprocess.run(
+        ["git", "diff", "--name-only", "HEAD", "--", "python", "scripts", "tests"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    progress("git_diff_after")
+    return sorted(
+        p for p in result.stdout.splitlines() if p.endswith(".py") and p not in [*OWNED, TEST]
+    )
+
+
+def authority(text: bytes, queue_bytes: bytes, config: Json) -> list[Json]:
+    """Byte parity catches whitespace changes; complete objects and declarations bind gates."""
+    embedded = (
+        text.split(b"## Full machine-readable contract", 1)[1]
+        .split(b"```yaml\n", 1)[1]
+        .split(b"```", 1)[0]
+    )
+    queue = yaml.safe_load(queue_bytes)
+    tasks = queue["tasks"]
+    positions = {task["id"]: i for i, task in enumerate(tasks)}
+    rows = [check("embedded_yaml_byte_parity", embedded, queue_bytes)]
+    # Hash the byte evidence in rows so a primary never duplicates the complete prompts.
+    rows[0] = check(
+        "embedded_yaml_byte_parity",
+        canonical_hash(embedded.decode()),
+        canonical_hash(queue_bytes.decode()),
+    )
+    rows.extend(
+        [
+            check("milestone", "2026.12.831", queue.get("milestone")),
+            check("task_count", 13, len(tasks)),
+            check("thirteen_task_ids", config["task_ids"], [t["id"] for t in tasks]),
+            check(
+                "experiment_numbers", list(range(9835, 9848)), [int(t["id"][3:7]) for t in tasks]
+            ),
+            check("full_task_digest", config["task_hash"], canonical_hash(tasks)),
+        ]
+    )
+    for i, task in enumerate(tasks):
+        for gate in task.get("gated_on", []):
+            upstream = positions.get(gate["upstream"], len(tasks))
+            declared = ""
+            if upstream < i:
+                declared = (
+                    tasks[upstream]["prompt"]
+                    .split("REQUIRED ARTIFACT FIELDS:", 1)[-1]
+                    .split("Run command:", 1)[0]
+                )
+            fields = re.findall(r"\b[A-Za-z_][A-Za-z_0-9]*\b", declared)
+            rows.append(
+                check(
+                    task["id"] + ":" + gate["artifact_field"],
+                    True,
+                    upstream < i and gate["artifact_field"] in fields,
+                )
+            )
+    return rows
+
+
+def label_audits(root: Path) -> list[str]:
+    """Inventory forbidden upstream label-opening receipts without reading their contents."""
+    return sorted(
+        str(p.relative_to(root))
+        for number in range(9830, 9834)
+        for folder in (root / "results/raw").glob(f"experiment_{number}_*")
+        for p in folder.rglob("*audit*.json")
+        if any(s in p.name for s in ["label", "evaluator", "test300"])
+    )
+
+
+def inspect(root: Path, raw: Path) -> Json:
+    """Authenticate operands and retain private bytes without executing historical tests."""
+    progress("authentication_before")
+    config = json.loads((root / CONFIG).read_bytes())
+    sources = [ref(root / name) for name in [CONFIG, *OWNED, TEST]]
+    checks = [
+        check("gate_policy", POLICY, config["gate_policy"]),
+        check("shared_modules_unmodified", [], modified_modules(root)),
+    ]
+    for name, pin in config["pins"].items():
+        reference = resolve_pin(root, name, pin)
+        if name in {DESIGN, ACTIVE}:
+            reference = retain(reference, raw / "authority" / name)
+        sources.append(reference)
+    text = authenticated(resolve_pin(root, DESIGN, config["pins"][DESIGN])).read_bytes()
+    queue_bytes = authenticated(resolve_pin(root, ACTIVE, config["pins"][ACTIVE])).read_bytes()
+    checks.extend(authority(text, queue_bytes, config))
+    prior = read(config["previous_config_reference"])
+    sources.append(config["previous_config_reference"])
+    checks.append(check("unaltered_v780_v829_lineage", prior["history"], config["history"][:-1]))
+    checks.append(
+        check(
+            "isolated_generations",
+            list(range(780, 831)),
+            [h["generation"] for h in config["history"]],
+        )
+    )
+    historical = []
+    for item in config["history"]:
+        retained = [
+            retain(pin, raw / "historical" / str(item["generation"]) / name)
+            for name, pin in item["sources"].items()
+        ]
+        sources.extend(item["sources"].values())
+        sources.extend(retained)
+        historical.append(dict(generation=item["generation"], sources=retained))
+        progress(f"historical_v{item['generation']}_authenticated")
+    valid: dict[int, bool] = {}
+    assets = []
+    for producer in config["authorities"]:
+        number = producer["experiment_id"]
+        value = read(producer["reference"])
+        sources.append(producer["reference"])
+        rows = [
+            check(f"exp{number}:{key}", expected, value.get(key))
+            for key, expected in producer["expected"].items()
+        ]
+        copies = []
+        for original in producer["references"]:
+            pin = {k: v for k, v in original.items() if k != "field"}
+            rows.append(
+                check(f"exp{number}:" + original["field"], pin, value.get(original["field"]))
+            )
+            if Path(pin["path"]).name == "evaluator_labels.json":
+                if number == 9830:
+                    rows.append(
+                        check("sealed_fever_label_identity", config["sealed_label_reference"], pin)
+                    )
+                continue
+            authenticate_operand(pin)
+            copy = retain(
+                pin, raw / "retained" / pin["sha256"].split(":")[1] / Path(pin["path"]).name
+            )
+            copies.append(copy)
+            sources.extend([pin, copy])
+        checks.extend(rows)
+        valid[number] = bool(rows) and all(r["passed"] for r in rows)
+        if number in config["retained_asset_ids"]:
+            assets.append(
+                dict(experiment_id=number, reference=producer["reference"], sidecars=copies)
+            )
+    checks.append(check("unopened_fever_labels", [], label_audits(root)))
+    retro = read(config["v830"]["retro_reference"])
+    checks.append(check("v830_completed_experiments", 13, retro.get("experiments_completed")))
+    sources.append(config["v830"]["retro_reference"])
+    scores = {name: int(all(valid[n] for n in numbers)) for name, numbers in SCORE_ASSETS.items()}
+    scores["replay_authority_ready_score"] = int(bool(checks) and all(r["passed"] for r in checks))
+    history_path = "python/carnot/reporting/historical_contract_inputs.py"
+    unchanged = config["pins"][history_path] == sha256_file(root / history_path)
+    sidecar = table(raw, "authority_tables", dict(checks=checks, historical_input_roots=historical))
+    progress("authentication_after")
+    return dict(
+        inspection_root=str(root.absolute()),
+        inspection_raw=str(raw.absolute()),
+        checks=checks,
+        sources=sources,
+        authority_scores=scores,
+        retained_assets=assets,
+        historical_contract_inputs_unmodified=unchanged,
+        retained_references={
+            "preserved_v830_reference": config["v830"]["design_reference"],
+            **{f"retained_exp{a['experiment_id']}_reference": a["reference"] for a in assets},
+        },
+        tasks=[
+            dict(id=t["id"], deliverable=t["deliverable"])
+            for t in yaml.safe_load(queue_bytes)["tasks"]
+        ],
+        compact_table_references=[sidecar],
+        sealed_label_reference=config["sealed_label_reference"],
+        label_access_count=0,
+    )
