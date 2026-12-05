@@ -914,3 +914,12 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 ## 2026-12-04 14:36 UTC -- checked, nothing new
 
+## 2026-12-05 14:35 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose compaction fix.** Omitting tool schemas during compaction invalidated the cached prompt near token 41. Across 286 compactions, this caused **24.1M reprocessed tokens—63% of new prefill**. Preserving the schemas achieved **97.6% prefix-cache hits**. [Report, §9.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=32)  
+  **POSSIBLE CARNOT LEVER:** Preserve tool schemas and prompt-prefix identity during compaction to avoid recomputing long verifier histories.
+
+- **Yi-Chia Chen — (b), general-purpose reviewer negative result.** A nine-hour comparison scored **81.23 with reviews versus 82.85 without**, spending **9.6% of output tokens** on reviews. Annotators classified **26% of verifiable findings as wrong**. This single comparison also added SciPy, so it establishes no isolated reviewer benefit. [Report, §5.3](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=17)
+
+- **Yi-Chia Chen — (a), excluded source-leaking evaluations.** One early local run read game source in **3/25 games**; the first jailed run still exposed upstream replay files. Both were excluded from evaluation summaries. Subsequent runs restricted mounts and added detector checks. This does **not** establish exploitation in the final submission. [Report, §14.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=52)
+

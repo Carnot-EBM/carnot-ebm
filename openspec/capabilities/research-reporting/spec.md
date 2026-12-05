@@ -128626,3 +128626,40 @@ retains command output hashes and bounds long subprocesses with heartbeats.
   sidecars. Timing measurements never gate tests. Conductor reconciles ops docs.
 - **SCENARIO-REPORT-9833-GATES:** Check real CLI routing, fail-closed readiness,
   informational verifier findings, phase metadata and health independence.
+
+### Exp9834: unconditional V830 capstone reconciliation
+
+- **REQ-REPORT-9834-AUTHORITY:** Reconcile all thirteen Exp9822–Exp9834
+  slots from SHA256-authenticated disk artifacts. Preserve V789–V829 lineage,
+  the pinned V829 manifest and historical shared code read-only. Resolve moved
+  design/queue bytes through authenticated preserved archives. Assert milestone
+  equals `2026.12.830`; reject stale identity, archive drift and rehashed claims.
+- **SCENARIO-REPORT-9834-AUTHORITY:** Private fixtures reject source, identity,
+  historical archive, missing-input and stale-milestone drift; cold replay
+  rebuilds all claims without historical Python imports or model loads.
+- **REQ-REPORT-9834-SCIENCE:** Preserve QA static/transfer and SAFER/SCoRE/SCRC
+  bounds, dialogue-to-QA shifted learning, sealed TEST300 audit, service/GPU
+  costs, external leads, TAUTOLOGY-clean Rust parity and Victris v31 outcomes.
+  Live publication_gate.py supplies exact G1–G4 and unmet_gates. No deprecated
+  publication blocker count or upstream null/block may make capstone partial.
+- **SCENARIO-REPORT-9834-SCIENCE:** Honest nulls, blocks and disqualifications
+  retain their producer claims while complete reconciliation remains positive.
+- **REQ-REPORT-9834-CONTINUATION:** Freeze V831 boundaries: never retry an
+  honest null as a win. Authenticate FEVER Gold Evidence cohort/shard assets
+  before declaring direct retention and zero-GPU auditing ready; preserve
+  preregistration and unopened labels. Hash bulky evidence sidecars and keep
+  the primary artifact strictly below10,485,760 bytes.
+- **SCENARIO-REPORT-9834-CONTINUATION:** All three ready FEVER shards permit
+  retention; missing, failed or tampered assets cannot establish readiness.
+- **REQ-REPORT-9834-GATES:** current_milestone_only_v1 gates require owned
+  tests and every AST-discovered importing test, 100% owned statements with
+  zero exclusions, ruff/format/strict mypy/spec coverage, independent cold
+  replay, verifier_check max_severity0 with no warnings/criticals (info allowed),
+  and strict verdict row lint. Missing checks fail. Run the full Python suite
+  once afterward within a600s non-gating health_run; record commands, failures,
+  timeouts and measured wall time. Every readiness artifact records gate policy,
+  monotonic cumulative phases and runner identity. Timing never gates tests.
+  The conductor reconciles ops/status/traceability after this task exits.
+- **SCENARIO-REPORT-9834-GATES:** Exercise real CLI routing, unexcluded owned
+  coverage, AST consumer discovery, failed/unrun checks, semantic verifier
+  severity, process timeouts, phase metadata and health/verdict independence.
