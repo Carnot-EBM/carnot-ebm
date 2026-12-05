@@ -548,3 +548,80 @@ ops/status and traceability reconciliation for this invocation.
 
 SCENARIO-VICTRIS-9787-QUALIFY: fail-closed checks, full owned coverage, immutable
 sources, replay tampering, inclusive external budget and health-independent null.
+
+
+## REQ-VICTRIS-9811-SCRC
+
+V30 SHALL implement two-stage inductive selective conformal risk control
+(arXiv:2512.12844, SCRC-I equations 17–23). A finite, declared confidence grid
+selects inputs without labels. Stage two counts miscoverage only on that
+selected subset, with DKW participation lower bounds and simultaneous Hoeffding
+numerator bounds. Reusable certificates require IID calibration and deployment
+from the same population and frozen scores. No feasible certificate means
+abstention. Avoid symmetric regression-residual acceptance dead-zones.
+
+SCENARIO-VICTRIS-9811-SCRC: independent formulas, selected-only errors,
+nonzero confident participation, uncertain abstention, no-data refusal and
+invalid-input custody.
+
+## REQ-VICTRIS-9811-OCPQ
+
+V30 SHALL implement the query-versus-deploy partial-monitoring protocol of
+arXiv:2608.07139 with seeded exponential threshold weights and inverse-query
+probability updates. Query replaces deployment and only a query reveals a
+label. Enforce a declared integer hard query budget and horizon. Track query
+rate and auditor-only deployed coverage. Budget exhaustion disables queries;
+the paper's uncapped stochastic regret theorem is not claimed for this
+budget-capped adaptation. Hidden deployed labels SHALL never update the learner.
+
+SCENARIO-VICTRIS-9811-OCPQ: independent reward/update arithmetic, seeded
+replay, pending-feedback isolation, budget exhaustion, missing labels and
+stationary/drift/adversarial audit streams.
+
+## REQ-VICTRIS-9811-TECP
+
+V30 SHALL adapt arXiv:2509.00461 entropy nonconformity and split-conformal
+rank ceil((n+1)(1-alpha)) to finite legal action sequences. Sum Shannon entropy
+of each candidate's declared action distributions; calibrate one correct action
+score per independent case. Candidate completeness, frozen scoring and
+exchangeability are necessary for marginal coverage, not arbitrary pointwise
+correctness. Insufficient calibration SHALL return full support.
+
+SCENARIO-VICTRIS-9811-TECP: hand entropy/rank, zero-probability terms,
+empty calibration, invalid distributions, independent held-out coverage and
+candidate-set membership.
+
+## REQ-VICTRIS-9811-ARCHIVE
+
+Authenticate Exp9798 SHA256
+1e2409268e9ca8935e891b2048c464cf45839a0aa7f532eef5205e7a12498f08.
+Preserve v1_exp9258 through v29_exp9798 utility records unchanged and append
+v30_exp9811. Evaluate all 435 synthetic pairings and independently calibrate
+and evaluate future-block performance Conformal Elo intervals for every
+archived generation. Clearly distinguish prediction intervals from confidence
+intervals on latent strength. Never infer live strength from synthetic outcomes.
+Compose all three guards with legal energy fallback and measure full ticks.
+
+SCENARIO-VICTRIS-9811-ARCHIVE: pinned lineage, archive tampering, independent
+random streams and case identities, 30 interval rows, legal ticks and cold replay.
+
+## REQ-VICTRIS-9811-QUALIFY
+
+Only new V829 module, runner and tests plus this spec and generated evidence
+may change. Freeze all older Victris bytes. Require current tests plus AST-found
+existing importers, zero missing/excluded owned statements, scoped Ruff and
+format, strict mypy, spec coverage, independent foreign-CWD cold replay,
+adversarial verifier max_severity=0 with no warnings/criticals, and strict row
+lint. Missing checks fail. Use gate_policy=current_milestone_only_v1. Only the
+external 1000 ms reply budget gates timing. Run historical Victris tests and
+the repository Python suite once afterward in a combined <=600s non-blocking
+health_run with exact failures/timeouts and affects_gate=false. Emit cumulative
+monotonic phases, runner identity and authenticated work receipts. Without
+arena matches, readiness one is an offline complete_null_victris_v30_scrc_ocpq_tecp,
+with no model loads, no generated tokens and no established arena strength.
+Conductor owns ops/status/traceability reconciliation for this invocation.
+Applicable E2E is full legal policy ticks and foreign-CWD fresh-process replay.
+
+SCENARIO-VICTRIS-9811-QUALIFY: inclusive external budget, fail-closed checks,
+health-independent readiness, source/work/reduction tamper rejection and real
+CLI success/refusal with exact owned coverage.
