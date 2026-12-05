@@ -127551,3 +127551,42 @@ The conductor handles ops/status/traceability reconciliation after this task exi
 - **SCENARIO-REPORT-9809-PUBLICATION:** Exercise real outside-checkout CLI replay,
   rehashed claim tampering, sidecar/log drift, size limits, publication failures
   and both CLI modes. Assert milestone=2026.12.829 and explicit model provenance.
+
+### Exp9810 — V829 label-blind dialogue admission
+
+- **REQ-REPORT-9810-AUTH:** Authenticate pinned Exp9809, retained Exp9774 runtime,
+  Exp9804 authority, public roster, shards A/B/C, protocol and seal, and Exp9805–
+  Exp9807 feature tables, work and runtime records and raw manifests. Reject label
+  paths before any open or hash. Never follow evaluator-label references.
+- **REQ-REPORT-9810-RAW:** Admit exactly 900 unique dialogue responses with
+  disjoint TRAIN450/CAL150/TEST300 roles, exact token boundaries and identical
+  qualified GPU1 pad512 runtime across shards. Validate every preregistered
+  feature as finite float64. Cold-reduce all 90 float32 raw dual-pass pairs in
+  float64 using M_t, D_t, E_tok_t, NLL, entropy and contextual deltas. Require
+  max_abs_recompute_diff <= 1e-12 and both file and tensor SHA256 bindings.
+- **REQ-REPORT-9810-PUBLICATION:** Publish hashed static feature splits and an
+  online view with 15 TRAIN blocks of 30 ordered by answer_token_count then
+  selection_order, plus feature-only CAL150 and TEST300 views. Emit all required
+  identity, provenance, receipts, cumulative monotonic timings and checksum
+  fields under milestone 2026.12.829, seed 829810, synthesis_only, MODEL_SPECS=[],
+  target_model=not_applicable_no_model_load, zero generated tokens and zero label
+  access. Keep the primary below 10 MB. Cold replay must reject rehashed drift.
+- **REQ-REPORT-9810-GATES:** Apply current_milestone_only_v1. Require owned tests
+  and all AST-discovered test importers, zero pre-existing importers, 100.0 percent
+  owned statements with zero exclusions, Ruff, format, strict mypy, spec coverage,
+  independent cold replay, verifier_check with max_severity=0 and no warnings or
+  criticals, and strict row lint. Missing checks fail readiness. Run historical
+  tests afterward in health_run capped at 600s with ran, passed, failed, timeouts,
+  wall_time_s and affects_gate=false. Timing never determines readiness.
+- **SCENARIO-REPORT-9810-AUTH:** Instrument file opens to reject label access;
+  reject changed retained references, source bytes, seal and sidecar bindings.
+- **SCENARIO-REPORT-9810-RAW:** Verify exact recomputation and role/stream views;
+  reject duplicate or missing items, token drift, nonfinite features, raw identity,
+  dtype, hash and arithmetic drift.
+- **SCENARIO-REPORT-9810-PUBLICATION:** Exercise positive/null publication, real
+  CLI entrypoint, cold replay and rehashed metadata, work and view tampering.
+- **SCENARIO-REPORT-9810-GATES:** Exercise missing checks, failed checks, coverage
+  gaps and exclusions, AST importers, verifier info and warning reports, bounded
+  health failures and timeouts. Historical outcomes do not affect readiness.
+
+The conductor handles ops/status/traceability reconciliation after this task exits.

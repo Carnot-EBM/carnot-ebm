@@ -1,0 +1,4242 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_question_count": 900,
+  "admitted_response_count": 900,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/dialogue_admission_9810.py",
+      "sha256": "sha256:327466ea6572f02f2db920d117ad782842136be467fdae87f26792d5ad0d289d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+      "sha256": "sha256:90b5184deba647f3127555493dd285d21fec7f7df9feb4008ef20d333ee5b301"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_dialogue_admission_9810.py",
+      "sha256": "sha256:89d21d74cd0c36a6d648920743558920fc0762b9dba7c6d39bbcddb7bd1cd113"
+    }
+  ],
+  "current_work_receipts": [
+    {
+      "MODEL_SPECS": [],
+      "current_invocation_events": [],
+      "current_owner_pid": 1131346,
+      "current_run_id": "1796431028075104229",
+      "duration_s": 188.584200196,
+      "ended_monotonic_ns": 1731126424481798,
+      "event_count": 0,
+      "event_sha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "execution_venue": "host",
+      "inference_substrate": "cpu_dialogue_admission_v829",
+      "inference_substrate_class": "no_model_load",
+      "inference_substrate_details": {
+        "generated_tokens": 0,
+        "operation": "authenticated_archived_tensor_reduction"
+      },
+      "invocation_counts": {
+        "generation_calls_attempted": 0,
+        "generation_calls_cancelled": 0,
+        "generation_calls_completed": 0,
+        "generation_calls_failed": 0,
+        "generation_calls_in_flight": 0,
+        "model_loads_attempted": 0,
+        "model_loads_cancelled": 0,
+        "model_loads_completed": 0,
+        "model_loads_failed": 0,
+        "model_loads_in_flight": 0
+      },
+      "model_invoked": false,
+      "phase_spans": [],
+      "receipt_sidecars": [],
+      "small_ebm_training": {
+        "performed": false
+      },
+      "started_monotonic_ns": 1730937840281602
+    }
+  ],
+  "designated_raw_pair_count": 90,
+  "dialogue_admission_ready_score": 1,
+  "duration_s": 188.31958233891055,
+  "experiment_id": 9810,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/dialogue_admission_9810.py,scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_dialogue_admission_9810.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:f68aa210d9d8c744d0a999cf4283cb21f89518b75a18165ddbd90a04bdcc74c3"
+      },
+      "timed_out": false,
+      "wall_time_s": 43.73441465594806
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/dialogue_admission_9810.py",
+        "scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+        "tests/python/test_dialogue_admission_9810.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06414518901146948
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/dialogue_admission_9810.py",
+        "scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+        "tests/python/test_dialogue_admission_9810.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06409168895334005
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/dialogue_admission_9810.py",
+        "scripts/experiments/experiment_9810_v829_dialogue_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.8175843209028244
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_dialogue_admission_9810.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03216550895012915
+    },
+    {
+      "name": "zero_preexisting_importers",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/dialogue_admission_9810.py",
+            "statements": 202
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+            "statements": 8
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:a16d6e141cf42da0f9f072fe0f09d8cb3d9d10b311742a505571278f0b62093b"
+      },
+      "timed_out": false,
+      "wall_time_s": 7.230585165088996
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "max_severity": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:81b7b65dd55f2de4112652a89599a9f185ba0273fb2795803cc10ddc1b07b687"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "flagged_count": 0,
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/candidate.json",
+            "exp_id": 9810,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v829_dialogue_admission",
+            "loaded": true,
+            "max_severity": 0,
+            "raw_max_severity": -1,
+            "title": ""
+          }
+        ]
+      },
+      "wall_time_s": 0.36562053207308054
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.115902713034302
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.05615870514885
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 120.05615870514885
+  },
+  "honest_verdict": "complete_positive_v829_dialogue_admission",
+  "inference_substrate": "cpu_dialogue_admission_v829",
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Deterministic synthesis of authenticated retained HaluEval/dialogue public evidence. All 90 archived float32 conditional/unconditional NPY pairs cold-reduced in float64 using the Exp9804 formulas. Static and length-ordered online feature views only. No model load, training, generation, evaluator annotation access or predictive efficacy claim.",
+  "milestone": "2026.12.829",
+  "online_stream_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/online.json",
+    "sha256": "sha256:3a9ffde80226e4107f946b581c8f7fef4ad64f96911e5f87f43a3f14a8cb02be"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/dialogue_admission_9810.py",
+        "statements": 202
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+        "statements": 8
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-000-conditional.npy",
+        "sha256": "sha256:90432c038dad3b46f0b1cfc76417e412428dc00efd98feb2d86a95af104c77ad"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3286",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:91dc3b53ead0205676338131e55684d5bab36237e15f0f7af6040245f3905f58"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-010-conditional.npy",
+        "sha256": "sha256:d2b450218cc1117b765f4b46e71a624a82d7e7a85e0e1590727d60e25a978a91"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:67fa760301e1e870bcf6004a6684fd14cf129a4007ae79f471114c6e5bcf9a50"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-020-conditional.npy",
+        "sha256": "sha256:578eb362627e1fa9d6b9fa39cb382dcd4c7246d1e115f89e07299d881bd7f3fa"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2739",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:d39de5c290784a3cc7f909e55c4144b74835056d0fc59ab8a697f8f041036eeb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-030-conditional.npy",
+        "sha256": "sha256:0b4686159202cf9ed1b80d08acfb80a8e1d6f2bdc56a8e821240dc8109405942"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3501",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:ad6d7a6dea47353941ff73d3cf8c19eb03a635da4bb4c4ff5c8005c10d816da3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-040-conditional.npy",
+        "sha256": "sha256:94a874ae44cc01aa03851dc38a0bdadf6e48edbaea7e2b7f830e9a423e8c045a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5318",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:1077b902d53f2a09cc55c1bb8def160f22a427f56c92c3eb8360d1802a69968f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-050-conditional.npy",
+        "sha256": "sha256:4014f5fe734e2220bc72938b9b2d175b1dd74e53d151f174b90691ca56f543a0"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9823",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:a93f316796995532a3d0a17043eb580074806c0d974fe2a1d04ffdb80e49bc80"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-060-conditional.npy",
+        "sha256": "sha256:42e26f316b85a6df219d9b9cdea507d9f1bf9a69792d72c31320b9599d68e749"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3092",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:6136d492d43103e80abac44725e1b1183033d265d2a35d1932d8fe68e8ee0cb4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-070-conditional.npy",
+        "sha256": "sha256:851d77937aa823e5599950183761470ca967afe1e84955a211f4a7184bcff1cf"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2074",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:abeb08e4ebf585a66135de1b8512b341ab1fa027ed6e8ade95fc8605540658ca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-080-conditional.npy",
+        "sha256": "sha256:aca65a05d082b64585a6710fc5dc2b49b63892b774d0acbe0d511a02b7053ac5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7184",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:66e63974e8261d07aebd15acdb5218e429d41a43301815003baf6e57ab2a33b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-090-conditional.npy",
+        "sha256": "sha256:3a82968c06daac4b5ba07103c36fd5e65f89a0d1a75a56b2b5bc05b5555446e7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9147",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:939f4b28cf59488ecd89a95846bf1a6eb8c270c089ffcd3f38aec7e52c2f4a6e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-100-conditional.npy",
+        "sha256": "sha256:ba2df82f43cd1b65acb4eb7c9a428801d301047c01630b3a62bda4ed075f604b"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8417",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:eab8922b220386f68608774e971f16a2a567374d475a787f92a57f9725e18104"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-110-conditional.npy",
+        "sha256": "sha256:a6697215d7c4b861315c6a2859470c571d63a9fae73b26e96c8ee333f4442cc2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:387",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:a402ce909680be361519c2a894ecd803bc474d7f7068203a494fef9a95f492eb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-120-conditional.npy",
+        "sha256": "sha256:017fbbe396505545ea29d5a5307ec5a398032d26164b74286b20f8d7cd5d1624"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7645",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:beb9246ba08e10b18b1b40f5e18fff463a7dd1dd3370307e3af0a0a3e3b15fb4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-130-conditional.npy",
+        "sha256": "sha256:d240eb17a44e0c2078821790fcf3fff81294f09b3354b447cb642542657d5c93"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:0740fe32b3479b028137ab842442d6450123734c0c3061c097bf4d9d51ce168a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-140-conditional.npy",
+        "sha256": "sha256:45307dedaf7877e0455d7d9a389b8f6d2a15a03df34caf70bcb4588247f569b1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:203",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:befb76f5f6b1b716a7b5657a24f770cf98500a217875d52e3a4810d5129bbba5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-150-conditional.npy",
+        "sha256": "sha256:6be79803e7c3ce15c2af46ee9f39361037ace8502ff07dabad612565726e7fcc"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:547",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:c443fadef0de2a41e685d4257e3f34931e1f4dd1e1badddb666ba1c22a082b6d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-160-conditional.npy",
+        "sha256": "sha256:26234d90e972578aeab4426323698eb050799594942501f9a38db601e8de1c58"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4399",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:98f4fd0c9e4682938c376e09e10437410556fd2b26962177da4d4b3854966519"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-170-conditional.npy",
+        "sha256": "sha256:2d716feed54bcfbaa406def9b64a8ead5983773d8269d4687c0c6ca135db638e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4126",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:547324cfffbb5992fc3dcbb44e00da28d6c132bda1c4bdd7b8668f5f8325be3a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-180-conditional.npy",
+        "sha256": "sha256:7b6e3250f4eee045ca504d16b5f2c0bafe1c95f300169adfb27141ae9bb4893d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2796",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:9032c542c8a69b5ff45a6c906bafec044a485bbe42461ae2c564993cf7a7fdaf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-190-conditional.npy",
+        "sha256": "sha256:970090cb041597afdc41090b3f1b6d9a25e0220240caf2a559ae908c1dfe554f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7569",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:71480a50a3e23457ee7c25265f49d0416b51a69c6de9f7df2885e68d621177d3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-200-conditional.npy",
+        "sha256": "sha256:d115d9771a4e199462f31a3513d4a507e344322dbf8544c3e7340647f789f2f8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6156",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:3b19c9939c38f60e81fcd640c3dab86c4c6a2881d9970602b7e5f1bd6ea46039"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-210-conditional.npy",
+        "sha256": "sha256:ddb3697fd4e8479543ab0d0b49ab6281fdadb0db3b883488a29a5e8a83edace9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4664",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:8608bb603299ead31c919e2e077c4e132d6e11691bf84f3d2bcfc7713346c733"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-220-conditional.npy",
+        "sha256": "sha256:42d82411eb8e9f0db207b624414ee65c215c7ae6966462d8a218221898fac3f5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:661",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:c8df4819c0a01b028084daf972b94333e29fc1b441837516d436a3abb6cb14f8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-230-conditional.npy",
+        "sha256": "sha256:4c9e746649805fb0a48903825727908a1f99851f574737f3eb5778b5f47c633a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:0dec8d99f29fbe231522f6b420016ae9a71ac32f123fec07a37e8fd8c6eb2d2d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-240-conditional.npy",
+        "sha256": "sha256:798cf4d83f5b1f9829dbf39bd93ce9e806bbd59d02951071015ed7b58263b558"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4297",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:4f0b14938a6530fc21420a89b4b99a452e04747176bfeb1609c49540f34f279e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-250-conditional.npy",
+        "sha256": "sha256:1b102644e3e88730401856fcff1e6912a289a64bc4e1621337591912539a4820"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8005",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:2bef26c6b4d98fa9e8c570a538338ea48a558a482ee2eb48ac1fc957a94ec644"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-260-conditional.npy",
+        "sha256": "sha256:9acb9180371123be977bbc30ea852da62d7f09022a5769fb3fc3f921e3e33e6a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2608",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:707b06916d5f2eb8e08136276d988ceb5d226727ed1dec74deddad31991a5e4b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-270-conditional.npy",
+        "sha256": "sha256:cedeec579bce469dd4c66d3b76512007aff4aab82547f6a487b2afe47fa6a514"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:b0b74d9dba7317b9715f70df13770cc1b499474fa8dd59e20d23ab7fd1dc4664"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-280-conditional.npy",
+        "sha256": "sha256:59f175fb082e911ca927c894417cbe6d0afbfdfbc785d14a449e8379f329522c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:380",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:eaa14215e8493b6080f78c62f4959cc844c34ab5eee0b00415cfc25bd14d329c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-290-conditional.npy",
+        "sha256": "sha256:5d92da633ec884dcc10625c85cf1ec59b955437f7f1dec7516c458797e4055a8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4451",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:9335b0ba406e5b6adb527af7e9d76df2ceeb90279e6bc1939a218e72c1e6af8e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-000-conditional.npy",
+        "sha256": "sha256:95505b3376755a9687ab6709dbd15e3c7be33edd1dca340f66e945af66cf92d9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1951",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:c57cb27f158150018f485656d134725b6ac58efdc0ef186d3408fac502563981"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-010-conditional.npy",
+        "sha256": "sha256:d64de39a74284c8357e4f02b6a1216e9a7c6418287e6eece683a712bbc9bf8e5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1189",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:ec3bc0d8abae3829d7dd8d69f23d1522520ae2abd9845e4c1f1188080784723a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-020-conditional.npy",
+        "sha256": "sha256:94f54413e84a4db6502f6387f620934368730af2b035660367262617d05c292c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1349",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:2200d505c2cce70a282e9639af1fe34b6fd0733820fbb2bdb4da909782864185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-030-conditional.npy",
+        "sha256": "sha256:d43418942b08cac3f7143590906d4e309142d2e51d62a9bc840fef4ddf72191a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3186",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:03eabfc018198c1b424ec09244f5e651087933ec7d058bc7f7b97854ed166ada"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-040-conditional.npy",
+        "sha256": "sha256:ce5d680777628ef0abb3fb2404324bbc2a63581e8d6152836a513f6f69b419d9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:112d986b9e91c46c308da1353b9582ad93e4311b68c81acfff8050b5e8ae5957"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-050-conditional.npy",
+        "sha256": "sha256:dd11c5ebfbbd2c417f7852968e0839ed375e515a57156f56adcaa29c7520b191"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4657",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:bc0023c86ef89edbc8ab4eceaddfee38ce8430cd563a8f452e69737bb7df8322"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-060-conditional.npy",
+        "sha256": "sha256:fa0ceeda096c32b9c34c994f3dd56dfe5ec81a932a31c14e9ba5837c3111bdc8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7194",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:1b9998f639bd616ff1888e888d59d66db3cdaed71f21765d58f80b6fd10aa080"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-070-conditional.npy",
+        "sha256": "sha256:73f7eaf5c9d7c8b1475a50ff99dc770da79bcb827324188d0ace9b5c52ea750d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:f62b56eb384a595b115f78ac4fb257fab282b7801bc4e418e1be7437c70f86b2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-080-conditional.npy",
+        "sha256": "sha256:fb592ae2400b8b0c820e91079273d97db85b6c0cb8f27f359c9a8f46fa9ef76c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7736",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:6361ba2d8a9f2a4ed7fe64f14bd5c49f3f080a847461c369ac1043da1a38116b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-090-conditional.npy",
+        "sha256": "sha256:0c14633d866a1500d7fe30483fe56defdbaea3889364d78bce64ca31f7703892"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6784",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:a3233f3cc23fb533c1a16267760861f11743ef3e17909b5c326252e97f2d70ac"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-100-conditional.npy",
+        "sha256": "sha256:6942f72759a802fda245ca9065ad47638e24db367c24cdef64f23211efc2ce72"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6173",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:e93cbe13e1510375c009639042a60a6e400f839bb6881db8cd45310ee137a388"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-110-conditional.npy",
+        "sha256": "sha256:1746aaa46a7d3f2a291a4be5c232c89e1b2b002c1edd0104b4485b571386ba69"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8292",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:bc592fbd5a7b5c459a04fd1c176cf994de93e352bf66d738779d83645d5eec53"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-120-conditional.npy",
+        "sha256": "sha256:7c9403ac753b09cf10a033b8b02bc844209d044fd942470270bcf18ff1bd4803"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5994",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:79a32a6a092bb8b25435ed638fa99adf995332b19adae276c192fd32bffd2076"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-130-conditional.npy",
+        "sha256": "sha256:6a7194ddbd933f2383aff67b00afdc4ae2e7a301238d9109e19c53a80a5cd546"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:ba5d858879c54c0d87a1b98ca81fd8b9edf5d68f3da03f565261f265d35ff318"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-140-conditional.npy",
+        "sha256": "sha256:41c96a38667c563ee4f1b55f86c629f266a1b1635ffd4ed37a17bb34540c5c3a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3301",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:c4e9e068520d34a802ce4a3380e1b32ace09ffc8d6b2fc6abf6fd6e9d17c96a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-150-conditional.npy",
+        "sha256": "sha256:4018ecccdfd44e3e6c57724b7d09d7a24316277a298c05592e0815f3df933a92"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8412",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:d512509ff32ece1e330f3e3936ee3ae9d6cc05297fae0f349087ccc712c93912"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-160-conditional.npy",
+        "sha256": "sha256:2d7d47b03926740a4ef5954d67bfbec1d4be7f66463fbd2931fd53260161f367"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2545",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:b33fd74be047ebb8fc70901ba3f66c8526417d417ea88f1c7fa0ec04dc4e0421"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-170-conditional.npy",
+        "sha256": "sha256:4dde42c2d7ade88bc7b60a715a01108edc65b152d02d4806ed7fb4ac4cd7abd9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6270",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:3e915f4c48eb1ff43f8a1c1ec00f834891d165ec6a89e88686d88d99a4c61903"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-180-conditional.npy",
+        "sha256": "sha256:49af78385be70f25235e3d870613068d27f7e62a422b8b882d5ee29032c86378"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8696",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:e0d7d1311287a1ad97270fb823e384cf0fe8483f95fe315becac8b55e110352c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-190-conditional.npy",
+        "sha256": "sha256:d3db9925b286576b13f84d30a299a57d8340340f613c37f6bdbf6d4a884a679c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5433",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:33e42ad6c3c74d38e3cc83b5405512f63d6c5a324456882cb1bbbddd9ea903fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-200-conditional.npy",
+        "sha256": "sha256:290f16f43b73a71d3739ecd5a8efc8aecb11ab53189ec76208a044ca942705ed"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1408",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:52aa9d461a65d06521bf4d5435952a8cace37278be4c5b83e0edd5be4128b777"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-210-conditional.npy",
+        "sha256": "sha256:0e34243b303b1d5e854f01e26ce9db47d0c5fd7815b0782141082d4baa5f5850"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5030",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:74e0d2247c6074f9ae081f87dcc2253ffda78f8410f7b740f32f211c8f07de85"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-220-conditional.npy",
+        "sha256": "sha256:1fd2e72c4781973b925d481ca99e3eacee190665edfed93570aec11b7f50876e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5119",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:637250b68394bd0057d96611f4d47443fe63588ddfa30f2f0df910aad82d77af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-230-conditional.npy",
+        "sha256": "sha256:5e79d9bd3c073b6510641239fa76b518363b491fd6f96bcc38651ae0aca9af24"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:699",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:ebba900c4ec898cc6b8bd172b503fed162d87b1d00187a1a2101fb955aeb37c8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-240-conditional.npy",
+        "sha256": "sha256:49d677228801eaf8bcdc8ebfd770fdb932ac0866fdfcb70da18a96a069d52adc"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4752",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:64ba66e46a1494e1da9f9e93111d7e71ecf40859a33d9005aed38a37aac1e986"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-250-conditional.npy",
+        "sha256": "sha256:f488f1e81b9c78147a5263b373667e646283fa3f1bd8a7cf6722d1c27afd4fa1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7468",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:514f459907396b54e2c4ec597d1d5ffa516d786218717df784c16f593ad76127"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-260-conditional.npy",
+        "sha256": "sha256:9c66249f55164062f702a78a7b49b0df4dd0643d3bafb40cd599f70bf9a25c2a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9140",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:20386eba2c2df495a59194814262d52773a63647260665d2bf70422a9eecc6ae"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-270-conditional.npy",
+        "sha256": "sha256:f5b856a866861e43a51e81e86e3f142556d21ad265c8d17dadf36a5cda7a1010"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4911",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:eb07bf714175d4b0291409db204f5dba59bbeabb1659198dc3865e2f8dc29ecb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-280-conditional.npy",
+        "sha256": "sha256:1e278a21001fa23771b8d53d706a73e0a1713c16cad103a812fe82a34f53f5ed"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:84e5ec9bdae3d5b0ec8fdb3a391a41a375bd7ce7d2d4912a29403e9a4be4ca96"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-290-conditional.npy",
+        "sha256": "sha256:1c9955070f8f0839e4d4fdb34f689550c3fbc59845deb172809050293f849cab"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2497",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:45c58b066c5714ea198bce1240f6b7b7f868cd638879d96947a255e28b4055e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-000-conditional.npy",
+        "sha256": "sha256:e484192742c0f7ba5e319c66d4a5b8711cf313f9cbfe7ab7ced25c41f581492d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8698",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:73c59dcf56f5e061e7e96f3bb6e5ac328b2a15240021406e91d33ba37675dd8b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-010-conditional.npy",
+        "sha256": "sha256:556e0525630a10662a1e3a884ec3a70992a7a2517f564c91b31f925e733eb23a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7819",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:67c91d3673288eb937afba71d9836788635864cb86ce29449a1fa86c21516d0d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-020-conditional.npy",
+        "sha256": "sha256:78ca009a7c219e35ce08ea2dbf0df13d95135730dd00d831def782e0b81c0dd8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4166",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:75af04fc03fc579fc2feda4f8ddd8cede9cb516e19d4eec58fb2bbd3385627d5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-030-conditional.npy",
+        "sha256": "sha256:864f2fe73e052021f827b196a8c7e80b7e8e13242bb15f198755ef336c43e8c7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6626",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:6f34e8627d8dbdc56b5fd6fcc238375693e23e04d1d9708b832276cf079946d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-040-conditional.npy",
+        "sha256": "sha256:add3e934127f7e52f794c015ba20b7651cf2656ab8685588b49b9f46f98654cb"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4449",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:0d3395600ae3b34e26f30d4c1836c3657dbb00e9bdba8ac2fad9b7f483d92f00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-050-conditional.npy",
+        "sha256": "sha256:008ba3ad2828d45272506cda9059a0374f6397520cf75b53c0168be05ea379b1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1021",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:64c790c8f412a1c567a6a90b292657e1b28208e6e357d5c0ad5b8818ed663ed0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-060-conditional.npy",
+        "sha256": "sha256:d2ae64db922263a27727d43170a850960b142fbfe04533bdbef9ec5ee4d37e5e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5432",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:5f70f1a4ab5c5cb2d21f55129be17e8a67a0822cf70ea51f03e20fc84da75a39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-070-conditional.npy",
+        "sha256": "sha256:d15af5f01ff1266f496ded61b5210f2ec350d36cbce2de1696de0298d0b244b7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6898",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:504eccf3057434527ce07de4fc703863a093d11085dd824c527b565bbc2e97af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-080-conditional.npy",
+        "sha256": "sha256:5e4001fcbd6dc6fc47bdcf91d0ecb045d15fdd96ea7d2cc4ec405912e9fb6600"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9886",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:812b01e2836292475071417c820920267e61d3ec74f7478ae84471cb75074b28"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-090-conditional.npy",
+        "sha256": "sha256:c314d23d4a1d100caa9b81ea9ba76a908a4bc8648392c46d061c0c497c545c9e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8076",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:112d986b9e91c46c308da1353b9582ad93e4311b68c81acfff8050b5e8ae5957"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-100-conditional.npy",
+        "sha256": "sha256:2b0e626916dc4e42f44cb16107bccc39b1ae25e46677ef604e7d59045035e6e6"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:666",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:e7f604bf120f5835c429d6884384b1d85c140331492b11cf5bd2cb51c147a997"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-110-conditional.npy",
+        "sha256": "sha256:82c7b6aed18e358ef4240d32ee53b87c0d7b253f04cbfe095c0ab7bd8cee64f3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6599",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:d6883678014aeee9405a776c971ea5fc4f55ea69821ac830f48e929f12859f5f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-120-conditional.npy",
+        "sha256": "sha256:c9c772ad40cfe140de1a4ac3706cb72775a12c805995acde0ea1c701d6870fe0"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1632",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:38a5f38e0396f8ba8b097bd72812b3aeb63992e6a8773fccb5274ecbe11e09cf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-130-conditional.npy",
+        "sha256": "sha256:d4ce8df547a3906d828c66bae4b667c87244a5ccc27920674268341a6f7cb623"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9576",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:36e30de1c9e7f75c0aa8eea89218a76b0c933da70d7c943f7adf9ae517f18ed9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-140-conditional.npy",
+        "sha256": "sha256:96ab29d7f9e4f4ea2ea00217b75dd882e64daa2bf2aa4c2468a6b461f544e42f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:541",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:780f940bf3886d4e87deaf78cc5ddd6ff6b5ede53e170a113aae516b1b691aa2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-150-conditional.npy",
+        "sha256": "sha256:86b8cfb965e74e5ae03401305d2c1435a204aef1e02572aa748404aa4e5793a3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7815",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:3c49d224656f6a753ecf9731688bb84853920b906a8c76a3b5697a03d8f8daee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-160-conditional.npy",
+        "sha256": "sha256:4f939d45fa009fec8758e57a0ba845374f3d8f6c60b76632dbedf467ba519643"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4299",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:43d0d8afbe9d51c1457076bab9ce16fc6f6205c6f139e917c16b55550a3c24b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-170-conditional.npy",
+        "sha256": "sha256:b03e5b00221da7b11d4eaf841e3f02e9d5886a870a423eb616977ede4ae5bf83"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2623",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:23ee07c6887dafbc2c88ba1dba14c2d842a5554b6b0f0c820d2b0cab26dea714"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-180-conditional.npy",
+        "sha256": "sha256:68c29bbd4d65c997a0f325fafc295a7fcee0e685aea81dcaea5fbc955d0b0d3d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7203",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:d71657d9a13b433c536c4dc0223e3cf00ddb495094e827ab6e58eeb84410f0be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-190-conditional.npy",
+        "sha256": "sha256:62341c4986640bac545daed6eafa0c278838facd2fa77127583344a6452bcc51"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6311",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:acbdc89579c2803adec187e65091a78928b83ecbcb7e38523868064a5e54c8ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-200-conditional.npy",
+        "sha256": "sha256:166b3235f72a0810e8cd03bb3e0291c17c6b87305d48d1714a3877f3f5f0355d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4677",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:0c90dc1394519c8b53d484dcb1cb27df2af8e1a650b585abc8361e8751538b00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-210-conditional.npy",
+        "sha256": "sha256:a5a27e27c79d696f561b7826649d71f739b432b238f8888397349ddd2ba6b25a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2385",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:2706842f4d20685fa23471666ff824d6df0495339b29ea9b947ff7c647161fe3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-220-conditional.npy",
+        "sha256": "sha256:d9181eb787e88faf2506156d3bbf5d87b993d83de4371ad173640d0dd59ec31f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8378",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:36230747e22ab0442082a4d9fbb41eb1d5999428a2f466686cb221e6ddecac1c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-230-conditional.npy",
+        "sha256": "sha256:9d3e2a0c6f39b0b3b5c53466917ab164f510b2ad0d540539c3cd8b7a80e494be"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3285",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:0fa90482ed3a9f25c90e5f024ad571a799e2fa552e9091ca1aee507135a71c37"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-240-conditional.npy",
+        "sha256": "sha256:c7c0b531513d8748d46e5020ec5ae5daaab012073df4dce4e0588614df08e0ae"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3705",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:e53065d3cbccd4534379339bbfcb1387a547474631f93d86d121c23e02f1ff06"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-250-conditional.npy",
+        "sha256": "sha256:0e0baae0cf741b77320d3b36ea93bcafd06188564a36116f06f814a7284dfad2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3394",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:6990cae5bc5f17312fe0ad37de2207f1d11af6d8043d2632d54b3f526783bf8d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-260-conditional.npy",
+        "sha256": "sha256:ae7f285b5a056cfac9f4a3a3642cb4a71bbe1c98b6bcae22a6e4a8333d98fbb2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8982",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:1463aefdb4690f64f8ff8ddb101865273eadc7a23e35f76cc5597135c0d758be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-270-conditional.npy",
+        "sha256": "sha256:ddfece66e08eeec754deac2977be31775518bd70cf3628a42def0fc525afa444"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5816",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:631408892c24e7bdc38a8ea12e3c6e89d63ded7949af6e2757824b940708884b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-280-conditional.npy",
+        "sha256": "sha256:5e9187ee9b464cbdd4e957a7e58cfbfb431c4e07378914eb816b261995443943"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5357",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:87ff838600e326d8c57a72d9ed2c6c779278ce7afe57769136d0753e7e3a1975"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-290-conditional.npy",
+        "sha256": "sha256:52d1191f9fd1278a57f58b0568b139b462dc8a1a2d57394baf628fca941db4c3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5183",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:3548517581871b7f1eac431298a052956b0ff435978effadf59008ecb9401acb"
+      }
+    }
+  ],
+  "phase_timing_basis": "cumulative monotonic elapsed seconds from invocation start",
+  "phase_timings_s": {
+    "01_authentication_complete": 0.14322699001058936,
+    "02_admission_complete": 7.031254983972758,
+    "03_owned_gates_complete": 52.36229879898019,
+    "04_artifact_gates_complete": 68.26270605693571,
+    "05_health_complete": 188.31957668811083
+  },
+  "preconditions_checked": {
+    "evaluator_labels_unopened": true,
+    "exact_900_item_coverage": true,
+    "exp9809_retention_authenticated": true,
+    "public_seal_authenticated": true,
+    "source_references": [
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9809_v829_contract.json",
+        "sha256": "sha256:3adc7e710d23a0e63475c6e58e0098b30b829adc25ddbf06176ad4fdd85915d3"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9774_v826_pad512_runtime_determinism.json",
+        "sha256": "sha256:d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9804_v828_halueval_dialogue_cohort_authority.json",
+        "sha256": "sha256:0197fbdeccca2614899da9be4fdc6c0684eaf26f44c29619ac48aa31544bf341"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9805_v828_dialogue_logits_a.json",
+        "sha256": "sha256:4fa46e55e7a1af4fd903b068e62f35870436b37e7e53ab1276e8c8b4b4ca4198"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9806_v828_dialogue_logits_b.json",
+        "sha256": "sha256:9e3b77ebe527facbc975cae763b4255e6316642c0565a97c71e70ae96fb854a7"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9807_v828_dialogue_logits_c.json",
+        "sha256": "sha256:ece0e7b64ea56013b75d5ebd95f813f095df7b24567342843db1a8fbf3d3c60f"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/seal.json",
+        "sha256": "sha256:4f0f0d08759bb4aa75673aa0b25d73a3069d599a355ed567e55b39bbb81c4670"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/public_roster.json",
+        "sha256": "sha256:51223e8d794289502a4883e22c5d7fed369ae6edbb14b7576f3073ce033076fb"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_a.json",
+        "sha256": "sha256:41811edc29f75aed0d45a8227f382222fcab2d8a2917899a6583f11bd6c3a600"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_b.json",
+        "sha256": "sha256:6ce480abe8dca7f1631099f885afe8d4e5bdfc92e80b7379b943c45f7babaf63"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_c.json",
+        "sha256": "sha256:b3746112f4aace6b57c63ab9696a528bbe3298043d3d21fc61f8dee2aab97d47"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/work.json",
+        "sha256": "sha256:afacc0d3f31dcb36e2d9c4b610174afaf756c274bf64a5bb3676b21acde55e35"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/runtime.json",
+        "sha256": "sha256:aaa3cc3d95c76c52e53bf3dc8adfc6cf6493837e54a8706332498a22a6cb9672"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/features.json",
+        "sha256": "sha256:edf2bbf941be5bef039c48a73499baf284f67e0c6c42c290e4f9d99c9793bda2"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/raw-pairs.json",
+        "sha256": "sha256:44ac40d2a2e57ac629559d7d8797158c11c3bb07e2608e65fa4a8a8de7999a3c"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/work.json",
+        "sha256": "sha256:856c6de19312cf5e5a03e0952403d2ea69bf1ec3b4206b06d342a98206bee95f"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/runtime.json",
+        "sha256": "sha256:94f564443cbd703cb80bf65adf42286baed562dc4e9ca10aa2d6bd1e5adcde25"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/features.json",
+        "sha256": "sha256:f6a8332f075f8a9394ffae45558a0132eb5d3341f03fae02ac2fe884e42d807c"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/raw-pairs.json",
+        "sha256": "sha256:30dc24aa15a7d23f360f402d478ab9b0f6de3d182a44d2241aa60ca0eb1db3a4"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/work.json",
+        "sha256": "sha256:a08a94903e505fae8681363205d6265dd654c290c212cc65e9549d8aa23485c3"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/runtime.json",
+        "sha256": "sha256:9ce73739993ad3c5ce82853a4f41ab70a5e8665527b3a27f651752257175c9d8"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/features.json",
+        "sha256": "sha256:0f04990cfb922c450afdfb988fba9f1cd3964c4b1b67788a99fb3ec1331e4d96"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/raw-pairs.json",
+        "sha256": "sha256:f5726be7f2ddf25cb88fa2928ada7a448f518f71d6b09c567c9549bf43f48cd8"
+      },
+      {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/protocol.json",
+        "sha256": "sha256:a2e43bd0196047e284401d4d5a3fcbb56dc89813e64daf3562366fdf92336da1"
+      }
+    ],
+    "training_started": false,
+    "uniform_exp9774_runtime": true
+  },
+  "qualified_runtime_config_pad512": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "single_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 2048,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 512,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb512"
+  },
+  "random_seed": 829810,
+  "reproducibility_checksum": "sha256:3e7868086d5b6044514b1db86c16d093e2778429c65755d9b5fb9bb7aa2322f4",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-000-conditional.npy",
+        "sha256": "sha256:90432c038dad3b46f0b1cfc76417e412428dc00efd98feb2d86a95af104c77ad"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3286",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:91dc3b53ead0205676338131e55684d5bab36237e15f0f7af6040245f3905f58"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-010-conditional.npy",
+        "sha256": "sha256:d2b450218cc1117b765f4b46e71a624a82d7e7a85e0e1590727d60e25a978a91"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:67fa760301e1e870bcf6004a6684fd14cf129a4007ae79f471114c6e5bcf9a50"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-020-conditional.npy",
+        "sha256": "sha256:578eb362627e1fa9d6b9fa39cb382dcd4c7246d1e115f89e07299d881bd7f3fa"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2739",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:d39de5c290784a3cc7f909e55c4144b74835056d0fc59ab8a697f8f041036eeb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-030-conditional.npy",
+        "sha256": "sha256:0b4686159202cf9ed1b80d08acfb80a8e1d6f2bdc56a8e821240dc8109405942"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3501",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:ad6d7a6dea47353941ff73d3cf8c19eb03a635da4bb4c4ff5c8005c10d816da3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-040-conditional.npy",
+        "sha256": "sha256:94a874ae44cc01aa03851dc38a0bdadf6e48edbaea7e2b7f830e9a423e8c045a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5318",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:1077b902d53f2a09cc55c1bb8def160f22a427f56c92c3eb8360d1802a69968f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-050-conditional.npy",
+        "sha256": "sha256:4014f5fe734e2220bc72938b9b2d175b1dd74e53d151f174b90691ca56f543a0"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9823",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:a93f316796995532a3d0a17043eb580074806c0d974fe2a1d04ffdb80e49bc80"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-060-conditional.npy",
+        "sha256": "sha256:42e26f316b85a6df219d9b9cdea507d9f1bf9a69792d72c31320b9599d68e749"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3092",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:6136d492d43103e80abac44725e1b1183033d265d2a35d1932d8fe68e8ee0cb4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-070-conditional.npy",
+        "sha256": "sha256:851d77937aa823e5599950183761470ca967afe1e84955a211f4a7184bcff1cf"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2074",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:abeb08e4ebf585a66135de1b8512b341ab1fa027ed6e8ade95fc8605540658ca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-080-conditional.npy",
+        "sha256": "sha256:aca65a05d082b64585a6710fc5dc2b49b63892b774d0acbe0d511a02b7053ac5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7184",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:66e63974e8261d07aebd15acdb5218e429d41a43301815003baf6e57ab2a33b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-090-conditional.npy",
+        "sha256": "sha256:3a82968c06daac4b5ba07103c36fd5e65f89a0d1a75a56b2b5bc05b5555446e7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9147",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:939f4b28cf59488ecd89a95846bf1a6eb8c270c089ffcd3f38aec7e52c2f4a6e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-100-conditional.npy",
+        "sha256": "sha256:ba2df82f43cd1b65acb4eb7c9a428801d301047c01630b3a62bda4ed075f604b"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8417",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:eab8922b220386f68608774e971f16a2a567374d475a787f92a57f9725e18104"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-110-conditional.npy",
+        "sha256": "sha256:a6697215d7c4b861315c6a2859470c571d63a9fae73b26e96c8ee333f4442cc2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:387",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:a402ce909680be361519c2a894ecd803bc474d7f7068203a494fef9a95f492eb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-120-conditional.npy",
+        "sha256": "sha256:017fbbe396505545ea29d5a5307ec5a398032d26164b74286b20f8d7cd5d1624"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7645",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:beb9246ba08e10b18b1b40f5e18fff463a7dd1dd3370307e3af0a0a3e3b15fb4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-130-conditional.npy",
+        "sha256": "sha256:d240eb17a44e0c2078821790fcf3fff81294f09b3354b447cb642542657d5c93"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:0740fe32b3479b028137ab842442d6450123734c0c3061c097bf4d9d51ce168a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-140-conditional.npy",
+        "sha256": "sha256:45307dedaf7877e0455d7d9a389b8f6d2a15a03df34caf70bcb4588247f569b1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:203",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:befb76f5f6b1b716a7b5657a24f770cf98500a217875d52e3a4810d5129bbba5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-150-conditional.npy",
+        "sha256": "sha256:6be79803e7c3ce15c2af46ee9f39361037ace8502ff07dabad612565726e7fcc"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:547",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:c443fadef0de2a41e685d4257e3f34931e1f4dd1e1badddb666ba1c22a082b6d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-160-conditional.npy",
+        "sha256": "sha256:26234d90e972578aeab4426323698eb050799594942501f9a38db601e8de1c58"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4399",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:98f4fd0c9e4682938c376e09e10437410556fd2b26962177da4d4b3854966519"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-170-conditional.npy",
+        "sha256": "sha256:2d716feed54bcfbaa406def9b64a8ead5983773d8269d4687c0c6ca135db638e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4126",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:547324cfffbb5992fc3dcbb44e00da28d6c132bda1c4bdd7b8668f5f8325be3a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-180-conditional.npy",
+        "sha256": "sha256:7b6e3250f4eee045ca504d16b5f2c0bafe1c95f300169adfb27141ae9bb4893d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2796",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:9032c542c8a69b5ff45a6c906bafec044a485bbe42461ae2c564993cf7a7fdaf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-190-conditional.npy",
+        "sha256": "sha256:970090cb041597afdc41090b3f1b6d9a25e0220240caf2a559ae908c1dfe554f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7569",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:71480a50a3e23457ee7c25265f49d0416b51a69c6de9f7df2885e68d621177d3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-200-conditional.npy",
+        "sha256": "sha256:d115d9771a4e199462f31a3513d4a507e344322dbf8544c3e7340647f789f2f8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6156",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:3b19c9939c38f60e81fcd640c3dab86c4c6a2881d9970602b7e5f1bd6ea46039"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-210-conditional.npy",
+        "sha256": "sha256:ddb3697fd4e8479543ab0d0b49ab6281fdadb0db3b883488a29a5e8a83edace9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4664",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:8608bb603299ead31c919e2e077c4e132d6e11691bf84f3d2bcfc7713346c733"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-220-conditional.npy",
+        "sha256": "sha256:42d82411eb8e9f0db207b624414ee65c215c7ae6966462d8a218221898fac3f5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:661",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:c8df4819c0a01b028084daf972b94333e29fc1b441837516d436a3abb6cb14f8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-230-conditional.npy",
+        "sha256": "sha256:4c9e746649805fb0a48903825727908a1f99851f574737f3eb5778b5f47c633a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:0dec8d99f29fbe231522f6b420016ae9a71ac32f123fec07a37e8fd8c6eb2d2d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-240-conditional.npy",
+        "sha256": "sha256:798cf4d83f5b1f9829dbf39bd93ce9e806bbd59d02951071015ed7b58263b558"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4297",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:4f0b14938a6530fc21420a89b4b99a452e04747176bfeb1609c49540f34f279e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-250-conditional.npy",
+        "sha256": "sha256:1b102644e3e88730401856fcff1e6912a289a64bc4e1621337591912539a4820"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8005",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:2bef26c6b4d98fa9e8c570a538338ea48a558a482ee2eb48ac1fc957a94ec644"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-260-conditional.npy",
+        "sha256": "sha256:9acb9180371123be977bbc30ea852da62d7f09022a5769fb3fc3f921e3e33e6a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2608",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:707b06916d5f2eb8e08136276d988ceb5d226727ed1dec74deddad31991a5e4b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-270-conditional.npy",
+        "sha256": "sha256:cedeec579bce469dd4c66d3b76512007aff4aab82547f6a487b2afe47fa6a514"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:b0b74d9dba7317b9715f70df13770cc1b499474fa8dd59e20d23ab7fd1dc4664"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-280-conditional.npy",
+        "sha256": "sha256:59f175fb082e911ca927c894417cbe6d0afbfdfbc785d14a449e8379f329522c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:380",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:eaa14215e8493b6080f78c62f4959cc844c34ab5eee0b00415cfc25bd14d329c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-290-conditional.npy",
+        "sha256": "sha256:5d92da633ec884dcc10625c85cf1ec59b955437f7f1dec7516c458797e4055a8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4451",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:9335b0ba406e5b6adb527af7e9d76df2ceeb90279e6bc1939a218e72c1e6af8e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-000-conditional.npy",
+        "sha256": "sha256:95505b3376755a9687ab6709dbd15e3c7be33edd1dca340f66e945af66cf92d9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1951",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:c57cb27f158150018f485656d134725b6ac58efdc0ef186d3408fac502563981"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-010-conditional.npy",
+        "sha256": "sha256:d64de39a74284c8357e4f02b6a1216e9a7c6418287e6eece683a712bbc9bf8e5"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1189",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:ec3bc0d8abae3829d7dd8d69f23d1522520ae2abd9845e4c1f1188080784723a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-020-conditional.npy",
+        "sha256": "sha256:94f54413e84a4db6502f6387f620934368730af2b035660367262617d05c292c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1349",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:2200d505c2cce70a282e9639af1fe34b6fd0733820fbb2bdb4da909782864185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-030-conditional.npy",
+        "sha256": "sha256:d43418942b08cac3f7143590906d4e309142d2e51d62a9bc840fef4ddf72191a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3186",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:03eabfc018198c1b424ec09244f5e651087933ec7d058bc7f7b97854ed166ada"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-040-conditional.npy",
+        "sha256": "sha256:ce5d680777628ef0abb3fb2404324bbc2a63581e8d6152836a513f6f69b419d9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:112d986b9e91c46c308da1353b9582ad93e4311b68c81acfff8050b5e8ae5957"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-050-conditional.npy",
+        "sha256": "sha256:dd11c5ebfbbd2c417f7852968e0839ed375e515a57156f56adcaa29c7520b191"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4657",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:bc0023c86ef89edbc8ab4eceaddfee38ce8430cd563a8f452e69737bb7df8322"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-060-conditional.npy",
+        "sha256": "sha256:fa0ceeda096c32b9c34c994f3dd56dfe5ec81a932a31c14e9ba5837c3111bdc8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7194",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:1b9998f639bd616ff1888e888d59d66db3cdaed71f21765d58f80b6fd10aa080"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-070-conditional.npy",
+        "sha256": "sha256:73f7eaf5c9d7c8b1475a50ff99dc770da79bcb827324188d0ace9b5c52ea750d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1521",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:f62b56eb384a595b115f78ac4fb257fab282b7801bc4e418e1be7437c70f86b2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-080-conditional.npy",
+        "sha256": "sha256:fb592ae2400b8b0c820e91079273d97db85b6c0cb8f27f359c9a8f46fa9ef76c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7736",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:6361ba2d8a9f2a4ed7fe64f14bd5c49f3f080a847461c369ac1043da1a38116b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-090-conditional.npy",
+        "sha256": "sha256:0c14633d866a1500d7fe30483fe56defdbaea3889364d78bce64ca31f7703892"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6784",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:a3233f3cc23fb533c1a16267760861f11743ef3e17909b5c326252e97f2d70ac"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-100-conditional.npy",
+        "sha256": "sha256:6942f72759a802fda245ca9065ad47638e24db367c24cdef64f23211efc2ce72"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6173",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:e93cbe13e1510375c009639042a60a6e400f839bb6881db8cd45310ee137a388"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-110-conditional.npy",
+        "sha256": "sha256:1746aaa46a7d3f2a291a4be5c232c89e1b2b002c1edd0104b4485b571386ba69"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8292",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:bc592fbd5a7b5c459a04fd1c176cf994de93e352bf66d738779d83645d5eec53"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-120-conditional.npy",
+        "sha256": "sha256:7c9403ac753b09cf10a033b8b02bc844209d044fd942470270bcf18ff1bd4803"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5994",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:79a32a6a092bb8b25435ed638fa99adf995332b19adae276c192fd32bffd2076"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-130-conditional.npy",
+        "sha256": "sha256:6a7194ddbd933f2383aff67b00afdc4ae2e7a301238d9109e19c53a80a5cd546"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:ba5d858879c54c0d87a1b98ca81fd8b9edf5d68f3da03f565261f265d35ff318"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-140-conditional.npy",
+        "sha256": "sha256:41c96a38667c563ee4f1b55f86c629f266a1b1635ffd4ed37a17bb34540c5c3a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3301",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:c4e9e068520d34a802ce4a3380e1b32ace09ffc8d6b2fc6abf6fd6e9d17c96a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-150-conditional.npy",
+        "sha256": "sha256:4018ecccdfd44e3e6c57724b7d09d7a24316277a298c05592e0815f3df933a92"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8412",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:d512509ff32ece1e330f3e3936ee3ae9d6cc05297fae0f349087ccc712c93912"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-160-conditional.npy",
+        "sha256": "sha256:2d7d47b03926740a4ef5954d67bfbec1d4be7f66463fbd2931fd53260161f367"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2545",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:b33fd74be047ebb8fc70901ba3f66c8526417d417ea88f1c7fa0ec04dc4e0421"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-170-conditional.npy",
+        "sha256": "sha256:4dde42c2d7ade88bc7b60a715a01108edc65b152d02d4806ed7fb4ac4cd7abd9"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6270",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:3e915f4c48eb1ff43f8a1c1ec00f834891d165ec6a89e88686d88d99a4c61903"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-180-conditional.npy",
+        "sha256": "sha256:49af78385be70f25235e3d870613068d27f7e62a422b8b882d5ee29032c86378"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8696",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:e0d7d1311287a1ad97270fb823e384cf0fe8483f95fe315becac8b55e110352c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-190-conditional.npy",
+        "sha256": "sha256:d3db9925b286576b13f84d30a299a57d8340340f613c37f6bdbf6d4a884a679c"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5433",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:33e42ad6c3c74d38e3cc83b5405512f63d6c5a324456882cb1bbbddd9ea903fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-200-conditional.npy",
+        "sha256": "sha256:290f16f43b73a71d3739ecd5a8efc8aecb11ab53189ec76208a044ca942705ed"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1408",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:52aa9d461a65d06521bf4d5435952a8cace37278be4c5b83e0edd5be4128b777"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-210-conditional.npy",
+        "sha256": "sha256:0e34243b303b1d5e854f01e26ce9db47d0c5fd7815b0782141082d4baa5f5850"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5030",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:74e0d2247c6074f9ae081f87dcc2253ffda78f8410f7b740f32f211c8f07de85"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-220-conditional.npy",
+        "sha256": "sha256:1fd2e72c4781973b925d481ca99e3eacee190665edfed93570aec11b7f50876e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5119",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:637250b68394bd0057d96611f4d47443fe63588ddfa30f2f0df910aad82d77af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-230-conditional.npy",
+        "sha256": "sha256:5e79d9bd3c073b6510641239fa76b518363b491fd6f96bcc38651ae0aca9af24"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:699",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:ebba900c4ec898cc6b8bd172b503fed162d87b1d00187a1a2101fb955aeb37c8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-240-conditional.npy",
+        "sha256": "sha256:49d677228801eaf8bcdc8ebfd770fdb932ac0866fdfcb70da18a96a069d52adc"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4752",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:64ba66e46a1494e1da9f9e93111d7e71ecf40859a33d9005aed38a37aac1e986"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-250-conditional.npy",
+        "sha256": "sha256:f488f1e81b9c78147a5263b373667e646283fa3f1bd8a7cf6722d1c27afd4fa1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7468",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:514f459907396b54e2c4ec597d1d5ffa516d786218717df784c16f593ad76127"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-260-conditional.npy",
+        "sha256": "sha256:9c66249f55164062f702a78a7b49b0df4dd0643d3bafb40cd599f70bf9a25c2a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9140",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:20386eba2c2df495a59194814262d52773a63647260665d2bf70422a9eecc6ae"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-270-conditional.npy",
+        "sha256": "sha256:f5b856a866861e43a51e81e86e3f142556d21ad265c8d17dadf36a5cda7a1010"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4911",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:eb07bf714175d4b0291409db204f5dba59bbeabb1659198dc3865e2f8dc29ecb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-280-conditional.npy",
+        "sha256": "sha256:1e278a21001fa23771b8d53d706a73e0a1713c16cad103a812fe82a34f53f5ed"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:84e5ec9bdae3d5b0ec8fdb3a391a41a375bd7ce7d2d4912a29403e9a4be4ca96"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-290-conditional.npy",
+        "sha256": "sha256:1c9955070f8f0839e4d4fdb34f689550c3fbc59845deb172809050293f849cab"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2497",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:45c58b066c5714ea198bce1240f6b7b7f868cd638879d96947a255e28b4055e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-000-conditional.npy",
+        "sha256": "sha256:e484192742c0f7ba5e319c66d4a5b8711cf313f9cbfe7ab7ced25c41f581492d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8698",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-000-unconditional.npy",
+        "sha256": "sha256:73c59dcf56f5e061e7e96f3bb6e5ac328b2a15240021406e91d33ba37675dd8b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-010-conditional.npy",
+        "sha256": "sha256:556e0525630a10662a1e3a884ec3a70992a7a2517f564c91b31f925e733eb23a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7819",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-010-unconditional.npy",
+        "sha256": "sha256:67c91d3673288eb937afba71d9836788635864cb86ce29449a1fa86c21516d0d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-020-conditional.npy",
+        "sha256": "sha256:78ca009a7c219e35ce08ea2dbf0df13d95135730dd00d831def782e0b81c0dd8"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4166",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-020-unconditional.npy",
+        "sha256": "sha256:75af04fc03fc579fc2feda4f8ddd8cede9cb516e19d4eec58fb2bbd3385627d5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-030-conditional.npy",
+        "sha256": "sha256:864f2fe73e052021f827b196a8c7e80b7e8e13242bb15f198755ef336c43e8c7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6626",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-030-unconditional.npy",
+        "sha256": "sha256:6f34e8627d8dbdc56b5fd6fcc238375693e23e04d1d9708b832276cf079946d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-040-conditional.npy",
+        "sha256": "sha256:add3e934127f7e52f794c015ba20b7651cf2656ab8685588b49b9f46f98654cb"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4449",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-040-unconditional.npy",
+        "sha256": "sha256:0d3395600ae3b34e26f30d4c1836c3657dbb00e9bdba8ac2fad9b7f483d92f00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-050-conditional.npy",
+        "sha256": "sha256:008ba3ad2828d45272506cda9059a0374f6397520cf75b53c0168be05ea379b1"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1021",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-050-unconditional.npy",
+        "sha256": "sha256:64c790c8f412a1c567a6a90b292657e1b28208e6e357d5c0ad5b8818ed663ed0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-060-conditional.npy",
+        "sha256": "sha256:d2ae64db922263a27727d43170a850960b142fbfe04533bdbef9ec5ee4d37e5e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5432",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-060-unconditional.npy",
+        "sha256": "sha256:5f70f1a4ab5c5cb2d21f55129be17e8a67a0822cf70ea51f03e20fc84da75a39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-070-conditional.npy",
+        "sha256": "sha256:d15af5f01ff1266f496ded61b5210f2ec350d36cbce2de1696de0298d0b244b7"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6898",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-070-unconditional.npy",
+        "sha256": "sha256:504eccf3057434527ce07de4fc703863a093d11085dd824c527b565bbc2e97af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-080-conditional.npy",
+        "sha256": "sha256:5e4001fcbd6dc6fc47bdcf91d0ecb045d15fdd96ea7d2cc4ec405912e9fb6600"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9886",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-080-unconditional.npy",
+        "sha256": "sha256:812b01e2836292475071417c820920267e61d3ec74f7478ae84471cb75074b28"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-090-conditional.npy",
+        "sha256": "sha256:c314d23d4a1d100caa9b81ea9ba76a908a4bc8648392c46d061c0c497c545c9e"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8076",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-090-unconditional.npy",
+        "sha256": "sha256:112d986b9e91c46c308da1353b9582ad93e4311b68c81acfff8050b5e8ae5957"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-100-conditional.npy",
+        "sha256": "sha256:2b0e626916dc4e42f44cb16107bccc39b1ae25e46677ef604e7d59045035e6e6"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:666",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-100-unconditional.npy",
+        "sha256": "sha256:e7f604bf120f5835c429d6884384b1d85c140331492b11cf5bd2cb51c147a997"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-110-conditional.npy",
+        "sha256": "sha256:82c7b6aed18e358ef4240d32ee53b87c0d7b253f04cbfe095c0ab7bd8cee64f3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6599",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-110-unconditional.npy",
+        "sha256": "sha256:d6883678014aeee9405a776c971ea5fc4f55ea69821ac830f48e929f12859f5f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-120-conditional.npy",
+        "sha256": "sha256:c9c772ad40cfe140de1a4ac3706cb72775a12c805995acde0ea1c701d6870fe0"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:1632",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-120-unconditional.npy",
+        "sha256": "sha256:38a5f38e0396f8ba8b097bd72812b3aeb63992e6a8773fccb5274ecbe11e09cf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-130-conditional.npy",
+        "sha256": "sha256:d4ce8df547a3906d828c66bae4b667c87244a5ccc27920674268341a6f7cb623"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:9576",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-130-unconditional.npy",
+        "sha256": "sha256:36e30de1c9e7f75c0aa8eea89218a76b0c933da70d7c943f7adf9ae517f18ed9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-140-conditional.npy",
+        "sha256": "sha256:96ab29d7f9e4f4ea2ea00217b75dd882e64daa2bf2aa4c2468a6b461f544e42f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:541",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-140-unconditional.npy",
+        "sha256": "sha256:780f940bf3886d4e87deaf78cc5ddd6ff6b5ede53e170a113aae516b1b691aa2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-150-conditional.npy",
+        "sha256": "sha256:86b8cfb965e74e5ae03401305d2c1435a204aef1e02572aa748404aa4e5793a3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7815",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-150-unconditional.npy",
+        "sha256": "sha256:3c49d224656f6a753ecf9731688bb84853920b906a8c76a3b5697a03d8f8daee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-160-conditional.npy",
+        "sha256": "sha256:4f939d45fa009fec8758e57a0ba845374f3d8f6c60b76632dbedf467ba519643"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4299",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-160-unconditional.npy",
+        "sha256": "sha256:43d0d8afbe9d51c1457076bab9ce16fc6f6205c6f139e917c16b55550a3c24b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-170-conditional.npy",
+        "sha256": "sha256:b03e5b00221da7b11d4eaf841e3f02e9d5886a870a423eb616977ede4ae5bf83"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2623",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-170-unconditional.npy",
+        "sha256": "sha256:23ee07c6887dafbc2c88ba1dba14c2d842a5554b6b0f0c820d2b0cab26dea714"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-180-conditional.npy",
+        "sha256": "sha256:68c29bbd4d65c997a0f325fafc295a7fcee0e685aea81dcaea5fbc955d0b0d3d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:7203",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-180-unconditional.npy",
+        "sha256": "sha256:d71657d9a13b433c536c4dc0223e3cf00ddb495094e827ab6e58eeb84410f0be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-190-conditional.npy",
+        "sha256": "sha256:62341c4986640bac545daed6eafa0c278838facd2fa77127583344a6452bcc51"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:6311",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-190-unconditional.npy",
+        "sha256": "sha256:acbdc89579c2803adec187e65091a78928b83ecbcb7e38523868064a5e54c8ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-200-conditional.npy",
+        "sha256": "sha256:166b3235f72a0810e8cd03bb3e0291c17c6b87305d48d1714a3877f3f5f0355d"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:4677",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-200-unconditional.npy",
+        "sha256": "sha256:0c90dc1394519c8b53d484dcb1cb27df2af8e1a650b585abc8361e8751538b00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-210-conditional.npy",
+        "sha256": "sha256:a5a27e27c79d696f561b7826649d71f739b432b238f8888397349ddd2ba6b25a"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:2385",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-210-unconditional.npy",
+        "sha256": "sha256:2706842f4d20685fa23471666ff824d6df0495339b29ea9b947ff7c647161fe3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-220-conditional.npy",
+        "sha256": "sha256:d9181eb787e88faf2506156d3bbf5d87b993d83de4371ad173640d0dd59ec31f"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8378",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-220-unconditional.npy",
+        "sha256": "sha256:36230747e22ab0442082a4d9fbb41eb1d5999428a2f466686cb221e6ddecac1c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-230-conditional.npy",
+        "sha256": "sha256:9d3e2a0c6f39b0b3b5c53466917ab164f510b2ad0d540539c3cd8b7a80e494be"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3285",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-230-unconditional.npy",
+        "sha256": "sha256:0fa90482ed3a9f25c90e5f024ad571a799e2fa552e9091ca1aee507135a71c37"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-240-conditional.npy",
+        "sha256": "sha256:c7c0b531513d8748d46e5020ec5ae5daaab012073df4dce4e0588614df08e0ae"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3705",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-240-unconditional.npy",
+        "sha256": "sha256:e53065d3cbccd4534379339bbfcb1387a547474631f93d86d121c23e02f1ff06"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-250-conditional.npy",
+        "sha256": "sha256:0e0baae0cf741b77320d3b36ea93bcafd06188564a36116f06f814a7284dfad2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:3394",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-250-unconditional.npy",
+        "sha256": "sha256:6990cae5bc5f17312fe0ad37de2207f1d11af6d8043d2632d54b3f526783bf8d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-260-conditional.npy",
+        "sha256": "sha256:ae7f285b5a056cfac9f4a3a3642cb4a71bbe1c98b6bcae22a6e4a8333d98fbb2"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:8982",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-260-unconditional.npy",
+        "sha256": "sha256:1463aefdb4690f64f8ff8ddb101865273eadc7a23e35f76cc5597135c0d758be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-270-conditional.npy",
+        "sha256": "sha256:ddfece66e08eeec754deac2977be31775518bd70cf3628a42def0fc525afa444"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5816",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-270-unconditional.npy",
+        "sha256": "sha256:631408892c24e7bdc38a8ea12e3c6e89d63ded7949af6e2757824b940708884b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-280-conditional.npy",
+        "sha256": "sha256:5e9187ee9b464cbdd4e957a7e58cfbfb431c4e07378914eb816b261995443943"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5357",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-280-unconditional.npy",
+        "sha256": "sha256:87ff838600e326d8c57a72d9ed2c6c779278ce7afe57769136d0753e7e3a1975"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-290-conditional.npy",
+        "sha256": "sha256:52d1191f9fd1278a57f58b0568b139b462dc8a1a2d57394baf628fca941db4c3"
+      },
+      "feature_diffs": {
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0
+      },
+      "item_id": "halueval/dialogue:5183",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/worker/answer-290-unconditional.npy",
+        "sha256": "sha256:3548517581871b7f1eac431298a052956b0ff435978effadf59008ecb9401acb"
+      }
+    }
+  ],
+  "run_date": "20261205",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_9810_v829_dialogue_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 1131346
+  },
+  "sample_size_budget": {
+    "health_safety_timeout_s": 120,
+    "model_loads": 0,
+    "planned_items": 900,
+    "planned_raw_pairs": 90,
+    "training_steps": 0
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9809_v829_contract.json",
+      "sha256": "sha256:3adc7e710d23a0e63475c6e58e0098b30b829adc25ddbf06176ad4fdd85915d3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9774_v826_pad512_runtime_determinism.json",
+      "sha256": "sha256:d25229b4ebebdb83998ef2aedbed2b5f46595c02ef49b69e629310792e8912d7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9804_v828_halueval_dialogue_cohort_authority.json",
+      "sha256": "sha256:0197fbdeccca2614899da9be4fdc6c0684eaf26f44c29619ac48aa31544bf341"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9805_v828_dialogue_logits_a.json",
+      "sha256": "sha256:4fa46e55e7a1af4fd903b068e62f35870436b37e7e53ab1276e8c8b4b4ca4198"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9806_v828_dialogue_logits_b.json",
+      "sha256": "sha256:9e3b77ebe527facbc975cae763b4255e6316642c0565a97c71e70ae96fb854a7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9807_v828_dialogue_logits_c.json",
+      "sha256": "sha256:ece0e7b64ea56013b75d5ebd95f813f095df7b24567342843db1a8fbf3d3c60f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/seal.json",
+      "sha256": "sha256:4f0f0d08759bb4aa75673aa0b25d73a3069d599a355ed567e55b39bbb81c4670"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/public_roster.json",
+      "sha256": "sha256:51223e8d794289502a4883e22c5d7fed369ae6edbb14b7576f3073ce033076fb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_a.json",
+      "sha256": "sha256:41811edc29f75aed0d45a8227f382222fcab2d8a2917899a6583f11bd6c3a600"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_b.json",
+      "sha256": "sha256:6ce480abe8dca7f1631099f885afe8d4e5bdfc92e80b7379b943c45f7babaf63"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/shard_c.json",
+      "sha256": "sha256:b3746112f4aace6b57c63ab9696a528bbe3298043d3d21fc61f8dee2aab97d47"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/work.json",
+      "sha256": "sha256:afacc0d3f31dcb36e2d9c4b610174afaf756c274bf64a5bb3676b21acde55e35"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/runtime.json",
+      "sha256": "sha256:aaa3cc3d95c76c52e53bf3dc8adfc6cf6493837e54a8706332498a22a6cb9672"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/features.json",
+      "sha256": "sha256:edf2bbf941be5bef039c48a73499baf284f67e0c6c42c290e4f9d99c9793bda2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9805_v828_dialogue_logits_a/1796413911300073279/raw-pairs.json",
+      "sha256": "sha256:44ac40d2a2e57ac629559d7d8797158c11c3bb07e2608e65fa4a8a8de7999a3c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/work.json",
+      "sha256": "sha256:856c6de19312cf5e5a03e0952403d2ea69bf1ec3b4206b06d342a98206bee95f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/runtime.json",
+      "sha256": "sha256:94f564443cbd703cb80bf65adf42286baed562dc4e9ca10aa2d6bd1e5adcde25"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/features.json",
+      "sha256": "sha256:f6a8332f075f8a9394ffae45558a0132eb5d3341f03fae02ac2fe884e42d807c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9806_v828_dialogue_logits_b/1796415850176004553/raw-pairs.json",
+      "sha256": "sha256:30dc24aa15a7d23f360f402d478ab9b0f6de3d182a44d2241aa60ca0eb1db3a4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/work.json",
+      "sha256": "sha256:a08a94903e505fae8681363205d6265dd654c290c212cc65e9549d8aa23485c3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/runtime.json",
+      "sha256": "sha256:9ce73739993ad3c5ce82853a4f41ab70a5e8665527b3a27f651752257175c9d8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/features.json",
+      "sha256": "sha256:0f04990cfb922c450afdfb988fba9f1cd3964c4b1b67788a99fb3ec1331e4d96"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9807_v828_dialogue_logits_c/1796417688669115527/raw-pairs.json",
+      "sha256": "sha256:f5726be7f2ddf25cb88fa2928ada7a448f518f71d6b09c567c9549bf43f48cd8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9804_v828_halueval_dialogue_cohort_authority/protocol.json",
+      "sha256": "sha256:a2e43bd0196047e284401d4d5a3fcbb56dc89813e64daf3562366fdf92336da1"
+    }
+  ],
+  "static_feature_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/static.json",
+    "sha256": "sha256:86aa0f14867a184e7501edfc4af1d36745678b3ef8c6f2da4d3d7b830b4aa55c"
+  },
+  "target_model": "not_applicable_no_model_load",
+  "task_classification": "synthesis_only",
+  "task_id": "exp9810-dialogue-admission",
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9810_v829_dialogue_admission/1796431028075104229/work.json",
+    "sha256": "sha256:eb034c8161f916276e1fc5fd5ccd243eea76b10b8904ad40680b2bf5c30bb049"
+  }
+}
