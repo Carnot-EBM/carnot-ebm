@@ -23899,3 +23899,4 @@ code |
 | 2026-12-05 17:48 UTC | Exp9836: Admit all 900 unexposed FEVER Gold Eviden | OK | 116 passed, 1 warning in 29.13s |
 | 2026-12-05 18:08 UTC | Exp9837: Advance Victris continuous self-learning  | OK | 101 passed, 1 warning in 22.20s |
 | 2026-12-05 18:34 UTC | Exp9838: Fit and seal 12 prospective calibrated FE | OK | 91 passed, 1 warning in 16.76s |
+| 2026-12-05 18:58 UTC | Exp9839: Run cross-corpus shifted FR-11 continuous | OK | 104 passed, 1 warning in 48.91s |
