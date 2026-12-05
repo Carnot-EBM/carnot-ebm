@@ -1,18 +1,18 @@
 # Autoresearch conductor round
 
-- started: 2026-12-04T23:09:08.634983+00:00
+- started: 2026-12-04T23:41:33.491789+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
-- iterations: 5
-- accepted: 0
-- rejected: 5
+- iterations: 4
+- accepted: 1
+- rejected: 3
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8747
-- breaker_historical_tail_at_start: 1
+- breaker_invocation_start_position: 8752
+- breaker_historical_tail_at_start: 6
 - breaker_invocation_local_tail_at_start: 0
-- breaker_invocation_local_tail_at_end: 5
+- breaker_invocation_local_tail_at_end: 2
 - generator_exhausted: False
 - fallback_iterations: [0, 1, 2, 3, 4]
 
@@ -40,7 +40,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Equal weighting may obscure useful differences between the two signals. Search signed weight pairs using training AUROC, then refine around the best pair. Incorrect rows are the positive class; ties receive half credit, and constant predictions are rejected.: Time budget exceeded
+- Hypothesis: unequal PCIB weights improve `verifier_auroc`. Search 201 normalized weight pairs, including the default, using incorrect rows as positives. Reject constant scores and choose the center of the widest interval tied for best training AUROC.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -63,7 +63,8 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: a nonnegative weight-ratio search can improve `verifier_auroc` with few probe evaluations. Cache endpoint scores, rank 257 mixtures, then verify the winner using the actual probe. If interpolation fails, use a small direct grid. Keep the best measured, nonconstant candidate under a cooperative 10-second budget.: Energy regression on: verifier_auroc
+- codex_call_failed: Command '['/home/ianblenke/.local/bin/codex', 'exec', '--dangerously-bypass-approvals-and-sandbox', '--color', 'never', '--model', 'gpt-6-astra', '--cd', '/tmp/autoresearch-codex-tuo9c4c_', '--ephemeral', '-']' timed out after 300 seconds
+- generator_empty: Generator returned no hypotheses on iteration 3.
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -86,51 +87,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Regularized NCE training can improve `calibrated_decision` while limiting overconfidence. Search three L2 strengths, select the stopping epoch using a stratified validation split of the supplied training rows, then refit on all training rows. JIT-compiled batches keep the search inexpensive.: Energy regression on: calibrated_decision
-- agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
-Available models:
-  Gemini 4 Neon (High)
-  Gemini 4 Neon (XHigh)
-  Gemini 4 Neon (Medium)
-  Gemini 4 Neon (Low)
-  Gemini 4 Carbon (Medium)
-  Gemini 4 Carbon (High)
-  Gemini 4 Carbon (Low)
-  Gemini 4 Hydrogen (High)
-  Gemini 4 Hydrogen (XHigh)
-  Gemini 4 Hydrogen (Medium)
-  Gemini 4 Hydrogen (Low)
-  Orchestrator (Neon)
-  Orchestrator (Carbon)
-  Orchestrator (Argon)
-  Claude Opus 5.5 (Low)
-  Claude Opus 5.5 (Medium)
-  Claude Opus 5.5 (High)
-  Claude Sonnet 5.5 (Low)
-  Claude Sonnet 5.5 (Medium)
-  Claude Sonnet 5.5 (High)
-- Hypothesis: allowing negative weights may improve separation if one PCIB signal points in the wrong direction. Search a signed grid using actual probe scores, then refine around the best measured pair. Treat “incorrect” as positive, handle AUROC ties exactly, and reject constant scores.: Time budget exceeded
-- agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
-Available models:
-  Gemini 4 Neon (High)
-  Gemini 4 Neon (XHigh)
-  Gemini 4 Neon (Medium)
-  Gemini 4 Neon (Low)
-  Gemini 4 Carbon (Medium)
-  Gemini 4 Carbon (High)
-  Gemini 4 Carbon (Low)
-  Gemini 4 Hydrogen (High)
-  Gemini 4 Hydrogen (XHigh)
-  Gemini 4 Hydrogen (Medium)
-  Gemini 4 Hydrogen (Low)
-  Orchestrator (Neon)
-  Orchestrator (Carbon)
-  Orchestrator (Argon)
-  Claude Opus 5.5 (Low)
-  Claude Opus 5.5 (Medium)
-  Claude Opus 5.5 (High)
-  Claude Sonnet 5.5 (Low)
-  Claude Sonnet 5.5 (Medium)
-  Claude Sonnet 5.5 (High)
-- Hypothesis: Unequal positive weights improve `verifier_auroc`. Search 257 mixtures using cached endpoint scores, verify the winner with the actual probe, and fall back to a small direct grid if interpolation fails. This limits expensive text rescoring.: Energy regression on: verifier_auroc
+- Hypothesis: NCE training with cross-validated regularization and stopping time will improve `calibrated_decision` while limiting overconfidence. Search three L2 strengths over 25–600 epochs using stratified three-fold validation, then retrain on all supplied training rows.: Energy regression on: calibrated_decision
 No hypothesis both won this round and committed cleanly.
