@@ -23896,3 +23896,4 @@ code |
 | 2026-12-05 16:47 UTC | Plan milestone 2026.12.831 | OK | 13 tasks proposed |
 | 2026-12-05 17:07 UTC | Milestone 2026.12.831 activated | OK | 13 tasks queued |
 | 2026-12-05 17:35 UTC | Exp9835: Qualify 13-task V831 contract with read-o | OK | 123 passed, 1 warning in 87.25s (0:01:27) |
+| 2026-12-05 17:48 UTC | Exp9836: Admit all 900 unexposed FEVER Gold Eviden | OK | 116 passed, 1 warning in 29.13s |
