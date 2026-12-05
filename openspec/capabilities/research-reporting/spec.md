@@ -128033,3 +128033,43 @@ complete_positive_v829_qa_logits_c or complete_null_v829_qa_logits_c.
 Tests cover orchestration, CLI replay, informational verifier findings, missing
 checks, coverage exclusions, readiness tampering and health independence.
 Live collection and independent replay validate the final authenticated artifact.
+
+### Exp9821 — unconditional V829 capstone reconciliation
+
+- **REQ-REPORT-9821-AUTHORITY:** Authenticate the twelve Exp9809–Exp9820
+  deliverables with exact SHA256 receipts and emit thirteen ordered outcome
+  rows including Exp9821. Preserve original verdicts and scores. Missing,
+  null, blocked, partial and disqualified evidence cannot become a science
+  win; partial evidence has disqualified disposition. Record known producer
+  identity aliases explicitly. Retain V789–V828 lineage and Exp9808 read-only.
+  Preserved archive fallback requires the original digest, including after
+  active design/queue rollover. Do not edit shared Python modules.
+- **REQ-REPORT-9821-GATES:** Apply current_milestone_only_v1. Require owned
+  tests, AST importer inspection including every existing importing test,
+  ruff, format, strict mypy, spec coverage, 100% owned statements with zero
+  exclusions, cold replay, semantic adversarial verification and strict rows.
+  Run older capstone/E2E and repository tests afterward in a non-blocking
+  health_run bounded to 600 seconds; record failures and timeouts separately.
+  Health and measured wall time never affect readiness or verdicts.
+- **REQ-REPORT-9821-SCIENCE:** Recompute G1–G4 via publication_gate.py --json
+  as publication_gate_snapshot. Report dialogue science, shifted learning,
+  complete cost, Rust parity, QA cohort plus three shards and Victris v30.
+  Freeze V830 reopening conditions for label-blind QA admission, prospective
+  seals and the one-shot sealed TEST300 audit. Never infer efficacy from
+  administrative readiness or emit publication_blocker_count.
+- **REQ-REPORT-9821-PUBLICATION:** Explicitly assert milestone 2026.12.829.
+  Emit experiment 9821, task exp9821-capstone, seed 829821, synthesis_only,
+  MODEL_SPECS=[], target_model=not_applicable_no_model_load and no inference.
+  Report monotonic cumulative phase timings and runner identity, authenticate
+  bulky sidecars, keep the primary below 10,485,760 bytes, and keep invocation
+  scratch beside custom outputs. Replay must reject rehashed claim changes.
+- **SCENARIO-REPORT-9821-AUTHORITY:** Fixture each disposition, identity drift,
+  missing pins, historical tampering, rollover archives and known task aliases.
+- **SCENARIO-REPORT-9821-GATES:** Exercise absent/failed checks, AST imports,
+  statement coverage, process safety stops, info-only versus warning/critical
+  verifier findings and failed health runs without readiness changes.
+- **SCENARIO-REPORT-9821-SCIENCE:** Require exact integer science operands and
+  all G1–G4; retain every upstream null, block and QA shard readiness receipt.
+- **SCENARIO-REPORT-9821-PUBLICATION:** Assert milestone == "2026.12.829",
+  explicit no-model fields, sidecar hashes, ordered timings, private scratch,
+  outside-checkout replay, claim tampering and primary size rejection.
