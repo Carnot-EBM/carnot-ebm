@@ -127793,3 +127793,74 @@ The conductor handles ops/status/traceability reconciliation after this task exi
 - **SCENARIO-REPORT-9816-GATES:** Test absent/failed current checks, zero/missing
   coverage, historical failures/timeouts, standalone CLI, cold replay and
   rehashed scientific/evidence tampering. Preserve all prior implementation.
+
+## Exp9817 — V829 unexposed knowledge-grounded QA authority
+
+### REQ-REPORT-9817-BLIND: Seal roles before evaluator derivation
+Authenticate HaluEval/qa parquet SHA256 1b7118e6dcc3881e5fc87b77b48d9334f0a24d51073ea9dc05baf5a74814580f.
+Select one right_answer/hallucinated_answer by SHA256("9817:"+row_id).digest()[0]%2,
+without deriving outcomes. Deterministically rank seed 9817, interleave 450 per
+stratum, and durably seal public roster, successive 300-row shards and protocol
+before deriving the evaluator vault. TRAIN450/CAL150/TEST300 are disjoint and
+balanced. Never open the evaluator vault during selection or cold replay.
+
+### SCENARIO-REPORT-9817-BLIND
+Fixture projection drops unused responses and provenance. Seal verification
+precedes evaluator derivation; independent replay reproduces every public row.
+Rehashed role, protocol, token, shard, label-order and reference tampering fails.
+
+### REQ-REPORT-9817-EXPOSURE: Fast indexed recorded-exposure exclusion
+Discover prior data and experiment corpus evidence, including Exp9763,
+Exp9794/9804, RAGTruth and legacy Exp2841..2878. Stream JSON string values
+through an indexed NFKC/casefold Unicode 12-word shingle matcher; ignore JSON
+key boilerplate and numeric tensor arrays. Follow corpus sidecars and handle
+encoded prose. Qualified QA IDs and prose matches exclude rows before selection;
+selected source_id_overlap_count and prose_shingle_overlap_count must be zero.
+Record authenticated file inventory and scan profile, not a latency gate.
+
+### SCENARIO-REPORT-9817-EXPOSURE
+Namespaced and provenance-qualified local IDs, repeated prose, escaped Unicode,
+encoded snapshots and sidecars exclude candidates. Unrelated corpus counters do
+not. Streaming results match structured fixtures and new historical evidence
+invalidates replay. Emit progress at phase boundaries and every 60 seconds.
+
+### REQ-REPORT-9817-TOKENS: Metadata-only exact dual templates
+Authenticate Qwen3.8-27B Q4_K_M SHA256 7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169.
+Load GGUF vocabulary only, n_gpu_layers=0, no inference weights, forward passes
+or generation. Tokenize literal "Knowledge: {knowledge}\nQuestion: {question}\nAssistant: {response}\n"
+and "Assistant: {response}\n" with add_bos=false/special=false. Reject merged
+prefix/newline boundaries, unequal answer token suffixes, empty response spans,
+and total lengths above 512. Declare MODEL_SPECS=[] and explicit target_model
+role gguf_tokenizer_metadata_only with both inference flags false.
+
+### SCENARIO-REPORT-9817-TOKENS
+Byte tokenizer fixtures verify exact prompts and answer ranges. Boundary merges,
+context-dependent response tokens and overlength/empty answers are rejected.
+
+### REQ-REPORT-9817-PROTOCOL: Preregister transfer and shifted online work
+Retain feature formulas, TRAIN-only fitting, CAL-only temperature selection,
+accept_lte=.1/reject_gte=.9 and paired bootstrap. Preregister SCRC 2512.12844
+CAL150 accepted-risk certification and alpha .1/.2/.4, frozen V829 dialogue to
+V830 QA transfer without target certification claims, and length-shifted online
+blocks predicted before label release. This authority claims no detector efficacy.
+
+### SCENARIO-REPORT-9817-PROTOCOL
+Protocol replay preserves formulas, certification arithmetic, primary thresholds,
+transfer direction and causal shifted online release order.
+
+### REQ-REPORT-9817-GATES: Current milestone checks and separate health
+Gate only owned code and all AST-discovered existing test importers. Require
+owned tests, 100.0 percent owned statements with zero exclusions, Ruff lint and
+format, strict mypy, spec references, cold replay, adversarial max_severity=0
+(zero warnings/criticals) and strict row consistency. Missing checks fail closed.
+Use gate_policy=current_milestone_only_v1. Historical cohort and repository
+suites run afterward in health_run with a total 600-second cap, recording ran,
+passed, failed, timeouts and wall_time_s; affects_gate=false. Report cumulative
+monotonic phase_timings_s for authentication, exposure_scan, tokenization,
+public_seal, evaluator_seal, owned_gates, artifact_gates and health_run, plus
+runner_identity. Publish complete schema with hashed sidecars below 10 MB.
+
+### SCENARIO-REPORT-9817-GATES
+AST imports and dynamic literal imports are distinguished from string mentions.
+Positive/null publication reflects owned checks only. Failed or timed-out health
+does not alter readiness. Real CLI replay and publication validate the artifact.
