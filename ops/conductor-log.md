@@ -23863,3 +23863,4 @@ code |
 | 2026-12-05 00:09 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_outer_loop_calibration_solve age-week 0: OPEN 1 d |
 | 2026-12-05 00:09 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9774_v826_pad512_runtime_determinism.json age-week 0: OPEN 1 days: CL |
 | 2026-12-05 00:09 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::main age-week 0: OPEN 1 days: REAL_BUG on adversarial_ver |
+| 2026-12-05 00:26 UTC | Exp9809: Qualify 13-task V829 contract with read-o | OK | 155 passed, 1 warning in 98.31s (0:01:38) |
