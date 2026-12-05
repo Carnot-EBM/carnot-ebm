@@ -5193,3 +5193,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-12-04T08:57:22Z | 2026-12-04T09:15:11Z | Plan milestone 2026.12.827 (Exp9785-Exp9795): audit V826 outcomes and Exp9776 1-line adversarial_verify exit-code vs max_severity=0 gate bug while confirming all 90 raw .npy pairs and Exp9774/Exp9777/Exp9778 pass cleanly, scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V826 design and queue byte-for-byte, emit matching 11-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all five roadmap/doc linters (`exclusion_manifest_lint.py`, `overdue_priority_lint.py --strict`, `harness_fit_lint.py`, `audit_roadmap_gates.py`, `canonical_url_lint.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+
+## Session: 2026-12-05 Milestone 2026.12.830 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-05T08:18:47Z | 2026-12-05T08:33:51Z | Plan milestone 2026.12.830 (Exp9822-Exp9834): audit V829 outcomes (Exp9814 decisive FR-11 shifted self-learning win +7.60pp AUROC CI95 [+0.0255, +0.1288], Exp9812 loose Hoeffding SCRC dead-zone & 1D adaptive_kan_tsl stall, Exp9816 top-level float64 ULP TAUTOLOGY collision, Exp9817 2511s exposure scan, and passed Exp9817-Exp9820 HaluEval/qa cohort + 3 GPU1 shards), scan primary arXiv and all six secondary channels, append `research-references.md`, preserve V829 design and queue byte-for-byte, emit matching 13-task `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with byte-identical YAML parity, pass all five roadmap/doc linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py --strict`, `audit_roadmap_gates.py`, `canonical_url_lint.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
