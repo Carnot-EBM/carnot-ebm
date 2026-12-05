@@ -127764,3 +127764,32 @@ The conductor handles ops/status/traceability reconciliation after this task exi
   below 10 MB with authenticated sidecars and complete positive/null verdicts.
 - **SCENARIO-REPORT-9815-GATES:** Exercise missing/failed gates, CLI children,
   independent replay, rehashed evidence tampering and health failure isolation.
+
+## Exp9816 — V829 label-free dialogue Rust parity
+
+- **REQ-REPORT-9816-PARITY:** Authenticate Exp9810 static features and Exp9812
+  fitted heads, full900 predictions and blind TEST300 prediction seal. Score
+  all 450/150/300 identities in their sealed order without decoding label files.
+  The standalone safe Rust binary SHALL forbid unsafe code and reproduce linear,
+  cubic B-spline KAN-TSL and frozen general localized transfer probabilities to
+  absolute float64 tolerance 1e-12, including the independent TEST300 seal.
+- **REQ-REPORT-9816-SCRC:** Preserve primary probability-only accept<=0.1 and
+  reject>=0.9 decisions and SCRC 2512.12844 accepted-set membership for alpha
+  0.1/0.2/0.4. Null uncertified thresholds accept nothing; non-null certified
+  thresholds use inclusive comparisons. Threshold certification is inherited,
+  never refitted using labels. Require exact primary and SCRC agreement.
+- **REQ-REPORT-9816-GATES:** Readiness uses current_milestone_only_v1, owned
+  tests and AST-discovered importers, 100% owned statements with zero exclusions,
+  Rust fmt/clippy/test/release build, lint/type/spec checks, nonmutation, cold
+  replay, info-only adversarial verification and strict row consistency.
+  Bounded historical Python/Rust health runs never affect readiness. Record
+  cumulative monotonic phase timings, runner identity, no-model provenance,
+  hashed sidecars and descriptive scoring timings without timing assertions.
+- **SCENARIO-REPORT-9816-PARITY:** Execute the real release binary on all 900
+  label-free dialogue rows; compare all three heads and blind TEST300 seal;
+  reject missing/reordered IDs, malformed exports, nonfinite data and drift.
+- **SCENARIO-REPORT-9816-SCRC:** Exercise null thresholds, equality at primary
+  and selective cuts, certified thresholds and missing/invalid alpha exports.
+- **SCENARIO-REPORT-9816-GATES:** Test absent/failed current checks, zero/missing
+  coverage, historical failures/timeouts, standalone CLI, cold replay and
+  rehashed scientific/evidence tampering. Preserve all prior implementation.
