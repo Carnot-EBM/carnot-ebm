@@ -23903,3 +23903,4 @@ code |
 | 2026-12-05 19:34 UTC | Exp9840: Authenticate Exp9838/Exp9839 seals, open  | OK | 92 passed, 1 warning in 21.56s |
 | 2026-12-05 20:01 UTC | Exp9841: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 28.30s |
 | 2026-12-05 20:18 UTC | Exp9842: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 91 passed, 1 warning in 34.05s |
+| 2026-12-05 20:38 UTC | Exp9843: Seal 600 completely unexposed, unique-que | OK | 94 passed, 1 warning in 14.63s |
