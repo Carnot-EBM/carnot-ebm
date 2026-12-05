@@ -23875,3 +23875,4 @@ code |
 | 2026-12-05 05:18 UTC | Exp9818: Collect deterministic dual-pass L_pad=512 | OK | 95 passed, 1 warning in 30.66s |
 | 2026-12-05 05:49 UTC | Exp9819: Collect deterministic dual-pass L_pad=512 | OK | 95 passed, 1 warning in 18.55s |
 | 2026-12-05 06:16 UTC | Exp9820: Collect deterministic dual-pass L_pad=512 | OK | 95 passed, 1 warning in 21.24s |
+| 2026-12-05 06:36 UTC | Exp9821: Unconditionally reconcile all 13 V829 out | OK | 123 passed, 1 warning in 19.83s |
