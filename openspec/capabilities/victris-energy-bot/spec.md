@@ -625,3 +625,74 @@ Applicable E2E is full legal policy ticks and foreign-CWD fresh-process replay.
 SCENARIO-VICTRIS-9811-QUALIFY: inclusive external budget, fail-closed checks,
 health-independent readiness, source/work/reduction tamper rejection and real
 CLI success/refusal with exact owned coverage.
+
+## REQ-VICTRIS-9824-SAFER
+
+V31 SHALL add a read-only composition with v30_exp9811. Stage one SHALL choose
+the minimum declared candidate budget whose exact one-sided Clopper-Pearson
+Beta(1-delta/K; errors+1,n-errors) upper bound is at most alpha, using delta/K
+for simultaneous budget search. Empty or all-error samples have upper bound one.
+Stage two SHALL use a disjoint held-out fold, restricted to cases with an
+admissible candidate inside the chosen budget, and select the smallest threshold
+satisfying (filter_errors+1)/(accepted_n+1) <= beta. Missing evidence abstains.
+The SAFER adaptation requires IID cases, fixed scoring and exchangeable future
+cases; it does not certify singleton actions after intersecting other guards.
+
+SCENARIO-VICTRIS-9824-SAFER: independent binomial-tail inversion, edge counts,
+search multiplicity, CRC rank/ties, disjoint identities, empty folds, invalid
+inputs and nontrivial accepted/rejected predictions.
+
+## REQ-VICTRIS-9824-REPLAY
+
+A bounded per-regime calibration replay buffer SHALL store labeled calibration
+examples held out from learning. After scoring changes it SHALL rescore retained
+examples with the current scorer and fit the Mondrian split rank
+ceil((n+1)(1-alpha)); insufficient or stale calibration returns full support.
+Regime keys include opponent, board and pressure context. Per-regime capacity
+and total regime count SHALL be bounded. Eviction, additions and model-version
+changes cannot silently reuse stale quantiles. Finite-sample validity requires
+exchangeability within a regime and calibration data independent of training;
+arbitrary opponent shifts have no unconditional guarantee.
+
+SCENARIO-VICTRIS-9824-REPLAY: rescore changed mechanisms, task isolation,
+finite-sample ranks, capacity/LRU eviction, duplicate retained identities, stale
+version refusal and sequential synthetic shift audits with independent labels.
+
+## REQ-VICTRIS-9824-SHIFT
+
+A condition-aware score guard SHALL latch conservative fallback immediately on
+new pressure/context, excessive paired solo/context score movement or detected
+reference/window CDF drift. Fresh condition-specific labeled calibration and
+rescoring SHALL be required before clearing the latch. This is a diagnostic
+guard motivated by arXiv:2609.04445, not a distribution-free adversarial detector.
+Compose it with the inherited policy and legal energy fallback without editing
+any earlier Victris module. Only the external inclusive 1000 ms reply budget
+may gate wall-clock latency; no new test asserts measured latency.
+
+SCENARIO-VICTRIS-9824-SHIFT: unchanged scores, targeted pressure, context
+changes, latched recovery, distribution drift, missing calibration and legal
+full policy turns.
+
+## REQ-VICTRIS-9824-QUALIFY
+
+Authenticate Exp9811 SHA256
+a42d4f2ce9d7c135bc275f1a36b826694d843124dabecbb60c19523c1af017c7.
+Preserve all thirty archive utilities and append v31_exp9824. Evaluate 465
+synthetic pairings and independent future-block calibration/evaluation for all
+31 generations; call these offline surrogate self-play, never arena matches.
+Current checks include owned tests, all AST-detected importers, 100 percent
+owned statements with zero exclusions, scoped Ruff/format, strict mypy, spec
+coverage, foreign-CWD cold replay, semantic adversarial verification and strict
+row consistency. Missing checks fail closed. Every readiness artifact SHALL use
+gate_policy=current_milestone_only_v1. Historical suites including the exact
+pytest tests/python -q command run once after gates within a combined 600s
+health_run, recording failures/timeouts with affects_gate=false. Publish hashed
+bulky sidecars, cumulative monotonic phases, runner identity, source/log receipts
+and all required fields. Without arena evidence use complete_null_victris_v31_safer_continual_cal,
+readiness one only after current checks pass, and heldout_matches_played=0.
+Conductor owns ops/status/traceability reconciliation for this invocation.
+Applicable E2E: full legal policy ticks and a real fresh-process foreign-CWD replay.
+
+SCENARIO-VICTRIS-9824-QUALIFY: source/work/reduction tamper rejection, real CLI
+replay and date refusal, exact archive lineage, fail-closed coverage/checks,
+AST importer inspection and health-independent verdict reduction.

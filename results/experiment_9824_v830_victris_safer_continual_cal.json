@@ -1,0 +1,2983 @@
+{
+  "MODEL_SPECS": [],
+  "archive_versions": [
+    "v1_exp9258",
+    "v2_exp9272",
+    "v3_exp9286",
+    "v4_exp9300",
+    "v5_exp9314",
+    "v6_exp9496",
+    "v7_exp9510",
+    "v8_exp9524",
+    "v9_exp9538",
+    "v10_exp9552",
+    "v11_exp9566",
+    "v12_exp9580",
+    "v13_exp9594",
+    "v14_exp9608",
+    "v15_exp9622",
+    "v16_exp9636",
+    "v17_exp9649",
+    "v18_exp9662",
+    "v19_exp9675",
+    "v20_exp9688",
+    "v21_exp9701",
+    "v22_exp9713",
+    "v23_exp9725",
+    "v24_exp9737",
+    "v25_exp9749",
+    "v26_exp9762",
+    "v27_exp9775",
+    "v28_exp9787",
+    "v29_exp9798",
+    "v30_exp9811",
+    "v31_exp9824"
+  ],
+  "arena_sim_installed": false,
+  "arena_strength_established": false,
+  "claim_scope": "offline mathematical qualification; synthetic self-play is not arena strength",
+  "conformal_elo_summary": {
+    "block_size": 64,
+    "calibration_n": 3937,
+    "calibration_seed": 836824,
+    "evaluation_n": 7936,
+    "evaluation_seed": 837824,
+    "evidence_scope": "offline_synthetic_elo_not_arena_strength",
+    "interval_assumption": "IID future smoothed 64-match blocks; marginal per generation, not latent-strength CI",
+    "passed": true,
+    "ratings": [
+      {
+        "conformal_radius": 0.10054022073318103,
+        "covered_n": 232,
+        "elo": 1005.7210636948893,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1076.810442311237,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6087727491586697,
+        "version": "v1_exp9258"
+      },
+      {
+        "conformal_radius": 0.09739270469663469,
+        "covered_n": 239,
+        "elo": 1014.2317086672264,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1083.4687484470057,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6178623324701924,
+        "version": "v2_exp9272"
+      },
+      {
+        "conformal_radius": 0.10668919356834722,
+        "covered_n": 232,
+        "elo": 1020.7081032660656,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1097.284043580711,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6364553102136175,
+        "version": "v3_exp9286"
+      },
+      {
+        "conformal_radius": 0.12218790994688122,
+        "covered_n": 237,
+        "elo": 1000.6177502457278,
+        "evaluation_n": 256,
+        "interval_lower": 913.9983951104593,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.37870110318316064,
+        "probability_upper": 0.6230769230769231,
+        "version": "v4_exp9300"
+      },
+      {
+        "conformal_radius": 0.0943846615547026,
+        "covered_n": 227,
+        "elo": 990.750715948356,
+        "evaluation_n": 256,
+        "interval_lower": 923.9772339229979,
+        "interval_upper": 1056.8398032922441,
+        "probability_lower": 0.3923076923076923,
+        "probability_upper": 0.5810770154170974,
+        "version": "v5_exp9314"
+      },
+      {
+        "conformal_radius": 0.11179851760373705,
+        "covered_n": 243,
+        "elo": 1013.5504790112399,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1093.4171069407191,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6312893428997818,
+        "version": "v6_exp9496"
+      },
+      {
+        "conformal_radius": 0.10879776770050487,
+        "covered_n": 244,
+        "elo": 946.9070719418924,
+        "evaluation_n": 256,
+        "interval_lower": 865.357540029929,
+        "interval_upper": 1022.950278430168,
+        "probability_lower": 0.3153846153846154,
+        "probability_upper": 0.5329801507856251,
+        "version": "v7_exp9510"
+      },
+      {
+        "conformal_radius": 0.12975264644323065,
+        "covered_n": 245,
+        "elo": 961.723355706614,
+        "evaluation_n": 256,
+        "interval_lower": 865.357540029929,
+        "interval_upper": 1052.4333080703234,
+        "probability_lower": 0.3153846153846154,
+        "probability_upper": 0.5748899082710767,
+        "version": "v8_exp9524"
+      },
+      {
+        "conformal_radius": 0.1035496728320619,
+        "covered_n": 244,
+        "elo": 904.3179424881844,
+        "evaluation_n": 256,
+        "interval_lower": 820.2160282341088,
+        "interval_upper": 978.5922977094046,
+        "probability_lower": 0.2621314235666454,
+        "probability_upper": 0.46923076923076923,
+        "version": "v9_exp9538"
+      },
+      {
+        "conformal_radius": 0.11065933537679021,
+        "covered_n": 248,
+        "elo": 879.9028853462823,
+        "evaluation_n": 256,
+        "interval_lower": 783.2306496465254,
+        "interval_upper": 961.2016252245392,
+        "probability_lower": 0.2230769230769231,
+        "probability_upper": 0.44439559383050353,
+        "version": "v10_exp9552"
+      },
+      {
+        "conformal_radius": 0.10690401164681451,
+        "covered_n": 224,
+        "elo": 1010.1454441842207,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1086.1503440823478,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6215003309859367,
+        "version": "v11_exp9566"
+      },
+      {
+        "conformal_radius": 0.11326670742854206,
+        "covered_n": 235,
+        "elo": 1014.5723545152395,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1095.6122763301082,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6342257225493918,
+        "version": "v12_exp9580"
+      },
+      {
+        "conformal_radius": 0.09739270469663469,
+        "covered_n": 213,
+        "elo": 1014.2317086672264,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1083.4687484470057,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6178623324701924,
+        "version": "v13_exp9594"
+      },
+      {
+        "conformal_radius": 0.08750209127630948,
+        "covered_n": 218,
+        "elo": 1003.3393764439808,
+        "evaluation_n": 256,
+        "interval_lower": 942.0038540692371,
+        "interval_upper": 1064.885942228677,
+        "probability_lower": 0.41730350975507335,
+        "probability_upper": 0.5923076923076923,
+        "version": "v14_exp9608"
+      },
+      {
+        "conformal_radius": 0.10974073556625658,
+        "covered_n": 235,
+        "elo": 998.5765985608275,
+        "evaluation_n": 256,
+        "interval_lower": 920.9863496251457,
+        "interval_upper": 1076.022766077002,
+        "probability_lower": 0.3882108365597945,
+        "probability_upper": 0.6076923076923076,
+        "version": "v15_exp9622"
+      },
+      {
+        "conformal_radius": 0.09592448756705513,
+        "covered_n": 230,
+        "elo": 1013.2098942232674,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1081.3113892399974,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6149258982110333,
+        "version": "v16_exp9636"
+      },
+      {
+        "conformal_radius": 0.10032888029074577,
+        "covered_n": 232,
+        "elo": 1016.275913564192,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1087.8022827344596,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6237346836584146,
+        "version": "v17_exp9649"
+      },
+      {
+        "conformal_radius": 0.10533456876489156,
+        "covered_n": 235,
+        "elo": 1001.6383369527913,
+        "evaluation_n": 256,
+        "interval_lower": 927.4060914694497,
+        "interval_upper": 1076.022766077002,
+        "probability_lower": 0.39702317016252453,
+        "probability_upper": 0.6076923076923076,
+        "version": "v18_exp9662"
+      },
+      {
+        "conformal_radius": 0.10016045676128182,
+        "covered_n": 230,
+        "elo": 1015.9351561452405,
+        "evaluation_n": 256,
+        "interval_lower": 945.8921478466772,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.42275600955435944,
+        "probability_upper": 0.6230769230769231,
+        "version": "v19_exp9675"
+      },
+      {
+        "conformal_radius": 0.09515500570905666,
+        "covered_n": 222,
+        "elo": 1001.9785373849045,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1068.991728226085,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.598002319110421,
+        "version": "v20_exp9688"
+      },
+      {
+        "conformal_radius": 0.09505398547856647,
+        "covered_n": 223,
+        "elo": 1008.7838767741241,
+        "evaluation_n": 256,
+        "interval_lower": 942.2044616152057,
+        "interval_upper": 1076.022766077002,
+        "probability_lower": 0.4175843367351747,
+        "probability_upper": 0.6076923076923076,
+        "version": "v21_exp9701"
+      },
+      {
+        "conformal_radius": 0.11190715758384195,
+        "covered_n": 239,
+        "elo": 1007.7628395607579,
+        "evaluation_n": 256,
+        "interval_lower": 929.0295897231682,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.3992626079092392,
+        "probability_upper": 0.6230769230769231,
+        "version": "v22_exp9713"
+      },
+      {
+        "conformal_radius": 0.11913853978656086,
+        "covered_n": 244,
+        "elo": 1018.6619089880238,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1104.4684481471331,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6459693872654294,
+        "version": "v23_exp9725"
+      },
+      {
+        "conformal_radius": 0.11060209758146416,
+        "covered_n": 243,
+        "elo": 1023.4380705152647,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1103.1873941580036,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6442811182398513,
+        "version": "v24_exp9737"
+      },
+      {
+        "conformal_radius": 0.10967379180134273,
+        "covered_n": 240,
+        "elo": 1020.0259230558553,
+        "evaluation_n": 256,
+        "interval_lower": 943.2964712060086,
+        "interval_upper": 1098.7920937761426,
+        "probability_lower": 0.41911395485885294,
+        "probability_upper": 0.6384615384615384,
+        "version": "v25_exp9749"
+      },
+      {
+        "conformal_radius": 0.10505436736925278,
+        "covered_n": 237,
+        "elo": 1012.5287822780568,
+        "evaluation_n": 256,
+        "interval_lower": 938.9019847506713,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.41296818833841753,
+        "probability_upper": 0.6230769230769231,
+        "version": "v26_exp9762"
+      },
+      {
+        "conformal_radius": 0.10603325489060633,
+        "covered_n": 238,
+        "elo": 1011.8477439091131,
+        "evaluation_n": 256,
+        "interval_lower": 937.4980834698137,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.4110104132957104,
+        "probability_upper": 0.6230769230769231,
+        "version": "v27_exp9775"
+      },
+      {
+        "conformal_radius": 0.11505573509386957,
+        "covered_n": 238,
+        "elo": 1016.275913564192,
+        "evaluation_n": 256,
+        "interval_lower": 935.5871255199957,
+        "interval_upper": 1098.7920937761426,
+        "probability_lower": 0.40835006827379927,
+        "probability_upper": 0.6384615384615384,
+        "version": "v28_exp9787"
+      },
+      {
+        "conformal_radius": 0.10456493570865844,
+        "covered_n": 240,
+        "elo": 1012.869328808797,
+        "evaluation_n": 256,
+        "interval_lower": 939.6031754086089,
+        "interval_upper": 1087.3155755400544,
+        "probability_lower": 0.4139470516596062,
+        "probability_upper": 0.6230769230769231,
+        "version": "v29_exp9798"
+      },
+      {
+        "conformal_radius": 0.10277539907010763,
+        "covered_n": 238,
+        "elo": 1017.9800672618785,
+        "evaluation_n": 256,
+        "interval_lower": 946.1205704410175,
+        "interval_upper": 1091.4336184281055,
+        "probability_lower": 0.4230769230769231,
+        "probability_upper": 0.6286277212171383,
+        "version": "v30_exp9811"
+      },
+      {
+        "conformal_radius": 0.11277732008125008,
+        "covered_n": 243,
+        "elo": 1014.2317086672264,
+        "evaluation_n": 256,
+        "interval_lower": 935.1140577713229,
+        "interval_upper": 1094.879747392053,
+        "probability_lower": 0.4076923076923077,
+        "probability_upper": 0.6332469478548078,
+        "version": "v31_exp9824"
+      }
+    ]
+  },
+  "conformity_shift_guard_summary": [
+    {
+      "attack_reason": "condition_change",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830824,
+      "stable_fallbacks": 0,
+      "stable_n": 32
+    },
+    {
+      "attack_reason": "condition_change",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830825,
+      "stable_fallbacks": 0,
+      "stable_n": 32
+    },
+    {
+      "attack_reason": "condition_change",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830826,
+      "stable_fallbacks": 0,
+      "stable_n": 32
+    }
+  ],
+  "continual_calibration_replay_summary": [
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 447,
+      "empirical_coverage": 0.873046875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.18647312025399188,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 403,
+      "empirical_coverage": 0.787109375,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.16902898292845314,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 443,
+      "empirical_coverage": 0.865234375,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.5364731202539919,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 410,
+      "empirical_coverage": 0.80078125,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.5190289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 449,
+      "empirical_coverage": 0.876953125,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.8864731202539918,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 407,
+      "empirical_coverage": 0.794921875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.8690289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.19559472544685813,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.1929059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 477,
+      "empirical_coverage": 0.931640625,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.545594725446858,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 464,
+      "empirical_coverage": 0.90625,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.5429059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.8955947254468581,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 470,
+      "empirical_coverage": 0.91796875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.892905900860073,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 484,
+      "empirical_coverage": 0.9453125,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.19760868680013002,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 458,
+      "empirical_coverage": 0.89453125,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.19350699488540613,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 512
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 474,
+      "empirical_coverage": 0.92578125,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.54760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 472,
+      "empirical_coverage": 0.921875,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.5435069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.89760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 483,
+      "empirical_coverage": 0.943359375,
+      "evaluation_n": 512,
+      "passed": true,
+      "radius": 0.8935069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0
+    }
+  ],
+  "current_work_receipts": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/__init__.py",
+      "sha256": "d59c58272d6953c879562bd6c1b77b48f7c714fde2414020fb1e0755d24da4ad"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/adversarial_shift_stream_9775.py",
+      "sha256": "a514dbc5874fe1fc4fd15ce64b350a4d8adc05c4d69261b0256a75bba6339a19"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/alternating_prm.py",
+      "sha256": "b07809bda6c445cec0e33fe6f86e4a429bbf1c9497b2f540cabc0e9e90f555d9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/belief_tracker.py",
+      "sha256": "db80cfb21e165b13f3a99e2155e824dfe64aeedc19c8ba55efcb7c37fc021ec6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/calibrated_selector.py",
+      "sha256": "f8191255da46465bab8e4f7e0d7e1b38bbe72c9e03ecadbc5f40cb5ecb8d5175"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/cco_probeguard_conformal.py",
+      "sha256": "e81e0241e2f4161fc8f5d30e67be3be1627192892a277ba695a2312b91f548ab"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/coma_atts_gmocp_conformal.py",
+      "sha256": "dc5651b892d8155477bd979f13a7bc2433297e1d3033441d32976e7ec93de0bc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/conformal_policy.py",
+      "sha256": "49cdb8a41978377c5be7870eeab02f54ad535e3d08ad50365a605ce26a1cef1c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/consistent_exploitation.py",
+      "sha256": "c0d1a625dc9bf25dd49e3ec44916e0f667496942cb9db4ca88e6e7cc7b717625"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/constrained_rm.py",
+      "sha256": "9e9bbd3aea972e5ca847c721ae122cac3ba9ec37c0ead776e185cb1544cb1b56"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/continual_ledger_verify_conformal.py",
+      "sha256": "bee07c8b9ed449bdc90efdf55ce63d1a774ad1f275a6fabc921ce43ddbc310a3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/counterfactual_nonmono_bandit_conformal.py",
+      "sha256": "0d583e8197a9ac9d7ded62c87aa2021a13102c29a569ed0c0379821307cfe86f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/coupled_conformal_shield.py",
+      "sha256": "431d2c1d61eec82e017b1ce23d758694ddad4bdc23996812824f4962ad004807"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/dasc_efficiency_phase_9762.py",
+      "sha256": "9e408651f4b29bcdcf6ef24b7348f07958b5ed03a1ccace0d2afcae7c1572da6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/depth_limited_counter.py",
+      "sha256": "7a1400ceb00f48c92c2eddee48cb6c5c20f8a9db0e296ca40937e0145138219d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/energy_bot.py",
+      "sha256": "a987930993ae263f8fb6e05d0d34a9bf9245035ac5d64508827acbe3bcb02599"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/epo_trainer.py",
+      "sha256": "ce0b051dfaee60c49d8074e5cd09ae5405bcca2489a2a21c7f9353b2ac30040b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/exau_geom_conformal_kan_9798.py",
+      "sha256": "d1b8a895ffb2b0eb613f29a2227186a2601e6f0a1c047c2df49f771ac800ed5e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/gym_adapter.py",
+      "sha256": "0d76009e5f2d7e24854122f5a50c7efe5a9393dd23e75d79cb80972653c7d138"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/imperfect_recall_rm.py",
+      "sha256": "6b90d6b7f17e91c21bd148bf925ee76fd1a4bb395d058fd502436f7d78733f91"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/opponent_mixture.py",
+      "sha256": "547e792cb37101fea92dbcba9da50494b630426ca5f83bde25956859d74b6810"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/optimal_alt_regret.py",
+      "sha256": "71fea777a8711bbdc7502266c831ff60c00927dd72f414c3b0705b2667b6fb71"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/orca_delayed_stability_conformal.py",
+      "sha256": "557578976cfc5749b84148e0813ef032f9e0f23bef11771de034543df2b333a6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/pace_recursive_conformal.py",
+      "sha256": "f0d7a02a791dd148a67ecc3b925563fbed85383abff7d119c2385a846f6c8aed"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/pitmonitor_evalue_guard.py",
+      "sha256": "bc466f1da2d55f611167584353bfc0ef93b08e3cf4674ce92ed6b3b95b4461b5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/replay_auditor.py",
+      "sha256": "88dfa1893a36e783b65afd65b5c56a65945ac6f6ea610290c1dac17674688889"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/retrospective_cop_conformal.py",
+      "sha256": "425bb6daf190f26abdfc108f72fb0e2a9300733266ca8ea1b511edc61eceb2fa"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/rsi_loop.py",
+      "sha256": "dfa83f3b452c8c6efc441b66556aed485e864b3e40bf7d1eb7f50a8984bad35b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/scrc_ocpq_tecp_9811.py",
+      "sha256": "8b9c068299a60ca27887a6617e9acddf6cf6fa5a3c27c0d91a5a78c8c9c57401"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/selfplay_arena.py",
+      "sha256": "2461ba53de35937179a145b5ff4a270b96702ab5043b57bbe49415e6c4d09cc6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/semibandit_corrupted_csa_conformal.py",
+      "sha256": "af3a70524d08c665f3de260602bae47392f337025d3fd7b643370fe8f12a19f7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/shiftjev_pause_d2d_9787.py",
+      "sha256": "40ebf2b0ecddc95da783221a9b33f20634f3afa7463a8d0ef154218143fb62a2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/subgame_cfr.py",
+      "sha256": "8f8686efde29b4e573bc7adfd8983ec707c7f70438923218de75d0d1fb7507c6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/td_calibration.py",
+      "sha256": "0ec436d411894eb093ec92c38138bf56e33346a707b672df2fad232f5044a3f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/universal_monotone_harmonic_conformal.py",
+      "sha256": "922b1bc2578db9b543843c73b6fb66245d315749157aea25421cd5e482351e6e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/victris_safer_continual_cal_9824.py",
+      "sha256": "6f062f81f76be744edff70221ddb0c41f314c65f67d9d9ad3d4d71bb2f2df0e0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+      "sha256": "32a57f5107586e9e8f657523bbc4ac8de465b507b6221272dee5f7fd945a9dcf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_safer_continual_cal_9824.py",
+      "sha256": "5ceecdd44e3c59ba1f662eef75933ec97173cff7af46851082e4a52dbf04f38a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9811_v829_victris_scrc_ocpq_tecp.json",
+      "sha256": "a42d4f2ce9d7c135bc275f1a36b826694d843124dabecbb60c19523c1af017c7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9811_v829_victris_scrc_ocpq_tecp.py",
+      "sha256": "84fdb411bba762171bf35d6cb0ad12391d6777e4880451bd29d793aed2cb50fd"
+    }
+  ],
+  "direct_importers": [],
+  "duration_s": 627.585772938095,
+  "experiment_id": 9824,
+  "external_1000ms_budget_passed": true,
+  "fixture_utility_rows": [
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      4.629769316713308,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      4.743004036313209,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      4.6503922476822765,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      4.629769316713308,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      4.743004036313209,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      4.6503922476822765,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.022973675881381,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.161218018461044,
+      4.876519400950363,
+      4.330752372450888,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.0433468983808,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      4.896483195979878,
+      4.13708769516629,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      2.7612104424474566,
+      4.475569574106653,
+      1.1529625326467159,
+      2.98862075359739,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      2.867643707072795,
+      1.0723714545244074,
+      4.398040874740971,
+      2.7796636268680226,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      2.6656990864931,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      2.590085752226396,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      3.2703731643570046,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      2.684608428652494,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      3.1359351594616176,
+      1.0565997773941782,
+      4.308450880897725,
+      2.9101722906877403,
+      4.475569574106653,
+      1.1529625326467159,
+      3.2703731643570046,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      3.1558596378636405,
+      1.0723714545244074,
+      4.398040874740971,
+      2.928686611366307,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      3.175759814642674,
+      2.092959637575283,
+      2.3694040947560726,
+      1.8062001947912032,
+      2.6656990864931,
+      4.192560217029087,
+      3.1359351594616176,
+      1.0565997773941782,
+      4.308450880897725,
+      2.9101722906877403,
+      4.475569574106653,
+      1.1529625326467159,
+      3.2703731643570046,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      3.1558596378636405,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.049194036317439,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.1764911333625427,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      1.8062001947912032,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      1.9510600213361506,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ],
+    [
+      5.202151622508065,
+      2.092959637575283,
+      4.173279872634185,
+      2.3563200191274607,
+      4.379368865372952,
+      4.192560217029087,
+      5.185696884514201,
+      1.0565997773941782,
+      4.308450880897725,
+      5.012523854084169,
+      4.475569574106653,
+      1.1529625326467159,
+      5.299337124263874,
+      2.111126768814717,
+      4.193691840881455,
+      2.4675006148599268,
+      4.399670286462185,
+      2.024535745002696,
+      5.206422656571782,
+      1.0723714545244074,
+      4.398040874740971,
+      5.0325365643309405,
+      4.285585778469865,
+      1.1679879604841312
+    ]
+  ],
+  "gate_check_summary": [
+    {
+      "check": "owned_pytest",
+      "passed": true
+    },
+    {
+      "check": "ruff",
+      "passed": true
+    },
+    {
+      "check": "ruff_format",
+      "passed": true
+    },
+    {
+      "check": "strict_mypy",
+      "passed": true
+    },
+    {
+      "check": "spec_coverage",
+      "passed": true
+    },
+    {
+      "check": "cold_replay",
+      "passed": true
+    },
+    {
+      "check": "adversarial",
+      "passed": true
+    },
+    {
+      "check": "row_lint",
+      "passed": true
+    },
+    {
+      "check": "owned_statement_coverage",
+      "passed": true
+    },
+    {
+      "check": "zero_preexisting_importers",
+      "passed": true
+    },
+    {
+      "check": "frozen_sources",
+      "passed": true
+    },
+    {
+      "check": "external_reply_budget",
+      "passed": true
+    },
+    {
+      "check": "conformal_elo",
+      "passed": true
+    },
+    {
+      "check": "safer_rows",
+      "passed": true
+    },
+    {
+      "check": "replay_rows",
+      "passed": true
+    },
+    {
+      "check": "shift_rows",
+      "passed": true
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "generations_evaluated": 31,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "health_victris_nonzero_exit",
+      "health_python_nonzero_exit"
+    ],
+    "passed": [],
+    "ran": [
+      {
+        "command": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_victris_adversarial_shift_stream_9775.py",
+          "tests/python/test_victris_alternating_prm_9552.py",
+          "tests/python/test_victris_cco_probeguard_conformal_9688.py",
+          "tests/python/test_victris_cfr_opponent_search_9496.py",
+          "tests/python/test_victris_coma_atts_gmocp_9725.py",
+          "tests/python/test_victris_conformal_belief_9300.py",
+          "tests/python/test_victris_consistent_exploitation_9510.py",
+          "tests/python/test_victris_constrained_rm_9566.py",
+          "tests/python/test_victris_continual_ledger_verify_9701.py",
+          "tests/python/test_victris_counterfactual_nonmono_bandits_9749.py",
+          "tests/python/test_victris_coupled_conformal_shield_9622.py",
+          "tests/python/test_victris_dasc_efficiency_phase_9762.py",
+          "tests/python/test_victris_depth_limited_counter_9524.py",
+          "tests/python/test_victris_energy_bot_9258.py",
+          "tests/python/test_victris_ensemble_selfplay_9286.py",
+          "tests/python/test_victris_epo_trainer_9272.py",
+          "tests/python/test_victris_exau_geom_conformal_kan_9798.py",
+          "tests/python/test_victris_imperfect_recall_rm_9538.py",
+          "tests/python/test_victris_optimal_alt_regret_9580.py",
+          "tests/python/test_victris_orca_delayed_stability_9675.py",
+          "tests/python/test_victris_pace_recursive_conformal_9649.py",
+          "tests/python/test_victris_pitmonitor_evalue_guard_9636.py",
+          "tests/python/test_victris_retrospective_cop_conformal_9662.py",
+          "tests/python/test_victris_scrc_ocpq_tecp_9811.py",
+          "tests/python/test_victris_semibandit_corrupted_csa_9737.py",
+          "tests/python/test_victris_shiftjev_pause_d2d_9787.py",
+          "tests/python/test_victris_td_calibration_9314.py",
+          "tests/python/test_victris_universal_monotone_harmonic_9713.py"
+        ],
+        "exit_code": -9,
+        "log": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/health_victris.log",
+          "sha256": "a5f56d24cbe9c8728e1a642e9b475fe99c60315eddfe7389417615664be6ff16"
+        },
+        "name": "health_victris",
+        "timed_out": true,
+        "wall_time_s": 120.05379888601601
+      },
+      {
+        "command": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "log": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/health_python.log",
+          "sha256": "6b908ebc5d9264c700bd933837abaa45e985ef41384b7fa569aae38c81c21c9f"
+        },
+        "name": "health_python",
+        "timed_out": true,
+        "wall_time_s": 480.30293942801654
+      }
+    ],
+    "timeouts": [
+      "health_victris",
+      "health_python"
+    ],
+    "wall_time_s": 600.3612144780345
+  },
+  "heldout_matches_played": 0,
+  "honest_verdict": "complete_null_victris_v31_safer_continual_cal",
+  "inference_substrate": "cpu_victris_v31_offline",
+  "inference_substrate_class": "no_model_load",
+  "max_tick_ms": 1.6508,
+  "methodology": {
+    "elo": "465 synthetic utility-driven BT pairings; independent 64-match-block calibration/evaluation; future-block prediction intervals",
+    "policy": "read-only v30 composition; synthetic calibration proxies; legal fallback; no singleton risk guarantee",
+    "references": [
+      "https://arxiv.org/html/2510.10193v2",
+      "https://arxiv.org/html/2604.23987v1",
+      "https://arxiv.org/html/2609.04445v1"
+    ],
+    "replay": "2604.23987 theorem 6; labeled held-out per-regime examples rescored after adaptation; conditional exchangeability required",
+    "safer": "2510.10193 equations 4/6/13; simultaneous CP budget search and disjoint CRC fold; IID frozen scores",
+    "shift": "2609.04445 motivates local condition/paired/CDF diagnostic with latched fallback; no adversarial detection theorem"
+  },
+  "milestone": "2026.12.830",
+  "owned_statement_coverage": {
+    "excluded": [],
+    "files_present": true,
+    "missing": [],
+    "percent": 100.0,
+    "report": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/coverage.json",
+      "sha256": "7b82a2f974739cd3281f240df911f5cc78fd0ec3902b1256a816c3f992f3ede0"
+    }
+  },
+  "per_unit_rows": [
+    {
+      "certificate": {
+        "accepted_n": 245,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0975609756097561,
+        "filter_threshold": 0.33238727070544793,
+        "finite_sample_rank": 222,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.140625,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 72,
+      "passed": true,
+      "seed": 830824,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_0"
+    },
+    {
+      "certificate": {
+        "accepted_n": 242,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.09876543209876543,
+        "filter_threshold": 0.3305435601325115,
+        "finite_sample_rank": 219,
+        "risk_upper_bound": 0.05840439611087843,
+        "sampling_budget": 2,
+        "sampling_errors": 7,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830825,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_1"
+    },
+    {
+      "certificate": {
+        "accepted_n": 236,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0970464135021097,
+        "filter_threshold": 0.34393467234245123,
+        "finite_sample_rank": 214,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830826,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_2"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 447,
+      "empirical_coverage": 0.873046875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.18647312025399188,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_0"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 403,
+      "empirical_coverage": 0.787109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.16902898292845314,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_1"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 443,
+      "empirical_coverage": 0.865234375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5364731202539919,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_2"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 410,
+      "empirical_coverage": 0.80078125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5190289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_3"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 449,
+      "empirical_coverage": 0.876953125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8864731202539918,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_4"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 407,
+      "empirical_coverage": 0.794921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8690289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_5"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19559472544685813,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_6"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.1929059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_7"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 477,
+      "empirical_coverage": 0.931640625,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.545594725446858,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_8"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 464,
+      "empirical_coverage": 0.90625,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5429059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_9"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8955947254468581,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_10"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 470,
+      "empirical_coverage": 0.91796875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.892905900860073,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_11"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 484,
+      "empirical_coverage": 0.9453125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19760868680013002,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_12"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 458,
+      "empirical_coverage": 0.89453125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19350699488540613,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_13"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 474,
+      "empirical_coverage": 0.92578125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.54760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_14"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 472,
+      "empirical_coverage": 0.921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5435069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_15"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.89760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_16"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 483,
+      "empirical_coverage": 0.943359375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8935069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_17"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830824,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_0"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830825,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_1"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830826,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_2"
+    }
+  ],
+  "phase_timings_s": {
+    "01_measurement_s": 0.709300913149491,
+    "02_owned_gates_s": 26.511033979943022,
+    "03_artifact_gates_s": 26.985509956954047,
+    "04_health_s": 627.346733771963,
+    "05_publication_s": 627.579375033034
+  },
+  "preconditions_checked": true,
+  "random_seed": 830824,
+  "reproducibility_checksum": "634d0a4a79bb3372523b3c0684b2dfdd896434faa49908e3b8b74d2fba6ebf85",
+  "rows": [
+    {
+      "certificate": {
+        "accepted_n": 245,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0975609756097561,
+        "filter_threshold": 0.33238727070544793,
+        "finite_sample_rank": 222,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.140625,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 72,
+      "passed": true,
+      "seed": 830824,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_0"
+    },
+    {
+      "certificate": {
+        "accepted_n": 242,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.09876543209876543,
+        "filter_threshold": 0.3305435601325115,
+        "finite_sample_rank": 219,
+        "risk_upper_bound": 0.05840439611087843,
+        "sampling_budget": 2,
+        "sampling_errors": 7,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830825,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_1"
+    },
+    {
+      "certificate": {
+        "accepted_n": 236,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0970464135021097,
+        "filter_threshold": 0.34393467234245123,
+        "finite_sample_rank": 214,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "family": "safer_rows",
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830826,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987,
+      "unit_id": "safer_rows_2"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 447,
+      "empirical_coverage": 0.873046875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.18647312025399188,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_0"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 403,
+      "empirical_coverage": 0.787109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.16902898292845314,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_1"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 443,
+      "empirical_coverage": 0.865234375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5364731202539919,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_2"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 410,
+      "empirical_coverage": 0.80078125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5190289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_3"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 449,
+      "empirical_coverage": 0.876953125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8864731202539918,
+      "regime": "board_low|solo",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_4"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 407,
+      "empirical_coverage": 0.794921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8690289829284531,
+      "regime": "board_high|pressure",
+      "seed": 830824,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_5"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19559472544685813,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_6"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.1929059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_7"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 477,
+      "empirical_coverage": 0.931640625,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.545594725446858,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_8"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 464,
+      "empirical_coverage": 0.90625,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5429059008600731,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_9"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 471,
+      "empirical_coverage": 0.919921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8955947254468581,
+      "regime": "board_low|solo",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_10"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 470,
+      "empirical_coverage": 0.91796875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.892905900860073,
+      "regime": "board_high|pressure",
+      "seed": 830825,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_11"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 484,
+      "empirical_coverage": 0.9453125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19760868680013002,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_12"
+    },
+    {
+      "adaptation_step": 0,
+      "calibration_n": 127,
+      "covered_n": 458,
+      "empirical_coverage": 0.89453125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.19350699488540613,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 512,
+      "unit_id": "replay_rows_13"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 474,
+      "empirical_coverage": 0.92578125,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.54760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_14"
+    },
+    {
+      "adaptation_step": 1,
+      "calibration_n": 127,
+      "covered_n": 472,
+      "empirical_coverage": 0.921875,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.5435069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_15"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 467,
+      "empirical_coverage": 0.912109375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.89760868680013,
+      "regime": "board_low|solo",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_16"
+    },
+    {
+      "adaptation_step": 2,
+      "calibration_n": 127,
+      "covered_n": 483,
+      "empirical_coverage": 0.943359375,
+      "evaluation_n": 512,
+      "family": "replay_rows",
+      "passed": true,
+      "radius": 0.8935069948854061,
+      "regime": "board_high|pressure",
+      "seed": 830826,
+      "stale_covered_n": 0,
+      "unit_id": "replay_rows_17"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830824,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_0"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830825,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_1"
+    },
+    {
+      "attack_reason": "condition_change",
+      "family": "shift_rows",
+      "immediate_fallback": true,
+      "latched": true,
+      "passed": true,
+      "recovered": true,
+      "seed": 830826,
+      "stable_fallbacks": 0,
+      "stable_n": 32,
+      "unit_id": "shift_rows_2"
+    }
+  ],
+  "run_date": "20261205",
+  "runner_identity": {
+    "argv": [
+      "scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+      "--date",
+      "20261205"
+    ],
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "monotonic_start_s": 1764654.647188325,
+    "pid": 1882846,
+    "python": "3.12.13"
+  },
+  "safer_clopper_pearson_summary": [
+    {
+      "certificate": {
+        "accepted_n": 245,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0975609756097561,
+        "filter_threshold": 0.33238727070544793,
+        "finite_sample_rank": 222,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.140625,
+      "evaluation_n": 512,
+      "missed_n": 72,
+      "passed": true,
+      "seed": 830824,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987
+    },
+    {
+      "certificate": {
+        "accepted_n": 242,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.09876543209876543,
+        "filter_threshold": 0.3305435601325115,
+        "finite_sample_rank": 219,
+        "risk_upper_bound": 0.05840439611087843,
+        "sampling_budget": 2,
+        "sampling_errors": 7,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830825,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987
+    },
+    {
+      "certificate": {
+        "accepted_n": 236,
+        "allocated_delta": 0.016666666666666666,
+        "certified": true,
+        "crc_corrected_risk": 0.0970464135021097,
+        "filter_threshold": 0.34393467234245123,
+        "finite_sample_rank": 214,
+        "risk_upper_bound": 0.06879395114556172,
+        "sampling_budget": 2,
+        "sampling_errors": 9,
+        "sampling_n": 255
+      },
+      "empirical_miscoverage": 0.15234375,
+      "evaluation_n": 512,
+      "missed_n": 78,
+      "passed": true,
+      "seed": 830826,
+      "small_set_cp_upper": 0.13910834066826516,
+      "small_set_hoeffding_upper": 0.2736664152555987
+    }
+  ],
+  "sample_size_budget": {
+    "arena_matches_planned": 0,
+    "block_size": 64,
+    "elo_calibration_blocks": 127,
+    "elo_evaluation_blocks": 256,
+    "evaluation_n": 512,
+    "filtering_n": 255,
+    "generations": 31,
+    "max_regimes": 8,
+    "replay_capacity_per_regime": 127,
+    "sampling_n": 255,
+    "synthetic_pairs": 465
+  },
+  "source_hashes": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/__init__.py",
+      "sha256": "d59c58272d6953c879562bd6c1b77b48f7c714fde2414020fb1e0755d24da4ad"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/adversarial_shift_stream_9775.py",
+      "sha256": "a514dbc5874fe1fc4fd15ce64b350a4d8adc05c4d69261b0256a75bba6339a19"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/alternating_prm.py",
+      "sha256": "b07809bda6c445cec0e33fe6f86e4a429bbf1c9497b2f540cabc0e9e90f555d9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/belief_tracker.py",
+      "sha256": "db80cfb21e165b13f3a99e2155e824dfe64aeedc19c8ba55efcb7c37fc021ec6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/calibrated_selector.py",
+      "sha256": "f8191255da46465bab8e4f7e0d7e1b38bbe72c9e03ecadbc5f40cb5ecb8d5175"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/cco_probeguard_conformal.py",
+      "sha256": "e81e0241e2f4161fc8f5d30e67be3be1627192892a277ba695a2312b91f548ab"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/coma_atts_gmocp_conformal.py",
+      "sha256": "dc5651b892d8155477bd979f13a7bc2433297e1d3033441d32976e7ec93de0bc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/conformal_policy.py",
+      "sha256": "49cdb8a41978377c5be7870eeab02f54ad535e3d08ad50365a605ce26a1cef1c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/consistent_exploitation.py",
+      "sha256": "c0d1a625dc9bf25dd49e3ec44916e0f667496942cb9db4ca88e6e7cc7b717625"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/constrained_rm.py",
+      "sha256": "9e9bbd3aea972e5ca847c721ae122cac3ba9ec37c0ead776e185cb1544cb1b56"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/continual_ledger_verify_conformal.py",
+      "sha256": "bee07c8b9ed449bdc90efdf55ce63d1a774ad1f275a6fabc921ce43ddbc310a3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/counterfactual_nonmono_bandit_conformal.py",
+      "sha256": "0d583e8197a9ac9d7ded62c87aa2021a13102c29a569ed0c0379821307cfe86f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/coupled_conformal_shield.py",
+      "sha256": "431d2c1d61eec82e017b1ce23d758694ddad4bdc23996812824f4962ad004807"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/dasc_efficiency_phase_9762.py",
+      "sha256": "9e408651f4b29bcdcf6ef24b7348f07958b5ed03a1ccace0d2afcae7c1572da6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/depth_limited_counter.py",
+      "sha256": "7a1400ceb00f48c92c2eddee48cb6c5c20f8a9db0e296ca40937e0145138219d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/energy_bot.py",
+      "sha256": "a987930993ae263f8fb6e05d0d34a9bf9245035ac5d64508827acbe3bcb02599"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/epo_trainer.py",
+      "sha256": "ce0b051dfaee60c49d8074e5cd09ae5405bcca2489a2a21c7f9353b2ac30040b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/exau_geom_conformal_kan_9798.py",
+      "sha256": "d1b8a895ffb2b0eb613f29a2227186a2601e6f0a1c047c2df49f771ac800ed5e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/gym_adapter.py",
+      "sha256": "0d76009e5f2d7e24854122f5a50c7efe5a9393dd23e75d79cb80972653c7d138"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/imperfect_recall_rm.py",
+      "sha256": "6b90d6b7f17e91c21bd148bf925ee76fd1a4bb395d058fd502436f7d78733f91"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/opponent_mixture.py",
+      "sha256": "547e792cb37101fea92dbcba9da50494b630426ca5f83bde25956859d74b6810"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/optimal_alt_regret.py",
+      "sha256": "71fea777a8711bbdc7502266c831ff60c00927dd72f414c3b0705b2667b6fb71"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/orca_delayed_stability_conformal.py",
+      "sha256": "557578976cfc5749b84148e0813ef032f9e0f23bef11771de034543df2b333a6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/pace_recursive_conformal.py",
+      "sha256": "f0d7a02a791dd148a67ecc3b925563fbed85383abff7d119c2385a846f6c8aed"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/pitmonitor_evalue_guard.py",
+      "sha256": "bc466f1da2d55f611167584353bfc0ef93b08e3cf4674ce92ed6b3b95b4461b5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/replay_auditor.py",
+      "sha256": "88dfa1893a36e783b65afd65b5c56a65945ac6f6ea610290c1dac17674688889"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/retrospective_cop_conformal.py",
+      "sha256": "425bb6daf190f26abdfc108f72fb0e2a9300733266ca8ea1b511edc61eceb2fa"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/rsi_loop.py",
+      "sha256": "dfa83f3b452c8c6efc441b66556aed485e864b3e40bf7d1eb7f50a8984bad35b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/scrc_ocpq_tecp_9811.py",
+      "sha256": "8b9c068299a60ca27887a6617e9acddf6cf6fa5a3c27c0d91a5a78c8c9c57401"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/selfplay_arena.py",
+      "sha256": "2461ba53de35937179a145b5ff4a270b96702ab5043b57bbe49415e6c4d09cc6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/semibandit_corrupted_csa_conformal.py",
+      "sha256": "af3a70524d08c665f3de260602bae47392f337025d3fd7b643370fe8f12a19f7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/shiftjev_pause_d2d_9787.py",
+      "sha256": "40ebf2b0ecddc95da783221a9b33f20634f3afa7463a8d0ef154218143fb62a2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/subgame_cfr.py",
+      "sha256": "8f8686efde29b4e573bc7adfd8983ec707c7f70438923218de75d0d1fb7507c6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/td_calibration.py",
+      "sha256": "0ec436d411894eb093ec92c38138bf56e33346a707b672df2fad232f5044a3f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/universal_monotone_harmonic_conformal.py",
+      "sha256": "922b1bc2578db9b543843c73b6fb66245d315749157aea25421cd5e482351e6e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/victris/victris_safer_continual_cal_9824.py",
+      "sha256": "6f062f81f76be744edff70221ddb0c41f314c65f67d9d9ad3d4d71bb2f2df0e0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+      "sha256": "32a57f5107586e9e8f657523bbc4ac8de465b507b6221272dee5f7fd945a9dcf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_victris_safer_continual_cal_9824.py",
+      "sha256": "5ceecdd44e3c59ba1f662eef75933ec97173cff7af46851082e4a52dbf04f38a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9811_v829_victris_scrc_ocpq_tecp.json",
+      "sha256": "a42d4f2ce9d7c135bc275f1a36b826694d843124dabecbb60c19523c1af017c7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9811_v829_victris_scrc_ocpq_tecp.py",
+      "sha256": "84fdb411bba762171bf35d6cb0ad12391d6777e4880451bd29d793aed2cb50fd"
+    }
+  ],
+  "target_model": "not_applicable_no_model_load",
+  "task_classification": "synthesis_only",
+  "task_id": "exp9824-victris-safer-continual-cal",
+  "tick_samples_ms": [
+    1.6508,
+    0.212299,
+    0.367039,
+    0.295275,
+    0.533822,
+    0.355848,
+    0.933914,
+    0.043161,
+    0.527591,
+    0.62302,
+    0.523804,
+    0.16495,
+    1.23562,
+    0.18598,
+    0.357782,
+    0.288361,
+    0.525386,
+    0.185398,
+    0.932301,
+    0.04286,
+    0.520808,
+    0.629041,
+    0.354877,
+    0.16528
+  ],
+  "timing_policy": "Only external 1000 ms reply budget gates latency; process safety deadlines remain",
+  "validation": [
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-o",
+        "addopts=",
+        "-n0",
+        "tests/python/test_victris_safer_continual_cal_9824.py",
+        "-q",
+        "--cov",
+        "--cov-config=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/coverage.ini",
+        "--cov-report=json:/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/coverage.json",
+        "--cov-report=term-missing",
+        "--cov-fail-under=100"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/owned_pytest.log",
+        "sha256": "a5f97eb3c4396c5a7ee6bd9907c1db995bd2974b32403ae989e3916ad0ef7685"
+      },
+      "name": "owned_pytest",
+      "timed_out": false,
+      "wall_time_s": 23.148734912043437
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "check",
+        "python/carnot/victris/victris_safer_continual_cal_9824.py",
+        "scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+        "tests/python/test_victris_safer_continual_cal_9824.py"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "name": "ruff",
+      "timed_out": false,
+      "wall_time_s": 0.01630855188705027
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "format",
+        "--check",
+        "python/carnot/victris/victris_safer_continual_cal_9824.py",
+        "scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+        "tests/python/test_victris_safer_continual_cal_9824.py"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/ruff_format.log",
+        "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "name": "ruff_format",
+      "timed_out": false,
+      "wall_time_s": 0.014821099117398262
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/mypy",
+        "--config-file",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/mypy.ini",
+        "--strict",
+        "python/carnot/victris/victris_safer_continual_cal_9824.py",
+        "scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/strict_mypy.log",
+        "sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "name": "strict_mypy",
+      "timed_out": false,
+      "wall_time_s": 0.12028000503778458
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_victris_safer_continual_cal_9824.py"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/spec_coverage.log",
+        "sha256": "6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "name": "spec_coverage",
+      "timed_out": false,
+      "wall_time_s": 0.03140063979662955
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9824_v830_victris_safer_continual_cal.py",
+        "--replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/work.json"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/cold_replay.log",
+        "sha256": "92de7b6a44322cf61ab453b0b2cfcb6dcd3443cf29b4b2700090a32274386fb2"
+      },
+      "name": "cold_replay",
+      "timed_out": false,
+      "wall_time_s": 2.4421822249423712
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/candidate.json",
+        "--json"
+      ],
+      "criticals": 0,
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/adversarial.log",
+        "sha256": "442443e6d605688990848e1b166d63941d7a7121c161c33d5e835d245847e699"
+      },
+      "max_severity": 0,
+      "name": "adversarial",
+      "passed": true,
+      "raw_max_severity": -1,
+      "timed_out": false,
+      "wall_time_s": 0.17047652718611062,
+      "warnings": 0
+    },
+    {
+      "command": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/candidate.json"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/row_lint.log",
+        "sha256": "ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "name": "row_lint",
+      "timed_out": false,
+      "wall_time_s": 0.053979201009497046
+    }
+  ],
+  "verdict_class": "null",
+  "verifier_check": {
+    "command": [
+      "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+      "scripts/adversarial_verify.py",
+      "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/candidate.json",
+      "--json"
+    ],
+    "criticals": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/adversarial.log",
+      "sha256": "442443e6d605688990848e1b166d63941d7a7121c161c33d5e835d245847e699"
+    },
+    "max_severity": 0,
+    "name": "adversarial",
+    "passed": true,
+    "raw_max_severity": -1,
+    "timed_out": false,
+    "wall_time_s": 0.17047652718611062,
+    "warnings": 0
+  },
+  "verifier_is_oracle": false,
+  "victris_v31_ready_score": 1,
+  "work_sidecar": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9824_v830_victris_safer_continual_cal/1796464744881649324/work.json",
+    "sha256": "24f6eedf6c769294c3bdd2db9432740fb92b1523c0b696dc89714a43b1d508f9"
+  }
+}
