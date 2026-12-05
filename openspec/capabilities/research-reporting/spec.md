@@ -128321,3 +128321,72 @@ and replication significance belong to Exp9827. Conductor owns ops reconciliatio
 Missing checks or missing/excluded owned statements disable readiness. Historical
 health failures and elapsed measurements never change readiness or verdict.
 Verifier empty/malformed/warning reports fail; informational-only findings pass.
+
+## Exp9827 — V830 sealed QA decision audit
+
+### REQ-REPORT-9827-SEALS
+Authenticate pinned Exp9817/9825/9826 and their public protocol, roster, heads and
+prediction seals before any evaluator IO. Require exact TEST300 identity joins,
+11 static arms and nine endpoint online arms, with no prior TEST label access.
+Create an exclusive durable opening receipt before one authenticated evaluator
+read; retain only the 300 outcomes for replay. Record authentication and opening
+monotonic timestamps in order and test300_label_open_count=1. Replay must use
+retained outcomes, reject changed inputs and aggregates, and never reopen labels.
+
+### SCENARIO-REPORT-9827-SEALS
+Synthetic fixtures spy on evaluator reads; altered hashes, links, roles, arm
+support, probabilities and duplicate identities fail before opening. A second
+opening fails even after reconstructing work; cold replay reads retained labels.
+
+### REQ-REPORT-9827-SCIENCE
+Use Exp9817's independent-query paired bootstrap: N=300, 10000 shared replacement
+draws, seed9817, linear [.025,.975] quantiles, redraw single-class draws. Report all
+11 static and nine online arms. Primary energy increment requires both lower
+bounds strictly positive versus probability_length_rich, nonempty acceptance for
+both policies and energy risk no greater than control risk. Preserve donor and
+prevalence sanity contrasts (energy AUROC/Brier improvement over shuffled donor;
+Brier improvement over prevalence) and balanced independent cohort integrity for
+independent_generalization_score. These sanity checks cannot rescue a failed
+primary contrast. Report all requested raw/donor/combined/KAN/GP and frozen
+transfer contrasts. Shifted learning requires adaptive_localized_energy to beat
+both frozen_dialogue_prior and adaptive_probability_length_rich in both bounds;
+report refit-versus-legacy KAN separately. Static verdict is positive exactly when
+independent_generalization_score=1, regardless of shifted learning.
+
+### SCENARIO-REPORT-9827-SCIENCE
+Compare tied-score AUROC and bootstrap bounds to an independent scalar reference;
+shared indices agree across contrasts. Boundary-zero intervals, empty accepted
+sets, worse risk and failed sanity controls fail the relevant score. An online
+win with a static null still publishes a null verdict.
+
+### REQ-REPORT-9827-REPORT
+Apply the three Exp9825 sealed CAL150 threshold policies without TEST fitting;
+verify every sealed acceptance mask. Preserve SCoRE Eq4.1 marginal-risk e-values
+separately from the added PAC betting mixture. No target certificate is claimed.
+Report empirical risk/coverage, CRC feasibility including CAL uncertainty and
+TEST descriptive phase cells, stable length tertiles, all V830–V825 shadows with
+non-interference hashes, and deferred EBR/OpenESM/TRACT/ARS/Structural-DAG leads.
+Emit all 300 rows under both rows and per_unit_rows, keep primary JSON <10MB,
+and hash any bulky sidecars. No paper reproduction claim follows from shadows.
+
+### SCENARIO-REPORT-9827-REPORT
+Empty acceptance has undefined risk. Threshold/mask tampering fails. Tertiles
+partition exactly 300 identities. Shadow state changes fail. E-value deployment
+uses only the sealed score grid. Every arm's metrics reconcile to per-unit rows.
+
+### REQ-REPORT-9827-GATES
+Use current_milestone_only_v1 in readiness artifacts. Gate owned pytest, 100%
+owned statement coverage with zero exclusions, AST importer inspection including
+all existing importing tests, ruff, format, strict mypy, spec references, source
+nonmutation, cold replay, severity-zero verifier_check and strict row lint.
+Run historical tests afterward with a total 600s safety cap; health_run records
+all failures/timeouts and affects_gate=false. Emit cumulative monotonic phases,
+runner identity, current-work zero-model receipts and all required metadata.
+No latency assertion is a unit-test condition. Leave ops and traceability to the
+conductor reconciler as explicitly requested by the operator.
+
+### SCENARIO-REPORT-9827-GATES
+Missing/failed owned checks disqualify completeness. Historical failures do not
+alter scores or verdict. Independent CLI replay rejects aggregate, identity,
+provenance and code drift without accessing the evaluator. The real runner
+retains command output hashes and bounds long subprocesses with heartbeats.
