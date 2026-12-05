@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-05T22:30:53.947576+00:00
+- started: 2026-12-05T23:02:12.342321+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 5
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8776
-- breaker_historical_tail_at_start: 5
+- breaker_invocation_start_position: 8781
+- breaker_historical_tail_at_start: 10
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 5
 - generator_exhausted: False
@@ -40,7 +40,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Unequal PCIB weights may improve `verifier_auroc`. Search 101 nonnegative weight pairs, treating “incorrect” as positive. Among equally optimal candidates, choose the middle of the widest optimal interval to reduce sensitivity.: Energy regression on: verifier_auroc
+- Hypothesis: `verifier_auroc` can improve by replacing equal weights with a measured mixture. Search 201 nonnegative weight pairs summing to one, maximize training AUROC with `"incorrect"` as the positive class, and select the median equally best candidate. Reject constant predictions.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -63,7 +63,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Allowing opposite signs for the two PCIB signals may improve separation beyond the failed nonnegative sweep. Search a signed grid, refine its best candidate, and select by measured training AUROC with proper tie handling.: Time budget exceeded
+- Hypothesis: L2 regularization and validation-selected stopping time can improve `calibrated_decision` without producing overconfident energies. Search three penalties and two initializations using NCE loss, then refit the selected configuration on all supplied training rows.: Energy regression on: calibrated_decision
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -86,7 +86,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Training the fixed Gibbs network with Adam, standardized inputs, and validation-selected L2 regularization may improve discrimination and calibration. Select regularization and training duration using only a split of the supplied training rows, then refit on all supplied rows.: Energy regression on: calibrated_decision
+- Hypothesis: one PCIB signal may need a negative weight to detect incorrect steps. Search both signed weights, then refine the best region. Measure the default explicitly and retain it when tied for best training AUROC.: Time budget exceeded
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -109,7 +109,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Searching directions where correct/incorrect rankings change can improve `verifier_auroc` without an expensive probe grid. Cache the two basis scores, favor wider optimal intervals, then select finalists using actual probe outputs. This uses at most nine probe passes. **Assumption: `correct` is the positive AUROC label.: Energy regression on: verifier_auroc
+- Hypothesis: A dense search over nonnegative relative weights can improve verifier AUROC cheaply by caching endpoint scores. Check interpolation against actual probe outputs, directly rescore the winner, and fall back to a smaller direct search if interpolation fails.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -132,5 +132,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Optimizing AUROC with **“incorrect” as the positive label** may correct the previous search’s direction. Evaluate 160 signed weight pairs using actual probe outputs, then retain the highest training AUROC. Handle ties explicitly and reject constant scores.: Time budget exceeded
+- Hypothesis: NCE training with modest L2 regularization and validation-selected stopping time will improve `calibrated_decision`. Search three regularization strengths using a stratified 20% split of the supplied training rows, then retrain on all supplied rows for the selected duration.: Energy regression on: calibrated_decision
 No hypothesis both won this round and committed cleanly.
