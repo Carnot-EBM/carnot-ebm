@@ -128390,3 +128390,44 @@ Missing/failed owned checks disqualify completeness. Historical failures do not
 alter scores or verdict. Independent CLI replay rejects aggregate, identity,
 provenance and code drift without accessing the evaluator. The real runner
 retains command output hashes and bounds long subprocesses with heartbeats.
+## Exp9828 — V830 QA complete service cost
+
+- **REQ-REPORT-9828-AUTH:** Authenticate pinned Exp9774/9815/9817/9823/9825/9826
+  evidence and frozen static heads. Select the first 100 sealed TEST300 QA IDs
+  without opening their labels; derive or decode only released TRAIN450/CAL150.
+- **SCENARIO-REPORT-9828-AUTH:** Reject hash/config/order drift and forbidden
+  labels; independently reproduce all eleven Exp9825 native probabilities and
+  CAL-only selective decisions within 1e-6.
+- **REQ-REPORT-9828-LIVE:** Execute three sequential fresh GPU1 processes under
+  exclusive GpuLease, CUDA_VISIBLE_DEVICES=1, native flash attention, L_pad=512,
+  memory_clear and gpu1_fa_fp32_nographs_nb512. Record 600 teacher-forced forwards,
+  zero generated tokens, cold loads, per-pass GPU telemetry and after-unload
+  telemetry, runner identity and one concurrent model. Require exact zero
+  cross-process probability drift and complete expected agreement.
+- **SCENARIO-REPORT-9828-LIVE:** Missing observations, lease/child failure,
+  incomplete support, duplicated processes or changed probabilities close gates.
+- **REQ-REPORT-9828-ADAPT:** Time the actual V830 six-arm causal adaptation and
+  durable checkpoints on released TRAIN450 with CAL150 promotion. Measure the
+  noninterfering V830 shadow bundle containing SAFER CP, SCoRE e-values,
+  Continual Calibration Replay (2604.23987) and mechanism shift (2609.04445).
+  Separate measured bundle overhead from paper-level claims and retain formulas.
+- **SCENARIO-REPORT-9828-ADAPT:** Verify 15 causal blocks, 90 proposals, exact
+  checkpoint readback, shadow noninterference and zero TEST label accesses.
+- **REQ-REPORT-9828-MAP:** Compute disjoint frozen_LLM and statistics_and_heads
+  Amdahl ceilings as 1/(1-f). Map every operator-requested 2026 hardware/solver
+  lead to an operation, primary source and integration gap; local_speedup_claim
+  is false. Keep bulky measurements in authenticated sidecars under 10 MB primary.
+- **SCENARIO-REPORT-9828-MAP:** Reject overlapping clocks; inventory includes
+  FuncCode, BiKA, embedded RISC-V warning, IEDG, million-pbit FPGA, KANELÉ,
+  EBR, OpenESM/OpenEBFM, Extropic, Logical Intelligence and five GitHub leads.
+- **REQ-REPORT-9828-GATES:** Apply current_milestone_only_v1 with executed owned
+  tests and all AST-discovered existing importers, 100% owned statements with
+  zero exclusions, ruff, format, strict mypy, spec coverage, independent cold
+  replay, verifier max_severity zero and strict row lint. Older suites including
+  the full Python suite run once afterward under a 600s non-gating health cap.
+  Every readiness artifact has policy, monotonic cumulative phases and identity.
+- **SCENARIO-REPORT-9828-GATES:** Missing/failed current checks close scores;
+  historical failures never change scores. Authenticate all retained sidecars,
+  reject rehashed semantic tampering and exercise actual CLI routing. Never
+  assert a measured wall-clock latency in tests.
+
