@@ -127642,3 +127642,47 @@ The conductor handles ops/status/traceability reconciliation after this task exi
 - **SCENARIO-REPORT-9812-GATES:** Exercise missing/failed checks, empty/gapped/
   excluded coverage, AST importer inclusion, bounded health outcomes and
   cumulative monotonic phases with no latency assertions.
+
+### Exp9813 — V829 causal shifted dialogue self-learning
+
+- **REQ-REPORT-9813-AUTH:** Locally pin Exp9809, Exp9804, Exp9810 and Exp9799;
+  bind the admitted static/online views and public roster, feature names and
+  frozen general TRAIN450 head. Decode only requested TRAIN450 and CAL150
+  scalar labels. Never deserialize TEST300 labels or import Exp9812 helpers.
+- **REQ-REPORT-9813-LEARN:** Predict and durably seal all eight arms for each
+  block before releasing its labels. Use 15 blocks of 30 ordered by
+  answer_token_count then selection_order. Fit cumulative released blocks only;
+  CAL150 logloss must not increase. Include localized ridge, two-parameter
+  scale/bias, scalar cubic B-spline TSL, probability/length and high-dimensional
+  spline updates, frozen general prior and matched block-0 dialogue anchors.
+- **REQ-REPORT-9813-RECOVERY:** Run uninterrupted, real os._exit(73) after the
+  block-7 pending-release checkpoint, and fresh-process recovery. Require exact
+  states and all STREAM450 and endpoint TEST300 probabilities (difference zero).
+- **REQ-REPORT-9813-SHADOWS:** Log V829 SCRC/OCPQ/TECP/CAP and carried V828,
+  V827, V826 and V825 diagnostic proxies from prior feedback only. Assert
+  identical learner hashes before/after, affects_predictions=false and
+  affects_updates=false. Make no paper reproduction or coverage guarantee.
+- **REQ-REPORT-9813-SEAL:** Export hashed stream predictions, fitted heads and
+  endpoint block-15 TEST300 seal, with target_model=not_applicable_no_model_load,
+  zero generated tokens, cumulative phase timings and runner identity. Keep
+  the main artifact under 10 MB; TEST efficacy remains unmeasured.
+- **REQ-REPORT-9813-GATES:** current_milestone_only_v1 requires owned tests,
+  Python AST importer inventory, zero pre-existing importers, 100% owned
+  statement coverage with zero exclusions, Ruff check/format, strict mypy,
+  spec coverage, independent cold replay, verifier max_severity=0 and strict
+  row lint. Missing checks fail. Run repository pytest once after gates with
+  a 600s cap; health failures/timeouts never affect readiness or verdicts.
+- **SCENARIO-REPORT-9813-AUTH:** Reject authority, identity, role, feature and
+  protocol drift; reject forbidden, duplicate, missing and nonbinary labels.
+- **SCENARIO-REPORT-9813-LEARN:** Check gradients, prior initialization, frozen
+  anchors, released-label causality, seal-before-feedback and CAL rollback.
+- **SCENARIO-REPORT-9813-RECOVERY:** Exercise real 0/73/0 subprocesses and exact
+  whole-state, stream and TEST300 replay; reject corrupt checkpoints.
+- **SCENARIO-REPORT-9813-SHADOWS:** Verify all seventeen diagnostic tracks,
+  prior-only support, budget accounting and state non-interference.
+- **SCENARIO-REPORT-9813-SEAL:** Verify artifact and sidecar checksums, exported
+  coefficients, exact prediction replay and explicit no-model provenance.
+- **SCENARIO-REPORT-9813-GATES:** Exercise missing checks, coverage gaps,
+  importers, verifier warnings/info, health failures/timeouts and CLI modes.
+
+The conductor handles ops/status/traceability reconciliation after this task exits.
