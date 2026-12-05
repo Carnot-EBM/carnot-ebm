@@ -97666,3 +97666,86 @@ milestones:
       for V829 under current_milestone_only_v1'
     deliverable: results/experiment_9808_v828_capstone.json
     result: OK
+- id: 2026.12.829
+  title: V828 Retained All-3 HaluEval/dialogue Shards & L_pad=512 Runtime, Clean 900-Item Dialogue Admission & Sealed TEST300
+    SCRC-Fixed Localized Contrastive Energy & Cross-Dataset Audit, Shifted Self-Learning, Dialogue Native Service Cost & Rust
+    Parity, HaluEval/qa Authority & 3-Shard Logits, and Victris v30
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-05'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9809-contract
+    title: 'Exp9809: Qualify 13-task V829 contract with read-only historical_contract_inputs.py (V780-V828 isolation) and
+      retain Exp9774 runtime, Exp9804 HaluEval/dialogue cohort, all 3 passed dialogue shards (Exp9805-Exp9807), and Exp9799
+      frozen general heads'
+    deliverable: results/experiment_9809_v829_contract.json
+    result: OK
+  - id: exp9810-dialogue-admission
+    title: 'Exp9810: Admit all 900 unexposed HaluEval/dialogue dual-pass items from retained Shards A/B/C (Exp9805 + Exp9806
+      + Exp9807), cold-recompute 90 raw logit pairs (diff<=1e-12), and publish unified static and online views without opening
+      labels'
+    deliverable: results/experiment_9810_v829_dialogue_admission.json
+    result: OK
+  - id: exp9811-victris-scrc-ocpq-tecp
+    title: 'Exp9811: Advance Victris continuous self-learning (FR-11) to v30_exp9811 with Selective Conformal Risk Control
+      (SCRC, 2512.12844), Online Conformal Prediction Beyond Feedback (OCPQ, 2608.07139), Token-Entropy Conformal Prediction
+      (TECP, 2509.00461), and 30-Gen Conformal Elo'
+    deliverable: results/experiment_9811_v829_victris_scrc_ocpq_tecp.json
+    result: OK
+  - id: exp9812-dialogue-prospective-energy
+    title: 'Exp9812: Fit and seal 10 prospective calibrated arms on admitted HaluEval/dialogue TRAIN450/CAL150 (fixing V828
+      conformal dead-zone with Exp9804 accept_lte=0.1 + SCRC 2512.12844, plus frozen V828 HaluEval/general cross-dataset transfer
+      heads and TECP/EPR/HalluField diagnostics) strictly before TEST300 access'
+    deliverable: results/experiment_9812_v829_dialogue_prospective_energy.json
+    result: OK
+  - id: exp9813-dialogue-shifted-self-learning
+    title: 'Exp9813: Run cross-domain shifted FR-11 continuous self-learning (V828 HaluEval/general prior -> HaluEval/dialogue
+      STREAM450, 15 delayed blocks) with real E2E-020 exit-73 crash recovery and non-interfering V829 (SCRC/OCPQ/TECP/CAP)
+      + V828-V825 shadows'
+    deliverable: results/experiment_9813_v829_dialogue_shifted_self_learning.json
+    result: OK
+  - id: exp9814-dialogue-decision-audit
+    title: 'Exp9814: Authenticate Exp9812/Exp9813 seals, open retained Exp9804 HaluEval/dialogue TEST300 labels once (N=300,
+      10,000 paired bootstrap draws, seed=9804), audit SCRC-fixed localized_contrastive_energy, cross-dataset transfer (general->dialogue),
+      shifted self-learning, and 2606.29054 CRC phase diagram'
+    deliverable: results/experiment_9814_v829_dialogue_decision_audit.json
+    result: OK
+  - id: exp9815-dialogue-complete-cost
+    title: 'Exp9815: Benchmark native flash_attn=True L_pad=512 complete-service cost on HaluEval/dialogue across 3 fresh
+      GPU1 processes (100 sealed TEST300 items, 0.0 drift, 100 percent native-head parity), measure V829 SCRC/OCPQ/TECP guard
+      overhead, and map external hardware/solver leads'
+    deliverable: results/experiment_9815_v829_dialogue_complete_cost.json
+    result: OK
+  - id: exp9816-dialogue-rust-parity
+    title: 'Exp9816: Implement zero-unsafe pure-Rust HaluEval/dialogue calibrated energy-head, KAN-TSL, cross-dataset transfer,
+      and SCRC (2512.12844) scorer in crates/carnot-core/src/bin/contrastive_energy_9816.rs proving <=1e-12 float64 parity
+      across all 900 items'
+    deliverable: results/experiment_9816_v829_dialogue_rust_parity.json
+    result: FLAGGED
+  - id: exp9817-halueval-qa-cohort-authority
+    title: 'Exp9817: Seal 900 completely unexposed, single-response-per-question HaluEval/qa items (<=512 Qwen3.8-27B tokens,
+      zero ID/12-word-shingle overlap, TRAIN450/CAL150/TEST300, strictly unopened labels, fast-profiled exposure scan, explicit
+      tokenizer-metadata target_model) for V830 cross-dataset transfer'
+    deliverable: results/experiment_9817_v829_halueval_qa_cohort_authority.json
+    result: OK
+  - id: exp9818-qa-logits-a
+    title: 'Exp9818: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9817 HaluEval/qa Shard A (items
+      0:300, 600 GPU1 forwards, 30 raw pairs, profiled phase timings & GPU telemetry)'
+    deliverable: results/experiment_9818_v829_qa_logits_a.json
+    result: OK
+  - id: exp9819-qa-logits-b
+    title: 'Exp9819: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9817 HaluEval/qa Shard B (items
+      300:600, 600 GPU1 forwards, 30 raw pairs, profiled phase timings & GPU telemetry)'
+    deliverable: results/experiment_9819_v829_qa_logits_b.json
+    result: OK
+  - id: exp9820-qa-logits-c
+    title: 'Exp9820: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9817 HaluEval/qa Shard C (items
+      600:900, 600 GPU1 forwards, 30 raw pairs, profiled phase timings & GPU telemetry)'
+    deliverable: results/experiment_9820_v829_qa_logits_c.json
+    result: OK
+  - id: exp9821-capstone
+    title: 'Exp9821: Unconditionally reconcile all 13 V829 outcomes (Exp9809-Exp9821), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V828 lineage read-only, explicitly assert milestone==2026.12.829, and freeze honest continuation
+      boundaries for V830 under current_milestone_only_v1'
+    deliverable: results/experiment_9821_v829_capstone.json
+    result: OK

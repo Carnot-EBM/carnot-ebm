@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-05T08:03:38.432620+00:00
+- started: 2026-12-05T08:37:05.135242+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,11 +9,36 @@
 - rejected: 4
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8756
-- breaker_historical_tail_at_start: 2
+- breaker_invocation_start_position: 8761
+- breaker_historical_tail_at_start: 0
 - breaker_invocation_local_tail_at_start: 0
-- breaker_invocation_local_tail_at_end: 0
+- breaker_invocation_local_tail_at_end: 1
 - generator_exhausted: False
 - fallback_iterations: [0, 1, 2, 3, 4]
 
+
+## Generator failure reasons
+- agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
+Available models:
+  Gemini 4 Neon (High)
+  Gemini 4 Neon (XHigh)
+  Gemini 4 Neon (Medium)
+  Gemini 4 Neon (Low)
+  Gemini 4 Carbon (Medium)
+  Gemini 4 Carbon (High)
+  Gemini 4 Carbon (Low)
+  Gemini 4 Hydrogen (High)
+  Gemini 4 Hydrogen (XHigh)
+  Gemini 4 Hydrogen (Medium)
+  Gemini 4 Hydrogen (Low)
+  Orchestrator (Neon)
+  Orchestrator (Carbon)
+  Orchestrator (Argon)
+  Claude Opus 5.5 (Low)
+  Claude Opus 5.5 (Medium)
+  Claude Opus 5.5 (High)
+  Claude Sonnet 5.5 (Low)
+  Claude Sonnet 5.5 (Medium)
+  Claude Sonnet 5.5 (High)
+- Hypothesis: For `verifier_auroc`, unequal weighting may separate incorrect steps better than the defaults. Search both weights over `[0, 1]`, then refine around the best pair using exact, tie-aware training AUROC.: Energy regression on: verifier_auroc
 No hypothesis both won this round and committed cleanly.
