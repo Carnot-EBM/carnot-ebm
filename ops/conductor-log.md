@@ -23885,3 +23885,4 @@ code |
 | 2026-12-05 10:41 UTC | Exp9825: Fit and seal 11 prospective calibrated ar | OK | 98 passed, 1 warning in 16.85s |
 | 2026-12-05 11:05 UTC | Exp9826: Run cross-domain shifted FR-11 continuous | OK | 104 passed, 1 warning in 36.85s |
 | 2026-12-05 11:31 UTC | Exp9827: Authenticate Exp9825/Exp9826 seals, open  | OK | 90 passed, 1 warning in 19.23s |
+| 2026-12-05 12:05 UTC | Exp9828: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 28.77s |
