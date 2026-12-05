@@ -128116,3 +128116,58 @@ Live collection and independent replay validate the final authenticated artifact
 - **SCENARIO-REPORT-9822-PUBLICATION:** Exercise outside-checkout replay, rehashed
   headline tampering, changed logs/sidecars, compact size limits and verifier
   info/warning/timeout controls with explicit model provenance.
+
+## Exp9823 — V830 label-blind QA admission
+
+### REQ-REPORT-9823-AUTH: Authenticate retained QA evidence
+Authenticate pinned Exp9822, Exp9817 and Exp9818–Exp9820, the public roster,
+seal and protocol, all shard feature tables and raw manifests by SHA256.
+Require 900 disjoint halueval/qa identities in the sealed selection order with
+TRAIN450/CAL150/TEST300 roles, exact feature keys and finite float64 vectors.
+Never follow, hash or open evaluator label references; label_access_count=0.
+
+### SCENARIO-REPORT-9823-AUTH
+Hash changes, rehashed broken bindings, wrong QA identities, token spans,
+roles, duplicate items, extra/missing feature keys and NaN/Inf fail admission.
+Label paths are rejected before any file access, including through symlinks.
+
+### REQ-REPORT-9823-RAW: Cold float64 arithmetic
+Recompute all 90 designated archived dual-pass NPY pairs (30 per shard)
+using Exp9817 M_t, D_t, E_tok_t, nll_t, entropy_t and conditional-minus-
+unconditional context deltas in float64. Preserve linear quantiles and ddof=0;
+exclude terminal newline from answer tokens. Require max absolute difference
+at most 1e-12 across every feature, including legacy raw energy columns.
+
+### SCENARIO-REPORT-9823-RAW
+Independent small-logit arithmetic matches every vector. Corrupt tensor bytes,
+nonfinite logits, wrong shapes, hashes, pair identities or feature arithmetic
+fail. All 90 pairs are reduced again by independent CLI cold replay.
+
+### REQ-REPORT-9823-PUBLICATION: Hashed downstream feature views
+Publish full900_features.json, static_train_cal_test_views.json and
+online_stream_view.json for Exp9825/9826/9829. Online stream contains TRAIN450
+only, sorted by answer_token_count then selection_order, in 15 blocks of 30.
+Retain CAL150 and TEST300 separately. Declare synthesis_only, no model load,
+MODEL_SPECS=[], target_model=not_applicable_no_model_load, generated_tokens=0,
+and complete_positive_v830_qa_admission or complete_null_v830_qa_admission.
+Every artifact includes cumulative monotonic phase_timings_s and runner_identity.
+
+### SCENARIO-REPORT-9823-PUBLICATION
+Replay reauthenticates inputs and all three feature archives, rejecting rehashed
+view, identity, count, readiness or provenance drift. Publication carries actual
+work receipts, source hashes, per-pair measurements and reproducibility checksum.
+
+### REQ-REPORT-9823-GATES: Current-code qualification only
+Use gate_policy=current_milestone_only_v1. Require owned pytest plus every
+AST-discovered existing test importer, 100.0 percent owned statement coverage
+with zero exclusions, Ruff lint/format, strict mypy, spec references, cold replay,
+adversarial verifier max_severity=0 with no warnings/criticals, and strict verdict
+row lint. Absent or unexecuted checks fail. Run .venv/bin/pytest tests/python -q
+afterward in a non-blocking health_run capped at 600 seconds, recording ran,
+passed, failed, timeouts and wall_time_s with affects_gate=false. Timing is
+measured only, never a new test assertion. Ops reconciliation is conductor-owned.
+
+### SCENARIO-REPORT-9823-GATES
+Missing checks and incomplete coverage prevent readiness. Historical failures or
+timeouts cannot change scores or verdicts. Real CLI publication and replay are
+the end-to-end checks for this feature-only admission.
