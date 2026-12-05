@@ -128461,3 +128461,54 @@ retains command output hashes and bounds long subprocesses with heartbeats.
   failures/timeouts never affect it. Rehashed scientific tampering fails replay.
   Scoring-only single-batch runtimes are descriptive and never test assertions.
 
+
+### Exp9830: V830 FEVER Gold Evidence authority
+
+- **REQ-REPORT-9830-BLIND:** Authenticate the cached copenlu/fever_gold_evidence
+  test Arrow bytes and pinned Qwen3.8-27B GGUF. Use source SUPPORTS/REFUTES
+  strata solely for balanced admission; derive binary evaluator outcomes only
+  after authenticating the persisted public roster, roles, shards and protocol.
+  Admit 900 distinct claims (450 per stratum), TRAIN450/CAL150/TEST300 and three
+  shards of300. Publish no labels or source strata in public rows. Write the
+  evaluator vault once with SHA256, never read or hash its bytes afterward.
+- **SCENARIO-REPORT-9830-BLIND:** Synthetic Arrow fixtures prove balanced roles,
+  seal-before-outcome order, deduplicated evidence triples, label-free rosters,
+  immutable vault writes and replay with vault reads forbidden.
+- **REQ-REPORT-9830-EXPOSURE:** Bound discovery to prior cohort authority public
+  rosters/manifests, results/experiment_*{fever,halueval,ragtruth}*.json and
+  data/*fever*.*. Exclude own artifacts, evaluator vaults, numeric binaries and
+  unrelated non-corpus artifacts above5MB. Index FEVER namespaced, original and
+  legacy fever- IDs plus lowercase NFKC twelve-word prose shingles. Reject
+  historical ID/prose exposure and within-cohort duplicate claims/shingles.
+  Record file counts and measured scan time; tests use only tmp_path corpora.
+- **SCENARIO-REPORT-9830-EXPOSURE:** Invented legacy pilots, authority rosters,
+  CSV/JSONL/Arrow/Parquet fixtures catch overlapping IDs and prose while large
+  unrelated files and own artifacts are never opened. Replayed inventory drift
+  fails closed; timings are observations, never latency assertions.
+- **REQ-REPORT-9830-TOKENS:** Clean/deduplicate evidence sentences from triples;
+  conditional is "Evidence: {evidence}\nClaim: {claim}\n", unconditional is
+  "Claim: {claim}\n". Use add_bos=false/special=false, exclude terminal newline
+  from identical conditional/unconditional claim token slices, reject merged
+  boundaries, empty claims and totals above512. Use vocab_only CPU metadata,
+  with no inference weights, forward passes, generated tokens or efficacy claim.
+- **SCENARIO-REPORT-9830-TOKENS:** Fixture tokens check literal templates,
+  512/513 boundaries, merged prefixes/newlines, and context-dependent suffixes.
+- **REQ-REPORT-9830-PROTOCOL:** Preregister V831 with paired TEST300 bootstrap,
+  10000 draws, seed9830, tail.025 and linear quantiles. Freeze CAL150 thresholds
+  j/100 (j=0..100), alpha [.1,.2,.4], delta.05, exact grid-adjusted SAFER-style
+  Clopper-Pearson, SCoRE Eq4.1 marginal-risk e-values and separately identified
+  PAC betting-mixture adaptation, alongside legacy Hoeffding SCRC. Transfer
+  frozen Exp9825 V830 QA heads to V831 FEVER; no TEST tuning or present certificate.
+- **SCENARIO-REPORT-9830-PROTOCOL:** Replay rejects protocol mutation; tests
+  assert bootstrap/grid/formulas and source/target transfer declarations.
+- **REQ-REPORT-9830-GATES:** current_milestone_only_v1 requires owned tests,
+  AST-discovered existing importer tests, 100% owned statements (zero exclusions),
+  ruff/format/strict mypy/spec coverage, cold replay, severity-zero verifier and
+  strict verdict row lint. Missing checks fail readiness. Run historical and full
+  Python suites once afterward in a non-gating health_run capped at600s; record
+  failures/timeouts without changing readiness. Every artifact records runner
+  identity, gate policy and cumulative monotonic phases; scan count/duration are
+  explicitly identified measurements rather than cumulative phase boundaries.
+- **SCENARIO-REPORT-9830-GATES:** Local CLI fixtures exercise positive/null,
+  missing checks, health isolation, AST imports and rehashed scientific tampering;
+  independent cold replay on cached real data validates the published authority.
