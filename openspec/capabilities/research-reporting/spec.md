@@ -128171,3 +128171,74 @@ measured only, never a new test assertion. Ops reconciliation is conductor-owned
 Missing checks and incomplete coverage prevent readiness. Historical failures or
 timeouts cannot change scores or verdicts. Real CLI publication and replay are
 the end-to-end checks for this feature-only admission.
+
+### REQ-REPORT-9825-AUTH: QA split isolation before fitting
+Authenticate Exp9817 authority, public roster, protocol and Exp9823 static features
+by SHA256. Require exactly 900 unique ordered QA rows with sealed contiguous
+TRAIN450/CAL150/TEST300 roles. Derive only the 600 authorized TRAIN/CAL labels
+using Exp9817's sealed polarity rule; never open, hash, decode or derive TEST
+labels or the evaluator vault. Verify the pinned evaluator reference through the
+authenticated authority and bind all prediction seals to those public seals.
+
+### SCENARIO-REPORT-9825-AUTH
+Corrupt hashes, roles, IDs, feature names or nonfinite vectors fail closed before
+label derivation. Instrumented derivation sees exactly the authorized 600 IDs;
+forbidden evaluator paths, including symlinks, cannot be decoded.
+
+### REQ-REPORT-9825-FIT: Eleven prospective calibrated arms
+Reuse the read-only Exp9812 TRAIN-only linear ridge, KAN joint TSL and sparse
+variational additive GP implementations with ddof=0 and CAL-only temperature
+choices [.5,1,2,4]. Fit eight QA arms, donor seed830825. Keep three complete frozen
+source transforms, coefficients, temperatures and source policies unchanged:
+dialogue localized/combined and general localized, with zero QA fitting or
+temperature labels. Combined QA features count shared length once (29 columns).
+Preserve probability decisions p<=.1 accept, p>=.9 reject, otherwise abstain.
+
+### SCENARIO-REPORT-9825-FIT
+Changing CAL labels cannot alter TRAIN parameters; changing TEST features cannot
+alter fitted heads or CAL policies. Exported pure JSON reproduces all 9900
+probabilities. Frozen heads reproduce original source scoring exactly.
+
+### REQ-REPORT-9825-CAL: Three CAL-only selective risk comparisons
+Seal all 101 j/100 thresholds for alpha [.1,.2,.4], delta .05. Preserve Exp9817
+Hoeffding sqrt(log(101/.05)/(2*n)). Compute exact one-sided Clopper-Pearson with
+Bonferroni delta/101 and explicitly non-simultaneous single-cut delta comparison.
+Invert a lower-alternative uniform-mixture Bernoulli betting e-value at101/delta
+for a grid-adjusted risk upper bound. Separately expose SCoRE2603.24704 binary
+risk-adjusted e-values; distinguish that paper's expected deployment-risk control
+from the added PAC betting adaptation. Empty accepted sets have no certificate.
+Choose maximum accepted count then smallest threshold. CAL temperature reuse
+makes these descriptive comparisons, not independent TEST or joint-arm guarantees.
+
+### SCENARIO-REPORT-9825-CAL
+Independent binomial tails and numerical betting integration match exported
+bounds; zero-error, all-error, empty-set and small-n cases are covered. TEST
+labels never enter any certificate. Unadjusted comparisons cannot drive the
+simultaneous policy. No new test asserts wall-clock latency.
+
+### REQ-REPORT-9825-SEAL: Portable heads, predictions and honest provenance
+Emit fitted_heads.json, full900_predictions.json, test300_predictions.json and
+prediction_seal.json with SHA256 references, float64 companions, protocol and
+non-interfering TECP/EPR/HalluField feature-proxy diagnostics. Every artifact has
+cumulative phase timings and runner identity. Primary artifact9825 declares
+milestone2026.12.830, synthesis_only, no_model_load, seed830825, zero generation,
+zero TEST label accesses, required schema, checksum and measured work receipts.
+
+### SCENARIO-REPORT-9825-SEAL
+Independent cold replay refits all target heads, authenticates frozen sources,
+recomputes every probability and rejects rehashed prediction, policy or claim
+tampering. Actual CLI invocation is the applicable end-to-end check.
+
+### REQ-REPORT-9825-GATES: Current milestone only
+Readiness requires owned tests plus all AST-discovered test importers,100 percent
+owned statement coverage with zero exclusions, Ruff lint/format, strict mypy,
+spec coverage, independent cold replay, adversarial verifier max_severity0
+(info permitted) and strict verdict-row lint. Missing checks fail closed. Record
+.venv/bin/pytest tests/python -q once afterward in a600s non-blocking health_run,
+with ran/passed/failed/timeouts/wall_time_s and affects_gate=false. Every readiness
+artifact declares current_milestone_only_v1. Conductor owns ops/traceability edits.
+
+### SCENARIO-REPORT-9825-GATES
+Failed or absent owned checks prevent readiness; historical failures and timeouts
+never affect gates, scores or verdicts. Flush progress at phase boundaries and
+subprocess heartbeats. Stop after stable publication and passing owned tests.
