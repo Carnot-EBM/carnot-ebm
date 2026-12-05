@@ -127506,3 +127506,48 @@ produces a blocked verdict. Timing measurements are never unit-test gates.
   hashes, monotonic timings, final validation failure and both CLI entry paths.
 
 The conductor handles ops/status/traceability reconciliation after this task exits.
+
+### Exp9809 — V829 execution contract and six retained upstream assets
+
+- **REQ-REPORT-9809-AUTHORITY:** Qualify exactly thirteen ordered Exp9809–Exp9821
+  tasks for milestone 2026.12.829 by comparing the complete embedded design YAML,
+  activated queue, task digest and human table. Resolve rollover only through
+  byte-identical preserved V829 design/queue archives. Keep V780–V828 historical
+  sources byte-for-byte in data-driven v829-contract-inputs.json and private
+  copies. Authenticate preserved V828 design/queue, contract/capstone inputs,
+  Exp9796–Exp9808 and operational retrospective, preserving scientific nulls.
+  Read history.CAPSTONES[815] without modifying historical_contract_inputs.py
+  or any pre-existing shared Python module. Bind immutable static/online methods.
+- **REQ-REPORT-9809-RETENTION:** Directly authenticate Exp9774 runtime readiness,
+  dual-pass isolation and gpu1_fa_fp32_nographs_nb512; Exp9804 dialogue cohort,
+  roster, shards A/B/C, seal and evaluator-label SHA256; Exp9805–Exp9807 readiness,
+  300 items each, feature tables and raw-pair manifests; and Exp9799 frozen fitted
+  heads with static_predictions_ready_score=1. Hash evaluator labels as opaque
+  bytes without decoding their contents. No inference, refitting or label access.
+- **REQ-REPORT-9809-GATES:** Apply current_milestone_only_v1 to every readiness
+  artifact. Require tests for all V829-owned code and every existing importer
+  discovered by Python AST, zero pre-existing importers, 100.0 percent owned
+  statement coverage with zero exclusions, Ruff check/format, strict mypy, spec
+  coverage, independent cold replay, verifier_check with max_severity=0 and zero
+  warnings/criticals, and strict verdict-row lint. Missing checks fail closed.
+  Historical tests including E2E-018/021 and pytest tests/python -q run afterward
+  in a non-blocking health_run capped at 600s, recording ran, passed, failed,
+  timeouts, wall_time_s and affects_gate=false. Timing never affects readiness.
+- **REQ-REPORT-9809-PUBLICATION:** Publish a stable primary smaller than
+  10,485,760 bytes with bulky tables in hashed sidecars, all required schema
+  fields, seed 829809, synthesis_only, target_model=not_applicable_no_model_load,
+  MODEL_SPECS=[], generated_tokens=0, runner identity and cumulative monotonic
+  phase timings. Cold replay reauthenticates operands and recomputes reductions.
+  Emit complete_positive_v829_contract or complete_disqualified_v829_contract.
+- **SCENARIO-REPORT-9809-AUTHORITY:** Reject full-task mutations, shared edits,
+  historical hash drift and changed preserved archives; preserve all 49 roots,
+  V815 registration and immutable historical nulls across authority relocation.
+- **SCENARIO-REPORT-9809-RETENTION:** Verify all six direct assets and nested
+  reference bindings, reject changed readiness/sidecars, and instrument JSON
+  decoding to prove evaluator labels stay opaque.
+- **SCENARIO-REPORT-9809-GATES:** Exercise AST static/dynamic imports, absent or
+  failed checks, coverage gaps/exclusions, info-only and warning verifier reports,
+  health failures/timeouts and cumulative timings without latency assertions.
+- **SCENARIO-REPORT-9809-PUBLICATION:** Exercise real outside-checkout CLI replay,
+  rehashed claim tampering, sidecar/log drift, size limits, publication failures
+  and both CLI modes. Assert milestone=2026.12.829 and explicit model provenance.
