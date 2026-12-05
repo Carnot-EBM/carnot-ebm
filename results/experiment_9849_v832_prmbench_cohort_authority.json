@@ -1,0 +1,862 @@
+{
+  "MODEL_SPECS": [],
+  "admission_complete": false,
+  "admission_failure": "fewer than 600 unique questions after prior-public-corpus exposure rejection",
+  "category_counts": {
+    "circular": 0,
+    "confidence": 0,
+    "counterfactual": 0,
+    "deception": 0,
+    "domain_inconsistency": 0,
+    "missing_condition": 0,
+    "redundency": 0,
+    "step_contradiction": 0
+  },
+  "current_work_receipts": [
+    {
+      "generated_tokens": 0,
+      "inference_invoked": false,
+      "inference_weights_loaded": false,
+      "kwargs": {
+        "n_gpu_layers": 0,
+        "verbose": false,
+        "vocab_only": true
+      },
+      "model_reference": {
+        "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "operation": "embedded_tokenizer_metadata_read",
+      "scope": "current",
+      "state": "completed"
+    }
+  ],
+  "diagnostic_exp9843_roster_comparison": {
+    "available": true,
+    "exact_roster_parity": false,
+    "exposure_policy": "prior public roster included regardless of verdict",
+    "prior_question_count": 600,
+    "question_overlap_count": 0,
+    "reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9843_v831_prmbench_cohort_authority/public_roster.json",
+      "sha256": "sha256:4eb1c021f0a0d7f5ac94392a8a6955d48d57c31646123aa7ef69cdab71e6d546"
+    },
+    "used_as_positive_authority": false,
+    "verdict_consulted": false
+  },
+  "duration_s": 222.13100555189885,
+  "eligible_candidate_count": 88,
+  "evaluator_labels_reference": null,
+  "evaluator_labels_unopened": true,
+  "excluded_counts": {
+    "duplicate": 436,
+    "exposure": 3996,
+    "tokens": 61
+  },
+  "experiment_id": 9849,
+  "exposure_rejected_question_count": 610,
+  "exposure_scan_files_checked": 8,
+  "exposure_scan_wall_time_s": 1.343563378090039,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/prmbench_cohort_authority_9849.py,scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "tests/python/test_prmbench_cohort_authority_9849.py",
+        "-q"
+      ],
+      "name": "owned_tests",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/owned_tests.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/owned_tests.stdout",
+        "sha256": "sha256:62967ac6e0a056956a5ca103a46722da86b35e7bd19b952969de013a5b248ba4"
+      },
+      "timed_out": false,
+      "wall_time_s": 15.667533291038126
+    },
+    {
+      "executed_tests": [
+        "tests/python/test_prmbench_cohort_authority_9849.py"
+      ],
+      "importers": [],
+      "name": "ast_importer_check",
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "check",
+        "python/carnot/reporting/prmbench_cohort_authority_9849.py",
+        "scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py",
+        "tests/python/test_prmbench_cohort_authority_9849.py"
+      ],
+      "name": "ruff",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.016149332048371434
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/prmbench_cohort_authority_9849.py",
+        "scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py",
+        "tests/python/test_prmbench_cohort_authority_9849.py"
+      ],
+      "name": "format",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.0157720020506531
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/prmbench_cohort_authority_9849.py",
+        "scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py"
+      ],
+      "name": "mypy",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.6156602529808879
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_prmbench_cohort_authority_9849.py"
+      ],
+      "name": "spec_coverage",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/spec_coverage.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/spec_coverage.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.032166884979233146
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "data_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/coverage",
+          "sha256": "sha256:3998f6e3cb058aaea06be71917b46b7b9166189cf465d178d742a67dc1b7f765"
+        },
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/prmbench_cohort_authority_9849.py",
+            "statements": 263
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py",
+            "statements": 131
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-I",
+        "-c",
+        "import os,runpy; os.chdir(\"/tmp\"); runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py',run_name=\"__main__\")",
+        "--replay-work",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/work.json"
+      ],
+      "name": "outside_checkout_cold_replay",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/outside_checkout_cold_replay.stderr",
+        "sha256": "sha256:975617f9883b7af11976429b6b1650af0bbf9f97551a5b641acc61f489717084"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/outside_checkout_cold_replay.stdout",
+        "sha256": "sha256:6b8bdb2f9f7561614f9d908bf8a9c708b4131e3ff875a4f153d67cdddf08b312"
+      },
+      "timed_out": false,
+      "wall_time_s": 12.06364815402776
+    },
+    {
+      "eligible_candidate_count": 88,
+      "name": "cohort_admission",
+      "passed": false,
+      "required": 600
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "--json",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal_candidate.json"
+      ],
+      "critical_count": 0,
+      "max_severity": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "reports": [
+        {
+          "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal_candidate.json",
+          "exp_id": 9849,
+          "flag_count": 0,
+          "flags": [],
+          "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+          "honest_verdict": "complete_disqualified_v832_prmbench_cohort_authority",
+          "loaded": true,
+          "max_severity": -1,
+          "title": ""
+        }
+      ],
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal/adversarial.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal/adversarial.stdout",
+        "sha256": "sha256:963193c38d4bde2b62ebc3fd514ed314d33f1a015bf629c571b74103782c1cfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.21491565788164735,
+      "warning_count": 0
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal_candidate.json"
+      ],
+      "name": "row_lint",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/terminal/row_lint.stdout",
+        "sha256": "sha256:2a5acc7f6565e1cba7cebf220383f1fb8b6afbbc1ef9c87af7959b982029deda"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11497786804102361
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [],
+    "observed_test_failures": [],
+    "passed": [
+      "older_cohorts"
+    ],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_fever_gold_cohort_authority_9830.py",
+          "tests/python/test_halueval_qa_cohort_9817.py",
+          "tests/python/test_halueval_dialogue_cohort_9794.py",
+          "tests/python/test_ragtruth_cohort_9738.py",
+          "tests/python/test_ragtruth_cohort_v824_9750.py"
+        ],
+        "name": "older_cohorts",
+        "passed": true,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/health/older_cohorts.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/health/older_cohorts.stdout",
+          "sha256": "sha256:2ea91359ae3198cb91e3c6f486157be26fe85709a2276855cdf5ba287755dd2b"
+        },
+        "timed_out": false,
+        "wall_time_s": 20.032929898938164
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "name": "health",
+        "passed": false,
+        "returncode": -9,
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/health/health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/health/health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 160.0272041580174
+      }
+    ],
+    "timeouts": [
+      "health"
+    ],
+    "wall_time_s": 180.06097087799571
+  },
+  "honest_verdict": "complete_disqualified_v832_prmbench_cohort_authority",
+  "inference_substrate": "no_model_load_v832_prmbench_authority",
+  "inference_substrate_class": "no_model_load",
+  "inventory_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/exposure_inventory.json",
+    "sha256": "sha256:2a2762a4409002364ea1d5ec5a73fcf1ea337bbdc54e50e7903cadc96b1497a0"
+  },
+  "item_count": 0,
+  "max_total_tokens": 511,
+  "methodology": "Pinned local PRMBench JSONL, first differing error step after unchanged prefix. Both correct and error arms pass exact GGUF metadata-only tokenization <=512 before question deduplication and hash ranking. First600 questions alternate correct/error arms; TRAIN300/CAL100/TEST200 and three balanced200 shards. Public roles and both statistical plans sealed before evaluator labels are derived. Vault exclusively written and never reopened. No inference weights, forward passes, generations, detector efficacy or present certificate.",
+  "milestone": "2026.12.832",
+  "model_reference": {
+    "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+  },
+  "owned_statement_coverage": {
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/gates/coverage",
+      "sha256": "sha256:3998f6e3cb058aaea06be71917b46b7b9166189cf465d178d742a67dc1b7f765"
+    },
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/prmbench_cohort_authority_9849.py",
+        "statements": 263
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9849_v832_prmbench_cohort_authority.py",
+        "statements": 131
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [],
+  "phase_timing_basis": "Cumulative monotonic seconds from runner entry; exposure_scan_wall_time_s is a separate measured duration, never a gate",
+  "phase_timings_s": {
+    "artifact_gates": 42.06972295790911,
+    "authentication": 26.026659302879125,
+    "exposure_scan": 27.463687202893198,
+    "health_run": 222.13100501103327,
+    "owned_gates_and_replay": 41.73169330204837
+  },
+  "preconditions_checked": {
+    "contract": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9848_v832_contract.json",
+      "sha256": "sha256:8418a41f37ee50973ec20733f123c5e2578e45d398948f31026fd89a939387cc"
+    },
+    "model": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "public_seal": null,
+    "source": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/datasets--hitsmy--PRMBench_Preview/blobs/3efe79ff688751369da6161635c247318611032071ee46cde6a20a95125bc966",
+      "sha256": "sha256:3efe79ff688751369da6161635c247318611032071ee46cde6a20a95125bc966"
+    }
+  },
+  "preregistered_protocol": {
+    "bootstrap": {
+      "acceptance": "both lower bounds strictly >0, energy accepted-risk <= control accepted-risk; zero accepted fails; one frozen TEST evaluation",
+      "bounds": "quantile(draw deltas,[0.025,0.975]); AUROC energy-control; Brier control-energy",
+      "confidence": 0.95,
+      "draws": 10000,
+      "paired": true,
+      "quantile_method": "linear",
+      "replacement": true,
+      "required_for": [
+        "prospective_energy_increment_score",
+        "independent_generalization_score"
+      ],
+      "sample_size": 200,
+      "seed": 9849,
+      "shared_draws_across_arms": true,
+      "single_class_draws": "redraw until 10000 draws containing both classes; seed stream is fixed",
+      "tail": 0.025,
+      "unit": "independent PRMBench TEST200 question"
+    },
+    "calibration": {
+      "accept_lte": 0.1,
+      "criterion": "minimum logloss, ascending ties",
+      "reject_gte": 0.9,
+      "role": "CAL100 only",
+      "temperatures": [
+        0.5,
+        1,
+        2,
+        4
+      ]
+    },
+    "cross_dataset_transfer": {
+      "bootstrap": "10000 paired TEST200 draws shared across arms; seed9849; no TEST tuning",
+      "contrast": "Frozen source heads versus target TRAIN300 fit; shared unopened TEST200",
+      "rule": "Authenticate each frozen source head and transform; zero target fitting for transfer; retain source policy but claim no target certificate; compare four sources with target fit using the same unopened TEST200 and shared bootstrap draws",
+      "source": "Frozen V832 FEVER heads, subject to authenticated V832 retention",
+      "sources": [
+        {
+          "domain": "FEVER",
+          "experiment_id": 9838,
+          "milestone": "V831"
+        },
+        {
+          "domain": "QA",
+          "experiment_id": 9825,
+          "milestone": "V830"
+        },
+        {
+          "domain": "dialogue",
+          "experiment_id": 9812,
+          "milestone": "V829"
+        },
+        {
+          "domain": "general",
+          "experiment_id": 9799,
+          "milestone": "V828"
+        }
+      ],
+      "target": "V832 PRMBench reasoning steps",
+      "target_certificate_claimed": false
+    },
+    "fit": {
+      "ftol": 1e-12,
+      "gtol": 1e-07,
+      "initialization": "zeros",
+      "maxiter": 2000,
+      "objective": "mean binary logloss + 0.005*sum(nonintercept theta**2)",
+      "optimizer": "L-BFGS-B",
+      "same_optimizer_and_regularization": true,
+      "train": "TRAIN300 only",
+      "transform": "TRAIN mean/std ddof0; constant scale=1"
+    },
+    "formulas": {
+      "D_t": "logsumexp(z_(t+1))-z_t[a_t]; t=0..T-2, within response only",
+      "E_tok_t": "-z_t[a_t]",
+      "M_t": "-logsumexp(z_t)",
+      "ctx": "conditional minus unconditional at the same answer token t; PMI feature sign is delta_nll, not its negation",
+      "entropy_t": "-sum(softmax(z_t)*log_softmax(z_t))",
+      "max_pos_D": "max(0,max(D))",
+      "nll_t": "logsumexp(z_t)-z_t[a_t]",
+      "reductions": "answer positions only; float64; numpy quantile method=linear; std ddof=0; log1p(T)",
+      "softmax_energy_features": false,
+      "z_t": "full vocabulary logits at input position answer_start+t-1 predicting response token a_t; t=0..T-1"
+    },
+    "localized_contrastive_energy": [
+      "log1p_answer_length",
+      "mean_M",
+      "p90_M",
+      "p95_M",
+      "max_M",
+      "std_M",
+      "contrast_p95_minus_median_M",
+      "mean_abs_D",
+      "p95_abs_D",
+      "max_pos_D",
+      "signed_mean_D",
+      "mean_E_tok",
+      "p95_E_tok",
+      "mean_delta_M_ctx",
+      "p95_delta_M_ctx",
+      "mean_delta_E_tok_ctx"
+    ],
+    "online": {
+      "guard": "CAL100 logloss nonincrease accepts update, otherwise keep prior",
+      "prior": "Frozen V832 FEVER heads; no PRMBench TEST labels",
+      "release": "predict entire block before evaluator releases its labels; no future, CAL or TEST labels in fitting",
+      "retention": "fixed TEST200; never select on TEST",
+      "stream": "PRMBench TRAIN300 only; blocks of30 by answer length then selection order"
+    },
+    "primary_hypothesis": "localized_contrastive_energy improves independent TEST200 AUROC and Brier beyond probability_length_rich",
+    "probability_length_rich": [
+      "log1p_answer_length",
+      "mean_nll",
+      "p90_nll",
+      "p95_nll",
+      "max_nll",
+      "std_nll",
+      "mean_entropy",
+      "p90_entropy",
+      "p95_entropy",
+      "max_entropy",
+      "std_entropy",
+      "mean_delta_nll_ctx",
+      "p95_delta_nll_ctx",
+      "mean_delta_ent_ctx"
+    ],
+    "scientific_scores": "pre-registered only; no efficacy score measured by this authority",
+    "selection": {
+      "deduplication": "eligible candidates only; ascending SHA256(\"9849:cand:\"+source idx)",
+      "identity": "prmbench/preview:<source idx>",
+      "labels": "even selection_order correct y=0; odd error y=1; derive after authenticated public seal; vault never opened",
+      "question_identity": "SHA256(NFKC/casefold/collapsed whitespace question)",
+      "rank": "ascending SHA256(\"9849:rank:\"+question_sha256); first600; both arms eligible before selection",
+      "roles": "0:300 TRAIN300; 300:400 CAL100; 400:600 TEST200; successive200 shards A/B/C",
+      "seed": 9849
+    },
+    "selective_certification": {
+      "acceptance": "p(error)<=j/100; choose largest certified coverage; ascending threshold ties; empty set uncertifiable",
+      "alpha": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "calibration_role": "CAL100 only",
+      "delta": 0.05,
+      "grid": [
+        0.0,
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.18,
+        0.19,
+        0.2,
+        0.21,
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.26,
+        0.27,
+        0.28,
+        0.29,
+        0.3,
+        0.31,
+        0.32,
+        0.33,
+        0.34,
+        0.35,
+        0.36,
+        0.37,
+        0.38,
+        0.39,
+        0.4,
+        0.41,
+        0.42,
+        0.43,
+        0.44,
+        0.45,
+        0.46,
+        0.47,
+        0.48,
+        0.49,
+        0.5,
+        0.51,
+        0.52,
+        0.53,
+        0.54,
+        0.55,
+        0.56,
+        0.57,
+        0.58,
+        0.59,
+        0.6,
+        0.61,
+        0.62,
+        0.63,
+        0.64,
+        0.65,
+        0.66,
+        0.67,
+        0.68,
+        0.69,
+        0.7,
+        0.71,
+        0.72,
+        0.73,
+        0.74,
+        0.75,
+        0.76,
+        0.77,
+        0.78,
+        0.79,
+        0.8,
+        0.81,
+        0.82,
+        0.83,
+        0.84,
+        0.85,
+        0.86,
+        0.87,
+        0.88,
+        0.89,
+        0.9,
+        0.91,
+        0.92,
+        0.93,
+        0.94,
+        0.95,
+        0.96,
+        0.97,
+        0.98,
+        0.99,
+        1.0
+      ],
+      "legacy_hoeffding_scrc": {
+        "citation": "https://arxiv.org/abs/2512.12844",
+        "formula": "min(1,k/n+sqrt(log(101/.05)/(2*n))); n=0 uncertifiable"
+      },
+      "pac_betting_comparison": {
+        "citation": "https://arxiv.org/abs/2010.09686",
+        "formula": "E(r)=integral_0^r q^k*(1-q)^(n-k)dq/[r^(k+1)*(1-r)^(n-k)]; upper solves logE=log(101/.05); n=0 uncertifiable; k=n upper=1",
+        "scope": "Added lower-alternative uniform Bernoulli mixture; not SCoRE theorem"
+      },
+      "safer_clopper_pearson": {
+        "citation": "https://arxiv.org/abs/2510.10193",
+        "formula": "n=accepted CAL count; k=accepted errors; upper=1 if k=n else beta.isf(.05/101,k+1,n-k); certify upper<=alpha",
+        "scope": "SAFER-inspired fixed-grid accepted-risk adaptation, not reproduction of its sample-then-filter theorem"
+      },
+      "score_evalue": {
+        "citation": "https://arxiv.org/abs/2603.24704",
+        "formula": "Eq4.1: for hypothetical test score s and loss l in[0,1], choose largest j with sum_i[y_i*1(p_i<=j/100)]+l*1(s<=j/100)<=101*alpha; e_l(s)=101*1(s<=j/100)/(sum_i[y_i*1(p_i<=j/100)]+l); no feasible j ->0; zero denominator ->infinity; e(s)=inf_l e_l(s); deploy if e(s)>=1/alpha",
+        "scope": "Expected marginal deployment risk; not a conditional accepted-risk PAC certificate"
+      },
+      "target_certificate_claimed": false,
+      "validity": "Freeze score transforms before target calibration; CAL reuse or unverified exchangeability prevents independent certification; report violations separately"
+    },
+    "standard_protocol": {
+      "comparison": "Exp9830 feature, logistic-fit and SAFER/SCoRE/PAC-betting/SCRC plans with role sizes adapted",
+      "temperature_role": "CAL100 only; adaptive reuse reported, no pure certificate"
+    },
+    "stepwise_marginal_information_gain": {
+      "citation": "https://arxiv.org/abs/2602.01034",
+      "formula": "L_k=mean_j log p(reference_answer_j | question, reasoning_prefix_1:k, reference_answer_<j); MIG_k=max(0,L_k-max_{i<k} L_i)",
+      "measured": false,
+      "scope": "Separate future diagnostic requiring a reference answer and extra teacher-forced passes; current step-energy delta is not MIG; never read evaluator labels or claim measured MIG in this authority"
+    },
+    "tail_crc_diagnostics": {
+      "calibration": "CAL100 only on frozen scores; wrong-submission loss y*1(score<=threshold); finite-sample CRC correction (sum_loss+1)/101",
+      "certificate_claimed": false,
+      "citation": "https://arxiv.org/abs/2611.31065v3",
+      "publication": "2026-11",
+      "scope": "Step-level diagnostics adapting answer-tail statistics; no solver adaptation or theorem reproduction",
+      "score": "mean largest ceil(0.1*T) answer-token NLL values; compare mean/sum NLL and tail entropy"
+    },
+    "templates": {
+      "L_pad": 512,
+      "add_bos": false,
+      "answer_range": "step tokens including tokenized leading space; exclude terminal newline; reject merged boundaries; at least2 tokens",
+      "conditional": "Question: {question}\nPrior steps:\n{prefix}\nNext step: {step}\n",
+      "conditional_without_prior": "Question: {question}\nNext step: {step}\n",
+      "special": false,
+      "unconditional": "Next step: {step}\n"
+    },
+    "zero_leakage_pure_cal100": {
+      "alpha": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "calibration_role": "CAL100 only",
+      "comparisons": [
+        "SAFER grid-adjusted CP",
+        "SCoRE marginal-risk e-values",
+        "PAC betting comparison",
+        "SCRC Hoeffding"
+      ],
+      "delta": 0.05,
+      "e_closure_recertification": {
+        "alpha": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "certificate_claimed": false,
+        "citation": "https://arxiv.org/abs/2610.35821",
+        "plan": "For the known bounded wrong-submission loss family, recertify normalized-loss e-values over each hypothetical augmented sample using unused expected-risk budget, then select only actions certified by that enlarged menu; compare against unrecertified CRC on identical TEST200 draws",
+        "role": "CAL100 only; frozen TRAIN transforms, heads, temperatures and quantile sequence",
+        "scope": "Expected loss under finite exchangeability; CP accepted-risk FWER remains a separate guarantee; no theorem claiming uniform CP slack improvement"
+      },
+      "fst_cp": {
+        "cal100_access_for_sequence": false,
+        "care_citation": "https://arxiv.org/abs/2606.08969",
+        "citation": "https://arxiv.org/abs/2609.37493",
+        "delta_family": "0.05/(number of frozen heads * 3 risk targets); no threshold-grid divisor within a sequence",
+        "empty": "n=0 stops the sequence; do not skip or change sequence using CAL scores or outcomes; TRAIN quantiles cannot guarantee nonempty CAL support",
+        "nonempty_cal_support_guaranteed": false,
+        "ordering": "ascending empirical TRAIN300 OOF score quantiles; numpy quantile method=linear; retain first occurrence of ties; fixed before any CAL100 access",
+        "quantiles": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "rule": "At each threshold n=accepted CAL100, k=errors; upper=1 for n=0 or k=n, else beta.isf(delta_family,k+1,n-k); stop at first upper>alpha; choose last passed; first failure gives no certificate",
+        "scope": "Fixed-sequence CP adaptation for independent question units; no present certificate",
+        "sequence_source": "TRAIN300 OOF scores only"
+      },
+      "restrictions": "CAL100 used only for threshold certification; no temperature, feature, head or sequence selection; TEST200 once after freezing",
+      "temperature": {
+        "assignment": "Within each parity class in selection_order, round-robin fold=index_within_class%5",
+        "candidates": [
+          0.5,
+          1,
+          2,
+          4
+        ],
+        "criterion": "minimum pooled300 OOF logloss; ascending ties",
+        "folds": 5,
+        "refit": "Freeze OOF temperature; refit transforms and heads on all TRAIN300 before CAL100 access",
+        "role": "TRAIN300 only",
+        "training": "For each fold, fit transforms and heads on other240 only; predict held-out60"
+      }
+    }
+  },
+  "prmbench_cohort_authority_ready_score": 0,
+  "prose_shingle_overlap_count": 0,
+  "protocol_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/protocol.json",
+    "sha256": "sha256:4d3c9bb6935f4258c2d13bbe3665e83540c4250ef94de6f0225e6f5ed5fa30c5"
+  },
+  "public_roster_reference": null,
+  "random_seed": 9849,
+  "reproducibility_checksum": "sha256:0a2f2d07f82f5bf20bb8f24e62b893bb2dbf93b04b977a83447acf13c03655c7",
+  "role_counts": {},
+  "roles_sealed_before_label_access": false,
+  "root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "rows": [],
+  "run_date": "2026-12-05",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "pid": 3716934,
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]"
+  },
+  "sample_size_budget": {
+    "CAL": 100,
+    "TEST": 200,
+    "TRAIN": 300,
+    "correct": 300,
+    "error": 300,
+    "independent_queries": 600,
+    "shards": [
+      200,
+      200,
+      200
+    ]
+  },
+  "seal_reference": null,
+  "shard_a_reference": null,
+  "shard_b_reference": null,
+  "shard_c_reference": null,
+  "source_id_overlap_count": 0,
+  "source_reference": {
+    "path": "/home/ianblenke/.cache/huggingface/hub/datasets--hitsmy--PRMBench_Preview/blobs/3efe79ff688751369da6161635c247318611032071ee46cde6a20a95125bc966",
+    "sha256": "sha256:3efe79ff688751369da6161635c247318611032071ee46cde6a20a95125bc966"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "gguf_tokenizer_metadata_only"
+  },
+  "task_classification": "synthesis_only",
+  "task_id": "exp9849-prmbench-cohort-authority",
+  "verdict_class": "disqualified",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9849_v832_prmbench_cohort_authority/invocations/1796514332127987913/work.json",
+    "sha256": "sha256:06de7b47d5199aacb1582d15f80aab84222ae4c3d339d05d86b43eb12412edc7"
+  }
+}
