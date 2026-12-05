@@ -127686,3 +127686,42 @@ The conductor handles ops/status/traceability reconciliation after this task exi
   importers, verifier warnings/info, health failures/timeouts and CLI modes.
 
 The conductor handles ops/status/traceability reconciliation after this task exits.
+
+### Exp9814 — V829 one-shot dialogue decision audit
+
+- **REQ-REPORT-9814-SEALS:** Authenticate pinned Exp9804 authority, Exp9810
+  admission and Exp9812/9813 seals, all linked predictions and protocol before
+  one durable evaluator opening. Record strictly ordered monotonic timestamps;
+  replay uses hashed retained TEST300 labels and never reopens the evaluator.
+- **REQ-REPORT-9814-SCIENCE:** Evaluate all ten static and eight block-15 online
+  arms on exactly 300 independent dialogue queries. Use 10000 shared paired
+  bootstrap draws, seed9804, linear quantiles [.025,.975], redrawing single-class
+  draws. Static energy must beat both probability_length_rich and energy_donor
+  in AUROC and Brier lower bounds, accept nonempty support and have no greater
+  accepted error. Independent generalization additionally beats prevalence in
+  Brier. Each of three prespecified adaptive energy arms must beat both frozen
+  general prior and adaptive probability/length in AUROC and Brier and accept
+  nonempty support. Any zero scientific score requires the complete null verdict.
+- **REQ-REPORT-9814-REPORT:** Report frozen general transfer versus matched
+  dialogue heads, risk violations without target certification, sealed CAL150
+  SCRC thresholds for alpha .1/.2/.4, descriptive CRC feasibility, length tertiles,
+  V829–V825 shadows and deferred leads, all diagnostics affects_gate=false.
+  Emit 300 identical rows/per_unit_rows and explicit no-model provenance.
+- **REQ-REPORT-9814-GATES:** Apply current_milestone_only_v1: owned pytest and
+  AST-discovered importing tests, 100% owned statements with zero exclusions,
+  ruff, formatting, strict mypy, spec coverage, cold replay, verifier severity0
+  and strict row lint. Run repository health once afterward under a 600s cap,
+  record failures/timeouts without affecting scores. Artifacts carry cumulative
+  monotonic phase timings, runner identity and authenticated evidence references.
+- **SCENARIO-REPORT-9814-SEALS:** Spy on evaluator reads, reject rehashed
+  exposure and prediction identity tampering, allow exactly one opening and
+  reject replay drift without reopening the evaluator.
+- **SCENARIO-REPORT-9814-SCIENCE:** Compare bootstrap to independent rank and
+  Brier calculations, test tied ranks/single-class redraws, every score operand,
+  zero acceptance, transfer controls and all three adaptive energy arms.
+- **SCENARIO-REPORT-9814-REPORT:** Verify exact 300-row support, all static/online
+  metrics, sealed SCRC selections including empty sets and risk violations,
+  descriptive slices, shadows, deferred leads and artifact size.
+- **SCENARIO-REPORT-9814-GATES:** Exercise missing/failed gates, coverage gaps,
+  AST import discovery, non-blocking failed/timed-out health, real CLI cold
+  replay, and final artifact adversarial/row checks.
