@@ -23905,3 +23905,4 @@ code |
 | 2026-12-05 20:18 UTC | Exp9842: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 91 passed, 1 warning in 34.05s |
 | 2026-12-05 20:38 UTC | Exp9843: Seal 600 completely unexposed, unique-que | OK | 94 passed, 1 warning in 14.63s |
 | 2026-12-05 20:41 UTC | Exp9844: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9843-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-05 20:43 UTC | Exp9845: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9843-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
