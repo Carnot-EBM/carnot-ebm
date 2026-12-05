@@ -128512,3 +128512,38 @@ retains command output hashes and bounds long subprocesses with heartbeats.
 - **SCENARIO-REPORT-9830-GATES:** Local CLI fixtures exercise positive/null,
   missing checks, health isolation, AST imports and rehashed scientific tampering;
   independent cold replay on cached real data validates the published authority.
+
+### Exp9831: V830 FEVER Gold Evidence Shard A logits
+
+- **REQ-REPORT-9831-AUTH:** Authenticate retained Exp9774 SHA256 d25229b4,
+  its GPU1 flash-attention FP32 no-graphs nb512 memory-clear runtime, pinned
+  GGUF/libggml bytes, and Exp9830 public shard A and preregistered protocol.
+  Require 300 ordered distinct fever/gold TRAIN450 evidence/claim identities,
+  identical claim token suffixes and literal Evidence/Claim templates at <=512
+  tokens. Never open evaluator labels or follow their references.
+- **SCENARIO-REPORT-9831-AUTH:** Reject hash/config/token/template drift,
+  annotations, blank grounding, wrong devices and label paths before access.
+- **REQ-REPORT-9831-FEATURES:** Collect two independent padded forwards per
+  item under one exclusive GPU1 GpuLease and one frozen resident model, zero
+  generation. Reduce claim positions only in float64 with the preregistered
+  localized energy, probability/length and raw energy feature order/formulas.
+- **SCENARIO-REPORT-9831-FEATURES:** Independent full-vocabulary fixtures
+  verify spill next-position normalizers, context deltas and single-token claims.
+- **REQ-REPORT-9831-ARCHIVE:** Durably checkpoint each completed item; archive
+  30 evenly spaced float32 dual-pass .npy pairs with SHA256 references. Repeat
+  six archived pairs and require bit-exact logits (612 total forwards, including
+  600 collection forwards). Record before/during/after nvidia-smi telemetry,
+  monotonic cumulative phases, invocation receipts and <=60s flushed heartbeats.
+  Always unload the model and release its lease, preserving failed work.
+- **SCENARIO-REPORT-9831-ARCHIVE:** Fixtures exercise all300 checkpoints,
+  all30 archives, six repeats, partial failure cleanup and rehashed raw tampering.
+- **REQ-REPORT-9831-GATES:** Use current_milestone_only_v1: owned tests plus
+  every AST-discovered existing importer, 100% owned statements without
+  exclusions, ruff/format/strict mypy/spec coverage, independent cold replay,
+  verifier_check max_severity zero (info allowed) and strict verdict row lint.
+  Missing checks fail readiness. Run the full Python suite once afterward in
+  a <=600s non-gating health_run recording failures/timeouts. Publish identity,
+  cumulative phases and gate policy in readiness evidence; timings are reported
+  observations and never unit-test latency assertions.
+- **SCENARIO-REPORT-9831-GATES:** Exercise real CLI routing, fail-closed
+  readiness, label-free replay, warning/info handling and health independence.
