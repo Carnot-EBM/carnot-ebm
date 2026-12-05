@@ -25126,3 +25126,15 @@ Added [the execution review](../results/operational_retro_2026_12_830.json) for 
 - 2026-12-05: Exp9842: Implement TAUTOLOGY-clean zero-unsafe pure-Rust FEVER Gold Evidence calibrated energy-head, KAN-TSL, 3-source transfer, Pure-CAL150 FST-CP (2609.37493), SAFER, SCoRE, and SCRC scorer in crates/carnot-core/src/bin/contrastive_energy_9842.rs proving <=1e-12 float64 parity across all 900 items (✅ Complete) — honest_verdict=complete_positive_v831_fever_rust_parity; results/experiment_9842_v831_fever_rust_parity.json
 - 2026-12-05: Exp9843: Seal 600 completely unexposed, unique-question step-level math/logic reasoning items from cached hitsmy/PRMBench_Preview (<=512 Qwen3.8-27B tokens on both arms, 50/50 correct/error across 8 error types, TRAIN300/CAL100/TEST200, pure-CAL100 FST-CP preregistered, fast bounded exposure scan) (⚠️ Research Finding) — honest_verdict=complete_disqualified_v831_prmbench_cohort_authority; results/experiment_9843_v831_prmbench_cohort_authority.json
 - 2026-12-05: Exp9847: Unconditionally reconcile all 13 V831 outcomes (Exp9835-Exp9847), recompute stable G1-G4 via publication_gate.py --json, preserve V789-V830 lineage read-only, explicitly assert milestone==2026.12.831, and freeze honest continuation boundaries for V832 under current_milestone_only_v1 (✅ Complete) — honest_verdict=complete_positive_v831_reconciliation; results/experiment_9847_v831_capstone.json
+
+
+## 2026-12-05 UTC — Milestone 2026.12.831 operational retrospective
+
+Recorded `results/operational_retro_2026_12_831.json` from the supplied timing
+evidence, preserving every locked field: 60.2 minutes, 10 completed experiments,
+and 2 compute-bound experiments. Exp9841 is the longest listed compute-bound
+entry at 12.26 minutes; phase timings and the other compute-bound entry are
+unavailable. GPU efficiency and parallel-model runner use remain unassessed
+because monitoring and concurrency evidence are absent. The next tooling
+priority is a complete phase-timing ledger with GPU and runner metadata.
+Time savings remain unquantified; the artifact uses a zero placeholder.

@@ -20648,3 +20648,21 @@ The [retrospective artifact](../results/operational_retro_2026_12_829.json) pres
 The [operational review](../results/operational_retro_2026_12_830.json) retains the locked observations and compute-bound classifications. Its recommendations address timing attribution, missing GPU telemetry, and conditional preparation reuse. The supplied record cannot resolve utilization efficiency or parallel-runner compliance. This task updates operational records only; implementation behavior, capability requirements, and traceability assertions are unchanged.
 
 Document write-guard and commit-lint unit checks passed. Artifact shape, bounded numeric sources, immutable locked fields, original log prefixes, protected file hashes, and whitespace checks passed. The full spec audit fails on absent references in unchanged tests. Reconciliation timed out in the freshness phase after flagging the architecture record. The E2E plan has no affected runtime scenario for this JSON and prose update.
+
+
+## 2026-12-05 UTC — Milestone 2026.12.831 operational retrospective recorded
+
+The retrospective artifact and append-only research-log entry are recorded.
+Locked timing values and task classifications are preserved. GPU efficiency,
+parallel-model runner compliance, and acceptance counts remain unassessed
+from the supplied evidence. Phase timing and GPU/runner telemetry are proposed
+for the next milestone; savings are unquantified. This update changes records
+and documentation only.
+
+Focused timing-fallback and document-guard tests pass. Artifact validation,
+locked-field preservation, append-only edits, protected-file hashes, whitespace,
+and scoped spec tracing pass. The whole-repository spec audit reports missing
+references in unchanged tests. Reconciliation was stopped during its freshness
+scan after it reported a stale architecture date. The E2E plan has no affected
+runtime case for this record-only update. Capability requirements and code
+traceability remain unchanged.

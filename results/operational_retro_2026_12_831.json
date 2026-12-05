@@ -1,0 +1,61 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.831",
+  "generated_at": "2026-12-05T21:04:56Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 60.2,
+  "experiments_completed": 10,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9841: Benchmark native flash_attn=True L_pad=512 complete-service cost on FEV",
+      "duration_minutes": 12.26,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9839: Run cross-corpus shifted FR-11 continuous self-learning (V830 HaluEval/",
+      "duration_minutes": 11.53,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9838: Fit and seal 12 prospective calibrated FEVER Gold Evidence static & 3-s",
+      "duration_minutes": 10.81,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9835: Qualify 13-task V831 contract with read-only historical_contract_inputs",
+      "duration_minutes": 5.15,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9837: Advance Victris continuous self-learning (FR-11) to v32_exp9837 with Lo",
+      "duration_minutes": 5.04,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 10 experiments in 60.2 minutes, including 2 compute-bound experiments. Exp9841 is the longest listed compute-bound entry at 12.26 minutes, but its phase costs and the other compute-bound entry are absent. GPU efficiency and DualGPURunner compliance cannot be assessed from the supplied evidence.",
+  "bottlenecks_identified": [
+    "Exp9841 is the longest listed compute-bound entry at 12.26 minutes. Its title identifies native flash-attention complete-service benchmarking, but no phase breakdown establishes why it took that long; loading, inference, validation, and artifact costs remain unattributed.",
+    "Synthesis-only Exp9839 took 11.53 minutes and Exp9838 took 10.81 minutes. These are substantial listed execution costs with unknown causes; synthesis tasks have no GPU execution path.",
+    "Timing relies on disk-mtime reconstruction. Missing phase spans and the unlisted compute-bound entry limit root-cause analysis and comparison across compute-bound tasks.",
+    "GPU utilization: no data available this milestone because the GPU monitor was unavailable. Compute-bound utilization efficiency remains unassessed.",
+    "DualGPURunner compliance: no data available this milestone for concurrently loaded model counts or runner selection. Whether any qualifying parallel-model task failed to engage it is unknown."
+  ],
+  "improvements_suggested": [
+    "Add a milestone-scoped timing ledger with monotonic start/end events and launch, model-load, compute, validation, and artifact-write spans for every experiment. Keep task classification and identify reconstructed timings explicitly.",
+    "Restore GPU sampling for compute-bound runs and record monitoring coverage, concurrently loaded model counts, and runner selection. Represent absent telemetry as unknown in future artifacts.",
+    "Profile Exp9841 by phase before changing the benchmark. Use measured phase costs to target the dominant avoidable overhead while preserving validation.",
+    "Measure the synthesis phases in Exp9839 and Exp9838, then test reuse of unchanged, provenance-validated inputs where dependencies permit. Treat reuse as a proposed optimization until a controlled comparison shows a benefit.",
+    "Check DualGPURunner use only when multiple models are loaded in parallel; a single-model GGUF task may correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument complete experiment and phase timings so the next milestone can attribute compute and synthesis costs directly.",
+    "Restore GPU telemetry with concurrent-model and runner metadata to make utilization and DualGPURunner checks evidence-based.",
+    "Use phase profiles of Exp9841, Exp9839, and Exp9838 to choose and measure an overhead reduction without weakening validation."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Elapsed timings identify profiling targets but do not establish causes, GPU efficiency, parallel-model failures, or acceptance results. The locked GPU-idle flag remains unchanged despite absent monitoring. The savings estimate is zero as an unquantified placeholder because the supplied evidence contains no measured optimization comparison."
+}

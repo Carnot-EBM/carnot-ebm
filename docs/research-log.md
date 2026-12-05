@@ -8115,3 +8115,11 @@ The locked record reports 13 completed experiments over 192.8 minutes, including
 - acceptance: no data available this milestone; M/N criteria met cannot be established from experiment completion.
 
 The operational review covers 13 completed experiments over 169.9 minutes, including 5 compute-bound tasks. The supplied record does not identify parallel model loading or runner selection, so it cannot establish a DualGPURunner failure. Follow-up tooling should record phase spans and GPU samples, then use those profiles to decide whether preparation reuse merits a trial. The evidence supports no numerical savings forecast.
+
+
+### Milestone 2026.12.831
+
+- exp_range: exp9835-exp9841 (bounds of the supplied timing-listed entries; the full completed range is unavailable)
+- theme: Operational timing review of native service benchmarking and synthesis work.
+- key result: Exp9841 is the longest listed compute-bound entry; missing phase, GPU, and model-concurrency evidence prevents a causal efficiency finding. Direct timing and utilization records are the next tooling priority.
+- acceptance: no data available this milestone (M/N criteria were not supplied; experiment completion does not establish acceptance).
