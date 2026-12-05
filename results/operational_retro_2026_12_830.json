@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.830",
+  "generated_at": "2026-12-05T14:44:17.470755Z",
+  "retro_type": "operational_in_progress",
+  "summary": "The locked record covers 13 completed experiments over 169.9 minutes, including 5 compute-bound tasks. Exp9828 has the longest listed compute-bound interval, followed by Exp9832, Exp9833, and Exp9831; the reconstructed timings do not explain their durations. GPU monitoring: no data available this milestone.",
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9828: Benchmark native flash_attn=True L_pad=512 complete-service cost on Hal",
+      "duration_minutes": 18.08,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9832: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 17.74,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9833: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 17.59,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9831: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 17.43,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9822: Qualify 13-task V830 contract with read-only historical_contract_inputs",
+      "duration_minutes": 12.76,
+      "compute_bound": false
+    }
+  ],
+  "bottlenecks_identified": [
+    "The longest listed compute-bound intervals belong to complete-service benchmarking (Exp9828) and deterministic dual-pass logit collection (Exp9832, Exp9833, Exp9831). These are profiling priorities; the data does not establish avoidable overhead.",
+    "Disk-mtime reconstruction supplies no phase breakdown for setup, model loading, inference, validation, or artifact writes. This prevents attribution of the longest durations.",
+    "The unavailable GPU monitor leaves compute-bound utilization efficiency unassessed.",
+    "Parallel model-loading and runner-selection evidence: no data available this milestone. No missed DualGPURunner invocation can be established."
+  ],
+  "improvements_suggested": [
+    "Write direct task start/end receipts and phase spans for setup, model loading, inference, validation, and artifact writes. Label reconstructed intervals as fallback evidence.",
+    "Collect task-linked GPU utilization and active-device samples during compute-bound phases. Keep missing telemetry explicit and evaluate GPU-idle alerts only for compute-bound work.",
+    "Profile the repeated dual-pass collections before testing shared immutable preparation or warm model reuse. Require measured repeated setup cost, preserve deterministic outputs, and retain complete-service cost accounting.",
+    "Record simultaneous loaded-model counts, device assignments, and actual runner selection. Check DualGPURunner use only when multiple models are loaded in parallel; single-model work may use one GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add direct phase timing receipts, starting with the complete-service benchmark Exp9828.",
+    "Restore task-linked GPU monitoring and record model concurrency and runner choice so utilization and DualGPURunner eligibility can be assessed.",
+    "Use profiles from Exp9832, Exp9833, and Exp9831 to test preparation reuse only if repeated setup cost is measured, with determinism and complete-service accounting preserved."
+  ],
+  "compute_bound_experiments_count": 5,
+  "gpu_idle_on_compute_bound_tasks": false,
+  "meta_reflection": "The savings field is an unquantified placeholder; the supplied evidence supports no measured or forecast percentage. The locked false GPU-idle flag is preserved as supplied, but it cannot establish efficient utilization without monitoring; parallel-runner compliance also remains unassessed. Experiment completion does not establish acceptance, and the visible timing endpoints do not establish the full milestone experiment range.",
+  "total_wall_time_minutes": 169.9,
+  "experiments_completed": 13,
+  "estimated_time_savings_pct": 0,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false
+}

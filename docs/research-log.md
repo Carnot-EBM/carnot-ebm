@@ -8105,3 +8105,13 @@ See [the operational retrospective](../results/operational_retro_2026_12_817.jso
 - acceptance: no data available this milestone (M/N criteria met are not reported).
 
 The locked record reports 13 completed experiments over 192.8 minutes, including 5 compute-bound tasks. GPU monitoring: no data available this milestone. Next, capture phase durations and task-linked GPU and runner evidence, then profile the longest task before testing setup reuse. The retrospective supports no quantified time-savings claim.
+
+
+### Milestone 2026.12.830
+
+- exp_range: exp9822-exp9833 (bounds of supplied timing entries only; full milestone range unavailable).
+- theme: Execution cost of complete-service benchmarking and frozen dual-pass logit collection.
+- key result: Exp9828 has the longest listed compute-bound interval; timing reconstruction and missing GPU monitoring leave its cause and utilization efficiency unresolved.
+- acceptance: no data available this milestone; M/N criteria met cannot be established from experiment completion.
+
+The operational review covers 13 completed experiments over 169.9 minutes, including 5 compute-bound tasks. The supplied record does not identify parallel model loading or runner selection, so it cannot establish a DualGPURunner failure. Follow-up tooling should record phase spans and GPU samples, then use those profiles to decide whether preparation reuse merits a trial. The evidence supports no numerical savings forecast.
