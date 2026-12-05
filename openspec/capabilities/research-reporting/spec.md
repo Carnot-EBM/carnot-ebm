@@ -128547,3 +128547,42 @@ retains command output hashes and bounds long subprocesses with heartbeats.
   observations and never unit-test latency assertions.
 - **SCENARIO-REPORT-9831-GATES:** Exercise real CLI routing, fail-closed
   readiness, label-free replay, warning/info handling and health independence.
+
+### Exp9832: V830 FEVER Gold Evidence Shard B logits
+
+- **REQ-REPORT-9832-AUTH:** Authenticate Exp9774 SHA256 d25229b4 and its
+  pinned GGUF/libggml bytes. Read only Exp9830 shard_b_reference and
+  preregistered_protocol; require shard SHA256 57a7b57a, 300 distinct ordered
+  fever/gold items 300:600, TRAIN450 then CAL150 roles, literal Evidence/Claim
+  templates and identical claim token suffixes within512 tokens. Reject label
+  paths before reading or hashing; evaluator_labels.json remains unopened.
+- **SCENARIO-REPORT-9832-AUTH:** Reject hash/config/template/token/role drift,
+  annotations, empty evidence/claims, wrong devices and forbidden label access.
+- **REQ-REPORT-9832-FEATURES:** Under one exclusive GPU1 GpuLease load frozen
+  Qwen3.8-27B Q4_K_M once, flash_attn=true, CUDA_VISIBLE_DEVICES=1,
+  GGML_CUDA_DISABLE_GRAPHS=1, GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F=1,
+  CUBLAS_WORKSPACE_CONFIG=:4096:8, n_batch=n_ubatch=pad_length=512.
+  Clear memory before each conditional/unconditional forward. Generate zero
+  tokens; calculate preregistered claim-only features using float64 reductions.
+- **SCENARIO-REPORT-9832-FEATURES:** Independent full-vocabulary fixtures
+  verify next-position spill, context deltas and single-token claims.
+- **REQ-REPORT-9832-ARCHIVE:** Durably checkpoint all300 items/600 collection
+  forwards; SHA256-bind30 evenly spaced raw float32 .npy dual-pass pairs.
+  Repeat six archived pairs (12 extra forwards), requiring zero absolute logit
+  error. Record before/during/after nvidia-smi telemetry, invocation receipts,
+  runner identity and cumulative monotonic phase timings. Flush every operation
+  boundary and at least every60s. Always unload/release, preserving failed work.
+- **SCENARIO-REPORT-9832-ARCHIVE:** Exercise300 checkpoints,30 archives,
+  six exact repeats, partial cleanup and rehashed raw-logit tamper rejection.
+- **REQ-REPORT-9832-GATES:** current_milestone_only_v1 requires owned tests
+  and every AST-discovered existing importer test,100% owned statements with
+  zero exclusions, ruff/format/strict mypy/spec coverage, independent cold
+  replay, verifier_check max_severity=0 with zero warnings/criticals (info is
+  allowed), and strict verdict row lint. Missing checks fail readiness.
+  Run historical/full Python suites once afterward in a non-gating health_run
+  capped600s, recording ran/passed/failed/timeouts/wall_time_s/affects_gate=false.
+  All readiness artifacts carry gate policy and measured phase/runner identity.
+  Publish the required positive/null Exp9832 artifact; timings never gate tests.
+- **SCENARIO-REPORT-9832-GATES:** Check CLI routing, fail-closed readiness,
+  unexcluded owned coverage, label-free replay, informational severity,
+  monotonic phases and health failures independent of readiness.
