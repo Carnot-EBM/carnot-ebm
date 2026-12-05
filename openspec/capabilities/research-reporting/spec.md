@@ -128691,3 +128691,31 @@ retains command output hashes and bounds long subprocesses with heartbeats.
 - **SCENARIO-REPORT-9835-GATES:** Reject missing or failed current checks and
   rehashed replay tampering; health failures and durations leave gates intact.
   Keep the primary below 10,485,760 bytes with all required provenance fields.
+
+
+## V832 contract qualification (Exp9848, 2026-12-05)
+
+- **REQ-REPORT-9848-AUTHORITY:** Authenticate the V832 design and active queue
+  by SHA256, require byte-exact embedded YAML parity, milestone 2026.12.832,
+  exactly Exp9848–Exp9860 in declared order, and each downstream gate field
+  declared in an earlier task's REQUIRED ARTIFACT FIELDS. Resolve preserved
+  V832 archives after rollover without accepting changed authority bytes.
+- **REQ-REPORT-9848-RETENTION:** Isolate V780–V831 in v832-contract-inputs.json
+  without changing shared Python modules or historical_contract_inputs.py.
+  Authenticate and directly retain Exp9774 runtime and Exp9799, Exp9812,
+  Exp9825, Exp9838 fitted heads, plus Exp9847 and preserved V831 design/queue.
+  Verify source, static, online, and replay authority from pinned V831/V832
+  specifications. Keep Exp9843 diagnostic-only under Exp9847's boundary.
+- **REQ-REPORT-9848-GATES:** Apply current_milestone_only_v1. Run owned tests
+  and all AST-discovered importing tests, measure 100% statement coverage
+  without exclusions, ruff check/format, strict mypy, spec coverage, outside
+  checkout cold replay, adversarial verification with max_severity zero, and
+  strict row consistency before primary publication. Historical suites run
+  afterward under a health budget with affects_gate=false. Time is metadata.
+- **SCENARIO-REPORT-9848-AUTHORITY:** Reject changed bytes, wrong milestone,
+  missing/reordered tasks, altered prompts, undeclared or forward gate fields,
+  missing archives, shared-module edits, and substituted retained operands.
+- **SCENARIO-REPORT-9848-GATES:** Missing/failed checks, incomplete/excluded
+  coverage, and inspection drift disqualify. Health failure or timeout cannot
+  change readiness. Fresh-process replay rejects altered reductions and
+  authenticates immutable inputs and the measured coverage database.
