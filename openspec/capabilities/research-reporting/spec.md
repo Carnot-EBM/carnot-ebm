@@ -127590,3 +127590,55 @@ The conductor handles ops/status/traceability reconciliation after this task exi
   health failures and timeouts. Historical outcomes do not affect readiness.
 
 The conductor handles ops/status/traceability reconciliation after this task exits.
+
+### Exp9812 — V829 prospective dialogue energy decisions
+
+- **REQ-REPORT-9812-AUTH:** Pin Exp9804, Exp9810 and retained Exp9799 fitted
+  heads, authenticate public roles and feature ordering before decoding only
+  TRAIN450/CAL150 evaluator scalar slices. Record exactly 600 unique authorized
+  IDs, no TEST IDs, test300_labels_accessed=false and test_label_access_count=0.
+- **REQ-REPORT-9812-FIT:** Fit six linear/constant heads on TRAIN450 with zeros,
+  L-BFGS-B, mean binary logloss plus .005 nonintercept squared penalty and
+  TRAIN mean/std ddof0 (constant scale one). Fit cubic spline KAN with joint TSL
+  on the primary logit and additive RBF sparse variational GP KAN on all sixteen
+  energy features, with explicit binary adaptations and optimizer receipts.
+  Permute donor labels with seed9804. Calibrate each dialogue head on all CAL150
+  using [.5,1,2,4] logloss, ascending ties. Transfer two general heads with frozen
+  transform, coefficients, bias and temperature, using no dialogue fitting labels.
+- **REQ-REPORT-9812-CAL:** Primary accept iff p<=.1, reject iff p>=.9, otherwise
+  abstain; never gate decisions with symmetric residual intervals. Separately
+  seal each arm's CAL150 SCRC thresholds for [.1,.2,.4] on j/100 (j=0..100),
+  Hoeffding min(1,risk+sqrt(log(101/.05)/(2*n))). Empty sets uncertifiable;
+  choose maximum accepted count then smallest qualifying threshold. Declare
+  calibration reuse and no TEST or source-to-target exchangeability guarantee.
+- **REQ-REPORT-9812-DIAGNOSTICS:** Compute TRAIN/CAL descriptive metrics,
+  entropy split-conformal binary TECP adaptation, admitted-feature EPR and
+  HalluField trajectory proxies, and full KAN parameter counts including shared
+  input heads. Diagnostics never alter fitted heads, primary policies or seals.
+- **REQ-REPORT-9812-SEAL:** Export exact float64 decimal and hexadecimal heads,
+  all ten arms' 900 and 300 predictions, SCRC thresholds and SHA256 seal for
+  Exp9814/9816. Emit required identity, zero-model provenance, cumulative phase
+  timings, checksums, readiness policy and hashed sidecars; primary stays <10MB.
+  Cold replay reauthenticates sources and refits before rejecting rehashed drift.
+- **REQ-REPORT-9812-GATES:** current_milestone_only_v1 requires owned tests and
+  AST-discovered importers, zero pre-existing importers, 100% owned statements
+  with no exclusions, Ruff, format, strict mypy, spec coverage, cold replay,
+  verifier_check (max_severity=0, no warnings/criticals), strict row consistency.
+  Missing checks fail. Run historical static suites and repository pytest once
+  afterward in a bounded 600s health_run; report failures/timeouts without gate
+  effects. Timing is measurement only. Conductor reconciles ops/traceability.
+- **SCENARIO-REPORT-9812-AUTH:** Instrument vault slices and searches, forbid
+  whole-vault JSON decode, reject missing/duplicate/nonbinary labels, wrong
+  hashes, feature/protocol drift, duplicate IDs and role mismatches.
+- **SCENARIO-REPORT-9812-FIT:** Independently check nonlinear gradients, TRAIN
+  transforms, donor ordering, temperature selection, exact frozen transfer and
+  export prediction replay. Perturb CAL labels and TEST features to prove fit
+  isolation; TEST labels cannot enter work. Failed optimizers fail closed.
+- **SCENARIO-REPORT-9812-CAL:** Test exact probability boundaries and independent
+  SCRC grid arithmetic, no-certification cases, alpha power limits and ties.
+  Verify diagnostics use only TRAIN/CAL and do not change prediction seals.
+- **SCENARIO-REPORT-9812-SEAL:** Exercise sidecar integrity, real outside-checkout
+  CLI replay, checksum/head/prediction/aggregate tampering and both CLI modes.
+- **SCENARIO-REPORT-9812-GATES:** Exercise missing/failed checks, empty/gapped/
+  excluded coverage, AST importer inclusion, bounded health outcomes and
+  cumulative monotonic phases with no latency assertions.
