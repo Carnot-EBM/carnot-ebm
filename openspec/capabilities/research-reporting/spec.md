@@ -127725,3 +127725,42 @@ The conductor handles ops/status/traceability reconciliation after this task exi
 - **SCENARIO-REPORT-9814-GATES:** Exercise missing/failed gates, coverage gaps,
   AST import discovery, non-blocking failed/timed-out health, real CLI cold
   replay, and final artifact adversarial/row checks.
+
+### Exp9815 — V829 native dialogue complete service cost
+
+- **REQ-REPORT-9815-AUTH:** Authenticate Exp9774 runtime, Exp9804 public dialogue
+  roster, Exp9810 features, and V829 Exp9812/9813 exported heads and prediction
+  seals. Use the first 100 ordered TEST300 identities. Never decode TEST labels;
+  only released TRAIN450/CAL150 scalar labels may support adaptation timings.
+- **SCENARIO-REPORT-9815-AUTH:** Reject altered bytes, runtime or identity order;
+  independently reproduce every static, SCRC and online sealed prediction.
+- **REQ-REPORT-9815-LIVE:** Run three sequential fresh GPU1 Python processes,
+  each with one exclusive GpuLease, retained gpu1_fa_fp32_nographs_nb512 runtime,
+  two memory-cleared padded teacher-forced forwards per item, zero generation.
+  Require 600 completed forwards, distinct PIDs, zero OOMs, exact cross-process
+  probability parity and 1e-6 agreement with every sealed native arm. Link full
+  telemetry to experiment/process/item/pass and record explicit runner_selection.
+- **SCENARIO-REPORT-9815-LIVE:** Missing/duplicate rows, missing telemetry, failed
+  loads, OOMs, incomplete children or nonfinite/mismatched probabilities fail
+  service readiness; errors after live work produce a complete null verdict.
+- **REQ-REPORT-9815-ADAPT:** Measure five residual learners with CAL promotion,
+  descriptive SCRC/OCPQ/TECP/CAP adaptations, prediction seals, fsync and verified
+  readback. Guards must preserve learner state and TEST labels remain opaque.
+  Separate shared guard costs and individual measured operation costs honestly.
+- **SCENARIO-REPORT-9815-ADAPT:** Check gradients, causal release, guard
+  noninterference, durable readback and incomplete adaptation handling.
+- **REQ-REPORT-9815-MAP:** Report descriptive Amdahl ceilings from disjoint local
+  warm service components. Map cited 2026 FPGA/KAN/p-bit/projection, Extropic,
+  Kona/Aleph and Rust/JAX solver leads as external_estimate_only with
+  local_speedup_claim=false; never use external ratios in local ceilings.
+- **SCENARIO-REPORT-9815-MAP:** Reject overlapping clocks and cover every
+  requested external operation and its integration/parity gap.
+- **REQ-REPORT-9815-GATES:** current_milestone_only_v1 gates require owned tests,
+  AST importer inspection, 100% owned statements with zero exclusions, ruff,
+  formatting, strict mypy, spec references, independent cold replay, verifier
+  max_severity=0 and strict row lint. Historical suites run once afterward under
+  a non-gating 600s health cap. Timing never gates. Every artifact records
+  cumulative monotonic phases, identity and runner selection. Primary JSON stays
+  below 10 MB with authenticated sidecars and complete positive/null verdicts.
+- **SCENARIO-REPORT-9815-GATES:** Exercise missing/failed gates, CLI children,
+  independent replay, rehashed evidence tampering and health failure isolation.
