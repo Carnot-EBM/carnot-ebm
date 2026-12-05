@@ -128431,3 +128431,33 @@ retains command output hashes and bounds long subprocesses with heartbeats.
   reject rehashed semantic tampering and exercise actual CLI routing. Never
   assert a measured wall-clock latency in tests.
 
+# V830 QA Rust parity (Exp9829)
+
+- **REQ-REPORT-9829-PARITY:** Independently score all 900 admitted HaluEval/qa
+  identities in TRAIN450/CAL150/TEST300 order using frozen localized linear,
+  KAN-TSL, dialogue transfer and general transfer heads. Match authenticated
+  full and TEST prediction seals within 1e-12 float64, with no label access,
+  fitting, model load or unsafe Rust. Preserve Exp9817 inclusive .1/.9 decisions
+  and every alpha of the frozen Hoeffding SCRC, SAFER Clopper-Pearson and
+  SCoRE e-value CAL-only policies; no new statistical certification is claimed.
+- **SCENARIO-REPORT-9829-PARITY:** Test real Python/Rust JSON round trips,
+  inclusive thresholds, uncertified abstention, spline endpoints, invalid
+  parameters, missing/reordered/duplicate identities and modified seal evidence.
+- **REQ-REPORT-9829-SCHEMA:** The only top-level probability parity float is
+  max_abs_prob_diff_all_heads; the only top-level agreement float is
+  all_rules_decision_agreement_rate. Complete per-head, per-split, TEST seal and
+  per-rule evidence belongs in parity_breakdown and authenticated per-unit rows.
+  Keep primary JSON below 10 MB; retain bulky rows in hashed sidecars.
+- **SCENARIO-REPORT-9829-SCHEMA:** Equal subset ULP maxima stay nested, so the
+  unchanged adversarial verifier emits zero TAUTOLOGY warnings or criticals.
+- **REQ-REPORT-9829-GATES:** Apply current_milestone_only_v1. Execute owned
+  tests and all AST-discovered existing importers; require 100% new Python
+  statements and Rust lines/functions with zero exclusions, token-scanned zero
+  unsafe, binary cargo test/clippy/release build, ruff/format/strict mypy/spec
+  coverage, independent cold replay, verifier_check max severity zero and strict
+  row lint. Record cumulative monotonic phases, runner identity and receipts.
+  Run the full Python suite once afterward within a non-gating 600s health run.
+- **SCENARIO-REPORT-9829-GATES:** Missing checks close readiness; historical
+  failures/timeouts never affect it. Rehashed scientific tampering fails replay.
+  Scoring-only single-batch runtimes are descriptive and never test assertions.
+
