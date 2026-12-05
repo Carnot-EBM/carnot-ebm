@@ -23886,3 +23886,4 @@ code |
 | 2026-12-05 11:05 UTC | Exp9826: Run cross-domain shifted FR-11 continuous | OK | 104 passed, 1 warning in 36.85s |
 | 2026-12-05 11:31 UTC | Exp9827: Authenticate Exp9825/Exp9826 seals, open  | OK | 90 passed, 1 warning in 19.23s |
 | 2026-12-05 12:05 UTC | Exp9828: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 28.77s |
+| 2026-12-05 12:30 UTC | Exp9829: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 90 passed, 1 warning in 15.88s |
