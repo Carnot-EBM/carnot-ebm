@@ -1060,3 +1060,22 @@ Private standings remain unverified; the public ranks above are team-reported.
 - **November 10 — Gemini 4 Carbon:** Scored **99.1% Provider Adapter** at medium effort and **65.1% Standard** at low effort on Semi‑Private. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
 - **September 3 — GPT‑6 Astra:** ARC announced **99.9% Provider Adapter** and **62.7% Standard** on Semi‑Private. Its max-effort Provider Adapter run used fewer actions than the human baseline on **96% of levels**. [Official announcement](https://arcprize.org/blog/astra)
 
+## 2026-12-05 14:09 UTC -- NEW
+
+**December 4 — Final ARC-AGI-3 results announced.** [Official results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+| Place | Team | Private score | Prize |
+|---|---|---:|---:|
+| 1 | Tufa Labs | 72.56% | $40,000 |
+| 2 | Yi-Chia Chen @ Fields Model | 71.16% | $15,000 |
+| 3 | NVARC3 | 59.30% | $10,000 |
+| 4 | xz | 56.68% | $5,000 |
+| 5 | Grigoriy Zatravkin & co | 55.67% | $5,000 |
+
+The **$700,000 grand prize remains unclaimed**. All winning solutions are open source; organizers confirmed the full $75,000 milestone pool was awarded. [Official announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+- **Paper awards:** PRO-LONG won first ($50,000), Looped mdlARC second ($20,000), and ARC-AGI-3 world-modeling approach OPINE-World third ($5,000). [Results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+- **November 9 — Claude Fable 5.2:** Recorded **81.2% Standard** at xhigh and **97.7% Provider Adapter** at high on Semi-Private. The evaluated checkpoint differs from released medium/xhigh tuning. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+- **November 17 — GPT-6.2 Sol:** Recorded **54.9% Standard** and **98.2% Provider Adapter**, both at max on Semi-Private. Coverage remains partial, with eight ARC-AGI-3 games incomplete across published evaluations. [Official results](https://arcprize.org/results/openai-gpt-6-2-sol)
+- **ARC-AGI-4:** Organizers announced a **Q1 2027 launch target**, exploring open-ended invention and tasks where human–AI collaboration outperforms AI alone. [Announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+

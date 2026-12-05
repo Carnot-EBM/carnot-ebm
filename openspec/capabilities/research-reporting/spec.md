@@ -128586,3 +128586,43 @@ retains command output hashes and bounds long subprocesses with heartbeats.
 - **SCENARIO-REPORT-9832-GATES:** Check CLI routing, fail-closed readiness,
   unexcluded owned coverage, label-free replay, informational severity,
   monotonic phases and health failures independent of readiness.
+
+
+### Exp9833: V830 FEVER Gold Evidence Shard C logits
+
+- **REQ-REPORT-9833-AUTH:** Authenticate Exp9774 SHA256 d25229b4 and
+  its pinned GGUF/libggml bytes. Read only Exp9830 shard_c_reference and
+  preregistered_protocol, authenticate shard C SHA256 ec6198e0, and require
+  300 unique FEVER items in selection orders600:900 with TEST300 roles.
+  Retokenize literal evidence/claim and unconditional claim prompts, including
+  leading answer space and excluding terminal newline. Never access evaluator
+  labels, even for hashing; reject annotations in the public roster.
+- **SCENARIO-REPORT-9833-AUTH:** Reject hash/config/template/token/role drift,
+  empty grounding and public annotations; label rejection precedes hashing.
+- **REQ-REPORT-9833-FEATURES:** Under one exclusive GPU1 GpuLease load frozen
+  unsloth/Qwen3.8-27B-GGUF Q4_K_M once, using the retained flash-attention,
+  no-graphs, FP32 cuBLAS runtime with n_batch=n_ubatch=L_pad=512 and
+  memory_clear before each independent forward. Collect600 conditional and
+  unconditional forwards without generation or labels; compute the Exp9830
+  float64 probability, localized contrastive energy and raw energy vectors.
+- **SCENARIO-REPORT-9833-FEATURES:** Independent full-vocabulary fixtures
+  verify all reductions, next-row spill, context signs and singleton handling.
+- **REQ-REPORT-9833-ARCHIVE:** Durably checkpoint every completed item;
+  archive30 evenly spaced raw float32 dual-pass NPY pairs with authenticated
+  SHA256 references. Run six dual-pass repeats with maximum absolute error0.
+  Retain actual work receipts, before/during/after GPU telemetry, runner identity
+  and cumulative monotonic phase timings. Flush work boundaries and60s
+  heartbeats; release exclusive model ownership on failures.
+- **SCENARIO-REPORT-9833-ARCHIVE:** Exercise300 checkpoints,30 archives,
+  six repeats, partial failures, lease release and tamper rejection in replay.
+- **REQ-REPORT-9833-GATES:** current_milestone_only_v1 requires owned tests
+  and every AST-discovered importing test,100% owned statement coverage with
+  zero exclusions, AST zero preexisting importers, ruff check/format, strict
+  mypy, spec coverage, independent cold replay, adversarial verifier max
+  severity0 with zero warning/critical findings, and strict verdict-row lint.
+  Historical suites including the full Python suite run afterward in a600s
+  health_run with affects_gate=false; health never changes readiness or verdict.
+  Publish required Exp9833 positive/null evidence under10MB with authenticated
+  sidecars. Timing measurements never gate tests. Conductor reconciles ops docs.
+- **SCENARIO-REPORT-9833-GATES:** Check real CLI routing, fail-closed readiness,
+  informational verifier findings, phase metadata and health independence.
