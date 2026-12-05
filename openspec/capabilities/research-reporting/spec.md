@@ -128242,3 +128242,82 @@ artifact declares current_milestone_only_v1. Conductor owns ops/traceability edi
 Failed or absent owned checks prevent readiness; historical failures and timeouts
 never affect gates, scores or verdicts. Flush progress at phase boundaries and
 subprocess heartbeats. Stop after stable publication and passing owned tests.
+
+## Exp9826 — V830 causal dialogue-to-QA self-learning
+
+### REQ-REPORT-9826-AUTH: Frozen authorities and label isolation
+Authenticate Exp9822, Exp9823 and Exp9817, the admitted static and online views,
+public identities, protocol and Exp9812 dialogue TRAIN450 heads. Require the
+fitted-head SHA256 baa3c7efc77271ecff1467c293e63587726e4dae4b7dd96f92db53ac59a24ae0.
+Own all helpers locally, with zero imports of Exp9825 or changes to shared code.
+Decode only requested TRAIN450 scalars after durable prediction seals and CAL150
+scalars for acceptance; never decode TEST300 labels. Reject role, feature,
+protocol, authority and checkpoint drift. The constant QA reference is fixed .5
+before feedback, not estimated from unreleased target outcomes.
+
+### SCENARIO-REPORT-9826-AUTH
+Given authenticated 900-row views, validate 450/150/300 roles, exact 15 by30
+length-then-selection ordered blocks, and frozen source feature names. Reject
+TEST requests before opening the label vault; tampered evidence fails closed.
+
+### REQ-REPORT-9826-LEARN: Nine causal arms and guarded vector refit
+Predict every row of block b with all nine named arms before releasing b labels.
+Fit L2 residual localized and probability controls from their corresponding
+frozen dialogue priors, scale/bias, high-dimensional cubic splines, legacy
+fixed-projection KAN spline/temperature, and full-vector KAN projection plus
+spline/temperature. Fit only cumulative released stream labels. CAL150 only
+accepts or rolls back the entire candidate when logloss does not increase.
+Frozen dialogue localized/probability and constant QA priors never change.
+Export every pre-block head and final head; do not tune on TEST predictions.
+
+### SCENARIO-REPORT-9826-LEARN
+At zero residuals each adaptive arm equals its corresponding source prior.
+Analytic gradients match finite differences including all projection dimensions.
+Changing future labels or CAL guard labels cannot change a pre-release prediction
+or fit candidate. Reject missing/unreleased training labels and CAL-damaging fits.
+
+### REQ-REPORT-9826-RECOVERY: Real E2E-020 exit73 and exact durable resume
+Run independent fresh processes for uninterrupted, hard-exit73 after seven
+completed blocks with block8 predictions pending durably, and resumed execution.
+Require whole-state equality and max_abs_resume_diff=0.0 for all nine arms across
+450 stream and all300 sealed TEST rows. Hash checkpoints, heads, predictions and
+seal for Exp9827. Cold replay from exports in a separate process reproduces all
+stream and TEST predictions without TEST labels.
+
+### SCENARIO-REPORT-9826-RECOVERY
+Observe actual child exits 0/73/0, 210 released labels at crash, no duplicate
+release, matching final checkpoint hashes and identical 2700 TEST predictions.
+Rehashed prediction, transform or checkpoint corruption is rejected.
+
+### REQ-REPORT-9826-SHADOWS: Explicit non-interfering diagnostic monitors
+Compute V830 continual calibration replay with prior released per-length-regime
+buffers re-scored under current pre-block heads; score-mechanism shift from
+conditional context features; exact Clopper-Pearson upper risk with time-union
+delta; and predictable bounded-loss betting e-processes. Carry V829 SCRC/OCPQ/
+TECP/CAP and V828-V825 tracks. Emit formulas, prior support, decisions before
+release and measured diagnostics after release. These paper-inspired shadows
+never change primary predictions, updates or readiness and claim no target
+certificate under adaptive domain shift or complete paper reproduction.
+
+### SCENARIO-REPORT-9826-SHADOWS
+All21 tracks contain15 causal traces; block b thresholds use only preceding
+released labels. Learner hashes are unchanged before/after shadow computation.
+Future outcomes cannot change earlier decisions or thresholds. Empty accepted
+support is uncertifiable and exact binomial endpoints remain finite.
+
+### REQ-REPORT-9826-GATES: Current-code qualification and honest publication
+Set gate_policy=current_milestone_only_v1. Require own tests plus AST-discovered
+existing consumer tests, zero preexisting importers, Ruff check/format, strict
+mypy, spec coverage,100.0 percent owned module/CLI statements with zero
+exclusions, real recovery, cold replay, adversarial verifier max_severity=0
+(info allowed; no warning/critical), and strict verdict-row lint. Record actual
+CPU/no-model receipts, runner identity and monotonic cumulative phase timings.
+Run pytest tests/python -q once after current gates with a600s process-group
+cap as health_run; every failure/timeout is reported and affects_gate=false.
+Positive/null reflects descriptive prequential evidence; blinded TEST300 efficacy
+and replication significance belong to Exp9827. Conductor owns ops reconciliation.
+
+### SCENARIO-REPORT-9826-GATES
+Missing checks or missing/excluded owned statements disable readiness. Historical
+health failures and elapsed measurements never change readiness or verdict.
+Verifier empty/malformed/warning reports fail; informational-only findings pass.
