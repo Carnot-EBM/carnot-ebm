@@ -11,47 +11,10 @@ guard rest on evidence the reviewer could not have read -- do NOT act on them.
 
 | verdict | count |
 |---|---|
-| CLAIM_SUPPORTED | 2 |
+| CLAIM_SUPPORTED | 3 |
 | NO_CLAIM | 5 |
-| SKIPPED_ALREADY_FLAGGED | 1 |
 
-## experiment_9814_v829_dialogue_decision_audit.json
-
-**CLAIM_SUPPORTED**
-
-## VERDICT
-CLAIM_SUPPORTED
-
-## THE HEADLINE CLAIM
-The v829 one-shot dialogue decision audit completed cleanly (`dialogue_audit_complete_score: 1`) and yielded an honest null (`honest_verdict: "complete_null_v829_dialogue_decision_audit"`, `independent_generalization_score: 0`), showing that the localized contrastive energy method fails to demonstrate statistically reliable independent generalization over the preregistered fair-primary baseline on unopened HaluEval/dialogue `TEST300`.
-
-## WHAT WOULD REFUTE IT
-This null verdict would be refuted if, on the unopened `TEST300` evaluation set, `localized_contrastive_energy` beat the serious preregistered fair-primary baseline (`probability_length_rich`) with strictly positive 95% paired-bootstrap confidence intervals on AUROC and Brier (and non-degenerate selective-acceptance risk), or if frozen cross-dataset transfer from HaluEval/general achieved certified target risk control on dialogue, or if the null were an artifact of an underpowered/degenerate test set where no method could show positive signal.
-
-## WAS THAT CHECKED
-Yes, directly in `paired_bootstrap_contrasts`, `cross_dataset_transfer_summary`, `crc_feasibility_phase_2606_29054`, `length_tertile_slices`, and `online_bootstrap_contrasts`:
-1. **Could it have failed (been refuted)?** Yes. `TEST300` is balanced (`sample_size: 300`, `error_count: 150` across the three 100-item tertiles) and clearly has headroom to detect real differences: `localized_contrastive_energy` achieved strictly positive 95% CIs against weaker controls (`energy_donor` and `legacy_raw_energy`), and `adaptive_localized_energy` achieved strictly positive 95% CIs in the online evaluation. A positive result was genuinely possible, not blocked by construction.
-2. **Who is the oracle?** Not circular (`verifier_is_oracle = false`); this is a pure CPU audit (`model_invoked: false`, `generated_tokens: 0`) scoring previously sealed predictions against external HaluEval/dialogue ground-truth labels.
-3. **What did the model see?** Seals were authenticated strictly before opening `TEST300` labels (`authentication_monotonic_timestamp_ns` precedes `label_open_monotonic_timestamp_ns`), with no fitting, threshold selection, or model inference on test data.
-4. **What would a real rival do?** The serious fair-primary rival `probability_length_rich` (`fair_primary: true`, `preregistered_gate_control: true`) is included and ties `localized_contrastive_energy` (both AUROC and Brier 95% CIs straddle zero), while `combined_rich` slightly outperforms it on point estimates. The audit appropriately refuses to claim independent generalization from beating only `energy_donor` or `legacy_raw_energy`. Cross-dataset frozen transfer also loses decisively to dialogue-fit models and certifies zero items at all target risk levels.
-5. **Which rows count?** All 300 queries are accounted for across `short`/`medium`/`long` tertiles and `online_arm_metrics`; empty acceptance sets are explicitly recorded as `"undefined_no_accepted_items"` (never silently coerced to zero), and non-gate diagnostics (`crc_feasibility_phase_2606_29054`, `cross_dataset_transfer_summary`, `length_tertile_slices`, `deferred_reference_leads`, and `health_run`, where `repository_health` timed out) all carry `"affects_gate": false`.
-
-Note two caveats from the artifact: `online_arm_signal` records `"adaptive_localized_energy": true` (beating `frozen_general_prior` and `adaptive_probability_length_rich` on AUROC and Brier with delayed online feedback, though accepting only 2 of 300 items and abstaining on 297), and the artifact JSON is truncated after the fourth entry of `paired_bootstrap_contrasts`, so top-level `static_arm_metrics` and the explicit gate-aggregation block that maps `online_arm_signal` into the `complete_null` token are not present in the excerpt. Even so, the preregistered static fair-primary contrast is present in full and unambiguously null, supporting `independent_generalization_score: 0` and the conservative null verdict.
-
-## EVIDENCE
-- Headline verdict and scores: `"honest_verdict": "complete_null_v829_dialogue_decision_audit"`, `"independent_generalization_score": 0`, `"dialogue_audit_complete_score": 1`
-- Seal-before-open ordering and no-inference audit: `"authentication_monotonic_timestamp_ns": 1736521762570967`, `"label_open_monotonic_timestamp_ns": 1736521765201408`, `"model_invoked": false`, `"generated_tokens": 0`, `"methodology": "Authenticate frozen admission and prediction seals before a single evaluator read; shared paired independent-query bootstrap; no fitting, selection, model loads or forward calls. Undefined accepted risk cannot pass. All descriptive slices and paper leads are excluded from scientific gates."`
-- Fair-primary static contrast (`paired_bootstrap_contrasts`): `"treatment": "localized_contrastive_energy"`, `"control": "probability_length_rich"`, `"fair_primary": true`, `"preregistered_gate_control": true`, `"draws": 10000`, `"sampling_unit": "independent TEST300 query"`, `auroc` `"point": 0.007244444444444387` with `ci95` `[-0.031295797465327554, 0.04506177111663417]`, `brier` `"point": 0.003016649833027296` with `ci95` `[-0.010998952286288628, 0.01690763915128365]`
-- Contrast against `combined_rich`: `"control": "combined_rich"`, `auroc` `"point": -0.013911111111111096` with `ci95` `[-0.041198226183464616, 0.012020343660968711]`, `brier` `"point": -0.004444515040349678` with `ci95` `[-0.014457535265641693, 0.005317497457923801]`
-- Proof of statistical detectability on weaker controls: `"control": "energy_donor"` with `auroc` `"point": 0.2537333333333333` (`[0.16647380499518658, 0.34087190010395607]`) and `"control": "legacy_raw_energy"` with `auroc` `"point": 0.0543555555555556` (`[0.011961958413536988, 0.09775465509402377]`)
-- Cross-dataset transfer null: `"treatment": "frozen_general_localized_transfer"` vs `"control": "localized_contrastive_energy"` `auroc` `"point": -0.2773777777777778`, `"treatment": "frozen_general_combined_transfer"` vs `"control": "combined_rich"` `auroc` `"point": -0.3315111111111111`, `"calibration_certified": false`, `"target_certificate_claimed": false`, `"accepted_error": "undefined_no_accepted_items"`
-- Online signal and tiny acceptance coverage: `"online_arm_signal"` has `"adaptive_localized_energy": true`, `"adaptive_kan_tsl": false`, `"adaptive_scale_bias": false`; in `online_arm_metrics`, `adaptive_localized_energy` has `"accepted_count": 2`, `"abstain": 297`, `"reject": 1`, `"sample_size": 300`, `"error_count": 150`
-- Non-gate isolation: `"affects_gate": false` on `crc_feasibility_phase_2606_29054`, `cross_dataset_transfer_summary`, `length_tertile_slices`, `deferred_reference_leads`, and `health_run`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9815_v829_dialogue_complete_cost.json
+## experiment_9827_v830_qa_decision_audit.json
 
 **CLAIM_SUPPORTED**
 
@@ -59,147 +22,169 @@ KEEP
 CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-Running frozen V829 static/SCRC and online heads across three fresh single-GPU native Qwen3.8-27B processes on the first 100 sealed HaluEval/dialogue TEST300 items achieves exact native probability parity and yields a complete measured end-to-end service and adaptation-guard cost inventory, with no claim of TEST efficacy or local external-hardware acceleration.
+On the sealed V830 HaluEval/qa TEST300 decision audit, the candidate energy-based hallucination detector (`localized_contrastive_energy` / `adaptive_localized_energy`) fails to outperform the matched probability-and-length baseline (`probability_length_rich` / `adaptive_probability_length_rich`), yielding an honest complete null verdict (`complete_null_v830_qa_decision_audit`, `independent_generalization_score` = 0).
 
 ## WHAT WOULD REFUTE IT
-Any of the following observations in the artifact's own data would falsify the claim:
-1. Cross-process or reference probability divergence (`max_cross_process_prob_diff > 0.0`, `exact_expected_match_rate < 1.0`, or probability disagreement between `warm_uncached` and `cached_head_only` on the same item).
-2. Incomplete or failed live-GPU execution (`model_invoked: false`, `forward_calls_completed < 200` per process, `forward_calls_failed > 0`, `oom_count > 0`, `telemetry_complete: false`, or missing `rows` for `n = 300` per boundary).
-3. Adaptation-guard interference, checkpoint corruption, or test-set leakage (`noninterference: false`, `readback_exact: false`, or `test_label_access_count > 0`).
-4. Inconsistent clock accounting (component clocks failing to sum to `complete_clock_s`, or Amdahl fractions inconsistent with `1/(1-f)`).
-5. Failing milestone-owned gates (`owned_pytest`, `ruff`, or `coverage_combine` failing).
-
-Note: the provided artifact excerpt elides 597 of 600 `per_unit_rows`, 12 of 15 `adaptation_guard_overhead.rows`, 8 of 11 `gate_check_summary` entries, and truncates inside `runtime_evidence` process 1 (omitting process 2's detailed `runtime_evidence` block), so individual elided rows cannot be independently re-summed from this excerpt alone; additionally, the non-gating full-repo `repository_health` pytest run timed out rather than completing.
+The null verdict would be refuted if the candidate energy arm beat its matched serious rival (`probability_length_rich` in the static primary contrast or `adaptive_probability_length_rich` in the online contrast) on sealed TEST300 with paired 95% bootstrap confidence intervals strictly above zero on AUROC and Brier score without worsening accepted error or coverage—or if a passing `fair_primary` contrast or gate result existed in the truncated tail of the artifact. It would also be undermined if the null were forced by pre-opening label leakage or a degenerate/uncheckable evaluation design.
 
 ## WAS THAT CHECKED
-Yes, across the live-GPU runtime receipts, parity aggregates, cost inventories, adaptation-guard run, and owned gates:
-1. Could it have failed? Yes. Three independent fresh GPU1 processes (`process-0`, `process-1`, `process-2`) each cold-loaded the 27B GGUF model and executed 200 live teacher-forced forwards (`model_load_no_generation` matches `requested_inference_substrate_class`); floating-point nondeterminism, memory-clear state leakage, or head-serialization bugs would have broken `max_cross_process_prob_diff = 0.0` or `exact_expected_match_rate = 1.0`. Adaptation checkpoint readback, guard noninterference, and test-label isolation were explicitly checked and passed.
-2. Who is the oracle? `verifier_is_oracle` is `false`, and no verifier efficacy or local speedup value claim is made (`claim_scope` explicitly excludes TEST efficacy and local external-hardware acceleration; `local_speedup_claim` is `false` on both `amdahl_ceiling_summary` and `external_hardware_operation_map`; `individual_paper_cost_s` is `null`).
-3. What did the model see? Sealed TEST300 items were scored with frozen V829 heads without label access (`test_label_access_count = 0`), while adaptation overhead ran on released TRAIN450/CAL150 blocks, and no generalization claim is made.
-4. What would a real rival do? Because no accuracy or local-speedup superiority claim is made, the relevant comparisons are live native `warm_uncached` vs `cached_head_only` cost (`1.289s` vs `0.00106s`), component cost shares (`91.81%` frozen LLM vs `5.98%` statistics and heads), and cross-process/reference parity; all are measured directly rather than against straw-man arms.
-5. Which rows count? Both `warm_uncached` and `cached_head_only` report `n = 300` and `absolute_metric = 300`, visible `per_unit_rows` carry `status = "completed"`, and all three `current_work_receipts` report `200` completed forwards with `0` failures/cancellations. The only failing check in the artifact is `health_run` (`repository_health`, timed out at `575.88s`), which is explicitly marked `affects_gate = false` under `gate_policy = "current_milestone_only_v1"` while `owned_pytest`, `older_service_cost`, `ruff`, and `coverage_combine` (`100.0%` owned statement coverage) all passed.
+Yes. Frozen predictions were authenticated before the single label opening (`authentication_monotonic_timestamp_ns` precedes `label_open_monotonic_timestamp_ns`), on a balanced 300-query test set (`sample_size: 300`, `error_count: 150`) with 10,000 shared paired bootstrap draws and an independent ground-truth oracle (`verifier_is_oracle = false`).
+- In `paired_bootstrap_contrasts`, the `fair_primary: true` contrast (`localized_contrastive_energy` vs `probability_length_rich`) was checked and came out null, with negative point estimates and 95% CIs straddling zero on both AUROC and Brier. The `legacy_raw_energy` contrast (`fair_primary: false`) also straddles zero on both metrics.
+- In `online_bootstrap_contrasts` and `online_arm_metrics`, `adaptive_localized_energy` was checked against the matched adaptive rival `adaptive_probability_length_rich`: the AUROC 95% CI straddles zero, the Brier 95% CI is strictly negative (favoring the baseline), and the baseline also achieves higher accepted coverage (0.46 vs 0.41) and lower accepted error (0.00725 vs 0.00813).
+- Positive contrasts against weaker/frozen/legacy comparators (`energy_donor`, `frozen_dialogue_prior`, `adaptive_kan_tsl_1d_legacy`) and descriptive-only sections (`cross_dataset_transfer_summary`, `crc_feasibility_phase_2606_29054`, `length_tertile_slices`) are explicitly excluded from gating and are not overclaimed.
+- What the excerpt lacks: the artifact text is truncated mid-entry inside `paired_bootstrap_contrasts`, omitting any top-level fields alphabetically after it (such as any top-level static arm summary or gate-evaluation block), though all three 100-item `length_tertile_slices` static summaries are present and corroborate the null.
 
 ## EVIDENCE
-- `honest_verdict`: `"complete_positive_v829_dialogue_complete_cost"`
-- `claim_scope`: `"native probability parity and measured service cost only; no TEST efficacy or local external-hardware acceleration claim"`
-- `exact_expected_match_rate`: `1.0`
-- `max_cross_process_prob_diff`: `0.0`
-- `cost_inventory_ready_score`: `1`, `adaptation_cost_ready_score`: `1`
-- `rows`: `boundary` `"warm_uncached"` (`n`: `300`, `absolute_metric`: `300`, `mean_wall_time_s`: `1.2893977252480187`, `wall_time_s`: `386.8193175744056`) and `boundary` `"cached_head_only"` (`n`: `300`, `absolute_metric`: `300`, `mean_wall_time_s`: `0.0010607738902997613`, `wall_time_s`: `0.3182321670899284`)
-- `amdahl_ceiling_summary`: `"frozen_LLM"` (`measured_fraction`: `0.9181242953945453`, `amdahl_ceiling`: `12.213635349079835`, `local_speedup_claim`: `false`) and `"statistics_and_heads"` (`measured_fraction`: `0.0597941097643113`, `amdahl_ceiling`: `1.06359682531804`, `local_speedup_claim`: `false`)
-- `adaptation_guard_overhead`: `complete_clock_s`: `5.222764348`, `directory_fsync`: `5.025442066`, `noninterference`: `true`, `readback_exact`: `true`, `test_label_access_count`: `0`, `updates`: `75`, `individual_paper_cost_s`: `null`, `scope`: `"five exported residual families; fifteen released blocks; descriptive shared guard bundle; no paper reproduction or coverage certificate"`
-- `current_work_receipts`: `"process-0"`, `"process-1"`, `"process-2"` each report `model_invoked`: `true`, `model_loads_completed`: `1`, `forward_calls_completed`: `200`, `forward_calls_failed`: `0`, `inference_substrate_class`: `"model_load_no_generation"` (matching `requested_inference_substrate_class`: `"model_load_no_generation"`)
-- `runtime_evidence`: `oom_count`: `0`, `telemetry_complete`: `true`, `error`: `null`
-- `external_hardware_operation_map`: `evidence_class`: `"external_estimate_only"`, `local_speedup`: `null`, `local_speedup_claim`: `false`
-- `gate_check_summary` and `owned_statement_coverage`: `"owned_pytest"` (`passed`: `true`, `exit_code`: `0`), `"ruff"` (`passed`: `true`), `"coverage_combine"` (`passed`: `true`), `percent_covered`: `100.0`
-- `health_run`: `affects_gate`: `false`, `passed`: `"older_service_cost"`, `failed`: `"repository_health"`, `timed_out`: `true`, `gate_policy`: `"current_milestone_only_v1"`
+- `"honest_verdict": "complete_null_v830_qa_decision_audit"`
+- `"independent_generalization_score": 0`
+- `"authentication_monotonic_timestamp_ns": 1769402091914299` and `"label_open_monotonic_timestamp_ns": 1769402095185904`
+- In `"paired_bootstrap_contrasts"`: `"treatment": "localized_contrastive_energy"`, `"control": "probability_length_rich"`, `"fair_primary": true`, `"direction": "positive favors treatment"`, `"draws": 10000`, `"sampling_unit": "independent TEST300 query"`
+  - AUROC: `"point": -0.0016444444444444484`, `"lower": -0.004713821186423883`, `"upper": 0.0003555555555555534`
+  - Brier: `"point": -0.0003602012491334336`, `"lower": -0.004891228146662905`, `"upper": 0.005395226391618354`
+- In `"paired_bootstrap_contrasts"` (non-primary weak comparator): `"control": "energy_donor"`, `"fair_primary": false`
+- In `"online_bootstrap_contrasts"`: `"treatment": "adaptive_localized_energy"`, `"control": "adaptive_probability_length_rich"`
+  - AUROC: `"point": 0.003466666666666729`, `"lower": -0.002451463836798129`, `"upper": 0.01230096603524339`
+  - Brier: `"point": -0.010220934665470312`, `"lower": -0.018667119201069483`, `"upper": -0.002658156673444296`
+- In `"online_arm_metrics"`:
+  - `"adaptive_localized_energy"`: `"accepted_coverage": 0.41`, `"accepted_error": 0.008130081300813009`, `"brier": 0.027446410855701917`, `"error_count": 150`, `"sample_size": 300`
+  - `"adaptive_probability_length_rich"`: `"accepted_coverage": 0.46`, `"accepted_error": 0.007246376811594203`, `"brier": 0.017225476190231605`
+- In `"cross_dataset_transfer_summary"` and `"crc_feasibility_phase_2606_29054"`: `"affects_gate": false`, `"descriptive_only": true`, `"target_certificate_claimed": false`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9816_v829_dialogue_rust_parity.json
+## experiment_9828_v830_qa_complete_cost.json
 
-**SKIPPED_ALREADY_FLAGGED**
-
-## experiment_9817_v829_halueval_qa_cohort_authority.json
-
-**NO_CLAIM**
+**CLAIM_SUPPORTED**
 
 ## VERDICT
-NO_CLAIM
+CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-no claim
+Three fresh sequential exclusive-GPU1 native `Qwen3.8-27B` (`Q4_K_M`) processes achieve exact probability parity and zero cross-process drift on 100 sealed HaluEval/qa TEST300 items while producing complete, non-interfering, readback-exact service and adaptation-guard cost measurements with zero test-label access and no efficacy or local hardware-acceleration claim.
 
 ## WHAT WOULD REFUTE IT
-This is a scaffolding, cohort-sealing, and pre-registration receipt artifact making no comparative or empirical efficacy claim; the preregistered hypothesis comparing `localized_contrastive_energy` against `probability_length_rich` is explicitly deferred and this artifact lacks model inference outputs, comparator arm scores, and opened evaluator labels. For the operational readiness receipt itself, refutation would consist of a sealing-order violation (evaluator labels opened or accessed before the public seal), nonzero source-ID or prose-shingle overlap with exposed files, inconsistent candidate/exclusion/role counts, accidental model weight loading or token generation, or a failed milestone gate.
+Any of the following observations in this artifact's own data would falsify the claim:
+1. Native probability parity failure (`exact_expected_match_rate < 1.0`) or cross-process non-determinism (`max_cross_process_prob_diff > 0.0`) across the three fresh GPU1 processes.
+2. Incomplete or failed live forward passes (`completed_forwards < intended_forwards`, nonzero `forward_calls_failed`, or `model_loads_failed > 0`).
+3. Monitor interference with the Exp9826 six-arm adaptation loop (`noninterference: false`), durable checkpoint mismatch (`readback_exact: false`), incomplete adaptation blocks (`completed_blocks < 15`), or sealed test-label leakage (`test_label_access_count > 0`).
+4. Current-milestone gate failures (`owned_pytest`, `ruff`, or coverage checks failing) or any unsupported efficacy, generalization, coverage-certification, or local external-hardware speedup claim smuggled under the positive verdict. (Note: the artifact does not define a numeric pass/fail latency threshold for service cost and does not disaggregate per-monitor costs—both `individual_paper_cost_s` and `individual_operation_cost_s` are null—so it cannot support a claim of hitting a specific SLA or isolating individual monitor runtimes, neither of which it claims.)
 
 ## WAS THAT CHECKED
-Not applicable for a comparative scientific claim, because no detector efficacy or model evaluation is run here. For the artifact's own cohort-authority integrity checks, yes: `preconditions_checked` verifies dataset, model, public-seal, and prior dialogue-authority SHA-256 digests; `excluded_counts` (1,107 duplicates, 441 exposure, 0 tokens) plus `eligible_candidate_count` (8,452) accounts cleanly for 10,000 rows, yielding `item_count` 900 across `TRAIN450` (450), `CAL150` (150), and `TEST300` (300); `source_id_overlap_count` and `prose_shingle_overlap_count` are 0; `phase_timings_s` shows `public_seal` (1054.74s) preceding `evaluator_seal` (1054.78s) with `roles_sealed_before_label_access` true and `evaluator_labels_unopened` true; `target_model` and `current_work_receipts` confirm tokenizer metadata only with zero generated tokens; and `gate_check_summary` plus `owned_statement_coverage` (100.0%) confirm passing milestone gates. Note that 8 entries in `gate_check_summary` and 897 entries in `rows`/`per_unit_rows` are elided in this view, and the non-gating `health_run` (`affects_gate`: false under `gate_policy`: `current_milestone_only_v1`) records `repository_python` failing with returncode `-15` and empty `observed_test_failures`.
+Yes, across all falsifiable dimensions of the scoped claim:
+1. **Parity and cross-process determinism**: Checked in live GPU execution across three fresh processes (`current_work_receipts` for `process-0`, `process-1`, `process-2`, 200 completed forwards each, 600 total) and 6,600 probability comparisons (`sample_size_budget`), yielding `exact_expected_match_rate: 1.0` and `max_cross_process_prob_diff: 0.0` with `verifier_is_oracle: false`.
+2. **Service cost and telemetry**: Checked via `cold_model_load_timings_s`, `rows` and `per_unit_rows` (`warm_uncached` vs `cached_head_only`, `n: 300` each across 100 independent questions × 3 fresh processes), `gpu_telemetry` (609 readings), and `amdahl_ceiling_summary` (with `local_speedup_claim: false` on every Amdahl and external hardware row).
+3. **Adaptation overhead, noninterference, readback, and label hygiene**: Checked in `adaptation_guard_overhead` over 15 causal blocks / 90 updates (`noninterference: true`, `readback_exact: true`, `test_label_access_count: 0`, `complete_clock_s: 10.912s`, `guard_bundle: 0.094s`), with all four monitors explicitly disclaimed as non-certifying heuristics (`target_certificate_claimed: false`) and no held-out generalization claimed for reused training feedback.
+4. **Gates and repo health**: Checked in `gate_check_summary` (`owned_pytest`, `coverage_combine`, `ruff` all passed; 100.0% statement coverage on owned files) and `health_run` (`historical_health` passed; repo-wide `repository_health` timed out at 476.39s with `exit_code: -9`, transparently recorded as `affects_gate: false` under `gate_policy: "current_milestone_only_v1"`).
 
 ## EVIDENCE
-- `task_classification`: `"synthesis_only"`
-- `honest_verdict`: `"complete_positive_v829_halueval_qa_cohort_authority"`, `verdict_class`: `"positive"`, `qa_cohort_authority_ready_score`: `1`
-- `methodology`: `"Authenticated HaluEval/qa text. CPU GGUF vocabulary metadata read; no inference weights loaded and exact dual-template tokenization. No forward pass or generation. Public roles sealed before evaluator label derivation; evaluator vault never opened; no detector efficacy measured."`
-- `scientific_scores`: `"pre-registered only; no efficacy score measured by this authority"`
-- `inference_substrate_class`: `"no_model_load"`, `MODEL_SPECS`: `[]`, `generated_tokens`: `0`
-- `inference_invoked`: `false`, `inference_weights_loaded`: `false`, `role`: `"gguf_tokenizer_metadata_only"`, `operation`: `"embedded_tokenizer_metadata_read"`
-- `roles_sealed_before_label_access`: `true`, `evaluator_labels_unopened`: `true`
-- `eligible_candidate_count`: `8452`, `item_count`: `900`, `source_id_overlap_count`: `0`, `prose_shingle_overlap_count`: `0`
-- `gate_policy`: `"current_milestone_only_v1"`, `affects_gate`: `false`, `"repository_python"`, `returncode`: `-15`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9818_v829_qa_logits_a.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a data-collection receipt and scaffolding artifact for Shard A logit extraction (`qa_logits_a`), not a comparative or efficacy study; it opens no labels, trains no model, and tests no method against a baseline. Any efficacy or comparative claim is absent (and would require opening labels and testing against a serious rival baseline). The only falsifiable operational assertion in the receipt is shard collection integrity and determinism, which would be refuted by failed or missing forward passes (`forward_calls_failed > 0` or `forward_calls_completed != 610`), non-zero logit drift across end-of-shard repeat spot checks (`spot_check_max_abs_logit_error > 0.0` or any `spot_check_rows` entry with `passed: false`), non-zero `label_access_count` or `generated_tokens`, incomplete item rows (`status != "completed"`), or a non-null `measurement_error`.
-
-## WAS THAT CHECKED
-Yes, for collection integrity only; no comparative or efficacy evaluation was run or claimed. The artifact checks and logs 1 completed model load and 610 completed forward passes (600 collection forwards across 300 items plus 10 spot-check forwards across 5 end-of-shard repeats at `selection_order` 0, 60, 120, 180, and 240, all with `max_abs_logit_error` of 0.0 and `passed: true`), zero label access (`label_access_count: 0`, `label_files_unopened: true`), zero token generation (`generated_tokens: 0`), `measurement_error: null`, and live GPU telemetry on GPU 1. Note that `health_run` timed out on `repository_health` (`exit_code: -9`, `passed: false`), though `health_run.affects_gate` is `false` under `gate_policy: "current_milestone_only_v1"`. Notice also that 297 of 300 `rows` / `per_unit_rows` and 7 of 10 `gate_check_summary` entries are elided in the provided excerpt.
-
-## EVIDENCE
-- `methodology`: `"Live frozen GPU1 Qwen3.8-27B full-vocabulary dual-pass logits; literal sealed conditional Knowledge/Question/Assistant response and unconditional Assistant response templates; right pad512, memory_clear before every forward, zero generation and label access; exact Exp9817 float64 vectors; every tenth item archived; five end-of-shard repeats. Readiness describes collection integrity; no efficacy cl...(404 chars)"`
-- `honest_verdict`: `"complete_positive_v829_qa_logits_a"`, `verdict_class`: `"positive"`, `qa_logits_a_ready_score`: `1`
-- `label_access_count`: `0`, `label_files_unopened`: `true`, `generated_tokens`: `0`, `inference_substrate_class`: `"model_load_no_generation"`
-- `small_ebm_training` -> `performed`: `false`
-- `item_count`: `300`, `forward_count`: `600`, `spot_check_forward_count`: `10`, `raw_pair_archive_count`: `30`
-- `invocation_counts` -> `model_loads_completed`: `1`, `forward_calls_attempted`: `610`, `forward_calls_completed`: `610`, `forward_calls_failed`: `0`, `generation_calls_attempted`: `0`
-- `spot_check_max_abs_logit_error`: `0.0`, `spot_check_rows` (`selection_order`: `0`, `60`, `120`, `180`, `240`; `max_abs_logit_error`: `0.0`, `passed`: `true`)
-- `per_unit_rows` / `rows`: `absolute_metric`: `1.0`, `status`: `"completed"`, `measurement_error`: `null`
-- `gate_policy`: `"current_milestone_only_v1"`, `health_run` -> `affects_gate`: `false`, `failed` containing `"repository_health"`, `timed_out`: `true`, `exit_code`: `-9`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9819_v829_qa_logits_b.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a shard-collection and readiness receipt artifact, not a comparative or efficacy evaluation; it lacks labels, model-vs-baseline comparators, and downstream detection metrics, so it cannot support an efficacy claim. The only operational assertion it records (collection integrity and determinism for QA shard B) would be refuted by failed or incomplete forward passes, non-zero logit drift on end-of-shard repeat spot checks, nonzero label access or token generation, missing shard/archive outputs, or failing owned validation gates.
-
-## WAS THAT CHECKED
-Yes, for collection integrity: live GPU execution and call counts were checked in `current_work_receipts` and `gpu_telemetry` (610 of 610 forwards completed with 0 failures and 1 completed model load); repeatability was checked across 5 end-of-shard repeats in `spot_check_rows` (all `passed: true` with `max_abs_logit_error: 0.0`); label and generation isolation were checked via `label_access_count`, `preconditions_checked.label_files_unopened`, and `generated_tokens`; and owned code checks were recorded in `gate_check_summary` and `owned_statement_coverage` (`100.0%`). The broader `health_run` recorded a timeout on `repository_health` (`exit_code: -9`, `timed_out: true`), explicitly configured as non-gating (`affects_gate: false`). No comparative baseline or efficacy test was checked because the artifact lacks labels and makes no comparative or efficacy claim.
-
-## EVIDENCE
-- `"honest_verdict": "complete_positive_v829_qa_logits_b"`
+- `"honest_verdict": "complete_positive_v830_qa_complete_cost"`
 - `"verdict_class": "positive"`
-- `"qa_logits_b_ready_score": 1`
-- `Readiness describes collection integrity; no efficacy cl...(404 chars)`
-- `"inference_substrate_class": "model_load_no_generation"`
+- `"claim_scope": "Native probability parity and measured service cost; no TEST efficacy or local external-hardware acceleration claim."`
+- `"verifier_is_oracle": false`
+- `"exact_expected_match_rate": 1.0`
+- `"max_cross_process_prob_diff": 0.0`
+- `"completed_forwards": 600`, `"intended_forwards": 600`, `"fresh_processes": 3`, `"independent_questions": 100`, `"probability_comparisons": 6600`
+- `"forward_calls_completed": 200`, `"forward_calls_failed": 0`
+- `"boundary": "warm_uncached"`, `"mean_wall_time_s": 1.2740105481341406`
+- `"boundary": "cached_head_only"`, `"mean_wall_time_s": 0.0006854930865140359`
+- `"component": "frozen_LLM"`, `"measured_fraction": 0.9238488512206109`, `"amdahl_ceiling": 13.1317782598003`
+- `"component": "statistics_and_heads"`, `"measured_fraction": 0.02929085806077976`, `"amdahl_ceiling": 1.0301747009431315`
+- `"local_speedup_claim": false`
+- `"complete_clock_s": 10.912048739000001`, `"durable_six_arm_learning": 10.804215593`, `"guard_bundle": 0.0941672`, `"released_CAL_and_designs": 0.013665946`
+- `"noninterference": true`, `"readback_exact": true`, `"completed_blocks": 15`, `"updates": 90`, `"test_label_access_count": 0`
+- `"target_certificate_claimed": false`, `"individual_operation_cost_s": null`, `"individual_paper_cost_s": null`
+- `"name": "owned_pytest"`, `"passed": true`, `"percent_covered": 100.0`
+- `"gate_policy": "current_milestone_only_v1"`, `"affects_gate": false`, `"name": "repository_health"`, `"timed_out": true`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9829_v830_qa_rust_parity.json
+
+**CLAIM_SUPPORTED**
+
+## VERDICT
+CLAIM_SUPPORTED
+
+## THE HEADLINE CLAIM
+The standalone Rust binary achieves numerical float64 scoring parity and full decision-rule agreement with the Python implementation and sealed Exp9825 predictions across all 4 frozen QA heads and 900 items, while passing all current-milestone code and test gates.
+
+## WHAT WOULD REFUTE IT
+Any non-zero or above-tolerance probability divergence between the Rust binary and either the Python scorer (`max_abs_prob_diff` across any head or split) or the independently sealed Exp9825 predictions (`sealed_max_abs_prob_diff`, `sealed_test300.max_abs_prob_diff`); any decision-rule disagreement (`agreement_rate < 1.0`) across `exp9817` or the three CAL150 selective rules; a failed float JSON roundtrip; a failing Rust build, test, clippy, or owned pytest gate; or evidence that labels were opened or that the claim was overextended to model efficacy or end-to-end acceleration. Note that the artifact does not report per-rule positive/acceptance counts (so for any rule whose Exp9825 certificate is null, decision agreement alone would not exercise non-empty threshold boundaries), and it elides 14 entries of `gate_check_summary` (so the exact Rust clippy/test gate command invocations are summarized via booleans rather than shown verbatim).
+
+## WAS THAT CHECKED
+Yes. Refutation was genuinely possible and checked in `current_work_receipts` (`rust_evaluation` executed `target/release/contrastive_energy_9829` on the Exp9825 `fitted_heads.json` and Exp9823 `static_train_cal_test_views.json`), `rows` and `parity_breakdown` (comparing all 4 heads across all 900 items in `TRAIN450`, `CAL150`, and `TEST300`, yielding `0.0` max diff against Python and non-zero 1–2 ULP diffs of `1.39e-16` to `4.44e-16` against Exp9825's independent sealed predictions, plus `1.0` agreement across `exp9817` and 10,800 decisions per selective rule family), `gate_check_summary` / top-level Rust checks (`owned_pytest`, `ruff`, `format`, `cargo_clippy_passed`, `cargo_test_passed`, `rust_json_float_roundtrip`, `rust_unsafe_blocks_count`, 100% owned statement coverage), and preconditions (`label_access_count: 0`, `verifier_is_oracle: false`, explicit disclaimer of efficacy or acceleration claims). Although per-rule acceptance counts are not reported (leaving possible vacuous agreement on null certificates unquantified), continuous float64 parity across all 4 heads and 900 items against both Python and sealed Exp9825 outputs directly falsifies implementation drift without relying on decision counts alone. Separate non-gating `health_run` checks (`historical_library_clippy` failure and `repository_health` timeout) are explicitly scoped out under `gate_policy: "current_milestone_only_v1"` and `affects_gate: false` and do not contradict v830 parity.
+
+## EVIDENCE
+- `"honest_verdict": "complete_positive_v830_qa_rust_parity"`
+- `"verdict_class": "positive"`
+- `"qa_rust_parity_ready_score": 1`
+- `"verifier_is_oracle": false`
 - `"label_access_count": 0`
-- `"label_files_unopened": true`
+- `"item_count": 900`
+- `"name": "rust_evaluation"`, `"exit_code": 0`, `"passed": true`
+- `"max_abs_prob_diff_all_heads": 0.0`
+- `"all_rules_decision_agreement_rate": 1.0`
+- `"sealed_max_abs_prob_diff": 3.885780586188048e-16`
+- `"sealed_max_abs_prob_diff": 4.440892098500626e-16`
+- `"sealed_max_abs_prob_diff": 1.3877787807814457e-16`
+- `"max_abs_prob_diff": 3.3306690738754696e-16`
+- `"decision_count": 10800`, `"agreement_rate": 1.0`
+- `"rust_json_float_roundtrip": true`, `"rust_unsafe_blocks_count": 0`, `"cargo_clippy_passed": true`, `"cargo_test_passed": true`, `"percent_covered": 100.0`
+- `"No label decoding, training, inference, efficacy or acceleration claim."`
+- `"timing_scope": "single scoring batch; excludes JSON IO and process startup; descriptive only"`
+- `"gate_policy": "current_milestone_only_v1"`, `"affects_gate": false`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9830_v830_fever_gold_cohort_authority.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a dataset-cohort scaffolding, sealing, and preregistration receipt artifact making no comparative or empirical scientific claim; it loads no inference weights, generates zero tokens, evaluates no detector or baseline arm, and explicitly defers its preregistered hypothesis to a future evaluation. The only claim the artifact makes is operational cohort-authority readiness (that 900 FEVER items were deduplicated, filtered for exposure and token length, split into TRAIN450/CAL150/TEST300 shards, sealed before label access, and validated by owned code gates), which would be refuted by non-zero exposure or shingle overlap, insufficient eligible items, tokens exceeding `L_pad`, label access before sealing, or failing owned gates.
+
+## WAS THAT CHECKED
+No scientific or comparative evaluation was run (and none is claimed; the artifact lacks model inference outputs, arm metrics, or held-out test scores by design). The operational scaffolding invariants were checked in the artifact: exposure and shingle overlap (`source_id_overlap_count` = 0, `prose_shingle_overlap_count` = 0 across 33 files checked with 28 excluded for exposure), token budget (`max_total_tokens` = 305 within `L_pad` = 512, 0 token exclusions), split counts (`TRAIN450`: 450, `CAL150`: 150, `TEST300`: 300 from 1905 eligible candidates), seal ordering (`roles_sealed_before_label_access`: true, `evaluator_labels_unopened`: true), and owned test/lint/coverage gates (100.0% statement coverage; note that 7 of 10 `gate_check_summary` entries are elided, and the separate non-gating full-repo `health_run` timed out with `affects_gate`: false).
+
+## EVIDENCE
+- `"task_classification": "synthesis_only"`
+- `"task_id": "exp9830-fever-gold-cohort-authority"`
+- `"inference_substrate_class": "no_model_load"`
+- `"MODEL_SPECS": []`
 - `"generated_tokens": 0`
-- `"small_ebm_training"` with `"performed": false`
-- `"item_count": 300`, `"forward_count": 600`, `"spot_check_forward_count": 10`, `"raw_pair_archive_count": 30`
-- `"forward_calls_attempted": 610`, `"forward_calls_completed": 610`, `"forward_calls_failed": 0`
-- `"spot_check_max_abs_logit_error": 0.0`
-- `"max_abs_logit_error": 0.0`, `"passed": true` (in `spot_check_rows`)
-- `"absolute_metric": 1.0`, `"status": "completed"` (in `per_unit_rows` and `rows`)
-- `"measurement_error": null`
-- `"percent_covered": 100.0` (in `owned_statement_coverage`)
-- `"affects_gate": false`, `"gate_policy": "current_milestone_only_v1"`, `"name": "repository_health"`, `"exit_code": -9`, `"timed_out": true` (in `health_run`)
+- `"inference_invoked": false`
+- `"inference_weights_loaded": false`
+- `"role": "gguf_tokenizer_metadata_only"`
+- `"operation": "embedded_tokenizer_metadata_read"`
+- `"vocab_only": true`
+- `"methodology": "Authenticated FEVER test Arrow; source strata only for balance. CPU GGUF tokenizer metadata only; no inference weights or forward pass. Exact dual templates, L_pad512. Binary labels 0=SUPPORTS,1=REFUTES derived after authenticated public seal; evaluator vault exclusively written and never reopened or hashed afterward. No detector efficacy measured."`
+- `"scientific_scores": "pre-registered only; no efficacy score measured by this authority"`
+- `"target_certificate_claimed": false`
+- `"fever_cohort_authority_ready_score": 1`
+- `"honest_verdict": "complete_positive_v830_fever_gold_cohort_authority"`
+- `"verdict_class": "positive"`
+- `"verifier_is_oracle": false`
+- `"source_id_overlap_count": 0`
+- `"prose_shingle_overlap_count": 0`
+- `"roles_sealed_before_label_access": true`
+- `"evaluator_labels_unopened": true`
+- `"item_count": 900`
+- `"max_total_tokens": 305`
+- `"percent_covered": 100.0`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9820_v829_qa_logits_c.json
+## experiment_9831_v830_fever_logits_a.json
 
 **NO_CLAIM**
 
@@ -210,26 +195,25 @@ NO_CLAIM
 no claim
 
 ## WHAT WOULD REFUTE IT
-This is a blinded logit-collection and integrity receipt artifact (`exp9820-qa-logits-c`), not a comparative or efficacy evaluation, so no comparative or model-value claim is made; efficacy, baseline rivalry, and generalization checks are intentionally absent and belong to downstream scoring experiments. The only operational assertion recorded—collection integrity and shard readiness—would be refuted by failed or incomplete forwards (`forward_calls_failed > 0` or `forward_calls_completed < 610`), uncompleted shard items (`status` other than `"completed"` or `item_count < 300`), non-zero logit drift on end-of-shard determinism repeats (`spot_check_max_abs_logit_error > 0.0` or a spot-check with `passed: false`), label leakage (`label_access_count > 0` or `label_files_unopened: false`), unexpected token generation (`generated_tokens > 0`), or failures in gating validation checks.
+This is a data-collection and receipt artifact for FEVER shard A that makes no comparative or efficacy claim (it lacks label evaluations, baselines, comparator arms, and scoring metrics by design). For its operational collection-integrity receipt alone, refutation would be any failed or missing forward passes (`forward_calls_failed > 0` or fewer than 612 completed forwards), any non-zero logit drift on the end-of-shard determinism repeats (`spot_check_max_abs_logit_error > 0.0` or any `spot_check_rows` entry with `passed: false`), any label leakage (`label_access_count > 0` or `label_files_unopened: false`), unexpected token generation (`generated_tokens > 0`), or incomplete items in `rows` / `per_unit_rows`.
 
 ## WAS THAT CHECKED
-Yes, for collection integrity. In `current_work_receipts[0].invocation_counts`, all 610 forward calls (600 collection + 10 spot-check) completed with 0 failures and 0 generation calls; `item_count` matches `sample_size_budget.planned_items` (300) and `raw_pair_archive_count` matches `planned_raw_pairs` (30); all five `spot_check_rows` (`selection_order` 0, 60, 120, 180, 240) recorded `max_abs_logit_error: 0.0` and `passed: true`; `label_access_count` is 0 with `preconditions_checked.label_files_unopened: true`; `measurement_error` is `null`; and the shown gating checks (`owned_pytest`, `ruff`, `format`) passed with 100.0% owned statement coverage. (Note: 297 of 300 rows and 7 of 10 gate checks are elided in this summary view, and the non-gating `health_run` entry `repository_health` timed out with `exit_code: -9` while marked `affects_gate: false` under `current_milestone_only_v1`.) No comparative efficacy, oracle, or baseline check was run, consistent with the artifact's stated scope.
+Not applicable for a comparative or efficacy claim, because no labels, baselines, or downstream evaluations are present in this shard-collection stage. For collection integrity, yes: forward counts and zero generation were checked in `current_work_receipts` and `gpu_telemetry`, label isolation was checked in `label_access_count` and `preconditions_checked`, and end-of-shard determinism was checked across 6 repeated items in `spot_check_rows` (indices 0, 50, 100, 150, 200, 250), all passing with `0.0` max absolute logit error. Note that 297 of 300 entries in `per_unit_rows`/`rows` and 7 of 10 entries in `gate_check_summary` are elided in this view, and the non-gating `health_run` job `repository_health` timed out (`affects_gate: false`), though neither indicates a comparative claim or collection failure.
 
 ## EVIDENCE
-- `methodology`: `"Readiness describes collection integrity; no efficacy cl...(404 chars)"`
-- `honest_verdict`: `"complete_positive_v829_qa_logits_c"`, `verdict_class`: `"positive"`, `qa_logits_c_ready_score`: `1`
-- `inference_substrate_class`: `"model_load_no_generation"`, `generated_tokens`: `0`, `label_access_count`: `0`, `label_files_unopened`: `true`, `verifier_is_oracle`: `false`
-- `small_ebm_training` -> `performed`: `false`
-- `item_count`: `300`, `forward_count`: `600`, `spot_check_forward_count`: `10`, `raw_pair_archive_count`: `30`
-- `invocation_counts` -> `forward_calls_attempted`: `610`, `forward_calls_completed`: `610`, `forward_calls_failed`: `0`, `generation_calls_attempted`: `0`
-- `spot_check_max_abs_logit_error`: `0.0`, `spot_check_rows` -> `max_abs_logit_error`: `0.0`, `passed`: `true`
-- `rows` -> `status`: `"completed"`, `absolute_metric`: `1.0`
-- `gate_policy`: `"current_milestone_only_v1"`, `health_run` -> `affects_gate`: `false`, `failed`: `["repository_health"]`, `timed_out`: `true`
+- `"methodology"`: `"Readiness describes collection integrity; no efficacy claim."`
+- `"honest_verdict": "complete_positive_v830_fever_logits_a"`, `"verdict_class": "positive"`, `"fever_logits_a_ready_score": 1`
+- `"label_access_count": 0`, `"label_files_unopened": true`, `"generated_tokens": 0`, `"inference_substrate_class": "model_load_no_generation"`
+- `"item_count": 300`, `"forward_count": 600`, `"spot_check_forward_count": 12`, `"raw_pair_archive_count": 30`
+- `"forward_calls_attempted": 612`, `"forward_calls_completed": 612`, `"forward_calls_failed": 0`
+- `"spot_check_max_abs_logit_error": 0.0`, `"max_abs_logit_error": 0.0`, `"passed": true`
+- `"absolute_metric": 1.0`, `"status": "completed"`
+- `"affects_gate": false`, `"name": "repository_health"`, `"passed": false`, `"timed_out": true`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9821_v829_capstone.json
+## experiment_9832_v830_fever_logits_b.json
 
 **NO_CLAIM**
 
@@ -240,25 +224,96 @@ NO_CLAIM
 no claim
 
 ## WHAT WOULD REFUTE IT
-This is a synthesis-only administrative reconciliation receipt making no comparative scientific or modeling claim (no models loaded, no inference run, zero independent experimental groups, and no new empirical measurements). If downstream consumers misread `complete_positive_v829_reconciliation` / `verdict_class: positive` as a scientific win, that reading would be refuted by the artifact's own preserved upstream nulls (`dialogue_science_outcome` from Exp9814, `victris_v30` from Exp9811), upstream block (`dialogue_rust_parity` from Exp9816), `independent_generalization_score: null`, and `current_science_paper_ready: false`. As an administrative receipt, it would be refuted by missing or unauthenticated upstream inputs, failed owned-code gate checks, or silently flipping upstream nulls/blocks into passes. Note also that 10 of 13 entries in `outcome_rows`/`per_unit_rows`/`rows` and 7 of 10 entries in `gate_check_summary` are elided in this view, and the two non-gating `health_run` suites (`historical_e2e` and `repository_health`) timed out rather than passing.
+This is a blind logit-collection and determinism receipt artifact for FEVER shard B, not an efficacy or comparative experiment; it opens no labels, trains no model, runs no comparator or baseline, and explicitly disclaims any efficacy claim. For the underlying operational collection-readiness assertion (that all 300 items completed deterministic dual-pass logit extraction cleanly), refutation would be: any failed or incomplete forward call, non-zero logit error on the six end-of-shard repeats, non-null measurement error, unauthorized label access or token generation, failed owned validation gates, or failed/incomplete entries among the 297 elided `rows`/`per_unit_rows` entries or elided `gate_check_summary` entries. (Because the artifact lacks ground-truth labels, baselines, and task metrics, downstream aggregation should not treat `verdict_class` or `honest_verdict` as a comparative performance claim.)
 
 ## WAS THAT CHECKED
-Yes, for administrative reconciliation: `preconditions_checked` verifies `authenticated_inputs: true`, `missing_upstream_slots: []`, and `historical_python_imported: false`; the visible `gate_check_summary` checks (`owned_tests`, `zero_preexisting_importers`, `ruff`) passed with 100% `owned_statement_coverage`; and upstream nulls and blocks are explicitly preserved in `continuation_decisions` and domain summaries with `current_measurement: false` and `current_science_paper_ready: false`. No comparative empirical evaluation or rival-baseline check was performed because none is claimed; the artifact lacks un-elided visibility into 10 of 13 outcome rows and 7 of 10 gate checks, and the non-gating repo-wide `health_run` checks (`historical_e2e`, `repository_health`) both failed by timeout (`affects_gate: false`).
+No comparative or efficacy claim was tested because none is made (labels are unopened and no baselines or evaluation metrics exist). Operational collection integrity and runtime determinism were checked and passed in the artifact: `current_work_receipts` records 612/612 completed forward calls with 0 failures and 0 generated tokens; `label_access_count` is 0 with `label_files_unopened` true; `measurement_error` is null; and all six end-of-shard determinism repeats in `spot_check_rows` (selection orders 0, 50, 100, 150, 200, 250) passed with 0.0 max absolute logit error. Note that 297 of 300 rows in `rows`/`per_unit_rows`, 7 of 10 entries in `gate_check_summary`, and the external referenced output files (`features.json`, `raw-pairs.json`, `work.json`, `runtime.json`) are not inlined here, and the non-gating `health_run` check `repository_health` timed out (`exit_code` -9) with `affects_gate` set to false under `current_milestone_only_v1`.
 
 ## EVIDENCE
-- `task_classification`: `"synthesis_only"`
-- `claim_scope`: `"Administrative reconciliation only; upstream nulls, blocks and missing measurements remain unchanged."`
-- `honest_verdict`: `"complete_positive_v829_reconciliation"`, `verdict_class`: `"positive"`, `reconciliation_ready_score`: `1`
-- `current_science_paper_ready`: `false`
-- `MODEL_SPECS`: `[]`, `inference_substrate_class`: `"no_model_load"`, `target_model`: `"not_applicable_no_model_load"`
-- `operation`: `"authenticate_and_reconcile_twelve_upstream_slots"`, `forward_calls`: `0`, `generated_tokens`: `0`, `model_loads`: `0`
-- `sample_size_budget`: `unit`: `"administrative outcome slots"`, `effective_independent_groups`: `0`, `attempted`: `13`, `completed`: `13`, `failed`: `0`
-- `current_measurement`: `false` on `dialogue_cost_summary`, `dialogue_rust_parity_summary`, `dialogue_science_summary`, `qa_cohort_and_shards_summary`, `shifted_learning_summary`, and `victris_summary`
-- `scientific_success_inferred`: `false`
-- `dialogue_science_summary` `disposition`: `"null"`; `victris_summary` `disposition`: `"null"`; `dialogue_rust_parity_summary` `disposition`: `"blocked"`, `dialogue_rust_parity_ready_score`: `0`
-- `science_operands`: `independent_generalization_score`: `null`
-- `preconditions_checked`: `authenticated_inputs`: `true`, `missing_upstream_slots`: `[]`, `gate_scope`: `"current_owned_code_only"`
-- `health_run`: `affects_gate`: `false`, `passed`: `[]`, with `"historical_e2e"` and `"repository_health"` having `passed`: `false`, `timed_out`: `true`, `exit_code`: `-9`
+- `methodology`: `"Live frozen GPU1 Qwen3.8-27B full-vocabulary dual-pass logits; literal sealed conditional Evidence/Claim and unconditional Claim templates; right pad512, memory_clear before every forward, zero generation and label access; exact Exp9830 preregistered float64 vectors; every tenth item archived; six end-of-shard repeats. Readiness describes collection integrity; no efficacy claim."`
+- `honest_verdict`: `"complete_positive_v830_fever_logits_b"`, `verdict_class`: `"positive"`, `fever_logits_b_ready_score`: `1`
+- `label_access_count`: `0`, `label_files_unopened`: `true`, `generated_tokens`: `0`, `inference_substrate_class`: `"model_load_no_generation"`, `small_ebm_training` with `"performed": false`
+- `item_count`: `300`, `forward_count`: `600`, `spot_check_forward_count`: `12`, `raw_pair_archive_count`: `30`, `measurement_error`: `null`
+- `forward_calls_attempted`: `612`, `forward_calls_completed`: `612`, `forward_calls_failed`: `0`, `model_loads_completed`: `1`
+- `spot_check_max_abs_logit_error`: `0.0`, and all six entries in `spot_check_rows` report `"max_abs_logit_error": 0.0` and `"passed": true`
+- Visible entries in `per_unit_rows` and `rows` record `"status": "completed"` and `"absolute_metric": 1.0`
+- Output receipts: `shard_feature_table_reference`, `raw_pair_manifest_reference`, `work_reference`, `runtime_reference`
+- Non-gating `health_run`: `"affects_gate": false`, `"gate_policy": "current_milestone_only_v1"`, `"repository_health"`, `"timed_out": true`, `"exit_code": -9`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9833_v830_fever_logits_c.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a data-collection and shard-readiness receipt artifact making no comparative or efficacy claim (it collects dual-pass logits for FEVER shard C with zero label access and explicitly disclaims any efficacy claim). It lacks labels, evaluation metrics, and comparator/rival arms because no method comparison is being performed. What would refute its operational readiness receipt itself is any collection-integrity failure: incomplete items or failed forward calls (`forward_calls_failed > 0`), non-zero determinism drift on the six end-of-shard repeats (`spot_check_max_abs_logit_error > 0.0`), opened label files or non-zero `label_access_count`, missing exclusive GPU lease, or a failing milestone gate.
+
+## WAS THAT CHECKED
+No comparative or efficacy evaluation was checked, because none is claimed (and labels were never accessed). The operational collection-integrity checks underlying readiness were checked and passed in the artifact: `current_work_receipts` records 612/612 completed forward calls with 0 failures and 0 generated tokens; `spot_check_rows` checks six end-of-shard repeat items (`selection_order` 0, 50, 100, 150, 200, 250) with 0.0 max absolute logit error; `preconditions_checked` verifies `exclusive_gpu_lease` and `label_files_unopened`; `gate_check_summary` shows `owned_pytest`, `ruff`, and `format` passing (7 additional gate entries and 297 of 300 `rows` are elided in the excerpt). Separately, `health_run` shows `repository_health` timed out (`exit_code` `-9`), which is explicitly marked `affects_gate: false` under `current_milestone_only_v1`.
+
+## EVIDENCE
+- `methodology`: `"Live frozen GPU1 Qwen3.8-27B full-vocabulary dual-pass logits; literal sealed conditional Evidence/Claim and unconditional Claim templates; right pad512, memory_clear before every forward, zero generation and label access; exact Exp9830 preregistered float64 vectors; every tenth item archived; six end-of-shard repeats. Readiness describes collection integrity; no efficacy claim."`
+- `honest_verdict`: `"complete_positive_v830_fever_logits_c"`
+- `verdict_class`: `"positive"`
+- `fever_logits_c_ready_score`: `1`
+- `label_access_count`: `0`
+- `label_files_unopened`: `true`
+- `generated_tokens`: `0`
+- `small_ebm_training` / `performed`: `false`
+- `item_count`: `300`
+- `forward_count`: `600`
+- `raw_pair_archive_count`: `30`
+- `forward_calls_attempted`: `612`, `forward_calls_completed`: `612`, `forward_calls_failed`: `0`
+- `spot_check_forward_count`: `12`, `spot_check_max_abs_logit_error`: `0.0`
+- `health_run` / `affects_gate`: `false`, `name`: `"repository_health"`, `passed`: `false`, `timed_out`: `true`, `exit_code`: `-9`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9834_v830_capstone.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a synthesis-only administrative reconciliation receipt making no comparative or scientific efficacy claim. Its procedural reconciliation status would be refuted if any of the twelve upstream slots were missing or failed hash authentication, if any upstream scientific null were rewritten or promoted into a scientific win, or if owned-code validation gates failed. It would also become overstated if downstream consumers treated its administrative positive verdict token as scientific validation, or if the excluded repo-wide test timeouts (`historical_e2e` and `repository_health`, both exited `-9` with `timed_out: true`) were required by the gate rather than excluded via `affects_gate: false`. Note that 10 of 13 `outcome_rows` and 7 of 10 `gate_check_summary` entries are elided in the provided JSON, so complete row-by-row inspection of those elided entries is absent from this view.
+
+## WAS THAT CHECKED
+Yes for administrative reconciliation preconditions and owned-code gates, and not applicable for scientific efficacy because no model or comparative arm was run. Input authentication and slot completeness are checked in `preconditions_checked` and `current_work_receipts`; owned-code tests, linting, importer isolation, and 100% statement coverage are checked in `gate_check_summary` and `owned_statement_coverage`; upstream scientific nulls (`qa_science_outcome`, `shifted_learning`, `victris_v31`) are explicitly preserved as `null` in `continuation_decisions` and their respective summary blocks (all flagged `current_measurement: false`); and historical publication gates are recorded separately in `publication_gate_snapshot` while `current_science_paper_ready` remains `false`. Repo-wide `health_run` checks (`historical_e2e` and `repository_health`) were executed and failed via timeout, but were explicitly excluded from gating (`affects_gate: false`, `gate_policy: "current_milestone_only_v1"`). No comparative baselines, model inference, or held-out evaluations were run (`MODEL_SPECS` is empty, `forward_calls: 0`, `effective_independent_groups: 0`).
+
+## EVIDENCE
+- `"claim_scope": "Administrative reconciliation only; upstream nulls, blocks and missing measurements remain unchanged."`
+- `"task_classification": "synthesis_only"`
+- `"honest_verdict": "complete_positive_v830_reconciliation"`
+- `"verdict_class": "positive"`
+- `"reconciliation_ready_score": 1`
+- `"MODEL_SPECS": []`
+- `"inference_substrate_class": "no_model_load"`
+- `"target_model": "not_applicable_no_model_load"`
+- `"operation": "authenticate_and_reconcile_twelve_upstream_slots"`
+- `"forward_calls": 0`, `"generated_tokens": 0`, `"model_loads": 0`
+- `"effective_independent_groups": 0`, `"unit": "administrative outcome slots"`
+- `"current_science_paper_ready": false`
+- `"independent_generalization_score": null`
+- `"authenticated_inputs": true`, `"missing_upstream_slots": []`
+- `"gate_policy": "current_milestone_only_v1"`, `"gate_scope": "current_owned_code_only"`
+- `"current_measurement": false`
+- `"disposition": "null"`
+- `"scientific_success_inferred": false`, `"retry_honest_null_as_win": false`
+- `"affects_gate": false`, `"timed_out": true`, `"exit_code": -9`
 
 ## RECOMMENDATION
 KEEP
