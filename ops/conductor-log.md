@@ -23880,3 +23880,4 @@ code |
 | 2026-12-05 08:35 UTC | Plan milestone 2026.12.830 | OK | 13 tasks proposed |
 | 2026-12-05 08:57 UTC | Milestone 2026.12.830 activated | OK | 13 tasks queued |
 | 2026-12-05 09:24 UTC | Exp9822: Qualify 13-task V830 contract with read-o | OK | 167 passed, 1 warning in 145.93s (0:02:25) |
+| 2026-12-05 09:46 UTC | Exp9823: Admit all 900 unexposed HaluEval/qa dual- | OK | 116 passed, 1 warning in 27.52s |
