@@ -23997,3 +23997,4 @@ code |
 | 2026-12-06 12:29 UTC | Exp9881: Fit and seal 14 prospective calibrated GS | OK | 96 passed, 1 warning in 25.31s |
 | 2026-12-06 12:48 UTC | Exp9882: Run math-to-math shifted FR-11 continuous | OK | 107 passed, 1 warning in 62.38s (0:01:02) |
 | 2026-12-06 13:13 UTC | Exp9883: Authenticate Exp9881/Exp9882 seals, open  | OK | 93 passed, 1 warning in 37.76s |
+| 2026-12-06 13:45 UTC | Exp9884: Benchmark native flash_attn=True L_pad=51 | OK | 88 passed, 1 warning in 35.00s |
