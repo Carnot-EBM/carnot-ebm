@@ -1079,3 +1079,8 @@ The **$700,000 grand prize remains unclaimed**. All winning solutions are open s
 - **November 17 — GPT-6.2 Sol:** Recorded **54.9% Standard** and **98.2% Provider Adapter**, both at max on Semi-Private. Coverage remains partial, with eight ARC-AGI-3 games incomplete across published evaluations. [Official results](https://arcprize.org/results/openai-gpt-6-2-sol)
 - **ARC-AGI-4:** Organizers announced a **Q1 2027 launch target**, exploring open-ended invention and tasks where human–AI collaboration outperforms AI alone. [Announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
+## 2026-12-06 14:11 UTC -- NEW
+
+- **November 17 — GPT-6.2 Astra:** Published Semi-Private scores reach **100.0% Provider Adapter** at xhigh and **70.3% Standard** at max. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+- **November 10 — Gemini 4 Carbon:** Published Semi-Private scores reach **99.1% Provider Adapter** at medium and **65.1% Standard** at low. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+
