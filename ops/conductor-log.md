@@ -24011,3 +24011,4 @@ code |
 | 2026-12-06 19:01 UTC | Exp9892: Collect deterministic dual-pass L_pad=512 | OK | 91 passed, 1 warning in 23.39s |
 | 2026-12-06 19:24 UTC | Exp9893: Admit all 900 unexposed HaluEval/summariz | OK | 114 passed, 1 warning in 47.47s |
 | 2026-12-06 19:45 UTC | Exp9894: Fit and seal 15 prospective calibrated Ha | OK | 94 passed, 1 warning in 35.31s |
+| 2026-12-06 20:02 UTC | Exp9895: Run grounded-to-grounded shifted FR-11 co | OK | 108 passed, 1 warning in 63.43s (0:01:03) |
