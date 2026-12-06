@@ -923,3 +923,13 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 - **Yi-Chia Chen — (a), excluded source-leaking evaluations.** One early local run read game source in **3/25 games**; the first jailed run still exposed upstream replay files. Both were excluded from evaluation summaries. Subsequent runs restricted mounts and added detector checks. This does **not** establish exploitation in the final submission. [Report, §14.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=52)
 
+## 2026-12-06 14:31 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose expert pruning.** Its released model uses **gEAN**: total gate-weighted expert-output norms, retaining usage frequency that REAP averages away. At 320 experts, ARC-AGI-3 token-level deviation from the unpruned model measured **0.030 versus 0.072** for the earlier REAP mask. This measures token fidelity, without establishing gameplay improvement. [Report, §7.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=23)
+
+- **Yi-Chia Chen — (b), general-purpose context tradeoff.** One six-hour public-game comparison reduced context **262K→120K**, used **35% fewer actions and 28% fewer tokens**, and scored **79.70→78.60**. Reasoning per action approximately doubled. **POSSIBLE CARNOT LEVER:** Test context length against completed levels and action efficiency when allocating generator compute. [Report, §5.6](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=18)
+
+- **Yi-Chia Chen — (b), general-purpose animation perception.** A separate perception test achieved **18/24 correct with individual 768-pixel PNG frames**, versus **11–15/24 through MP4**; death animations remained difficult. **POSSIBLE CARNOT LEVER:** Test individual-frame presentation for ambiguous transitions before revising induced mechanics. [Report, §5.1 and Table 8](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=16)
+
+These three mechanisms require neither game-source access nor fixed per-game rules.
+

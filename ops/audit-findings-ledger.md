@@ -373,3 +373,4 @@ of truth, not this line.)
 | 2026-12-05 | qa_layer_authenticity_audit | adversarial_verify.py::_metric_items_from_top_or_pass_rates | REAL_BUG | OPEN | |
 | 2026-12-05 | qa_layer_authenticity_audit | adversarial_verify.py::_is_placebo_or_replicate_key | REAL_BUG | OPEN | |
 | 2026-12-06 | experiment_claim_audit | experiment_9868_v833_prmbench_prospective_energy.json | CLAIM_OVERSTATED | OPEN | |
+| 2026-12-06 | experiment_claim_audit | experiment_9881_v834_gsmplus_prospective_energy.json | CLAIM_OVERSTATED | OPEN | |
