@@ -24009,3 +24009,4 @@ code |
 | 2026-12-06 18:14 UTC | Exp9890: Collect deterministic dual-pass L_pad=512 | OK | 91 passed, 1 warning in 24.38s |
 | 2026-12-06 18:37 UTC | Exp9891: Collect deterministic dual-pass L_pad=512 | OK | 91 passed, 1 warning in 26.07s |
 | 2026-12-06 19:01 UTC | Exp9892: Collect deterministic dual-pass L_pad=512 | OK | 91 passed, 1 warning in 23.39s |
+| 2026-12-06 19:24 UTC | Exp9893: Admit all 900 unexposed HaluEval/summariz | OK | 114 passed, 1 warning in 47.47s |
