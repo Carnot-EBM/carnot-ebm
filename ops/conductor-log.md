@@ -23974,3 +23974,4 @@ code |
 | 2026-12-06 03:05 UTC | Exp9861: Qualify 13-task V833 contract with read-o | OK | 136 passed, 1 warning in 83.72s (0:01:23) |
 | 2026-12-06 03:21 UTC | Exp9862: Cleanly qualify 600 unexposed unique-ques | OK | 109 passed, 1 warning in 19.96s |
 | 2026-12-06 03:36 UTC | Exp9863: Advance Victris continuous self-learning  | OK | 90 passed, 1 warning in 17.22s |
+| 2026-12-06 04:00 UTC | Exp9864: Collect deterministic dual-pass L_pad=512 | OK | 89 passed, 1 warning in 19.62s |
