@@ -23967,3 +23967,4 @@ code |
 | 2026-12-06 00:17 UTC | Exp9857: Authenticate Exp9855/Exp9856 seals, open | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission, exp9855-prmbench-prospective-energy, exp9856-prmbench-shifted-self-learning) |
 | 2026-12-06 00:17 UTC | Exp9858: Benchmark native flash_attn=True L_pad=51 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9855-prmbench-prospective-energy, exp9856-prmbench-shifted-self-learning) |
 | 2026-12-06 00:17 UTC | Exp9859: Implement TAUTOLOGY-clean zero-unsafe pur | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission, exp9855-prmbench-prospective-energy) |
+| 2026-12-06 00:29 UTC | Exp9860: Unconditionally reconcile all 13 V832 out | OK | 130 passed, 1 warning in 23.88s |
