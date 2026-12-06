@@ -24012,3 +24012,4 @@ code |
 | 2026-12-06 19:24 UTC | Exp9893: Admit all 900 unexposed HaluEval/summariz | OK | 114 passed, 1 warning in 47.47s |
 | 2026-12-06 19:45 UTC | Exp9894: Fit and seal 15 prospective calibrated Ha | OK | 94 passed, 1 warning in 35.31s |
 | 2026-12-06 20:02 UTC | Exp9895: Run grounded-to-grounded shifted FR-11 co | OK | 108 passed, 1 warning in 63.43s (0:01:03) |
+| 2026-12-06 20:25 UTC | Exp9896: Authenticate Exp9894/Exp9895 seals, open  | OK | 92 passed, 1 warning in 45.83s |
