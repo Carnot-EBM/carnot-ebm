@@ -23972,3 +23972,4 @@ code |
 | 2026-12-06 02:26 UTC | Plan milestone 2026.12.833 | OK | 13 tasks proposed |
 | 2026-12-06 02:47 UTC | Milestone 2026.12.833 activated | OK | 13 tasks queued |
 | 2026-12-06 03:05 UTC | Exp9861: Qualify 13-task V833 contract with read-o | OK | 136 passed, 1 warning in 83.72s (0:01:23) |
+| 2026-12-06 03:21 UTC | Exp9862: Cleanly qualify 600 unexposed unique-ques | OK | 109 passed, 1 warning in 19.96s |
