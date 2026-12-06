@@ -23990,3 +23990,4 @@ code |
 | 2026-12-06 09:54 UTC | Exp9874: Qualify 13-task V834 contract with read-o | OK | 147 passed, 1 warning in 86.19s (0:01:26) |
 | 2026-12-06 10:11 UTC | Exp9875: Seal 900 completely unexposed, unique-see | OK | 93 passed, 1 warning in 16.13s |
 | 2026-12-06 10:25 UTC | Exp9876: Advance Victris continuous self-learning  | OK | 91 passed, 1 warning in 15.02s |
+| 2026-12-06 10:54 UTC | Exp9877: Collect deterministic dual-pass L_pad=512 | OK | 91 passed, 1 warning in 15.57s |
