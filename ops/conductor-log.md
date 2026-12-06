@@ -23915,3 +23915,4 @@ code |
 | 2026-12-05 23:51 UTC | Exp9849: Cleanly qualify 600 unexposed unique-ques | OK | 98 passed, 1 warning in 15.45s |
 | 2026-12-06 00:08 UTC | Exp9850: Advance Victris continuous self-learning  | OK | 91 passed, 1 warning in 17.12s |
 | 2026-12-06 00:10 UTC | Exp9851: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-06 00:13 UTC | Exp9852: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
