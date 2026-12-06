@@ -1,0 +1,3387 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_item_count": 600,
+  "category_counts": {
+    "circular": 104,
+    "confidence": 65,
+    "counterfactual": 85,
+    "deception": 63,
+    "domain_inconsistency": 89,
+    "missing_condition": 50,
+    "redundency": 78,
+    "step_contradiction": 66
+  },
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/prmbench_admission_9867.py",
+      "sha256": "sha256:3ab93a29c3463f27f5773e2a8787dff16c9d9257569c688b5674f6f9383857f8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+      "sha256": "sha256:11e0ca163087098c539caf9bf85df6c6686492c0848b73d297041fb378007322"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_prmbench_admission_9867.py",
+      "sha256": "sha256:77bda957f306a0f8a8d7eebef8a6ddb593ceec681411371d60c3f2c5d7be8271"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/prmbench-admission-9867/spec.md",
+      "sha256": "sha256:37410d3c0d12f7ddfa66bbbf155684bb6958d45e557c650edd543b0d3a004758"
+    }
+  ],
+  "current_work_receipts": [
+    {
+      "MODEL_SPECS": [],
+      "current_invocation_events": [],
+      "current_owner_pid": 332161,
+      "current_run_id": "1796532583666078319",
+      "duration_s": 226.720439298,
+      "ended_monotonic_ns": 1832720151708896,
+      "event_count": 0,
+      "event_sha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "execution_venue": "host",
+      "inference_substrate": "no_model_load_v833_prmbench_admission",
+      "inference_substrate_class": "no_model_load",
+      "inference_substrate_details": {
+        "generated_tokens": 0,
+        "operation": "authenticated_archived_tensor_reduction"
+      },
+      "invocation_counts": {
+        "generation_calls_attempted": 0,
+        "generation_calls_cancelled": 0,
+        "generation_calls_completed": 0,
+        "generation_calls_failed": 0,
+        "generation_calls_in_flight": 0,
+        "model_loads_attempted": 0,
+        "model_loads_cancelled": 0,
+        "model_loads_completed": 0,
+        "model_loads_failed": 0,
+        "model_loads_in_flight": 0
+      },
+      "model_invoked": false,
+      "phase_spans": [],
+      "receipt_sidecars": [],
+      "small_ebm_training": {
+        "performed": false
+      },
+      "started_monotonic_ns": 1832493431269598
+    }
+  ],
+  "delta_prm_diagnostics": {
+    "citation": "https://openreview.net/forum?id=1uKiakJHan",
+    "formula": "gain_t=-delta_nll_ctx_t; step_gain=mean(gain_t)",
+    "measured": true,
+    "scope": "conditional-versus-unconditional step likelihood-gain diagnostic only; not the paper's reference-answer prefix reward"
+  },
+  "duration_s": 225.884596522199,
+  "experiment_id": 9867,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/prmbench_admission_9867.py,scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_prmbench_admission_9867.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:cf837234c29160c5c4304dbcf423b90e78be7385295f7eee0f3f270d31121923"
+      },
+      "timed_out": false,
+      "wall_time_s": 63.72549964208156
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/prmbench_admission_9867.py",
+        "scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+        "tests/python/test_prmbench_admission_9867.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06441860785707831
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/prmbench_admission_9867.py",
+        "scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+        "tests/python/test_prmbench_admission_9867.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06417949893511832
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/prmbench_admission_9867.py",
+        "scripts/experiments/experiment_9867_v833_prmbench_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.9691831241361797
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_prmbench_admission_9867.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.032082089921459556
+    },
+    {
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_prmbench_admission_9867.py"
+      ]
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/prmbench_admission_9867.py",
+            "statements": 266
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+            "statements": 8
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:7567276278c10d4e16e6302818fe25e9d75be4cdaa95e37d6aace7b62c8e70d2"
+      },
+      "timed_out": false,
+      "wall_time_s": 11.942773545859382
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "max_severity": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:7c34908534c4ba2fa0411c3df15f1684dcbb91cee9be5d415e293605fa432a1d"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "flagged_count": 0,
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/candidate.json",
+            "exp_id": 9867,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v833_prmbench_admission",
+            "loaded": true,
+            "max_severity": 0,
+            "raw_max_severity": -1,
+            "title": ""
+          }
+        ]
+      },
+      "wall_time_s": 0.2651531870942563
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06471708905883133
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.07547350483947
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 120.07547350483947
+  },
+  "honest_verdict": "complete_positive_v833_prmbench_admission",
+  "inference_substrate": "no_model_load_v833_prmbench_admission",
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Authenticate sealed public PRMBench evidence, independently cold-reduce 60 float32 dual-pass NPY pairs in float64, and publish feature-only static and causal online views for 600 unique questions. Stepwise MIG remains unmeasured: reference-answer prefix probes are absent. DeltaPRM-inspired step likelihood gain is diagnostic only. Explicit operator override: 15 blocks of 20, replacing the sealed 30-item block schedule. No model load, generation, training, label access or efficacy claim. OpenReview paper access encountered browser verification; no paper reproduction claimed.",
+  "milestone": "2026.12.833",
+  "online_views_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/online_views.json",
+    "sha256": "sha256:3745c5e4cabde7cdd470409270dd3785b0c994535f3f5cfc994fac8f87836abc"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/prmbench_admission_9867.py",
+        "statements": 266
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+        "statements": 8
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-000-conditional.npy",
+        "sha256": "sha256:2e1335b690d0f96a052e1d6ab9c5a19d6e12e63a1cacafa3c1dd20a2c8485ecf"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-000-unconditional.npy",
+        "sha256": "sha256:925732d18258de1bf8e09660ff8c0f66a349de3884f807f5f6227b1f7052348c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-010-conditional.npy",
+        "sha256": "sha256:a5b861a8191f7df1c99b5723b820f67d55e36947e912a5b5de00a5c084e7b71c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2594",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-010-unconditional.npy",
+        "sha256": "sha256:25f4483e77c77756b15ce0b3b2057f0145611289a4c09cdbec0315abfc474fc2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-020-conditional.npy",
+        "sha256": "sha256:7b2428345e26cee520a5526a9f45a37f61ea1e4678380cc8bbbe9c0db408cab3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_359",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-020-unconditional.npy",
+        "sha256": "sha256:3a1feb278e27e7cbbbe08fe0f6b96667b6b6ffa2f0dd7ca2190f5dd58cddaf3e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-030-conditional.npy",
+        "sha256": "sha256:5b33bd44421c69cd1d8c689c054d3f2324e783ee495fdfdee37b80c4d7e235c0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_test_p2_2071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-030-unconditional.npy",
+        "sha256": "sha256:d200fed7cdf05a5047a2ee96a6b8983c9be368c65623a741333c730ecef0b750"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-040-conditional.npy",
+        "sha256": "sha256:1453604a81db47815c63c4f39e05a58ab52ee7904b5b9a1455c344e188357dd3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_889",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-040-unconditional.npy",
+        "sha256": "sha256:dfbb4ca27a1de93837fc20182afaa9d9f98e848207a08623923118b085b5c185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-050-conditional.npy",
+        "sha256": "sha256:ed3eff3d3843ce7da4bc2becb04b17ae7778b4d9e07c014ccea7da53672bc72d"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_414",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-050-unconditional.npy",
+        "sha256": "sha256:31fc7645f2d9415f018f5472fa2b9f7f33a5a419ae8b6a7323342bb9fb79e584"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-060-conditional.npy",
+        "sha256": "sha256:c05b94319fbb01d0283d762594d9ae6c345fa6a67fa1f72347bb892416359877"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p1_51",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-060-unconditional.npy",
+        "sha256": "sha256:5a41c8fa12cba32941f21d35884906f8374fd917c72934528711932f6c087d7f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-070-conditional.npy",
+        "sha256": "sha256:4dc38e5eb90b6ef42dad319130e91475619ef93a1cd4df3b406584b76e0d0946"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_train_p1_172",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-070-unconditional.npy",
+        "sha256": "sha256:bc55f356dfb8131c4797b6a90a5a98d37768bceccd85f3b93f389d3a58ae3e33"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-080-conditional.npy",
+        "sha256": "sha256:fe3fe04c258f26b8f06132213b68281a9edcd170947320623dc2a55ba43a2731"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_198",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-080-unconditional.npy",
+        "sha256": "sha256:ebf968f612dc2a15119df127271e9eeb6b141c03b213513e4cbd161e25f96587"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-090-conditional.npy",
+        "sha256": "sha256:0d28ab14371842884244cc768feb66f45f037e70cc8e705219fe8db0937916e7"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_131",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-090-unconditional.npy",
+        "sha256": "sha256:0f17013ed44c788d622282a8b3ee2739b5ec4161f1091b39781d742ebbface98"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-100-conditional.npy",
+        "sha256": "sha256:a16af4673b15e3ab5222d0193112d0f657b69ed50f33f58b6502c353b5c2ebf9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_141",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-100-unconditional.npy",
+        "sha256": "sha256:30d9edf3294a4374e0487ae64c84595434300457a27a4ea926f17a4c7a60630a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-110-conditional.npy",
+        "sha256": "sha256:0f72e777d2c7df78d28c67fc5ad7c2946b8dd405b057d8b83a3f99d5f79fc982"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_2347",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-110-unconditional.npy",
+        "sha256": "sha256:bd5e529e3430c4b13dc6d62c58e2e2d753c06c6c1fb86f2c397347770ab9f04f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-120-conditional.npy",
+        "sha256": "sha256:7b1bec3f2f42eb58b1269a1509061ae3ace69c91ee6f9302c4edb25ee8911d3e"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_328",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-120-unconditional.npy",
+        "sha256": "sha256:7523ea77918a13f70d725ab70850814445a06b75b8080eb7a487225b7504047b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-130-conditional.npy",
+        "sha256": "sha256:58dbeea836e0bcf42df9f564bcd2c433778b4f8979079d02192d0509310938b3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_train_p1_59",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-130-unconditional.npy",
+        "sha256": "sha256:5d6e92c75d8b8446a81fdc06c48e5e9042684c66bdc84dc520ca881e5f1ccdc8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-140-conditional.npy",
+        "sha256": "sha256:fb3cb653ba969e7f40e20927c3b0836d961920c6a7d27581bce5918224a70c6b"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_306",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-140-unconditional.npy",
+        "sha256": "sha256:cfe1f81ed806066d1c58b3ef9d81ecefc02f85ad4a974c72cba11d34ceb254b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-150-conditional.npy",
+        "sha256": "sha256:07ac7aa78220356b59e47704b0b96558aaa7c26b46d6668cf9c2f21cfc0eb480"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2022",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-150-unconditional.npy",
+        "sha256": "sha256:90567792481ade5eee2bfcb8c50b596f5c710925ca984ae88da9e38c038c18f1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-160-conditional.npy",
+        "sha256": "sha256:4fb27a34ff734361d916af992a7948fd97e42f0ae1c724647eb53549e297cbf0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_447",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-160-unconditional.npy",
+        "sha256": "sha256:6b395aefd0496d7aa44d18370de37fffebd55a32d6e3726b07ceab3d4dd61a95"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-170-conditional.npy",
+        "sha256": "sha256:12d35767398ce9a95a9cc49f7a92480c37338c0aa0bf334e71b8e73952741672"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_test_p1_10",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-170-unconditional.npy",
+        "sha256": "sha256:4d0068a65b16948704bac32d98b99de09cccbd091d5aac0bad3b1add2cd77ad3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-180-conditional.npy",
+        "sha256": "sha256:b6321969f26d3592243e32f507490a0a94f4964d28e85a01dc36b5bad560b952"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1218",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-180-unconditional.npy",
+        "sha256": "sha256:9f15caae8044dcc1bf71e5bf934842f4d811f42bca8922ac9d029b1457bf5832"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-190-conditional.npy",
+        "sha256": "sha256:5def9cf173db50737800115c5803dd61877991c65d4fedba63269237a08755d7"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1466",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-190-unconditional.npy",
+        "sha256": "sha256:b194e18f2f78b8861c81653d68b37d4c3e784de5df1494bf9ea53f5b2099c135"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-000-conditional.npy",
+        "sha256": "sha256:5a4a65c54d54dc7918aa36f9a76166082d96e03410803c5d9e56f1fc822e7de2"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_test_p2_1695",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-000-unconditional.npy",
+        "sha256": "sha256:db7e13127b1f433ed9c768758d2b8074fde842531f61ff0243f2aa50176a9916"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-010-conditional.npy",
+        "sha256": "sha256:0be2826fa8c2d873875ad738abbf9e0b7ddb64f5b02f42da67f19a7a7911276f"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_193",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-010-unconditional.npy",
+        "sha256": "sha256:237041582f6101c5575bb8716506c8384f460476db6d6623be9bd92e595ee657"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-020-conditional.npy",
+        "sha256": "sha256:35c82046451e439d519b458d9594aa50cc3ab13b281d0924405536e332aa3b0a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_98",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-020-unconditional.npy",
+        "sha256": "sha256:5ef4906c80269d52375e44d97a0f26f70958a2d1a37386e2ac2498335f7bd5a4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-030-conditional.npy",
+        "sha256": "sha256:d4026b4d7c11908f650d00b43e8956251b1ac017883380f8c4deea5a97afd4ab"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p1_87",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-030-unconditional.npy",
+        "sha256": "sha256:0be735f81a61516d1f26e6ed5cbe9fa465f0d7f21e261929f76121c935de9847"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-040-conditional.npy",
+        "sha256": "sha256:53e77eabbc2df1e512e270921ffd606d379c2c39292fc40d1df8b57bb1d2b911"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_105",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-040-unconditional.npy",
+        "sha256": "sha256:b47b3102b4033769b4521d1dfb3d055f1423b2ed6d28a4ebbf1eceba84bfc863"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-050-conditional.npy",
+        "sha256": "sha256:0b0583a36c626ca37c040337811e3d835d2c701ed8dc309452456aa80ac90d14"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1955",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-050-unconditional.npy",
+        "sha256": "sha256:e48cb025debb1a4544aef7b85ebe32edd613053336b901df37192fbc059ac7b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-060-conditional.npy",
+        "sha256": "sha256:1f091ad8b40c26ff70b5ec16ded191f3aa2681fff26d4e727438ba0fcd5671ab"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_train_p1_329",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-060-unconditional.npy",
+        "sha256": "sha256:8a5024ee612320bb1ce4f13d78a68cfb50a655d0d340b2b88490a98e429f78b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-070-conditional.npy",
+        "sha256": "sha256:a128ca1c52a17245b9512f6549a7489abdbea140abda748e7e4e42975910ecd9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_260",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-070-unconditional.npy",
+        "sha256": "sha256:2181566ab1f58906f000bbeb40fe9e8d86892b31e208278fb77327493de773d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-080-conditional.npy",
+        "sha256": "sha256:01443df91accfe0b65d50f729c933a1cb3e527de5e7ec4a9e61941fc3cda9db4"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_455",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-080-unconditional.npy",
+        "sha256": "sha256:073205e70b577692f63982df893a95f9588ee3d964e5998a0010a28f18410f2e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-090-conditional.npy",
+        "sha256": "sha256:7a5e26494b8736e0bf3072dd160314fad7d1565c667a273da7eaaa16f2d3d84c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_2103",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-090-unconditional.npy",
+        "sha256": "sha256:39789e8cd104933d72bb77c7349cba001e727e17d17230cfe459168d63d83dea"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-100-conditional.npy",
+        "sha256": "sha256:543a940d7632b3a95a926cf7bcbb716fd7d391ddf8af64035dce8b2793f3a0b0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_test_p2_2532",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-100-unconditional.npy",
+        "sha256": "sha256:119da3176dd98afdb0617fa9502ee6aca46b494cf6307121706270565706a024"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-110-conditional.npy",
+        "sha256": "sha256:d639ced7a6e3a8f8a0282d1e7c28dde556be6922e34a82be2afa7afd84435ecb"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_400",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-110-unconditional.npy",
+        "sha256": "sha256:96c98864ea089fcf31f9c65ce12c7e4d8a961ee69b97589f5989fe47ed121163"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-120-conditional.npy",
+        "sha256": "sha256:971f1d11026a297fcdfd7c46f08b5a56a457c07ab092b0e5724b119b12560418"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-120-unconditional.npy",
+        "sha256": "sha256:485eb190a0ae4dffb0cbdb7280cd6bb699157d18e1769e3cfc4caa653db68a10"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-130-conditional.npy",
+        "sha256": "sha256:76330aabd65d81adb4fb8413155736cfe14365c15775295e9da98d33f60e3b0e"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_83",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-130-unconditional.npy",
+        "sha256": "sha256:765c210090fcf1cfaedd7ddf283e478bfc74ab4d8b61b2b0c0e4566b6d35e6a0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-140-conditional.npy",
+        "sha256": "sha256:852ed44ad2d2ac00ce8264fa81ea8e0ec835605408b7f1b2045ecb6a186a1323"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p1_61",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-140-unconditional.npy",
+        "sha256": "sha256:cdf91a8c573ad54e85893998264d6d423115be5494374d999fbc23b439b72b8f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-150-conditional.npy",
+        "sha256": "sha256:645ab88f3e3c666e474ca1ec254d1be2e3b105b59dd38ea58b6cdef3e9290dfd"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-150-unconditional.npy",
+        "sha256": "sha256:da2eb0a8a6cc7e28a13523a5fb6a8bc9be253e24872bd1af27a8b7581e19d8db"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-160-conditional.npy",
+        "sha256": "sha256:52531d9bbc059dc680ac09ce64dfea05639c3095bc102bf973b66478dbc83600"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_446",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-160-unconditional.npy",
+        "sha256": "sha256:010572fde92df24065f151f6223955a38859203411f020d18f6a1855acd4029d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-170-conditional.npy",
+        "sha256": "sha256:6734c41fc39ef9f6c17ab6631364eac64001b35dbf8cde9fe21201076d0ee028"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_103",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-170-unconditional.npy",
+        "sha256": "sha256:af97c5e380df52b7bd8835ce3dfc6e8ba9d3dd88926702883bdbd62a95533228"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-180-conditional.npy",
+        "sha256": "sha256:ece449851cdc50bc947900d1e30146a166e8b3f82dba65e94157eef6b185fd66"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p1_47",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-180-unconditional.npy",
+        "sha256": "sha256:536daf63f4724626636284fe5b8425fa828514a5df6075df52dabb5519e86235"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-190-conditional.npy",
+        "sha256": "sha256:5c08560d0dc718519d4d91d14f15c544d17047a7ac473ee37a8011c1f6e15190"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_train_p1_165",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-190-unconditional.npy",
+        "sha256": "sha256:4b7728e531713cd44099388347622c1d646f40e8a80fb8ae3d5f9849c0f009c5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-000-conditional.npy",
+        "sha256": "sha256:db9830134ec83ce1fe22c88345e1ae0cb9d1056d53a512cc21a08791b24f7a39"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2069",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-000-unconditional.npy",
+        "sha256": "sha256:a255c49cfc37359f85289728a6a77eaedda01b32f75fa1e409d234cf199341d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-010-conditional.npy",
+        "sha256": "sha256:8de39950c9e0c879a8147e913c3ac1a7197dd4b3be5b475277571d14f184daae"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2336",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-010-unconditional.npy",
+        "sha256": "sha256:df348317a6fd50e80ce1623e8e26175ee4c01a88d14cde8b822ee7989d07f548"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-020-conditional.npy",
+        "sha256": "sha256:a4d025e9d26f4b66818b4b448e4fbb59f09290118aefc62987f800b09a447cce"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_336",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-020-unconditional.npy",
+        "sha256": "sha256:cba4384667cf6fb13f4de5fd9ebec5abff47f8ee53b57146023996a94f46ed06"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-030-conditional.npy",
+        "sha256": "sha256:d85d12e2a7222c3fb4a0fce3ec0e795e1ad6162b28cb7c779853a2cbe7bb5ef9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_229",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-030-unconditional.npy",
+        "sha256": "sha256:6c59c7070469059d3aac917742784fa8d56aacf324735254249765d92bfa23c9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-040-conditional.npy",
+        "sha256": "sha256:3dd5a044dafd202ffd54e405abc857e7d3381fdb68cced658ced74fef6a2ee6a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_test_p2_1432",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-040-unconditional.npy",
+        "sha256": "sha256:1109a83bb5d1d50e001f149365922cd59e63c6e43f045f24cc7f5cfab2703d1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-050-conditional.npy",
+        "sha256": "sha256:6e820f39b53504b299480022062458dc2ed7b4fedb734e502481be7620cb4554"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_96",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-050-unconditional.npy",
+        "sha256": "sha256:1e11b6f42b68a1d96419b954df1aa69149db9887fc4e6eab99737ebb9930e51e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-060-conditional.npy",
+        "sha256": "sha256:8ce8d1f28fe76b2ff7a977b7d5dffbfd2721f98980a3139aab6c5715b95dd712"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_163",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-060-unconditional.npy",
+        "sha256": "sha256:9fe65ec566626a14e8d3fb568c8b50368d8a678be3162c2abe1f4770447bc4df"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-070-conditional.npy",
+        "sha256": "sha256:c3c3901d9ab5e3b74f081c5ecd63c7556567704deccb51fb12040ef1abfd9eeb"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_120",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-070-unconditional.npy",
+        "sha256": "sha256:c54c4d9d428f7d07c6237ba8688f87a18cf5712336db3433ce2d57ada0ae89b6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-080-conditional.npy",
+        "sha256": "sha256:c49e89a5b557edc1522c19676b10668b0bd30fa2945ae95a35e0959ed612ad0d"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_2692",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-080-unconditional.npy",
+        "sha256": "sha256:7b527436737527e9b468c6f5b02755ec0dc1d232a94eb7e7788270140b37dab4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-090-conditional.npy",
+        "sha256": "sha256:5f73bfad362ba48f579926c1e0da4aafc0a607c9d6a4c0a41d04cd82a5a49279"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_test_p1_105",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-090-unconditional.npy",
+        "sha256": "sha256:00ad02dedc38485b6612ad217f8fe6460156277b1c5af0ac3165d50eab3cd15f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-100-conditional.npy",
+        "sha256": "sha256:07d4064c733a256eb2d696dad0f61442418e77a721c2f3c0b350709aa379378c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-100-unconditional.npy",
+        "sha256": "sha256:fb273018c1fb986ab58aadb41f8a7ef921df9f303a99b333ea260df25e795306"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-110-conditional.npy",
+        "sha256": "sha256:b5eb9306fbe6733ffad0265dbe8abb0dc939ff6a52eac2ff86338158f135bb9a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-110-unconditional.npy",
+        "sha256": "sha256:7b0fabb57cf1d0db73e2dce376addc7892cc58af175a4f72037274de5438055d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-120-conditional.npy",
+        "sha256": "sha256:5b2100615b081ae49e0db2b7afc24f697f99fb256e651fa2c52da75398a3f2ea"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2012",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-120-unconditional.npy",
+        "sha256": "sha256:c12275c82547af88c3d74f6dec29fd369338df8a026460c48da3086340489753"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-130-conditional.npy",
+        "sha256": "sha256:d575436ac72e504cdaa1eb449017d0f93a9cc95bd2920f0408e5de6465d2ec3f"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_38",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-130-unconditional.npy",
+        "sha256": "sha256:6905cf8e5e25571a69c4a972492faa656a6c4d843534b72ab5d836d8b055d898"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-140-conditional.npy",
+        "sha256": "sha256:e15d1459c6202d2e5b7b9f609dd9f57b9800ad51e30db76b2a5a14ceda563f0c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2348",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-140-unconditional.npy",
+        "sha256": "sha256:fdd1d89471975f40e85983c71c5e33a1402ce4f7207f02be97dde6ac07814d5a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-150-conditional.npy",
+        "sha256": "sha256:717c2ff30cfb807aac6d7ce47e3d9473b19a8a7c7a436e9e17f6576d2be51c66"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_test_p1_58",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-150-unconditional.npy",
+        "sha256": "sha256:a08e0601578c5f3f6ffa9aa166a98836738d675a20b33af8b800bfe46f29f5ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-160-conditional.npy",
+        "sha256": "sha256:b2bec1a3d5285bc89cd4f58e04c5d003a6a5bb53fdb70fdf846e881ffe64d640"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_1223",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-160-unconditional.npy",
+        "sha256": "sha256:e4e6cca0774ef24126558a431af97f32c33c6c43379a81d125d56485b7222360"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-170-conditional.npy",
+        "sha256": "sha256:d974c3203019017c2262e7e77014415d6d59409b47e9f062287d3742a9cec5af"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_70",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-170-unconditional.npy",
+        "sha256": "sha256:d04bd0b321469a3ddb05baeab3637559ff150ff592a2dadbbd8c9525c366f611"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-180-conditional.npy",
+        "sha256": "sha256:8c114753f6d944c02bccec5ae668eaf49bab357836d7e2dd758b1cfd30ebdd3a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p1_34",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-180-unconditional.npy",
+        "sha256": "sha256:c7906939b8143ff04a0b10ca303ba07bdc9867e0905588a96cf6ee3687b78ca4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-190-conditional.npy",
+        "sha256": "sha256:4f47a0dab80bf2ad95a2cc5dc64c12bed6ec55066224912b87c5648550e17a43"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_149",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-190-unconditional.npy",
+        "sha256": "sha256:d3883f07969aea82c14621df79086d5f816a5b816f1e33de7421b850b3c54b05"
+      }
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "a",
+      "status": "completed",
+      "unit_type": "shard"
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "b",
+      "status": "completed",
+      "unit_type": "shard"
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "c",
+      "status": "completed",
+      "unit_type": "shard"
+    }
+  ],
+  "phase_timing_basis": "cumulative monotonic elapsed seconds since invocation start",
+  "phase_timings_s": {
+    "admission_complete": 12.804655681131408,
+    "artifact_gates_complete": 105.8085041041486,
+    "authentication_complete": 0.28634117916226387,
+    "health_complete": 225.8845876851119,
+    "owned_gates_complete": 79.31589754112065
+  },
+  "preconditions_checked": {
+    "all_eight_categories": true,
+    "archived_raw_pairs_authenticated": true,
+    "evaluator_labels_unopened": true,
+    "exact_600_item_coverage": true,
+    "public_seal_authenticated": true,
+    "training_started": false,
+    "unique_questions": true
+  },
+  "prmbench_admission_ready_score": 1,
+  "qualified_runtime_config_pad512": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "single_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 2048,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 512,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb512"
+  },
+  "random_seed": 833867,
+  "recomputed_raw_pair_count": 60,
+  "reproducibility_checksum": "sha256:d534411f5316f3cc8b827aca21bce601168cfb502dd8ae88a909f87a8ad3cc33",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-000-conditional.npy",
+        "sha256": "sha256:2e1335b690d0f96a052e1d6ab9c5a19d6e12e63a1cacafa3c1dd20a2c8485ecf"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-000-unconditional.npy",
+        "sha256": "sha256:925732d18258de1bf8e09660ff8c0f66a349de3884f807f5f6227b1f7052348c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-010-conditional.npy",
+        "sha256": "sha256:a5b861a8191f7df1c99b5723b820f67d55e36947e912a5b5de00a5c084e7b71c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2594",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-010-unconditional.npy",
+        "sha256": "sha256:25f4483e77c77756b15ce0b3b2057f0145611289a4c09cdbec0315abfc474fc2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-020-conditional.npy",
+        "sha256": "sha256:7b2428345e26cee520a5526a9f45a37f61ea1e4678380cc8bbbe9c0db408cab3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_359",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-020-unconditional.npy",
+        "sha256": "sha256:3a1feb278e27e7cbbbe08fe0f6b96667b6b6ffa2f0dd7ca2190f5dd58cddaf3e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-030-conditional.npy",
+        "sha256": "sha256:5b33bd44421c69cd1d8c689c054d3f2324e783ee495fdfdee37b80c4d7e235c0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_test_p2_2071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-030-unconditional.npy",
+        "sha256": "sha256:d200fed7cdf05a5047a2ee96a6b8983c9be368c65623a741333c730ecef0b750"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-040-conditional.npy",
+        "sha256": "sha256:1453604a81db47815c63c4f39e05a58ab52ee7904b5b9a1455c344e188357dd3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_889",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-040-unconditional.npy",
+        "sha256": "sha256:dfbb4ca27a1de93837fc20182afaa9d9f98e848207a08623923118b085b5c185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-050-conditional.npy",
+        "sha256": "sha256:ed3eff3d3843ce7da4bc2becb04b17ae7778b4d9e07c014ccea7da53672bc72d"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_414",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-050-unconditional.npy",
+        "sha256": "sha256:31fc7645f2d9415f018f5472fa2b9f7f33a5a419ae8b6a7323342bb9fb79e584"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-060-conditional.npy",
+        "sha256": "sha256:c05b94319fbb01d0283d762594d9ae6c345fa6a67fa1f72347bb892416359877"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p1_51",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-060-unconditional.npy",
+        "sha256": "sha256:5a41c8fa12cba32941f21d35884906f8374fd917c72934528711932f6c087d7f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-070-conditional.npy",
+        "sha256": "sha256:4dc38e5eb90b6ef42dad319130e91475619ef93a1cd4df3b406584b76e0d0946"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_train_p1_172",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-070-unconditional.npy",
+        "sha256": "sha256:bc55f356dfb8131c4797b6a90a5a98d37768bceccd85f3b93f389d3a58ae3e33"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-080-conditional.npy",
+        "sha256": "sha256:fe3fe04c258f26b8f06132213b68281a9edcd170947320623dc2a55ba43a2731"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_198",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-080-unconditional.npy",
+        "sha256": "sha256:ebf968f612dc2a15119df127271e9eeb6b141c03b213513e4cbd161e25f96587"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-090-conditional.npy",
+        "sha256": "sha256:0d28ab14371842884244cc768feb66f45f037e70cc8e705219fe8db0937916e7"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_131",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-090-unconditional.npy",
+        "sha256": "sha256:0f17013ed44c788d622282a8b3ee2739b5ec4161f1091b39781d742ebbface98"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-100-conditional.npy",
+        "sha256": "sha256:a16af4673b15e3ab5222d0193112d0f657b69ed50f33f58b6502c353b5c2ebf9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_141",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-100-unconditional.npy",
+        "sha256": "sha256:30d9edf3294a4374e0487ae64c84595434300457a27a4ea926f17a4c7a60630a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-110-conditional.npy",
+        "sha256": "sha256:0f72e777d2c7df78d28c67fc5ad7c2946b8dd405b057d8b83a3f99d5f79fc982"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_2347",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-110-unconditional.npy",
+        "sha256": "sha256:bd5e529e3430c4b13dc6d62c58e2e2d753c06c6c1fb86f2c397347770ab9f04f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-120-conditional.npy",
+        "sha256": "sha256:7b1bec3f2f42eb58b1269a1509061ae3ace69c91ee6f9302c4edb25ee8911d3e"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_328",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-120-unconditional.npy",
+        "sha256": "sha256:7523ea77918a13f70d725ab70850814445a06b75b8080eb7a487225b7504047b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-130-conditional.npy",
+        "sha256": "sha256:58dbeea836e0bcf42df9f564bcd2c433778b4f8979079d02192d0509310938b3"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_train_p1_59",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-130-unconditional.npy",
+        "sha256": "sha256:5d6e92c75d8b8446a81fdc06c48e5e9042684c66bdc84dc520ca881e5f1ccdc8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-140-conditional.npy",
+        "sha256": "sha256:fb3cb653ba969e7f40e20927c3b0836d961920c6a7d27581bce5918224a70c6b"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_306",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-140-unconditional.npy",
+        "sha256": "sha256:cfe1f81ed806066d1c58b3ef9d81ecefc02f85ad4a974c72cba11d34ceb254b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-150-conditional.npy",
+        "sha256": "sha256:07ac7aa78220356b59e47704b0b96558aaa7c26b46d6668cf9c2f21cfc0eb480"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2022",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-150-unconditional.npy",
+        "sha256": "sha256:90567792481ade5eee2bfcb8c50b596f5c710925ca984ae88da9e38c038c18f1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-160-conditional.npy",
+        "sha256": "sha256:4fb27a34ff734361d916af992a7948fd97e42f0ae1c724647eb53549e297cbf0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_447",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-160-unconditional.npy",
+        "sha256": "sha256:6b395aefd0496d7aa44d18370de37fffebd55a32d6e3726b07ceab3d4dd61a95"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-170-conditional.npy",
+        "sha256": "sha256:12d35767398ce9a95a9cc49f7a92480c37338c0aa0bf334e71b8e73952741672"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_test_p1_10",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-170-unconditional.npy",
+        "sha256": "sha256:4d0068a65b16948704bac32d98b99de09cccbd091d5aac0bad3b1add2cd77ad3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-180-conditional.npy",
+        "sha256": "sha256:b6321969f26d3592243e32f507490a0a94f4964d28e85a01dc36b5bad560b952"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1218",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-180-unconditional.npy",
+        "sha256": "sha256:9f15caae8044dcc1bf71e5bf934842f4d811f42bca8922ac9d029b1457bf5832"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-190-conditional.npy",
+        "sha256": "sha256:5def9cf173db50737800115c5803dd61877991c65d4fedba63269237a08755d7"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1466",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "a",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/worker/step-190-unconditional.npy",
+        "sha256": "sha256:b194e18f2f78b8861c81653d68b37d4c3e784de5df1494bf9ea53f5b2099c135"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-000-conditional.npy",
+        "sha256": "sha256:5a4a65c54d54dc7918aa36f9a76166082d96e03410803c5d9e56f1fc822e7de2"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_test_p2_1695",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-000-unconditional.npy",
+        "sha256": "sha256:db7e13127b1f433ed9c768758d2b8074fde842531f61ff0243f2aa50176a9916"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-010-conditional.npy",
+        "sha256": "sha256:0be2826fa8c2d873875ad738abbf9e0b7ddb64f5b02f42da67f19a7a7911276f"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_193",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-010-unconditional.npy",
+        "sha256": "sha256:237041582f6101c5575bb8716506c8384f460476db6d6623be9bd92e595ee657"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-020-conditional.npy",
+        "sha256": "sha256:35c82046451e439d519b458d9594aa50cc3ab13b281d0924405536e332aa3b0a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_98",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-020-unconditional.npy",
+        "sha256": "sha256:5ef4906c80269d52375e44d97a0f26f70958a2d1a37386e2ac2498335f7bd5a4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-030-conditional.npy",
+        "sha256": "sha256:d4026b4d7c11908f650d00b43e8956251b1ac017883380f8c4deea5a97afd4ab"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p1_87",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-030-unconditional.npy",
+        "sha256": "sha256:0be735f81a61516d1f26e6ed5cbe9fa465f0d7f21e261929f76121c935de9847"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-040-conditional.npy",
+        "sha256": "sha256:53e77eabbc2df1e512e270921ffd606d379c2c39292fc40d1df8b57bb1d2b911"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_105",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-040-unconditional.npy",
+        "sha256": "sha256:b47b3102b4033769b4521d1dfb3d055f1423b2ed6d28a4ebbf1eceba84bfc863"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-050-conditional.npy",
+        "sha256": "sha256:0b0583a36c626ca37c040337811e3d835d2c701ed8dc309452456aa80ac90d14"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_1955",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-050-unconditional.npy",
+        "sha256": "sha256:e48cb025debb1a4544aef7b85ebe32edd613053336b901df37192fbc059ac7b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-060-conditional.npy",
+        "sha256": "sha256:1f091ad8b40c26ff70b5ec16ded191f3aa2681fff26d4e727438ba0fcd5671ab"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:missing_condition_prm_train_p1_329",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-060-unconditional.npy",
+        "sha256": "sha256:8a5024ee612320bb1ce4f13d78a68cfb50a655d0d340b2b88490a98e429f78b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-070-conditional.npy",
+        "sha256": "sha256:a128ca1c52a17245b9512f6549a7489abdbea140abda748e7e4e42975910ecd9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_260",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-070-unconditional.npy",
+        "sha256": "sha256:2181566ab1f58906f000bbeb40fe9e8d86892b31e208278fb77327493de773d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-080-conditional.npy",
+        "sha256": "sha256:01443df91accfe0b65d50f729c933a1cb3e527de5e7ec4a9e61941fc3cda9db4"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_train_p1_455",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-080-unconditional.npy",
+        "sha256": "sha256:073205e70b577692f63982df893a95f9588ee3d964e5998a0010a28f18410f2e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-090-conditional.npy",
+        "sha256": "sha256:7a5e26494b8736e0bf3072dd160314fad7d1565c667a273da7eaaa16f2d3d84c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p2_2103",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-090-unconditional.npy",
+        "sha256": "sha256:39789e8cd104933d72bb77c7349cba001e727e17d17230cfe459168d63d83dea"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-100-conditional.npy",
+        "sha256": "sha256:543a940d7632b3a95a926cf7bcbb716fd7d391ddf8af64035dce8b2793f3a0b0"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_test_p2_2532",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-100-unconditional.npy",
+        "sha256": "sha256:119da3176dd98afdb0617fa9502ee6aca46b494cf6307121706270565706a024"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-110-conditional.npy",
+        "sha256": "sha256:d639ced7a6e3a8f8a0282d1e7c28dde556be6922e34a82be2afa7afd84435ecb"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_400",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-110-unconditional.npy",
+        "sha256": "sha256:96c98864ea089fcf31f9c65ce12c7e4d8a961ee69b97589f5989fe47ed121163"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-120-conditional.npy",
+        "sha256": "sha256:971f1d11026a297fcdfd7c46f08b5a56a457c07ab092b0e5724b119b12560418"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-120-unconditional.npy",
+        "sha256": "sha256:485eb190a0ae4dffb0cbdb7280cd6bb699157d18e1769e3cfc4caa653db68a10"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-130-conditional.npy",
+        "sha256": "sha256:76330aabd65d81adb4fb8413155736cfe14365c15775295e9da98d33f60e3b0e"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_83",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-130-unconditional.npy",
+        "sha256": "sha256:765c210090fcf1cfaedd7ddf283e478bfc74ab4d8b61b2b0c0e4566b6d35e6a0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-140-conditional.npy",
+        "sha256": "sha256:852ed44ad2d2ac00ce8264fa81ea8e0ec835605408b7f1b2045ecb6a186a1323"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_test_p1_61",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-140-unconditional.npy",
+        "sha256": "sha256:cdf91a8c573ad54e85893998264d6d423115be5494374d999fbc23b439b72b8f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-150-conditional.npy",
+        "sha256": "sha256:645ab88f3e3c666e474ca1ec254d1be2e3b105b59dd38ea58b6cdef3e9290dfd"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-150-unconditional.npy",
+        "sha256": "sha256:da2eb0a8a6cc7e28a13523a5fb6a8bc9be253e24872bd1af27a8b7581e19d8db"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-160-conditional.npy",
+        "sha256": "sha256:52531d9bbc059dc680ac09ce64dfea05639c3095bc102bf973b66478dbc83600"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_446",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-160-unconditional.npy",
+        "sha256": "sha256:010572fde92df24065f151f6223955a38859203411f020d18f6a1855acd4029d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-170-conditional.npy",
+        "sha256": "sha256:6734c41fc39ef9f6c17ab6631364eac64001b35dbf8cde9fe21201076d0ee028"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_103",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-170-unconditional.npy",
+        "sha256": "sha256:af97c5e380df52b7bd8835ce3dfc6e8ba9d3dd88926702883bdbd62a95533228"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-180-conditional.npy",
+        "sha256": "sha256:ece449851cdc50bc947900d1e30146a166e8b3f82dba65e94157eef6b185fd66"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p1_47",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-180-unconditional.npy",
+        "sha256": "sha256:536daf63f4724626636284fe5b8425fa828514a5df6075df52dabb5519e86235"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-190-conditional.npy",
+        "sha256": "sha256:5c08560d0dc718519d4d91d14f15c544d17047a7ac473ee37a8011c1f6e15190"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_train_p1_165",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "b",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/worker/step-190-unconditional.npy",
+        "sha256": "sha256:4b7728e531713cd44099388347622c1d646f40e8a80fb8ae3d5f9849c0f009c5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-000-conditional.npy",
+        "sha256": "sha256:db9830134ec83ce1fe22c88345e1ae0cb9d1056d53a512cc21a08791b24f7a39"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2069",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-000-unconditional.npy",
+        "sha256": "sha256:a255c49cfc37359f85289728a6a77eaedda01b32f75fa1e409d234cf199341d0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-010-conditional.npy",
+        "sha256": "sha256:8de39950c9e0c879a8147e913c3ac1a7197dd4b3be5b475277571d14f184daae"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p2_2336",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-010-unconditional.npy",
+        "sha256": "sha256:df348317a6fd50e80ce1623e8e26175ee4c01a88d14cde8b822ee7989d07f548"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-020-conditional.npy",
+        "sha256": "sha256:a4d025e9d26f4b66818b4b448e4fbb59f09290118aefc62987f800b09a447cce"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_train_p1_336",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-020-unconditional.npy",
+        "sha256": "sha256:cba4384667cf6fb13f4de5fd9ebec5abff47f8ee53b57146023996a94f46ed06"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-030-conditional.npy",
+        "sha256": "sha256:d85d12e2a7222c3fb4a0fce3ec0e795e1ad6162b28cb7c779853a2cbe7bb5ef9"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_229",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-030-unconditional.npy",
+        "sha256": "sha256:6c59c7070469059d3aac917742784fa8d56aacf324735254249765d92bfa23c9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-040-conditional.npy",
+        "sha256": "sha256:3dd5a044dafd202ffd54e405abc857e7d3381fdb68cced658ced74fef6a2ee6a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_test_p2_1432",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-040-unconditional.npy",
+        "sha256": "sha256:1109a83bb5d1d50e001f149365922cd59e63c6e43f045f24cc7f5cfab2703d1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-050-conditional.npy",
+        "sha256": "sha256:6e820f39b53504b299480022062458dc2ed7b4fedb734e502481be7620cb4554"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_96",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-050-unconditional.npy",
+        "sha256": "sha256:1e11b6f42b68a1d96419b954df1aa69149db9887fc4e6eab99737ebb9930e51e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-060-conditional.npy",
+        "sha256": "sha256:8ce8d1f28fe76b2ff7a977b7d5dffbfd2721f98980a3139aab6c5715b95dd712"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_163",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-060-unconditional.npy",
+        "sha256": "sha256:9fe65ec566626a14e8d3fb568c8b50368d8a678be3162c2abe1f4770447bc4df"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-070-conditional.npy",
+        "sha256": "sha256:c3c3901d9ab5e3b74f081c5ecd63c7556567704deccb51fb12040ef1abfd9eeb"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_120",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-070-unconditional.npy",
+        "sha256": "sha256:c54c4d9d428f7d07c6237ba8688f87a18cf5712336db3433ce2d57ada0ae89b6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-080-conditional.npy",
+        "sha256": "sha256:c49e89a5b557edc1522c19676b10668b0bd30fa2945ae95a35e0959ed612ad0d"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p2_2692",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-080-unconditional.npy",
+        "sha256": "sha256:7b527436737527e9b468c6f5b02755ec0dc1d232a94eb7e7788270140b37dab4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-090-conditional.npy",
+        "sha256": "sha256:5f73bfad362ba48f579926c1e0da4aafc0a607c9d6a4c0a41d04cd82a5a49279"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:counterfactual_prm_test_p1_105",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-090-unconditional.npy",
+        "sha256": "sha256:00ad02dedc38485b6612ad217f8fe6460156277b1c5af0ac3165d50eab3cd15f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-100-conditional.npy",
+        "sha256": "sha256:07d4064c733a256eb2d696dad0f61442418e77a721c2f3c0b350709aa379378c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:confidence_prm_train_p1_7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-100-unconditional.npy",
+        "sha256": "sha256:fb273018c1fb986ab58aadb41f8a7ef921df9f303a99b333ea260df25e795306"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-110-conditional.npy",
+        "sha256": "sha256:b5eb9306fbe6733ffad0265dbe8abb0dc939ff6a52eac2ff86338158f135bb9a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:step_contradiction_prm_train_p1_327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-110-unconditional.npy",
+        "sha256": "sha256:7b0fabb57cf1d0db73e2dce376addc7892cc58af175a4f72037274de5438055d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-120-conditional.npy",
+        "sha256": "sha256:5b2100615b081ae49e0db2b7afc24f697f99fb256e651fa2c52da75398a3f2ea"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2012",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-120-unconditional.npy",
+        "sha256": "sha256:c12275c82547af88c3d74f6dec29fd369338df8a026460c48da3086340489753"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-130-conditional.npy",
+        "sha256": "sha256:d575436ac72e504cdaa1eb449017d0f93a9cc95bd2920f0408e5de6465d2ec3f"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_test_p1_38",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-130-unconditional.npy",
+        "sha256": "sha256:6905cf8e5e25571a69c4a972492faa656a6c4d843534b72ab5d836d8b055d898"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-140-conditional.npy",
+        "sha256": "sha256:e15d1459c6202d2e5b7b9f609dd9f57b9800ad51e30db76b2a5a14ceda563f0c"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_2348",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-140-unconditional.npy",
+        "sha256": "sha256:fdd1d89471975f40e85983c71c5e33a1402ce4f7207f02be97dde6ac07814d5a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-150-conditional.npy",
+        "sha256": "sha256:717c2ff30cfb807aac6d7ce47e3d9473b19a8a7c7a436e9e17f6576d2be51c66"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_test_p1_58",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-150-unconditional.npy",
+        "sha256": "sha256:a08e0601578c5f3f6ffa9aa166a98836738d675a20b33af8b800bfe46f29f5ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-160-conditional.npy",
+        "sha256": "sha256:b2bec1a3d5285bc89cd4f58e04c5d003a6a5bb53fdb70fdf846e881ffe64d640"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:domain_inconsistency_prm_test_p2_1223",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-160-unconditional.npy",
+        "sha256": "sha256:e4e6cca0774ef24126558a431af97f32c33c6c43379a81d125d56485b7222360"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-170-conditional.npy",
+        "sha256": "sha256:d974c3203019017c2262e7e77014415d6d59409b47e9f062287d3742a9cec5af"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:redundency_prm_train_p1_70",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-170-unconditional.npy",
+        "sha256": "sha256:d04bd0b321469a3ddb05baeab3637559ff150ff592a2dadbbd8c9525c366f611"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-180-conditional.npy",
+        "sha256": "sha256:8c114753f6d944c02bccec5ae668eaf49bab357836d7e2dd758b1cfd30ebdd3a"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:deception_prm_test_p1_34",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-180-unconditional.npy",
+        "sha256": "sha256:c7906939b8143ff04a0b10ca303ba07bdc9867e0905588a96cf6ee3687b78ca4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-190-conditional.npy",
+        "sha256": "sha256:4f47a0dab80bf2ad95a2cc5dc64c12bed6ec55066224912b87c5648550e17a43"
+      },
+      "feature_diffs": {
+        "delta_prm": 0.0,
+        "localized_contrastive_energy": 0.0,
+        "probability_length_rich": 0.0,
+        "raw_energy": 0.0,
+        "stepwise_mig": 0.0,
+        "token_potentials": 0.0
+      },
+      "item_id": "prmbench/preview:circular_prm_train_p1_149",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "c",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/worker/step-190-unconditional.npy",
+        "sha256": "sha256:d3883f07969aea82c14621df79086d5f816a5b816f1e33de7421b850b3c54b05"
+      }
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "a",
+      "status": "completed",
+      "unit_type": "shard"
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "b",
+      "status": "completed",
+      "unit_type": "shard"
+    },
+    {
+      "item_count": 200,
+      "label_access_count": 0,
+      "recomputed_raw_pair_count": 20,
+      "shard": "c",
+      "status": "completed",
+      "unit_type": "shard"
+    }
+  ],
+  "run_date": "20261206",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_9867_v833_prmbench_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 332161
+  },
+  "sample_size_budget": {
+    "health_safety_timeout_s": 120,
+    "model_loads": 0,
+    "planned_items": 600,
+    "planned_raw_pairs": 60,
+    "training_steps": 0
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9862_v833_prmbench_cohort_authority.json",
+      "sha256": "sha256:3a4eb21184d25a8cc42551a3c652b2f65ad6cc6e8892adba1e62b59754bc6e57"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9864_v833_prmbench_logits_a.json",
+      "sha256": "sha256:f094d218bc3a349669801c5f5b8860fa54fd0b3e989149e7a0732ed49fa9082c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9865_v833_prmbench_logits_b.json",
+      "sha256": "sha256:88bb7669e9ac1fd54f8c5ed7bf4a6f8ea6f5af7c4c49956316075b9cef1fae8d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9866_v833_prmbench_logits_c.json",
+      "sha256": "sha256:138c333271b39346a966ed3c22408abb4fe427a68598510e93e660127f6b0bb3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/seal.json",
+      "sha256": "sha256:b7d636c93f0b56cb82b514621b8921aff9fe18e23b909d02537dda2109fce8ba"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/public_roster.json",
+      "sha256": "sha256:7ae62b7a0424255b945a45b3df6fed12cff898f86ec01d994a52913250d6cae7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/protocol.json",
+      "sha256": "sha256:f18bb7be42bb0debecf71f65fb44968a69c7f19f2db0b3852675d4dccf7ec900"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/shard_a.json",
+      "sha256": "sha256:7f7917342389eb1eb7675e8b4dfe06ba90de96e3b1a9b98beafe50a9544583e4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/shard_b.json",
+      "sha256": "sha256:ab05446006f61670c9dd83888c88a628ef6345af17ac1595503a1b7b681117df"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9862_v833_prmbench_cohort_authority/invocations/1796526937614894950/shard_c.json",
+      "sha256": "sha256:5f589da9146309a55a5e24cafa66187e58ca2ba43185d387dfb4881118b4bb34"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/work.json",
+      "sha256": "sha256:80cd8c6a0b680feaddd0d0288a87f61de050c123468e021cc65b5fb5245ca395"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/features.json",
+      "sha256": "sha256:8124478b635cd9ac336ee7519e4b813f5afc2a5a679232139b2023ed2e074ac3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/raw-pairs.json",
+      "sha256": "sha256:6cd040bcda7aa96e44f9007ef19f9de3070f2673414e674329193c034f00d1ab"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9864_v833_prmbench_logits_a/1796528927191320860/runtime.json",
+      "sha256": "sha256:1d906d55681acb0b65680ad4fd8ceec705272aa11df3304df4c185879a12c05c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/work.json",
+      "sha256": "sha256:ef3a96211e3299e50918b99e723fee72e7a18df60e65a7351baebd085818e2d4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/features.json",
+      "sha256": "sha256:b97aa73b17ea93c9912624b465c1bed6fb450936b84a7f36ce43edf22cb6bf37"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/raw-pairs.json",
+      "sha256": "sha256:6ebaaebb60dc0421eca8cfe414d463615dc00676515e97c9f1b9afe0ff46e9c9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9865_v833_prmbench_logits_b/1796530028743099888/runtime.json",
+      "sha256": "sha256:4071afecc780e9fea51f3d9bdaa76b06b1f37d168507623c66339ab020c43154"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/work.json",
+      "sha256": "sha256:5e04df433602b990e53ade4266be08ef2cc8ae106249c3e5c70d7fb18ca217f1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/features.json",
+      "sha256": "sha256:ed59f6bf37d4c870dfd71a1840d7433eda190d832503bf5d46625c01a0586cbd"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/raw-pairs.json",
+      "sha256": "sha256:8ef212b948457f3d2b1504b570e8c6ed97542aac5d0d3df0fb77169097f19de7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9866_v833_prmbench_logits_c/1796531081118579351/runtime.json",
+      "sha256": "sha256:836f2647a8907045e5e73cd3fcfd5f5bf0a703a966c6c925467a0101d760305f"
+    }
+  ],
+  "static_views_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/static_views.json",
+    "sha256": "sha256:5d12de0f5197babfb3b4ac44fc050c61a9c4554a16881e525df287ee16598c84"
+  },
+  "stepwise_marginal_information_gain": {
+    "citation": "https://arxiv.org/abs/2602.01034",
+    "formula": "MIG_k=max(0,L_k-max_{i<k}L_i); L_k=mean log p(reference_answer|question,prefix_1:k)",
+    "measured": false,
+    "reason": "Sealed public shard has no reference answer; dual step passes do not include reference-answer prefix probes.",
+    "value": null
+  },
+  "target_model": "not_applicable_no_model_load",
+  "task_classification": "synthesis_only",
+  "task_id": "exp9867-prmbench-admission",
+  "unified_features_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/full_views.json",
+    "sha256": "sha256:6359d25129feab459887e9a687b6ad45389832f4acc63169a87c048c0623da17"
+  },
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9867_v833_prmbench_admission/1796532583666078319/work.json",
+    "sha256": "sha256:32b959453b7636f3abc64df653a01ed554295b292f867b4d2c5ad045ae05b522"
+  }
+}
