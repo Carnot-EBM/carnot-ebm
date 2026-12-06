@@ -20666,3 +20666,10 @@ references in unchanged tests. Reconciliation was stopped during its freshness
 scan after it reported a stale architecture date. The E2E plan has no affected
 runtime case for this record-only update. Capability requirements and code
 traceability remain unchanged.
+
+
+## 2026-12-06 UTC — Milestone 2026.12.832 operational retrospective
+
+Recorded the operational retrospective in `results/operational_retro_2026_12_832.json` and appended the changelog and research-log entries. The locked timing fields record 4 completed experiments in 13.8 minutes, including compute-bound Exp9849 at 3.7 minutes. Synthesis-only Exp9848 at 4.71 minutes is the first profiling candidate. GPU monitoring was unavailable; efficiency, parallel-model execution and DualGPURunner engagement remain unassessed. Proposed phase receipts and input-reuse profiling have no measured savings yet. This report changes no implementation behavior or acceptance status, so existing OpenSpec requirements and BMAD traceability remain applicable without new capability claims.
+
+Validation: artifact parsing, locked-field comparison, bounded experiment references, append-only log checks, protected-file hashes and diff whitespace checks passed. The timing-fallback unit module failed its historical-checkout assertions because reconstruction returned no historical entries; its fixture checks passed. Whole-repository spec coverage failed on missing test references. Reconciliation reached its time limit after reporting a stale architecture document. The E2E plan was reviewed; no model, runtime, hardware or publication scenario applies to this report-only change.

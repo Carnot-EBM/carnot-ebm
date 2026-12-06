@@ -8123,3 +8123,11 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - theme: Operational timing review of native service benchmarking and synthesis work.
 - key result: Exp9841 is the longest listed compute-bound entry; missing phase, GPU, and model-concurrency evidence prevents a causal efficiency finding. Direct timing and utilization records are the next tooling priority.
 - acceptance: no data available this milestone (M/N criteria were not supplied; experiment completion does not establish acceptance).
+
+
+### Milestone 2026.12.832
+
+- exp_range: exp9848-exp9860 (bounds of the 4 supplied timing entries; intervening IDs are not additional completion evidence)
+- theme: Profile contract and reconciliation costs and improve compute-task observability.
+- key result: Exp9849 was the only compute-bound entry at 3.7 minutes; GPU efficiency and runtime causes remain unknown, so no measured speedup is claimed.
+- acceptance: unknown/unknown criteria met — no data available this milestone for acceptance outcomes; experiment completion does not establish acceptance.
