@@ -9,26 +9,10 @@ evidence the reviewer could not have read -- do NOT act on them.
 
 | verdict | count |
 |---|---|
-| CHECKABLE | 7 |
-| CANNOT_DETERMINE | 1 |
+| CHECKABLE | 3 |
+| CANNOT_DETERMINE | 5 |
 
-## experiment_9847_v831_capstone.json
-
-**CHECKABLE**
-
-## VERDICT
-CHECKABLE
-
-## WHAT THE CLAIM IS
-Administrative reconciliation receipt for milestone `2026.12.831` (`honest_verdict`: `"complete_positive_v831_reconciliation"`, `claim_scope`: `"Administrative reconciliation only; upstream nulls, blocks and missing measurements remain unchanged."`), authenticating twelve upstream outcomes across thirteen slots with no comparative scientific claim (`current_science_paper_ready`: `false`, `MODEL_SPECS`: `[]`, `generated_tokens`: `0`).
-
-## WHAT IS MISSING
-nothing (inspected `claim_scope`, `honest_verdict`, `reconciliation_ready_score`, `per_unit_rows`, `outcome_rows`, `gate_check_summary`, `continuation_decisions`, `publication_gate_snapshot`, `owned_statement_coverage`, and `health_run`; all 13 per-experiment rows 9835–9847 and all 10 passing gate checks are present, and the artifact is neither blocked nor making an unbacked comparative claim)
-
-## THE CHECK A READER CANNOT DO
-none
-
-## experiment_9848_v832_contract.json
+## experiment_9866_v833_prmbench_logits_c.json
 
 **CANNOT_DETERMINE**
 
@@ -36,15 +20,15 @@ none
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The artifact's top-level headline claim and verdict are cut off by truncation, though the visible portion points to a v832 contract check (`"contract_ready_score": 1` and 10/10 passing checks in `"gate_check_summary"`) whose nested adversarial verifier receipt records `"honest_verdict": "complete_disqualified_v832_contract"`.
+Unknown because the artifact is truncated mid-JSON inside `current_work_receipts` before any verdict, claim, or results fields appear.
 
 ## WHAT IS MISSING
-The alphabetically sorted JSON is truncated mid-key (`"log_pa`) inside `"health_run"."receipts"[1]`, so every top-level key after `"health_run"` is missing—including the top-level `"honest_verdict"` / `"verdict"`, `"summary"`, `"results"`, per-unit `"rows"` (if any), and any diagnostic field explaining why the verdict is `"complete_disqualified_v832_contract"`. What IS present is `"MODEL_SPECS": []`, `"compact_table_references"` (an external path/sha256 to `authority_tables.json` whose contents are not inlined), `"contract_ready_score": 1`, `"current_work_receipts"`, `"diagnostic_only"` (referencing `experiment_9843` with `"direct_retention_ready": false` and `"zero_gpu_audit_ready": false`), `"full_task_objects"`, `"gate_check_summary"` (10/10 passed), `"gate_policy"`, `"gating_checks"` (containing `"verifier_report"."reports"[0]."honest_verdict"`), `"generated_tokens": 0`, and a truncated `"health_run"`.
+The entire remainder of the JSON document after the truncation point at `"call_id": "206"`, `"monotonic_ns": 1831108832164564`, `"ope`—including any top-level fields sorted alphabetically after `"current_work_receipts"` (such as a verdict/status field, comparative results/metrics, per-unit rows, or `gate_check_summary`). Only top-level `"MODEL_SPECS"`, `"concurrent_model_count"`, and an unclosed `"current_work_receipts"` array containing nested `"MODEL_SPECS"` and an unclosed `"current_invocation_events"` list (with `"call_id"`, `"monotonic_ns"`, `"operation"`, `"owner_pid"`, `"run_id"`, `"scope"`, `"state"`, and `"transport"`) are present.
 
 ## THE CHECK A READER CANNOT DO
-Whether the omitted portion of the JSON after `"health_run"` makes a comparative claim lacking per-unit rows, reports a blocked/disqualified status without stating the failing criterion behind `"complete_disqualified_v832_contract"`, or simply closes out a non-comparative contract receipt artifact.
+Does the truncated remainder of this artifact after `current_work_receipts` make a comparative claim without per-unit rows or report a blocked verdict without a diagnostic (such as `gate_check_summary`), or is it merely a receipt with no claim?
 
-## experiment_9849_v832_prmbench_cohort_authority.json
+## experiment_9867_v833_prmbench_admission.json
 
 **CHECKABLE**
 
@@ -52,31 +36,79 @@ Whether the omitted portion of the JSON after `"health_run"` makes a comparative
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-Experiment 9849 (`exp9849-prmbench-cohort-authority`) is disqualified (`complete_disqualified_v832_prmbench_cohort_authority`) without running model inference or making any comparative claim because only 88 eligible unique questions remained after prior-public-corpus exposure rejection, below the 600 required.
+This is a data-admission and cold-reduction receipt artifact (`honest_verdict: "complete_positive_v833_prmbench_admission"`) claiming authentication and admission of 600 unique PRMBench items with exact float64 cold-reduction (`max_abs_recompute_diff: 0.0`) across 60 dual-pass NPY pairs, and explicitly making no model load, label access, or comparative efficacy claim.
 
 ## WHAT IS MISSING
-nothing (inspected `honest_verdict`, `verdict_class`, `admission_complete`, `admission_failure`, `eligible_candidate_count`, `excluded_counts`, `exposure_rejected_question_count`, `inference_substrate_class`, and `gate_check_summary`, which explicitly records the failed `cohort_admission` gate with `eligible_candidate_count: 88` against `required: 600` while all other gates passed).
-
-## THE CHECK A READER CANNOT DO
-none
-
-## experiment_9850_v832_victris_eclosure_caea_crt.json
-
-**CHECKABLE**
-
-## VERDICT
-CHECKABLE
-
-## WHAT THE CLAIM IS
-The artifact records an honest null (`honest_verdict`: `"complete_null_victris_v33_eclosure_caea_crt"`) establishing offline finite-law calibration qualification across 16 passing milestone gates with no arena strength established (`claim_scope`: `"offline finite-law calibration qualification; no arena strength established"`, `arena_strength_established`: `false`).
-
-## WHAT IS MISSING
-nothing (all required per-unit rows and gate diagnostics are present in `honest_verdict`, `claim_scope`, `gate_check_summary`, `caea_summary_2605_06788.rows`, `care_crt_summary.rows` including per-fold `folds`, `conformal_elo_summary.ratings`, `eclosure_summary_2610_35821.rows`, `fixture_utility_rows`, and non-gating `health_run`).
+nothing — this artifact is not blocked and makes no comparative claim (`honest_verdict`, `methodology`, `admitted_item_count`, `category_counts`, `label_access_count`, `max_abs_recompute_diff`, `current_work_receipts`, `gate_check_summary`, and `per_unit_rows` with per-item `feature_diffs` and `max_abs_recompute_diff` are present; the only omission is input truncation of the pasted JSON mid-array inside `per_unit_rows` at `selection_order: 430`).
 
 ## THE CHECK A READER CANNOT DO
 none
 
-## experiment_9851_prmbench_logits_a.json
+## experiment_9868_v833_prmbench_prospective_energy.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The artifact declares a positive prospective static result across 13 arms (`honest_verdict: "complete_positive_v833_prmbench_prospective_static"` with `arm_count: 13`, while `methodology` disclaims any unconditional certificate or TEST efficacy/superiority claim), but the actual headline quantitative claim and results are cut off because the JSON is truncated.
+
+## WHAT IS MISSING
+The artifact is truncated mid-object at element 136 of `per_unit_rows` (ending abruptly at `{"item_id"`), so it is missing the rest of `per_unit_rows` (all remaining `TRAIN300` rows and all `CAL100` rows) as well as every top-level field alphabetically after `per_unit_rows` (where arm-level results, metrics, certificates, or summary tables would appear). Among the fields that ARE present—`honest_verdict`, `arm_count`, `methodology`, `access_audit`, `current_work_receipts`, `gate_check_summary`, and `per_unit_rows` (rows 0–135)—no experimental metrics or outcomes appear at all: the visible `per_unit_rows` entries contain only `item_id`, `prediction_row`, and `static_role`, while predictions, fitted heads, and labels are only pointed to via external paths in `full_prediction_reference`, `fitted_heads_reference`, and `evaluator_labels_reference`.
+
+## THE CHECK A READER CANNOT DO
+What quantitative result justifies `honest_verdict: "complete_positive_v833_prmbench_prospective_static"` across the 13 arms, and do the truncated `CAL100` rows or post-`per_unit_rows` fields provide per-unit scores/outcomes to verify it or only aggregate summaries?
+
+## experiment_9869_v833_prmbench_shifted_self_learning.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The headline claim cannot be read because the JSON artifact is truncated mid-object inside `carried_shadows_summary` before any verdict, gate check, or comparative evaluation summary appears.
+
+## WHAT IS MISSING
+Only the alphabetically first top-level fields are present—`MODEL_SPECS`, `block_acceptance_summary`, `block_count`, and an incomplete `carried_shadows_summary` (containing `v825_shadows`, `v826_shadows`, `v827_shadows`, and `v828_shadows`, which cuts off mid-entry at `"block": ` in the `bandit` track). The rest of the JSON payload is missing, including any headline claim or `verdict` field, any `gate_check_summary` / blocking diagnostic, any comparative evaluation summary (such as the arm-level Brier scores referenced in `carried_shadows_summary`), and any per-unit or per-example evaluation rows.
+
+## THE CHECK A READER CANNOT DO
+Did this experiment report a comparative win, a null result, or a blocked verdict in the truncated remainder of the artifact, and if so, does that omitted section include per-unit evaluation rows or a `gate_check_summary` diagnostic?
+
+## experiment_9870_v833_prmbench_decision_audit.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The artifact's headline claim cannot be identified because the JSON is truncated mid-key inside `crc_feasibility_2606_29054.cells` (`{"bernstein_u`) before any verdict, gate outcome, or primary claim fields appear, while both visible analysis blocks are explicitly marked non-gating (`"affects_gate": false`).
+
+## WHAT IS MISSING
+The entire remainder of the alphabetically sorted JSON after the present top-level keys (`MODEL_SPECS`, `authentication_monotonic_timestamp_ns`, `bayesianprm_uncertainty_slice`, `bootstrap_draws`, `code_references`, and the truncated `crc_feasibility_2606_29054`) is missing—specifically any headline verdict/status field, primary comparative results, `gate_check_summary` (or blocker diagnostics if gated), and any top-level per-unit evaluation rows. In addition, within the visible `bayesianprm_uncertainty_slice` (which declares `"descriptive_only": true`, `"affects_gate": false`, and `"target_certificate_claimed": false`), `per_unit` contains only `item_id`, `mean_p_error`, `conservative_p_error`, and `disagreement`, omitting per-item ground-truth labels and per-arm scores/decisions needed to recompute `conservative_brier` or the aggregate `high`/`low` `online_arm_metrics` and `static_arm_metrics`.
+
+## THE CHECK A READER CANNOT DO
+Did this experiment pass a comparative gate, report a null, or get blocked—and does the truncated remainder of the artifact record per-unit rows (or a `gate_check_summary` diagnostic) to verify that headline outcome?
+
+## experiment_9871_v833_prmbench_complete_cost.json
+
+**CANNOT_DETERMINE**
+
+## VERDICT
+CANNOT_DETERMINE
+
+## WHAT THE CLAIM IS
+The artifact's headline claim cannot be read because the JSON is truncated mid-object inside `adaptation_guard_overhead.pure_CAL_certification.eclosure.targets["0.2"].states` before any top-level verdict, gate outcome, or five-arm comparison results appear.
+
+## WHAT IS MISSING
+The remainder of the JSON document after the truncated token inside `adaptation_guard_overhead.pure_CAL_certification.eclosure.targets["0.2"].states[13]`. Only the top-level fields `MODEL_SPECS`, `adaptation_cost_ready_score`, and the incomplete `adaptation_guard_overhead` object (containing `complete_clock_s`, `completed_blocks`, `component_clocks_s` including `durable_five_arm_learning`, `cpu_clocks_s`, `gate_policy`, `guard_tracks`, `noninterference`, and partial `pure_CAL_certification`) are present; all subsequent fields in `adaptation_guard_overhead` and all top-level fields alphabetically after `adaptation_guard_overhead` (such as the overall verdict, `gate_check_summary`, five-arm learning metrics, and any per-unit/per-arm comparison rows) are cut off.
+
+## THE CHECK A READER CANNOT DO
+Did the experiment's headline claim or `current_milestone_only_v1` gate pass, fail, or block—and if it claimed a comparative improvement across the arms timed in `component_clocks_s.durable_five_arm_learning` or reported a block, did the truncated portion record per-unit rows or the failing gate diagnostic?
+
+## experiment_9872_v833_prmbench_rust_parity.json
 
 **CHECKABLE**
 
@@ -84,15 +116,15 @@ none
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-Experiment 9851 was blocked at `conductor_pre_gate` (`honest_verdict`: `blocked_gate_check_failed`) because 1 of 2 upstream gates failed (`exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score` observed `0` when expecting `1`, while `exp9848-contract.v826_runtime_retained_score` passed with `1 == 1`).
+The Rust `contrastive_energy_9872` binary achieves numerical and decision parity with Python on frozen float64 head scoring and seal replay across 26 heads and 600 items (`max_abs_prob_diff_all_heads` = `8.881784197001252e-16`, `decision_agreement_rate` = `1.0`, `honest_verdict` = `complete_positive_v833_prmbench_rust_parity`), with `methodology` explicitly disclaiming any efficacy, training, inference, or acceleration claim.
 
 ## WHAT IS MISSING
-nothing
+nothing (the artifact is not blocked, makes no comparative efficacy claim, and provides complete per-head, per-split, and per-rule worst-case bounds and exact agreement rates in `parity_breakdown` matching `decision_agreement_rate`, `max_abs_prob_diff_all_heads`, and `rows`, alongside a hashed `per_unit_rows` reference, timing inputs `python_batch_ms`/`rust_batch_ms` matching `observed_speedup_ratio`, and full passing gate receipts in `gate_check_summary`).
 
 ## THE CHECK A READER CANNOT DO
 none
 
-## experiment_9852_prmbench_logits_b.json
+## experiment_9873_v833_capstone.json
 
 **CHECKABLE**
 
@@ -100,42 +132,10 @@ none
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-Experiment 9852 was blocked at `conductor_pre_gate` (`status: "blocked"`, `honest_verdict: "blocked_gate_check_failed"`) because 1 of 2 upstream gates failed (`exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score` had observed `0` against expected `1`, as recorded in `gate_check_summary`, `blocked_diagnostic_contract`, and `gates_evaluated`).
+This capstone artifact makes an administrative reconciliation claim only (`honest_verdict`: `"complete_positive_v833_reconciliation"` across 13 V833 experiment slots, with `claim_scope` explicitly limiting it to administrative reconciliation and `current_science_paper_ready`: `false`, making no comparative scientific claim).
 
 ## WHAT IS MISSING
-nothing
-
-## THE CHECK A READER CANNOT DO
-none
-
-## experiment_9853_prmbench_logits_c.json
-
-**CHECKABLE**
-
-## VERDICT
-CHECKABLE
-
-## WHAT THE CLAIM IS
-Experiment 9853 was blocked at the `conductor_pre_gate` layer because 1 of 2 upstream pre-gates failed (`exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score` observed `0` when `1` was expected).
-
-## WHAT IS MISSING
-nothing — all required blocked-gate diagnostic fields are present, including `status`, `honest_verdict`, `blocked_reason`, `failed_upstream`, `failed_field`, `failed_operator`, `failed_expected`, `failed_observed`, `failed_evidence_path`, `failed_evidence_sha256`, `blocked_diagnostic_contract`, `gate_check_summary`, and `gates_evaluated`.
-
-## THE CHECK A READER CANNOT DO
-none
-
-## experiment_9860_v832_capstone.json
-
-**CHECKABLE**
-
-## VERDICT
-CHECKABLE
-
-## WHAT THE CLAIM IS
-This synthesis-only capstone receipt makes no comparative scientific claim (`claim_scope`: administrative reconciliation only, `current_science_paper_ready`: false) and claims only to have authenticated and reconciled 13 V832 administrative outcome slots (`honest_verdict`: `complete_positive_v832_reconciliation`, `reconciliation_ready_score`: 1), with all 13 individual slot rows recorded in `per_unit_rows` / `outcome_rows` / `rows` and all individual checks recorded in `gate_check_summary` and `publication_gate_snapshot`.
-
-## WHAT IS MISSING
-nothing
+nothing (`claim_scope`, `honest_verdict`, `per_unit_rows` and `outcome_rows` for all 13 individual slots 9861–9873 with per-slot `disposition`, `readiness`, `identity_issues`, `reported_milestone`, `reported_task_id`, and `reference` hashes, plus `gate_check_summary`, `health_run`, `continuation_decisions`, `owned_statement_coverage`, and `cached_manifest_profile.content_profiles` are all present, allowing a reader to directly inspect every slot's status—including the 3 nulls and 2 disqualified slots—and every gate check).
 
 ## THE CHECK A READER CANNOT DO
 none
