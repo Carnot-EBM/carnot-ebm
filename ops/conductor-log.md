@@ -23981,3 +23981,4 @@ code |
 | 2026-12-06 05:17 UTC | Exp9868: Fit and seal 13 prospective calibrated PR | OK | 94 passed, 1 warning in 18.94s |
 | 2026-12-06 05:35 UTC | Exp9869: Run cross-domain shifted FR-11 continuous | OK | 106 passed, 1 warning in 35.52s |
 | 2026-12-06 05:52 UTC | Exp9870: Authenticate Exp9868/Exp9869 seals, open  | OK | 92 passed, 1 warning in 25.77s |
+| 2026-12-06 06:25 UTC | Exp9871: Benchmark native flash_attn=True L_pad=51 | OK | 88 passed, 1 warning in 29.88s |
