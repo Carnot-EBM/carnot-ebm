@@ -24014,3 +24014,4 @@ code |
 | 2026-12-06 20:02 UTC | Exp9895: Run grounded-to-grounded shifted FR-11 co | OK | 108 passed, 1 warning in 63.43s (0:01:03) |
 | 2026-12-06 20:25 UTC | Exp9896: Authenticate Exp9894/Exp9895 seals, open  | OK | 92 passed, 1 warning in 45.83s |
 | 2026-12-06 20:56 UTC | Exp9897: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 37.18s |
+| 2026-12-06 21:24 UTC | Exp9898: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 92 passed, 1 warning in 67.63s (0:01:07) |
