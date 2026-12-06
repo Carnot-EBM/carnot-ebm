@@ -8146,3 +8146,11 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - theme: Operational efficiency of deterministic dual-pass logit collection and native service-cost measurement.
 - key result: The longest listed work was compute-bound logit collection; phase costs, GPU efficiency and parallel-model runner use remain unmeasured.
 - acceptance: unknown/unknown criteria met; no acceptance criteria or research outcomes were supplied.
+
+
+### Milestone 2026.12.835
+
+- exp_range: exp9890-exp9897 (bounds of supplied slowest entries; the full milestone range is unavailable)
+- theme: Execution efficiency of native flash-attention service benchmarking, dual-pass logit collection and item admission.
+- key result: Exp9897 has the longest listed compute-bound interval at 19.24 minutes; timing alone cannot explain its cost or establish GPU efficiency.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria. Experiment completion does not establish acceptance.

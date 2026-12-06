@@ -1,0 +1,60 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.835",
+  "generated_at": "2026-12-06T21:43:53Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 102.2,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 10,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9897: Benchmark native flash_attn=True L_pad=512 complete-service cost on Hal",
+      "duration_minutes": 19.24,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9890: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 14.35,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9892: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 13.71,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9891: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 13.51,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9893: Admit all 900 unexposed HaluEval/summarization dual-pass items from Sha",
+      "duration_minutes": 6.83,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 102.2 minutes, including 10 compute-bound tasks. Exp9897 has the longest listed compute-bound interval at 19.24 minutes, followed by Exp9890, Exp9892 and Exp9891. The supplied evidence does not explain phase costs, GPU efficiency or parallel-model runner use.",
+  "bottlenecks_identified": [
+    "Exp9897 is the largest listed compute-bound timing hotspot at 19.24 minutes for native flash-attention complete-service benchmarking. The task title identifies the work; it does not establish why the interval was long.",
+    "Dual-pass logit collection accounts for the next longest listed intervals: Exp9890 at 14.35 minutes, Exp9892 at 13.71 minutes and Exp9891 at 13.51 minutes. Shared preparation costs are a profiling hypothesis, not a measured cause.",
+    "Exp9893 records 6.83 minutes for dual-pass item admission. The supplied timing does not separate validation, data movement or artifact writing.",
+    "Disk-mtime reconstruction supplies intervals rather than direct phase measurements. Active compute, setup, waiting and persistence costs cannot be separated, and overlap is unknown."
+  ],
+  "improvements_suggested": [
+    "Add durable monotonic phase receipts to benchmark, collection and admission tools. Record task identity, start/end times and setup, model loading, inference, validation and artifact-write spans; report their sum separately from milestone elapsed time.",
+    "Provide task-linked GPU monitoring and record device identity, concurrently loaded model count and runner choice. Treat missing telemetry as unknown; exclude synthesis-only work from GPU-idle checks.",
+    "Profile preparation across Exp9890, Exp9892 and Exp9891 before testing model-load or tokenization reuse. Preserve frozen inputs, deterministic passes and model settings; reuse only compatible preparation and measure total wall time before and after.",
+    "Check carnot.pipeline.dual_gpu_harness.DualGPURunner engagement only when receipts show multiple models loaded in parallel. The supplied data contains no such receipts, so no runner failure can be established; a single-model GGUF task correctly uses one GPU.",
+    "Retain the existing failure_ledger pre-launch doomed-rerun guard. Classify its blocks as avoided work rather than slow experiments; no new conductor enforcement is proposed."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument Exp9897 and the dual-pass collection path with direct phase timings to identify which costs can be reduced.",
+    "Capture GPU samples joined to each compute-bound task, including concurrent-model count and runner identity, before judging utilization or DualGPURunner compliance.",
+    "Use the collection profiles to test compatible preparation reuse and retain it only if a controlled comparison reduces elapsed time without changing deterministic outputs."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU utilization: no data available this milestone; the locked gpu_idle_on_compute_bound_tasks=false value is preserved and does not establish efficient utilization. Concurrent-model execution and DualGPURunner engagement are unreported, and dual-pass collection does not establish parallel models. The savings field is an unmeasured placeholder, not a forecast; the supplied timing excerpt also leaves the full experiment range and acceptance criteria unknown."
+}

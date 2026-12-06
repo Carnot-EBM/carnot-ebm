@@ -20696,3 +20696,10 @@ The retrospective artifact preserves the locked 111.5-minute wall time, 13 compl
 
 Validation: artifact integrity, append-only checks, protected-file hashes, focused documentation guard tests, and `git diff --check` passed. Repository-wide spec coverage reports existing missing references; reconciliation reports stale architecture metadata. No runtime E2E check applies to this documentation-only change.
 | 2026-12-06 | Exp9888: Seal 900 completely unexposed unique-document HaluEval/summarization faithfulness items (1,567 clean docs <=512 Qwen3.8-27B tokens, 0 overlap vs Exp9738-Exp9875, 50/50 faithful vs hallucinated summary, TRAIN450/CAL150/TEST300, Primary-First Hierarchical FST-CP n_min=29 + CFC-PAC + CiteGuard-FDR + e-Closure + CONCOR) | ✅ Complete | complete_positive_v835_summ_cohort_authority | results/experiment_9888_v835_summ_cohort_authority.json |
+
+
+## Milestone 2026.12.835 — operational review recorded
+
+The [review](../results/operational_retro_2026_12_835.json) retains the supplied timing and GPU fields. Its longest listed compute-bound interval is Exp9897; the cause remains unmeasured. GPU efficiency and parallel-model runner use cannot be assessed. Next steps are direct phase timing, task-linked GPU and runner records, and a measured trial of compatible preparation reuse. These are proposals; this review implements no tooling changes. The research log marks its experiment range as partial and leaves acceptance unknown. No implementation requirements or capability acceptance states change.
+
+Validation for this review: JSON integrity and append-only checks passed. Focused documentation-guard tests and whitespace lint passed. Full repository checks failed on existing spec-reference omissions and stale architecture metadata. The E2E plan contains no runtime scenario for these documentation-only changes.
