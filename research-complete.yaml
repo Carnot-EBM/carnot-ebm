@@ -98079,3 +98079,87 @@ milestones:
       assert milestone==2026.12.833, and freeze honest continuation boundaries for V834 under current_milestone_only_v1'
     deliverable: results/experiment_9873_v833_capstone.json
     result: OK
+- id: 2026.12.834
+  title: V833 Retained Runtime & 5-Source Transfer Heads (PRMBench+FEVER+QA+Dialogue+General), Unexposed qintongli/GSM-Plus
+    Mathematical-Perturbation Authority & 3-Shard L_pad=512 GPU1 Logits, 900-Item Admission & Sealed TEST300 Minimum-Support
+    Pure-CAL150 OOF-Quantile FST-CP/e-Closure/SAFER/SCoRE Audit, Math-to-Math Shifted Self-Learning (prmbench->gsmplus), GSM-Plus
+    Native Service Cost & Pure-Rust Parity, and Victris v35
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-06'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9874-contract
+    title: 'Exp9874: Qualify 13-task V834 contract with read-only historical_contract_inputs.py (V780-V833 isolation), profiled
+      phase spans & cached manifest parsing, and retain Exp9774 runtime plus all five passed transfer head authorities (Exp9868
+      PRMBench, Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general)'
+    deliverable: results/experiment_9874_v834_contract.json
+    result: OK
+  - id: exp9875-gsmplus-cohort-authority
+    title: 'Exp9875: Seal 900 completely unexposed, unique-seed-question mathematical-perturbation reasoning items from cached
+      qintongli/GSM-Plus (<=512 Qwen3.8-27B tokens on both arms, 50/50 correct/adversarial across 5 perturbation types, TRAIN450/CAL150/TEST300,
+      Minimum-Support OOF-Quantile FST-CP + 2610.35821 e-Closure preregistered, passing in-run cold replay)'
+    deliverable: results/experiment_9875_v834_gsmplus_cohort_authority.json
+    result: OK
+  - id: exp9876-victris-cct-conformal-thinking-orca
+    title: 'Exp9876: Advance Victris continuous self-learning (FR-11) to v35_exp9876 with Conformal Calibration Transfer (CCT,
+      2609.10737, ICML 2026), Conformal Thinking Dual-Threshold Control (2602.03814, ICML 2026), Online Reasoning Calibration
+      (ORCA, 2604.01170, COLM 2026), CSPO (OpenReview 2026), and 35-Gen Conformal Elo'
+    deliverable: results/experiment_9876_v834_victris_cct_conformal_thinking_orca.json
+    result: OK
+  - id: exp9877-gsmplus-logits-a
+    title: 'Exp9877: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9875 GSM-Plus Shard A (items
+      0:300, 600 GPU1 forwards, 30 raw .npy pairs, full GPU telemetry & monotonic phase profiler spans)'
+    deliverable: results/experiment_9877_v834_gsmplus_logits_a.json
+    result: OK
+  - id: exp9878-gsmplus-logits-b
+    title: 'Exp9878: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9875 GSM-Plus Shard B (items
+      300:600, 600 GPU1 forwards, 30 raw .npy pairs, full GPU telemetry & monotonic phase profiler spans)'
+    deliverable: results/experiment_9878_v834_gsmplus_logits_b.json
+    result: OK
+  - id: exp9879-gsmplus-logits-c
+    title: 'Exp9879: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9875 GSM-Plus Shard C (items
+      600:900, 600 GPU1 forwards, 30 raw .npy pairs, full GPU telemetry & monotonic phase profiler spans)'
+    deliverable: results/experiment_9879_v834_gsmplus_logits_c.json
+    result: OK
+  - id: exp9880-gsmplus-admission
+    title: 'Exp9880: Admit all 900 unexposed GSM-Plus dual-pass items from Shards A/B/C (Exp9877+Exp9878+Exp9879), cold-recompute
+      all 90 archived raw .npy logit pairs in float64 (diff<=1e-12), verify PACR/CoLD diagnostic features, and publish unified
+      static (TRAIN450/CAL150/TEST300) and online (STREAM450) views without opening labels'
+    deliverable: results/experiment_9880_v834_gsmplus_admission.json
+    result: OK
+  - id: exp9881-gsmplus-prospective-energy
+    title: 'Exp9881: Fit and seal 14 prospective calibrated GSM-Plus static & 5-source transfer heads (TRAIN450/CAL150, PRMBench/FEVER/QA/dialogue/general->gsmplus)
+      with Lane A (SAFER/SCoRE/SCRC) and Lane B (Zero-Leakage Pure-CAL150 Minimum-Support OOF-Quantile FST-CP + 2610.35821
+      e-Closure) strictly before TEST300 access'
+    deliverable: results/experiment_9881_v834_gsmplus_prospective_energy.json
+    result: OK
+  - id: exp9882-gsmplus-shifted-self-learning
+    title: 'Exp9882: Run math-to-math shifted FR-11 continuous self-learning (V833 PRMBench_Preview prior -> GSM-Plus STREAM450,
+      15 delayed blocks of 30, full-vector adaptive_kan_tsl_refit) with real E2E-020 exit-73 crash recovery and non-interfering
+      V834 (CCT/Conformal-Thinking/ORCA/CSPO/PACR) + V833-V825 shadows'
+    deliverable: results/experiment_9882_v834_gsmplus_shifted_self_learning.json
+    result: OK
+  - id: exp9883-gsmplus-decision-audit
+    title: 'Exp9883: Authenticate Exp9881/Exp9882 seals, open Exp9875 GSM-Plus TEST300 labels once (N=300, 10,000 paired bootstrap
+      draws, seed=9875), audit GAP-ORACLE-DISTINCT, Minimum-Support Pure-CAL150 OOF-Quantile FST-CP + 2610.35821 e-Closure
+      vs SAFER/SCoRE/SCRC, 5-source transfer, shifted self-learning, 5 perturbation types, and CoLD/PACR slices'
+    deliverable: results/experiment_9883_v834_gsmplus_decision_audit.json
+    result: OK
+  - id: exp9884-gsmplus-complete-cost
+    title: 'Exp9884: Benchmark native flash_attn=True L_pad=512 complete-service cost on GSM-Plus across 3 fresh GPU1 processes
+      (100 sealed TEST300 items, 0.0 drift, 100 percent native parity, full GPU telemetry & monotonic phase profiler spans),
+      measure V834 CCT/Conformal-Thinking/ORCA/CSPO/Minimum-Support FST-CP overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9884_v834_gsmplus_complete_cost.json
+    result: OK
+  - id: exp9885-gsmplus-rust-parity
+    title: 'Exp9885: Implement TAUTOLOGY-clean zero-unsafe pure-Rust GSM-Plus calibrated energy-head, KAN-TSL, 5-source transfer,
+      Minimum-Support Pure-CAL150 OOF-Quantile FST-CP, e-Closure (2610.35821), SAFER, SCoRE, and SCRC scorer in crates/carnot-core/src/bin/contrastive_energy_9885.rs
+      proving <=1e-12 float64 parity across all 900 items'
+    deliverable: results/experiment_9885_v834_gsmplus_rust_parity.json
+    result: OK
+  - id: exp9886-capstone
+    title: 'Exp9886: Unconditionally reconcile all 13 V834 outcomes (Exp9874-Exp9886), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V833 lineage read-only, explicitly assert milestone==2026.12.834 & task_id identity on every outcome
+      row, profile phase spans, and freeze honest continuation boundaries for V835'
+    deliverable: results/experiment_9886_v834_capstone.json
+    result: OK
