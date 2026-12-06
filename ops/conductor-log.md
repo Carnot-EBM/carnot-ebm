@@ -23983,3 +23983,4 @@ code |
 | 2026-12-06 05:52 UTC | Exp9870: Authenticate Exp9868/Exp9869 seals, open  | OK | 92 passed, 1 warning in 25.77s |
 | 2026-12-06 06:25 UTC | Exp9871: Benchmark native flash_attn=True L_pad=51 | OK | 88 passed, 1 warning in 29.88s |
 | 2026-12-06 06:43 UTC | Exp9872: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 92 passed, 1 warning in 29.96s |
+| 2026-12-06 07:01 UTC | Exp9873: Unconditionally reconcile all 13 V833 out | OK | 135 passed, 1 warning in 22.37s |
