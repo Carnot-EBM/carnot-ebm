@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.833",
+  "generated_at": "2026-12-06T07:06:46Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 74.2,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9871: Benchmark native flash_attn=True L_pad=512 complete-service cost on PRM",
+      "duration_minutes": 12.79,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9866: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 9.72,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9865: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 9.2,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9864: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 9.1,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9870: Authenticate Exp9868/Exp9869 seals, open Exp9862 PRMBench_Preview TEST2",
+      "duration_minutes": 5.21,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 74.2 minutes, including 5 compute-bound experiments. Exp9871 was the longest listed compute-bound task at 12.79 minutes, followed by Exp9866 at 9.72 minutes, Exp9865 at 9.2 minutes, and Exp9864 at 9.1 minutes. Their titles identify service-cost benchmarking and deterministic dual-pass logit collection, but the supplied data does not establish the cause of their elapsed times.",
+  "bottlenecks_identified": [
+    "Elapsed-time hotspots are the native flash-attention complete-service benchmark (Exp9871) and deterministic dual-pass logit collection (Exp9866, Exp9865, Exp9864); these are profiling priorities, not proven avoidable overhead.",
+    "Timing was reconstructed from disk mtimes after the live git-log path found no commits. Without phase timings, model setup, inference, output persistence, validation, and orchestration costs cannot be separated.",
+    "GPU monitor unavailable: no data available this milestone for compute-bound utilization efficiency. No supplied entry establishes simultaneous loading of multiple models or records DualGPURunner engagement, so no harness failure can be established."
+  ],
+  "improvements_suggested": [
+    "Add a reusable task profiler that records monotonic phase spans for model setup, each forward pass, output persistence, and validation, with artifact identity and task classification; use it on the service-cost benchmark and dual-pass collection before tuning.",
+    "Evaluate reuse of authenticated frozen-logit artifacts only when model, inputs, padding, precision, and pass configuration match and the protocol permits reuse; preserve independently required dual passes and benchmark measurements.",
+    "Attach GPU device/process utilization samples to compute-bound spans and record telemetry availability explicitly. Keep utilization unknown when monitoring is unavailable, and exclude synthesis-only work from GPU-idle alarms.",
+    "Record loaded-model identities, concurrent residency, and runner selection with each compute-bound task. Use DualGPURunner for concurrent multi-model work only; single-model GGUF inference does not require it."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the benchmark and dual-pass collection with phase timings so the next optimization targets measured avoidable cost.",
+    "Check whether authenticated frozen-logit artifacts can be safely reused under matching configurations without weakening independent-pass requirements.",
+    "Restore compute-task GPU telemetry and record model concurrency with runner selection so utilization and DualGPURunner checks have evidence."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked GPU-idle flag is preserved as false; with monitoring unavailable, it cannot demonstrate efficient GPU use or rule out an unobserved idle interval. No data available this milestone supports a numerical savings forecast, so estimated_time_savings_pct is an unquantified placeholder rather than a measured zero improvement. The bounded timing list does not supply the full experiment range or acceptance outcomes; completion counts cannot establish acceptance."
+}

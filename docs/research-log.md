@@ -8131,3 +8131,11 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - theme: Profile contract and reconciliation costs and improve compute-task observability.
 - key result: Exp9849 was the only compute-bound entry at 3.7 minutes; GPU efficiency and runtime causes remain unknown, so no measured speedup is claimed.
 - acceptance: unknown/unknown criteria met — no data available this milestone for acceptance outcomes; experiment completion does not establish acceptance.
+
+
+### Milestone 2026.12.833
+
+- exp_range: exp9864-exp9871 (bounds of supplied timed entries; full milestone range unavailable)
+- theme: Operational efficiency of service-cost benchmarking and deterministic dual-pass logit collection.
+- key result: Completed 13 experiments in 74.2 minutes, including 5 compute-bound tasks; phase-level causes, GPU efficiency, and concurrent-model runner engagement remain unmeasured.
+- acceptance: unknown/unknown criteria met (acceptance criteria and outcomes were not supplied).
