@@ -97996,3 +97996,86 @@ milestones:
       boundaries for V833 under current_milestone_only_v1'
     deliverable: results/experiment_9860_v832_capstone.json
     result: OK
+- id: 2026.12.833
+  title: V832 Retained Runtime & 4-Source Transfer Heads, Authenticated-Exposure PRMBench_Preview Step-Level Reasoning Authority
+    & 3-Shard L_pad=512 GPU1 Logits, 600-Item Admission & Sealed TEST200 Pure-CAL100 OOF-Quantile FST-CP/e-Closure/SAFER/SCoRE
+    Audit, Shifted Self-Learning (fever->prmbench), PRMBench Native Service Cost & Pure-Rust Parity, and Victris v34
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-06'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9861-contract
+    title: 'Exp9861: Qualify 13-task V833 contract with read-only historical_contract_inputs.py (V780-V832 isolation), profiled
+      phase spans & cached manifest parsing, and retain Exp9774 runtime plus all four passed transfer head authorities (Exp9838
+      FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general)'
+    deliverable: results/experiment_9861_v833_contract.json
+    result: OK
+  - id: exp9862-prmbench-cohort-authority
+    title: 'Exp9862: Cleanly qualify 600 unexposed unique-question hitsmy/PRMBench_Preview step-level reasoning items using
+      Authenticated Evaluated-Exposure Rule (cryptographic zero-forward unopened-vault proof excluding Exp9843 only), OOF-Quantile
+      FST-CP + 2610.35821 e-Closure, and passing in-run cold replay'
+    deliverable: results/experiment_9862_v833_prmbench_cohort_authority.json
+    result: OK
+  - id: exp9863-victris-caocrc-bayesianprm-ocs
+    title: 'Exp9863: Advance Victris continuous self-learning (FR-11) to v34_exp9863 with Capacity-Constrained Delayed-Feedback
+      OCRC (CA-OCRC, 2611.17059), Reliability- and Conservatism-Aware BayesianPRM Belief (2610.23223), Online Conformal Shielding
+      (OCS, OpenReview Sep 2026), and 34-Gen Conformal Elo'
+    deliverable: results/experiment_9863_v833_victris_caocrc_bayesianprm_ocs.json
+    result: OK
+  - id: exp9864-prmbench-logits-a
+    title: 'Exp9864: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9862 PRMBench_Preview Shard
+      A (items 0:200, 400 GPU1 forwards, 20 raw .npy pairs, profiled GPU telemetry & disjoint phase spans)'
+    deliverable: results/experiment_9864_v833_prmbench_logits_a.json
+    result: OK
+  - id: exp9865-prmbench-logits-b
+    title: 'Exp9865: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9862 PRMBench_Preview Shard
+      B (items 200:400, 400 GPU1 forwards, 20 raw .npy pairs, profiled GPU telemetry & disjoint phase spans)'
+    deliverable: results/experiment_9865_v833_prmbench_logits_b.json
+    result: OK
+  - id: exp9866-prmbench-logits-c
+    title: 'Exp9866: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9862 PRMBench_Preview Shard
+      C (items 400:600, 400 GPU1 forwards, 20 raw .npy pairs, profiled GPU telemetry & disjoint phase spans)'
+    deliverable: results/experiment_9866_v833_prmbench_logits_c.json
+    result: OK
+  - id: exp9867-prmbench-admission
+    title: 'Exp9867: Admit all 600 unexposed PRMBench_Preview dual-pass items across Shards A/B/C (Exp9864 + Exp9865 + Exp9866),
+      cold-recompute 60 raw logit pairs (diff<=1e-12), verify Stepwise MIG & DeltaPRM features, and publish unified static
+      and online views without opening labels'
+    deliverable: results/experiment_9867_v833_prmbench_admission.json
+    result: OK
+  - id: exp9868-prmbench-prospective-energy
+    title: 'Exp9868: Fit and seal 13 prospective calibrated PRMBench_Preview static & 4-source transfer arms (fever/qa/dialogue/general->prmbench)
+      on TRAIN300/CAL100, evaluating Zero-Leakage Pure-CAL100 TRAIN300-OOF-Quantile FST-CP (2609.37493 / CARE 2606.08969)
+      + Bai & Ramdas e-Closure (2610.35821) alongside SAFER/SCoRE/SCRC strictly before TEST200 access'
+    deliverable: results/experiment_9868_v833_prmbench_prospective_energy.json
+    result: OK
+  - id: exp9869-prmbench-shifted-self-learning
+    title: 'Exp9869: Run cross-domain shifted FR-11 continuous self-learning (V831 FEVER Gold prior -> PRMBench_Preview STREAM300,
+      15 delayed blocks of 20, full-vector adaptive_kan_tsl_refit) with real E2E-020 exit-73 crash recovery and non-interfering
+      V833 (CA-OCRC 2611.17059 / BayesianPRM 2610.23223 / OCS / DeltaPRM) + V832-V825 shadows'
+    deliverable: results/experiment_9869_v833_prmbench_shifted_self_learning.json
+    result: OK
+  - id: exp9870-prmbench-decision-audit
+    title: 'Exp9870: Authenticate Exp9868/Exp9869 seals, open Exp9862 PRMBench_Preview TEST200 labels once (N=200, 10,000
+      paired bootstrap draws, seed=9862), audit GAP-ORACLE-DISTINCT, Pure-CAL100 OOF-Quantile FST-CP + 2610.35821 e-Closure
+      vs SAFER/SCoRE/SCRC, 4-source transfer, shifted self-learning, all 8 error categories, and 2606.29054 CRC'
+    deliverable: results/experiment_9870_v833_prmbench_decision_audit.json
+    result: OK
+  - id: exp9871-prmbench-complete-cost
+    title: 'Exp9871: Benchmark native flash_attn=True L_pad=512 complete-service cost on PRMBench_Preview across 3 fresh GPU1
+      processes (100 sealed TEST200 items, 0.0 drift, 100 percent native-head parity, full GPU telemetry & disjoint phase
+      spans), measure V833 CA-OCRC/BayesianPRM/OCS/e-Closure/OOF-Quantile FST-CP overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9871_v833_prmbench_complete_cost.json
+    result: OK
+  - id: exp9872-prmbench-rust-parity
+    title: 'Exp9872: Implement TAUTOLOGY-clean zero-unsafe pure-Rust PRMBench_Preview calibrated energy-head, KAN-TSL, 4-source
+      transfer, Pure-CAL100 OOF-Quantile FST-CP, e-Closure (2610.35821), SAFER, SCoRE, and SCRC scorer in crates/carnot-core/src/bin/contrastive_energy_9872.rs
+      proving <=1e-12 float64 parity across all 600 items'
+    deliverable: results/experiment_9872_v833_prmbench_rust_parity.json
+    result: OK
+  - id: exp9873-capstone
+    title: 'Exp9873: Unconditionally reconcile all 13 V833 outcomes (Exp9861-Exp9873), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V832 lineage read-only, profile reconciliation phase spans & cached manifest parsing, explicitly
+      assert milestone==2026.12.833, and freeze honest continuation boundaries for V834 under current_milestone_only_v1'
+    deliverable: results/experiment_9873_v833_capstone.json
+    result: OK
