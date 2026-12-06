@@ -8139,3 +8139,10 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - theme: Operational efficiency of service-cost benchmarking and deterministic dual-pass logit collection.
 - key result: Completed 13 experiments in 74.2 minutes, including 5 compute-bound tasks; phase-level causes, GPU efficiency, and concurrent-model runner engagement remain unmeasured.
 - acceptance: unknown/unknown criteria met (acceptance criteria and outcomes were not supplied).
+
+### Milestone 2026.12.834
+
+- exp_range: exp9877-exp9884 (bounded timed subset only; full milestone endpoints unavailable in the supplied data)
+- theme: Operational efficiency of deterministic dual-pass logit collection and native service-cost measurement.
+- key result: The longest listed work was compute-bound logit collection; phase costs, GPU efficiency and parallel-model runner use remain unmeasured.
+- acceptance: unknown/unknown criteria met; no acceptance criteria or research outcomes were supplied.

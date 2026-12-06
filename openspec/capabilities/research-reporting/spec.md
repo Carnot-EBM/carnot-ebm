@@ -128719,3 +128719,7 @@ retains command output hashes and bounds long subprocesses with heartbeats.
   coverage, and inspection drift disqualify. Health failure or timeout cannot
   change readiness. Fresh-process replay rejects altered reductions and
   authenticates immutable inputs and the measured coverage database.
+
+### Milestone 2026.12.834 operational evidence note
+
+The documentation-only retrospective in `results/operational_retro_2026_12_834.json` preserves its supplied locked timing fields. Its interpretation uses only the bounded milestone timing and GPU-state data. GPU monitoring was unavailable, so the preserved GPU-idle flag does not establish observed utilization. Phase causes, concurrent model execution, DualGPURunner compliance, research acceptance, and time savings remain unquantified. This note records evidence limits and does not change implementation requirements or their acceptance status.

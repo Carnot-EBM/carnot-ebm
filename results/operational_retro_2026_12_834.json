@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.834",
+  "generated_at": "2026-12-06T14:22:28Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 111.5,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 10,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9877: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 18.37,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9879: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 18.28,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9878: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for",
+      "duration_minutes": 16.38,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9884: Benchmark native flash_attn=True L_pad=512 complete-service cost on GSM",
+      "duration_minutes": 15.44,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9880: Admit all 900 unexposed GSM-Plus dual-pass items from Shards A/B/C (Exp",
+      "duration_minutes": 8.85,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked artifact records 13 completed experiments in 111.5 minutes, including 10 compute-bound tasks. Deterministic dual-pass frozen-model logit collection accounts for the longest listed tasks; phase-level causes are unknown. GPU efficiency and DualGPURunner compliance cannot be assessed from the supplied data.",
+  "bottlenecks_identified": [
+    "Exp9877, Exp9879 and Exp9878 are the longest compute-bound entries and collect deterministic dual-pass frozen-model logits. Their titles identify the work, but no phase timings establish whether loading, inference, validation or output caused the elapsed time.",
+    "Exp9884 is the next longest compute-bound entry and benchmarks native flash-attention complete-service cost; Exp9880 is the shorter listed dual-pass admission task. The supplied timing cannot locate a specific implementation bottleneck or establish the milestone critical path.",
+    "GPU monitoring was unavailable: no data available this milestone. This is a measurement gap; compute-bound GPU idleness is not established.",
+    "Disk-mtime timing reconstruction lacks task-local phase spans, and no concurrent-model or runner records were supplied. Utilization efficiency and a failure to engage DualGPURunner cannot be diagnosed."
+  ],
+  "improvements_suggested": [
+    "Collect task-scoped GPU utilization with device, process, active-model count and runner identity. Record unavailable monitoring as unknown so a missing sample cannot be read as efficient utilization.",
+    "Write durable task-local start/end timestamps and monotonic phase timers for model loading, preparation, each inference pass, validation and output. Use these records for milestone timing instead of relying on disk modification times.",
+    "Profile the longest dual-pass logit collection tasks, then benchmark batching and reuse of a loaded model across compatible shards. Adopt a change only after measuring complete-service savings and verifying that both deterministic passes are preserved.",
+    "Record concurrent model count and runner selection. Check DualGPURunner use for parallel multi-model workloads; single-model GGUF inference correctly uses a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Restore task-scoped GPU telemetry with explicit missing-data status, concurrent model count and runner identity.",
+    "Add durable task timing and monotonic phase spans to distinguish model loading, inference, validation and output costs.",
+    "Benchmark model reuse and batching on the longest frozen-model collection tasks, retaining only a measured improvement that preserves deterministic dual-pass output."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime reconstruction provides elapsed-time estimates without a phase breakdown or evidence of duplicated work. The locked false GPU-idle flag is preserved as required; with monitoring unavailable it does not demonstrate observed GPU activity or efficient utilization, and no parallel-model evidence establishes DualGPURunner compliance. Time savings remain unquantified; the required estimate is a conservative placeholder pending measurement."
+}
