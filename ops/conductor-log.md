@@ -23916,3 +23916,54 @@ code |
 | 2026-12-06 00:08 UTC | Exp9850: Advance Victris continuous self-learning  | OK | 91 passed, 1 warning in 17.12s |
 | 2026-12-06 00:10 UTC | Exp9851: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-06 00:13 UTC | Exp9852: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-06 00:15 UTC | Exp9853: Collect deterministic dual-pass L_pad=512 | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp9849-prmbench-cohort-authority.prmbench_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | exclusion_manifest_lint.py age-week 14: OPEN 98 days: SILENT_NON_FIRING on exclu |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_timestamp_field age-week 14: OPEN 98 days: SILENT_NON |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_online_training_evidence age-week 13: OPEN  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_online_arm_metric_items age-week 13: OPEN 91 days: SILEN |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_byte_identical_online_arm_reason age-week 13: OPEN 91 da |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_probe_exercise_evidence age-week 13: OPEN 9 |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_but_unrun_probe_reasons age-week 13: OPEN 91 da |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nondegenerate_lever_evidence age-week 13: OPEN 91 da |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_execution_venue age-week 12: OPEN 84 days: SILENT_N |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_artifact_run_date age-week 12: OPEN 84 days: SILENT_NON_ |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_substrate_class age-week 12: OPEN 84 days: SILENT_N |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_strip_verdict_terminal_prefix age-week 11: OPEN 77 days: |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_substrate_declaration_shape age-week 11: OPEN 77 da |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_methodology_present age-week 11: OPEN 77 days: REAL |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_inference_substrate_value_matches age-week 10: OPEN 70 d |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_classify_inference_substrate age-week 10: OPEN 70 days:  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_typed_invocation_evidence age-week 10: OPEN 70 days: SIL |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_verifier_scoring_only age-week 10: OPEN 70 days: REAL |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8409_v724_retrospective_label_criterion.json age-week 8: OPEN 56 days |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_uniform_energy_ablation_evidence age-week 7: OPEN 49 |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_lever_exercise_severity age-week 5: OPEN 35 days: REAL_B |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_value_routing_cost_control_overclaim age-week 5: OP |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_bool_leaf_values age-week 5: OPEN 35 days: SILENT_NON_FI |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_artifact age-week 2: OPEN 14 days: REAL_BUG on ad |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arc_live_claim_text age-week 2: OPEN 14 days: REAL_BUG o |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_measured_arc_live_metric age-week 2: OPEN 14 days: R |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta age-week  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_rising_intrinsic_reward_magnitude age-week 2: OPEN 1 |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_goal_energy_claim_text age-week 2: OPEN 14 days: REAL_BU |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence age-week  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_uniform_energy_ablation_evidence age-week 2: OPEN 14 |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_marker age-week 2: OPEN 14 days: REAL_BUG on adversa |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_values age-week 2: OPEN 14 days: REAL_BUG on  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_iter_real_fields age-week 2: OPEN 14 days: REAL_BUG on a |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_generation_or_exploration_artifact age-week 2: OP |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_grid_shape_degenerate_reasons age-week 2: OPEN 14 days:  |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_online_training_evidence age-week 2: OPEN 1 |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nondegenerate_lever_evidence age-week 2: OPEN 14 day |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_zero_lever_delta_reasons age-week 2: OPEN 14 days: REAL_ |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_bool_leaf_values age-week 1: OPEN 7 days: REAL_BUG on ad |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_harness_break_at_first_win age-week 1: OPEN 7 days: REAL |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_nontrivial_subgoal_decomposition age-week 1: OPEN 7 days |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_metric_items_from_top_or_pass_rates age-week 0: OPEN 1 d |
+| 2026-12-06 00:16 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_placebo_or_replicate_key age-week 0: OPEN 1 days: REA |
+| 2026-12-06 00:17 UTC | Exp9854: Admit all 600 unexposed PRMBench_Preview | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9851-prmbench-logits-a, exp9852-prmbench-logits-b, exp9853-prmbench-logits-c) |
+| 2026-12-06 00:17 UTC | Exp9855: Fit and seal 13 prospective calibrated PR | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission) |
+| 2026-12-06 00:17 UTC | Exp9856: Run cross-domain shifted FR-11 continuous | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission) |
+| 2026-12-06 00:17 UTC | Exp9857: Authenticate Exp9855/Exp9856 seals, open | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission, exp9855-prmbench-prospective-energy, exp9856-prmbench-shifted-self-learning) |
+| 2026-12-06 00:17 UTC | Exp9858: Benchmark native flash_attn=True L_pad=51 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9855-prmbench-prospective-energy, exp9856-prmbench-shifted-self-learning) |
+| 2026-12-06 00:17 UTC | Exp9859: Implement TAUTOLOGY-clean zero-unsafe pur | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9854-prmbench-admission, exp9855-prmbench-prospective-energy) |
