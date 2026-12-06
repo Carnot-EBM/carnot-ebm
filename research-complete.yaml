@@ -97914,3 +97914,85 @@ milestones:
       boundaries for V832 under current_milestone_only_v1'
     deliverable: results/experiment_9847_v831_capstone.json
     result: OK
+- id: 2026.12.832
+  title: V831 Retained Runtime & 4-Source Transfer Heads, Clean PRMBench_Preview Step-Level Reasoning Authority & 3-Shard
+    L_pad=512 GPU1 Logits, 600-Item Admission & Sealed TEST200 Pure-CAL100 OOF-Quantile FST-CP/e-Closure/SAFER/SCoRE Audit,
+    Shifted Self-Learning (fever->prmbench), PRMBench Native Service Cost & Pure-Rust Parity, and Victris v33
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-06'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9848-contract
+    title: 'Exp9848: Qualify 13-task V832 contract with read-only historical_contract_inputs.py (V780-V831 isolation) and
+      retain Exp9774 runtime plus all four passed transfer head authorities (Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue,
+      Exp9799 general)'
+    deliverable: results/experiment_9848_v832_contract.json
+    result: OK
+  - id: exp9849-prmbench-cohort-authority
+    title: 'Exp9849: Cleanly qualify 600 unexposed unique-question hitsmy/PRMBench_Preview step-level reasoning items (<=512
+      tokens both arms, 8 error types, TRAIN300/CAL100/TEST200, OOF-Quantile FST-CP + 2610.35821 e-Closure preregistered,
+      passing in-run cold replay)'
+    deliverable: results/experiment_9849_v832_prmbench_cohort_authority.json
+    result: OK
+  - id: exp9850-victris-eclosure-caea-crt
+    title: 'Exp9850: Advance Victris continuous self-learning (FR-11) to v33_exp9850 with e-Closure Recertification (2610.35821),
+      Conformal Agent Error Attribution (CAEA, 2605.06788), CARE/CRT OOF-Quantile Fixed-Sequence Control (2606.08969 / 2510.08748),
+      verified LACI citation (2611.37953), and 33-Gen Conformal Elo'
+    deliverable: results/experiment_9850_v832_victris_eclosure_caea_crt.json
+    result: OK
+  - id: exp9851-prmbench-logits-a
+    title: 'Exp9851: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9849 PRMBench_Preview Shard
+      A (items 0:200, 400 GPU1 forwards, 20 raw .npy pairs, full GPU telemetry & phase spans)'
+    deliverable: results/experiment_9851_v832_prmbench_logits_a.json
+    result: GATE_BLOCKED
+  - id: exp9852-prmbench-logits-b
+    title: 'Exp9852: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9849 PRMBench_Preview Shard
+      B (items 200:400, 400 GPU1 forwards, 20 raw .npy pairs, full GPU telemetry & phase spans)'
+    deliverable: results/experiment_9852_v832_prmbench_logits_b.json
+    result: GATE_BLOCKED
+  - id: exp9853-prmbench-logits-c
+    title: 'Exp9853: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for Exp9849 PRMBench_Preview Shard
+      C (items 400:600, 400 GPU1 forwards, 20 raw .npy pairs, full GPU telemetry & phase spans)'
+    deliverable: results/experiment_9853_v832_prmbench_logits_c.json
+    result: GATE_BLOCKED
+  - id: exp9854-prmbench-admission
+    title: 'Exp9854: Admit all 600 unexposed PRMBench_Preview dual-pass step-level reasoning items from Shards A/B/C (Exp9851+Exp9852+Exp9853),
+      cold-recompute 60 raw logit pairs (diff<=1e-12), and publish unified static and online views without opening labels'
+    deliverable: results/experiment_9854_v832_prmbench_admission.json
+    result: GATE_BLOCKED
+  - id: exp9855-prmbench-prospective-energy
+    title: 'Exp9855: Fit and seal 13 prospective calibrated PRMBench_Preview static & 4-source transfer heads (TRAIN300/CAL100)
+      with Lane A (SAFER/SCoRE/SCRC) and Lane B (Zero-Leakage Pure-CAL100 TRAIN300-OOF-Quantile FST-CP + 2610.35821 e-Closure)
+      strictly before TEST200 access'
+    deliverable: results/experiment_9855_v832_prmbench_prospective_energy.json
+    result: GATE_BLOCKED
+  - id: exp9856-prmbench-shifted-self-learning
+    title: 'Exp9856: Run cross-domain shifted FR-11 continuous self-learning (V831 FEVER Gold prior -> PRMBench_Preview STREAM300,
+      15 delayed blocks of 20, adaptive_kan_tsl_refit) with real E2E-020 exit-73 recovery and e-Closure (2610.35821) + CAEA
+      (2605.06788) + CARE (2606.08969) + MIG (2602.01034) shadows'
+    deliverable: results/experiment_9856_v832_prmbench_shifted_self_learning.json
+    result: GATE_BLOCKED
+  - id: exp9857-prmbench-decision-audit
+    title: 'Exp9857: Authenticate Exp9855/Exp9856 seals, open Exp9849 PRMBench_Preview TEST200 labels once (N=200, 10,000
+      paired bootstrap draws, seed=9849), audit GAP-ORACLE-DISTINCT, Pure-CAL100 OOF-Quantile FST-CP + 2610.35821 e-Closure
+      vs SAFER/SCoRE/SCRC, 4-source transfer, shifted self-learning, and all 8 reasoning error categories'
+    deliverable: results/experiment_9857_v832_prmbench_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9858-prmbench-complete-cost
+    title: 'Exp9858: Benchmark native flash_attn=True L_pad=512 complete-service cost on PRMBench_Preview across 3 fresh GPU1
+      processes (100 sealed TEST200 items, 0.0 drift, 100 percent native-head parity, full GPU telemetry & phase spans), measure
+      V832 e-Closure/CAEA/CARE/OOF-FST overhead, and map 2026 external hardware/solver leads'
+    deliverable: results/experiment_9858_v832_prmbench_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9859-prmbench-rust-parity
+    title: 'Exp9859: Implement TAUTOLOGY-clean zero-unsafe pure-Rust PRMBench_Preview calibrated energy-head, KAN-TSL, 4-source
+      transfer, Pure-CAL100 OOF-Quantile FST-CP, e-Closure (2610.35821), SAFER, SCoRE, and SCRC scorer in crates/carnot-core/src/bin/contrastive_energy_9859.rs
+      proving <=1e-12 float64 parity across all 600 items'
+    deliverable: results/experiment_9859_v832_prmbench_rust_parity.json
+    result: GATE_BLOCKED
+  - id: exp9860-capstone
+    title: 'Exp9860: Unconditionally reconcile all 13 V832 outcomes (Exp9848-Exp9860), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V831 lineage read-only, explicitly assert milestone==2026.12.832, and freeze honest continuation
+      boundaries for V833 under current_milestone_only_v1'
+    deliverable: results/experiment_9860_v832_capstone.json
+    result: OK
