@@ -23977,3 +23977,4 @@ code |
 | 2026-12-06 04:00 UTC | Exp9864: Collect deterministic dual-pass L_pad=512 | OK | 89 passed, 1 warning in 19.62s |
 | 2026-12-06 04:18 UTC | Exp9865: Collect deterministic dual-pass L_pad=512 | OK | 89 passed, 1 warning in 17.26s |
 | 2026-12-06 04:36 UTC | Exp9866: Collect deterministic dual-pass L_pad=512 | OK | 89 passed, 1 warning in 16.56s |
+| 2026-12-06 04:55 UTC | Exp9867: Admit all 600 unexposed PRMBench_Preview  | OK | 110 passed, 1 warning in 26.84s |
