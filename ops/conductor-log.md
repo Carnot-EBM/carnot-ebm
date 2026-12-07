@@ -24075,3 +24075,4 @@ code |
 | 2026-12-07 01:25 UTC | Exp9903: Collect deterministic dual-pass L_pad=512 | OK | 92 passed, 1 warning in 21.46s |
 | 2026-12-07 01:47 UTC | Exp9904: Collect deterministic dual-pass L_pad=512 | OK | 92 passed, 1 warning in 25.91s |
 | 2026-12-07 02:09 UTC | Exp9905: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 32.09s |
+| 2026-12-07 02:32 UTC | Exp9906: Admit all 900 unexposed lettucedetect-rea | OK | 128 passed, 1 warning in 50.24s |
