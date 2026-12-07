@@ -24091,3 +24091,4 @@ code |
 | 2026-12-07 08:36 UTC | Exp9916: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 18.06s |
 | 2026-12-07 08:58 UTC | Exp9917: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 18.84s |
 | 2026-12-07 09:24 UTC | Exp9918: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 20.59s |
+| 2026-12-07 09:48 UTC | Exp9919: Admit all 900 unexposed lettucedetect-too | OK | 128 passed, 1 warning in 69.63s (0:01:09) |
