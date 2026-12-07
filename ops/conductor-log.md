@@ -24088,3 +24088,4 @@ code |
 | 2026-12-07 07:20 UTC | Exp9913: Qualify 13-task V837 contract with read-o | OK | 157 passed, 1 warning in 103.34s (0:01:43) |
 | 2026-12-07 07:50 UTC | Exp9914: Seal 900 completely unexposed unique-SWE- | OK | 96 passed, 1 warning in 15.16s |
 | 2026-12-07 08:11 UTC | Exp9915: Advance Victris FR-11 continuous self-lea | OK | 91 passed, 1 warning in 17.66s |
+| 2026-12-07 08:36 UTC | Exp9916: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 18.06s |
