@@ -24108,3 +24108,4 @@ code |
 | 2026-12-07 16:37 UTC | Exp9930: Collect deterministic dual-pass L_pad=512 | OK | 94 passed, 1 warning in 21.50s |
 | 2026-12-07 16:56 UTC | Exp9931: Collect deterministic dual-pass L_pad=512 | OK | 94 passed, 1 warning in 18.68s |
 | 2026-12-07 17:20 UTC | Exp9932: Admit all 900 pietrolesci/nli_fever items | OK | 97 passed, 1 warning in 30.29s |
+| 2026-12-07 17:38 UTC | Exp9933: Fit and seal 19 prospective pietrolesci/n | OK | 92 passed, 1 warning in 24.00s |
