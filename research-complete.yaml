@@ -98433,3 +98433,100 @@ milestones:
       current_milestone_only_v1'
     deliverable: results/experiment_9925_v837_capstone.json
     result: OK
+- id: 2026.12.838
+  title: V837 Retained Runtime & 9-Source Transfer Heads (Tool-Output+README+Summ+GSM-Plus+PRMBench+FEVER+QA+Dialogue+General),
+    Unexposed Extrinsic-Grounding pietrolesci/nli_fever Authority (SUPPORTS vs NOT ENOUGH INFO, Official Dev TEST300 / Train
+    TRAIN360+CAL240, Evidence-Length Balanced) & 3-Shard L_pad=512 GPU1 Logits with Bipartite Entropy-Production & Temporal
+    Token Traces (arXiv:2512.05156, 2608.18115), 900-Item Admission & Sealed TEST300 Extrinsic-Grounding GAP-ORACLE-DISTINCT
+    + Cross-Regime 9-Source Transfer (Extrinsic Summ vs Contradiction FEVER) + Pure-CAL240 FST-CP (alpha=0.10)/HG-CRC/DS-CP/CSA/e-Closure
+    Audit, Same-Domain Pure-Regime-Shift Self-Learning (FEVER Contradiction->NEI, TAUTOLOGY-Clean), NLI-FEVER Native Service
+    Cost (with Shared-Prep A/B & GPU Telemetry) & Profiled Pure-Rust Parity, and Victris v39
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-07'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9926-contract
+    title: 'Exp9926: Qualify 13-task V838 contract with read-only historical_contract_inputs.py (V780-V837 isolation), runner-entry
+      monotonic phase spans & cached manifest parsing, and retain Exp9774 runtime plus all nine passed transfer head authorities
+      (Exp9920 Tool-Output, Exp9907 README, Exp9894 Summ, Exp9881 GSM-Plus, Exp9868 PRMBench, Exp9838 FEVER, Exp9825 QA, Exp9812
+      dialogue, Exp9799 general)'
+    deliverable: results/experiment_9926_v838_contract.json
+    result: OK
+  - id: exp9927-nlifever-cohort-authority
+    title: 'Exp9927: Seal 900 completely unexposed unique-cid extrinsic-grounding pietrolesci/nli_fever items (SUPPORTS vs
+      NOT ENOUGH INFO; TEST300 strictly from official nli_fever-dev.arrow; TRAIN360/CAL240 strictly from disjoint nli_fever-train.arrow;
+      <=500 Qwen3.8-27B tokens; 0 overlap vs V823-V837; 50/50 balanced inside [120,450]-char evidence-length tertiles)'
+    deliverable: results/experiment_9927_v838_nlifever_cohort_authority.json
+    result: OK
+  - id: exp9928-victris-hgcrc-csa-cfgshift
+    title: 'Exp9928: Advance Victris FR-11 continuous self-learning to v39_exp9928 with HG-CRC Hierarchical Group-Conditional
+      Risk Control (2607.24562), CSA Anytime-Valid E-Process Selective Acting (2605.20270), Configuration-Shift Coverage Diagnostic
+      (2608.01460), Thermodynamic Entropy-Production Faithfulness Guard (2512.05156), and 39-generation Conformal Elo (1000ms
+      external budget only)'
+    deliverable: results/experiment_9928_v838_victris_hgcrc_csa_cfgshift.json
+    result: OK
+  - id: exp9929-nlifever-logits-a
+    title: 'Exp9929: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-claim-token contrastive energy
+      / spilled-energy / bipartite entropy traces on pietrolesci/nli_fever Shard A (0:300, 600 live GPU1 forwards, 30 raw
+      .npy pairs, 0.0 spot-check error, zero label access, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9929_v838_nlifever_logits_a.json
+    result: OK
+  - id: exp9930-nlifever-logits-b
+    title: 'Exp9930: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-claim-token contrastive energy
+      / spilled-energy / bipartite entropy traces on pietrolesci/nli_fever Shard B (300:600, 600 live GPU1 forwards, 30 raw
+      .npy pairs, 0.0 spot-check error, zero label access, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9930_v838_nlifever_logits_b.json
+    result: OK
+  - id: exp9931-nlifever-logits-c
+    title: 'Exp9931: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-claim-token contrastive energy
+      / spilled-energy / bipartite entropy traces on pietrolesci/nli_fever Shard C (600:900, 600 live GPU1 forwards, 30 raw
+      .npy pairs, 0.0 spot-check error, zero label access, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9931_v838_nlifever_logits_c.json
+    result: OK
+  - id: exp9932-nlifever-admission
+    title: 'Exp9932: Admit all 900 pietrolesci/nli_fever items across Shards A/B/C with 90-pair float64 cold recompute (diff<=1e-12),
+      derive bipartite entropy-production (arXiv:2512.05156) & temporal-window claim features (arXiv:2608.18115) with zero
+      label access, and publish hashed TRAIN360/CAL240/TEST300 & STREAM360 views'
+    deliverable: results/experiment_9932_v838_nlifever_admission.json
+    result: OK
+  - id: exp9933-nlifever-prospective-energy
+    title: 'Exp9933: Fit and seal 19 prospective pietrolesci/nli_fever static & 9-source cross-regime transfer arms (9 in-domain
+      incl. canonical localized_contrastive_energy, temporal_bipartite_energy, matched controls & KAN-TSL/SVGP-KAN + 10 zero-shot
+      transfers incl. Extrinsic V835 Summ vs Intrinsic V831 FEVER) with Pure-CAL240 FST-CP (alpha=0.10)/HG-CRC/DS-CP/CSA/e-Closure
+      before TEST300 access'
+    deliverable: results/experiment_9933_v838_nlifever_prospective_energy.json
+    result: OK
+  - id: exp9934-nlifever-shifted-self-learning
+    title: 'Exp9934: Run TAUTOLOGY-clean same-domain pure-regime-shift FR-11 continuous self-learning (V831 FEVER Contradiction
+      prior -> V838 NLI-FEVER NEI STREAM360, plus V835 Summ extrinsic warm-start, KAN-CL 2605.12306), real E2E-020 exit-73
+      crash recovery, and non-interfering V838 (HG-CRC/CSA/ConfigShift/EntropyProd) + V837-V825 shadows'
+    deliverable: results/experiment_9934_v838_nlifever_shifted_self_learning.json
+    result: OK
+  - id: exp9935-nlifever-decision-audit
+    title: 'Exp9935: Authenticate Exp9933/Exp9934 seals, open Exp9927 official-dev pietrolesci/nli_fever TEST300 labels once
+      (N=300, 10,000 paired bootstrap draws, seed=9927), and audit Extrinsic-Grounding GAP-ORACLE-DISTINCT, Bipartite Entropy-Production
+      & Temporal Claim Energy, Cross-Regime 9-Source Transfer (Extrinsic Summ vs Contradiction FEVER), Pure-CAL240 FST-CP/HG-CRC/DS-CP/CSA/e-Closure,
+      and Same-Domain Regime-Shift Online Self-Learning'
+    deliverable: results/experiment_9935_v838_nlifever_decision_audit.json
+    result: OK
+  - id: exp9936-nlifever-complete-cost
+    title: 'Exp9936: Benchmark native flash_attn=True L_pad=512 complete-service cost on pietrolesci/nli_fever across 3 fresh
+      GPU1 processes (first 100 sealed TEST300 items, 0.0 drift, 100 percent native parity, controlled shared-preparation
+      A/B with 0.0 deterministic diff per V837 retro Action #2, task-linked GPU telemetry & runner-entry monotonic phase spans),
+      measure V838 bipartite-entropy + HG-CRC/CSA/ConfigShift overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9936_v838_nlifever_complete_cost.json
+    result: OK
+  - id: exp9937-nlifever-rust-parity
+    title: 'Exp9937: Implement TAUTOLOGY-clean zero-unsafe pure-Rust pietrolesci/nli_fever 19-head item scorer (incl. temporal_bipartite_energy
+      & 9-source transfer) and Pure-CAL240 FST-CP/HG-CRC/DS-CP/CSA/e-Closure lanes in crates/carnot-core/src/bin/contrastive_energy_9937.rs
+      proving <=1e-12 float64 parity across all 900 items with accurate runner-entry phase profiling (fixing V837 Exp9924
+      clock backdating)'
+    deliverable: results/experiment_9937_v838_nlifever_rust_parity.json
+    result: OK
+  - id: exp9938-capstone
+    title: 'Exp9938: Unconditionally reconcile all 13 V838 outcomes (Exp9926-Exp9938), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V837 lineage read-only, profile runner-entry reconciliation phase spans & cached manifest parsing,
+      explicitly assert milestone==2026.12.838 & task_id identity on every row, and freeze honest continuation boundaries
+      for V839 under current_milestone_only_v1'
+    deliverable: results/experiment_9938_v838_capstone.json
+    result: OK
