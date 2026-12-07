@@ -24113,3 +24113,4 @@ code |
 | 2026-12-07 18:20 UTC | Exp9935: Authenticate Exp9933/Exp9934 seals, open  | OK | 91 passed, 1 warning in 25.32s |
 | 2026-12-07 18:55 UTC | Exp9936: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 23.85s |
 | 2026-12-07 19:17 UTC | Exp9937: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 90 passed, 1 warning in 36.17s |
+| 2026-12-07 19:33 UTC | Exp9938: Unconditionally reconcile all 13 V838 out | OK | 119 passed, 1 warning in 18.68s |
