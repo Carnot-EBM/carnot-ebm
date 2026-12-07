@@ -98163,3 +98163,90 @@ milestones:
       row, profile phase spans, and freeze honest continuation boundaries for V835'
     deliverable: results/experiment_9886_v834_capstone.json
     result: OK
+- id: 2026.12.835
+  title: V834 Retained Runtime & 6-Source Transfer Heads (GSM-Plus+PRMBench+FEVER+QA+Dialogue+General), Unexposed HaluEval/summarization
+    Faithfulness Authority & 3-Shard L_pad=512 GPU1 Logits, 900-Item Admission & Sealed TEST300 Primary-First Hierarchical
+    FST-CP (n_min=29)/CFC-PAC/CiteGuard-FDR/e-Closure Audit, Grounded Shifted Self-Learning (qa->summarization), Summarization
+    Native Service Cost & Pure-Rust Parity, and Victris v36
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-07'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9887-contract
+    title: 'Exp9887: Qualify 13-task V835 contract with read-only historical_contract_inputs.py (V780-V834 isolation), profiled
+      phase spans & cached manifest parsing, and retain Exp9774 runtime plus all six passed transfer head authorities (Exp9881
+      GSM-Plus, Exp9868 PRMBench, Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general)'
+    deliverable: results/experiment_9887_v835_contract.json
+    result: OK
+  - id: exp9888-summ-cohort-authority
+    title: 'Exp9888: Seal 900 completely unexposed unique-document HaluEval/summarization faithfulness items (1,567 clean
+      docs <=512 Qwen3.8-27B tokens, 0 overlap vs Exp9738-Exp9875, 50/50 faithful vs hallucinated summary, TRAIN450/CAL150/TEST300,
+      Primary-First Hierarchical FST-CP n_min=29 + CFC-PAC + CiteGuard-FDR + e-Closure + CONCOR)'
+    deliverable: results/experiment_9888_v835_summ_cohort_authority.json
+    result: OK
+  - id: exp9889-victris-cfc-citeguard-duet
+    title: 'Exp9889: Advance Victris continuous self-learning (FR-11) to v36_exp9889 with CFC-PAC Conditional Factuality Control
+      (2603.27403, CVPR 2026), CiteGuard Conformal FDR (2609.15830 / ICML 2026), Paraphrase-Aware Conformal UQ (2610.04239),
+      DUET Dually Constrained Continual Projection (2611.29269), and 36-generation Conformal Elo'
+    deliverable: results/experiment_9889_v835_victris_cfc_citeguard_duet.json
+    result: OK
+  - id: exp9890-summ-logits-a
+    title: 'Exp9890: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for HaluEval/summarization Shard
+      A (0:300, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, explicit GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9890_v835_summ_logits_a.json
+    result: OK
+  - id: exp9891-summ-logits-b
+    title: 'Exp9891: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for HaluEval/summarization Shard
+      B (300:600, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, explicit GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9891_v835_summ_logits_b.json
+    result: OK
+  - id: exp9892-summ-logits-c
+    title: 'Exp9892: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits for HaluEval/summarization Shard
+      C (600:900, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, explicit GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9892_v835_summ_logits_c.json
+    result: OK
+  - id: exp9893-summ-admission
+    title: 'Exp9893: Admit all 900 unexposed HaluEval/summarization dual-pass items from Shards A/B/C (Exp9890-Exp9892), cold-recompute
+      all 90 raw .npy pairs in float64 (diff<=1e-12), verify CONCOR grounding-margin & sentence-span features, enforce zero
+      label access, and publish hashed static/online views'
+    deliverable: results/experiment_9893_v835_summ_admission.json
+    result: OK
+  - id: exp9894-summ-prospective-energy
+    title: 'Exp9894: Fit and seal 15 prospective calibrated HaluEval/summarization & 6-source transfer arms (GSM-Plus/PRMBench/FEVER/QA/dialogue/general
+      -> summ) on TRAIN450/CAL150 with Primary-First Hierarchical Pure-CAL150 OOF-Quantile FST-CP (delta_primary=0.05, n_min=29)
+      + CFC-PAC (2603.27403) + CiteGuard FDR (2609.15830) + e-Closure (2610.35821) + SAFER/SCoRE/SCRC'
+    deliverable: results/experiment_9894_v835_summ_prospective_energy.json
+    result: OK
+  - id: exp9895-summ-shifted-self-learning
+    title: 'Exp9895: Run grounded-to-grounded shifted FR-11 continuous self-learning (V830 HaluEval/qa prior -> HaluEval/summarization
+      STREAM450, 15 blocks of 30) testing adaptive_kan_tsl_refit & adaptive_localized_energy replication, real E2E-020 exit-73
+      crash recovery, and non-interfering V835 (CFC-PAC/CiteGuard-FDR/Paraphrase-UQ/DUET/Screened-HardNet++) + V834-V825 shadows'
+    deliverable: results/experiment_9895_v835_summ_shifted_self_learning.json
+    result: OK
+  - id: exp9896-summ-decision-audit
+    title: 'Exp9896: Authenticate Exp9894/Exp9895 seals, open Exp9888 HaluEval/summarization TEST300 labels once (N=300, 10,000
+      paired bootstrap draws, seed=9888), audit GAP-ORACLE-DISTINCT, Primary-First Hierarchical FST-CP (n_min=29) + CFC-PAC
+      + CiteGuard-FDR + e-Closure vs SAFER/SCoRE/SCRC, 6-source transfer, grounded shifted self-learning, length tertiles,
+      and CONCOR grounding margin'
+    deliverable: results/experiment_9896_v835_summ_decision_audit.json
+    result: OK
+  - id: exp9897-summ-complete-cost
+    title: 'Exp9897: Benchmark native flash_attn=True L_pad=512 complete-service cost on HaluEval/summarization across 3 fresh
+      GPU1 processes (100 sealed TEST300 items, 0.0 drift, 100 percent native-head parity, persistent-model vs cold-load amortization
+      per V834 retro, full GPU telemetry & monotonic phase spans), measure V835 CFC-PAC/CiteGuard/Paraphrase-UQ/DUET/Primary-First
+      FST-CP overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9897_v835_summ_complete_cost.json
+    result: OK
+  - id: exp9898-summ-rust-parity
+    title: 'Exp9898: Implement TAUTOLOGY-clean zero-unsafe pure-Rust HaluEval/summarization calibrated energy-head, KAN-TSL,
+      6-source transfer, Primary-First Hierarchical FST-CP (n_min=29), CFC-PAC, CiteGuard-FDR, e-Closure, SAFER, SCoRE, and
+      SCRC scorer in crates/carnot-core/src/bin/contrastive_energy_9898.rs proving <=1e-12 float64 parity across all 900 items'
+    deliverable: results/experiment_9898_v835_summ_rust_parity.json
+    result: OK
+  - id: exp9899-capstone
+    title: 'Exp9899: Unconditionally reconcile all 13 V835 outcomes (Exp9887-Exp9899), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V834 lineage read-only, profile reconciliation phase spans & cached manifest parsing, explicitly
+      assert milestone==2026.12.835 & task_id identity on every row, and freeze honest continuation boundaries for V836 under
+      current_milestone_only_v1'
+    deliverable: results/experiment_9899_v835_capstone.json
+    result: OK
