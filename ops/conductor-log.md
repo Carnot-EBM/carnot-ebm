@@ -24110,3 +24110,4 @@ code |
 | 2026-12-07 17:20 UTC | Exp9932: Admit all 900 pietrolesci/nli_fever items | OK | 97 passed, 1 warning in 30.29s |
 | 2026-12-07 17:38 UTC | Exp9933: Fit and seal 19 prospective pietrolesci/n | OK | 92 passed, 1 warning in 24.00s |
 | 2026-12-07 17:58 UTC | Exp9934: Run TAUTOLOGY-clean same-domain pure-regi | OK | 89 passed, 1 warning in 61.10s (0:01:01) |
+| 2026-12-07 18:20 UTC | Exp9935: Authenticate Exp9933/Exp9934 seals, open  | OK | 91 passed, 1 warning in 25.32s |
