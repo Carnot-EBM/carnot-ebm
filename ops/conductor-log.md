@@ -24098,3 +24098,4 @@ code |
 | 2026-12-07 11:17 UTC | Exp9923: Benchmark native flash_attn=True L_pad=51 | OK | 93 passed, 1 warning in 49.18s |
 | 2026-12-07 12:02 UTC | Exp9924: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 91 passed, 1 warning in 91.35s (0:01:31) |
 | 2026-12-07 12:19 UTC | Exp9925: Unconditionally reconcile all 13 V837 out | OK | 112 passed, 1 warning in 17.55s |
+| 2026-12-07 13:54 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |

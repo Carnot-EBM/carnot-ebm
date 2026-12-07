@@ -933,3 +933,11 @@ Live Kaggle standings remained unreadable. Measurements were not independently r
 
 These three mechanisms require neither game-source access nor fixed per-game rules.
 
+## 2026-12-07 14:31 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose recurrent-state cache sizing.** Five Gated DeltaNet state slots per game caused **92% of prefill to recompute history**, despite only **26% KV occupancy**. Increasing slots to 20 reduced uncached tokens/request **17,331→4,038** and raised cache hits **80.3%→96.0%** in B200 measurements. **POSSIBLE CARNOT LEVER:** Budget recurrent checkpoints separately from KV memory when serving a hybrid generator, avoiding repeated processing of verifier history. [Report, §8.1](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=28)
+
+- **Yi-Chia Chen — (b), general-purpose exact-token replay.** Its **TITO** layer preserves sampled token IDs server-side and restores them when clients reconstruct earlier replies differently. Own-turn replay raised next-turn cache hits **62.5%→99.7%** and reduced p90 first-token latency **3.6→0.59 seconds** in real Codex serving tests. **POSSIBLE CARNOT LEVER:** Preserve exact generated token sequences across tool calls, supporting cache continuity and faithful future distillation data. [Report, §§10.1–10.2, Table 12](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=36)
+
+Neither mechanism requires game-source access or per-game hardcoding. These measurements establish serving improvements, without isolated gameplay gains.
+

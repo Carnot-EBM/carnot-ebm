@@ -1084,3 +1084,22 @@ The **$700,000 grand prize remains unclaimed**. All winning solutions are open s
 - **November 17 — GPT-6.2 Astra:** Published Semi-Private scores reach **100.0% Provider Adapter** at xhigh and **70.3% Standard** at max. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
 - **November 10 — Gemini 4 Carbon:** Published Semi-Private scores reach **99.1% Provider Adapter** at medium and **65.1% Standard** at low. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
 
+## 2026-12-07 14:10 UTC -- NEW
+
+**December 4 — Final ARC-AGI-3 results published:** ([Official results](https://arcprize.org/blog/arc-prize-2026-results-analysis))
+
+| Place | Team | Private score | Prize |
+|---|---|---:|---:|
+| 1 | Tufa Labs | 72.56% | $40,000 |
+| 2 | Yi-Chia Chen @ Fields Model | 71.16% | $15,000 |
+| 3 | NVARC3 | 59.30% | $10,000 |
+| 4 | xz | 56.68% | $5,000 |
+| 5 | Grigoriy Zatravkin & co | 55.67% | $5,000 |
+
+The **$700,000 ARC-AGI-3 grand prize remains unclaimed**. All winning solutions are open source. [Announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+- **October 1 — Milestone #2 winners:** Daniel Franzen **27.9%, $25,000**; Lord Han Solo **23.8%, $7,500**; Lohit Siriki **22.5%, $5,000**. All three open-sourced their agents. [ARC Prize announcement](https://x.com/arcprize/status/2105737436450201734)
+- **November 9 — Claude Fable 5.2:** Published Semi-Private scores reach **81.2% Standard at xhigh** and **97.7% Provider Adapter at high**. The xhigh evaluation used an earlier checkpoint with different tuning from the released model. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+- **December 4 — Paper awards:** **PRO-LONG** won first place ($50,000), **Looped mdlARC** second ($20,000), and **OPINE-World**, an ARC-AGI-3 world-modeling approach, third ($5,000). [Official awards](https://arcprize.org/competitions/2026)
+- **December 4 — ARC-AGI-4 announced:** Target launch **Q1 2027**, exploring open-ended invention and tasks where human–AI collaboration outperforms AI alone. [Official announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
