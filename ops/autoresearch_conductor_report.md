@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-07T06:08:27.126092+00:00
+- started: 2026-12-07T06:43:44.526867+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 5
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8825
-- breaker_historical_tail_at_start: 2
+- breaker_invocation_start_position: 8830
+- breaker_historical_tail_at_start: 7
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 5
 - generator_exhausted: False
@@ -40,7 +40,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: equal weighting obscures differences in signal quality. Search signed weight mixtures, then refine the best pair using tie-aware training AUROC, treating “incorrect” as positive and rejecting constant predictions.: Time budget exceeded
+- Hypothesis: unequal signal strengths make equal weighting suboptimal. For `verifier_auroc`, search 201 weight mixtures using training AUROC, treating “incorrect” as positive. Reject constant scores and break ties toward equal weighting.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -63,7 +63,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: `calibrated_decision` will improve with full-batch Adam training on the supplied NCE loss. Mild regularization and a validation split drawn only from training rows select the epoch count; the final model is then retrained on all supplied rows.: Energy regression on: calibrated_decision
+- Hypothesis: NCE training with validation-selected regularization and epoch count will improve the fixed model’s discrimination and calibration. Search three regularization strengths and two initializations, then refit on all supplied training rows.: Energy regression on: calibrated_decision
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -86,7 +86,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: one PCIB signal contributes more useful ranking information than the other. A fixed 17-point nonnegative weight search can identify that imbalance with bounded computation, treating “incorrect” as positive and rejecting constant predictions.: Energy regression on: verifier_auroc
+- Hypothesis: Standardizing the two signals and adding mild input noise during NCE training may improve calibration by reducing sensitivity to individual training rows. Average the trained parameters, then absorb standardization into the first layer so the returned model accepts raw signals.: Energy regression on: calibrated_decision
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -109,7 +109,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: opposing signal weights or a finer weight ratio may outperform the failed nonnegative grid. Search signed directions at several magnitudes, then refine the best training AUROC. Break exact AUROC ties using standardized class separation.: Time budget exceeded
+- Hypothesis: Equal weighting may dilute the more useful signal. Search 201 nonnegative mixtures for maximum training AUROC, then choose the midpoint of the widest optimal interval for a less brittle weight choice. This targets `verifier_auroc`.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -132,5 +132,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Full-batch NCE training with modest L2 regularization and early stopping can improve separation while limiting overconfidence. Select regularization and training duration on a stratified split of the supplied training rows, then retrain on all supplied rows.: Energy regression on: calibrated_decision
+- Hypothesis: For `calibrated_decision`, raw-signal NCE training with modest weight decay and a validation-selected stopping time may improve calibration. Search two initializations and three regularization strengths, then retrain on all supplied training rows.: Energy regression on: calibrated_decision
 No hypothesis both won this round and committed cleanly.
