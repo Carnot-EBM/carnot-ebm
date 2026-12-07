@@ -24104,3 +24104,4 @@ code |
 | 2026-12-07 15:17 UTC | Exp9926: Qualify 13-task V838 contract with read-o | OK | 162 passed, 1 warning in 120.50s (0:02:00) |
 | 2026-12-07 15:37 UTC | Exp9927: Seal 900 completely unexposed unique-cid  | OK | 95 passed, 1 warning in 17.95s |
 | 2026-12-07 15:51 UTC | Exp9928: Advance Victris FR-11 continuous self-lea | OK | 91 passed, 1 warning in 18.01s |
+| 2026-12-07 16:17 UTC | Exp9929: Collect deterministic dual-pass L_pad=512 | OK | 94 passed, 1 warning in 19.38s |
