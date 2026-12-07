@@ -98338,3 +98338,98 @@ milestones:
       phase spans, and freeze honest continuation boundaries for V837'
     deliverable: results/experiment_9912_v836_capstone.json
     result: OK
+- id: 2026.12.837
+  title: V836 Retained Runtime & 8-Source Transfer Heads (README+Summ+GSM-Plus+PRMBench+FEVER+QA+Dialogue+General), Unexposed
+    Span- & Taxonomy-Labeled lettucedetect-tool-output Agentic Grounding Authority (TRAIN360/CAL240/TEST300, Unique SWE instance_id)
+    & 3-Shard L_pad=512 GPU1 Logits with Temporal-Window Token Traces (arXiv:2608.18115), 900-Item Admission & Sealed TEST300
+    Oracle-Distinct + Temporal-Window Span Localization + Full Category/Subcategory Taxonomy + Pure-CAL240 FST-CP (alpha=0.10)/DS-CP/CiteGuard-Window-eBH/e-Closure
+    Audit, Same-Family Cross-Modality Shifted Self-Learning (README->Tool-Output, KAN-CL 2605.12306), Tool-Output Native Service
+    Cost (with Controlled Setup-Reuse A/B) & Pure-Rust Parity, and Victris v38
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-07'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9913-contract
+    title: 'Exp9913: Qualify 13-task V837 contract with read-only historical_contract_inputs.py (V780-V836 isolation), profiled
+      phase spans & cached manifest parsing, and retain Exp9774 runtime plus all eight passed transfer head authorities (Exp9907
+      README, Exp9894 Summ, Exp9881 GSM-Plus, Exp9868 PRMBench, Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general)'
+    deliverable: results/experiment_9913_v837_contract.json
+    result: OK
+  - id: exp9914-tool-cohort-authority
+    title: 'Exp9914: Seal 900 completely unexposed unique-SWE-instance_id span- & taxonomy-labeled lettucedetect-tool-output
+      agentic grounding items (arXiv:2607.00895; 1,466 clean <=500-tok unique instance_ids; 0 overlap vs V823-V836; TRAIN360/CAL240/TEST300
+      strictly instance_id-disjoint; preserve category/subcategory/tool_type in sealed vault)'
+    deliverable: results/experiment_9914_v837_tool_cohort_authority.json
+    result: OK
+  - id: exp9915-victris-dscp-bcea-kancl
+    title: 'Exp9915: Advance Victris FR-11 continuous self-learning to v38_exp9915 with Domain-Shift-Aware Conformal Prediction
+      (DS-CP, arXiv:2510.05566), Budgeted Conformal Evidence Acquisition (BCEA, arXiv:2606.16667), Confidence-Weighted Conformal
+      Calibration (OpenReview 2026), KAN-CL Per-Knot Importance Regularization (arXiv:2605.12306), and 38-generation Conformal
+      Elo'
+    deliverable: results/experiment_9915_v837_victris_dscp_bcea_kancl.json
+    result: OK
+  - id: exp9916-tool-logits-a
+    title: 'Exp9916: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token UTF-8 byte-offset
+      energy/spilled-energy/prob traces (arXiv:2608.18115) for lettucedetect-tool-output Shard A (0:300, 600 live GPU1 forwards,
+      30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9916_v837_tool_logits_a.json
+    result: OK
+  - id: exp9917-tool-logits-b
+    title: 'Exp9917: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token UTF-8 byte-offset
+      energy/spilled-energy/prob traces (arXiv:2608.18115) for lettucedetect-tool-output Shard B (300:600, 600 live GPU1 forwards,
+      30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9917_v837_tool_logits_b.json
+    result: OK
+  - id: exp9918-tool-logits-c
+    title: 'Exp9918: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token UTF-8 byte-offset
+      energy/spilled-energy/prob traces (arXiv:2608.18115) for lettucedetect-tool-output Shard C (600:900, 600 live GPU1 forwards,
+      30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & monotonic phase profiler)'
+    deliverable: results/experiment_9918_v837_tool_logits_c.json
+    result: OK
+  - id: exp9919-tool-admission
+    title: 'Exp9919: Admit all 900 unexposed lettucedetect-tool-output dual-pass items across Shards A/B/C (Exp9916-Exp9918),
+      cold-recompute all 90 raw .npy pairs in float64 (diff<=1e-12 for item features & temporal-window token traces), verify
+      UTF-8 byte-offset alignment with zero label access, and publish hashed static/online/token-trace views'
+    deliverable: results/experiment_9919_v837_tool_admission.json
+    result: OK
+  - id: exp9920-tool-prospective-energy
+    title: 'Exp9920: Fit & seal 17 prospective calibrated lettucedetect-tool-output item arms (8 tool-output + 9 zero-shot
+      8-source transfer including V836 README & V835 Summ) + 4 symmetric temporal-windowed token-localization heads (arXiv:2608.18115)
+      on TRAIN360/CAL240 with Pure-CAL240 Primary-First FST-CP (q_start=0.15, n_min=29, alpha=0.10) + DS-CP (2510.05566) +
+      CFC-PAC + CiteGuard Pooled-Window/Within-Doc eBH + e-Closure'
+    deliverable: results/experiment_9920_v837_tool_prospective_energy.json
+    result: OK
+  - id: exp9921-tool-shifted-self-learning
+    title: 'Exp9921: Run same-family cross-modality FR-11 shifted continuous self-learning (V836 lettucedetect-readme prior
+      -> lettucedetect-tool-output STREAM360, 12 delayed blocks of 30) with KAN-CL per-knot importance regularization (arXiv:2605.12306),
+      real E2E-020 exit-73 crash recovery, and non-interfering V837 (DS-CP/BCEA/CW-Conformal/KAN-CL) + V836-V825 shadows'
+    deliverable: results/experiment_9921_v837_tool_shifted_self_learning.json
+    result: FLAGGED
+  - id: exp9922-tool-decision-audit
+    title: 'Exp9922: Authenticate Exp9920/Exp9921 seals, open Exp9914 lettucedetect-tool-output TEST300 labels, spans & taxonomy
+      once (N=300, 10,000 paired bootstrap draws, seed=9914), audit GAP-ORACLE-DISTINCT, symmetric temporal-window token/span
+      localization (arXiv:2608.18115), full category/subcategory/tool_type slices, Pure-CAL240 alpha=0.10 FST-CP/DS-CP/CFC-PAC/CiteGuard-Window-eBH/e-Closure,
+      8-source transfer, and README->Tool-Output shifted self-learning'
+    deliverable: results/experiment_9922_v837_tool_decision_audit.json
+    result: OK
+  - id: exp9923-tool-complete-cost
+    title: 'Exp9923: Benchmark native flash_attn=True L_pad=512 complete-service cost on lettucedetect-tool-output across
+      3 fresh GPU1 processes (first 100 sealed TEST300 items, 0.0 drift, 100 percent native parity, controlled setup/preparation-reuse
+      A/B with 0.0 deterministic diff per V836 retro, task-linked GPU telemetry & monotonic phase spans), measure V837 temporal-span
+      + DS-CP/BCEA/KAN-CL overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9923_v837_tool_complete_cost.json
+    result: OK
+  - id: exp9924-tool-rust-parity
+    title: 'Exp9924: Implement TAUTOLOGY-clean zero-unsafe pure-Rust lettucedetect-tool-output 17-head item scorer, Pure-CAL240
+      FST-CP/DS-CP/CFC-PAC/CiteGuard-Window-eBH/e-Closure lanes, and 4 symmetric temporal-windowed token-localization heads
+      (arXiv:2608.18115) in crates/carnot-core/src/bin/contrastive_energy_9924.rs proving <=1e-12 float64 parity across all
+      900 items'
+    deliverable: results/experiment_9924_v837_tool_rust_parity.json
+    result: OK
+  - id: exp9925-capstone
+    title: 'Exp9925: Unconditionally reconcile all 13 V837 outcomes (Exp9913-Exp9925), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V836 lineage read-only, profile reconciliation phase spans & cached manifest parsing, explicitly
+      assert milestone==2026.12.837 & task_id identity on every row, and freeze honest continuation boundaries for V838 under
+      current_milestone_only_v1'
+    deliverable: results/experiment_9925_v837_capstone.json
+    result: OK
