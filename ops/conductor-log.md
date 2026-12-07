@@ -24078,3 +24078,4 @@ code |
 | 2026-12-07 02:32 UTC | Exp9906: Admit all 900 unexposed lettucedetect-rea | OK | 128 passed, 1 warning in 50.24s |
 | 2026-12-07 02:51 UTC | Exp9907: Fit & seal 16 prospective calibrated lett | OK | 93 passed, 1 warning in 27.34s |
 | 2026-12-07 03:07 UTC | Exp9908: Run cross-benchmark grounded FR-11 contin | OK | 109 passed, 1 warning in 49.70s |
+| 2026-12-07 03:25 UTC | Exp9909: Authenticate Exp9907/Exp9908 seals, open  | OK | 92 passed, 1 warning in 29.79s |
