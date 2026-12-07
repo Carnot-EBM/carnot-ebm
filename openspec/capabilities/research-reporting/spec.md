@@ -128723,3 +128723,8 @@ retains command output hashes and bounds long subprocesses with heartbeats.
 ### Milestone 2026.12.834 operational evidence note
 
 The documentation-only retrospective in `results/operational_retro_2026_12_834.json` preserves its supplied locked timing fields. Its interpretation uses only the bounded milestone timing and GPU-state data. GPU monitoring was unavailable, so the preserved GPU-idle flag does not establish observed utilization. Phase causes, concurrent model execution, DualGPURunner compliance, research acceptance, and time savings remain unquantified. This note records evidence limits and does not change implementation requirements or their acceptance status.
+
+
+### Milestone 2026.12.837 operational record
+
+`results/operational_retro_2026_12_837.json` preserves the supplied locked values and adds an interpretation of this milestone's timing data. The available evidence cannot explain phase costs or verify GPU efficiency, concurrent model use, research acceptance, or potential savings. This document-only work changes no requirement, scenario, or implementation status.

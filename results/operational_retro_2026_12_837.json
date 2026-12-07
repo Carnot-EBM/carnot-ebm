@@ -1,0 +1,61 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.837",
+  "generated_at": "2026-12-07T12:24:07Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 139.7,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 10,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9924: Implement TAUTOLOGY-clean zero-unsafe pure-Rust lettucedetect-tool-outp",
+      "duration_minutes": 38.19,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9918: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 16.88,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9916: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 14.5,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9917: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 14.46,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9923: Benchmark native flash_attn=True L_pad=512 complete-service cost on let",
+      "duration_minutes": 14.43,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 139.7 minutes; 10 were marked compute-bound. Exp9924 was longest at 38.19 minutes, but the timing records do not explain its duration.",
+  "bottlenecks_identified": [
+    "Exp9924 is the longest listed compute-bound task at 38.19 minutes. Missing phase timings prevent attribution to implementation, preparation, inference, or validation.",
+    "Exp9918, Exp9916, and Exp9917 are dual-pass frozen-logit collection tasks among the slowest entries. Their titles identify a profiling target; duplicated work is unproven.",
+    "Exp9923 is a service-cost benchmark among the slowest compute-bound entries. The supplied data do not separate preparation, model loading, inference, and validation costs.",
+    "Disk-mtime reconstruction supplies elapsed durations without phase traces or task dependencies. These timings do not establish the milestone critical path.",
+    "GPU utilization: no data available this milestone. The unavailable monitor prevents assessment of compute-bound efficiency.",
+    "Parallel model execution and DualGPURunner engagement: no data available this milestone. The supplied records cannot establish a missing-runner failure."
+  ],
+  "improvements_suggested": [
+    "Add an append-only phase event log with monotonic start and end times for preparation, model loading, inference, validation, and artifact writing. Use it to explain the Exp9924 duration and replace disk-mtime attribution.",
+    "Capture GPU utilization, memory, and process identity during compute-bound phases. Record monitor failures explicitly so missing samples remain distinguishable from observed inactivity.",
+    "Record overlapping model lifetimes and runner selection. Check DualGPURunner engagement only when multiple models run in parallel; single-model inference can correctly use a single GPU.",
+    "Profile preparation in Exp9916, Exp9917, and Exp9918. Test shared preparation or authenticated input reuse only when corpus, model, seed, and protocol match. Preserve each required deterministic pass and measure elapsed savings before adopting the change."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument phase durations first, using Exp9924 as the initial profiling target. Identify the expensive phase before selecting an optimization.",
+    "Run a controlled comparison of shared preparation for the frozen-logit collectors. Reuse only protocol-compatible inputs and preserve independent required passes.",
+    "Provide GPU monitoring and log model overlap with runner selection. Assess compute-bound utilization and check parallel-runner use only from those records."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Task titles and reconstructed elapsed durations identify profiling targets but do not establish delay causes. The locked false GPU-idle flag is preserved; GPU efficiency and parallel-runner compliance remain unverified without telemetry. The savings estimate credits no savings because the supplied data contain no measured comparison."
+}

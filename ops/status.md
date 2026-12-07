@@ -20718,3 +20718,10 @@ This update changes the retrospective and append-only logs. Implementation behav
 
 Validation: artifact structure, locked-field equality, bounded experiment references, append-only edits and protected-file hashes passed. Focused document-guard tests and whitespace lint passed. Scoped spec tracing passed; the whole-repository audit failed on existing missing test references. Reconciliation timed out after reporting stale architecture metadata. The E2E plan has no affected runtime scenario for this records-only update.
 | 2026-12-07 | Exp9914: Seal 900 completely unexposed unique-SWE-instance_id span- & taxonomy-labeled lettucedetect-tool-output agentic grounding items (arXiv:2607.00895; 1,466 clean <=500-tok unique instance_ids; 0 overlap vs V823-V836; TRAIN360/CAL240/TEST300 strictly instance_id-disjoint; preserve category/subcategory/tool_type in sealed vault) | ✅ Complete | complete_positive_v837_tool_cohort_authority | results/experiment_9914_v837_tool_cohort_authority.json |
+
+
+## 2026-12-07 UTC — Milestone 2026.12.837 operational retrospective
+
+The requested retrospective and narrative are recorded in `results/operational_retro_2026_12_837.json` and `docs/research-log.md`. Locked timing and GPU fields remain unchanged. Delay causes, GPU efficiency, parallel-model runner use, and research acceptance remain unverified from the supplied evidence. Next, add phase event logging and GPU/concurrency records, then measure whether shared collection preparation saves time. No implementation behavior or capability acceptance status changed.
+
+Validation: JSON parsing, locked-field comparisons, bounded evidence checks, append-only checks, protected-file hashes, and whitespace lint passed. Focused document-guard tests and scoped spec tracing passed. The whole-repository spec audit found existing missing test references. Reconciliation timed out after reporting stale architecture metadata. The end-to-end test plan has no runtime scenario affected by this records-only change.

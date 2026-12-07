@@ -8164,3 +8164,11 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - acceptance: ?/? criteria met; no data available this milestone for either acceptance count.
 
 The operational record retains the locked timings and task flags. Its GPU-idle flag does not establish measured utilization. The supplied data does not report model concurrency or runner choice; DualGPURunner compliance remains unassessed. Export phase spans and GPU observations into the next review before selecting a collection optimization. The savings estimate is an unmeasured placeholder.
+
+
+### Milestone 2026.12.837
+
+- exp_range: exp9916-exp9924 (bounds of the supplied slowest entries; the full milestone range is unavailable)
+- theme: Profile execution costs for Rust implementation, frozen-logit collection, and service benchmarking.
+- key result: Completed 13 experiments in 139.7 minutes, including 10 compute-bound tasks. Exp9924 took longest; phase causes and GPU efficiency remain unknown.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria or their outcomes.
