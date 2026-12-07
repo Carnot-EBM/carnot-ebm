@@ -24081,3 +24081,4 @@ code |
 | 2026-12-07 03:25 UTC | Exp9909: Authenticate Exp9907/Exp9908 seals, open  | OK | 92 passed, 1 warning in 29.79s |
 | 2026-12-07 03:54 UTC | Exp9910: Benchmark native flash_attn=True L_pad=51 | OK | 91 passed, 1 warning in 24.80s |
 | 2026-12-07 04:22 UTC | Exp9911: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 89 passed, 1 warning in 43.03s |
+| 2026-12-07 04:37 UTC | Exp9912: Unconditionally reconcile all 13 V836 out | OK | 151 passed, 1 warning in 31.28s |
