@@ -24112,3 +24112,4 @@ code |
 | 2026-12-07 17:58 UTC | Exp9934: Run TAUTOLOGY-clean same-domain pure-regi | OK | 89 passed, 1 warning in 61.10s (0:01:01) |
 | 2026-12-07 18:20 UTC | Exp9935: Authenticate Exp9933/Exp9934 seals, open  | OK | 91 passed, 1 warning in 25.32s |
 | 2026-12-07 18:55 UTC | Exp9936: Benchmark native flash_attn=True L_pad=51 | OK | 89 passed, 1 warning in 23.85s |
+| 2026-12-07 19:17 UTC | Exp9937: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 90 passed, 1 warning in 36.17s |
