@@ -8172,3 +8172,11 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 - theme: Profile execution costs for Rust implementation, frozen-logit collection, and service benchmarking.
 - key result: Completed 13 experiments in 139.7 minutes, including 10 compute-bound tasks. Exp9924 took longest; phase causes and GPU efficiency remain unknown.
 - acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria or their outcomes.
+
+
+### Milestone 2026.12.838
+
+- exp_range: exp9926-exp9936 (observed timing subset only; the full milestone range was not supplied)
+- theme: Operational efficiency of complete-service benchmarking and deterministic dual-pass collection.
+- key result: Completed 13 experiments in 78.2 minutes, including 6 compute-bound tasks. Missing phase spans and GPU monitoring prevent a utilization diagnosis or a measured savings claim.
+- acceptance: no data available this milestone (met/total acceptance criteria were not supplied).

@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.838",
+  "generated_at": "2026-12-07T19:38:41Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 78.2,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 6,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9936: Benchmark native flash_attn=True L_pad=512 complete-service cost on pie",
+      "duration_minutes": 11.07,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9930: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.73,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9931: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.59,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9929: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.54,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9926: Qualify 13-task V838 contract with read-only historical_contract_inputs",
+      "duration_minutes": 5.48,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 78.2 minutes, including 6 compute-bound experiments. The longest listed work was complete-service benchmarking and deterministic dual-pass collection; elapsed durations alone do not explain their costs. GPU efficiency and parallel-model runner use cannot be assessed from the supplied data.",
+  "bottlenecks_identified": [
+    "Longest observed compute work: Exp9936 took 11.07 minutes, Exp9930 took 10.73 minutes, Exp9931 took 10.59 minutes, and Exp9929 took 10.54 minutes. Their titles identify complete-service benchmarking and deterministic dual-pass collection. The data do not show which execution phase caused these durations or whether the cost was avoidable.",
+    "Timing attribution is limited by disk-mtime reconstruction. The supplied data do not separate preparation, model loading, inference, output persistence, or orchestration overhead.",
+    "GPU utilization evidence: no data available this milestone. The monitor was unavailable, so compute efficiency cannot be diagnosed."
+  ],
+  "improvements_suggested": [
+    "Write durable task-linked receipts with monotonic start/end times and phase spans for preparation, model loading, inference, and output persistence. Retain disk-mtime reconstruction as an explicitly labeled fallback.",
+    "Record GPU utilization, device identity, monitor availability, concurrent model loads, and the selected runner in each compute-task receipt. Report missing telemetry as unknown. Use DualGPURunner only when multiple models are loaded in parallel; dual-pass collection alone does not establish that condition.",
+    "If phase timing shows repeated preparation across the deterministic dual-pass collectors, evaluate compatible preparation reuse with strict model/input/cache identity checks. Measure complete-service time and verify equivalent outputs before adopting reuse or estimating savings.",
+    "Include the complete milestone experiment list and acceptance evidence in the bounded retrospective input. Keep the observed timing subset distinct from full milestone coverage."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add durable task-linked phase timing to identify the expensive stages in the longest compute tasks.",
+    "Restore task-linked GPU monitoring and record concurrent model loads plus runner selection to assess utilization and DualGPURunner applicability.",
+    "Use phase measurements to test compatible preparation reuse across the deterministic dual-pass collectors, with output equivalence and complete-service timing checks."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked GPU-idle value remains false, but unavailable monitoring prevents any conclusion about utilization efficiency. Concurrent model loading and DualGPURunner engagement: no data available this milestone; synthesis-only work does not require GPU activity. The savings estimate is a conservative placeholder because the supplied data cannot quantify an improvement."
+}

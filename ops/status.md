@@ -20725,3 +20725,12 @@ Validation: artifact structure, locked-field equality, bounded experiment refere
 The requested retrospective and narrative are recorded in `results/operational_retro_2026_12_837.json` and `docs/research-log.md`. Locked timing and GPU fields remain unchanged. Delay causes, GPU efficiency, parallel-model runner use, and research acceptance remain unverified from the supplied evidence. Next, add phase event logging and GPU/concurrency records, then measure whether shared collection preparation saves time. No implementation behavior or capability acceptance status changed.
 
 Validation: JSON parsing, locked-field comparisons, bounded evidence checks, append-only checks, protected-file hashes, and whitespace lint passed. Focused document-guard tests and scoped spec tracing passed. The whole-repository spec audit found existing missing test references. Reconciliation timed out after reporting stale architecture metadata. The end-to-end test plan has no runtime scenario affected by this records-only change.
+
+
+## 2026-12-07 UTC — Milestone 2026.12.838 operational retrospective recorded
+
+The [retrospective](../results/operational_retro_2026_12_838.json) preserves the locked measurements and records their limits. The milestone completed 13 experiments in 78.2 minutes, including 6 compute-bound tasks. Compute phase attribution, GPU efficiency, and concurrent-model runner engagement remain unknown from the supplied evidence. Next actions are durable phase receipts, task-linked GPU monitoring, and measurement-led preparation reuse with equivalent outputs. Savings remain unquantified. This update changes operational records only; capability requirements and implementation traceability remain unchanged.
+
+Validation: JSON structure, locked-field preservation, bounded experiment IDs, append-only history, protected-file hashes, documentation-guard unit tests, focused spec traceability, and whitespace checks passed. The repository-wide spec audit reports existing missing references. Reconciliation also reports stale architecture documentation. The end-to-end plan has no applicable pipeline check for this records-only update.
+
+The broader reconciliation scan was stopped after its repeated stale-document diagnostic; that scan did not complete.
