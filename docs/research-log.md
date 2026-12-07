@@ -8154,3 +8154,13 @@ The operational review covers 13 completed experiments over 169.9 minutes, inclu
 - theme: Execution efficiency of native flash-attention service benchmarking, dual-pass logit collection and item admission.
 - key result: Exp9897 has the longest listed compute-bound interval at 19.24 minutes; timing alone cannot explain its cost or establish GPU efficiency.
 - acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria. Experiment completion does not establish acceptance.
+
+
+### Milestone 2026.12.836
+
+- exp_range: exp9903-exp9910 (partial; bounds of the supplied slowest entries only; full milestone range unavailable)
+- theme: Execution cost of deterministic dual-pass collection, item admission and complete-service benchmarking.
+- key result: Collection led the supplied timings; missing phase costs and GPU observations prevent a causal efficiency finding.
+- acceptance: ?/? criteria met; no data available this milestone for either acceptance count.
+
+The operational record retains the locked timings and task flags. Its GPU-idle flag does not establish measured utilization. The supplied data does not report model concurrency or runner choice; DualGPURunner compliance remains unassessed. Export phase spans and GPU observations into the next review before selecting a collection optimization. The savings estimate is an unmeasured placeholder.

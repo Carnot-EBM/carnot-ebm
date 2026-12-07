@@ -20708,3 +20708,12 @@ The [review](../results/operational_retro_2026_12_835.json) retains the supplied
 
 Validation for this review: JSON integrity and append-only checks passed. Focused documentation-guard tests and whitespace lint passed. Full repository checks failed on existing spec-reference omissions and stale architecture metadata. The E2E plan contains no runtime scenario for these documentation-only changes.
 | 2026-12-07 | Exp9901: Seal 900 completely unexposed unique-context span-labeled lettucedetect-readme technical-doc items (arXiv:2607.00895; TEST300 strictly from official test-00000 495 clean items; TRAIN360/CAL240 strictly from disjoint train-00000 5,359 clean items; <=512 Qwen3.8-27B tokens; 0 overlap vs V659-V835; Pure-CAL240 FST-CP + span vault) | ✅ Complete | complete_positive_v836_readme_cohort_authority | results/experiment_9901_v836_readme_cohort_authority.json |
+
+
+## Milestone 2026.12.836 — Operational timing review recorded
+
+The retrospective now ranks the supplied compute-bound intervals and records the limits of disk-mtime reconstruction. GPU monitoring was unavailable; utilization efficiency and parallel-model runner compliance remain unassessed. Proposed work exports direct phase spans, GPU observations and runner identity into the retrospective input. A collection optimization needs a measured comparison before adoption. Savings and acceptance counts remain unknown.
+
+This update changes the retrospective and append-only logs. Implementation behavior, OpenSpec requirements and BMAD capability traceability retain their existing status.
+
+Validation: artifact structure, locked-field equality, bounded experiment references, append-only edits and protected-file hashes passed. Focused document-guard tests and whitespace lint passed. Scoped spec tracing passed; the whole-repository audit failed on existing missing test references. Reconciliation timed out after reporting stale architecture metadata. The E2E plan has no affected runtime scenario for this records-only update.

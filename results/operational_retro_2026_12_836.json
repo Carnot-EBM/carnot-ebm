@@ -1,0 +1,60 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.836",
+  "generated_at": "2026-12-07T04:41:40Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 90.5,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 10,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9904: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 14.09,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9905: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 13.17,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9903: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 12.59,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9910: Benchmark native flash_attn=True L_pad=512 complete-service cost on let",
+      "duration_minutes": 11.9,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9906: Admit all 900 unexposed lettucedetect-readme dual-pass items across Sha",
+      "duration_minutes": 6.67,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked record reports 13 completed experiments across 90.5 minutes, including 10 compute-bound tasks. Exp9904, Exp9905 and Exp9903 led the supplied timings with deterministic dual-pass collection. The supplied evidence cannot explain their runtime differences or establish GPU efficiency.",
+  "bottlenecks_identified": [
+    "Deterministic dual-pass logits collection occupies the longest listed compute-bound intervals: Exp9904, Exp9905 and Exp9903. Task descriptions identify the work, but phase costs and the cause of their duration differences remain unknown.",
+    "Complete-service benchmarking in Exp9910 and item admission in Exp9906 are the next longest listed compute-bound intervals. No phase breakdown attributes their costs to loading, inference, checks or output.",
+    "Disk-mtime reconstruction limits diagnosis: task intervals alone cannot establish a hardware, scheduling or storage bottleneck.",
+    "GPU utilization: no data available this milestone. The unavailable GPU monitor prevents an efficiency assessment.",
+    "Parallel-model runner use: no data available this milestone. Neither concurrent model loading nor runner identity is supplied, so no DualGPURunner failure is established."
+  ],
+  "improvements_suggested": [
+    "Export task-linked monotonic spans for preparation, model loading, inference, checks and output into the retrospective input. Preserve reconstructed timings as estimates when direct spans are unavailable.",
+    "Join GPU samples and monitor availability to each task span. Record concurrent model identities and runner selection; represent missing observations as unknown.",
+    "Profile the dual-pass collection path first. If repeated preparation or model loading dominates, compare compatible reuse or batching against fresh execution while preserving deterministic outputs and checks.",
+    "Check DualGPURunner engagement only when evidence shows multiple models loaded in parallel. A single-model GGUF task can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Make direct phase spans available to the retrospective so Exp9904, Exp9905 and Exp9903 can be profiled by work phase.",
+    "Capture task-linked GPU observations, model concurrency and runner identity so utilization and applicable runner checks can be assessed.",
+    "Use the collection profile to select and measure a compatible setup-reuse or batching trial before adopting it."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "These reconstructed intervals support a timing ranking, not a causal profile. The locked false GPU-idle flag remains unchanged; absent monitoring, it does not establish efficient GPU use. The savings field is an unmeasured placeholder, not an observed or forecast reduction."
+}
