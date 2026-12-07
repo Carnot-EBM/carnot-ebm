@@ -1,0 +1,1457 @@
+{
+  "MODEL_SPECS": [],
+  "cargo_clippy_passed": true,
+  "cargo_test_passed": true,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_rust_parity_9924.py",
+      "sha256": "sha256:6cea6a82a319b3adb2cbfcd47af1587c7d1c76cd33b52a4e176321cc0bdc1f38"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+      "sha256": "sha256:7f46f6aeb2b1d44f503cd18a721da3bacac835ebee6b2030aa9f5f7cb2c6e485"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v837_tool_rust_parity_9924.py",
+      "sha256": "sha256:8876178001ea7d730d110a45ef276c6cda1907962b661f31c5b92cb2062bd94e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/bin/contrastive_energy_9924.rs",
+      "sha256": "sha256:139a745c939edea2dfa85c9002702d4b3cbea234db032414518649cfe678f5c8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v837-tool-rust-9924/spec.md",
+      "sha256": "sha256:92883edb252bb0e06db94237168fc131f93269715b273c50262ca275c2668720"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/bin/contrastive_energy_9911.rs",
+      "sha256": "sha256:5c048d75ea1b770d90663007e27cea6222ebe4651f91d06253cde2d965874bfc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/readme_rust_parity_9911.py",
+      "sha256": "sha256:d30d3a5172ee82226364138e88c83c1dafcc3cb20bcc957d7947eb925c7dfda6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9911_v836_readme_rust_parity.py",
+      "sha256": "sha256:20840edb1f15a4cc48b2f8cf6fe55a5914c0e23a33775a8645d6f87f0bb53953"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_prospective_energy_9920.py",
+      "sha256": "sha256:f3d4f8491146431de8c37040fa96e964639c726434b1da2eca40bb3e33e0a9db"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/research_conductor.py",
+      "sha256": "sha256:659117f7a9700364dca7ca20d45ecda03b9d9eca2ef68b07120041342b9bfb8b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/Cargo.toml",
+      "sha256": "sha256:86fe56ce6709ac9324af4b9a323cefb90971dbd5d243d163ae9fd453c52b7ad9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/Cargo.toml",
+      "sha256": "sha256:0c6abc4d25d793846356b5c62d0add1cd1035a10cf174e4176d8bae02a51d49f"
+    }
+  ],
+  "current_work_receipts": [
+    {
+      "generated_tokens": 0,
+      "model_loaded": false,
+      "operation": "f64_item_token_parity",
+      "receipt": {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_9924",
+          "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/operands.json",
+          "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/rust_predictions.json"
+        ],
+        "exit_code": 0,
+        "name": "rust_evaluation",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/rust_evaluation.stderr",
+          "sha256": "sha256:d47aef0f36c780db5a278f6062e7ca3a66107467cb95215a42cd2a01e9579d65"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/rust_evaluation.stdout",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "wall_time_s": 1.5181852660607547
+      }
+    }
+  ],
+  "decision_agreement_rate": 1.0,
+  "duration_s": 2291.350047416985,
+  "experiment_id": 9924,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/tool_rust_parity_9924.py,scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v837_tool_rust_parity_9924.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/owned_pytest.stdout",
+        "sha256": "sha256:c00104d3010cd300cf4167181b498516b9f41b9f82c842b9cc52ccd7659ee89c"
+      },
+      "timed_out": false,
+      "wall_time_s": 178.726080782013
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/tool_rust_parity_9924.py",
+        "scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+        "tests/python/test_v837_tool_rust_parity_9924.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.0643156401347369
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/tool_rust_parity_9924.py",
+        "scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+        "tests/python/test_v837_tool_rust_parity_9924.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06412000209093094
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/tool_rust_parity_9924.py",
+        "scripts/experiments/experiment_9924_v837_tool_rust_parity.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.0160700459964573
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v837_tool_rust_parity_9924.py",
+        "crates/carnot-core/src/bin/contrastive_energy_9924.rs"
+      ],
+      "exit_code": 0,
+      "name": "spec_coverage",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/spec_coverage.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/spec_coverage.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03239058214239776
+    },
+    {
+      "argv": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2021",
+        "crates/carnot-core/src/bin/contrastive_energy_9924.rs"
+      ],
+      "exit_code": 0,
+      "name": "rustfmt",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/rustfmt.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/rustfmt.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03230160498060286
+    },
+    {
+      "argv": [
+        "env",
+        "RUSTC_WORKSPACE_WRAPPER=clippy-driver",
+        "cargo",
+        "rustc",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_9924",
+        "--features",
+        "serde_json/float_roundtrip",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "name": "cargo_clippy",
+      "passed": true,
+      "scope": "clippy-driver -D warnings on the owned binary; full cargo clippy library diagnostics are health only",
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_clippy.stderr",
+        "sha256": "sha256:48f82643ee3413c4239fc3c0094d8aa392c59960707932abc414ac948a0219be"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_clippy.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.31500827497802675
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_9924",
+        "--features",
+        "serde_json/float_roundtrip"
+      ],
+      "exit_code": 0,
+      "name": "cargo_test",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_test.stderr",
+        "sha256": "sha256:55c391007ea7517355ce1a9f4eafbcc34c6714fea455c355fee4f4bbe8feaaec"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_test.stdout",
+        "sha256": "sha256:a5c8970844dcde8dce0dba0e85954741c30784ce553a36b3dda79f08d17f48c9"
+      },
+      "timed_out": false,
+      "wall_time_s": 2.9211190331261605
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_9924",
+        "--features",
+        "serde_json/float_roundtrip"
+      ],
+      "exit_code": 0,
+      "name": "cargo_build",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_build.stderr",
+        "sha256": "sha256:5a1a5648ec98618fede2a7bfc29229b6fbaee4d90bf734e9ec3edac579035dfd"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/cargo_build.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.7200016789138317
+    },
+    {
+      "name": "zero_unsafe",
+      "passed": true,
+      "rust_unsafe_blocks_count": 0,
+      "scanner": "Pygments Rust keyword tokens + compiler forbid"
+    },
+    {
+      "excluded": 0,
+      "functions": {
+        "count": 64,
+        "covered": 64,
+        "percent": 100
+      },
+      "lines": {
+        "count": 732,
+        "covered": 732,
+        "percent": 100
+      },
+      "name": "rust_line_coverage",
+      "passed": true,
+      "receipts": [
+        {
+          "argv": [
+            "cargo",
+            "rustc",
+            "-p",
+            "carnot-core",
+            "--bin",
+            "contrastive_energy_9924",
+            "--features",
+            "serde_json/float_roundtrip",
+            "--profile",
+            "dev",
+            "--message-format=json",
+            "--",
+            "-Cinstrument-coverage",
+            "-Copt-level=0"
+          ],
+          "exit_code": 0,
+          "name": "rust_instrument_main",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_instrument_main.stderr",
+            "sha256": "sha256:5a4441d2ff6f94f9722454872417a190bc88c801cfd4b5ba38599776bfedd61e"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_instrument_main.stdout",
+            "sha256": "sha256:e6f3cfccf5fd53179cac40ebee2af09095fec1a7084cc2b35c4290dce4d2bda4"
+          },
+          "timed_out": false,
+          "wall_time_s": 0.11583004891872406
+        },
+        {
+          "argv": [
+            "cargo",
+            "rustc",
+            "-p",
+            "carnot-core",
+            "--bin",
+            "contrastive_energy_9924",
+            "--features",
+            "serde_json/float_roundtrip",
+            "--profile",
+            "test",
+            "--message-format=json",
+            "--",
+            "-Cinstrument-coverage",
+            "-Copt-level=0"
+          ],
+          "exit_code": 0,
+          "name": "rust_instrument_tests",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_instrument_tests.stderr",
+            "sha256": "sha256:c24daa0fd847f34caa835090148bd28996c9770078c8998e8c3fdf62951194f5"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_instrument_tests.stdout",
+            "sha256": "sha256:ad5bbd6e6a9c4fdf92bf8a3488a9efca62cb37e7211b8e66e3352c7b387e1dd5"
+          },
+          "timed_out": false,
+          "wall_time_s": 0.11581564112566411
+        },
+        {
+          "argv": [
+            "env",
+            "LLVM_PROFILE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-main-%p.profraw",
+            "/home/ianblenke/github.com/ianblenke/carnot/target/debug/contrastive_energy_9924",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/operands.json",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/predictions.json"
+          ],
+          "exit_code": 0,
+          "name": "rust_profile_main",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_main.stderr",
+            "sha256": "sha256:c2e237c9dc2b95cc866214ee4d2d6008a797e5963ab2ea532419d3cca4e8ddb5"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_main.stdout",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "wall_time_s": 33.569965918082744
+        },
+        {
+          "argv": [
+            "env",
+            "LLVM_PROFILE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-tests-%p.profraw",
+            "/home/ianblenke/github.com/ianblenke/carnot/target/debug/deps/contrastive_energy_9924-c3e879e3df6a8627"
+          ],
+          "exit_code": 0,
+          "name": "rust_profile_tests",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_tests.stderr",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_tests.stdout",
+            "sha256": "sha256:d1ed6f041302a292437eadd4e4306c854f231725f0f636921df861b497bbe6fd"
+          },
+          "timed_out": false,
+          "wall_time_s": 2.723465209128335
+        },
+        {
+          "argv": [
+            "env",
+            "LLVM_PROFILE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-invalid-%p.profraw",
+            "/home/ianblenke/github.com/ianblenke/carnot/target/debug/contrastive_energy_9924"
+          ],
+          "exit_code": 1,
+          "expected_nonzero_exit": true,
+          "name": "rust_profile_invalid_usage",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_invalid_usage.stderr",
+            "sha256": "sha256:b614e4cfbcc99ee87fe90093fd1c0501b8418ef1459c926648c426ba1b20faa8"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_profile_invalid_usage.stdout",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "wall_time_s": 0.001631004037335515
+        },
+        {
+          "argv": [
+            "llvm-profdata",
+            "merge",
+            "-sparse",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-main-2884847.profraw",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-tests-2885005.profraw",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/profile-invalid-2885015.profraw",
+            "-o",
+            "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/merged.profdata"
+          ],
+          "exit_code": 0,
+          "name": "rust_coverage_merge",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_coverage_merge.stderr",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_coverage_merge.stdout",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "wall_time_s": 0.01576327416114509
+        },
+        {
+          "argv": [
+            "llvm-cov",
+            "export",
+            "/home/ianblenke/github.com/ianblenke/carnot/target/debug/contrastive_energy_9924",
+            "-object=/home/ianblenke/github.com/ianblenke/carnot/target/debug/deps/contrastive_energy_9924-c3e879e3df6a8627",
+            "-instr-profile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/merged.profdata",
+            "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/bin/contrastive_energy_9924.rs"
+          ],
+          "exit_code": 0,
+          "name": "rust_coverage_export",
+          "passed": true,
+          "stderr_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_coverage_export.stderr",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout_reference": {
+            "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/native_coverage/rust_coverage_export.stdout",
+            "sha256": "sha256:edf52a4035562ea3fde607814413dd02a588be08f2c8a2de5de91303c7483c0e"
+          },
+          "timed_out": false,
+          "wall_time_s": 0.01674770307727158
+        }
+      ]
+    },
+    {
+      "inspection": "Python AST import inspection",
+      "name": "ast_importer_check",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/tool_rust_parity_9924.py",
+            "statements": 427
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+            "statements": 6
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "name": "nonmutation",
+      "observed": "sha256:c5ce04f0e2274f57cbf83a7a75d309efb8116b42dbc6e24763a2f19ef54906cf",
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+        "--replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/cold_replay.stdout",
+        "sha256": "sha256:927e8038aa9ab51276d123163815f608f0d4f1c2cb4e90bf98cff0fa9dd21cbc"
+      },
+      "timed_out": false,
+      "wall_time_s": 20.666046710917726
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/verifier_check.stdout",
+        "sha256": "sha256:558b73cb7b8ebc0f0e26b71782d3093bd00b53c51b6e3139e7ab1e5d265149d9"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "flagged_count": 0,
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/candidate.json",
+            "exp_id": 9924,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v837_tool_rust_parity",
+            "loaded": true,
+            "max_severity": 0,
+            "raw_max_severity": -1,
+            "title": ""
+          }
+        ]
+      },
+      "wall_time_s": 0.2144183530472219
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/logs/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06427227007225156
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "head_count": 17,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "historical_workspace_fmt",
+      "historical_library_clippy",
+      "historical_cargo_test",
+      "repository_health"
+    ],
+    "failure_details": [
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/lib.rs:392:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/math/gec.rs:2:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/math/gec.rs:21:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/math/gec.rs:28:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/math/gec.rs:41:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/math/gec.rs:62:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/verification_learning.rs:26:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-kan/src/s2kan.rs:54:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-python/src/lib.rs:28:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/casal.rs:23:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/casal.rs:33:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/casal.rs:41:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/casal.rs:74:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/casal.rs:89:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/ebft.rs:1:",
+      "Diff in /home/ianblenke/github.com/ianblenke/carnot/crates/carnot-samplers/src/ebft.rs:44:",
+      "error: unneeded late initialization",
+      "error: could not compile `carnot-core` (lib) due to 1 previous error",
+      "error: linking with `x86_64-linux-gnu-gcc` failed: exit status: 1",
+      "  = note: ld.lld: error: undefined symbol: PyObject_VectorcallMethod",
+      "          ld.lld: error: undefined symbol: PyType_IsSubtype",
+      "          ld.lld: error: undefined symbol: PyObject_GC_UnTrack",
+      "          ld.lld: error: undefined symbol: _Py_NoneStruct",
+      "          ld.lld: error: undefined symbol: PySequence_Size",
+      "          ld.lld: error: undefined symbol: PyTuple_New",
+      "          ld.lld: error: undefined symbol: PyDict_Next",
+      "          ld.lld: error: undefined symbol: PyCallable_Check",
+      "          ld.lld: error: undefined symbol: _Py_CheckFunctionResult",
+      "          ld.lld: error: undefined symbol: _PyObject_MakeTpCall",
+      "          ld.lld: error: undefined symbol: PySequence_Check",
+      "          ld.lld: error: undefined symbol: PyList_New",
+      "          ld.lld: error: undefined symbol: PyThreadState_Get",
+      "          ld.lld: error: undefined symbol: _Py_Dealloc",
+      "          ld.lld: error: undefined symbol: PyBaseObject_Type",
+      "          ld.lld: error: undefined symbol: PyErr_WriteUnraisable",
+      "          ld.lld: error: undefined symbol: PyObject_GetIter",
+      "          ld.lld: error: undefined symbol: PyExc_AttributeError",
+      "          ld.lld: error: undefined symbol: PyExc_OverflowError",
+      "          ld.lld: error: undefined symbol: PyExc_RuntimeError",
+      "          ld.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors)",
+      "          collect2: error: ld returned 1 exit status",
+      "error: could not compile `carnot-python` (lib test) due to 1 previous error; 3 warnings emitted"
+    ],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "exit_code": 1,
+        "name": "historical_workspace_fmt",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_workspace_fmt.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_workspace_fmt.stdout",
+          "sha256": "sha256:c606e5502efc33175563a590616fe8b61153ed93f33db40e81f36bc3c0a479c0"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.26491112797521055
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "-p",
+          "carnot-core",
+          "--bin",
+          "contrastive_energy_9924",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 101,
+        "name": "historical_library_clippy",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_library_clippy.stderr",
+          "sha256": "sha256:5c0f45bd00926a89a760be857ffda1d77db0fe7955e19bd985e6ffc78b77d7fd"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_library_clippy.stdout",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "wall_time_s": 1.0666514930780977
+      },
+      {
+        "argv": [
+          "cargo",
+          "test"
+        ],
+        "exit_code": 101,
+        "name": "historical_cargo_test",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_cargo_test.stderr",
+          "sha256": "sha256:b393e83084f2f8a7011589850b4a4139a44591725a9e124fe0e3539376afed5b"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/historical_cargo_test.stdout",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "wall_time_s": 2.170246392954141
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.04884683107957
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 123.55266125197522
+  },
+  "honest_verdict": "complete_positive_v837_tool_rust_parity",
+  "inference_substrate": "no_model_load_v837_tool_rust_parity",
+  "inference_substrate_class": "no_model_load",
+  "item_count": 900,
+  "label_access_count": 0,
+  "max_abs_prob_diff_all_heads": 8.881784197001252e-16,
+  "max_abs_token_score_diff": 3.3306690738754696e-16,
+  "methodology": "Deterministic CPU float64 replay of all 900 tool-output items, 17 item heads, Pure-CAL240 SCRC/SAFER/SCoRE, FST-CP, DS-CP, CFC-PAC, CiteGuard BH/BY and e-Closure; four temporal token heads, token/window scores, pooled and document BH/e-BH and BY. Omitted numeric DS-CP CAL residual operands are recovered by solving sealed TRAIN/CAL candidate rank equations using public covariate weights; annotations are never read. A full-rank CAL residual system resolves shared residual orientation in other heads. Numerical ranks snap to frozen CAL scores only within the 1e-12 score envelope. Frozen numerical null multisets are reconstructed only from sealed CAL240 survival ranks and probabilities when upstream omitted null arrays. TEST scores/decisions never enter scorer operands. No labels or spans are opened, no fit or model invocation occurs. Rank ties are bounded by the 1e-12 score envelope; all final decisions match exactly. Pooled token ranks are diagnostic. Timing is descriptive and never gates readiness. No efficacy, exchangeability, target certificate or new theorem claim.",
+  "milestone": "2026.12.837",
+  "observed_speedup_ratio": 3.1597953539336334,
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/tool_rust_parity_9924.py",
+        "statements": 427
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+        "statements": 6
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "parity_breakdown": {
+    "combined_rich": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.1102230246251565e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 3.3306690738754696e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "dialogue_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "energy_donor": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 1.1102230246251565e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        }
+      }
+    },
+    "fever_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.3322676295501878e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "general_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.7755575615628914e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.7755575615628914e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.7755575615628914e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.7755575615628914e-16
+        }
+      }
+    },
+    "gsmplus_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "kan_tsl_energy": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.008264462809917439,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "legacy_raw_energy": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.2212453270876722e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 1.1102230246251565e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        }
+      }
+    },
+    "legacy_token_contrastive_energy": {
+      "agreement_rate": 1.0,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 6.938893903907228e-17,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 5.551115123125783e-17
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 5.551115123125783e-17
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 6.938893903907228e-17
+        }
+      }
+    },
+    "length_only": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.1102230246251565e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 1.1102230246251565e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        }
+      }
+    },
+    "localized_contrastive_energy": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.1102230246251565e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "prmbench_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 9.992007221626409e-16,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 3.3306690738754696e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        }
+      }
+    },
+    "probability_length_rich": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 9.992007221626409e-16,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "qa_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 9.992007221626409e-16,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 0.0
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "readme_combined_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.4432899320127035e-15,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 3.3306690738754696e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "readme_localized_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 9.992007221626409e-16,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.220446049250313e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "summ_transfer": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 9.992007221626409e-16,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 3.3306690738754696e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        }
+      }
+    },
+    "svgp_kan_energy": {
+      "agreement_rate": 1.0,
+      "dscp_decision_agreement_rate": 1.0,
+      "max_abs_dscp_pvalue_diff": 1.1102230246251565e-15,
+      "max_abs_rank_diff": 0.008264462809917439,
+      "max_abs_score_diff": 8.881784197001252e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 8.881784197001252e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 6.661338147750939e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 6.661338147750939e-16
+        }
+      }
+    },
+    "token_combined_temporal": {
+      "agreement_rate": 1.0,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 2.7755575615628914e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.7755575615628914e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 2.220446049250313e-16
+        }
+      }
+    },
+    "token_contrastive_energy_temporal": {
+      "agreement_rate": 1.0,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 1.6653345369377348e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 1.6653345369377348e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 1.6653345369377348e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 1.1102230246251565e-16
+        }
+      }
+    },
+    "token_prob_entropy_temporal": {
+      "agreement_rate": 1.0,
+      "max_abs_rank_diff": 0.0,
+      "max_abs_score_diff": 3.3306690738754696e-16,
+      "splits": {
+        "CAL240": {
+          "item_count": 240,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TEST300": {
+          "item_count": 300,
+          "max_abs_score_diff": 2.220446049250313e-16
+        },
+        "TRAIN360": {
+          "item_count": 360,
+          "max_abs_score_diff": 3.3306690738754696e-16
+        }
+      }
+    }
+  },
+  "per_unit_rows": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528/per_unit_rows-a6c5a601aef46aef2b4fa5a489e40b897a3a684cf8959dc87acf81806c488720.json",
+    "row_count": 900,
+    "sha256": "sha256:a6c5a601aef46aef2b4fa5a489e40b897a3a684cf8959dc87acf81806c488720"
+  },
+  "phase_timing_basis": "disjoint measured monotonic spans from task-local start; no disk mtime",
+  "phase_timings_s": {
+    "01_authentication": {
+      "duration_s": 1886.119010241935,
+      "end_s": 1886.119010241935,
+      "start_s": 0.0
+    },
+    "02_owned_gates": {
+      "duration_s": 226.02665957203135,
+      "end_s": 2112.1456698139664,
+      "start_s": 1886.119010241935
+    },
+    "03_measurement": {
+      "duration_s": 11.96145284618251,
+      "end_s": 2124.107122660149,
+      "start_s": 2112.1456698139664
+    },
+    "04_current_gates": {
+      "duration_s": 43.690175390802324,
+      "end_s": 2167.797298050951,
+      "start_s": 2124.107122660149
+    },
+    "05_historical_health": {
+      "duration_s": 123.55271646520123,
+      "end_s": 2291.3500145161524,
+      "start_s": 2167.797298050951
+    },
+    "06_publication_preparation": {
+      "duration_s": 3.290083259344101e-05,
+      "end_s": 2291.350047416985,
+      "start_s": 2291.3500145161524
+    }
+  },
+  "python_batch_ms": 3674.423051998019,
+  "random_seed": 9924,
+  "reproducibility_checksum": "sha256:a68cc6ea08268c194940f1af8ef5388887ff0a4f47147c70dc88f3074a0bc045",
+  "rows": [
+    {
+      "head": "localized_contrastive_energy",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "probability_length_rich",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "combined_rich",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "kan_tsl_energy",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "legacy_raw_energy",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "length_only",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "svgp_kan_energy",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "energy_donor",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "readme_localized_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "readme_combined_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "summ_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "gsmplus_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "prmbench_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "fever_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "qa_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "dialogue_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "general_transfer",
+      "item_count": 900,
+      "kind": "item"
+    },
+    {
+      "head": "token_contrastive_energy_temporal",
+      "item_count": 900,
+      "kind": "token"
+    },
+    {
+      "head": "token_prob_entropy_temporal",
+      "item_count": 900,
+      "kind": "token"
+    },
+    {
+      "head": "token_combined_temporal",
+      "item_count": 900,
+      "kind": "token"
+    },
+    {
+      "head": "legacy_token_contrastive_energy",
+      "item_count": 900,
+      "kind": "token"
+    }
+  ],
+  "run_date": "20261207",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_9924_v837_tool_rust_parity.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 2883289
+  },
+  "rust_batch_ms": 1162.867414,
+  "rust_unsafe_blocks_count": 0,
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9919_v837_tool_admission.json",
+      "sha256": "sha256:d3ca80e498d4b5c4c57b8f517bf56f8e1fd76a95e9ea8f31a0ef9f13e1c1ec3d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9920_v837_tool_prospective_energy.json",
+      "sha256": "sha256:76a0c1af8605edb7c839d3e8c1c072b2d41873e206a3434928c1bb26da3ec7d9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9919_v837_tool_admission/1796636202327660237/static.json",
+      "sha256": "sha256:bc08bcf5cab36fa352dba9a7bfdbfd40579367c1aae3a3895824a07dbac3a033"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9919_v837_tool_admission/1796636202327660237/traces.json",
+      "sha256": "sha256:72f62f70261d69862f1eb2e3106a067767a7d123cf1ee627c27ad18b06b14013"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/fitted_heads.json",
+      "sha256": "sha256:0b1e27c988dfa4a5dd4300786a1f06b4992300cb6a37d29c081b0bb97e3cdde5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/full_predictions.json",
+      "sha256": "sha256:d4d11b8dee3ac3cd5c956a718b2e2db421e2e7fdc7d3a3da135237e8f332224c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/token_predictions.json",
+      "sha256": "sha256:d1acf3e6310c6c74b1bd320c31335c48af8213e499dac7ef6ea6d574890eea02"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/prediction_seal.json",
+      "sha256": "sha256:d084dd850073374cddc3de55f931be9637e44bfb9728735de16a2d76a1fb697c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/token_prediction_seal.json",
+      "sha256": "sha256:67bafaa013efbb645302db7a41ce5886303dff24ec90abd341bf9037dfb654c4"
+    }
+  ],
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+  },
+  "task_ended_at": "2026-12-07T11:58:47.277281+00:00",
+  "task_ended_monotonic_ns": 1944637042834298,
+  "task_id": "exp9924-tool-rust-parity",
+  "task_started_at": "2026-12-07T11:20:35.927212+00:00",
+  "task_started_monotonic_ns": 1942345692784105,
+  "timing_scope": "single CPU scoring batch, excluding JSON IO/process startup; descriptive only",
+  "token_head_count": 4,
+  "tool_rust_parity_ready_score": 1,
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "work_directory": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9924_v837_tool_rust_parity/1796644318974678528"
+}
