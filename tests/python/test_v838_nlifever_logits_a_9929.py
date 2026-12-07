@@ -1,0 +1,442 @@
+"""REQ-REPORT-9929-AUTH/COLLECT/FEATURES/ARCHIVE/OPS/GATES/PUBLISH: owned controls."""
+
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import runpy
+import sys
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from carnot.reporting import nlifever_logits_a_9929 as c
+
+
+def fixture(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9929-COLLECT: small logits exercise the complete 300-item path."""
+
+    def compact(path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+
+    monkeypatch.setattr(c, "atomic_json", compact)
+    root = tmp_path / "root"
+    root.mkdir()
+    model_path = root / "model.gguf"
+    model_path.write_bytes(b"weights")
+    lib = root / "libggml-test.so"
+    lib.write_bytes(b"native")
+    rows = [
+        dict(
+            item_id=f"nli_fever:train:{i}",
+            selection_order=i,
+            shard="A",
+            static_role="TRAIN360",
+            cid=i,
+            claim="ab",
+            evidence=f"e{i}",
+            claim_sha256=str(i),
+            evidence_sha256=str(i),
+            tokens_cond=[0, 1, 2, 3],
+            tokens_uncond=[1, 2, 3],
+            total_tokens_cond=4,
+            total_tokens_uncond=3,
+            answer_start=2,
+            answer_end=4,
+            answer_start_uncond=1,
+            answer_end_uncond=3,
+            answer_token_count=2,
+            conditional_prompt=f"Evidence:\ne{i}\n\nClaim:\nab",
+            unconditional_prompt="Claim:\nab",
+        )
+        for i in range(300)
+    ]
+    cfg = dict(env_vars=dict(c.d.ENV), llama_kwargs=dict(model_path=str(model_path)))
+    runtime = dict(
+        qualified_runtime_config_pad512=cfg,
+        pad512_runtime_ready_score=1,
+        dual_pass_isolation_ready_score=1,
+        selected_rung_id="gpu1_fa_fp32_nographs_nb512",
+        work=dict(
+            model=dict(sha256=c.sha256_file(model_path)),
+            native_libraries=[c.ref(lib)],
+            pad_token_id=0,
+        ),
+        gpu_telemetry=dict(samples=[dict(index=1, uuid="gpu1")]),
+    )
+    c.atomic_json(root / "shard.json", dict(rows=rows))
+    authority = dict(
+        nlifever_cohort_authority_ready_score=1,
+        public_roster_contains_no_labels=True,
+        shard_A_reference=c.ref(root / "shard.json"),
+    )
+    pins = {}
+    for name, value in zip(
+        c.PINS, [runtime, dict(v826_runtime_retained_score=1), authority], strict=True
+    ):
+        c.atomic_json(root / name, value)
+        pins[name] = c.sha256_file(root / name)
+    monkeypatch.setattr(c, "PINS", pins)
+    monkeypatch.setattr(c, "MODEL_HASH", c.sha256_file(model_path))
+    monkeypatch.setattr(c, "SHARD_PIN", c.sha256_file(root / "shard.json"))
+    monkeypatch.setattr(c, "CONFIG_PIN", c.canonical_hash(cfg))
+    monkeypatch.setattr(c, "ROW_FIELDS", set(rows[0]))
+    monkeypatch.setattr(
+        c,
+        "gpu_sample",
+        lambda name: dict(
+            phase=name,
+            uuid="gpu1",
+            used_mb=4,
+            monitor_available=True,
+            status="observed",
+            task_id=c.TASK,
+            experiment_id=9929,
+        ),
+    )
+    for key in list(os.environ):
+        if key.startswith(("CUDA_", "GGML_CUDA_")) or key == "CUBLAS_WORKSPACE_CONFIG":
+            monkeypatch.delenv(key)
+    for key, value in c.d.ENV.items():
+        monkeypatch.setenv(key, value)
+
+    class Model:
+        metadata = {"general.architecture": "qwen35"}
+        closed = False
+
+        def tokenize(self, text, **kwargs):
+            return ([0, 1] if text.startswith(b"Evidence:") else [1]) + (
+                [2, 3] if text.endswith(b"ab") else []
+            )
+
+        def detokenize(self, tokens):
+            return b"".join({2: b"a", 3: b"b"}[t] for t in tokens)
+
+        def token_eos(self):
+            return 0
+
+        def close(self):
+            self.closed = True
+
+    class Lease:
+        document = dict(phase="preflight")
+
+        def transition(self, phase, **kwargs):
+            self.document = dict(phase=phase)
+
+        def heartbeat(self):
+            pass
+
+        def release(self):
+            return dict(released=True)
+
+        def close(self):
+            pass
+
+    obj, lease, calls = Model(), Lease(), []
+    monkeypatch.setattr(c, "GpuLease", SimpleNamespace(acquire=lambda **kwargs: lease))
+    monkeypatch.setitem(
+        sys.modules,
+        "llama_cpp",
+        SimpleNamespace(Llama=lambda **kwargs: obj, llama_supports_gpu_offload=lambda: True),
+    )
+
+    def forward(*args):
+        calls.append(args[1])
+        return np.array([[i, 1, 2, 3] for i in args[1]], dtype=np.float32)
+
+    monkeypatch.setattr(c, "forward", forward)
+    return root, rows, obj, calls
+
+
+def checks():
+    return [dict(name=name, passed=True) for name in c.REQUIRED]
+
+
+def test_authentication(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9929-AUTH: public authority pins never authorize label reads."""
+    root, rows, model, _ = fixture(tmp_path, monkeypatch)
+    work = c.source(root)
+    assert c.prepare(model, rows[0]) == [2, 3]
+    with pytest.raises(ValueError, match="label"):
+        c.read(dict(path=str(root / "evaluator_labels.json"), sha256="unused"))
+    secret = root / "evaluator_labels.json"
+    secret.write_bytes(b"unopened")
+    link = root / "public.json"
+    link.symlink_to(secret)
+    with pytest.raises(ValueError, match="label"):
+        c.read(dict(path=str(link), sha256="unused"))
+    for mutate in [
+        lambda r: r.pop(),
+        lambda r: r[1].update(item_id=r[0]["item_id"]),
+        lambda r: r[0].update(label=1),
+        lambda r: r[0].update(answer_start=0),
+    ]:
+        altered = deepcopy(rows)
+        mutate(altered)
+        with pytest.raises(ValueError):
+            c.validate_roster(altered)
+    model.tokenize = lambda *args, **kwargs: []
+    with pytest.raises(ValueError, match="alignment"):
+        c.prepare(model, rows[0])
+    monkeypatch.setattr(c, "CONFIG_PIN", "bad")
+    with pytest.raises(ValueError):
+        c.source(root)
+    assert work["roster"] == rows
+
+
+def test_features():
+    """SCENARIO-REPORT-9929-FEATURES: terminal same-pass rows establish seven traces."""
+    z = np.array([[1, 2, 3, 4], [4, 2, 1, 3], [0, 1, 2, 3]], np.float32)
+    u = z + np.array([[1], [-2], [3]], np.float32)
+    f = c.features(z, u, [2, 3])
+    assert len(f["localized_contrastive_energy"]) == 16
+    assert len(f["localized_energy_summary_11"]) == 11
+    assert f["energy_donor"] == f["localized_contrastive_energy"]
+    assert f["legacy_raw_energy"] == f["raw_energy"]
+    row = dict(item_id="x", selection_order=0)
+    t = c.trace(row, [2, 3], [[0, 1], [1, 2]], f)
+    assert np.allclose(t["delta_E_tok_ctx_t"], [1, -2])
+    assert np.allclose(t["delta_M_ctx_t"], [1, -2])
+    assert np.allclose(t["delta_D_ctx_t"], [3, -5])
+    assert np.allclose(t["nll_cond_t"], t["nll_uncond_t"])
+    assert np.allclose(t["entropy_cond_t"], t["entropy_uncond_t"])
+    with pytest.raises(ValueError):
+        c.features(z[:-1], u, [2, 3])
+
+
+def test_collect_publish_replay(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9929-PUBLISH: identity and semantic checks precede publication."""
+    root, _, model, calls = fixture(tmp_path, monkeypatch)
+    work = c.source(root)
+    clock = c.Clock(tmp_path / "phases.jsonl")
+    raw = tmp_path / "raw"
+    runtime = c.collect(work, raw / "worker", clock)
+    assert len(calls) == 602
+    assert model.closed
+    assert len(list((raw / "worker/checkpoints").glob("*.json"))) == 300
+    assert len(list((raw / "worker").glob("*.npy"))) == 60
+    assert runtime["spot_check_max_abs_logit_error"] == 0.0
+    cov = dict(percent_covered=100.0, excluded=0)
+    health = dict(
+        ran=["pytest"], failed=["historical"], timeouts=["historical"], affects_gate=False
+    )
+    artifact = c.build(work, runtime, checks(), cov, health, raw, "20261207", clock)
+    assert artifact["milestone"] == "2026.12.838"
+    assert artifact["task_id"] == "exp9929-nlifever-logits-a"
+    assert type(artifact["experiment_id"]) is int
+    assert artifact["experiment_id"] == 9929
+    assert artifact["nlifever_logits_a_ready_score"] == 1
+    assert artifact["total_live_forwards"] == 600
+    assert artifact["overall_live_forwards"] == 602
+    assert artifact["health_run"]["affects_gate"] is False
+    path = raw / "candidate.json"
+    c.publish(path, artifact)
+    assert c.replay(path)["passed"]
+    for key, value in [
+        ("milestone", "bad"),
+        ("task_id", "bad"),
+        ("experiment_id", "9929"),
+        ("nlifever_logits_a_ready_score", 0),
+        ("item_count", 299),
+        ("total_live_forwards", 602),
+        ("label_access_count", 1),
+    ]:
+        bad = deepcopy(artifact)
+        bad[key] = value
+        c.publish(path, bad)
+        assert not c.replay(path)["passed"], key
+    c.publish(path, artifact)
+    pair = runtime["raw_pairs"][0]
+    Path(pair["conditional"]["path"]).write_bytes(b"tampered")
+    assert not c.replay(path)["passed"]
+    assert not c.replay(tmp_path / "absent")["passed"]
+    assert c.ready(work, runtime, [], cov) == 0
+    spans = clock.snapshot()
+    assert all(a["end"] == b["start"] for a, b in zip(spans, spans[1:]))
+    assert all(r["end"] >= r["start"] for r in spans)
+    assert len((tmp_path / "phases.jsonl").read_text().splitlines()) > 1
+
+
+@pytest.mark.parametrize("failure", ["deadline", "forward", "env", "load", "gpu", "identity"])
+def test_cleanup_and_disqualification(tmp_path, monkeypatch, failure):
+    """SCENARIO-REPORT-9929-FAILURE: measurement failures retain evidence and close leases."""
+    root, _, model, _ = fixture(tmp_path, monkeypatch)
+    work = c.source(root)
+    if failure == "forward":
+        monkeypatch.setattr(
+            c, "forward", lambda *args: (_ for _ in ()).throw(RuntimeError("broken"))
+        )
+    if failure == "env":
+        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
+    if failure == "gpu":
+        work["device_uuid"] = "other_gpu"
+    if failure == "identity":
+        model.metadata = {"general.architecture": "wrong"}
+    if failure == "load":
+        sys.modules["llama_cpp"].Llama = lambda **kwargs: (_ for _ in ()).throw(
+            RuntimeError("load")
+        )
+    clock = c.Clock(tmp_path / "phases.jsonl")
+    runtime = c.collect(
+        work, tmp_path / "raw", clock, budget_s=0 if failure == "deadline" else 3300
+    )
+    assert runtime["error"]
+    assert c.ready(work, runtime, checks(), dict(percent_covered=100.0, excluded=0)) == 0
+    assert model.closed or failure in ("load", "env", "gpu")
+
+
+def test_gpu_sample_and_source_hashes(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9929-AUTH: telemetry absence and source drift remain explicit."""
+    root, _, _, _ = fixture(tmp_path, monkeypatch)
+    monkeypatch.undo()
+    monkeypatch.setattr(c.subprocess, "check_output", lambda *args, **kwargs: "gpu,4,24000,0,15,30")
+    sample = c.gpu_sample("before_load")
+    assert sample["task_id"] == c.TASK and sample["monitor_available"]
+    monkeypatch.setattr(
+        c.subprocess,
+        "check_output",
+        lambda *args, **kwargs: (_ for _ in ()).throw(OSError("missing")),
+    )
+    assert c.gpu_sample("resident")["monitor_available"] is False
+    p = tmp_path / "x.json"
+    c.atomic_json(p, dict(x=1))
+    assert c.read(c.ref(p)) == dict(x=1)
+    with pytest.raises(ValueError):
+        c.read(dict(path=str(p), sha256="bad"))
+
+
+def test_main_and_cli(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9929-PUBLISH: orchestration executes all gates before canonical output."""
+    root, _, _, _ = fixture(tmp_path, monkeypatch)
+    work = c.source(root)
+    monkeypatch.setattr(c, "source", lambda root: work)
+    monkeypatch.setattr(
+        c, "qualify", lambda raw: (checks()[:7], dict(percent_covered=100.0, excluded=0))
+    )
+    monkeypatch.setattr(
+        c, "command", lambda name, *args: dict(name=name, passed=True, max_severity=0)
+    )
+    monkeypatch.setattr(c.b, "verifier_check", lambda result: result)
+    monkeypatch.setattr(
+        c,
+        "health_run",
+        lambda raw: dict(
+            ran=[], passed=[], failed=[], timeouts=[], wall_time_s=0, affects_gate=False
+        ),
+    )
+    out = tmp_path / "deliverable.json"
+    assert c.main(["--raw", str(tmp_path / "run"), "--output", str(out)]) == 0
+    assert c.main(["--verify", str(out)]) == 0
+    assert c.main(["--verify", str(tmp_path / "missing")]) == 1
+    monkeypatch.setattr(c, "main", lambda: 0)
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(c.ROOT / c.CLI), run_name="__main__")
+    assert exit_info.value.code == 0
+    monkeypatch.setattr(c, "qualify", lambda raw: ([], {}))
+
+
+def test_qualification_and_heartbeat(tmp_path, monkeypatch):
+    """REQ-REPORT-9929-GATES/OPS: every command is required and coverage has no exclusions."""
+    monkeypatch.setattr(c, "code_importers", lambda *args: ["tests/python/existing.py"])
+    invoked = []
+
+    def command(name, argv, raw, timeout):
+        invoked.append((name, argv))
+        return dict(name=name, passed=True)
+
+    class Cov:
+        def __init__(self, **kwargs):
+            pass
+
+        def load(self):
+            pass
+
+        def analysis2(self, path):
+            return path, [1, 2], [], [], ""
+
+    monkeypatch.setattr(c, "command", command)
+    monkeypatch.setattr(c, "Coverage", Cov)
+    checks_out, coverage = c.qualify(tmp_path)
+    assert coverage["percent_covered"] == 100
+    assert all(row["passed"] for row in checks_out)
+    assert "tests/python/existing.py" in invoked[0][1]
+    event = SimpleNamespace(wait=lambda seconds: next(answers))
+    answers = iter([False, True])
+    c.heartbeat(event)
+
+
+def test_replay_semantic_tampering(tmp_path, monkeypatch):
+    """REQ-REPORT-9929-ARCHIVE: rehashing altered sidecars cannot bless semantic drift."""
+    root, _, _, _ = fixture(tmp_path, monkeypatch)
+    work = c.source(root)
+    clock = c.Clock(tmp_path / "phases.jsonl")
+    raw = tmp_path / "run"
+    runtime = c.collect(work, raw / "worker", clock)
+    value = c.build(
+        work, runtime, checks(), dict(percent_covered=100.0, excluded=0), {}, raw, "20261207", clock
+    )
+    path = raw / "candidate.json"
+
+    c.publish(path, value)
+    native = root / "libggml-test.so"
+    native.write_bytes(b"changed")
+    assert c.replay(path)["error"] == "source_or_code_drift"
+    native.write_bytes(b"native")
+
+    def attempt(name, mutation, artifact_key):
+        original = json.loads((raw / (name + ".json")).read_bytes())
+        changed = deepcopy(original)
+        mutation(changed)
+        c.atomic_json(raw / (name + ".json"), changed)
+        altered = deepcopy(value)
+        altered[artifact_key] = c.ref(raw / (name + ".json"))
+        c.publish(path, altered)
+        assert not c.replay(path)["passed"]
+        c.atomic_json(raw / (name + ".json"), original)
+
+    attempt("work", lambda v: v.update(binding="bad"), "work_reference")
+    attempt("features", lambda v: v.update(rows=[]), "shard_features_reference")
+    changed = deepcopy(runtime)
+    changed["token_traces"][0]["claim_byte_offsets"][0] = [0, 0]
+    for name, obj in [("runtime", changed), ("token-traces", dict(rows=changed["token_traces"]))]:
+        c.atomic_json(raw / (name + ".json"), obj)
+    altered = deepcopy(value)
+    altered.update(
+        runtime_reference=c.ref(raw / "runtime.json"),
+        token_traces_reference=c.ref(raw / "token-traces.json"),
+    )
+    c.publish(path, altered)
+    assert c.replay(path)["error"] == "trace_drift"
+    c.atomic_json(raw / "runtime.json", runtime)
+    c.atomic_json(
+        raw / "token-traces.json",
+        dict(rows=runtime["token_traces"], offset_basis="half-open UTF-8 claim bytes"),
+    )
+    # Rehashed float32 bytes and manifest still have to match measured features.
+    pair = runtime["raw_pairs"][0]
+    z = c.read(pair["conditional"])
+    np.save(pair["conditional"]["path"], z + 1)
+    manifest = dict(rows=deepcopy(runtime["raw_pairs"]))
+    manifest["rows"][0]["conditional"] = c.ref(Path(pair["conditional"]["path"]))
+    changed = deepcopy(runtime)
+    changed["raw_pairs"] = manifest["rows"]
+    c.atomic_json(raw / "raw-pairs.json", manifest)
+    c.atomic_json(raw / "runtime.json", changed)
+    altered = deepcopy(value)
+    altered.update(
+        raw_pairs_manifest_reference=c.ref(raw / "raw-pairs.json"),
+        runtime_reference=c.ref(raw / "runtime.json"),
+    )
+    c.publish(path, altered)
+    assert c.replay(path)["error"] == "raw_feature_drift"
+    c.publish(path, value)
+    data = json.loads(path.read_bytes())
+    data["reproducibility_checksum"] = "bad"
+    c.atomic_json(path, data)
+    assert c.replay(path)["error"] == "artifact_checksum_drift"
+    monkeypatch.setattr(c, "MODEL_HASH", "bad")
+    with pytest.raises(ValueError, match="native"):
+        c.source(root)
