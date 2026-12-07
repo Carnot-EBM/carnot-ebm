@@ -24093,3 +24093,4 @@ code |
 | 2026-12-07 09:24 UTC | Exp9918: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 20.59s |
 | 2026-12-07 09:48 UTC | Exp9919: Admit all 900 unexposed lettucedetect-too | OK | 128 passed, 1 warning in 69.63s (0:01:09) |
 | 2026-12-07 10:07 UTC | Exp9920: Fit & seal 17 prospective calibrated lett | OK | 97 passed, 1 warning in 56.91s |
+| 2026-12-07 10:29 UTC | Exp9921: Run same-family cross-modality FR-11 shif | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 112 passed, 1 warning in 76.95s (0:01:16) |
