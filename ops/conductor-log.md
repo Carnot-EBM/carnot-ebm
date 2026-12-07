@@ -24077,3 +24077,4 @@ code |
 | 2026-12-07 02:09 UTC | Exp9905: Collect deterministic dual-pass L_pad=512 | OK | 93 passed, 1 warning in 32.09s |
 | 2026-12-07 02:32 UTC | Exp9906: Admit all 900 unexposed lettucedetect-rea | OK | 128 passed, 1 warning in 50.24s |
 | 2026-12-07 02:51 UTC | Exp9907: Fit & seal 16 prospective calibrated lett | OK | 93 passed, 1 warning in 27.34s |
+| 2026-12-07 03:07 UTC | Exp9908: Run cross-benchmark grounded FR-11 contin | OK | 109 passed, 1 warning in 49.70s |
