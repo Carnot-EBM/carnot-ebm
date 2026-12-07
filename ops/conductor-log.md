@@ -24118,3 +24118,4 @@ code |
 | 2026-12-07 21:46 UTC | Plan milestone 2026.12.839 | OK | 13 tasks proposed |
 | 2026-12-07 22:06 UTC | Milestone 2026.12.839 activated | OK | 13 tasks queued |
 | 2026-12-07 22:26 UTC | Exp9939: Qualify 13-task V839 contract with read-o | OK | 177 passed, 1 warning in 246.37s (0:04:06) |
+| 2026-12-07 22:48 UTC | Exp9940: Seal 900 completely unexposed unique-ques | OK | 100 passed, 1 warning in 15.80s |
