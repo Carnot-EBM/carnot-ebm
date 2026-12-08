@@ -941,3 +941,14 @@ These three mechanisms require neither game-source access nor fixed per-game rul
 
 Neither mechanism requires game-source access or per-game hardcoding. These measurements establish serving improvements, without isolated gameplay gains.
 
+## 2026-12-08 14:30 UTC -- NEW
+
+- **xz — (b), general-purpose drafter specialization.** Fine-tunes its native MTP drafter on approximately **300M gameplay tokens**, in BF16 with routed experts frozen. On held-out games, tokens emitted per step increased **3.03→3.35**; gameplay gains were not isolated. This requires neither game-source access nor per-game hardcoding. [Writeup, §2.1](https://github.com/xz259/arc-prize-2026-solutions/blob/main/arc3/docs/writeup.md#21-throughput)  
+  **POSSIBLE CARNOT LEVER:** Specialize the speculative drafter on Carnot’s tool-use traces to accelerate local generation.
+
+- **Yi-Chia Chen — (b), general-purpose deadline intervention.** Its second selected submission sends a notice **15 minutes before termination**, directing players to stop prolonged thinking and bookkeeping and attempt likely clearing actions in longer batches. A test using ten minutes increased actions/minute **2.1→8.7**, with **no measurable level-completion gain**. Neither source access nor per-game rules are required. [Report, §5.4 and Table 8](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=17)  
+  **POSSIBLE CARNOT LEVER:** Test a deadline-triggered shift from further induction to executing the best verified plan.
+
+- **Yi-Chia Chen — (b), general-purpose observation-delivery fixes.** SGLang silently dropped images inside tool outputs; repairs restored long-context image viewing **0/8→8/8** at **60–90K-token prefixes**. Separately, correcting assistant-phase serialization eliminated premature tool-free endings: **4–10/60 probe turns→0/64**. These mechanisms require no game source or hardcoded policies. [Report, §9.4](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=33)  
+  **POSSIBLE CARNOT LEVER:** Verify that long-context generator requests preserve both tool-returned images and assistant-turn structure before attributing failures to induction.
+

@@ -1103,3 +1103,8 @@ The **$700,000 ARC-AGI-3 grand prize remains unclaimed**. All winning solutions 
 - **December 4 — Paper awards:** **PRO-LONG** won first place ($50,000), **Looped mdlARC** second ($20,000), and **OPINE-World**, an ARC-AGI-3 world-modeling approach, third ($5,000). [Official awards](https://arcprize.org/competitions/2026)
 - **December 4 — ARC-AGI-4 announced:** Target launch **Q1 2027**, exploring open-ended invention and tasks where human–AI collaboration outperforms AI alone. [Official announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
+## 2026-12-08 14:10 UTC -- NEW
+
+- **November 17 — GPT-6.2 Astra:** Official ARC-AGI-3 Semi-Private scores reached **100.0% with Provider Adapter at xhigh** and **70.3% with Standard at max**. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
+- **November 10 — Gemini 4 Carbon:** Official Semi-Private scores reached **99.1% with Provider Adapter at medium** and **65.1% with Standard at low**. The Standard high-reasoning result was omitted because session expirations left only 30 of 55 games completed. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
+
