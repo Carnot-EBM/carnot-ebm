@@ -1,5 +1,15 @@
 # Carnot — Session Metrics
 
+## Session: 2026-12-08 Plan Milestone 2026.12.843 (Exp9993–Exp10005)
+
+### Turn Log
+
+| Turn | Start | End | Description | Tokens (est) |
+|------|-------|-----|-------------|------|
+| 1 | 2026-12-08T23:38:20Z | 2026-12-08T23:52:32Z | Planned milestone `2026.12.843` (`Exp9993`–`Exp10005`, 13 tasks across 4 phases) in `research-roadmap-next.yaml` and `openspec/change-proposals/research-roadmap-vNEXT.md` with exact byte-for-byte embedded YAML parity; preserved V842 design/queue byte-for-byte; verified cached `lettucedetect-wikipedia` (`353` official test + `5,501` train `<=1024` tokens, `90.65%` >512 tokens, `0` official overlap) with frozen `Qwen3.8-27B` tokenizer; appended 2026-12-08 arXiv/secondary scan and V842 forensic audit to `research-references.md`; updated `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`; passed all five linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py --strict`, `audit_roadmap_gates.py`, `canonical_url_lint.py`) | ~48k |
+
+---
+
 ## Session: 2026-12-04 Plan Milestone 2026.12.829 (Exp9809–Exp9821)
 
 ### Turn Log

@@ -9,13 +9,127 @@ This audit never edits an artifact and never blocks anything. It surfaces; the
 operator decides. Verdicts downgraded to CANNOT_DETERMINE by the audit-integrity
 guard rest on evidence the reviewer could not have read -- do NOT act on them.
 
+**PARTIAL RUN** -- wall-clock budget 750s exhausted after 7 of 8 artifact(s).
+
 | verdict | count |
 |---|---|
-| CLAIM_SUPPORTED | 2 |
-| NO_CLAIM | 5 |
-| CANNOT_DETERMINE | 1 |
+| CLAIM_SUPPORTED | 3 |
+| NO_CLAIM | 2 |
+| CANNOT_DETERMINE | 2 |
 
-## experiment_9962_v840_mmlupro_rust_parity.json
+## experiment_9985_v842_acl_logits_c.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This artifact is a scaffolding and data-extraction receipt for shard C of `lettucedetect-acl`, not a comparative or scientific performance claim; it lacks labels, comparators, detector training, and evaluation metrics by design. The only falsifiable operational attestations present—that all 280 shard items completed dual-pass teacher-forced logit extraction and archived without corruption—would be refuted by failed or missing forward passes, incomplete item rows, non-zero `spot_check_max_abs_logit_error`, unintended label access (`label_access_count > 0`) or token generation (`generated_tokens > 0`), or failed owned code gates. Any downstream claim that the extracted logit traces detect hallucinations would require label-grounded evaluation against serious baselines, which this artifact does not perform.
+
+## WAS THAT CHECKED
+Yes for the operational extraction receipt, and no comparative claim was checked because none is made. Extraction completion and integrity were checked via `current_work_receipts.invocation_counts` (560 attempted, 560 completed, 0 failed), `per_unit_rows`/`rows` (280 items with `status: "completed"`), `label_access_count` (`0`), `generated_tokens` (`0`), `spot_check_max_abs_logit_error` (`0.0` for float32 archive round-trip), `gpu_telemetry`, and `gate_check_summary` (`ast_importers`, `owned_pytest`, `ruff` all passed with 100.0% owned statement coverage; the unrelated full-repo `health_run` timed out with `affects_gate: false`). No label evaluation, comparator arm, or generalization check is present because the artifact only extracts and archives detector inputs (`acl_logits_c_ready_score: 1`) and explicitly defers determinism qualification to Exp9981.
+
+## EVIDENCE
+- `task_id`: `"exp9985-acl-logits-c"`, `shard_id`: `"C"`, `shard_item_count`: `280`, `item_count`: `280`
+- `honest_verdict`: `"complete_positive_v842_acl_logits_c"`, `verdict_class`: `"positive"`, `acl_logits_c_ready_score`: `1`
+- `label_access_count`: `0`, `generated_tokens`: `0`, `inference_substrate_class`: `"model_load_no_generation"`, `verifier_is_oracle`: `false`
+- `small_ebm_training` / `performed`: `false`
+- `methodology`: `"Exactly two teacher-forced padded passes per item, no generation or evaluator access."`, `"GURI-inspired top-k identity/margin traces are detector inputs, not a trained GURI score."`
+- `total_live_forwards`: `560`, `forward_calls_attempted`: `560`, `forward_calls_completed`: `560`, `forward_calls_failed`: `0`
+- `spot_check_max_abs_logit_error`: `0.0`, `spot_check_scope`: `"float32 archive round-trip versus in-memory logits; zero extra GPU passes; determinism qualified by Exp9981"`
+- `shard_features_reference`, `token_traces_reference`, `raw_npy_manifest_reference`, `raw_npy_pair_count`: `28`
+- `per_unit_rows`: `status`: `"completed"`, `absolute_metric`: `1.0`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9986_v842_acl_admission.json
+
+**NO_CLAIM**
+
+## VERDICT
+NO_CLAIM
+
+## THE HEADLINE CLAIM
+no claim
+
+## WHAT WOULD REFUTE IT
+This is a dataset-admission and provenance receipt artifact rather than a scientific or comparative experiment: it performs no model inference, accesses no ground-truth labels, compares no methods or baselines, and reports no efficacy metrics. To the extent its operational verdict (`complete_positive_v842_acl_admission`, `acl_admission_ready_score: 1`) asserts pipeline admission integrity for the 840-item frozen-logit dataset, it would be falsified by a nonzero recomputation discrepancy (`max_abs_recompute_diff > 0`), non-finite feature values (`nan_count > 0` or `inf_count > 0`), item or trace counts failing to match the 840-item split total, label leakage (`label_access_count > 0` or `evaluator_vault_unopened: false`), or a failing milestone gate check.
+
+## WAS THAT CHECKED
+Yes, for the admission receipt itself, and no comparative or scientific checks are applicable because none are claimed. Across the pipeline phases (`public_authentication`, `raw_reduction_and_trace_batch_14` through `raw_reduction_and_trace_batch_84`, and `shard_0`–`shard_2_authentication_recompute_features`), the artifact verifies 840 admitted items (`CAL240` 240, `TRAIN300` 300, `TEST300` 300) and 840 token traces, recomputes 84 raw logit pairs with `max_abs_recompute_diff: 0.0`, records `nan_count: 0`, `inf_count: 0`, `label_access_count: 0`, and `evaluator_vault_unopened: true`, and passes its visible milestone code gates (`ast_importers`, `owned_pytest`, `ruff`) with 100.0% statement coverage on owned files. Note that 7 entries in `gate_check_summary` and 84 entries in `rows`/`per_unit_rows` are elided from this view, and the separate full-repository `health_run` (`pytest tests/python -q`) timed out at 600s (`exit_code: -9`), though it is explicitly non-gating (`affects_gate: false`, `gate_policy: "current_milestone_only_v1"`).
+
+## EVIDENCE
+- `"task_id": "exp9986-acl-admission"`
+- `"task_classification": "synthesis_only"`
+- `"scientific_efficacy_measured": false`
+- `"inference_substrate_class": "no_model_load"`
+- `"MODEL_SPECS": []`
+- `"generated_tokens": 0`
+- `"role": "pinned_upstream_gguf_provenance"`
+- `"inference_invoked": false`
+- `"weights_loaded_for_inference": false`
+- `"label_access_count": 0`
+- `"evaluator_vault_unopened": true`
+- `"honest_verdict": "complete_positive_v842_acl_admission"`
+- `"verdict_class": "positive"`
+- `"acl_admission_ready_score": 1`
+- `"admitted_item_count": 840`
+- `"token_trace_verified_count": 840`
+- `"recomputed_raw_pair_count": 84`
+- `"max_abs_recompute_diff": 0.0`
+- `"nan_count": 0`
+- `"inf_count": 0`
+- `"percent_covered": 100.0`
+- `"gate_policy": "current_milestone_only_v1"`
+- `"affects_gate": false`
+- `"timed_out": true`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9987_v842_acl_prospective_energy.json
+
+**CANNOT_DETERMINE**
+
+> Audit-integrity guard: quoted evidence [' with '] does not appear in the artifact, so this verdict was downgraded and must not be acted on.
+
+## VERDICT
+CLAIM_OVERSTATED
+
+## THE HEADLINE CLAIM
+The experiment emits a `complete_positive` verdict token (`complete_positive_v842_acl_prospective_static`) for a 22-arm ACL prospective static energy study anchored on `primary_arm = localized_contrastive_energy` and `acl_static_predictions_ready_score = 1`.
+
+## WHAT WOULD REFUTE IT
+A positive experimental verdict on this study would be refuted by any of the following: (1) failure of `localized_contrastive_energy` to certify non-empty acceptance at the primary Lane B1 target (`alpha = 0.1`, `delta = 0.05`, `n_min = 29`); (2) a cheaper non-energy rival such as `probability_length_rich` (probability + length features without energy) or `combined_rich` certifying equal or more items at the same risk targets on `CAL240` or on a held-out prospective test split; (3) the prospective test split (the 300 unlabelled items beyond `TRAIN300` and `CAL240`) failing to hold risk below `alpha` or failing to beat baselines once unblinded; or (4) gating checks that actually allow empirical non-certification to fail the verdict rather than passing purely on pipeline readiness and mathematically tautological monotonicity. The artifact also lacks any held-out test-set evaluation (only `TRAIN300` and `CAL240` labels were accessed), and the JSON excerpt is truncated mid-`pure_cal240_calibration_summary` (omitting the remaining six arms' calibration details and all top-level keys after `pure_cal240_calibration_summary`, including Lane A, B2, and B3 outputs).
+
+## WAS THAT CHECKED
+Partially — and where checked, refutation actually occurred without preventing the `complete_positive` verdict token:
+1. Could it have failed? On empirical performance, no. The verdict token is driven by static sealing/readiness (`acl_static_predictions_ready_score = 1`, freeze/leakage checks, and code/replay gates), while every visible arm explicitly disclaims certification (`target_certificate_claimed = false`, `sampling_assumptions_established = false`) and online guarantees (`no online optimization, online coverage or regret guarantee claimed`). The `multialpha_monotonicity_summary` check passes (`passed = true`, `violation_count = 0`) for all 22 arms—including five arms accepting `[0, 0, 0]`—because nested static FST threshold sequences over `alpha = 0.1 < 0.2 < 0.4` are monotone by mathematical construction.
+2. Who is the oracle? Mechanical pre-pass confirms `verifier_is_oracle = false`; no circular verifier issue is present.
+3. What did the model see? Only `TRAIN300` (300 items) and `CAL240` (240 items) labels were accessed (`label_access_count = 540`, with `cal240_touched_before_pure_cert = false` verified in `access_audit`). Zero prospective test labels were scored (`phase_timings_s` accounts for the full `721.9s` run and ends at sealing and software gates). In `multialpha_monotonicity_summary`, `evaluated_item_count = 840` combines in-sample `TRAIN300`, calibration `CAL240`, and 300 unlabelled items without any held-out risk measurement.
+4. What would a real rival do? Checked on `CAL240` in `pure_cal240_calibration_summary` and across all 840 items in `multialpha_monotonicity_summary`, and the primary arm fails/loses: at the primary target `alpha = 0.1`, `localized_contrastive_energy` certifies `0` items (`certified = false`), while `touckan_energy` accepts `155` of 840. At `alpha = 0.2` and `0.4`, the cheaper non-energy baseline `probability_length_rich` beats `localized_contrastive_energy` (`125` vs `88` on `CAL240` and `433` vs `331` of 840 at `0.2`; `178` vs `155` on `CAL240` and `619` vs `536` of 840 at `0.4`), as does `combined_rich` (`125`/`436` at `0.2`; `177`/`614` at `0.4`) and several other arms.
+5. Which rows count? No invalid-row filtering bug is visible, though `health_run` (`repository_health`) timed out and failed (`exit_code = -9`, `passed = false`) and was excluded from gating via `affects_gate = false`. Because downstream aggregation reads the `complete_positive` verdict token rather than internal hedges, emitting `complete_positive_v842_acl_prospective_static` for a pre-unblinding sealing receipt whose primary arm fails at `alpha = 0.1` and trails `probability_length_rich` on `CAL240` overstates what the run supports.
+
+## EVIDENCE
+- Verdict and readiness token: `"honest_verdict": "complete_positive_v842_acl_prospective_static"`, `"acl_static_predictions_ready_score": 1`, `"primary_arm": "localized_contrastive_energy"`.
+- No prospective test labels accessed: `"label_access_count": 540`, `label_access_roles` containing `"TRAIN300"` and `"CAL240"`, `"cal240_touched_before_pure_cert": false`, `"evaluated_item_count": 840`.
+- Internal hedges disclaiming empirical guarantees: `"target_certificate_claimed": false`, `"sampling_assumptions_established": false`, `"adaptation": "Static FST acceptance nesting check; no online optimization, online coverage or regret guarantee claimed"`.
+- Primary target specification in `methodology`: `Lane B1 primary-first FST-CP alpha=.10 delta=.05 n_min=29`.
+- `pure_cal240_calibration_summary` for `localized_contrastive_energy`: at `"0.1"`, `"accepted_count": 0`, `"certified": false`, `"threshold": null`, `"upper_risk": null`; at `"0.2"`, `"accepted_count": 88`, `"certified": true`, `"upper_risk": 0.18512709333168276`; at `"0.4"`, `"accepted_count": 155`, `"certified": true`, `"upper_risk": 0.33592057819608956`.
+- `pure_cal240_calibration_summary` for non-energy baseline `probability_length_rich`: at `"0.2"`, `"accepted_count": 125`, `"certified": true`, `"upper_risk": 0.1969897905180593`; at `"0.4"`, `"accepted_count": 178`, `"certified": true`, `"upper_risk": 0.3999110161744527`.
+- `pure_cal240_calibration_summary` for `combined_rich`: at `"0.2"`, `"accepted_count": 125`, `"certified": true`, `"upper_risk": 0.16953864304517302`; at `"0.4"`, `"accepted_count": 177`, `"certified": true`, `"upper_risk": 0.39624323522409177`.
+- `multialpha_monotonicity_summary`: `localized_contrastive_energy` `accepted_counts` `0`, `331`, `536`; `probability_length_rich` `accepted_counts` `0`, `433`, `619`; `combined_rich` `accepted_counts` `0`, `436`, `614`; `touckan_energy` `accepted_counts` `155`, `379`, `584`; `length_only` `accepted_counts` `0`, `0`, `0` with `"passed": true`, `"violation_count": 0`.
+- Non-gating health failure under `health_run`: `"affects_gate": false`, `"name": "repository_health"`, `"exit_code": -9`, `"passed": false`, `"timed_out": true`.
+
+## RECOMMENDATION
+NARROW_CLAIM
+
+## experiment_9988_v842_acl_shifted_self_learning.json
 
 **CLAIM_SUPPORTED**
 
@@ -23,35 +137,67 @@ guard rest on evidence the reviewer could not have read -- do NOT act on them.
 CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-A zero-unsafe native Rust float64 implementation reproduces the independent Python reference implementation across all 900 admitted MMLU-Pro items and 21 frozen heads with 100% decision agreement and machine-epsilon numerical parity (making no speedup or generalization claim).
+In this cached-feature prequential self-learning evaluation on the shifted ACL stream, neither adaptive localized-energy updates nor KAN-CL spline refits outperform the adaptive probability-and-length comparator arms (nor does the summarization warm start outperform the README warm start), yielding a complete null result (`complete_null_v842_acl_shifted_learning`).
 
 ## WHAT WOULD REFUTE IT
-Any of the following observations in the artifact's own data would refute the parity claim:
-- A `decision_agreement_rate` below `1.0` on any of the 21 heads or any split (`TRAIN360`, `CAL240`, `TEST300`).
-- A `max_abs_prob_diff` or `max_abs_dscp_pvalue_diff` exceeding float64 rounding tolerances on any head or split (or all-zero diffs across every head and split, which would suggest echoed outputs rather than independent float64 computation).
-- Non-zero `unsafe_block_count`, a failed `rust_evaluation` subprocess receipt, missing/uncompleted head rows (`item_count` != 900 or fewer than 21 heads), or non-zero `label_access_count` violating label-blind replay.
-- A hidden disagreement inside an individual downstream decision procedure (FST-CP, HG-CRC, CSA, e-Closure, SAFER, SCoRE, SCRC, CLIFT, or multi-alpha nesting) whose intermediate continuous statistics are not broken out separately in the summary JSON, or a degenerate all-constant decision vector masking threshold bugs.
+The null claim would be refuted if any adaptive localized-energy or KAN-CL refit arm achieved a lower prequential Brier score than the corresponding probability-and-length rich comparator (`adaptive_probability_length_rich` or `adaptive_readme_probability_length_rich`), if the summarization warm-start localized-energy arm achieved a lower Brier score than the README warm-start arm, or if the null were an artifact of broken/non-learning updates (e.g., adaptive arms failing to move off their frozen priors), label leakage, or shadow-diagnostic interference. Note that this artifact intentionally does not evaluate on held-out `CAL240` or `TEST300` labels, so out-of-stream test-split performance is outside its scope; also, most individual block rows (77 of 80) and per-unit rows (2397 of 2400) are elided in this view.
 
 ## WAS THAT CHECKED
-Yes, across `current_work_receipts`, top-level parity aggregates, `parity_breakdown`, `rows`, and `gate_check_summary`:
-- Independent execution of the compiled Rust binary (`contrastive_energy_9962`) was checked in `current_work_receipts` (`exit_code: 0`, `passed: true`).
-- Decision and numerical parity were checked across all 21 heads and all 3 splits (`TRAIN360` = 360, `CAL240` = 240, `TEST300` = 300; total 900 items) in `parity_breakdown`. Every head and split shows `decision_agreement_rate: 1.0`, while `max_abs_prob_diff` (`1.11e-16` to `8.88e-16`) and `max_abs_dscp_pvalue_diff` (`7.77e-16` to `1.44e-15`) are non-zero ULP-scale float64 discrepancies varying by head, confirming independent floating-point computation rather than trivial copying or missing-key zeros.
-- `unsafe_block_count` (`0`), `label_access_count` (`0`), `verifier_is_oracle` (`false`), and owned milestone tests/coverage (`owned_pytest` passed, `100.0%` statement coverage) were checked.
-- Rust was slightly slower than Python (`observed_speedup_ratio: 0.912283693740498`), but timing is explicitly marked `descriptive only` and no speedup is claimed. Workspace-wide `health_run` checks failed/timed out on historical files outside this milestone, which is explicitly scoped as `affects_gate: false` under `current_milestone_only_v1`.
-- What the summary JSON lacks: per-procedure intermediate continuous diffs (for FST-CP, HG-CRC, CSA, e-Closure, SAFER, SCoRE, SCRC, CLIFT) and decision class-balance distributions are not tabulated in the top-level summary (per-item detail is externalized to the referenced 900-row `per_unit_rows` file). Even so, continuous probability and DS-CP p-value parity to ~`1e-15` across all 21 heads and 900 items makes genuine refutation possible and absent.
+Yes. Across the 10-block delayed-label prequential stream (`block_count: 10`, `block_size: 30`, `label_delay_blocks: 1`, `TRAIN300: 300`, `CAL240: 0`, `TEST300: 0`), `prequential_brier_by_arm` and `warm_start_comparison_summary` directly compare all eight arms—two frozen priors, two localized-energy adaptive arms, two KAN-CL refit arms, and two strong probability-and-length comparators—with predictions sealed prior to block label release (`block_0_predict_seal_save` before `block_0_restricted_label_release`). Refutation was genuinely possible: the adaptive arms did learn substantially from block 0 (`frozen_summ_prior` and `adaptive_localized_energy` both start at `0.5661751228816706` in block 0, while `adaptive_localized_energy` drops to `0.12241823988675882` in block 1 and `0.175870153143937` overall). Despite real headroom, every localized-energy and KAN-CL arm lost decisively to both `adaptive_probability_length_rich` (`0.10573429465598476`) and `adaptive_readme_probability_length_rich` (`0.08390360112641886`), KAN-CL refits underperformed localized energy under both warm starts (and underperformed `frozen_readme_prior` under the README warm start), and `summ_brier` (`0.175870153143937`) underperformed `readme_brier` (`0.12566659518882908`). Execution determinism (`exit73_recovery_summary`), non-interference of all shadow diagnostics (identical before/after learner state hashes), and non-oracle evaluation (`verifier_is_oracle: false`) were all checked and confirmed.
 
 ## EVIDENCE
-- `honest_verdict`: `"complete_positive_v840_mmlupro_rust_parity"`, `verdict_class`: `"positive"`, `mmlupro_rust_parity_ready_score`: `1`
-- `decision_agreement_rate`: `1.0`, `max_abs_prob_diff_all_heads`: `8.881784197001252e-16`, `head_count`: `21`, `item_count`: `900`, `unsafe_block_count`: `0`, `label_access_count`: `0`, `verifier_is_oracle`: `false`
-- `current_work_receipts`: `operation`: `"f64_mmlupro_parity"`, `"/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_9962"`, `exit_code`: `0`, `passed`: `true`
-- `parity_breakdown`: `combined_rich` (`max_abs_prob_diff`: `1.1102230246251565e-16`), `gsmplus_transfer` / `TEST300` (`max_abs_prob_diff`: `8.881784197001252e-16`), `fever_contradiction_transfer` / `CAL240` (`max_abs_dscp_pvalue_diff`: `1.4432899320127035e-15`), all 21 heads with `CAL240` (`item_count`: `240`), `TEST300` (`item_count`: `300`), `TRAIN360` (`item_count`: `360`), and `decision_agreement_rate`: `1.0`
-- `timing_scope`: `"one CPU float64 batch; excludes operand IO and process startup; descriptive only"`, `python_batch_ms`: `993.5661309864372`, `rust_batch_ms`: `1089.097764`, `observed_speedup_ratio`: `0.912283693740498`
-- `gate_policy`: `"current_milestone_only_v1"`, `owned_pytest` (`passed`: `true`), `owned_statement_coverage` (`percent_covered`: `100.0`), `health_run` (`affects_gate`: `false`)
+- `"honest_verdict": "complete_null_v842_acl_shifted_learning"`
+- `"verdict_class": "null"`
+- `"verifier_is_oracle": false`
+- `"inference_substrate": "no_model_load_v842_acl_shifted_learning"`
+- `"prequential_brier_by_arm"` values: `"frozen_summ_prior": 0.43057845184690924`, `"frozen_readme_prior": 0.1319519092780206`, `"adaptive_localized_energy": 0.175870153143937`, `"adaptive_kan_cl_refit": 0.18168575683120292`, `"adaptive_probability_length_rich": 0.10573429465598476`, `"adaptive_readme_warm_localized_energy": 0.12566659518882908`, `"adaptive_readme_kan_cl_refit": 0.1329668116992407`, `"adaptive_readme_probability_length_rich": 0.08390360112641886`
+- `"warm_start_comparison_summary"` values: `"readme_brier": 0.12566659518882908`, `"summ_brier": 0.175870153143937`, `"summ_outperforms_readme_descriptively": false`
+- `"label_access_audit"` values: `"CAL240": 0`, `"TEST300": 0`, `"TRAIN300": 300`
+- `"stream_schedule"` values: `"block_count": 10`, `"block_size": 30`, `"label_delay_blocks": 1`
+- `"preconditions_checked"` values: `"no_model_load": true`, `"no_test_labels": true`, `"roles_validated": true`, `"upstream_authenticated": true`
+- `"e2e020_exit73_resume_max_abs_diff": 0.0`
+- `"non_interfering": true`, `"affects_predictions": false`, `"affects_updates": false`
+- `"learner_state_hash_before": "sha256:bbca98ca10338023ec98b53fe85ced2c9a935992c4514b34242da7b1466172dd"`, `"learner_state_hash_after": "sha256:bbca98ca10338023ec98b53fe85ced2c9a935992c4514b34242da7b1466172dd"`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9963_v840_eleven_benchmark_regime_synthesis.json
+## experiment_9989_v842_acl_decision_audit.json
+
+**CLAIM_SUPPORTED**
+
+## VERDICT
+CLAIM_SUPPORTED
+
+## THE HEADLINE CLAIM
+The v842 ACL one-shot TEST300 decision audit completed with a null confirmatory result (`complete_null_v842_acl_decision_audit`, `independent_generalization_score = 0`), establishing no independent generalization gain for the energy treatment over the `probability_length_rich` baseline on joint AUROC and Brier.
+
+## WHAT WOULD REFUTE IT
+This null claim would be refuted if `localized_contrastive_energy` (or the adaptive online counterpart) achieved a statistically significant joint AUROC and Brier win (95% bootstrap CI lower bounds above 0 in the `"positive favors treatment"` direction) over the primary control `probability_length_rich` on the 300-item TEST300 cohort, if the scoring pipeline were incapable of detecting a win by construction, or if invalid/undefined rows were silently misread to mask a real treatment advantage. (Note: 18 of 21 entries in both `paired_bootstrap_contrasts` and `online_bootstrap_contrasts`, as well as all `per_unit_rows` after the truncated first item and any top-level summary tables alphabetically after `per_unit_rows`, are absent from this excerpt.)
+
+## WAS THAT CHECKED
+Yes, directly in the artifact's primary contrast, subgroup breakdowns, online contrasts, and consistency checks:
+- Primary confirmatory contrast (`paired_bootstrap_contrasts[0]`): `localized_contrastive_energy` vs `probability_length_rich` over 10,000 paired bootstrap draws on independent TEST300 contexts is a statistically significant `"loss"` on both AUROC (`-0.0451`, 95% CI `[-0.0754, -0.0166]`) and Brier (`-0.0355`, 95% CI `[-0.0573, -0.0137]`).
+- Could it have returned a win? Yes: the secondary contrast (`cgm_secondary_contrast`, `cgm_semantic_energy` vs `cgm_prob_control`) using the exact same paired bootstrap setup returns `"win"` on both AUROC and Brier, confirming the test is not forced to null/loss by construction; meanwhile both `cgm_*` arms lose heavily to the strong rival `probability_length_rich`, so keeping the headline null rather than promoting the weak-comparator win is disciplined.
+- Subgroup and split stability: all three `length_tertile_breakdown` strata (`long`: 115, `medium`: 79, `short`: 106; total 300, 150 errors) and both `official_split_diagnostic` partitions (`disjoint`: 221, `official_test`: 79; total 300, 150 errors) show negative point estimates for `localized_contrastive_energy` vs `probability_length_rich` (`"loss"` on `long` and `disjoint`, `"null"` on `medium`, `short`, and `official_test`).
+- Online adaptive arms (`online_arm_metrics` and `online_bootstrap_contrasts`): `adaptive_localized_energy` loses significantly to `adaptive_probability_length_rich` on both AUROC and Brier, and all energy/KAN/transfer arms trail the two `probability_length_rich` controls.
+- Data hygiene and gating: labels were opened after authentication (`authentication_monotonic_timestamp_ns` < `label_open_monotonic_timestamp_ns`), zero-acceptance operating points are explicitly marked `"undefined_no_accepted_items"` rather than zero, `cold_replay`, `verifier_check`, and `row_lint` all passed, and non-gating `health_run` timeouts are isolated under `affects_gate: false`. The elided 18 contrast entries and truncated remainder of `per_unit_rows` could not be inspected in this excerpt, though the designated primary contrast and full 300-item subgroup/online totals are present.
+
+## EVIDENCE
+- `honest_verdict`: `"complete_null_v842_acl_decision_audit"`
+- `independent_generalization_score`: `0`; `acl_audit_complete_score`: `1`
+- `methodology`: `"One-shot selected-cohort TEST300; confirmatory joint AUROC/Brier primary; auxiliary and subgroup results diagnostic only; no TEST fitting or threshold selection. Grounded long-form synthesis is dialogue/summ/ACL; 3500 items is the overall 12-benchmark N, long-form N=900. Exchangeability and natural prevalence are unestablished."`
+- `paired_bootstrap_contrasts` (primary): `treatment`: `"localized_contrastive_energy"`, `control`: `"probability_length_rich"`, `direction`: `"positive favors treatment"`, `sampling_unit`: `"independent TEST300 context"`, `auroc` `point`: `-0.0451111111111111` (`lower`: `-0.07543617510321612`, `upper`: `-0.016626945030885975`, `result`: `"loss"`), `brier` `point`: `-0.03552890241746008` (`lower`: `-0.05732737980878911`, `upper`: `-0.013699673622542813`, `result`: `"loss"`), overall `result`: `"loss"`
+- `cgm_secondary_contrast`: `treatment`: `"cgm_semantic_energy"`, `control`: `"cgm_prob_control"`, `auroc` `point`: `0.05742222222222226` (`result`: `"win"`), `brier` `point`: `0.020514546994546468` (`result`: `"win"`), vs `paired_bootstrap_contrasts` where `"cgm_semantic_energy"` against `"probability_length_rich"` has `auroc` `point`: `-0.1764`, `brier` `point`: `-0.10854604977123458`, `result`: `"loss"`
+- `online_bootstrap_contrasts`: `treatment`: `"adaptive_localized_energy"`, `control`: `"adaptive_probability_length_rich"`, `auroc` `point`: `-0.03920000000000001`, `brier` `point`: `-0.03208597715728195`, `result`: `"loss"`
+- `length_tertile_breakdown` (`long`: `"loss"`, `medium`: `"null"`, `short`: `"null"`) and `official_split_diagnostic` (`disjoint`: `"loss"`, `official_test`: `"null"`, `requested_count_discrepancy`: `true`)
+- `authentication_monotonic_timestamp_ns`: `2059789414719907`; `label_open_monotonic_timestamp_ns`: `2059789438622046`
+- `final_artifact_checks`: `"cold_replay"` (`passed`: `true`), `"verifier_check"` (`passed`: `true`, `flag_count`: `0`), `"row_lint"` (`passed`: `true`); `accepted_error`: `"undefined_no_accepted_items"`
+
+## RECOMMENDATION
+KEEP
+
+## experiment_9990_v842_acl_complete_cost.json
 
 **CANNOT_DETERMINE**
 
@@ -59,177 +205,30 @@ KEEP
 CANNOT_DETERMINE
 
 ## THE HEADLINE CLAIM
-Per the pre-pass verdict token (`complete_null_v840_eleven_benchmark_regime_synthesis`), the artifact appears to claim an aggregation-only null result across an eleven-benchmark regime synthesis, though the artifact's actual headline text, primary gate criteria, and synthesis summary are cut off by truncation.
+Experiment 9990 (`v842_acl_complete_cost`) is disqualified (`complete_disqualified_v842_acl_complete_cost`), achieving zero on both `cost_inventory_ready_score` and `adaptation_cost_ready_score` while making no positive local speedup or held-out efficacy claim.
 
 ## WHAT WOULD REFUTE IT
-A `complete_null` synthesis across 11 benchmarks would be refuted if the artifact's own primary-gate rows showed the primary arm (`localized_contrastive_energy`) passing its predeclared decision gate and outperforming serious baselines (`probability_length_rich` or `combined_rich`) on valid, non-leaked test splits, or if the missing synthesis text asserted positive regime-specific or certification claims contradicted by the underlying rows (or failed to exclude invalid/unavailable rows). Confirming whether refutation was genuinely possible and checked requires the truncated primary-gate tables, success criteria, row-validity flags, synthesis narrative, and the remaining benchmarks omitted from the excerpt (including `open-domain ungrounded` / `general` and two other elided benchmarks).
+The disqualification headline would be refuted if the artifact's own gate checks, per-unit rows across all three processes (`uncached/reused/uncached`), and readiness/summary tables showed that all gating checks passed and the criteria for `cost_inventory_ready_score` and `adaptation_cost_ready_score` were actually met (contradicting `complete_disqualified_v842_acl_complete_cost`). Conversely, to verify that disqualification was genuinely earned rather than true-by-construction (for example, guaranteed solely by running teacher-forced passes with zero generation and an unopened evaluator vault), the artifact must expose the explicit disqualification rule/trigger, all entries of `gate_check_summary`, the paired preparation A/B and inference-arm summaries across all 100 items and 3 processes, and the definitions of `cost_inventory_ready_score` and `adaptation_cost_ready_score`.
 
 ## WAS THAT CHECKED
-No—this cannot be determined from the provided excerpt. The artifact JSON cuts off mid-key inside the 8th of 11 benchmarks (`prmbench`) under `conformal_certification_regime_summary`, omitting 8 elided entries of `authenticated_audit_references`, the remaining 3 benchmarks in the conformal summary, and every top-level key alphabetically after `conformal_certification_regime_summary`—where the actual headline claim, `honest_verdict` field, primary decision-audit rows, gate computations, row-validity flags, and regime synthesis must reside. Crucially, the only partially visible quantitative section (`conformal_certification_regime_summary`) explicitly sets `"affects_gate": false` on `summ` and `fever`, confirming that the visible conformal results do not determine the primary gate. Within that partial non-gate slice, `localized_contrastive_energy` fails to certify at `primary_alpha: 0.1` on `summ`, `fever`, `tool`, `nlifever`, and `prmbench`, and on `readme` where it certifies at `0.1` the baseline `probability_length_rich` beats it on both coverage and accepted error; meanwhile `fever` has `"target_certificate_claimed": true` inside the secondary `safer_clopper_pearson_cal150` comparison block at alpha `0.4` despite noting unestablished sampling assumptions. Without the truncated gate-bearing rows and synthesis fields, none of the core checks (gate construction, full 11-benchmark comparator results, leakage/in-sample checks, and row-validity filtering) can be completed.
+No — it cannot be verified from the provided excerpt. Every technical and validity check visible in the excerpt passes (`all_prep_tensors_equal`, `max_cross_process_prob_diff`, `native_decision_parity_rate`, `owned_statement_coverage`, `adaptation_guard_overhead` noninterference/readback/zero TEST300 label access, all 3 visible `gate_check_summary` entries, and 200 completed forward calls with 0 failures in all 3 `current_work_receipts`), while the sole visible failure (`health_run` / `repository_health`, exit code `-15`) explicitly has `affects_gate: false`. Although whole-process `current_work_receipts` durations show the middle process (`run_id: "1"`, the `reused` arm per `methodology`) was not faster than the two `uncached` processes (`346.61s` vs `342.79s` and `346.34s`) and `amdahl_ceiling_summary` shows `frozen_LLM` consumes `2.328s` of `3.365s` per-item service time (capping non-LLM speedup at `1.445x`), the excerpt never states what triggered `complete_disqualified_v842_acl_complete_cost` or set both readiness scores to `0`. The provided JSON lacks: (1) the 8 elided entries in `gate_check_summary`, (2) the full `methodology` string (cut off at 516 chars), (3) all `per_unit_rows` past the mid-object truncation of entry 2 of `process: 0` (missing the remaining items of process 0 and all rows for processes 1 and 2), and (4) every top-level key alphabetically after `per_unit_rows`, where the disqualification reason, readiness rubric, and aggregate cost/arm summaries would appear.
 
 ## EVIDENCE
-- `"MODEL_SPECS": []`, `"aggregation_only": true`, `"benchmark_count": 11`, `"... 8 more entries elided ..."`
-- `"conformal_certification_regime_summary"`, `"affects_gate": false`, `"primary_arm": "localized_contrastive_energy"`, `"primary_alpha": 0.1`
-- `"benchmark": "dialogue"`, `"available": false`, `"benchmark": "qa"`, `"available": false`
-- `"benchmark": "readme"`, `"localized_contrastive_energy"`, `"0.1"`, `"calibration_certified": true`, `"accepted_count": 84`, `"accepted_error": 0.09523809523809523`
-- `"benchmark": "readme"`, `"probability_length_rich"`, `"0.1"`, `"calibration_certified": true`, `"accepted_count": 119`, `"accepted_error": 0.03361344537815126`
-- `"benchmark": "fever"`, `"fst_cp_cal150"`, `"target_certificate_claimed": false`, `"safer_clopper_pearson_cal150"`, `"target_certificate_claimed": true`, `"affects_gate": false`
-- `"benchmark": "prmbench"`, `"expected_wrong_submission_lo`
+- `honest_verdict`: `"complete_disqualified_v842_acl_complete_cost"`
+- `adaptation_cost_ready_score`: `0`
+- `cost_inventory_ready_score`: `0`
+- `gate_check_summary`: `"name": "ast_importers"`, `"name": "owned_pytest"`, `"name": "coverage_combine"`, `"passed": true`, `"... 8 more entries elided ..."`
+- `health_run`: `"affects_gate": false`, `"name": "repository_health"`, `"exit_code": -15`, `"passed": false`
+- `all_prep_tensors_equal`: `true`, `max_cross_process_prob_diff`: `0.0`, `native_decision_parity_rate`: `1.0`, `owned_statement_coverage`: `"percent_covered": 100.0`
+- `adaptation_guard_overhead`: `"noninterference": true`, `"readback_exact": true`, `"test300_label_access_count": 0`, `"scope": "Released TRAIN300 durable KAN-CL and causal diagnostic guards; no held-out efficacy or paper reproduction claim"`
+- `current_work_receipts`: `"current_run_id": "0"` with `"duration_s": 342.791299568`, `"current_run_id": "1"` with `"duration_s": 346.607531642`, `"current_run_id": "2"` with `"duration_s": 346.342572216`, `"forward_calls_completed": 200`, `"generation_calls_completed": 0`, `"inference_substrate_class": "model_load_no_generation"`
+- `amdahl_ceiling_summary`: `"component": "frozen_LLM"`, `"component_s": 2.3283227780166666`, `"complete_service_s": 3.3649489034225915`, `"component": "all_non_LLM_with_frozen_LLM"`, `"amdahl_ceiling": 1.4452244058226984`, `"local_speedup_claim": false`
+- `evaluator_vault_opened`: `false`, `generated_tokens`: `0`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9964_v840_capstone.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is an administrative capstone reconciliation and receipt artifact (`no_model_load`), not a comparative scientific experiment, so there is no scientific or comparative efficacy claim to refute. Its administrative reconciliation receipt would be refuted only if upstream artifacts failed hash/identity authentication (`authentication_issues`, `identity_issues`, or `missing_upstream_slots` non-empty), if owned-code gates in `gate_check_summary` failed, or if upstream scientific nulls/disqualifications were converted into inferred scientific wins. Note that the artifact excerpt omits 10 of 13 `outcome_rows` and 7 of 10 `gate_check_summary` entries and is truncated inside `runner_identity`; it also performs no new model inference or baseline comparisons, and its non-gating `health_run` suites (`historical_e2e`, `repository_health`) timed out.
-
-## WAS THAT CHECKED
-Yes, for the administrative receipt conditions visible in the artifact: input authentication and slot presence are checked in `authentication_issues`, `identity_issues`, and `preconditions_checked`; owned-code tests, lint, AST importer checks, and 100% statement coverage are checked in `gate_check_summary` and `owned_statement_coverage`; legacy FoVer G1-G4 gates are checked via `scripts/publication_gate.py --json` in `publication_gate_snapshot` while `current_science_paper_ready` is explicitly `false`; and all scientific summaries (`mmlupro_science_summary`, `mmlupro_cost_summary`, `eleven_benchmark_synthesis_summary`) and `continuation_decisions` preserve `null` and `disqualified` dispositions with `scientific_success_inferred: false`. Comparative baselines are not checked because no comparative claim is made, and the elided `outcome_rows` and `gate_check_summary` entries cannot be independently verified from the truncated excerpt alone.
-
-## EVIDENCE
-- `"claim_scope": "Administrative reconciliation only; no scientific success inferred."`
-- `"honest_verdict": "complete_positive_v840_reconciliation"`
-- `"inference_substrate": "no_model_load_v840_capstone"`
-- `"inference_substrate_class": "no_model_load"`
-- `"MODEL_SPECS": []`
-- `"forward_calls": 0`
-- `"generated_tokens": 0`
-- `"model_loads": 0`
-- `"operation": "authenticate_and_reconcile_twelve_upstream_slots"`
-- `"current_measurement": false`
-- `"scientific_success_inferred": false`
-- `"current_science_paper_ready": false`
-- `"reconciliation_ready_score": 1`
-- `"authentication_issues": []`
-- `"identity_issues": []`
-- `"authenticated_inputs": true`
-- `"missing_upstream_slots": []`
-- `"savings_claim": null`
-- `"disposition": "null"`
-- `"disposition": "disqualified"`
-- `"retry_honest_null_as_win": false`
-- `"paper_ready": true`
-- `"unmet_gates": []`
-- `"affects_gate": false`
-- `"percent": 100.0`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9965_v841_contract.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is a milestone scaffolding and contract-receipt artifact (`exp9965-contract`) that loads no model, runs no inference, evaluates no dataset or comparator arm, and makes no comparative or scientific claim. As an operational readiness receipt, its contract certification would be falsified by any failing gating check among the 10 required milestone checks, a SHA256 mismatch on retained assets or embedded YAML byte parity, an unexpected modification to shared modules, or unequal parsed manifest values. A broader claim of full repository test-suite health would be refuted by the two `health_run` timeouts (`historical_e2e` and `repository_suite` killed with exit code `-9` at the 60s per-suite cap), which is not claimed because `health_run` is explicitly excluded from the current-milestone gate; likewise, no speedup claim is made for cached manifest loading (where cached time exceeded uncached time).
-
-## WAS THAT CHECKED
-Not applicable for a comparative or empirical method claim, as the artifact contains no model, evaluation corpus, or rival baseline. For the operational contract receipt itself, yes within its stated current-milestone scope: the artifact records `gate_check_summary` (10 of 10 required checks passed, including owned tests, AST importers, and ruff), 100% statement coverage on the three owned contract files, `preconditions_checked` (310 entries, with 307 elided in this excerpt), `per_unit_rows` (320 entries, with 317 elided in this excerpt), SHA256 references for 12 retained assets, and explicit disqualification of `experiment_9961` from readiness authority. Full repository health was attempted in `health_run` but neither suite completed within the 120s wall-time cap.
-
-## EVIDENCE
-- `task_id` is `"exp9965-contract"` and `runner` is `"v841_read_only_contract_cpu"`
-- `honest_verdict` is `"complete_positive_v841_contract"` and `verdict_class` is `"positive"`
-- `inference_substrate` is `"no_model_load_v841_contract"`, `inference_substrate_class` is `"no_model_load"`, and `target_model` is `"not_applicable_no_model_load"`
-- `MODEL_SPECS` is `[]`, `generated_tokens` is `0`, and `label_access_count` is `0`
-- `methodology` is `"SHA256 authority authentication, byte-exact queue parity, direct retained assets and deterministic cold reduction; no model inference."`
-- `gate_policy` is `"current_milestone_only_v1"` and `gate_check_summary` records `checked` `10`, `complete` `true`, `passed` `10`
-- `contract_ready_score` is `1` and `owned_statement_coverage` records `complete` `true` and `percent` `100.0`
-- `cached_manifest_profile` records `affects_gate` `false`, `parsed_values_equal` `true`, `cached` `0.0028036281000822783`, and `uncached` `0.0014686891809105873`
-- `health_run` records `affects_gate` `false`, `timeouts` containing `"historical_e2e"` and `"repository_suite"`, `passed` `false`, `timed_out` `true`, and `actual_exit` `-9`
-- `diagnostic_v840_exp9961_summary` records `experiment_id` `9961`, `disposition` `"disqualified"`, and `readiness_authority` `false`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9966_v841_acl_cohort_authority.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-There is no comparative or scientific efficacy claim to refute: this is a dataset-synthesis scaffolding and receipt artifact that halted in a blocked state before materializing a cohort or running any model inference. The only operational status recorded—that cohort materialization was blocked due to an official test eligibility mismatch and nothing was sealed—would be refuted if `observed_eligible_official_test_count` equaled `requested_official_test_count` (78), or if a non-empty cohort, public roster, or evaluator vault had been materialized despite the blocked status. Independently recounting all 79 official test rows is not possible from this excerpt because 900 entries of `per_unit_rows` are elided.
-
-## WAS THAT CHECKED
-Yes for the operational block, and not applicable for comparative scientific claims because no model, method, or baseline was evaluated. The artifact records the eligibility count mismatch (`79` vs `78`), confirms zero materialized cohort/split counts and null roster/vault references, explicitly labels the 903 diagnostic rows as `UNSEALED` non-cohort candidates, and passes its owned test, lint, AST importer, and outside-checkout cold-replay gates (while repository-wide health checks timed out with `affects_gate` set to `false`). Full row-level verification of the 79 official test rows is absent from this truncated excerpt due to elision in `per_unit_rows`.
-
-## EVIDENCE
-- `"task_classification": "synthesis_only"`
-- `"scientific_efficacy_measured": false`
-- `"inference_substrate_class": "no_model_load"`
-- `"MODEL_SPECS": []`
-- `"generated_tokens": 0`
-- `"inference_invoked": false`
-- `"weights_loaded_for_inference": false`
-- `"vocab_only": true`
-- `"verdict_class": "blocked"`
-- `"honest_verdict": "blocked_v841_acl_source_eligibility_mismatch"`
-- `"blocking_reason": "Pinned source eligibility does not reproduce the required 78 official test rows; no public roles or private evaluator vault were materialized"`
-- `"requested_official_test_count": 78`
-- `"observed_eligible_official_test_count": 79`
-- `"acl_cohort_authority_ready_score": 0`
-- `"cohort_size": 0`
-- `"official_test_count": 0`
-- `"public_roster_reference": null`
-- `"evaluator_vault_reference": null`
-- `"evaluator_vault_unopened": true`
-- `"roles_sealed_before_label_access": false`
-- `"diagnostic_rows_scope": "Eligible candidates only; UNSEALED means these rows are not a cohort"`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9967_pad1024_runtime_determinism.json
-
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-There is no empirical or comparative claim to refute: this is a pre-execution gate-check receipt recording that experiment 9967 did not run because an upstream prerequisite gate failed. As a gate receipt, it would only be contradicted if every entry in `gates_evaluated` had `passed` equal to `true` while reporting a blocked status, or if the referenced upstream artifact actually recorded `acl_cohort_authority_ready_score` equal to `1` rather than `0` (the artifact contains no runtime qualification measurements, canary trials, parity checks, CPU reference correlations, or GPU VRAM telemetry).
-
-## WAS THAT CHECKED
-Yes, for the prerequisite gate check itself: `gates_evaluated` records both upstream checks evaluated at `conductor_pre_gate`, with one passing (`exp9965-contract`) and one failing (`exp9966-acl-cohort-authority`), consistent with `gate_check_summary`, `blocked_diagnostic_contract`, and `honest_verdict`. No runtime qualification experiment was run (`duration_s` is `0.0`, `status` is `"blocked"`), so none of the qualification criteria named in `title` were tested or claimed.
-
-## EVIDENCE
-- `schema`: `"blocked_gate_check_v1"`
-- `status`: `"blocked"`
-- `duration_s`: `0.0`
-- `honest_verdict`: `"blocked_gate_check_failed"`
-- `blocked_at_layer`: `"conductor_pre_gate"`
-- `gate_check_summary`: `"1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1)"`
-- `failed_upstream`: `"exp9966-acl-cohort-authority"`
-- `failed_field`: `"acl_cohort_authority_ready_score"`
-- `failed_expected`: `1`, `failed_observed`: `0`
-- `gates_evaluated`: first entry has `upstream`: `"exp9965-contract"`, `passed`: `true`; second entry has `upstream`: `"exp9966-acl-cohort-authority"`, `passed`: `false`
-
-## RECOMMENDATION
-KEEP
-
-## experiment_9968_v841_victris_counterfactual_cgm_ebr.json
+## experiment_9991_v842_acl_rust_parity.json
 
 **CLAIM_SUPPORTED**
 
@@ -237,64 +236,26 @@ KEEP
 CLAIM_SUPPORTED
 
 ## THE HEADLINE CLAIM
-The artifact reports a complete null on external arena strength while claiming only that the offline finite controller passes bounded offline qualification checks (synthetic conformal Elo coverage, 1000 ms tick-latency budget, EBR convergence, and milestone validation gates).
+An independent zero-unsafe pure-Rust float64 replay implementation (`contrastive_energy_9991`) achieves numerical and decision parity with the Python reference implementation across 840 ACL items (TRAIN300, CAL240, TEST300), 22 frozen item heads, and 3 token heads, with a descriptive 3.00x single-CPU batch speedup.
 
 ## WHAT WOULD REFUTE IT
-1. The offline qualification claim would be refuted if any of its checked criteria failed in the artifact's own data: empirical coverage on the separate evaluation seed failing conformal bounds (`conformal_elo_summary.passed` false), any tick exceeding the 1000 ms budget (`max_tick_ms` > `external_reply_budget_ms` or `external_1000ms_budget_passed` false), EBR iterations hitting the cap of 32 without satisfying `gradient_norm <= 0.0001`, or any owned milestone validation gate (`owned_pytest`, `cold_replay`, `adversarial`, `row_lint`, `strict_mypy`, `ruff`, `ruff_format`, `spec_coverage`) exiting non-zero.
-2. The honest-null claim would be refuted if the artifact emitted a positive verdict or `arena_strength_established` true without an installed arena simulator, non-zero held-out matches, and a serious baseline rival to beat (all of which the artifact lacks and explicitly disclaims).
+Any of the following observations in the parity comparison would falsify the claim: (1) `decision_agreement_rate < 1.0` on any item head, split, or token head; (2) floating-point discrepancies (`max_abs_prob_diff`, `max_abs_dscp_pvalue_diff`, or `token_max_abs_diff`) substantially exceeding IEEE-754 float64 rounding tolerance; (3) exact `0.0` differences across all heads and splits or missing Rust execution receipts suggesting Python was compared against itself rather than an independent Rust run; (4) missing/excluded splits, heads, or invalid rows hidden from the aggregate; (5) non-zero `unsafe_block_count` or failing owned parity tests; or (6) parity failures inside the downstream procedures listed in `methodology` (FST-CP, SCRC, SAFER, SCoRE, CiteGuard Span-FDR BH/BY, HG-CRC, frozen CSA certificates, CLIFT, e-Closure, and byte-aligned spans).
 
 ## WAS THAT CHECKED
-Yes.
-- Conformal Elo coverage was checked in `conformal_elo_summary` across 42 archived generations (`generation_count` = 42, 861 pairwise synthetic matchups) using disjoint calibration and evaluation seeds (`calibration_seed` = 9969, `calibration_n` = 1302 vs. `evaluation_seed` = 9970, `evaluation_n` = 2688), yielding non-trivial per-generation coverage (e.g., 55/64, 64/64, 60/64) and `passed` = true, explicitly labeled `offline_synthetic_not_arena_strength`.
-- Latency was checked across 24 `tick_samples_ms` (`max_tick_ms` = 0.6745 ms <= 1000.0 ms, `external_1000ms_budget_passed` = true), and EBR convergence was checked in `ebr_stopping_summary` (14 iterations, `reason` = `gradient_norm`).
-- Owned validation gates were checked in `validation` (all 8 exited 0) and `owned_statement_coverage` (100.0%).
-- The artifact lacks an installed arena simulator, held-out matches, neural models, visual labels, and live comparative rivals, and appropriately records `verdict_class` = `null`, `honest_verdict` = `complete_null_victris_v42_counterfactual_cgm_ebr`, and `arena_strength_established` = false; the identical frozen `fixture_utility_mean` across shown versions (3.551968808637401) and zero `cgm_arbitration_summary` margins are consistent with this null rather than contradicting it. (Repo-wide `health_run` checks `health_e2e` and `health_python` timed out at the 150 s limit, but `health_run.affects_gate` is explicitly false under `gate_policy` `current_milestone_only_v1`.)
+Yes, across all 840 items (`TRAIN300` = 300, `CAL240` = 240, `TEST300` = 300), all 22 item heads, and all 3 token heads in `parity_breakdown`, backed by an actual execution receipt for the compiled Rust binary (`current_work_receipts`) and passing owned tests/coverage (`gate_check_summary`, `owned_statement_coverage`, and `cold_replay`). Non-zero ULP-level differences varying by head and split (`5.55e-17` to `7.77e-16` for probabilities, `7.77e-16` to `1.33e-15` for DS-CP p-values, and `1.11e-16` to `3.33e-16` for token heads) confirm two independent float64 computations were compared, while `decision_agreement_rate` is `1.0` everywhere and no model inference or label access is claimed (`verifier_is_oracle` is `false`, `label_access_count` is `0`, and `descriptive_batch_speedup_x` is explicitly scoped as descriptive-only). One minor limitation: the top-level `parity_breakdown` reports probabilities, DS-CP p-values, token-head diffs, and aggregate `decision_agreement_rate` rather than separate per-procedure numeric breakdowns for FST-CP, SCRC, SAFER, SCoRE, Span-FDR BH/BY, HG-CRC, CSA, CLIFT, e-Closure, or byte-aligned spans (per-unit details live in the referenced `per_unit_rows.json`), and repository-wide `health_run` checks failed/timed out outside the milestone gate (`affects_gate: false`). Neither contradicts the parity claim.
 
 ## EVIDENCE
-- `honest_verdict`: `"complete_null_victris_v42_counterfactual_cgm_ebr"`
-- `verdict_class`: `"null"`
-- `claim_scope`: `"offline finite-controller qualification; no external arena-strength evidence"`
-- `arena_sim_installed`: `false`, `arena_strength_established`: `false`, `heldout_matches_played`: `0`, `heldout_rows`: `[]`
-- `verifier_is_oracle`: `false`, `inference_substrate`: `"no_model_load_victris_v42"`, `task_classification`: `"synthesis_only"`
-- `methodology` -> `limitations`: `"no neural models, visual labels or external matches"`, `scope`: `"bounded tactical adaptations with frozen historical fixture utilities"`
-- `conformal_elo_summary` -> `evidence_scope`: `"offline_synthetic_not_arena_strength"`, `calibration_n`: `1302`, `calibration_seed`: `9969`, `evaluation_n`: `2688`, `evaluation_seed`: `9970`, `passed`: `true`
-- `per_unit_rows` -> `covered_n`: `55`, `64`, `60`, `evaluation_n`: `64`, `fixture_utility_mean`: `3.551968808637401`, `passed`: `true`
-- `external_1000ms_budget_passed`: `true`, `external_reply_budget_ms`: `1000.0`, `max_tick_ms`: `0.6745271384716034`
-- `ebr_stopping_summary` -> `criterion`: `"gradient_norm <= 0.0001; finite iteration cap 32"`, `iterations`: `14`, `reason`: `"gradient_norm"`
-- `validation` -> `"owned_pytest"`, `"ruff"`, `"ruff_format"`, `"strict_mypy"`, `"spec_coverage"`, `"cold_replay"`, `"adversarial"`, `"row_lint"` all with `exit_code`: `0`; `owned_statement_coverage` -> `percent`: `100.0`
-- `gate_policy`: `"current_milestone_only_v1"`, `health_run` -> `affects_gate`: `false`, `timed_out`: `true`
-- `victris_v42_ready_score`: `1`
+- `honest_verdict`: `"complete_positive_v842_acl_rust_parity"`, `verdict_class`: `"positive"`, `acl_rust_parity_ready_score`: `1`, `verifier_is_oracle`: `false`
+- `current_work_receipts` executes `"/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_9991"` (`name`: `"rust_evaluation"`, `exit_code`: `0`, `passed`: `true`, `wall_time_s`: `1.6178104800637811`) with `unsafe_block_count`: `0` and `label_access_count`: `0`
+- `item_count`: `840`, `head_count`: `22`, `token_head_count`: `3`, `per_unit_rows` `row_count`: `840`, with every item head in `parity_breakdown` reporting `CAL240` (`item_count`: `240`), `TEST300` (`item_count`: `300`), and `TRAIN300` (`item_count`: `300`)
+- `decision_agreement_rate`: `1.0` overall and on every listed item head, split, and token head
+- Non-zero machine-epsilon diffs confirming independent float64 evaluation: `max_abs_prob_diff_all_heads`: `7.771561172376096e-16` (from `svgp_kan_energy` `TEST300`), `length_only` `max_abs_prob_diff`: `5.551115123125783e-17`, `probability_length_rich` `TRAIN300` `max_abs_dscp_pvalue_diff`: `1.3322676295501878e-15`, and `token_max_abs_diff`: `3.3306690738754696e-16`
+- Timing explicitly qualified: `python_batch_ms`: `3207.6480861287564`, `rust_batch_ms`: `1067.794765`, `descriptive_batch_speedup_x`: `3.0039930811318`, `timing_scope`: `"single CPU float64 batch; excludes IO and process startup; descriptive only"`
+- Owned gates passed: `owned_pytest` (`passed`: `true`, `exit_code`: `0`), `owned_statement_coverage` `percent_covered`: `100.0`, while `health_run` carries `affects_gate`: `false` under `gate_policy`: `"current_milestone_only_v1"`
 
 ## RECOMMENDATION
 KEEP
 
-## experiment_9978_v841_capstone.json
+## experiment_9992_v842_capstone.json
 
-**NO_CLAIM**
-
-## VERDICT
-NO_CLAIM
-
-## THE HEADLINE CLAIM
-no claim
-
-## WHAT WOULD REFUTE IT
-This is an administrative reconciliation and receipt artifact for a blocked milestone, making no comparative or scientific efficacy claim; there is no scientific headline to falsify. At the administrative level, its blocked-reconciliation accounting would only be refuted if upstream producer artifacts were misclassified (for example, blocked or missing slots promoted as scientific wins, or valid upstream evidence silently dropped), if the 11 elided rows in `outcome_rows` / `rows` contradicted the blocked, missing, or null domain summaries, or if downstream consumers treated the historical G1-G4 `paper_ready` flag as a current V841 scientific claim despite `current_science_paper_ready` being `false`. The artifact lacks any model evaluation, empirical measurements, comparator arms, or the 11 elided slot rows and external hashed sidecars.
-
-## WAS THAT CHECKED
-No empirical hypothesis, held-out generalization metric, or rival baseline was checked, because no model was loaded and every domain summary records `current_measurement: false` and `scientific_success_inferred: false`. Administrative slot reconciliation, producer flag checks, and owned code checks (`owned_tests`, `ast_importer_check`, `ruff`, `owned_statement_coverage`) were run and passed, while the non-gating `health_run` checks (`historical_e2e`, `repository_health`) timed out (`exit_code: -9`). The `publication_gate_snapshot` (`G1`–`G4`, `paper_ready: true`) checks only the separate prior FoVer artifact (`experiment_2850_fover_dual_condition_integrity_v4.json`), explicitly separated from V841 by `current_science_paper_ready: false` and `continuation_decisions.publication.disposition: "missing"`. Independent verification of the 11 elided rows and external sidecar files is not possible from this excerpt alone.
-
-## EVIDENCE
-- `"honest_verdict": "blocked_v841_upstream_reconciliation"`
-- `"verdict_class": "blocked"`
-- `"claim_scope": "Administrative reconciliation only; no scientific success inferred."`
-- `"task_classification": "synthesis_only"`
-- `"inference_substrate": "no_model_load_v841_capstone"`, `"inference_substrate_class": "no_model_load"`, `"target_model": "not_applicable_no_model_load"`, `"MODEL_SPECS": []`
-- `"operation": "authenticate_and_reconcile_thirteen_upstream_slots"`, `"forward_calls": 0`, `"generated_tokens": 0`, `"model_loads": 0`
-- `"effective_independent_groups": 0`, `"unit": "administrative outcome slots"`, `"reconciliation_ready_score": 1`
-- `"current_science_paper_ready": false`, `"paper_ready": true`, `"verifier_is_oracle": false`
-- `"current_measurement": false` and `"scientific_success_inferred": false` across `"acl_cohort_and_shards_summary"`, `"acl_cost_summary"`, `"acl_rust_parity_summary"`, `"acl_science_summary"`, `"pad1024_runtime_summary"`, `"shifted_learning_summary"`, `"twelve_benchmark_mycelium_summary"`, and `"victris_summary"`
-- `"disposition": "blocked"` (`"acl_cohort_and_shards_summary"`, `"pad1024_runtime_summary"`), `"disposition": "missing"` (`"acl_cost_summary"`, `"acl_rust_parity_summary"`, `"acl_science_summary"`, `"shifted_learning_summary"`, `"twelve_benchmark_mycelium_summary"`), and `"disposition": "null"` with `"arena_strength_established": false` (`"victris_summary"`)
-
-## RECOMMENDATION
-KEEP
+**NOT_REVIEWED_BUDGET**

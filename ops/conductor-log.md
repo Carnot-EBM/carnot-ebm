@@ -24220,3 +24220,4 @@ code |
 | 2026-12-08 20:55 UTC | Exp9990: Benchmark qualified native flash_attn=Tru | OK | 100 passed, 1 warning in 21.55s |
 | 2026-12-08 21:33 UTC | Exp9991: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 98 passed, 1 warning in 60.82s (0:01:00) |
 | 2026-12-08 21:51 UTC | Exp9992: Unconditionally reconcile all 14 V842 out | OK | 133 passed, 1 warning in 15.40s |
+| 2026-12-08 23:23 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
