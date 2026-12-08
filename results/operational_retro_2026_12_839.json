@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.839",
+  "generated_at": "2026-12-08T00:31:01Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 48.6,
+  "experiments_completed": 7,
+  "compute_bound_experiments_count": 4,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9944: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 11.5,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9943: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.76,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9942: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.73,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9939: Qualify 13-task V839 contract with read-only historical_contract_inputs",
+      "duration_minutes": 6.08,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9940: Seal 900 completely unexposed unique-question_id non-executable expert-",
+      "duration_minutes": 4.04,
+      "compute_bound": true
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.12.839 completed 7 experiments in 48.6 minutes, including 4 tagged compute-bound. The longest compute-bound tasks were Exp9944 (11.5 minutes), Exp9943 (10.76 minutes), and Exp9942 (10.73 minutes), each labeled deterministic dual-pass frozen-model collection. Phase costs, GPU efficiency, and parallel-model runner use cannot be determined from the supplied data.",
+  "bottlenecks_identified": [
+    "Exp9944, Exp9943, and Exp9942 were the longest compute-bound entries. Their labels describe deterministic dual-pass collection. The data cannot attribute their elapsed time to model loading, inference, output writes, or validation.",
+    "Disk-mtime reconstruction provides elapsed estimates but no phase breakdown. The live git-log timing path found no commits, so it cannot establish which execution phases offer removable overhead.",
+    "GPU monitoring: no data available this milestone. This observation gap prevents a GPU-efficiency assessment; no GPU-idle bottleneck is established."
+  ],
+  "improvements_suggested": [
+    "Write task-linked monotonic phase events for launch, model load, input preparation, inference, output writes, and validation. Use these events to replace disk-mtime estimates and identify avoidable overhead.",
+    "After profiling, trial a persistent frozen-model worker with reusable input preparation for collection tasks like Exp9942, Exp9943, and Exp9944. Check deterministic output identity and measure complete wall time before adoption.",
+    "Attach GPU utilization samples and monitor-availability status to compute-bound task events. Record unavailable readings as unknown; synthesis-only work does not require GPU activity.",
+    "Record concurrently loaded models and the selected runner. Check DualGPURunner only when multiple models load in parallel; a single GGUF model correctly uses a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument collection phases with task-linked monotonic events so the next milestone can target measured overhead.",
+    "Use the phase measurements to test persistent model and preparation reuse, with deterministic parity and complete wall-time checks.",
+    "Capture GPU availability, utilization, model concurrency, and runner selection together so efficiency and runner compliance become auditable."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked false GPU-idle flag is preserved; absent monitoring, it cannot demonstrate efficient GPU use. Concurrent-model counts and runner traces: no data available this milestone; dual-pass collection alone cannot establish parallel models or a DualGPURunner failure. The savings value is an unmeasured placeholder rather than a forecast; acceptance criteria also have no data available this milestone."
+}

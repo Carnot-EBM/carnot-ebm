@@ -8180,3 +8180,11 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 - theme: Operational efficiency of complete-service benchmarking and deterministic dual-pass collection.
 - key result: Completed 13 experiments in 78.2 minutes, including 6 compute-bound tasks. Missing phase spans and GPU monitoring prevent a utilization diagnosis or a measured savings claim.
 - acceptance: no data available this milestone (met/total acceptance criteria were not supplied).
+
+
+### Milestone 2026.12.839
+
+- exp_range: exp9939-exp9944 (bounds of named timing entries only; full completed range: no data available this milestone)
+- theme: Operational cost of deterministic dual-pass frozen-model collection.
+- key result: Exp9944, Exp9943, and Exp9942 took longest; phase causes, GPU efficiency, and parallel-model runner compliance remain unverified.
+- acceptance: unknown/unknown criteria met; no data available this milestone.
