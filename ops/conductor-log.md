@@ -24207,3 +24207,4 @@ code |
 | 2026-12-08 13:12 UTC | Plan milestone 2026.12.842 | OK | 14 tasks proposed |
 | 2026-12-08 13:30 UTC | Milestone 2026.12.842 activated | OK | 14 tasks queued |
 | 2026-12-08 13:50 UTC | Exp9979: Qualify 14-task V842 contract with read-o | OK | 188 passed, 1 warning in 143.67s (0:02:23) |
+| 2026-12-08 14:05 UTC | Exp9980: Seal 840 completely unexposed unique-cont | OK | 98 passed, 1 warning in 13.18s |
