@@ -24176,3 +24176,4 @@ code |
 | 2026-12-08 03:51 UTC | Exp9954: Collect deterministic dual-pass L_pad=512 | OK | 105 passed, 1 warning in 26.56s |
 | 2026-12-08 04:14 UTC | Exp9955: Collect deterministic dual-pass L_pad=512 | OK | 105 passed, 1 warning in 25.69s |
 | 2026-12-08 04:34 UTC | Exp9956: Collect deterministic dual-pass L_pad=512 | OK | 112 passed, 1 warning in 20.96s |
+| 2026-12-08 04:54 UTC | Exp9957: Clean 900-item MMLU-Pro admission across  | OK | 108 passed, 1 warning in 38.98s |
