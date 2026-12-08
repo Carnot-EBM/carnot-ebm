@@ -24123,3 +24123,9 @@ code |
 | 2026-12-07 23:26 UTC | Exp9942: Collect deterministic dual-pass L_pad=512 | OK | 101 passed, 1 warning in 18.59s |
 | 2026-12-07 23:45 UTC | Exp9943: Collect deterministic dual-pass L_pad=512 | OK | 101 passed, 1 warning in 18.76s |
 | 2026-12-08 00:08 UTC | Exp9944: Collect deterministic dual-pass L_pad=512 | OK | 96 passed, 1 warning in 20.27s |
+| 2026-12-08 00:11 UTC | Exp9945: Admit all 900 unexposed MMLU-Pro dual-pas | GATE_BLOCK | gate-unsat(final): 3 of 4 gate(s) failed; first failure: exp9942-mmlupro-logits-a.mmlupro_logits_a_ready_score (actual=0 == expected=1) |
+| 2026-12-08 00:13 UTC | Exp9946: Fit and seal 21 prospective TIGER-Lab/MML | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9945-mmlupro-admission) |
+| 2026-12-08 00:13 UTC | Exp9947: Run TAUTOLOGY-clean cross-domain FR-11 sh | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9945-mmlupro-admission) |
+| 2026-12-08 00:13 UTC | Exp9948: Authenticate Exp9946/Exp9947 seals, open | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9945-mmlupro-admission, exp9946-mmlupro-prospective-energy, exp9947-mmlupro-shifted-self-learning) |
+| 2026-12-08 00:13 UTC | Exp9949: Benchmark native flash_attn=True L_pad=51 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9946-mmlupro-prospective-energy, exp9947-mmlupro-shifted-self-learning) |
+| 2026-12-08 00:13 UTC | Exp9950: Implement TAUTOLOGY-clean zero-unsafe pur | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9945-mmlupro-admission, exp9946-mmlupro-prospective-energy) |
