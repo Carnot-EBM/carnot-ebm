@@ -24178,3 +24178,4 @@ code |
 | 2026-12-08 04:34 UTC | Exp9956: Collect deterministic dual-pass L_pad=512 | OK | 112 passed, 1 warning in 20.96s |
 | 2026-12-08 04:54 UTC | Exp9957: Clean 900-item MMLU-Pro admission across  | OK | 108 passed, 1 warning in 38.98s |
 | 2026-12-08 05:10 UTC | Exp9958: Fit and seal 21 prospective MMLU-Pro item | OK | 99 passed, 1 warning in 19.10s |
+| 2026-12-08 05:25 UTC | Exp9959: Run TAUTOLOGY-clean cross-domain FR-11 sh | OK | 96 passed, 1 warning in 62.59s (0:01:02) |
