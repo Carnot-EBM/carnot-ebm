@@ -377,3 +377,4 @@ of truth, not this line.)
 | 2026-12-06 | experiment_claim_audit | experiment_9897_v835_summ_complete_cost.json | CLAIM_OVERSTATED | OPEN | |
 | 2026-12-07 | qa_layer_authenticity_audit | adversarial_verify.py::_moat_rigor_claims_win | REAL_BUG | OPEN | |
 | 2026-12-07 | qa_layer_authenticity_audit | adversarial_verify.py::_moat_rigor_has_paired_significance | REAL_BUG | OPEN | |
+| 2026-12-08 | qa_layer_authenticity_audit | adversarial_verify.py::_has_s2_schema_signal | REAL_BUG | OPEN | |
