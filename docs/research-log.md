@@ -8196,3 +8196,11 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 - theme: Operational cost of native service benchmarking and frozen-model dual-pass logit collection.
 - key result: Completed 13 experiments in 81.1 minutes; missing phase and GPU observations prevent a diagnosis of avoidable delay or utilization efficiency.
 - acceptance: unknown/unknown criteria met — no data available this milestone for acceptance criteria or their outcomes.
+
+
+### Milestone 2026.12.841
+
+- exp_range: exp9965-exp9978 (recorded bounds only; supplied entries are exp9965, exp9966, exp9968 and exp9978).
+- theme: Profile reconciliation overhead and improve timing and GPU observability.
+- key result: The 4 recorded experiments span 25.8 reconstructed minutes; synthesis reconciliation is the largest profiling target, while compute-runtime causes, GPU efficiency and parallel-model runner engagement remain unknown.
+- acceptance: unknown/unknown criteria met (no data available this milestone).

@@ -1,0 +1,52 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.841",
+  "generated_at": "2026-12-08T11:23:32Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 25.8,
+  "experiments_completed": 4,
+  "compute_bound_experiments_count": 1,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9978: Unconditionally reconcile all 14 V841 outcomes (Exp9965-Exp9978), recom",
+      "duration_minutes": 10.11,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9966: Seal 840 completely unexposed unique-context span-labeled scientific-pa",
+      "duration_minutes": 7.05,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9965: Qualify 14-task V841 contract with read-only historical_contract_inputs",
+      "duration_minutes": 5.58,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9968: Advance Victris FR-11 continuous self-learning to v42_exp9968 with Coun",
+      "duration_minutes": 3.08,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The 4 recorded experiments account for 25.8 minutes of reconstructed milestone wall time. Exp9966 was the only compute-bound entry at 7.05 minutes; Exp9978 was the longest recorded entry at 10.11 minutes and was synthesis-only. The supplied evidence lacks phase timings, GPU utilization, model concurrency and runner selection, so runtime causes, compute efficiency and DualGPURunner engagement remain unknown.",
+  "bottlenecks_identified": [
+    "Exp9978 synthesis-only reconciliation took 10.11 minutes, the largest observed duration and the first profiling target; the supplied evidence does not identify an expensive internal phase.",
+    "Exp9966 was the longest and only compute-bound entry at 7.05 minutes; preparation, model loading, inference and validation costs are not separated, so the reason for its duration is unknown.",
+    "GPU monitoring unavailable: no data available this milestone. This observability gap prevents assessing compute-bound utilization efficiency."
+  ],
+  "improvements_suggested": [
+    "Add a reconciliation phase-duration report separating artifact scanning, parsing, reduction, verification and publication. Use measured phase costs to evaluate caching unchanged parsed inputs while preserving validation; no cache benefit is established by this milestone's data.",
+    "Have retrospective tooling consume explicit experiment start/finish and phase-duration receipts, retaining disk-mtime reconstruction only as a labeled fallback.",
+    "Join GPU utilization, model concurrency and selected-runner telemetry to compute-bound phase timestamps. Check DualGPURunner engagement only when multiple models are loaded in parallel; a single-model task correctly uses a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Profile Exp9978 reconciliation phases before selecting an optimization.",
+    "Include direct experiment timing receipts in retrospective inputs to replace disk-mtime attribution where available.",
+    "Restore GPU monitoring and capture concurrent-model and runner-selection evidence for compute-bound tasks."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Use only the supplied milestone timing entries and locked fields; recorded task completion does not establish research success or acceptance coverage. GPU utilization: no data available this milestone; the locked gpu_idle_on_compute_bound_tasks=false value is preserved as instructed and does not demonstrate efficient utilization. No parallel-model or runner-selection evidence establishes a missed DualGPURunner engagement, and the savings estimate credits no savings because none were measured."
+}
