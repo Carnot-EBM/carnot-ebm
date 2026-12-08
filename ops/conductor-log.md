@@ -24215,3 +24215,4 @@ code |
 | 2026-12-08 18:04 UTC | Exp9985: Collect deterministic dual-pass L_pad=102 | OK | 94 passed, 1 warning in 23.99s |
 | 2026-12-08 18:46 UTC | Exp9986: Admit all 840 unexposed lettucedetect-acl | OK | 92 passed, 1 warning in 42.02s |
 | 2026-12-08 19:18 UTC | Exp9987: Fit and seal 22 prospective lettucedetect | OK | 100 passed, 1 warning in 47.17s |
+| 2026-12-08 19:37 UTC | Exp9988: Run TAUTOLOGY-clean cross-regime FR-11 sh | OK | 100 passed, 1 warning in 55.33s |
