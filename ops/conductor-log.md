@@ -24210,3 +24210,4 @@ code |
 | 2026-12-08 14:05 UTC | Exp9980: Seal 840 completely unexposed unique-cont | OK | 98 passed, 1 warning in 13.18s |
 | 2026-12-08 15:14 UTC | Exp9981: Qualify Carnot's first L_pad=1024 determi | OK | 105 passed, 1 warning in 20.55s |
 | 2026-12-08 15:37 UTC | Exp9982: Advance Victris FR-11 continuous self-lea | OK | 93 passed, 1 warning in 15.80s |
+| 2026-12-08 16:25 UTC | Exp9983: Collect deterministic dual-pass L_pad=102 | OK | 96 passed, 1 warning in 16.23s |
