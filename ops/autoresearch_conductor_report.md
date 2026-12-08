@@ -1,16 +1,16 @@
 # Autoresearch conductor round
 
-- started: 2026-12-08T09:22:33.555688+00:00
+- started: 2026-12-08T12:43:34.790598+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
-- iterations: 5
+- iterations: 4
 - accepted: 2
-- rejected: 3
+- rejected: 2
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8869
-- breaker_historical_tail_at_start: 2
+- breaker_invocation_start_position: 8874
+- breaker_historical_tail_at_start: 1
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 1
 - generator_exhausted: False
@@ -40,5 +40,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: tuning the two PCIB weights independently will improve `verifier_auroc` over equal weighting. Search `[0, 1]²`, then refine the best region using tie-aware training AUROC, with “incorrect” as the positive class.: Energy regression on: verifier_auroc
+- Hypothesis: `verifier_auroc` can improve by tuning the relative strength and direction of its two signals. Search a signed weight grid, then refine around the best training AUROC. Measure the defaults explicitly and reject constant predictions.: Time budget exceeded
 No hypothesis both won this round and committed cleanly.
