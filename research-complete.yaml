@@ -98633,3 +98633,107 @@ milestones:
       for V840 under current_milestone_only_v1'
     deliverable: results/experiment_9951_v839_capstone.json
     result: OK
+- id: 2026.12.840
+  title: V839 Retained Runtime, Unopened MMLU-Pro 8-Domain Cohort Authority (Exp9940), & 10-Source Transfer Heads (NLI-FEVER+Tool-Output+README+Summ+GSM-Plus+PRMBench+FEVER+QA+Dialogue+General),
+    Unified Verifier-Check Predicate Fixing V839 Info-Flag Disqualification (Exp9942-Exp9944) Across Clean 3-Shard L_pad=512
+    GPU1 MMLU-Pro Logits (Semantic Energy 2508.14496, Spilled Energy 2602.18671, CORTEX Residuals, Free-Energy Dispersion
+    2606.19404) & <=1e-12 Cross-Run Parity, 900-Item Admission & Sealed TEST300 Expert-Domain GAP-ORACLE-DISTINCT + 10-Source
+    Transfer + Pure-CAL240 FST-CP (with Multi-Alpha Monotonicity)/8-Domain HG-CRC/DS-CP/CSA/CLIFT/e-Closure + TOUCKAN Audit,
+    Cross-Domain Reasoning-vs-Factual Shifted Self-Learning (PRMBench vs NLI-FEVER -> MMLU-Pro, KAN-CL + Corrupted-Feedback
+    OCP Shadow), Qualified Native Service Cost (Shared-Prep A/B + GPU Telemetry) & Zero-Unsafe 21-Head Pure-Rust Parity, 11-Benchmark
+    Cross-Domain Regime Law Meta-Synthesis (V828-V840, N=3,200 Sealed TEST Items, Mycelium Stratification), and Victris v41
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-08'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9952-contract
+    title: 'Exp9952: Qualify 13-task V840 contract with read-only historical_contract_inputs.py (V780-V839 isolation), runner-entry
+      monotonic phase spans, unified verifier_check predicate (clean -1 and info-only 0), cached manifest parsing, and retain
+      12 passed upstream assets (Exp9774 runtime, Exp9940 unopened MMLU-Pro cohort authority, plus all 10 passed transfer
+      head authorities Exp9933-Exp9799)'
+    deliverable: results/experiment_9952_v840_contract.json
+    result: OK
+  - id: exp9953-victris-monotone-corrupted-ocp
+    title: 'Exp9953: Advance Victris FR-11 continuous self-learning to v41_exp9953 with Online Monotone Multi-Alpha Conformal
+      Prediction (arXiv May 2026), Corrupted-Feedback OCP Guard (Wang et al. May 2026), Paraphrase-Aware Conformal Scoring
+      Stability Diagnostic (Xin et al. Oct 2026), Differentiable Coherent Factuality DCF (OpenReview 2026), and 41-generation
+      Conformal Elo (1000ms external budget only)'
+    deliverable: results/experiment_9953_v840_victris_monotone_corrupted_ocp.json
+    result: OK
+  - id: exp9954-mmlupro-logits-a
+    title: 'Exp9954: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for retained
+      Exp9940 MMLU-Pro Shard A (0:300, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, unified verifier_check fixing
+      Exp9942, <=1e-12 cross-run parity vs diagnostic Exp9942, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9954_v840_mmlupro_logits_a.json
+    result: OK
+  - id: exp9955-mmlupro-logits-b
+    title: 'Exp9955: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for retained
+      Exp9940 MMLU-Pro Shard B (300:600, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, unified verifier_check
+      fixing Exp9943, <=1e-12 cross-run parity vs diagnostic Exp9943, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9955_v840_mmlupro_logits_b.json
+    result: OK
+  - id: exp9956-mmlupro-logits-c
+    title: 'Exp9956: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for retained
+      Exp9940 MMLU-Pro Shard C (600:900, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, unified verifier_check
+      fixing Exp9944, <=1e-12 cross-run parity vs diagnostic Exp9944, GPU telemetry & runner-entry phase profiler)'
+    deliverable: results/experiment_9956_v840_mmlupro_logits_c.json
+    result: OK
+  - id: exp9957-mmlupro-admission
+    title: 'Exp9957: Clean 900-item MMLU-Pro admission across Shards A/B/C (Exp9954-Exp9956) + 90-pair float64 cold recompute
+      (diff<=1e-12) + symmetric Semantic-Energy (2508.14496), Spilled-Energy (2602.18671), CORTEX contextual-residual, and
+      free-energy dispersion features (2606.19404) + zero label access'
+    deliverable: results/experiment_9957_v840_mmlupro_admission.json
+    result: OK
+  - id: exp9958-mmlupro-prospective-energy
+    title: 'Exp9958: Fit and seal 21 prospective MMLU-Pro item arms (10 in-domain incl. localized_contrastive_energy, probability_length_rich,
+      symmetric semantic_residual_energy vs semantic_residual_prob_control, combined_rich, kan_tsl_energy, touckan_energy
+      [2610.29909], svgp_kan_energy, legacy_raw_energy, length_only + 11 unchanged zero-shot heads from all 10 retained upstream
+      authorities) and calibrate Pure-CAL240 FST-CP (with Multi-Alpha Monotonicity check)/8-Domain HG-CRC/DS-CP/CSA/CLIFT/e-Closure
+      strictly before TEST300 access'
+    deliverable: results/experiment_9958_v840_mmlupro_prospective_energy.json
+    result: OK
+  - id: exp9959-mmlupro-shifted-self-learning
+    title: 'Exp9959: Run TAUTOLOGY-clean cross-domain FR-11 shifted continuous self-learning (V833 PRMBench reasoning prior
+      vs V838 NLI-FEVER factual prior -> MMLU-Pro 8-domain STREAM360, 12 delayed blocks of 30) with KAN-CL (2605.12306), Corrupted-Feedback
+      OCP diagnostic shadow (Wang et al. May 2026), real E2E-020 exit-73 crash recovery (0.0 diff), and non-interfering V840
+      + V839-V825 shadows'
+    deliverable: results/experiment_9959_v840_mmlupro_shifted_self_learning.json
+    result: OK
+  - id: exp9960-mmlupro-decision-audit
+    title: 'Exp9960: Execute one-shot sealed MMLU-Pro TEST300 audit (N=300, 10k bootstrap, seed=9940): Expert-Domain GAP-ORACLE-DISTINCT,
+      symmetric semantic_residual_energy vs semantic_residual_prob_control, touckan_energy vs kan_tsl_energy, 10-source transfer
+      reasoning-vs-factual contrast, 8-domain breakdown, Pure-CAL240 alpha=0.10 FST-CP + Multi-Alpha Monotonicity + HG-CRC/DS-CP/CSA/CLIFT/e-Closure,
+      and shifted online learning'
+    deliverable: results/experiment_9960_v840_mmlupro_decision_audit.json
+    result: OK
+  - id: exp9961-mmlupro-complete-cost
+    title: 'Exp9961: Benchmark qualified native flash_attn=True L_pad=512 complete-service cost on MMLU-Pro across 3 fresh
+      GPU1 processes (first 100 sealed TEST300 items, 0.0 drift, 100 percent native parity, unified verifier_check fixing
+      V838 Exp9936 & V839 Exp9942-Exp9944, controlled shared-prep A/B 0.0 diff, task-linked GPU telemetry & runner-entry phase
+      spans), measure V840 overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9961_v840_mmlupro_complete_cost.json
+    result: OK
+  - id: exp9962-mmlupro-rust-parity
+    title: 'Exp9962: Implement TAUTOLOGY-clean zero-unsafe pure-Rust MMLU-Pro 21-head item scorer (incl. semantic_residual_energy,
+      touckan_energy [2610.29909] & 10-source transfer) and Pure-CAL240 FST-CP/8-Domain HG-CRC/DS-CP/CSA/CLIFT/e-Closure lanes
+      in crates/carnot-core/src/bin/contrastive_energy_9962.rs proving <=1e-12 float64 parity across all 900 items with runner-entry
+      phase profiling'
+    deliverable: results/experiment_9962_v840_mmlupro_rust_parity.json
+    result: OK
+  - id: exp9963-eleven-benchmark-regime-synthesis
+    title: 'Exp9963: Execute SHA256-authenticated 11-benchmark cross-domain regime synthesis (V828-V840, N=3,200 sealed TEST
+      items under identical Exp9774 Qwen3.8-27B L_pad=512 runtime): DerSimonian-Laird random-effects pooled energy vs probability
+      contrast, Mycelium provenance/typology stratification, 11-regime transfer matrix, and leave-one-benchmark-out sensitivity
+      (zero re-fitting, zero label peeking)'
+    deliverable: results/experiment_9963_v840_eleven_benchmark_regime_synthesis.json
+    result: OK
+  - id: exp9964-capstone
+    title: 'Exp9964: Unconditionally reconcile all 13 V840 outcomes (Exp9952-Exp9964), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V839 lineage read-only, integrate Exp9963''s 11-benchmark regime synthesis, profile runner-entry
+      reconciliation phase spans & cached manifest parsing, explicitly assert milestone==2026.12.840 & task_id identity on
+      every row, and freeze honest continuation boundaries for V841 under current_milestone_only_v1'
+    deliverable: results/experiment_9964_v840_capstone.json
+    result: OK
