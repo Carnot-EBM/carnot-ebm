@@ -24190,3 +24190,4 @@ code |
 | 2026-12-08 10:00 UTC | Exp9965: Qualify 14-task V841 contract with read-o | OK | 184 passed, 1 warning in 135.20s (0:02:15) |
 | 2026-12-08 10:27 UTC | Exp9966: Seal 840 completely unexposed unique-cont | OK | 94 passed, 1 warning in 12.46s |
 | 2026-12-08 10:30 UTC | Exp9967: Qualify Carnot's first L_pad=1024 determi | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-08 10:32 UTC | Exp9967: Qualify Carnot's first L_pad=1024 determi | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1) |
