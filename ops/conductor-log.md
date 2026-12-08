@@ -24180,3 +24180,4 @@ code |
 | 2026-12-08 05:10 UTC | Exp9958: Fit and seal 21 prospective MMLU-Pro item | OK | 99 passed, 1 warning in 19.10s |
 | 2026-12-08 05:25 UTC | Exp9959: Run TAUTOLOGY-clean cross-domain FR-11 sh | OK | 96 passed, 1 warning in 62.59s (0:01:02) |
 | 2026-12-08 05:46 UTC | Exp9960: Execute one-shot sealed MMLU-Pro TEST300  | OK | 99 passed, 1 warning in 26.66s |
+| 2026-12-08 06:11 UTC | Exp9961: Benchmark qualified native flash_attn=Tru | OK | 94 passed, 1 warning in 25.18s |
