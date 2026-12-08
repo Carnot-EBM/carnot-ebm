@@ -1,0 +1,368 @@
+"""REQ-REPORT-9986: public custody, numerical diagnostics and owned qualification."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import runpy
+import sys
+
+import numpy as np
+import pytest
+
+from carnot.reporting import acl_admission_9986 as c
+from carnot.reporting.acl_logits_a_9983 import features as features_a, trace as trace_a
+from carnot.reporting.acl_logits_b_9984 import features as features_b, trace as trace_b
+from carnot.reporting.acl_logits_c_9985 import features as features_c, trace as trace_c
+from carnot.reporting.current_work_receipt import atomic_json, canonical_hash
+from carnot.reporting.halueval_admission_9788 import ref, publish
+from carnot.reporting.summ_cohort_authority_9888 import document_hash
+
+
+@pytest.fixture
+def evidence(tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9986-CUSTODY: real tiny archives with split UTF-8 bytes."""
+
+    def save(name, value):
+        p = tmp_path / name
+        atomic_json(p, value)
+        return ref(p)
+
+    z = np.array(
+        [
+            [1, 2, 3, -1, 0, 4, 5, -3, 1, 2, 1, -4],
+            [2, -2, 1, 3, 0, 2, 4, 5, 1, 2, -3, -4],
+            [3, 1, 0, 2, 5, 1, 2, 3, -1, 0, 1, -2],
+            [2, 1, 0, 3, 2, 4, 1, 2, 0, 3, -1, 1],
+        ],
+        dtype=np.float32,
+    )
+    u = z[:, ::-1].copy()
+    pairs = []
+    for name, array in [("c", z), ("u", u)]:
+        p = tmp_path / (name + ".npy")
+        np.save(p, array)
+        pairs.append(ref(p))
+    public = [
+        dict(
+            item_id=f"lettucedetect-acl:train:{i}",
+            source_split="train",
+            source_row_id=str(i),
+            selection_order=i,
+            context=f"context {i}",
+            context_sha256=document_hash(f"context {i}"),
+            question="q",
+            answer="aé",
+            answer_start=1,
+            answer_start_uncond=1,
+            answer_token_count=3,
+            total_tokens_cond=4,
+            total_tokens_uncond=4,
+            tokens_cond=[0, 1, 2, 3],
+            tokens_uncond=[4, 1, 2, 3],
+            static_role="TRAIN300" if i < 300 else "CAL240" if i < 540 else "TEST300",
+        )
+        for i in range(840)
+    ]
+    pubref = save("public.json", dict(rows=public))
+    monkeypatch.setattr(c, "PUBLIC_PIN", pubref["sha256"])
+    cfg = dict(pad_length=1024, generated_tokens=0, execution_mode="dual_pass")
+    monkeypatch.setattr(c, "CONFIG_PIN", canonical_hash(cfg))
+    target = dict(hf_id=c.MODEL_ID, sha256=c.MODEL_HASH, inference_invoked=False)
+    authority = dict(
+        experiment_id=9980,
+        task_id="exp9980-acl-cohort-authority",
+        milestone=c.MILESTONE,
+        public_roster_reference=pubref,
+        roles_sealed_timestamp_ns=1,
+        label_materialization_timestamp_ns=2,
+        prior_exposure_overlap_count=0,
+        target_model=target,
+        evaluator_vault_reference=dict(path=str(tmp_path / "vault.json"), sha256="never"),
+    )
+    authority["role_seal_reference"] = save(
+        "seal.json", dict(public_roster_reference=pubref, roles_sealed_timestamp_ns=1)
+    )
+    artifacts = {9980: authority}
+    for i, (feature_fn, trace_fn) in enumerate(
+        [(features_a, trace_a), (features_b, trace_b), (features_c, trace_c)]
+    ):
+        value = feature_fn(z, u, [1, 2, 3])
+        roster = public[280 * i : 280 * (i + 1)]
+        rows = [
+            dict(
+                item_id=r["item_id"],
+                selection_order=r["selection_order"],
+                token_ids=[1, 2, 3],
+                features=deepcopy(value),
+                status="completed",
+            )
+            for r in roster
+        ]
+        traces = [trace_fn(r, [1, 2, 3], [[0, 1], [1, 2], [2, 3]], value) for r in roster]
+        raw = [
+            dict(
+                item_id=r["item_id"],
+                selection_order=r["selection_order"],
+                conditional=pairs[0],
+                unconditional=pairs[1],
+            )
+            for r in roster[::10]
+        ]
+        rt = dict(rows=rows, token_traces=traces, raw_pairs=raw, label_access_count=0, error=None)
+        a = dict(
+            experiment_id=9983 + i,
+            task_id=f"exp{9983 + i}-acl-logits-{chr(97 + i)}",
+            milestone=c.MILESTONE,
+            target_model=target,
+            item_count=280,
+            raw_npy_pair_count=28,
+            label_access_count=0,
+            generated_tokens=0,
+            measurement_error=None,
+            spot_check_max_abs_logit_error=0.0,
+            qualified_runtime_config_pad1024=cfg,
+        )
+        for key, data in [
+            ("work_reference", dict(roster=roster, config=cfg, source_references=[pubref])),
+            ("shard_features_reference", dict(rows=rows)),
+            ("raw_npy_manifest_reference", dict(rows=raw)),
+            ("token_traces_reference", dict(rows=traces)),
+            ("runtime_reference", rt),
+        ]:
+            a[key] = save(f"{i}-{key}.json", data)
+        artifacts[9983 + i] = a
+    pins = {}
+    for n, a in artifacts.items():
+        receipt = save(f"{n}.json", a)
+        pins[n] = (Path(receipt["path"]).name, receipt["sha256"])
+    monkeypatch.setattr(c, "PINS", pins)
+    return tmp_path, z, u
+
+
+def test_admission_and_views(evidence, tmp_path):
+    """REQ-REPORT-9986-CUSTODY / RECOMPUTE / TRACES / VIEWS."""
+    work = c.source(evidence[0])
+    clock = c.clock_state()
+    data = c.admit(work, clock)
+    assert len(data["rows"]) == data["token_trace_verified_count"] == 840
+    assert len(data["recompute_rows"]) == 84
+    assert data["max_abs_recompute_diff"] <= 1e-12
+    assert [len(x["rows"]) for x in data["static"]["splits"].values()] == [300, 240, 300]
+    assert all(
+        b["stratum_counts"] == {"short": 10, "medium": 10, "long": 10}
+        for b in data["online"]["blocks"]
+    )
+    c.serialize_views(work, data, tmp_path / "views", clock)
+    assert all(
+        c.read(r)["target_model"] == work["target_model"] for r in data["view_references"].values()
+    )
+    assert c.MILESTONE == "2026.12.842"
+    assert c.TASK == "exp9986-acl-admission"
+    assert c.EXPERIMENT == 9986
+
+
+@pytest.mark.parametrize(
+    "severity, flags, expected",
+    [
+        (-1, [], True),
+        (0, [{"severity": "info"}], True),
+        (1, [{"severity": "warning"}], False),
+        (2, [{"severity": "critical"}], False),
+    ],
+)
+def test_verifier(severity, flags, expected):
+    """SCENARIO-REPORT-9986-GATES: unified four-branch predicate."""
+    report = dict(
+        loaded=True,
+        max_severity=severity,
+        flags=flags,
+        warning_count=int(severity == 1),
+        critical_count=int(severity == 2),
+    )
+    assert c.verifier_check(report, False, int(severity >= 0)) is expected
+    for field, value in [("loaded", False), ("warning_count", 1), ("critical_count", 1)]:
+        assert not c.verifier_check(dict(report, **{field: value}), False, 0)
+    for field in ["warning_count", "critical_count"]:
+        missing = dict(report)
+        del missing[field]
+        assert not c.verifier_check(missing, False, 0)
+    assert not c.verifier_check(report, True, 0)
+    assert not c.verifier_check(report, False, 2)
+
+
+def test_tampering(evidence):
+    """SCENARIO-REPORT-9986-CUSTODY: reject rehashed data and trace mutations."""
+    work = c.source(evidence[0])
+    for mutate in [
+        lambda w: w["public"][1].update(item_id=w["public"][0]["item_id"]),
+        lambda w: w["shards"][0]["traces"]["rows"][0]["answer_byte_offsets"][1].__setitem__(0, 0),
+        lambda w: w["shards"][0]["features"]["rows"][0]["features"]["energy_donor"].__setitem__(
+            0, 99
+        ),
+        lambda w: w["shards"][0]["raw"]["rows"][0]["conditional"].update(sha256="wrong"),
+    ]:
+        changed = deepcopy(work)
+        mutate(changed)
+        with pytest.raises(ValueError):
+            c.admit(changed, c.clock_state())
+    with pytest.raises(ValueError):
+        c.read(dict(path=str(evidence[0] / "vault.json"), sha256="never"))
+    with pytest.raises(ValueError):
+        c.read(dict(path=str(evidence[0] / "public.json"), sha256="wrong"))
+
+
+def test_diagnostics(evidence):
+    """REQ-REPORT-9986-FEATURES: exact matched pooling and causal prefix math."""
+    value = features_b(evidence[1], evidence[2], [1, 2, 3])
+    trace = c.trace_values(value)
+    matrices, diagnostic = c.derive(trace, c.topk(value), [1, 2, 3])
+    assert len(matrices["energy"]) == len(matrices["probability_control"])
+    for vector in matrices.values():
+        assert np.isfinite(vector).all()
+    expected = np.cumsum(trace["delta_E_tok_ctx_t"])
+    assert diagnostic["prefix_energy_sum_t"] == expected.tolist()
+    assert c.residual(np.array([2.0, 5.0, 8.0])).tolist() == [2.0, 3.0, 4.5]
+    assert matrices["energy"][0] == pytest.approx(-np.mean(trace["delta_E_tok_ctx_t"]))
+    assert matrices["probability_control"][0] == pytest.approx(
+        np.mean(np.asarray(trace["nll_uncond_t"]) - trace["nll_cond_t"])
+    )
+    assert diagnostic["cgm"]["available_position_count"] > 0
+    bad = dict(trace, nll_cond_t=[float("nan")] * 3)
+    with pytest.raises(ValueError):
+        c.derive(bad, c.topk(value), [1, 2, 3])
+
+
+def qualified():
+    return [dict(name=n, passed=True) for n in c.REQUIRED], dict(percent_covered=100.0, excluded=0)
+
+
+def test_publication_replay(evidence, tmp_path, monkeypatch):
+    """SCENARIO-REPORT-9986-REPLAY: real private views and rehashed tampering."""
+    work = c.source(evidence[0])
+    clock = c.clock_state()
+    data = c.admit(work, clock)
+    c.serialize_views(work, data, tmp_path / "views", clock)
+    checks, coverage = qualified()
+    health = dict(affects_gate=False, failed=["historical"], timeouts=["historical"])
+    value = c.build(work, data, checks, coverage, health, tmp_path, "20261208", clock)
+    assert value["experiment_id"] == 9986
+    assert value["task_id"] == "exp9986-acl-admission"
+    assert value["milestone"] == "2026.12.842"
+    assert value["acl_admission_ready_score"] == 1
+    assert value["gate_policy"] == "current_milestone_only_v1"
+    assert value["inference_substrate_class"] == "no_model_load"
+    assert value["label_access_count"] == 0
+    p = tmp_path / "candidate.json"
+    publish(p, value)
+    assert c.replay(p)["passed"]
+    value["admitted_item_count"] = 839
+    publish(p, value)
+    assert not c.replay(p)["passed"]
+    value["admitted_item_count"] = 840
+    receipt = value["static_view_reference"]
+    sidecar = c.read(receipt)
+    sidecar["splits"]["TEST300"]["rows"][0]["features"]["energy"][0] += 1
+    atomic_json(Path(receipt["path"]), sidecar)
+    value["static_view_reference"] = ref(Path(receipt["path"]))
+    publish(p, value)
+    assert not c.replay(p)["passed"]
+    assert c.ready(data, checks[:-1], coverage) == 0
+    assert c.ready(data, checks, dict(coverage, percent_covered=99.9)) == 0
+    checks[0]["passed"] = False
+    assert c.ready(data, checks, coverage) == 0
+    with pytest.raises(ValueError):
+        c.mark(clock, next(iter(clock["phases"])))
+
+
+def test_qualification(tmp_path, monkeypatch):
+    """REQ-REPORT-9986-GATES: every command, importer and coverage statement."""
+    calls = []
+    monkeypatch.setattr(c, "code_importers", lambda *a: ["tests/python/existing.py"])
+    monkeypatch.setattr(
+        c,
+        "command",
+        lambda name, argv, raw, timeout: calls.append((name, argv)) or dict(name=name, passed=True),
+    )
+
+    class FakeCoverage:
+        def __init__(self, **kwargs):
+            pass
+
+        def set_option(self, *args):
+            pass
+
+        def load(self):
+            pass
+
+        def analysis2(self, path):
+            return path, [1, 2], [], [], ""
+
+    monkeypatch.setattr(c, "Coverage", FakeCoverage)
+    checks, cov = c.qualify(tmp_path, c.clock_state())
+    assert cov["percent_covered"] == 100.0
+    assert {x["name"] for x in checks} == set(c.REQUIRED) - set(c.QA_NAMES)
+    assert "tests/python/existing.py" in calls[0][1]
+    assert "--strict" in next(argv for name, argv in calls if name == "mypy")
+
+
+def test_qa_and_health(tmp_path, monkeypatch):
+    """REQ-REPORT-9986-GATES: real report loading, failures and health isolation."""
+    out = tmp_path / "out.json"
+    atomic_json(
+        out,
+        dict(reports=[dict(loaded=True, max_severity=-1, flags=[])]),
+    )
+    err = tmp_path / "err.log"
+    err.write_text("")
+    result = dict(
+        argv=["fixture"],
+        passed=True,
+        timed_out=False,
+        exit_code=0,
+        wall_time_s=1.0,
+        stdout_reference=ref(out),
+        stderr_reference=ref(err),
+    )
+    monkeypatch.setattr(c, "command", lambda name, *a: dict(result, name=name))
+    checks = c.qa(tmp_path / "candidate.json", tmp_path, c.clock_state())
+    assert all(r["passed"] for r in checks)
+    out.write_text("FAILED example\nERROR other\nE detail\n")
+    result.update(passed=False, timed_out=True)
+    assert not c.qa(tmp_path / "candidate.json", tmp_path)[1]["passed"]
+    health = c.health_run(tmp_path)
+    assert health["affects_gate"] is False
+    assert health["timeouts"] == ["repository_health"]
+    assert len(health["failure_details"]) == 3
+    result.update(passed=True, timed_out=False)
+    assert c.health_run(tmp_path)["passed"] == ["repository_health"]
+
+
+def test_main_and_entrypoint(evidence, tmp_path, monkeypatch, capsys):
+    """REQ-REPORT-9986-PUBLICATION: run orchestration and actual script entry."""
+    monkeypatch.setattr(c, "ROOT", evidence[0])
+    monkeypatch.setattr(c, "qualify", lambda raw, clock: (qualified()[0][:-3], qualified()[1]))
+    monkeypatch.setattr(c, "qa", lambda *a: [dict(name=n, passed=True) for n in c.QA_NAMES])
+    monkeypatch.setattr(c, "health_run", lambda raw: dict(affects_gate=False, failed=[]))
+    monkeypatch.setattr(c, "code_references", lambda: [])
+    out = tmp_path / "output.json"
+    assert c.main(["--output", str(out), "--raw", str(tmp_path / "run")]) == 0
+    assert c.main(["--verify", str(out)]) == 0
+    value = json.loads(out.read_bytes())
+    value["experiment_id"] = 1
+    publish(out, value)
+    assert c.main(["--verify", str(out)]) == 1
+    monkeypatch.setattr(c, "main", lambda *a, **kw: 0)
+    monkeypatch.setattr(sys, "argv", [c.CLI])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(Path(__file__).resolve().parents[2] / c.CLI), run_name="__main__")
+    assert exc.value.code == 0
+
+    class Stop:
+        n = 0
+
+        def wait(self, seconds):
+            self.n += 1
+            return self.n > 1
+
+    c.heartbeat(Stop(), c.clock_state())
+    assert "heartbeat" in capsys.readouterr().out
