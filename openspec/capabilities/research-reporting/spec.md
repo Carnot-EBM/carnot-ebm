@@ -128733,3 +128733,8 @@ The documentation-only retrospective in `results/operational_retro_2026_12_834.j
 ## 2026-12-08 UTC — Milestone 2026.12.839 operational review note
 
 The documentation artifact `results/operational_retro_2026_12_839.json` retains its supplied timing and classification fields. Its new interpretation uses only the bounded timing and GPU-state evidence. Missing phase observations prevent a delay diagnosis. Missing GPU and concurrency observations prevent utilization and DualGPURunner conclusions. Research acceptance and a savings forecast have no data available this milestone. This note changes no implementation requirement, scenario, or acceptance status.
+
+
+### Milestone 2026.12.840 operational evidence note
+
+`results/operational_retro_2026_12_840.json` preserves the supplied timing fields and records their interpretation. Phase-level delay causes, GPU efficiency and concurrent-model runner engagement are unknown. The savings field credits no measured savings. This record changes no implementation behavior, requirement, scenario or acceptance status.

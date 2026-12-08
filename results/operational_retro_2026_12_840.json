@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.840",
+  "generated_at": "2026-12-08T07:16:33Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 81.1,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9961: Benchmark qualified native flash_attn=True L_pad=512 complete-service c",
+      "duration_minutes": 11.23,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9955: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 11.12,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9954: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 11.1,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9956: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & p",
+      "duration_minutes": 10.86,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9952: Qualify 13-task V840 contract with read-only historical_contract_inputs",
+      "duration_minutes": 6.85,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 81.1 minutes, including 5 compute-bound tasks. Exp9961 led the supplied compute-bound timing list at 11.23 minutes. Service benchmarking and frozen-model dual-pass logit collection warrant phase profiling; their delay causes and GPU efficiency remain unknown.",
+  "bottlenecks_identified": [
+    "Observed duration hotspots: Exp9961 took 11.23 minutes; Exp9955, Exp9954 and Exp9956 took 11.12, 11.1 and 10.86 minutes. Their labels identify native complete-service benchmarking and frozen-model dual-pass logit collection. No phase breakdown explains these durations.",
+    "Disk-mtime reconstruction does not separate model loading, input preparation, inference, verification and artifact writing. The timing data cannot identify which phase offers avoidable cost.",
+    "GPU monitoring and concurrent-model runner observations are absent. This measurement gap prevents assessment of compute-bound GPU efficiency and DualGPURunner engagement."
+  ],
+  "improvements_suggested": [
+    "Add task-linked monotonic phase timing for model loading, input preparation, inference, verification and artifact writing. Keep reconstructed elapsed intervals explicitly labeled.",
+    "Test hash-checked reuse of deterministic prepared inputs or logits where the experiment protocol permits reuse. Compare with fresh execution while preserving required dual-pass collection and complete-service measurement boundaries.",
+    "Capture task-linked GPU utilization samples, concurrent loaded-model counts and runner entry records. Check DualGPURunner engagement only when multiple models are loaded in parallel.",
+    "Require monitor-availability evidence when interpreting GPU-idle fields. Report unavailable telemetry explicitly instead of inferring efficient utilization."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Profile the listed compute-bound duration hotspots by phase before selecting a performance change.",
+    "Run a controlled comparison of protocol-permitted deterministic input reuse against fresh preparation. Verify identical outputs and measure elapsed savings.",
+    "Record GPU utilization with model concurrency and runner selection so the next retrospective can assess hardware use."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU utilization and concurrent-model runner engagement have no data available this milestone. The locked GPU-idle false value is preserved without inferring efficiency, idleness or DualGPURunner failure. The savings field credits no measured savings; the supplied data cannot support a numerical forecast."
+}

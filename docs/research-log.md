@@ -8188,3 +8188,11 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 - theme: Operational cost of deterministic dual-pass frozen-model collection.
 - key result: Exp9944, Exp9943, and Exp9942 took longest; phase causes, GPU efficiency, and parallel-model runner compliance remain unverified.
 - acceptance: unknown/unknown criteria met; no data available this milestone.
+
+
+### Milestone 2026.12.840
+
+- exp_range: exp9952-exp9961 (bounds of the supplied timing entries; the full milestone range is unavailable).
+- theme: Operational cost of native service benchmarking and frozen-model dual-pass logit collection.
+- key result: Completed 13 experiments in 81.1 minutes; missing phase and GPU observations prevent a diagnosis of avoidable delay or utilization efficiency.
+- acceptance: unknown/unknown criteria met — no data available this milestone for acceptance criteria or their outcomes.
