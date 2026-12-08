@@ -24168,3 +24168,4 @@ code |
 | 2026-12-08 00:30 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9685_v818_capstone.json age-week 1: OPEN 7 days: CLAIM_OVERSTATED on  |
 | 2026-12-08 00:30 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_moat_rigor_claims_win age-week 0: OPEN 1 days: REAL_BUG  |
 | 2026-12-08 00:30 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_moat_rigor_has_paired_significance age-week 0: OPEN 1 da |
+| 2026-12-08 01:57 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
