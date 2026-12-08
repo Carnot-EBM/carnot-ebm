@@ -24188,3 +24188,4 @@ code |
 | 2026-12-08 09:20 UTC | Plan milestone 2026.12.841 | OK | 14 tasks proposed |
 | 2026-12-08 09:39 UTC | Milestone 2026.12.841 activated | OK | 14 tasks queued |
 | 2026-12-08 10:00 UTC | Exp9965: Qualify 14-task V841 contract with read-o | OK | 184 passed, 1 warning in 135.20s (0:02:15) |
+| 2026-12-08 10:27 UTC | Exp9966: Seal 840 completely unexposed unique-cont | OK | 94 passed, 1 warning in 12.46s |
