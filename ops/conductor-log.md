@@ -24192,3 +24192,13 @@ code |
 | 2026-12-08 10:30 UTC | Exp9967: Qualify Carnot's first L_pad=1024 determi | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-08 10:32 UTC | Exp9967: Qualify Carnot's first L_pad=1024 determi | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-08 10:35 UTC | Exp9967: Qualify Carnot's first L_pad=1024 determi | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp9966-acl-cohort-authority.acl_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-08 10:53 UTC | Exp9968: Advance Victris FR-11 continuous self-lea | OK | 90 passed, 1 warning in 16.26s |
+| 2026-12-08 10:55 UTC | Exp9969: Collect deterministic dual-pass L_pad=102 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9967-pad1024-runtime-determinism) |
+| 2026-12-08 10:55 UTC | Exp9970: Collect deterministic dual-pass L_pad=102 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9967-pad1024-runtime-determinism) |
+| 2026-12-08 10:55 UTC | Exp9971: Collect deterministic dual-pass L_pad=102 | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9967-pad1024-runtime-determinism) |
+| 2026-12-08 10:55 UTC | Exp9972: Admit all 840 unexposed lettucedetect-acl | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9969-acl-logits-a, exp9970-acl-logits-b, exp9971-acl-logits-c) |
+| 2026-12-08 10:55 UTC | Exp9973: Fit and seal 22 prospective lettucedetect | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9972-acl-admission) |
+| 2026-12-08 10:55 UTC | Exp9974: Run TAUTOLOGY-clean cross-regime FR-11 sh | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9972-acl-admission) |
+| 2026-12-08 10:55 UTC | Exp9975: Authenticate Exp9973/Exp9974 seals, open | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9972-acl-admission, exp9973-acl-prospective-energy, exp9974-acl-shifted-self-learning) |
+| 2026-12-08 10:55 UTC | Exp9976: Benchmark qualified native flash_attn=Tru | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9967-pad1024-runtime-determinism, exp9973-acl-prospective-energy, exp9974-acl-shifted-self-learning) |
+| 2026-12-08 10:55 UTC | Exp9977: Implement TAUTOLOGY-clean zero-unsafe pur | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9972-acl-admission, exp9973-acl-prospective-energy) |
