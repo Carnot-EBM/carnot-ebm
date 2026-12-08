@@ -25369,3 +25369,13 @@ Appended `results/operational_retro_2026_12_841.json` using only the supplied mi
 - 2026-12-08: Exp9990: Benchmark qualified native flash_attn=True L_pad=1024 complete-service cost on lettucedetect-acl across 3 fresh GPU1 processes (first 100 sealed TEST300 items, 0.0 drift, 100% native parity, fixing V840 Exp9961 strict-mypy direct-import bug, controlled shared-prep A/B 0.0 diff, task-linked GPU telemetry & runner-entry phase spans), measure V842 overhead, and map 2026 HW/Rust leads (⚠️ Research Finding) — honest_verdict=complete_disqualified_v842_acl_complete_cost; results/experiment_9990_v842_acl_complete_cost.json
 - 2026-12-08: Exp9991: Implement TAUTOLOGY-clean zero-unsafe pure-Rust lettucedetect-acl 22-head item scorer (incl. CGM energy, TOUCKAN [2610.29909], & 11-source transfer) plus token/span localization & Pure-CAL240 FST-CP/CiteGuard/HG-CRC/DS-CP/CSA/CLIFT/e-Closure parity in crates/carnot-core/src/bin/contrastive_energy_9991.rs proving <=1e-12 float64 parity across all 840 items (✅ Complete) — honest_verdict=complete_positive_v842_acl_rust_parity; results/experiment_9991_v842_acl_rust_parity.json
 - 2026-12-08: Exp9992: Unconditionally reconcile all 14 V842 outcomes (Exp9979-Exp9992), recompute stable G1-G4 via publication_gate.py --json, preserve V789-V841 lineage read-only (53 milestones), emit fine-grained subphase profiling separating compute vs owned_gates vs cold_replay vs health_run (per V841 retro), integrate L_pad=1024 qualification and 12-benchmark Mycelium k=3 long-form synthesis update, assert milestone==2026.12.842 & task_id identity on every row, and freeze honest continuation boundaries for V843 (✅ Complete) — honest_verdict=complete_positive_v842_reconciliation; results/experiment_9992_v842_capstone.json
+
+### Milestone 2026.12.842 — operational retrospective
+
+At the user's request, recorded the operational review in
+`results/operational_retro_2026_12_842.json`, preserving all supplied timing and classification fields.
+The locked record reports 206.1 minutes for 14 completed experiments, including 6 compute-bound tasks.
+Exp9984, Exp9985, and Exp9983 were the longest compute-bound entries; their shared work was deterministic dual-pass collection.
+The supplied data does not explain the phase costs or establish GPU efficiency or concurrent-model runner use.
+Recommended phase timing, verified collection resume/cache support, and GPU/concurrency telemetry.
+The savings field credits no measured reduction. Appended the research-log entry with an explicitly partial experiment range and unknown acceptance.

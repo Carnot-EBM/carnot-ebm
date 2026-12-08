@@ -20768,3 +20768,17 @@ Verification: artifact structure, unchanged locked fields, append-only history, 
 | 2026-12-08 | Exp9983: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & per-answer-token UTF-8 byte-offset contrastive energy, Semantic Energy (2508.14496), Spilled Energy (2602.18671), CGM, and entropy traces for lettucedetect-acl Shard A (0:280, 280 items = 560 live GPU1 forwards, 28 raw .npy pairs, 0.0 spot-check, unified verifier_check, task-linked GPU telemetry) | ✅ Complete | complete_positive_v842_acl_logits_a | results/experiment_9983_v842_acl_logits_a.json |
 | 2026-12-08 | Exp9986: Admit all 840 unexposed lettucedetect-acl L_pad=1024 dual-pass items across Shards A/B/C (Exp9983-Exp9985), cold-recompute all 84 raw .npy pairs in float64 (diff<=1e-12), verify UTF-8 byte-offset token traces, derive symmetric CGM + Semantic-Energy + Spilled-Energy + CORTEX + free-energy-dispersion features with zero label access, and publish hashed static/online/trace views | ✅ Complete | complete_positive_v842_acl_admission | results/experiment_9986_v842_acl_admission.json |
 | 2026-12-08 | Exp9987: Fit and seal 22 prospective lettucedetect-acl long-form item arms (10 in-domain incl. localized_contrastive_energy, probability_length_rich, symmetric cgm_semantic_energy vs cgm_prob_control, touckan_energy [2610.29909], kan_tsl_energy, svgp_kan_energy, combined_rich, legacy_raw_energy, length_only + 12 unchanged zero-shot heads from all 11 retained upstream authorities) plus token/span localization heads on TRAIN300/CAL240 with Pure-CAL240 FST-CP/CiteGuard Span-FDR/HG-CRC/DS-CP/CSA/CLIFT/e-Closure | ✅ Complete | complete_positive_v842_acl_prospective_static | results/experiment_9987_v842_acl_prospective_energy.json |
+
+### Milestone 2026.12.842 — operational review handoff
+
+The requested retrospective is recorded in `results/operational_retro_2026_12_842.json`.
+All supplied timing fields remain intact. Collection jobs lead the supplied duration ranking, but their phase costs are unknown.
+GPU utilization has no data available this milestone; the preserved idle flag does not demonstrate efficient device use.
+Concurrent-model execution and runner selection are unknown. Next work should record phase timings and device activity,
+then evaluate verified collection resume/cache support. These are recommendations; this review changes no runtime behavior.
+The changelog and research log record the same evidence limits. No research acceptance count or savings forecast is available.
+
+Validation: artifact integrity, append-only history, protected-file hashes, and whitespace checks passed.
+Repository-wide spec coverage reports missing references in unchanged tests.
+The reconciliation check also reports existing stale document headers. Runtime E2E checks do not apply to this documentation task.
+The full reconciliation scan was stopped during its module/test search after reporting stale headers; it did not complete.

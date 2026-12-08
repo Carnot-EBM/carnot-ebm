@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.842",
+  "generated_at": "2026-12-08T21:56:19Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 206.1,
+  "experiments_completed": 14,
+  "compute_bound_experiments_count": 6,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9984: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 35.73,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9985: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 33.08,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9983: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 32.4,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9990: Benchmark qualified native flash_attn=True L_pad=1024 complete-service ",
+      "duration_minutes": 19.87,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9986: Admit all 840 unexposed lettucedetect-acl L_pad=1024 dual-pass items ac",
+      "duration_minutes": 16.62,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked timing record reports 206.1 minutes for 14 completed experiments, including 6 compute-bound tasks. Exp9984, Exp9985, and Exp9983 were the longest compute-bound entries and each collected deterministic dual-pass frozen logits. The supplied observations do not explain phase costs or establish GPU efficiency or concurrent-model runner use.",
+  "bottlenecks_identified": [
+    "Exp9984 (35.73 minutes), Exp9985 (33.08 minutes), and Exp9983 (32.4 minutes) were the longest compute-bound entries. Their titles describe dual-pass frozen-logit collection; the data cannot identify which phase caused these durations.",
+    "Exp9990 took 19.87 minutes for complete-service benchmarking. No phase breakdown distinguishes loading, inference, output, or waiting costs.",
+    "The timing reconstruction uses disk modification times. Missing phase events limit delay diagnosis and do not establish GPU time, task overlap, or a serial critical path."
+  ],
+  "improvements_suggested": [
+    "Record monotonic task boundaries and phase durations for model loading, preprocessing, each inference pass, and artifact writes. Use the measured breakdown to choose an optimization.",
+    "Evaluate bounded batching and verified resume/cache support for deterministic collection. Require matching frozen model, input, padding, pass settings, and output checksums before reusing work; validate parity before adoption.",
+    "Capture GPU utilization during compute-bound runs and record sampler availability explicitly. Missing samples must leave utilization unknown; synthesis-only tasks need no GPU-activity requirement.",
+    "Record concurrent model count and runner selection. Audit DualGPURunner only when multiple models run in parallel; single-model inference can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add phase timing to the collection workflow so the longest entries can be attributed to specific work before changing execution.",
+    "Evaluate verified checkpoints and cache reuse for deterministic dual-pass collection, preserving frozen inputs and output parity.",
+    "Attach GPU samples, concurrent model count, and runner choice to compute-bound records so utilization and DualGPURunner eligibility can be assessed."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU utilization: no data available this milestone because monitoring was unavailable; the preserved false idle flag cannot establish efficiency. Concurrent-model execution and runner selection are not reported, so DualGPURunner compliance is unknown. The savings field stays at 0 as an unquantified placeholder, with no measured reduction or supported forecast."
+}

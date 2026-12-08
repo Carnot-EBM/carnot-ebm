@@ -128738,3 +128738,11 @@ The documentation artifact `results/operational_retro_2026_12_839.json` retains 
 ### Milestone 2026.12.840 operational evidence note
 
 `results/operational_retro_2026_12_840.json` preserves the supplied timing fields and records their interpretation. Phase-level delay causes, GPU efficiency and concurrent-model runner engagement are unknown. The savings field credits no measured savings. This record changes no implementation behavior, requirement, scenario or acceptance status.
+
+### Milestone 2026.12.842 — operational evidence note
+
+`results/operational_retro_2026_12_842.json` records the requested interpretation of the supplied timing and GPU-state blocks.
+Its timing, classification, and GPU-idle fields retain their supplied values.
+Collection durations identify where to investigate; they do not measure loading, inference, output, or waiting costs separately.
+GPU efficiency and parallel-model runner engagement lack observations. Research acceptance and prospective savings remain unknown.
+This documentation update leaves existing requirements, scenarios, and implementation status intact.

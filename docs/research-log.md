@@ -8204,3 +8204,14 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 - theme: Profile reconciliation overhead and improve timing and GPU observability.
 - key result: The 4 recorded experiments span 25.8 reconstructed minutes; synthesis reconciliation is the largest profiling target, while compute-runtime causes, GPU efficiency and parallel-model runner engagement remain unknown.
 - acceptance: unknown/unknown criteria met (no data available this milestone).
+
+### Milestone 2026.12.842
+
+- exp_range: exp9983-exp9990 (bounds of the supplied slowest entries only; the full milestone range is unavailable)
+- theme: Execution efficiency of deterministic dual-pass collection and complete-service benchmarking.
+- key result: Dual-pass collection led the supplied timings; phase costs, GPU efficiency, and parallel-model runner use remain unknown.
+- acceptance: unknown/unknown criteria met; no data available this milestone for acceptance criteria.
+
+The locked timing record reports 206.1 minutes for 14 completed experiments, including 6 compute-bound tasks.
+The next tooling priorities are phase timing, verified collection resume/cache support, and GPU/concurrency telemetry.
+Completed experiments do not establish research acceptance, and the available data supports no savings forecast.
