@@ -24187,3 +24187,4 @@ code |
 | 2026-12-08 08:45 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
 | 2026-12-08 09:20 UTC | Plan milestone 2026.12.841 | OK | 14 tasks proposed |
 | 2026-12-08 09:39 UTC | Milestone 2026.12.841 activated | OK | 14 tasks queued |
+| 2026-12-08 10:00 UTC | Exp9965: Qualify 14-task V841 contract with read-o | OK | 184 passed, 1 warning in 135.20s (0:02:15) |
