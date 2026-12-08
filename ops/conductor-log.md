@@ -24169,3 +24169,5 @@ code |
 | 2026-12-08 00:30 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_moat_rigor_claims_win age-week 0: OPEN 1 days: REAL_BUG  |
 | 2026-12-08 00:30 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_moat_rigor_has_paired_significance age-week 0: OPEN 1 da |
 | 2026-12-08 01:57 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-08 02:31 UTC | Plan milestone 2026.12.840 | OK | 13 tasks proposed |
+| 2026-12-08 02:52 UTC | Milestone 2026.12.840 activated | OK | 13 tasks queued |

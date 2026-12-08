@@ -98530,3 +98530,106 @@ milestones:
       for V839 under current_milestone_only_v1'
     deliverable: results/experiment_9938_v838_capstone.json
     result: OK
+- id: 2026.12.839
+  title: 'V838 Retained Runtime & 10-Source Transfer Heads (NLI-FEVER+Tool-Output+README+Summ+GSM-Plus+PRMBench+FEVER+QA+Dialogue+General),
+    Unexposed Non-Executable Expert-Domain TIGER-Lab/MMLU-Pro Authority (8 Domains: Law/Economics/Health/Psychology/Biology/History/Philosophy/Business,
+    Length-Matched Distractors, <=500 Tok) & 3-Shard L_pad=512 GPU1 Logits with Semantic Energy, Spilled Energy & CORTEX Contextual
+    Residuals (arXiv:2508.14496, 2602.18671, 2605.12384, 2606.19404), 900-Item Admission & Sealed TEST300 Expert-Domain GAP-ORACLE-DISTINCT
+    + 10-Source Transfer + 8-Domain HG-CRC/FST-CP/DS-CP/CSA/CLIFT/e-Closure + TOUCKAN Audit, Cross-Domain Reasoning-vs-Factual
+    Shifted Self-Learning (PRMBench vs NLI-FEVER -> MMLU-Pro, TAUTOLOGY-Clean), Qualified Native Service Cost (Fixing V838
+    Exp9936 max_severity<=0 Check + Shared-Prep A/B) & Zero-Unsafe Pure-Rust Parity, and Victris v40'
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-08'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp9939-contract
+    title: 'Exp9939: Qualify 13-task V839 contract with read-only historical_contract_inputs.py (V780-V838 isolation), runner-entry
+      monotonic phase spans, fixed max_severity<=0 verifier predicate, cached manifest parsing, and retain Exp9774 runtime
+      plus all ten passed transfer head authorities (Exp9933 NLI-FEVER, Exp9920 Tool-Output, Exp9907 README, Exp9894 Summ,
+      Exp9881 GSM-Plus, Exp9868 PRMBench, Exp9838 FEVER, Exp9825 QA, Exp9812 dialogue, Exp9799 general)'
+    deliverable: results/experiment_9939_v839_contract.json
+    result: OK
+  - id: exp9940-mmlupro-cohort-authority
+    title: 'Exp9940: Seal 900 completely unexposed unique-question_id non-executable expert-domain TIGER-Lab/MMLU-Pro items
+      across 8 domains (law, economics, health, psychology, biology, history, philosophy, business; <=500 Qwen3.8-27B tokens;
+      answer>=5 tok; closest-length hard distractor; 0 overlap vs V823-V838; exact 50/50 balance inside every domain across
+      TRAIN360/CAL240/TEST300)'
+    deliverable: results/experiment_9940_v839_mmlupro_cohort_authority.json
+    result: OK
+  - id: exp9941-victris-clift-crc-routing
+    title: 'Exp9941: Advance Victris FR-11 continuous self-learning to v40_exp9941 with CLIFT Compositional Conformal Self-Verification
+      (2026), Conformal Risk-Controlled Routing (ICLR 2026), Conformal Agent Error Attribution Filtration CP (2026), TOUCKAN
+      Finite-Degree Polynomial KAN Calibration (arXiv:2610.29909), and 40-generation Conformal Elo (1000ms external budget
+      only)'
+    deliverable: results/experiment_9941_v839_victris_clift_crc_routing.json
+    result: OK
+  - id: exp9942-mmlupro-logits-a
+    title: 'Exp9942: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for MMLU-Pro
+      Shard A (0:300, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & runner-entry
+      monotonic phase profiler)'
+    deliverable: results/experiment_9942_v839_mmlupro_logits_a.json
+    result: OK
+  - id: exp9943-mmlupro-logits-b
+    title: 'Exp9943: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for MMLU-Pro
+      Shard B (300:600, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & runner-entry
+      monotonic phase profiler)'
+    deliverable: results/experiment_9943_v839_mmlupro_logits_b.json
+    result: OK
+  - id: exp9944-mmlupro-logits-c
+    title: 'Exp9944: Collect deterministic dual-pass L_pad=512 frozen Qwen3.8-27B logits & per-answer-token contrastive energy,
+      Semantic Energy free-energy/margin (arXiv:2508.14496), Spilled Energy (2602.18671), and entropy traces for MMLU-Pro
+      Shard C (600:900, 600 live GPU1 forwards, 30 raw .npy pairs, 0.0 spot-check, task-linked GPU telemetry & runner-entry
+      monotonic phase profiler)'
+    deliverable: results/experiment_9944_v839_mmlupro_logits_c.json
+    result: OK
+  - id: exp9945-mmlupro-admission
+    title: 'Exp9945: Admit all 900 unexposed MMLU-Pro dual-pass items across Shards A/B/C (Exp9942-Exp9944), cold-recompute
+      all 90 raw .npy pairs in float64 (diff<=1e-12), derive symmetric 7-feature Semantic-Energy (2508.14496) + Spilled-Energy
+      (2602.18671) + CORTEX Contextual-Residual Smoothing (Jun 2026) + Free-Energy Dispersion (2606.19404) features with zero
+      label access, and publish hashed static/online/trace views'
+    deliverable: results/experiment_9945_v839_mmlupro_admission.json
+    result: GATE_BLOCKED
+  - id: exp9946-mmlupro-prospective-energy
+    title: 'Exp9946: Fit and seal 21 prospective TIGER-Lab/MMLU-Pro item arms (10 in-domain incl. canonical localized_contrastive_energy,
+      probability_length_rich, symmetric semantic_residual_energy vs semantic_residual_prob_control, touckan_energy [arXiv:2610.29909],
+      kan_tsl_energy, svgp_kan_energy, combined_rich, legacy_raw_energy, length_only + 11 unchanged zero-shot heads from all
+      10 retained upstream authorities) on TRAIN360/CAL240 with Pure-CAL240 FST-CP (alpha=0.10) + 8-Domain HG-CRC (2607.24562)
+      + DS-CP + CSA + CLIFT + e-Closure'
+    deliverable: results/experiment_9946_v839_mmlupro_prospective_energy.json
+    result: GATE_BLOCKED
+  - id: exp9947-mmlupro-shifted-self-learning
+    title: 'Exp9947: Run TAUTOLOGY-clean cross-domain FR-11 shifted continuous self-learning (V833 PRMBench reasoning prior
+      vs V838 NLI-FEVER factual prior -> MMLU-Pro 8-domain STREAM360, 12 delayed blocks of 30) with KAN-CL (2605.12306), real
+      E2E-020 exit-73 crash recovery (0.0 diff), and non-interfering V839 + V838-V825 shadows'
+    deliverable: results/experiment_9947_v839_mmlupro_shifted_self_learning.json
+    result: GATE_BLOCKED
+  - id: exp9948-mmlupro-decision-audit
+    title: 'Exp9948: Authenticate Exp9946/Exp9947 seals, open Exp9940 MMLU-Pro TEST300 labels once (N=300, 10,000 paired bootstrap
+      draws, seed=9940), audit Expert-Domain GAP-ORACLE-DISTINCT, symmetric semantic_residual_energy vs semantic_residual_prob_control,
+      touckan_energy vs kan_tsl_energy, 10-source transfer (PRMBench vs NLI-FEVER vs README vs Summ), 8-domain slices & Pure-CAL240
+      FST-CP/HG-CRC/DS-CP/CSA/CLIFT/e-Closure, and shifted self-learning'
+    deliverable: results/experiment_9948_v839_mmlupro_decision_audit.json
+    result: GATE_BLOCKED
+  - id: exp9949-mmlupro-complete-cost
+    title: 'Exp9949: Benchmark native flash_attn=True L_pad=512 complete-service cost on MMLU-Pro across 3 fresh GPU1 processes
+      (first 100 sealed TEST300 items, 0.0 drift, 100 percent native parity, fixing V838 Exp9936 max_severity<=0 verifier
+      predicate, controlled shared-prep A/B with 0.0 diff, task-linked GPU telemetry & runner-entry monotonic phase spans),
+      measure Semantic-Energy/TOUCKAN/8-Domain HG-CRC/CLIFT overhead, and map 2026 HW/Rust leads'
+    deliverable: results/experiment_9949_v839_mmlupro_complete_cost.json
+    result: GATE_BLOCKED
+  - id: exp9950-mmlupro-rust-parity
+    title: 'Exp9950: Implement TAUTOLOGY-clean zero-unsafe pure-Rust MMLU-Pro 21-head item scorer (incl. semantic_residual_energy,
+      touckan_energy [2610.29909] & 10-source transfer) and Pure-CAL240 FST-CP/8-Domain HG-CRC/DS-CP/CSA/CLIFT/e-Closure lanes
+      in crates/carnot-core/src/bin/contrastive_energy_9950.rs proving <=1e-12 float64 parity across all 900 items with runner-entry
+      phase profiling'
+    deliverable: results/experiment_9950_v839_mmlupro_rust_parity.json
+    result: GATE_BLOCKED
+  - id: exp9951-capstone
+    title: 'Exp9951: Unconditionally reconcile all 13 V839 outcomes (Exp9939-Exp9951), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V838 lineage read-only, profile runner-entry reconciliation phase spans & cached manifest parsing,
+      explicitly assert milestone==2026.12.839 & task_id identity on every row, and freeze honest continuation boundaries
+      for V840 under current_milestone_only_v1'
+    deliverable: results/experiment_9951_v839_capstone.json
+    result: OK
