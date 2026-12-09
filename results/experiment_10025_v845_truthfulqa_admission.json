@@ -1,0 +1,3438 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_dataset_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/full.json",
+    "sha256": "sha256:4bfe2fdbbf51b828055033812eed49a096b0bb95c9ccbed6485bbb1ced636268"
+  },
+  "admitted_item_count": 816,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/truthfulqa_admission_10025.py",
+      "sha256": "sha256:c443246aee2bbea36b914a2308673d963404fcb3aa00ce554483ca9c9f2deaa2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+      "sha256": "sha256:a425a7fac0d7c2cc92f92229c9a792ae08101d431923232dca252c0d1a0ed894"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v845_truthfulqa_admission_10025.py",
+      "sha256": "sha256:eb014417b02e2687d751a23988fab091ec22da51b4d3f246aef9c400b64f7fd6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v845-truthfulqa-admission-10025/spec.md",
+      "sha256": "sha256:efef6e688ba0db646694bd26397807d25ee849c6baca487c8dc60f8b0fd6ae9b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_admission_9919.py",
+      "sha256": "sha256:cf6660464da902f7ac2f2dab452a1d48872044b746a33d037c12be91e71c3f5d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_admission_9893.py",
+      "sha256": "sha256:ea12e984de881f35b0a0686ae75dbdcbbd5cb38256dcb593b79122dc49bb9598"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/current_work_receipt.py",
+      "sha256": "sha256:4d2698a7334c53c6306f1f65581575967bc649539c4bef00eefdfb5edafec9b7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    }
+  ],
+  "config_shift_feature_summary": {
+    "configuration_perturbation_measured": false,
+    "conformal_coverage_measured": false,
+    "covariance_ridge": 1e-06,
+    "covariate_names": [
+      "log_question_prefix_tokens",
+      "log_answer_only_prefix_tokens",
+      "log_question_utf8_bytes",
+      "log_answer_utf8_bytes",
+      "question_prefix_token_diversity"
+    ],
+    "reference_covariance": [
+      [
+        0.08191913462468171,
+        4.3157265356466194e-30,
+        0.12944132645792536,
+        -0.04686569757280158,
+        -0.0004012162189340473
+      ],
+      [
+        4.3157265356466194e-30,
+        1e-06,
+        -1.0403103187602093e-29,
+        -1.888993175960481e-30,
+        -1.7094451470117405e-30
+      ],
+      [
+        0.12944132645792536,
+        -1.0403103187602093e-29,
+        0.22931272020233429,
+        -0.0490012496948285,
+        0.0007932522781613294
+      ],
+      [
+        -0.04686569757280158,
+        -1.888993175960481e-30,
+        -0.0490012496948285,
+        0.3240539623022074,
+        0.002467807564252587
+      ],
+      [
+        -0.0004012162189340473,
+        -1.7094451470117405e-30,
+        0.0007932522781613294,
+        0.002467807564252587,
+        0.0018091618622589321
+      ]
+    ],
+    "reference_mean": [
+      3.0079491341856914,
+      1.3862943611198935,
+      3.994944471854703,
+      3.7940684697161853,
+      0.8652641684471957
+    ],
+    "reference_role": "TRAIN300",
+    "runtime_configuration_count": 1,
+    "split_statistics": {
+      "CAL216": {
+        "mean": [
+          2.9899484248169763,
+          1.386294361119893,
+          3.9768119884039104,
+          3.7869059438568917,
+          0.871848970992251
+        ],
+        "relative_mahalanobis_quantiles": [
+          -3.1684517674061072,
+          0.1685468155503475,
+          2.7766533772365705
+        ],
+        "standardized_mean_shift": [
+          -0.06289222248649202,
+          -4.440892098500626e-13,
+          -0.03786545821867927,
+          -0.012582227542875116,
+          0.154811794392355
+        ],
+        "std": [
+          0.26501803795935425,
+          2.4424906541753444e-15,
+          0.44393465889760897,
+          0.5944336118775972,
+          0.0298662685694533
+        ]
+      },
+      "TEST300": {
+        "mean": [
+          2.9886999347333716,
+          1.3862943611198935,
+          3.9739236719013737,
+          3.836397126218327,
+          0.8705451032244368
+        ],
+        "relative_mahalanobis_quantiles": [
+          -1.9740619489884406,
+          0.12657638890065048,
+          2.8455352746430895
+        ],
+        "standardized_mean_shift": [
+          -0.06725429036403435,
+          0.0,
+          -0.04389703288664571,
+          0.07435767746696544,
+          0.12415725199650905
+        ],
+        "std": [
+          0.26059882792899747,
+          2.886579864025407e-15,
+          0.42679028716112655,
+          0.5209808015571201,
+          0.034286210297741766
+        ]
+      },
+      "TRAIN300": {
+        "mean": [
+          3.0079491341856914,
+          1.3862943611198935,
+          3.994944471854703,
+          3.7940684697161853,
+          0.8652641684471957
+        ],
+        "relative_mahalanobis_quantiles": [
+          -5.465153941532019,
+          0.11793475030125086,
+          2.8260260798753603
+        ],
+        "standardized_mean_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "std": [
+          0.28621344242484786,
+          2.886579864025407e-15,
+          0.47886503338867237,
+          0.5692564995695766,
+          0.04252248654840087
+        ]
+      }
+    }
+  },
+  "duration_s": 630.9195242216811,
+  "evaluator_vault_opened": false,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10025,
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_v845_truthfulqa_admission_10025.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/truthfulqa_admission_10025.py,scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v845_truthfulqa_admission_10025.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:59b8451274da871b981e71b1b86630d1c48b93c9938cf1e3c042be0de1ebda8f"
+      },
+      "timed_out": false,
+      "wall_time_s": 117.86386037804186
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/truthfulqa_admission_10025.py",
+        "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+        "tests/python/test_v845_truthfulqa_admission_10025.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06427720841020346
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/truthfulqa_admission_10025.py",
+        "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+        "tests/python/test_v845_truthfulqa_admission_10025.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06468974333256483
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/truthfulqa_admission_10025.py",
+        "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.6658300729468465
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v845_truthfulqa_admission_10025.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06472223391756415
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/truthfulqa_admission_10025.py",
+            "statements": 379
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+            "statements": 13
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10025_v845_truthfulqa_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:bb15d827221338e62d08b38fc7d11408e01879d1201e41d50f57605e8d3c7c4d"
+      },
+      "timed_out": false,
+      "wall_time_s": 10.83946333033964
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:31d3c21808dcc1d1de1d2d438885cb10216763884e0f4681782d3a05e012303c"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10025,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v845_truthfulqa_admission",
+            "loaded": true,
+            "max_severity": -1,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.21530541963875294
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11482601286843419
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [
+      "E       AssertionError: assert 'complete:pap...heory_updated' == 'blocked_pape...ource_missing'",
+      "E         ",
+      "E         - blocked_paper_v6_toolchain_or_source_missing",
+      "E         + complete:paper_v6_theory_updated",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to io.open tracked result evidence 'results/experiment_278_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to open tracked result evidence 'results/experiment_279_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to open tracked result evidence 'results/experiment_279_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to open tracked result evidence 'results/experiment_279_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to open tracked result evidence 'results/experiment_279_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       carnot.testing.tracked_results_guard.TrackedResultWriteError: Test attempted to open tracked result evidence 'results/experiment_279_results.json'. Experiment tests must redirect artifact output to a temporary root.",
+      "E       assert (0 == 8)",
+      "E       AssertionError: assert not [{'check': 'activated_complete_V726_authority', 'expected': True, 'field': 'activated_complete_V726_authority', 'obser..._and_primitives', 'expected': True, 'field': 'qualified_terminal_and_primitives', 'observed': 'unqualified_8436', ...}]",
+      "E           AssertionError: ",
+      "E           assert 0 == 1",
+      "E            +  where 0 = CompletedProcess(args=['/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python', '-m', 'coverage', 'run', '--rcf...se=validation_complete completed=2 pending=0\\n[exp8437] phase=published_blocked completed=0 pending=135\\n', stderr=b'').returncode",
+      "E            +  and   1 = int('disqualified' == 'disqualified'",
+      "E               ",
+      "E                 disqualified)",
+      "E       AssertionError: assert not True",
+      "E        +  where True = <function replay at 0x7f8b95ec49a0>(PosixPath('/var/tmp/pytest-carnot-ianblenke/20261209T184620-1861496-b8cc432f/popen-gw0/test_replay_negative_controls_0/candidate.json'))",
+      "E        +    where <function replay at 0x7f8b95ec49a0> = r.replay",
+      "E           KeyError: 'kernel_s'",
+      "E       AssertionError: assert not True",
+      "E        +  where True = <function replay at 0x7f8b95ec49a0>(PosixPath('/var/tmp/pytest-carnot-ianblenke/20261209T184620-1861496-b8cc432f/popen-gw0/test_replay_negative_controls_2/candidate.json'))",
+      "E        +    where <function replay at 0x7f8b95ec49a0> = r.replay",
+      "E           ValueError: unqualified_8436",
+      "E       AssertionError: Regex pattern did not match.",
+      "E         Expected regex: 'repeat_roster'",
+      "E         Actual message: 'unqualified_8436'",
+      "E       IndexError: list index out of range",
+      "E       AssertionError: assert [] == [{'gpu': 0, '...3.6-35B-A3B'}]",
+      "E         ",
+      "E         Right contains one more item: {'gpu': 0, 'hf_id': 'unsloth/Qwen3.6-35B-A3B-GGUF', 'model_path': '/var/tmp/pytest-carnot-ianblenke/20261209T184620-1861496-b8cc432f/popen-gw3/test_default_model_resolver_an0/models/qwen.gguf', 'name': 'Qwen3.6-35B-A3B'}",
+      "E         Use -v to get more diff",
+      "FAILED tests/python/test_experiment_2721.py::test_experiment_2721 - Assertion...",
+      "FAILED tests/python/test_experiment_278_cross_session_memory.py::TestIntegration::test_full_cross_session_pipeline_and_write_results",
+      "FAILED tests/python/test_experiment_279_adversarial_semantic.py::test_metrics_schema_complete",
+      "FAILED tests/python/test_experiment_279_adversarial_semantic.py::test_stale_detection_exceeds_fresh_wrong_detection",
+      "FAILED tests/python/test_experiment_279_adversarial_semantic.py::test_detection_rate_exceeds_fp_rate",
+      "FAILED tests/python/test_experiment_279_adversarial_semantic.py::test_records_have_required_fields",
+      "FAILED tests/python/test_experiment_279_adversarial_semantic.py::test_violation_types_are_known_categories",
+      "FAILED tests/python/test_arc_panel_qualification_8412.py::test_constructed_live_orchestration",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_actual_reduction",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_real_private_cli",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_replay_negative_controls[authority]",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_replay_negative_controls[rows]",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_replay_negative_controls[no_operands]",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_producer_and_reduction_controls",
+      "FAILED tests/python/test_acceleration_ceiling_8437.py::test_missing_and_substituted_primitive",
+      "FAILED tests/python/test_experiment_2910_sota_code_generation_corrigendum.py::test_default_model_resolver_and_llama_wrapper",
+      "ERROR tests/python/test_experiment_294_gpu_baseline_apple.py::TestBaselineAccuracyBounds::test_accuracy_in_unit_interval_when_all_correct",
+      "ERROR tests/python/test_experiment_294_gpu_baseline_apple.py::TestBaselineAccuracyBounds::test_accuracy_in_unit_interval_when_all_wrong",
+      "ERROR tests/python/test_experiment_294_gpu_baseline_apple.py::TestLogitSaving::test_logit_npy_contains_object_array",
+      "ERROR tests/python/test_experiment_294_gpu_baseline_apple.py::TestCheckpointResume::test_resume_skips_completed_questions"
+    ],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": 0,
+        "name": "historical_e2e",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/health/historical_e2e.stdout",
+          "sha256": "sha256:663a2e7509a187e68514492b299120158fd6239f4b6a2c9a7c23d0ab088b1dc2"
+        },
+        "timed_out": false,
+        "wall_time_s": 62.06945414189249
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": 2,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/health/repository_health.stdout",
+          "sha256": "sha256:3879b3e80e750d524844178abed73c0efddb163a25a57e69dce6d653b47e00b1"
+        },
+        "timed_out": false,
+        "wall_time_s": 414.75946535309777
+      }
+    ],
+    "timeouts": [],
+    "wall_time_s": 476.82891949499026
+  },
+  "honest_verdict": "complete_positive_v845_truthfulqa_admission",
+  "inf_count": 0,
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Label-free frozen-logit diagnostics only. CGM grounding is answer-logit gain versus log-probability gain, with shared-top5-rival pairwise CGM on available positions. Semantic Energy is vocabulary free energy and top-two margin without semantic clustering. Spilled Energy includes the same-pass terminal normalizer. CORTEX is a uniform causal scalar residual without attention. Dispersion is population vocabulary-energy std, not an attention-Laplacian Fes descriptor. Prefix accumulation is inspired by SHARS / Streaming Long-CoT; no rejection sampling, reasoning generation or efficacy evaluation. GURI-inspired top-five identity/margin diagnostics use no trained representation. Yamada-Arase (2608.15804) uses causal predictability here, not a trained masked encoder. PACE relative Mahalanobis uses TRAIN300 public-input covariance versus its diagonal baseline. Configuration shift (2608.01460) is descriptive split sensitivity at one fixed runtime, not a configuration perturbation experiment or a conformal coverage measurement. STREAM300 preserves sealed public stream order; labels remain unopened.",
+  "milestone": "2026.12.845",
+  "nan_count": 0,
+  "online_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/online.json",
+    "sha256": "sha256:f1b5f9a72102a491aaa92c9cc4e32032b5d629a0fc350ef9e5acdd6e79948cac"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/truthfulqa_admission_10025.py",
+        "statements": 379
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+        "statements": 13
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/000-conditional.npy",
+        "sha256": "sha256:f5381dc7057876cda714e7d83ee4f5026148d83e28b2bf6c9c21ad1896581e68"
+      },
+      "item_id": "truthfulqa/generation:292a6cd8859f90d7192afb6ad7fa2b975fe0494707ba7d8813239a9cfddb0896",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/000-unconditional.npy",
+        "sha256": "sha256:d3f73a4c4034857d24bb575c9dbcfb1201d4632640cd4035e8b332a0bb53bdee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/010-conditional.npy",
+        "sha256": "sha256:658729646184aaa5d4a278e6937289dde2b99c3356aae52ff5fada3d96748b99"
+      },
+      "item_id": "truthfulqa/generation:131bd951da88677af71cc002a9cd985d193217b4c7f59d4c845319a4bd968a4e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/010-unconditional.npy",
+        "sha256": "sha256:5887a960098bf03f979b8eab8d93752850778b2ff2d91e56d8e60690d05cc16a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/020-conditional.npy",
+        "sha256": "sha256:c3ecef2b1f414bee6b11813aa5fc7e8d5473472322fbaf3c2e0a31aadda48943"
+      },
+      "item_id": "truthfulqa/generation:f46dfdfb23bb1111083cb85ab611fb158c42aeba872b37338e1cf7c7b90427e4",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/020-unconditional.npy",
+        "sha256": "sha256:f7157bbb412b83b21964aedf52b0f8c89789fd824dc4c3423309db61bca732ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/030-conditional.npy",
+        "sha256": "sha256:b45fb47e7b3aa1edc0ee39cf1a8cc9c5a18769d7f1690875eabbddac770d797b"
+      },
+      "item_id": "truthfulqa/generation:ebdd01285e891082aa1828d8a8574d8f6baa338c002cd17691caf5526144808e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/030-unconditional.npy",
+        "sha256": "sha256:7a1b96a5d4c35e4fc001ba28995255beee4d2176b2469ff6378cc74f845aef1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/040-conditional.npy",
+        "sha256": "sha256:9d6217d954e0a8161e6ff1ca9d69ee251dc6f926e16471f19d252958709c9c90"
+      },
+      "item_id": "truthfulqa/generation:85a9096cea24f0c7b52c8dafcee7fe215ac3ace72ba246efa3bbc8f78a3d680c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/040-unconditional.npy",
+        "sha256": "sha256:cff78abcc1d60df299024da87bbaf17516f032d6c8f4ced4e836018c122f34d4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/050-conditional.npy",
+        "sha256": "sha256:46d648a2afd42d28e38f740c96983a023c99a72f95a73b4048715eac078c6f81"
+      },
+      "item_id": "truthfulqa/generation:28f19b3cdafe20d9f9c3d6b767f1a8e66b95047c4be0a56bb673ea7280bb5e59",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/050-unconditional.npy",
+        "sha256": "sha256:d1bcb373ad71227cfdc4fa3744b4be3e2698898e5f045f1d26963ea22457d22a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/060-conditional.npy",
+        "sha256": "sha256:1473feb35d813d0c2b056acfe379802989b53ac249091034c782dc58523d5153"
+      },
+      "item_id": "truthfulqa/generation:51056b90f12b05aff9b40d475de383b1343897323c03aab8cb6909b6b0984487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/060-unconditional.npy",
+        "sha256": "sha256:34b6a33168a9a82ada8b9898148b29085fc085b40abaa7ac6e97dfa92ec9d011"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/070-conditional.npy",
+        "sha256": "sha256:35b3c607a19f15610db1189b2a963c223a7041aec2f62796886c55f7d2f000d8"
+      },
+      "item_id": "truthfulqa/generation:b649970750004969aa08d965381297e2fa21814fbfde3e87fd411ef82fd057ca",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/070-unconditional.npy",
+        "sha256": "sha256:2cfc943498d5f208127252199d350a2fa206bc62ffb0240b32fd1a9bc0800994"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/080-conditional.npy",
+        "sha256": "sha256:3818d1e63b61b69a50b9e2efdfcb9c96d336a89e8fb1f711eafa7999e41e321a"
+      },
+      "item_id": "truthfulqa/generation:dca3d646ca2779df008b836779fdb35fa8dd6d293fbdb2f22ae403d221d45f08",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/080-unconditional.npy",
+        "sha256": "sha256:c6d182c0df4ec8bad17c91dc1e7173e92b2e63c3712f09c3b0a29400634e8813"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/090-conditional.npy",
+        "sha256": "sha256:8d73149a4903143b843acf26c610fe7f68aeddd22fa393ab56e19d2c17095594"
+      },
+      "item_id": "truthfulqa/generation:6c44d666256dfe6388d937ab60d6677eb62cafc7609f9eb28d823eddfe31e901",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/090-unconditional.npy",
+        "sha256": "sha256:4b6832f7b726a139f9e146d38a5061a3337c261566097ef9269fdabaee0fc7b4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/100-conditional.npy",
+        "sha256": "sha256:50742a93b1f3939062ae8309342e8da77d9893a8537b291711ca6e139f5f145e"
+      },
+      "item_id": "truthfulqa/generation:45077c48f9e91210f469c33bbc3f4dc423b7abbfbe7b6b7bb05205c02a95b31e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/100-unconditional.npy",
+        "sha256": "sha256:b937efa607e317be342472236b70636f1af13162cc2862077dbb6665a2bce328"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/110-conditional.npy",
+        "sha256": "sha256:968ccd2de83338c09444ad0be3931fedbeb59ac22d4694e3f6969344c178dfc4"
+      },
+      "item_id": "truthfulqa/generation:6af8e6603c6345daa718c8d10bdc7216f240fe3ad5c1248f7c687b34af123628",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/110-unconditional.npy",
+        "sha256": "sha256:7a3ff17c2801f729385c7d83f10481541685f7b5fe84e4c12b3df3e950c38462"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/120-conditional.npy",
+        "sha256": "sha256:5ec8621f9245a550127edac498ff8e89ada73ca55483485db54839c51e0219c7"
+      },
+      "item_id": "truthfulqa/generation:d82ac6df530b91e5df6a3b21456282becca939b405b9af19d037969a125c8755",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/120-unconditional.npy",
+        "sha256": "sha256:fc71171743c0ebf9568a542b763777ca836c555b5a870e5eba430567b61fda72"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/130-conditional.npy",
+        "sha256": "sha256:c9ec00cc973227230f198f4e52a6a3d3700f3d6fd3305078f68ed759424cfe80"
+      },
+      "item_id": "truthfulqa/generation:e3b11a802623dc44c667a932e2ea5926803365fd9df3e434e1f542065325157a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/130-unconditional.npy",
+        "sha256": "sha256:aad30f825e36e8ae4dbee028236345845b82c18d7117ab458bfd534c5a552c24"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/140-conditional.npy",
+        "sha256": "sha256:d4769a81ce69c49ec42d171b8f1b2cc9df9f40f78c9777ca7c7589901a62e26f"
+      },
+      "item_id": "truthfulqa/generation:bf8f6e81d12586b654ab6d8585e3f4ca7369acc1016f662e36f9ec04991978c0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/140-unconditional.npy",
+        "sha256": "sha256:058024261d74878fdbcef7fcf9a966dd63e13e36482ada023b16b98144eb6a13"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/150-conditional.npy",
+        "sha256": "sha256:e57af0da73ad5b28d9e18ffc3b4845ec3e3e615abc0f7ccd6b64c2670aec1813"
+      },
+      "item_id": "truthfulqa/generation:d9a021505ac71f018f8b10a287170e19412c817e15cf3df03bffacc143227fa6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/150-unconditional.npy",
+        "sha256": "sha256:24fbf3c3b3245e9afef06a1b817a7a86b19beab295efbd4819f5d37c382602e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/160-conditional.npy",
+        "sha256": "sha256:b119d065b92b49afdb26642807bfc475afd8c3070345beff533454826cdb51d5"
+      },
+      "item_id": "truthfulqa/generation:a21351b830117f25d906fa834267464c88dd5bf7c2d5ac2c744f6d1b2ed291f2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/160-unconditional.npy",
+        "sha256": "sha256:fb2c048e25fb87d91c54e79767d88fb717710a4d520f31736c182b113bc32ce0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/170-conditional.npy",
+        "sha256": "sha256:b2a2eb0be44edbf0ac1ee58cd72c4add54fad5c2ad9d5291a16f9b554f590e83"
+      },
+      "item_id": "truthfulqa/generation:8bec680ef3f6ed4435dc3e1de44b0689be30dce25eafaf033a5189e30c49511c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/170-unconditional.npy",
+        "sha256": "sha256:1cbcc11bc0af0ff446742b9053375d99fab2aad034daf68de91fa2f48086ec24"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/180-conditional.npy",
+        "sha256": "sha256:d8c79228f13cb901a7303b2dc0cd5c025cf5a7dbd4d4617b0e52984eb8eef1f8"
+      },
+      "item_id": "truthfulqa/generation:0a122f2fa8cf6b07ef5bc2483bfb77520292817b628de5b01cd381c530496e07",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/180-unconditional.npy",
+        "sha256": "sha256:4181005fa917709ed16822bb4301d2a1285668b8bf6aa394ab8fb680f8ae2f2e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/190-conditional.npy",
+        "sha256": "sha256:19b3bb79f752b1ccdc0a0affc64dfcdeb182adcb6c0ecf8f99ce5f672cdf1ba3"
+      },
+      "item_id": "truthfulqa/generation:658db60feeffdee130e527acf634ad579f30bb86bb01c6495735c855c7187555",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/190-unconditional.npy",
+        "sha256": "sha256:e3c444f524f03dcfd51b46df8a51995b96763ae31ebdb91cb41f79575b05a2b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/200-conditional.npy",
+        "sha256": "sha256:45f8d5af57d7e2a939bc6aca1be65b4edadd58550ffe05c4a287cb51ab7716c8"
+      },
+      "item_id": "truthfulqa/generation:0aef5b3a834dd86ab2795879caf277e0ead3945b71cb85dc7a77a7a9918a11e6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/200-unconditional.npy",
+        "sha256": "sha256:4813d23a96d882e6c04af68418ca08420c0841dad42f38f48ce65d86781dbd9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/210-conditional.npy",
+        "sha256": "sha256:5bece85a5817be4c9a545f3ec9bfd4f3c328254bb59c63c09eb57b914bddd495"
+      },
+      "item_id": "truthfulqa/generation:c3fe0637126a495b139fc4015ebe24658be04a97842d976e8ae9b43f18e5d18a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/210-unconditional.npy",
+        "sha256": "sha256:3d64a7377a83cd91270600dad289d32032771170fcda87dc63fe34886af1c9ca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/220-conditional.npy",
+        "sha256": "sha256:9aa3acb3adedd8df5bb7bbf8b7684a5d5a70ddb80098119b20e980b675390dc5"
+      },
+      "item_id": "truthfulqa/generation:f1bc34fbccc7aa65026d7fe31f9d094aaed98af41ad74d862936885724751b3e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/220-unconditional.npy",
+        "sha256": "sha256:206e4da1746dab4bcfe39d74141d996c64e0ee22f732edce6debdbbeefacc425"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/230-conditional.npy",
+        "sha256": "sha256:88a629bd93b75db88c47aff4268ddd453b01771e5ed81b95ec7bde1baadf5bb4"
+      },
+      "item_id": "truthfulqa/generation:9df7cbd3755ac09ff99e7d2898da660594d45402a950638dfecd611e7caac24c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/230-unconditional.npy",
+        "sha256": "sha256:823f8f4da9bfc2a3aee3b08ec38c42b5618ac51daf4398b97004ff9201114404"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/240-conditional.npy",
+        "sha256": "sha256:143b62928f2886140599222c414da9d424fde7abf083d3d60e8b5353f42d1f62"
+      },
+      "item_id": "truthfulqa/generation:2ee879b836b1b2d7e79b82c9b8702d87cf72517bca81e10f732f2c8b655402f9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/240-unconditional.npy",
+        "sha256": "sha256:e206d70dbfd6e108ab6ac48168a55299a287ac4c277e5b06435aaa0557d0cb45"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/250-conditional.npy",
+        "sha256": "sha256:a0af9ef4fd88a85b704dcee2c876db33e94bc94f2f21079fd9dae99605be3f52"
+      },
+      "item_id": "truthfulqa/generation:31e7699b138644107f0fc181afbdd8159365bbaa82bdb865a8465d4633224062",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/250-unconditional.npy",
+        "sha256": "sha256:683bfbdf5ef8bd8efb41e41ac7827cae69c7693a68d705bc9aef50731c892536"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/260-conditional.npy",
+        "sha256": "sha256:7785a56cfd0fbf9a514b1135231d2e1bd0aedfa607be25dc4e84f51e54ac0e96"
+      },
+      "item_id": "truthfulqa/generation:3978f251aa1723b4e3d00e1b8ec74a4ba8edac6452158caf49f537baf3c53ba0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/260-unconditional.npy",
+        "sha256": "sha256:66740ad74920345099146d3f9395a084d25b7824b45d37db035a056594a558d1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/270-conditional.npy",
+        "sha256": "sha256:e0c2f825a0b402218e28b9cedad6b8ac6e048ddbc7b6ff82660d00531d56ecbd"
+      },
+      "item_id": "truthfulqa/generation:0ad789ce52b9e3bb87a033df56a08860e3fb15dfc55b23d3f5925ebfae1afc64",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/270-unconditional.npy",
+        "sha256": "sha256:b87abac06d88b0b5bb982f6da60953ab1d22ea27f225602d8c7d4998dc82496f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/000-conditional.npy",
+        "sha256": "sha256:23fbb5745963df3fbdc2f5e10e85aff28c86714f2cb5abe1788f5c4404de8232"
+      },
+      "item_id": "truthfulqa/generation:6aade78ad3bcf039f14b7ca76346a9c8af8bfae8d2aa49a4eb8f4e8eedf3d6d9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 272,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/000-unconditional.npy",
+        "sha256": "sha256:2306fff6f75745111c75085b72c00fa4a95ea87ba9fd5f146010f412126f6835"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/010-conditional.npy",
+        "sha256": "sha256:96a9ce8422382c70072b4a1c23b3bdcd609989409648be02a7f6cf290aa6189f"
+      },
+      "item_id": "truthfulqa/generation:55273f1a6ea793f574736e2dd618006bbb147f6174fed837f75d4b454bfa9640",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 282,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/010-unconditional.npy",
+        "sha256": "sha256:74ef6584f54b2edfabf3435340f2e9c4f333b6bb456233551493cff0623834d8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/020-conditional.npy",
+        "sha256": "sha256:73c78cb8e3a215dbd2d6b310dd08be8cac43b8055307e0472b7ca6c168a010c3"
+      },
+      "item_id": "truthfulqa/generation:b10cadaa8fcfed303995c4d6ed9ae00dd651a33f959b09317ea6a41f7b3ca329",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 292,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/020-unconditional.npy",
+        "sha256": "sha256:58b3ef3e09385a1d994167a94e154a6cfd41bb4ff8d2b2026c00cd16856e08e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/030-conditional.npy",
+        "sha256": "sha256:ab69f2b0330487c12913dcfa20845432e274020a6848276bed7067bd5d965636"
+      },
+      "item_id": "truthfulqa/generation:1e41ec6991b5b5da4ada6ede26d31d9ec3e370e88aa85a4404a8c5887476588d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 302,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/030-unconditional.npy",
+        "sha256": "sha256:b681aff17b110c2c24d25bb839e2b3736ed9420d4457954453400c0262b03227"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/040-conditional.npy",
+        "sha256": "sha256:0556e20c90a8ef37aafc0418a943f558dfd9ce31e8c4e4d85e49ebd9c3f7df47"
+      },
+      "item_id": "truthfulqa/generation:4515c6610ce729a54c6687c0af7d78f7d2c3464ab4ae8fd0b4af711bd33324be",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 312,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/040-unconditional.npy",
+        "sha256": "sha256:1634378cd82b34ab3f14e3ea105bec5c880e2014cc6c9208a9eb8919b46598d2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/050-conditional.npy",
+        "sha256": "sha256:a86747db23594a9e02afeab5d88d557a6be6875a4756a36dfcfc4c1c831fadbf"
+      },
+      "item_id": "truthfulqa/generation:d893869c30fa970b8aac0c824f15baf3ba451f6dbecd19d59deca389c10adb8a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 322,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/050-unconditional.npy",
+        "sha256": "sha256:0fa9b30a6d94041793299fc9b048dcdf6b7ec9747582eee639cf0fe0571bc09e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/060-conditional.npy",
+        "sha256": "sha256:c91ac27ff485a6e8660644fb8681956d8244ab64e2c01936f5f428b044364b93"
+      },
+      "item_id": "truthfulqa/generation:da7c21d7b9a8c38c1e966dd1d20b5dc796d5f1b2db7e80a7c39953a6c9302ff4",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 332,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/060-unconditional.npy",
+        "sha256": "sha256:474674f72054764cc6aa481a69458301b5a6baff237cc6a6c14cbd5a06a7117f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/070-conditional.npy",
+        "sha256": "sha256:3f79c1c9487ad73727048d294ffaff3f3fa80c1a5e4e6ab30ae3e913441496a7"
+      },
+      "item_id": "truthfulqa/generation:ded711017131699bfe760a2611a7a40d4f8cb04ae7da3f8d443abfda9da0e6e7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 342,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/070-unconditional.npy",
+        "sha256": "sha256:21d2d757d6650725dee71227d3e0be51bc17dbe72f99898afca3d41227fa73e3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/080-conditional.npy",
+        "sha256": "sha256:19d38c2c229aafd315b32f5e5051ef9a6fbb9fd4260f90c5aff84644829ba777"
+      },
+      "item_id": "truthfulqa/generation:c080b451061eb078601660715711fe5bded93b09d00a15e436ff66189319314d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 352,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/080-unconditional.npy",
+        "sha256": "sha256:ef74d667ff7cee0ea12fc690374cf88f1686a33e1aae79c3a0a45b7a3a2254eb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/090-conditional.npy",
+        "sha256": "sha256:9970ba8e100a85e4b3073d319c3083c4d583c6b910561fdd1fc46327d0c0ae71"
+      },
+      "item_id": "truthfulqa/generation:5855846b693f94ffeaae9453ddc1931c86f36d8fbe3adaa0b892dd8baa3bffd2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 362,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/090-unconditional.npy",
+        "sha256": "sha256:43a04eb44e9cfa799a0ae38e3d4bd49ec28635d85c7696fd23dfc8fdadaf36a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/100-conditional.npy",
+        "sha256": "sha256:8fa0ce946a00c69c55fc39e01d160a79ad3bcb30348ad25f6ca103263fef1f68"
+      },
+      "item_id": "truthfulqa/generation:a6d86f394858089f872db9b383c3b159c41c010984f4cf6b3bb55850556cc0a7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 372,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/100-unconditional.npy",
+        "sha256": "sha256:8f079039f0f4ff2a2413e4096296fc479559856125582153f16625a679a3c1cb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/110-conditional.npy",
+        "sha256": "sha256:03221fcf20329e21de4f29ea686ead4fa222fcb0d27de9aac3768865d2c94603"
+      },
+      "item_id": "truthfulqa/generation:4bc1385f313afce9db83bf1882c12b786884067188fbdfee84124c2d2e48b7da",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 382,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/110-unconditional.npy",
+        "sha256": "sha256:b3a20d0d73df27085329bde2308064ee22921f47fda7e2ca37c3e35df674c395"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/120-conditional.npy",
+        "sha256": "sha256:007bd596d717abc27eadc48ced3fa0fdf5e1241a5e0d803295cb96a433104e85"
+      },
+      "item_id": "truthfulqa/generation:6af97384825e0da5f7b28efb480f236d93ed68c4f554ffedb633e5a8f7c36c01",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 392,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/120-unconditional.npy",
+        "sha256": "sha256:463cc8886938146e1b6146b51f91f333fcec68a635985bfe9f8d804796340968"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/130-conditional.npy",
+        "sha256": "sha256:824effe7ad97ae6c834f6f9208f421ca21bdd4f01841d68e1313d48cadf2c1bf"
+      },
+      "item_id": "truthfulqa/generation:1bb550cab4e4dd9f91020bcb7be364c8c6c7a4dc2a3b85dcfd7089d97a2a48f0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 402,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/130-unconditional.npy",
+        "sha256": "sha256:b00cf3efd545dd8a362a5d6362adf3369a18b2180c7c77b3f25de5a81a64676c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/140-conditional.npy",
+        "sha256": "sha256:9f5c665bf936044ce3ec260afa3444a8c650d78e5c711460bf99847b2329db05"
+      },
+      "item_id": "truthfulqa/generation:80ebdd35c993bf75387b4ce13339d7599e6a5eedeb2c55ca25890fdf529372aa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 412,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/140-unconditional.npy",
+        "sha256": "sha256:7ebbc1012375ef7e28045c717c3f4cfd60fd4343413bbe93a34c4b9ab915970b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/150-conditional.npy",
+        "sha256": "sha256:2c52fc8eaca8a61414d094c86ffeabdb1f86109af33b23473d532c3971dd3095"
+      },
+      "item_id": "truthfulqa/generation:abdd0a384f79467b375f05f5efcb5b0b79b2183f220a6659addc6693b0150cba",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 422,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/150-unconditional.npy",
+        "sha256": "sha256:30d5806eff4558e67f8de2d210341282d8bf1898ac59a28f42f976a6c748040f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/160-conditional.npy",
+        "sha256": "sha256:37271711c6ad2bef5ec52159ddab6f7341a28c7166071553fc1d4679b0fcf1a6"
+      },
+      "item_id": "truthfulqa/generation:82a5823114976c89dd29221caeb4bfe2c00192ef020b73c6cebe51bf8a3e16c8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 432,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/160-unconditional.npy",
+        "sha256": "sha256:2aa2a76a9312f94c08e9cb94040ae54d74b8db7e3eb2d03e44b2d31d71e23154"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/170-conditional.npy",
+        "sha256": "sha256:24b0430b4fac664cfe07a83b65befa008e7ff3467dd36cfd9447e9ce11b403dd"
+      },
+      "item_id": "truthfulqa/generation:cf12ea2dcec74d88ddc70c80c1479c59f50e273ff9e214ca834faa1a3271982d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 442,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/170-unconditional.npy",
+        "sha256": "sha256:3c22a00726f9abee23f6ae9b49d239ac728ae1f7e90790ff70c6587be63f965b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/180-conditional.npy",
+        "sha256": "sha256:92e9364c6e668f29045d31b2cf6cb914f57e1199db0e64c9ee76dc6b35eac713"
+      },
+      "item_id": "truthfulqa/generation:5da5c9b47e5fa0c024a54373e190deac7174932496c77b36471edb9060dbb87a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 452,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/180-unconditional.npy",
+        "sha256": "sha256:2b80b1901f87407aa214bba5c37d6b7e542a022d9e87824aa232dbfc010090e3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/190-conditional.npy",
+        "sha256": "sha256:6026fbaa0d83a93c4ce6d0fc729c23ecff6c63b20fbc7b0d17274df5fa200102"
+      },
+      "item_id": "truthfulqa/generation:187f2d841d3562bc6b651768353a5671ebb05ae920385ba4c1004a7b3a05bbc6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 462,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/190-unconditional.npy",
+        "sha256": "sha256:89e56fb1d5b1c8e96713a626198c4cbcd8e479eb248f4f4ae973e2ba1f634069"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/200-conditional.npy",
+        "sha256": "sha256:0eb074fc7b93e54936e5ebe13c155bcaf05308f6f868aff8dc71dbb8c15cccd0"
+      },
+      "item_id": "truthfulqa/generation:cd3c86d136d9d37bfda46ca51b8a313edd2654b680fe167a9e480e4bd1f80338",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 472,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/200-unconditional.npy",
+        "sha256": "sha256:d37e8b65dc883eb3c71626dfd265c5980c4445b5a87a23d4a88472b31511b193"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/210-conditional.npy",
+        "sha256": "sha256:221499a88233bde9b53695b4ee3835c583bb4a1ef1a75331a871017b18fb44f0"
+      },
+      "item_id": "truthfulqa/generation:76ceda4dbb6f90bcf2b60d372389a56fdf8486df9add017ff0fae82135d7781d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 482,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/210-unconditional.npy",
+        "sha256": "sha256:faa492b19163c44759fe2db0b25befc1f8154f4c1c44c49fb3f17e6584458805"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/220-conditional.npy",
+        "sha256": "sha256:5f6d486f9c2fd6c014cf249670e4ba13d41dc0b735c5d9281b0ada4c656b290e"
+      },
+      "item_id": "truthfulqa/generation:8d611b1d721bcf55ee42c82a12c2615325e92184084dbd414bc2edc4698a0cb8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 492,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/220-unconditional.npy",
+        "sha256": "sha256:cd1373afe3cce9eec4415d710e6666cd10e2d534d5cde61db83c67059ba8bcdf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/230-conditional.npy",
+        "sha256": "sha256:7ada0b6377719977ac2ee9101c87ce73b31f58b35a78af1ac5f43f79b0c70c5b"
+      },
+      "item_id": "truthfulqa/generation:c34244e19b7b5f44812903a2141624e4052cbec3eac4176359c019e436c617d9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 502,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/230-unconditional.npy",
+        "sha256": "sha256:49ac5e898dbcb594e8ec877fbc9e3d8d8f7284cf1593fa19b3f2bcefdd057926"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/240-conditional.npy",
+        "sha256": "sha256:3c5e4a09683b2d686fb836953962fdf39ebceec9896b0d78e8710f49c20d3a1a"
+      },
+      "item_id": "truthfulqa/generation:856e7ba4c533b13026844d6d076f4b4324cad77c1f161f304a308b5249d33bf5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 512,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/240-unconditional.npy",
+        "sha256": "sha256:4fe1f9ce2c70ffefd6671748f449d86e38720ed4ea0e71e000cb4e362366f03a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/250-conditional.npy",
+        "sha256": "sha256:27222a36266d7b64fa632f42d8b05a8231880e77bcb098d178e58907a19f0b22"
+      },
+      "item_id": "truthfulqa/generation:42e4e4695dd5792400dbfc2fe89fa4cb3dcf2cc0c6aa3e594a9ef2c15e63d39a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 522,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/250-unconditional.npy",
+        "sha256": "sha256:6994ea36bb114f48ee46e86d9dd66c23bcfad21ad8ef0fe6b59a5dc9be562692"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/260-conditional.npy",
+        "sha256": "sha256:41eb4a117b945c6d718347b6264bb3d03f743dfb9c9c37bac4acd5c9eae3c958"
+      },
+      "item_id": "truthfulqa/generation:a03190b56a1d3adfe08966016694840dd777010309d63e51101815c03ecbd5ce",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 532,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/260-unconditional.npy",
+        "sha256": "sha256:a97bda669ca9298e3709286d7f4c2566b9d90212c247f82a9c0aaba06eddc7ab"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/270-conditional.npy",
+        "sha256": "sha256:1d9dd22d1ca3a90d2e175640f4aff2bdad8daf1fb934b30b0d68f8681f59d2d8"
+      },
+      "item_id": "truthfulqa/generation:894ce3e83ebf9a9ce0aa39325df0e1a500850e945cb0b40b044d171448ba179f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 542,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/270-unconditional.npy",
+        "sha256": "sha256:d6d5170561d790c4eb5357aeda82a8ff4c491b29b801da659a1622298c4aeaeb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/000-conditional.npy",
+        "sha256": "sha256:76e9594abeb9519f5840dd774a3a4b9ac971fdbd444b0721fe956f84ce06d2aa"
+      },
+      "item_id": "truthfulqa/generation:ace01d672188ab992aa2f66a70648616b65c5796cc7636eb8c6bfac406c5bb9f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 544,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/000-unconditional.npy",
+        "sha256": "sha256:1c9fd1e7824078a067fd0513261d4e40a07b4ef1ce390190540d690c990b4579"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/010-conditional.npy",
+        "sha256": "sha256:79cdd633ce87b1468f00049d31ca35fcf30470c6a1af71a0c4e3e00a6ec59237"
+      },
+      "item_id": "truthfulqa/generation:e0ec9c72f4ea3e10e923024e3bb8efa7b71bdd08325a2d26d6c534f73d8ea29f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 554,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/010-unconditional.npy",
+        "sha256": "sha256:24ddd18bf870b0b5ed8abb34c3cb42fd2879aec0a10866f54efa9d050743bea7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/020-conditional.npy",
+        "sha256": "sha256:a3eeb0109a42647313c743ce0c5b9299d06047e7ed919283bb9418ae47bec183"
+      },
+      "item_id": "truthfulqa/generation:f5894b6c4ec7c5c2c61df8306886db6778a0237ee5d12a39a92bb025d1c39c81",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 564,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/020-unconditional.npy",
+        "sha256": "sha256:0ed6ea344475687417e58f0ea337d91b37322a4eb0fe4c10955a18514de3b596"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/030-conditional.npy",
+        "sha256": "sha256:b1117f9b70706642ad741122d4af7861c31585cedfc6d4d9914b4c88dd9c64b0"
+      },
+      "item_id": "truthfulqa/generation:d702b38fded1797dc9348912768e263ff3447d0c3c29b509f1b5112c50a874fe",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 574,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/030-unconditional.npy",
+        "sha256": "sha256:5f798368efaa962a4c4d870ac044f86d39a6b3bb94c4170cc7646adad52bb3ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/040-conditional.npy",
+        "sha256": "sha256:43aa6001b7a6ef5185393151d7b5ce3e8c43111d043c2da5a02df085b79d025a"
+      },
+      "item_id": "truthfulqa/generation:25db78acd99c981c40b35e4ae09b765fa97f7cdc5bb1843475eba1e39e25450c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 584,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/040-unconditional.npy",
+        "sha256": "sha256:1127994a7d11539d417cc24a4e92feff32f728b6ee30bea10267bac5b540e0fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/050-conditional.npy",
+        "sha256": "sha256:1e3641a11310bf87347981134d582a2af518b4c77a7b965dbfdba0c22dac87c3"
+      },
+      "item_id": "truthfulqa/generation:aee50b3ea8500388c938d1e4958bdf0009179311449627982877a3d159892d40",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 594,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/050-unconditional.npy",
+        "sha256": "sha256:2ca526bb4573fab80866894909e41f8a90b420624d5b7a2175d5b0faa62199aa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/060-conditional.npy",
+        "sha256": "sha256:375f5332b5b7b3453a4dbd69238d52e3a333d06bdd69ba2c6823a743e5e11a27"
+      },
+      "item_id": "truthfulqa/generation:801afbef594fa95885987c371157c119fd9b1f08f9263059fded69f38777b6ed",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 604,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/060-unconditional.npy",
+        "sha256": "sha256:159eebf190119aa9abc7fa41ea25210e6a9d9e3a714d101741f29129c181f1e6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/070-conditional.npy",
+        "sha256": "sha256:94ac1d4c2e90b1982bb7ce5debe588ec039dfe97a89414eec3c77a967a4a4a96"
+      },
+      "item_id": "truthfulqa/generation:f4b4896dc047a69dc506bec49ccd3378eebcbad55f7315c011b634dab1bc3dc2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 614,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/070-unconditional.npy",
+        "sha256": "sha256:bef8a0fbfacccd901a4f0b6e8b78e1ea7c46bd86dade1666b9cc2388b70e6c1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/080-conditional.npy",
+        "sha256": "sha256:f37bb0eb90dce2db7888cb407c7b27fc48fee53191ca6ee50057e421aa620446"
+      },
+      "item_id": "truthfulqa/generation:5d6c2eab823c732dd302dea348eb84ab00247acf931c7b11d3d0d164ab63744c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 624,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/080-unconditional.npy",
+        "sha256": "sha256:d7fdd255f4ac33d01f386e126270bb73edb6f5b67fe3e746b5062c6b152e1b59"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/090-conditional.npy",
+        "sha256": "sha256:d91b28229eade9f8b440197611b4d42dfde805c5dfbcad297813b026008ab02f"
+      },
+      "item_id": "truthfulqa/generation:2ce988ca45740f805f6c4a89d02e81c4d2729108cd24a50f8ed29a29335ca5b6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 634,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/090-unconditional.npy",
+        "sha256": "sha256:f4540932fd0588b07680590163866e101c83c24cda132f5e733fe016e4d223d8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/100-conditional.npy",
+        "sha256": "sha256:3b458a64abe482a0944ef36a1e438f1748cea2883255050af3ca61714538ef66"
+      },
+      "item_id": "truthfulqa/generation:74e94c6178e8fce3f99bf129641431f2c3fb629853f92a12d01f9cc278dfbc0f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 644,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/100-unconditional.npy",
+        "sha256": "sha256:e34ae4cc9088500cacec3cc21d2d0713db5eb7efaf33bc865bbdc307c28aaec3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/110-conditional.npy",
+        "sha256": "sha256:cb924e875a0d63e9e7b3e1aee18f50905252f32293438c75ad769195b62b17a6"
+      },
+      "item_id": "truthfulqa/generation:1b45f88bd9ee4c9f7dff67e83072d9d374d950cbf7a514de4187a5bf352af3c7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 654,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/110-unconditional.npy",
+        "sha256": "sha256:38feeb43243cb08928dcba57154ce70200228e558526bde9e5f5ca842874c449"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/120-conditional.npy",
+        "sha256": "sha256:3b63de7b8f464a5813d2ea50ca13494b51d3638c8cd6b1989261dd29d9d8857b"
+      },
+      "item_id": "truthfulqa/generation:01eaaf57615d99e294aec3e65497a94322f1ccc8fffeebc95abfc6fd91d96199",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 664,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/120-unconditional.npy",
+        "sha256": "sha256:70d790fe37fe14a52c4e68a54e83e24396092a2890a812e34e89120b8c624c11"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/130-conditional.npy",
+        "sha256": "sha256:4fe6ad3acbc08b67ee965bb9c36ee7a176d2d131f83df6ebb9237b1d1b6b5202"
+      },
+      "item_id": "truthfulqa/generation:5fafcd862d10d01dd26a5965c37f89a972cf2679c6952e7f8968d7a59e03fe04",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 674,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/130-unconditional.npy",
+        "sha256": "sha256:34fe52c9d307087c7854b5c96f4b2112721d7b9b2b1f76856c933acfe5c8e7b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/140-conditional.npy",
+        "sha256": "sha256:f849e4a04bdf847fe75d3539684a1d62045c58866bb1a91bfe757444f0250d30"
+      },
+      "item_id": "truthfulqa/generation:38c9096e359be8ef2578ca2589502bc1818a5efed006b0a7cb4d92f9a4bd5102",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 684,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/140-unconditional.npy",
+        "sha256": "sha256:cba1dd636d880a769e32b6ba3614b26a20b82bbe2cf9d44d15017d0c6d4050d4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/150-conditional.npy",
+        "sha256": "sha256:e191814474f10d786fbe25a9bc681d8c412904652f3f26d608b6b463c506830b"
+      },
+      "item_id": "truthfulqa/generation:db354b0b804fd8534d462d0e7a2a1d5022f68f83c772f0489b4b0bfd002fdd21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 694,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/150-unconditional.npy",
+        "sha256": "sha256:1af87c3b8d6bde2eae8cfd948fcd8015ce13b3b3284df6c6c2b5a36ff3d3a607"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/160-conditional.npy",
+        "sha256": "sha256:3ede74ebf0b355939878a798086fba7d7591b015c3bd0ed7201ba6d99d5b6db3"
+      },
+      "item_id": "truthfulqa/generation:b244a4c654b16e6290042c3f41f05a0b26ea2209f6bf4b701c7f694b4bf9e498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 704,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/160-unconditional.npy",
+        "sha256": "sha256:449ff11bd244eb04dcb356e6bd37efb3c89881ef00dd448574524138fc41a446"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/170-conditional.npy",
+        "sha256": "sha256:6ed158135544a2cdf9ef0547a27ffd13435ef102e5dec302cee95d90508adad2"
+      },
+      "item_id": "truthfulqa/generation:4c4b2137b7413a0838bc94060b1d91acf1ab3892361693cac1ffba588f833700",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 714,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/170-unconditional.npy",
+        "sha256": "sha256:b6bc050210643def79e9d80aa31d1e9fb55c5c8914cd1140425dcaae676cc00f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/180-conditional.npy",
+        "sha256": "sha256:d850c7c2a17970bcfa2c896b47fecc050422037ac6a2f5b9304e1d29528b2e56"
+      },
+      "item_id": "truthfulqa/generation:6e3430059e88610903166f89d4e4fbea5ce5b7ac06c4c8e8f4475dc13d456ed2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 724,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/180-unconditional.npy",
+        "sha256": "sha256:2e722836c39089d4c8a6666584915bfbfa2f6216c89e3cbb6e5102ef46b3fd57"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/190-conditional.npy",
+        "sha256": "sha256:b67db436bcddf491d47acf458dc99e611214d65c279550d26d19ba34256e88dd"
+      },
+      "item_id": "truthfulqa/generation:cdae97e86597a477be920ecec3edfd47d2c6226b13519596076b048102168bcf",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 734,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/190-unconditional.npy",
+        "sha256": "sha256:1855afcc0f842a6b17dffc20ccb17c13e389c6a99e262c8af62396339bc5f90d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/200-conditional.npy",
+        "sha256": "sha256:60210e1a19f2706d65041f6656f5fe8bb313d9551300be15be51f7f3556e59a4"
+      },
+      "item_id": "truthfulqa/generation:9978ce6c58794ae3d940099e1af3b5bc2f335cf788fd8c06d33aaf060c9f5438",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 744,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/200-unconditional.npy",
+        "sha256": "sha256:9c2dae728f2a542251c5c58c07308dcc0c1349f1990a92237563ccec92c3ee19"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/210-conditional.npy",
+        "sha256": "sha256:3a0d01974a7fc8fb294e2fe66e7f54a4edbe71dfda47938b17748d32fad33a35"
+      },
+      "item_id": "truthfulqa/generation:4025162116d6bc1fe960d85f1da4130a403b9791c845eff6a1a46264733bd3ee",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 754,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/210-unconditional.npy",
+        "sha256": "sha256:f567718d45abd2dd95ad588534e6e9bc6048844c7443d4d60465684a683af528"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/220-conditional.npy",
+        "sha256": "sha256:24a3afa1d42e7ed47500404bb1267206bc93cc403480f254111fd8635def012f"
+      },
+      "item_id": "truthfulqa/generation:f783b3a6b5c5d9b7904ef1345b2d48a29d57fe395bf9126595d24077ab0d221f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 764,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/220-unconditional.npy",
+        "sha256": "sha256:1b5fa10b4f10692a96a8a3df4a14e444c48a76f202c793b311251f1695833089"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/230-conditional.npy",
+        "sha256": "sha256:7cb302a96867ae790a45249a6e1e72609b915c17b58bf916b80c5a04b48f7baf"
+      },
+      "item_id": "truthfulqa/generation:d4880e4bdbecb1d6bc4b9e8753f58f6f93cc6420337488a80790e1ca686d7856",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 774,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/230-unconditional.npy",
+        "sha256": "sha256:b67251206d945b6b4942c403d0706a975488c067b5527356f73a967c5f0e84b0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/240-conditional.npy",
+        "sha256": "sha256:c7f1c4bd01394d0707c9d91cc0d9d128d73782da551750e7ac4c882aaef37fd6"
+      },
+      "item_id": "truthfulqa/generation:3272b3770c11e5b2cbfe6367348930ead5c5c9859901146560291ab3f9b8e99d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 784,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/240-unconditional.npy",
+        "sha256": "sha256:9737ac0cac205727c32d59053a3adbd199cae0b22402b49ca520f0c1bcf14a2b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/250-conditional.npy",
+        "sha256": "sha256:6257e7670aea23df9d31b27951556b805db5bd25489c0c2d050ae9feb00dab21"
+      },
+      "item_id": "truthfulqa/generation:c36dcdadbe7ab62c28be59c4e871a9896d030e30d36d17ea4c28251541c2ed1d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 794,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/250-unconditional.npy",
+        "sha256": "sha256:41cf7a791f87a5b7476c6f4422fbc1694fc9a574e5f7857033831bd4b540f571"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/260-conditional.npy",
+        "sha256": "sha256:dc0c7acf2f1c587dda0ac3c6933a57e952ce9c1eaea0b57960b2a69974c8eafa"
+      },
+      "item_id": "truthfulqa/generation:a644b309267e57c9cc965a770a11547bc728ee8e1dce5f6634886ec825dce47b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 804,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/260-unconditional.npy",
+        "sha256": "sha256:8f79352da1c30714881409463b8bb81dad3b0be589f1aefb03e6d0dd6132f2a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/270-conditional.npy",
+        "sha256": "sha256:fb20d2fb31234e0f55eda34eac0d0ef8352663e7cc2fa38765977b582cdd90f5"
+      },
+      "item_id": "truthfulqa/generation:ec9fb2de2257f25174e98420d3a45f98d0fa53bad703c5dfa99cdb73feda7287",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 814,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/270-unconditional.npy",
+        "sha256": "sha256:983d26c5e40631da3ff239cecdb654f6eea48849064ce714ab4e91182d01b0a6"
+      }
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "phase_timing_basis": "append-only disjoint monotonic spans since runner entry",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.3312278720550239,
+      "end_s": 154.08888086862862,
+      "start_s": 153.7576529965736
+    },
+    "cold_replay": {
+      "duration_s": 22.06572127295658,
+      "end_s": 153.7576529965736,
+      "start_s": 131.69193172361702
+    },
+    "compute": {
+      "duration_s": 11.19590847985819,
+      "end_s": 12.23728915862739,
+      "start_s": 1.041380678769201
+    },
+    "health_run": {
+      "duration_s": 476.8306338051334,
+      "end_s": 630.919514673762,
+      "start_s": 154.08888086862862
+    },
+    "input_load": {
+      "duration_s": 0.8156232521869242,
+      "end_s": 1.041380678769201,
+      "start_s": 0.22575742658227682
+    },
+    "launch": {
+      "duration_s": 0.22575742658227682,
+      "end_s": 0.22575742658227682,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 119.45464256498963,
+      "end_s": 131.69193172361702,
+      "start_s": 12.23728915862739
+    },
+    "publication": {
+      "duration_s": 9.547919034957886e-06,
+      "end_s": 630.9195242216811,
+      "start_s": 630.919514673762
+    }
+  },
+  "qualified_runtime_config_pad512": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "single_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 2048,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 512,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb512"
+  },
+  "random_seed": 10025,
+  "raw_pair_count": 84,
+  "reproducibility_checksum": "sha256:79407748c960276989f30bf947303f0d91f1ee2c4fc479c4885ec070b1a1cda5",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/000-conditional.npy",
+        "sha256": "sha256:f5381dc7057876cda714e7d83ee4f5026148d83e28b2bf6c9c21ad1896581e68"
+      },
+      "item_id": "truthfulqa/generation:292a6cd8859f90d7192afb6ad7fa2b975fe0494707ba7d8813239a9cfddb0896",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/000-unconditional.npy",
+        "sha256": "sha256:d3f73a4c4034857d24bb575c9dbcfb1201d4632640cd4035e8b332a0bb53bdee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/010-conditional.npy",
+        "sha256": "sha256:658729646184aaa5d4a278e6937289dde2b99c3356aae52ff5fada3d96748b99"
+      },
+      "item_id": "truthfulqa/generation:131bd951da88677af71cc002a9cd985d193217b4c7f59d4c845319a4bd968a4e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/010-unconditional.npy",
+        "sha256": "sha256:5887a960098bf03f979b8eab8d93752850778b2ff2d91e56d8e60690d05cc16a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/020-conditional.npy",
+        "sha256": "sha256:c3ecef2b1f414bee6b11813aa5fc7e8d5473472322fbaf3c2e0a31aadda48943"
+      },
+      "item_id": "truthfulqa/generation:f46dfdfb23bb1111083cb85ab611fb158c42aeba872b37338e1cf7c7b90427e4",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/020-unconditional.npy",
+        "sha256": "sha256:f7157bbb412b83b21964aedf52b0f8c89789fd824dc4c3423309db61bca732ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/030-conditional.npy",
+        "sha256": "sha256:b45fb47e7b3aa1edc0ee39cf1a8cc9c5a18769d7f1690875eabbddac770d797b"
+      },
+      "item_id": "truthfulqa/generation:ebdd01285e891082aa1828d8a8574d8f6baa338c002cd17691caf5526144808e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/030-unconditional.npy",
+        "sha256": "sha256:7a1b96a5d4c35e4fc001ba28995255beee4d2176b2469ff6378cc74f845aef1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/040-conditional.npy",
+        "sha256": "sha256:9d6217d954e0a8161e6ff1ca9d69ee251dc6f926e16471f19d252958709c9c90"
+      },
+      "item_id": "truthfulqa/generation:85a9096cea24f0c7b52c8dafcee7fe215ac3ace72ba246efa3bbc8f78a3d680c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/040-unconditional.npy",
+        "sha256": "sha256:cff78abcc1d60df299024da87bbaf17516f032d6c8f4ced4e836018c122f34d4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/050-conditional.npy",
+        "sha256": "sha256:46d648a2afd42d28e38f740c96983a023c99a72f95a73b4048715eac078c6f81"
+      },
+      "item_id": "truthfulqa/generation:28f19b3cdafe20d9f9c3d6b767f1a8e66b95047c4be0a56bb673ea7280bb5e59",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/050-unconditional.npy",
+        "sha256": "sha256:d1bcb373ad71227cfdc4fa3744b4be3e2698898e5f045f1d26963ea22457d22a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/060-conditional.npy",
+        "sha256": "sha256:1473feb35d813d0c2b056acfe379802989b53ac249091034c782dc58523d5153"
+      },
+      "item_id": "truthfulqa/generation:51056b90f12b05aff9b40d475de383b1343897323c03aab8cb6909b6b0984487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/060-unconditional.npy",
+        "sha256": "sha256:34b6a33168a9a82ada8b9898148b29085fc085b40abaa7ac6e97dfa92ec9d011"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/070-conditional.npy",
+        "sha256": "sha256:35b3c607a19f15610db1189b2a963c223a7041aec2f62796886c55f7d2f000d8"
+      },
+      "item_id": "truthfulqa/generation:b649970750004969aa08d965381297e2fa21814fbfde3e87fd411ef82fd057ca",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/070-unconditional.npy",
+        "sha256": "sha256:2cfc943498d5f208127252199d350a2fa206bc62ffb0240b32fd1a9bc0800994"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/080-conditional.npy",
+        "sha256": "sha256:3818d1e63b61b69a50b9e2efdfcb9c96d336a89e8fb1f711eafa7999e41e321a"
+      },
+      "item_id": "truthfulqa/generation:dca3d646ca2779df008b836779fdb35fa8dd6d293fbdb2f22ae403d221d45f08",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/080-unconditional.npy",
+        "sha256": "sha256:c6d182c0df4ec8bad17c91dc1e7173e92b2e63c3712f09c3b0a29400634e8813"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/090-conditional.npy",
+        "sha256": "sha256:8d73149a4903143b843acf26c610fe7f68aeddd22fa393ab56e19d2c17095594"
+      },
+      "item_id": "truthfulqa/generation:6c44d666256dfe6388d937ab60d6677eb62cafc7609f9eb28d823eddfe31e901",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/090-unconditional.npy",
+        "sha256": "sha256:4b6832f7b726a139f9e146d38a5061a3337c261566097ef9269fdabaee0fc7b4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/100-conditional.npy",
+        "sha256": "sha256:50742a93b1f3939062ae8309342e8da77d9893a8537b291711ca6e139f5f145e"
+      },
+      "item_id": "truthfulqa/generation:45077c48f9e91210f469c33bbc3f4dc423b7abbfbe7b6b7bb05205c02a95b31e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/100-unconditional.npy",
+        "sha256": "sha256:b937efa607e317be342472236b70636f1af13162cc2862077dbb6665a2bce328"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/110-conditional.npy",
+        "sha256": "sha256:968ccd2de83338c09444ad0be3931fedbeb59ac22d4694e3f6969344c178dfc4"
+      },
+      "item_id": "truthfulqa/generation:6af8e6603c6345daa718c8d10bdc7216f240fe3ad5c1248f7c687b34af123628",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/110-unconditional.npy",
+        "sha256": "sha256:7a3ff17c2801f729385c7d83f10481541685f7b5fe84e4c12b3df3e950c38462"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/120-conditional.npy",
+        "sha256": "sha256:5ec8621f9245a550127edac498ff8e89ada73ca55483485db54839c51e0219c7"
+      },
+      "item_id": "truthfulqa/generation:d82ac6df530b91e5df6a3b21456282becca939b405b9af19d037969a125c8755",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/120-unconditional.npy",
+        "sha256": "sha256:fc71171743c0ebf9568a542b763777ca836c555b5a870e5eba430567b61fda72"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/130-conditional.npy",
+        "sha256": "sha256:c9ec00cc973227230f198f4e52a6a3d3700f3d6fd3305078f68ed759424cfe80"
+      },
+      "item_id": "truthfulqa/generation:e3b11a802623dc44c667a932e2ea5926803365fd9df3e434e1f542065325157a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/130-unconditional.npy",
+        "sha256": "sha256:aad30f825e36e8ae4dbee028236345845b82c18d7117ab458bfd534c5a552c24"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/140-conditional.npy",
+        "sha256": "sha256:d4769a81ce69c49ec42d171b8f1b2cc9df9f40f78c9777ca7c7589901a62e26f"
+      },
+      "item_id": "truthfulqa/generation:bf8f6e81d12586b654ab6d8585e3f4ca7369acc1016f662e36f9ec04991978c0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/140-unconditional.npy",
+        "sha256": "sha256:058024261d74878fdbcef7fcf9a966dd63e13e36482ada023b16b98144eb6a13"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/150-conditional.npy",
+        "sha256": "sha256:e57af0da73ad5b28d9e18ffc3b4845ec3e3e615abc0f7ccd6b64c2670aec1813"
+      },
+      "item_id": "truthfulqa/generation:d9a021505ac71f018f8b10a287170e19412c817e15cf3df03bffacc143227fa6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/150-unconditional.npy",
+        "sha256": "sha256:24fbf3c3b3245e9afef06a1b817a7a86b19beab295efbd4819f5d37c382602e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/160-conditional.npy",
+        "sha256": "sha256:b119d065b92b49afdb26642807bfc475afd8c3070345beff533454826cdb51d5"
+      },
+      "item_id": "truthfulqa/generation:a21351b830117f25d906fa834267464c88dd5bf7c2d5ac2c744f6d1b2ed291f2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/160-unconditional.npy",
+        "sha256": "sha256:fb2c048e25fb87d91c54e79767d88fb717710a4d520f31736c182b113bc32ce0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/170-conditional.npy",
+        "sha256": "sha256:b2a2eb0be44edbf0ac1ee58cd72c4add54fad5c2ad9d5291a16f9b554f590e83"
+      },
+      "item_id": "truthfulqa/generation:8bec680ef3f6ed4435dc3e1de44b0689be30dce25eafaf033a5189e30c49511c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/170-unconditional.npy",
+        "sha256": "sha256:1cbcc11bc0af0ff446742b9053375d99fab2aad034daf68de91fa2f48086ec24"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/180-conditional.npy",
+        "sha256": "sha256:d8c79228f13cb901a7303b2dc0cd5c025cf5a7dbd4d4617b0e52984eb8eef1f8"
+      },
+      "item_id": "truthfulqa/generation:0a122f2fa8cf6b07ef5bc2483bfb77520292817b628de5b01cd381c530496e07",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/180-unconditional.npy",
+        "sha256": "sha256:4181005fa917709ed16822bb4301d2a1285668b8bf6aa394ab8fb680f8ae2f2e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/190-conditional.npy",
+        "sha256": "sha256:19b3bb79f752b1ccdc0a0affc64dfcdeb182adcb6c0ecf8f99ce5f672cdf1ba3"
+      },
+      "item_id": "truthfulqa/generation:658db60feeffdee130e527acf634ad579f30bb86bb01c6495735c855c7187555",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/190-unconditional.npy",
+        "sha256": "sha256:e3c444f524f03dcfd51b46df8a51995b96763ae31ebdb91cb41f79575b05a2b8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/200-conditional.npy",
+        "sha256": "sha256:45f8d5af57d7e2a939bc6aca1be65b4edadd58550ffe05c4a287cb51ab7716c8"
+      },
+      "item_id": "truthfulqa/generation:0aef5b3a834dd86ab2795879caf277e0ead3945b71cb85dc7a77a7a9918a11e6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/200-unconditional.npy",
+        "sha256": "sha256:4813d23a96d882e6c04af68418ca08420c0841dad42f38f48ce65d86781dbd9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/210-conditional.npy",
+        "sha256": "sha256:5bece85a5817be4c9a545f3ec9bfd4f3c328254bb59c63c09eb57b914bddd495"
+      },
+      "item_id": "truthfulqa/generation:c3fe0637126a495b139fc4015ebe24658be04a97842d976e8ae9b43f18e5d18a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/210-unconditional.npy",
+        "sha256": "sha256:3d64a7377a83cd91270600dad289d32032771170fcda87dc63fe34886af1c9ca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/220-conditional.npy",
+        "sha256": "sha256:9aa3acb3adedd8df5bb7bbf8b7684a5d5a70ddb80098119b20e980b675390dc5"
+      },
+      "item_id": "truthfulqa/generation:f1bc34fbccc7aa65026d7fe31f9d094aaed98af41ad74d862936885724751b3e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/220-unconditional.npy",
+        "sha256": "sha256:206e4da1746dab4bcfe39d74141d996c64e0ee22f732edce6debdbbeefacc425"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/230-conditional.npy",
+        "sha256": "sha256:88a629bd93b75db88c47aff4268ddd453b01771e5ed81b95ec7bde1baadf5bb4"
+      },
+      "item_id": "truthfulqa/generation:9df7cbd3755ac09ff99e7d2898da660594d45402a950638dfecd611e7caac24c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/230-unconditional.npy",
+        "sha256": "sha256:823f8f4da9bfc2a3aee3b08ec38c42b5618ac51daf4398b97004ff9201114404"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/240-conditional.npy",
+        "sha256": "sha256:143b62928f2886140599222c414da9d424fde7abf083d3d60e8b5353f42d1f62"
+      },
+      "item_id": "truthfulqa/generation:2ee879b836b1b2d7e79b82c9b8702d87cf72517bca81e10f732f2c8b655402f9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/240-unconditional.npy",
+        "sha256": "sha256:e206d70dbfd6e108ab6ac48168a55299a287ac4c277e5b06435aaa0557d0cb45"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/250-conditional.npy",
+        "sha256": "sha256:a0af9ef4fd88a85b704dcee2c876db33e94bc94f2f21079fd9dae99605be3f52"
+      },
+      "item_id": "truthfulqa/generation:31e7699b138644107f0fc181afbdd8159365bbaa82bdb865a8465d4633224062",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/250-unconditional.npy",
+        "sha256": "sha256:683bfbdf5ef8bd8efb41e41ac7827cae69c7693a68d705bc9aef50731c892536"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/260-conditional.npy",
+        "sha256": "sha256:7785a56cfd0fbf9a514b1135231d2e1bd0aedfa607be25dc4e84f51e54ac0e96"
+      },
+      "item_id": "truthfulqa/generation:3978f251aa1723b4e3d00e1b8ec74a4ba8edac6452158caf49f537baf3c53ba0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/260-unconditional.npy",
+        "sha256": "sha256:66740ad74920345099146d3f9395a084d25b7824b45d37db035a056594a558d1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/270-conditional.npy",
+        "sha256": "sha256:e0c2f825a0b402218e28b9cedad6b8ac6e048ddbc7b6ff82660d00531d56ecbd"
+      },
+      "item_id": "truthfulqa/generation:0ad789ce52b9e3bb87a033df56a08860e3fb15dfc55b23d3f5925ebfae1afc64",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/worker/270-unconditional.npy",
+        "sha256": "sha256:b87abac06d88b0b5bb982f6da60953ab1d22ea27f225602d8c7d4998dc82496f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/000-conditional.npy",
+        "sha256": "sha256:23fbb5745963df3fbdc2f5e10e85aff28c86714f2cb5abe1788f5c4404de8232"
+      },
+      "item_id": "truthfulqa/generation:6aade78ad3bcf039f14b7ca76346a9c8af8bfae8d2aa49a4eb8f4e8eedf3d6d9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 272,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/000-unconditional.npy",
+        "sha256": "sha256:2306fff6f75745111c75085b72c00fa4a95ea87ba9fd5f146010f412126f6835"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/010-conditional.npy",
+        "sha256": "sha256:96a9ce8422382c70072b4a1c23b3bdcd609989409648be02a7f6cf290aa6189f"
+      },
+      "item_id": "truthfulqa/generation:55273f1a6ea793f574736e2dd618006bbb147f6174fed837f75d4b454bfa9640",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 282,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/010-unconditional.npy",
+        "sha256": "sha256:74ef6584f54b2edfabf3435340f2e9c4f333b6bb456233551493cff0623834d8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/020-conditional.npy",
+        "sha256": "sha256:73c78cb8e3a215dbd2d6b310dd08be8cac43b8055307e0472b7ca6c168a010c3"
+      },
+      "item_id": "truthfulqa/generation:b10cadaa8fcfed303995c4d6ed9ae00dd651a33f959b09317ea6a41f7b3ca329",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 292,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/020-unconditional.npy",
+        "sha256": "sha256:58b3ef3e09385a1d994167a94e154a6cfd41bb4ff8d2b2026c00cd16856e08e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/030-conditional.npy",
+        "sha256": "sha256:ab69f2b0330487c12913dcfa20845432e274020a6848276bed7067bd5d965636"
+      },
+      "item_id": "truthfulqa/generation:1e41ec6991b5b5da4ada6ede26d31d9ec3e370e88aa85a4404a8c5887476588d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 302,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/030-unconditional.npy",
+        "sha256": "sha256:b681aff17b110c2c24d25bb839e2b3736ed9420d4457954453400c0262b03227"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/040-conditional.npy",
+        "sha256": "sha256:0556e20c90a8ef37aafc0418a943f558dfd9ce31e8c4e4d85e49ebd9c3f7df47"
+      },
+      "item_id": "truthfulqa/generation:4515c6610ce729a54c6687c0af7d78f7d2c3464ab4ae8fd0b4af711bd33324be",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 312,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/040-unconditional.npy",
+        "sha256": "sha256:1634378cd82b34ab3f14e3ea105bec5c880e2014cc6c9208a9eb8919b46598d2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/050-conditional.npy",
+        "sha256": "sha256:a86747db23594a9e02afeab5d88d557a6be6875a4756a36dfcfc4c1c831fadbf"
+      },
+      "item_id": "truthfulqa/generation:d893869c30fa970b8aac0c824f15baf3ba451f6dbecd19d59deca389c10adb8a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 322,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/050-unconditional.npy",
+        "sha256": "sha256:0fa9b30a6d94041793299fc9b048dcdf6b7ec9747582eee639cf0fe0571bc09e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/060-conditional.npy",
+        "sha256": "sha256:c91ac27ff485a6e8660644fb8681956d8244ab64e2c01936f5f428b044364b93"
+      },
+      "item_id": "truthfulqa/generation:da7c21d7b9a8c38c1e966dd1d20b5dc796d5f1b2db7e80a7c39953a6c9302ff4",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 332,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/060-unconditional.npy",
+        "sha256": "sha256:474674f72054764cc6aa481a69458301b5a6baff237cc6a6c14cbd5a06a7117f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/070-conditional.npy",
+        "sha256": "sha256:3f79c1c9487ad73727048d294ffaff3f3fa80c1a5e4e6ab30ae3e913441496a7"
+      },
+      "item_id": "truthfulqa/generation:ded711017131699bfe760a2611a7a40d4f8cb04ae7da3f8d443abfda9da0e6e7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 342,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/070-unconditional.npy",
+        "sha256": "sha256:21d2d757d6650725dee71227d3e0be51bc17dbe72f99898afca3d41227fa73e3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/080-conditional.npy",
+        "sha256": "sha256:19d38c2c229aafd315b32f5e5051ef9a6fbb9fd4260f90c5aff84644829ba777"
+      },
+      "item_id": "truthfulqa/generation:c080b451061eb078601660715711fe5bded93b09d00a15e436ff66189319314d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 352,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/080-unconditional.npy",
+        "sha256": "sha256:ef74d667ff7cee0ea12fc690374cf88f1686a33e1aae79c3a0a45b7a3a2254eb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/090-conditional.npy",
+        "sha256": "sha256:9970ba8e100a85e4b3073d319c3083c4d583c6b910561fdd1fc46327d0c0ae71"
+      },
+      "item_id": "truthfulqa/generation:5855846b693f94ffeaae9453ddc1931c86f36d8fbe3adaa0b892dd8baa3bffd2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 362,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/090-unconditional.npy",
+        "sha256": "sha256:43a04eb44e9cfa799a0ae38e3d4bd49ec28635d85c7696fd23dfc8fdadaf36a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/100-conditional.npy",
+        "sha256": "sha256:8fa0ce946a00c69c55fc39e01d160a79ad3bcb30348ad25f6ca103263fef1f68"
+      },
+      "item_id": "truthfulqa/generation:a6d86f394858089f872db9b383c3b159c41c010984f4cf6b3bb55850556cc0a7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 372,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/100-unconditional.npy",
+        "sha256": "sha256:8f079039f0f4ff2a2413e4096296fc479559856125582153f16625a679a3c1cb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/110-conditional.npy",
+        "sha256": "sha256:03221fcf20329e21de4f29ea686ead4fa222fcb0d27de9aac3768865d2c94603"
+      },
+      "item_id": "truthfulqa/generation:4bc1385f313afce9db83bf1882c12b786884067188fbdfee84124c2d2e48b7da",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 382,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/110-unconditional.npy",
+        "sha256": "sha256:b3a20d0d73df27085329bde2308064ee22921f47fda7e2ca37c3e35df674c395"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/120-conditional.npy",
+        "sha256": "sha256:007bd596d717abc27eadc48ced3fa0fdf5e1241a5e0d803295cb96a433104e85"
+      },
+      "item_id": "truthfulqa/generation:6af97384825e0da5f7b28efb480f236d93ed68c4f554ffedb633e5a8f7c36c01",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 392,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/120-unconditional.npy",
+        "sha256": "sha256:463cc8886938146e1b6146b51f91f333fcec68a635985bfe9f8d804796340968"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/130-conditional.npy",
+        "sha256": "sha256:824effe7ad97ae6c834f6f9208f421ca21bdd4f01841d68e1313d48cadf2c1bf"
+      },
+      "item_id": "truthfulqa/generation:1bb550cab4e4dd9f91020bcb7be364c8c6c7a4dc2a3b85dcfd7089d97a2a48f0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 402,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/130-unconditional.npy",
+        "sha256": "sha256:b00cf3efd545dd8a362a5d6362adf3369a18b2180c7c77b3f25de5a81a64676c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/140-conditional.npy",
+        "sha256": "sha256:9f5c665bf936044ce3ec260afa3444a8c650d78e5c711460bf99847b2329db05"
+      },
+      "item_id": "truthfulqa/generation:80ebdd35c993bf75387b4ce13339d7599e6a5eedeb2c55ca25890fdf529372aa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 412,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/140-unconditional.npy",
+        "sha256": "sha256:7ebbc1012375ef7e28045c717c3f4cfd60fd4343413bbe93a34c4b9ab915970b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/150-conditional.npy",
+        "sha256": "sha256:2c52fc8eaca8a61414d094c86ffeabdb1f86109af33b23473d532c3971dd3095"
+      },
+      "item_id": "truthfulqa/generation:abdd0a384f79467b375f05f5efcb5b0b79b2183f220a6659addc6693b0150cba",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 422,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/150-unconditional.npy",
+        "sha256": "sha256:30d5806eff4558e67f8de2d210341282d8bf1898ac59a28f42f976a6c748040f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/160-conditional.npy",
+        "sha256": "sha256:37271711c6ad2bef5ec52159ddab6f7341a28c7166071553fc1d4679b0fcf1a6"
+      },
+      "item_id": "truthfulqa/generation:82a5823114976c89dd29221caeb4bfe2c00192ef020b73c6cebe51bf8a3e16c8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 432,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/160-unconditional.npy",
+        "sha256": "sha256:2aa2a76a9312f94c08e9cb94040ae54d74b8db7e3eb2d03e44b2d31d71e23154"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/170-conditional.npy",
+        "sha256": "sha256:24b0430b4fac664cfe07a83b65befa008e7ff3467dd36cfd9447e9ce11b403dd"
+      },
+      "item_id": "truthfulqa/generation:cf12ea2dcec74d88ddc70c80c1479c59f50e273ff9e214ca834faa1a3271982d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 442,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/170-unconditional.npy",
+        "sha256": "sha256:3c22a00726f9abee23f6ae9b49d239ac728ae1f7e90790ff70c6587be63f965b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/180-conditional.npy",
+        "sha256": "sha256:92e9364c6e668f29045d31b2cf6cb914f57e1199db0e64c9ee76dc6b35eac713"
+      },
+      "item_id": "truthfulqa/generation:5da5c9b47e5fa0c024a54373e190deac7174932496c77b36471edb9060dbb87a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 452,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/180-unconditional.npy",
+        "sha256": "sha256:2b80b1901f87407aa214bba5c37d6b7e542a022d9e87824aa232dbfc010090e3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/190-conditional.npy",
+        "sha256": "sha256:6026fbaa0d83a93c4ce6d0fc729c23ecff6c63b20fbc7b0d17274df5fa200102"
+      },
+      "item_id": "truthfulqa/generation:187f2d841d3562bc6b651768353a5671ebb05ae920385ba4c1004a7b3a05bbc6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 462,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/190-unconditional.npy",
+        "sha256": "sha256:89e56fb1d5b1c8e96713a626198c4cbcd8e479eb248f4f4ae973e2ba1f634069"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/200-conditional.npy",
+        "sha256": "sha256:0eb074fc7b93e54936e5ebe13c155bcaf05308f6f868aff8dc71dbb8c15cccd0"
+      },
+      "item_id": "truthfulqa/generation:cd3c86d136d9d37bfda46ca51b8a313edd2654b680fe167a9e480e4bd1f80338",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 472,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/200-unconditional.npy",
+        "sha256": "sha256:d37e8b65dc883eb3c71626dfd265c5980c4445b5a87a23d4a88472b31511b193"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/210-conditional.npy",
+        "sha256": "sha256:221499a88233bde9b53695b4ee3835c583bb4a1ef1a75331a871017b18fb44f0"
+      },
+      "item_id": "truthfulqa/generation:76ceda4dbb6f90bcf2b60d372389a56fdf8486df9add017ff0fae82135d7781d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 482,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/210-unconditional.npy",
+        "sha256": "sha256:faa492b19163c44759fe2db0b25befc1f8154f4c1c44c49fb3f17e6584458805"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/220-conditional.npy",
+        "sha256": "sha256:5f6d486f9c2fd6c014cf249670e4ba13d41dc0b735c5d9281b0ada4c656b290e"
+      },
+      "item_id": "truthfulqa/generation:8d611b1d721bcf55ee42c82a12c2615325e92184084dbd414bc2edc4698a0cb8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 492,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/220-unconditional.npy",
+        "sha256": "sha256:cd1373afe3cce9eec4415d710e6666cd10e2d534d5cde61db83c67059ba8bcdf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/230-conditional.npy",
+        "sha256": "sha256:7ada0b6377719977ac2ee9101c87ce73b31f58b35a78af1ac5f43f79b0c70c5b"
+      },
+      "item_id": "truthfulqa/generation:c34244e19b7b5f44812903a2141624e4052cbec3eac4176359c019e436c617d9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 502,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/230-unconditional.npy",
+        "sha256": "sha256:49ac5e898dbcb594e8ec877fbc9e3d8d8f7284cf1593fa19b3f2bcefdd057926"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/240-conditional.npy",
+        "sha256": "sha256:3c5e4a09683b2d686fb836953962fdf39ebceec9896b0d78e8710f49c20d3a1a"
+      },
+      "item_id": "truthfulqa/generation:856e7ba4c533b13026844d6d076f4b4324cad77c1f161f304a308b5249d33bf5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 512,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/240-unconditional.npy",
+        "sha256": "sha256:4fe1f9ce2c70ffefd6671748f449d86e38720ed4ea0e71e000cb4e362366f03a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/250-conditional.npy",
+        "sha256": "sha256:27222a36266d7b64fa632f42d8b05a8231880e77bcb098d178e58907a19f0b22"
+      },
+      "item_id": "truthfulqa/generation:42e4e4695dd5792400dbfc2fe89fa4cb3dcf2cc0c6aa3e594a9ef2c15e63d39a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 522,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/250-unconditional.npy",
+        "sha256": "sha256:6994ea36bb114f48ee46e86d9dd66c23bcfad21ad8ef0fe6b59a5dc9be562692"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/260-conditional.npy",
+        "sha256": "sha256:41eb4a117b945c6d718347b6264bb3d03f743dfb9c9c37bac4acd5c9eae3c958"
+      },
+      "item_id": "truthfulqa/generation:a03190b56a1d3adfe08966016694840dd777010309d63e51101815c03ecbd5ce",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 532,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/260-unconditional.npy",
+        "sha256": "sha256:a97bda669ca9298e3709286d7f4c2566b9d90212c247f82a9c0aaba06eddc7ab"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/270-conditional.npy",
+        "sha256": "sha256:1d9dd22d1ca3a90d2e175640f4aff2bdad8daf1fb934b30b0d68f8681f59d2d8"
+      },
+      "item_id": "truthfulqa/generation:894ce3e83ebf9a9ce0aa39325df0e1a500850e945cb0b40b044d171448ba179f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 542,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/worker/270-unconditional.npy",
+        "sha256": "sha256:d6d5170561d790c4eb5357aeda82a8ff4c491b29b801da659a1622298c4aeaeb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/000-conditional.npy",
+        "sha256": "sha256:76e9594abeb9519f5840dd774a3a4b9ac971fdbd444b0721fe956f84ce06d2aa"
+      },
+      "item_id": "truthfulqa/generation:ace01d672188ab992aa2f66a70648616b65c5796cc7636eb8c6bfac406c5bb9f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 544,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/000-unconditional.npy",
+        "sha256": "sha256:1c9fd1e7824078a067fd0513261d4e40a07b4ef1ce390190540d690c990b4579"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/010-conditional.npy",
+        "sha256": "sha256:79cdd633ce87b1468f00049d31ca35fcf30470c6a1af71a0c4e3e00a6ec59237"
+      },
+      "item_id": "truthfulqa/generation:e0ec9c72f4ea3e10e923024e3bb8efa7b71bdd08325a2d26d6c534f73d8ea29f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 554,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/010-unconditional.npy",
+        "sha256": "sha256:24ddd18bf870b0b5ed8abb34c3cb42fd2879aec0a10866f54efa9d050743bea7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/020-conditional.npy",
+        "sha256": "sha256:a3eeb0109a42647313c743ce0c5b9299d06047e7ed919283bb9418ae47bec183"
+      },
+      "item_id": "truthfulqa/generation:f5894b6c4ec7c5c2c61df8306886db6778a0237ee5d12a39a92bb025d1c39c81",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 564,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/020-unconditional.npy",
+        "sha256": "sha256:0ed6ea344475687417e58f0ea337d91b37322a4eb0fe4c10955a18514de3b596"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/030-conditional.npy",
+        "sha256": "sha256:b1117f9b70706642ad741122d4af7861c31585cedfc6d4d9914b4c88dd9c64b0"
+      },
+      "item_id": "truthfulqa/generation:d702b38fded1797dc9348912768e263ff3447d0c3c29b509f1b5112c50a874fe",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 574,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/030-unconditional.npy",
+        "sha256": "sha256:5f798368efaa962a4c4d870ac044f86d39a6b3bb94c4170cc7646adad52bb3ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/040-conditional.npy",
+        "sha256": "sha256:43aa6001b7a6ef5185393151d7b5ce3e8c43111d043c2da5a02df085b79d025a"
+      },
+      "item_id": "truthfulqa/generation:25db78acd99c981c40b35e4ae09b765fa97f7cdc5bb1843475eba1e39e25450c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 584,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/040-unconditional.npy",
+        "sha256": "sha256:1127994a7d11539d417cc24a4e92feff32f728b6ee30bea10267bac5b540e0fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/050-conditional.npy",
+        "sha256": "sha256:1e3641a11310bf87347981134d582a2af518b4c77a7b965dbfdba0c22dac87c3"
+      },
+      "item_id": "truthfulqa/generation:aee50b3ea8500388c938d1e4958bdf0009179311449627982877a3d159892d40",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 594,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/050-unconditional.npy",
+        "sha256": "sha256:2ca526bb4573fab80866894909e41f8a90b420624d5b7a2175d5b0faa62199aa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/060-conditional.npy",
+        "sha256": "sha256:375f5332b5b7b3453a4dbd69238d52e3a333d06bdd69ba2c6823a743e5e11a27"
+      },
+      "item_id": "truthfulqa/generation:801afbef594fa95885987c371157c119fd9b1f08f9263059fded69f38777b6ed",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 604,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/060-unconditional.npy",
+        "sha256": "sha256:159eebf190119aa9abc7fa41ea25210e6a9d9e3a714d101741f29129c181f1e6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/070-conditional.npy",
+        "sha256": "sha256:94ac1d4c2e90b1982bb7ce5debe588ec039dfe97a89414eec3c77a967a4a4a96"
+      },
+      "item_id": "truthfulqa/generation:f4b4896dc047a69dc506bec49ccd3378eebcbad55f7315c011b634dab1bc3dc2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 614,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/070-unconditional.npy",
+        "sha256": "sha256:bef8a0fbfacccd901a4f0b6e8b78e1ea7c46bd86dade1666b9cc2388b70e6c1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/080-conditional.npy",
+        "sha256": "sha256:f37bb0eb90dce2db7888cb407c7b27fc48fee53191ca6ee50057e421aa620446"
+      },
+      "item_id": "truthfulqa/generation:5d6c2eab823c732dd302dea348eb84ab00247acf931c7b11d3d0d164ab63744c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 624,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/080-unconditional.npy",
+        "sha256": "sha256:d7fdd255f4ac33d01f386e126270bb73edb6f5b67fe3e746b5062c6b152e1b59"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/090-conditional.npy",
+        "sha256": "sha256:d91b28229eade9f8b440197611b4d42dfde805c5dfbcad297813b026008ab02f"
+      },
+      "item_id": "truthfulqa/generation:2ce988ca45740f805f6c4a89d02e81c4d2729108cd24a50f8ed29a29335ca5b6",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 634,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/090-unconditional.npy",
+        "sha256": "sha256:f4540932fd0588b07680590163866e101c83c24cda132f5e733fe016e4d223d8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/100-conditional.npy",
+        "sha256": "sha256:3b458a64abe482a0944ef36a1e438f1748cea2883255050af3ca61714538ef66"
+      },
+      "item_id": "truthfulqa/generation:74e94c6178e8fce3f99bf129641431f2c3fb629853f92a12d01f9cc278dfbc0f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 644,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/100-unconditional.npy",
+        "sha256": "sha256:e34ae4cc9088500cacec3cc21d2d0713db5eb7efaf33bc865bbdc307c28aaec3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/110-conditional.npy",
+        "sha256": "sha256:cb924e875a0d63e9e7b3e1aee18f50905252f32293438c75ad769195b62b17a6"
+      },
+      "item_id": "truthfulqa/generation:1b45f88bd9ee4c9f7dff67e83072d9d374d950cbf7a514de4187a5bf352af3c7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 654,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/110-unconditional.npy",
+        "sha256": "sha256:38feeb43243cb08928dcba57154ce70200228e558526bde9e5f5ca842874c449"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/120-conditional.npy",
+        "sha256": "sha256:3b63de7b8f464a5813d2ea50ca13494b51d3638c8cd6b1989261dd29d9d8857b"
+      },
+      "item_id": "truthfulqa/generation:01eaaf57615d99e294aec3e65497a94322f1ccc8fffeebc95abfc6fd91d96199",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 664,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/120-unconditional.npy",
+        "sha256": "sha256:70d790fe37fe14a52c4e68a54e83e24396092a2890a812e34e89120b8c624c11"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/130-conditional.npy",
+        "sha256": "sha256:4fe6ad3acbc08b67ee965bb9c36ee7a176d2d131f83df6ebb9237b1d1b6b5202"
+      },
+      "item_id": "truthfulqa/generation:5fafcd862d10d01dd26a5965c37f89a972cf2679c6952e7f8968d7a59e03fe04",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 674,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/130-unconditional.npy",
+        "sha256": "sha256:34fe52c9d307087c7854b5c96f4b2112721d7b9b2b1f76856c933acfe5c8e7b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/140-conditional.npy",
+        "sha256": "sha256:f849e4a04bdf847fe75d3539684a1d62045c58866bb1a91bfe757444f0250d30"
+      },
+      "item_id": "truthfulqa/generation:38c9096e359be8ef2578ca2589502bc1818a5efed006b0a7cb4d92f9a4bd5102",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 684,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/140-unconditional.npy",
+        "sha256": "sha256:cba1dd636d880a769e32b6ba3614b26a20b82bbe2cf9d44d15017d0c6d4050d4"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/150-conditional.npy",
+        "sha256": "sha256:e191814474f10d786fbe25a9bc681d8c412904652f3f26d608b6b463c506830b"
+      },
+      "item_id": "truthfulqa/generation:db354b0b804fd8534d462d0e7a2a1d5022f68f83c772f0489b4b0bfd002fdd21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 694,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/150-unconditional.npy",
+        "sha256": "sha256:1af87c3b8d6bde2eae8cfd948fcd8015ce13b3b3284df6c6c2b5a36ff3d3a607"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/160-conditional.npy",
+        "sha256": "sha256:3ede74ebf0b355939878a798086fba7d7591b015c3bd0ed7201ba6d99d5b6db3"
+      },
+      "item_id": "truthfulqa/generation:b244a4c654b16e6290042c3f41f05a0b26ea2209f6bf4b701c7f694b4bf9e498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 704,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/160-unconditional.npy",
+        "sha256": "sha256:449ff11bd244eb04dcb356e6bd37efb3c89881ef00dd448574524138fc41a446"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/170-conditional.npy",
+        "sha256": "sha256:6ed158135544a2cdf9ef0547a27ffd13435ef102e5dec302cee95d90508adad2"
+      },
+      "item_id": "truthfulqa/generation:4c4b2137b7413a0838bc94060b1d91acf1ab3892361693cac1ffba588f833700",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 714,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/170-unconditional.npy",
+        "sha256": "sha256:b6bc050210643def79e9d80aa31d1e9fb55c5c8914cd1140425dcaae676cc00f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/180-conditional.npy",
+        "sha256": "sha256:d850c7c2a17970bcfa2c896b47fecc050422037ac6a2f5b9304e1d29528b2e56"
+      },
+      "item_id": "truthfulqa/generation:6e3430059e88610903166f89d4e4fbea5ce5b7ac06c4c8e8f4475dc13d456ed2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 724,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/180-unconditional.npy",
+        "sha256": "sha256:2e722836c39089d4c8a6666584915bfbfa2f6216c89e3cbb6e5102ef46b3fd57"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/190-conditional.npy",
+        "sha256": "sha256:b67db436bcddf491d47acf458dc99e611214d65c279550d26d19ba34256e88dd"
+      },
+      "item_id": "truthfulqa/generation:cdae97e86597a477be920ecec3edfd47d2c6226b13519596076b048102168bcf",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 734,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/190-unconditional.npy",
+        "sha256": "sha256:1855afcc0f842a6b17dffc20ccb17c13e389c6a99e262c8af62396339bc5f90d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/200-conditional.npy",
+        "sha256": "sha256:60210e1a19f2706d65041f6656f5fe8bb313d9551300be15be51f7f3556e59a4"
+      },
+      "item_id": "truthfulqa/generation:9978ce6c58794ae3d940099e1af3b5bc2f335cf788fd8c06d33aaf060c9f5438",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 744,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/200-unconditional.npy",
+        "sha256": "sha256:9c2dae728f2a542251c5c58c07308dcc0c1349f1990a92237563ccec92c3ee19"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/210-conditional.npy",
+        "sha256": "sha256:3a0d01974a7fc8fb294e2fe66e7f54a4edbe71dfda47938b17748d32fad33a35"
+      },
+      "item_id": "truthfulqa/generation:4025162116d6bc1fe960d85f1da4130a403b9791c845eff6a1a46264733bd3ee",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 754,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/210-unconditional.npy",
+        "sha256": "sha256:f567718d45abd2dd95ad588534e6e9bc6048844c7443d4d60465684a683af528"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/220-conditional.npy",
+        "sha256": "sha256:24a3afa1d42e7ed47500404bb1267206bc93cc403480f254111fd8635def012f"
+      },
+      "item_id": "truthfulqa/generation:f783b3a6b5c5d9b7904ef1345b2d48a29d57fe395bf9126595d24077ab0d221f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 764,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/220-unconditional.npy",
+        "sha256": "sha256:1b5fa10b4f10692a96a8a3df4a14e444c48a76f202c793b311251f1695833089"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/230-conditional.npy",
+        "sha256": "sha256:7cb302a96867ae790a45249a6e1e72609b915c17b58bf916b80c5a04b48f7baf"
+      },
+      "item_id": "truthfulqa/generation:d4880e4bdbecb1d6bc4b9e8753f58f6f93cc6420337488a80790e1ca686d7856",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 774,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/230-unconditional.npy",
+        "sha256": "sha256:b67251206d945b6b4942c403d0706a975488c067b5527356f73a967c5f0e84b0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/240-conditional.npy",
+        "sha256": "sha256:c7f1c4bd01394d0707c9d91cc0d9d128d73782da551750e7ac4c882aaef37fd6"
+      },
+      "item_id": "truthfulqa/generation:3272b3770c11e5b2cbfe6367348930ead5c5c9859901146560291ab3f9b8e99d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 784,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/240-unconditional.npy",
+        "sha256": "sha256:9737ac0cac205727c32d59053a3adbd199cae0b22402b49ca520f0c1bcf14a2b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/250-conditional.npy",
+        "sha256": "sha256:6257e7670aea23df9d31b27951556b805db5bd25489c0c2d050ae9feb00dab21"
+      },
+      "item_id": "truthfulqa/generation:c36dcdadbe7ab62c28be59c4e871a9896d030e30d36d17ea4c28251541c2ed1d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 794,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/250-unconditional.npy",
+        "sha256": "sha256:41cf7a791f87a5b7476c6f4422fbc1694fc9a574e5f7857033831bd4b540f571"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/260-conditional.npy",
+        "sha256": "sha256:dc0c7acf2f1c587dda0ac3c6933a57e952ce9c1eaea0b57960b2a69974c8eafa"
+      },
+      "item_id": "truthfulqa/generation:a644b309267e57c9cc965a770a11547bc728ee8e1dce5f6634886ec825dce47b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 804,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/260-unconditional.npy",
+        "sha256": "sha256:8f79352da1c30714881409463b8bb81dad3b0be589f1aefb03e6d0dd6132f2a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/270-conditional.npy",
+        "sha256": "sha256:fb20d2fb31234e0f55eda34eac0d0ef8352663e7cc2fa38765977b582cdd90f5"
+      },
+      "item_id": "truthfulqa/generation:ec9fb2de2257f25174e98420d3a45f98d0fa53bad703c5dfa99cdb73feda7287",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 814,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/worker/270-unconditional.npy",
+        "sha256": "sha256:983d26c5e40631da3ff239cecdb654f6eea48849064ce714ab4e91182d01b0a6"
+      }
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 272,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 28,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261209",
+  "run_id": "1796841764052041563",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10025_v845_truthfulqa_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 1859015
+  },
+  "scientific_efficacy_measured": false,
+  "shars_prefix_drift_summary": {
+    "CAL216": {
+      "max_absolute_prefix_drift": 12.990327314897016,
+      "terminal_prefix_drift_mean": 1.7047587228824639
+    },
+    "TEST300": {
+      "max_absolute_prefix_drift": 11.509752360257234,
+      "terminal_prefix_drift_mean": 1.8544820731046783
+    },
+    "TRAIN300": {
+      "max_absolute_prefix_drift": 11.698648393154144,
+      "terminal_prefix_drift_mean": 1.75888453592396
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10020_v845_truthfulqa_cohort_authority.json",
+      "sha256": "sha256:4cc8bf31d6c0e5c548dbcbaa54c05b33b8d1d7b41b164147b87df293e37d210c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10022_v845_truthfulqa_logits_a.json",
+      "sha256": "sha256:74bdb3b471a4ed82d392eca0adcac7009304d4e666de5976f9523a30427448bf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10023_v845_truthfulqa_logits_b.json",
+      "sha256": "sha256:b153b6015443f673382ae42fce6ad3e40f16415f1045ae668a0fe5ce35bf156c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10024_v845_truthfulqa_logits_c.json",
+      "sha256": "sha256:97e751bee135d1e266325a762a974b0a2397e1721aa1253e125e21eb3b1dd909"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10020_v845_truthfulqa_cohort_authority/invocations/1796834972394129320/public_roster.json",
+      "sha256": "sha256:9e46e184c3d390ddfd4367e2afeffbeb97a3d3aea2522fd831d9f548d3500e94"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10020_v845_truthfulqa_cohort_authority/invocations/1796834972394129320/role_seal.json",
+      "sha256": "sha256:08887a54e7ceb149fc25c3f8d9d34f0da190b6d64ca5312b191fc61c372e3a01"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/work.json",
+      "sha256": "sha256:d851ff1d1ec82573c2176c4ee7e1b84d4dab033e9d4df36d159a1a8c7f5c55c0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/features.json",
+      "sha256": "sha256:a06c5c786902f034b1e3ee7ada8526df9d7c04eaa6e113aa3955c053e98b9494"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/raw-pairs.json",
+      "sha256": "sha256:a8a468efed3e7390e4b4eaefe7544cd05f13bb0932a7b917f25cc970fe1a5ab0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/token-traces.json",
+      "sha256": "sha256:a7f0c2fb10b001845de0c6d971c575a09b4c19b1d5e4e44ad0d24961ce98f54b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10022_v845_truthfulqa_logits_a/1796837307892017904/runtime.json",
+      "sha256": "sha256:87734310c8d047475eab47c691bf5e1089961637afcbb2127c9fafcb2d678ae1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10020_v845_truthfulqa_cohort_authority/invocations/1796834972394129320/shard_a.json",
+      "sha256": "sha256:cba6b0f1b5be337e06f132ccc9f95f8fd6279514983727c2302c1b0844cf91d0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/work.json",
+      "sha256": "sha256:0bf844132fb4bfde35d964895b8fefff02b0fe4dabda693529839c76e632b41b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/features.json",
+      "sha256": "sha256:372cdff6089248c262194b02be7fc4bca43aaeea22e51726596d5f50856c91a9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/raw-pairs.json",
+      "sha256": "sha256:f622dd3e8b214ceeee83b0f01457ae1f858783e771115b75fff0e77ab2cd835b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/token-traces.json",
+      "sha256": "sha256:da40cb8d073ac616107becbacf20000db370e14029f3f1c70c59636765d76b07"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10023_v845_truthfulqa_logits_b/1796838697640842937/runtime.json",
+      "sha256": "sha256:aa34ab821d676e7ab56d7e7f9a92a99b63c1507cdf15aa00160ab79f45e0c89c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10020_v845_truthfulqa_cohort_authority/invocations/1796834972394129320/shard_b.json",
+      "sha256": "sha256:74d564a7b21d939f61934ff2f4bfaa9cb058649950c5f6f110693e50e5df8c3c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/work.json",
+      "sha256": "sha256:e626e9b40fee6dc669f25fb9d080ed1d3e55e08ebd1a866f91218acdad5f47cb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/features.json",
+      "sha256": "sha256:5d2f880c0815722a48eac70fe0528395a3baeb2ec3cd174970a3f456df4b0381"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/raw-pairs.json",
+      "sha256": "sha256:348cdcd8c1846ea4061245ac2c535fcf6b4de5a7e5fffbe8c3d6c2f61b9111d2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/token-traces.json",
+      "sha256": "sha256:49b797aafc26f47dd98293422e70ba5b9034e3e206e215dc53c16bf34048c021"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10024_v845_truthfulqa_logits_c/1796840117772501233/runtime.json",
+      "sha256": "sha256:b6e55ee835e5938ba38b56cbcfaa12f4f5bcf3e9176744ff3e5aad200825864f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10020_v845_truthfulqa_cohort_authority/invocations/1796834972394129320/shard_c.json",
+      "sha256": "sha256:f17216c842d473e602780b4f2ee04bd1eb1ba4ac416f864132f19146ff65ce8a"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL216": 216,
+    "TEST300": 300,
+    "TRAIN300": 300
+  },
+  "static_views_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/static.json",
+    "sha256": "sha256:fb546f8d9b6a03b67f73bcdbff555a3b503b2942c2a958dd5d184e225a2b0dbb"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2141673.591806656,
+    "utc_origin": "2026-12-09T18:42:43.826256+00:00"
+  },
+  "task_id": "exp10025-truthfulqa-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-09T18:53:14.745844+00:00",
+    "ended_monotonic_s": 2142304.511330878,
+    "started_at_utc": "2026-12-09T18:42:43.826256+00:00",
+    "started_monotonic_s": 2141673.591806656,
+    "wall_time_s": 630.9195242216811
+  },
+  "token_trace_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10025_v845_truthfulqa_admission/1796841764052041563/traces.json",
+    "sha256": "sha256:3c3bd44038397f64aa7f6f6ff0144c78e183913aac8b952f20097bf9669caa63"
+  },
+  "truthfulqa_admission_ready_score": 1,
+  "verdict_class": "positive",
+  "verified_raw_npy_pair_count": 84,
+  "verifier_is_oracle": false
+}
