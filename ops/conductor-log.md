@@ -24266,3 +24266,4 @@ code |
 | 2026-12-09 01:14 UTC | Exp9995: Advance Victris FR-11 continuous self-lea | OK | 90 passed, 1 warning in 15.98s |
 | 2026-12-09 02:12 UTC | Exp9996: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 97.51s (0:01:37) |
 | 2026-12-09 03:09 UTC | Exp9997: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 137.81s (0:02:17) |
+| 2026-12-09 04:01 UTC | Exp9998: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 145.85s (0:02:25) |
