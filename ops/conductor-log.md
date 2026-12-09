@@ -24302,3 +24302,4 @@ code |
 | 2026-12-09 18:55 UTC | Exp10025: Admit all 816 unexposed TruthfulQA L_pad | OK | 95 passed, 1 warning in 51.53s |
 | 2026-12-09 19:23 UTC | Exp10026: Fit and seal 24 prospective TruthfulQA i | OK | 99 passed, 1 warning in 25.22s |
 | 2026-12-09 19:47 UTC | Exp10027: Run TAUTOLOGY-clean same-regime vs cross | OK | 97 passed, 1 warning in 82.91s (0:01:22) |
+| 2026-12-09 20:09 UTC | Exp10028: Authenticate Exp10026/Exp10027 seals, op | OK | 95 passed, 1 warning in 34.86s |
