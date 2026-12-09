@@ -1,0 +1,61 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.845",
+  "generated_at": "2026-12-09T21:58:50Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 130.9,
+  "experiments_completed": 14,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10029: Benchmark native flash_attn=True L_pad=512 complete-service cost acros",
+      "duration_minutes": 19.1,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10024: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3",
+      "duration_minutes": 13.48,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10023: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3",
+      "duration_minutes": 13.34,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10022: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3",
+      "duration_minutes": 13.27,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10030: Implement TAUTOLOGY-clean zero-unsafe pure-Rust TruthfulQA 24-head ite",
+      "duration_minutes": 13.01,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone took 130.9 minutes across 14 completed experiments, including 5 compute-bound tasks. Exp10029 was the longest listed compute-bound task at 19.1 minutes; Exp10024, Exp10023, and Exp10022 followed at 13.48, 13.34, and 13.27 minutes. Missing phase timings and GPU telemetry prevent a diagnosis of runtime causes or GPU efficiency.",
+  "bottlenecks_identified": [
+    "Exp10029, the native flash-attention complete-service benchmark, is the largest observed duration among the listed tasks. Its title identifies the workload but does not show which execution phase caused the elapsed time.",
+    "Exp10024, Exp10023, and Exp10022 ran deterministic dual-pass frozen-Qwen3 collection with similar elapsed times. They are profiling priorities; the data do not establish duplicate work, serialization, or avoidable overhead.",
+    "GPU monitor not available: no data available this milestone for compute-bound GPU utilization. Efficient utilization and a GPU-idle fault cannot be established. Synthesis-only work does not require a GPU.",
+    "Parallel model counts and runner receipts: no data available this milestone. Dual-pass does not establish parallel model loading, so a failure to engage DualGPURunner cannot be determined.",
+    "Timing came from disk-mtime reconstruction because the live git-log path found no commits. These elapsed times do not separate execution phases or establish the milestone critical path."
+  ],
+  "improvements_suggested": [
+    "Add task-scoped monotonic phase timers for queueing, setup, model loading, inference, validation, and artifact writing. Persist timing receipts with provenance so the next retrospective can attribute elapsed time without relying on disk mtimes.",
+    "Add content-keyed, validated checkpoints for deterministic collection. Resume or reuse a collection only when frozen inputs, model settings, and required passes match; the current data do not prove that any listed task repeated identical work.",
+    "Restore task-scoped GPU monitoring and record unavailable telemetry explicitly as unknown. Join samples to compute-bound execution intervals before reporting utilization or recommending GPU scheduling changes.",
+    "Record concurrent model loads and the selected runner in each compute-bound receipt. Check DualGPURunner use only when multiple models are loaded in parallel; retain the normal single-GPU path for a single-model task.",
+    "Preserve the existing failure-ledger pre-launch check. Doomed-rerun blocks save time and are not slow experiments."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the native complete-service benchmark and deterministic collection phases to locate measured costs before choosing an optimization.",
+    "Add validated collection checkpoints to enable safe resume and conditional reuse, then measure their effect against an equivalent uncached execution.",
+    "Restore GPU telemetry and attach concurrency and runner receipts so GPU efficiency and DualGPURunner applicability can be assessed."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The required savings estimate is zero because the supplied data support no quantified reduction; it is an unquantified placeholder, not a measured lack of benefit. The locked GPU-idle field is preserved as supplied and does not establish efficient utilization when monitoring is unavailable. This retrospective uses only the supplied timing entries and identifies missing evidence rather than inferring execution causes from task titles."
+}

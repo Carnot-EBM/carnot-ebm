@@ -8228,3 +8228,11 @@ Completed experiments do not establish research acceptance, and the available da
 - theme: Operational review of deterministic dual-pass collection and native flash-attention qualification.
 - key result: The milestone completed 13 experiments in 190.1 minutes, including 4 compute-bound tasks. Exp10008, Exp10009, and Exp10010 were the longest compute-bound runs. Their phase costs, GPU efficiency, and parallel-model runner engagement remain unknown.
 - acceptance: no data available this milestone; an M/N criteria-met fraction cannot be established from timing and GPU-state data.
+
+
+### Milestone 2026.12.845
+
+- exp_range: exp10022-exp10030 (bounds of the supplied slowest-task subset only; full milestone range: no data available this milestone)
+- theme: Execution cost of native flash-attention benchmarking and deterministic dual-pass collection.
+- key result: Exp10029 was the longest listed compute-bound task at 19.1 minutes; runtime causes, GPU efficiency, and parallel-model runner compliance remain undetermined because the required telemetry is unavailable.
+- acceptance: no data available this milestone; criteria met and total criteria were not supplied.
