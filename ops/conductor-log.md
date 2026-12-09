@@ -24287,3 +24287,4 @@ code |
 | 2026-12-09 11:14 UTC | Exp10013: Run TAUTOLOGY-clean cross-length vs cros | OK | 95 passed, 1 warning in 47.22s |
 | 2026-12-09 11:40 UTC | Exp10014: Authenticate Exp10012/Exp10013 seals, op | OK | 94 passed, 1 warning in 35.72s |
 | 2026-12-09 12:33 UTC | Exp10015: Qualify Carnot's first native flash_attn | OK | 100 passed, 1 warning in 22.69s |
+| 2026-12-09 13:04 UTC | Exp10016: Implement TAUTOLOGY-clean zero-unsafe pu | OK | 101 passed, 1 warning in 53.41s |
