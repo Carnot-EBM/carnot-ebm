@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-08T23:23:55.864122+00:00
+- started: 2026-12-08T23:55:58.332844+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,7 +9,7 @@
 - rejected: 4
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8883
+- breaker_invocation_start_position: 8888
 - breaker_historical_tail_at_start: 1
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 1
@@ -40,5 +40,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: unequal—and potentially opposite-sign—weights separate incorrect steps better than the defaults. Target `verifier_auroc` with a coarse grid followed by two local refinements, using tie-aware AUROC and rejecting constant scores.: Time budget exceeded
+- Hypothesis: unequal signal weights and a tuned overall scale improve `verifier_auroc`. Measure the default, search a nonnegative grid, then refine around the best pair using tie-aware AUROC with “incorrect” as the positive class.: Energy regression on: verifier_auroc
 No hypothesis both won this round and committed cleanly.

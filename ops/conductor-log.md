@@ -24221,3 +24221,43 @@ code |
 | 2026-12-08 21:33 UTC | Exp9991: Implement TAUTOLOGY-clean zero-unsafe pur | OK | 98 passed, 1 warning in 60.82s (0:01:00) |
 | 2026-12-08 21:51 UTC | Exp9992: Unconditionally reconcile all 14 V842 out | OK | 133 passed, 1 warning in 15.40s |
 | 2026-12-08 23:23 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-08 23:53 UTC | Plan milestone 2026.12.843 | OK | 13 tasks proposed |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_count_integrity_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on arc |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_llm_on_liveness_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on arc |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | verifier_authenticity_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on v |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | arc_orphan_solver_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on arc_o |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | tracked_results_guard.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on tracke |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | research_complete_ledger_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING o |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | mutation_marker_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on mutatio |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | audit_findings_ledger.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on audit_ |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | run_stop_authority.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on run_stop_ |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | in_process_doc_reconcile.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on in_ |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_terminal_artifact_readiness age-week 15: OPEN 105 d |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declares_terminal_artifact_readiness age-week 14: OPEN 9 |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_delta_stem age-week 14: OPEN 98 days: SILENT_NON_FIRING  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_small_shared_denominator_rate_pair age-week 14: OPEN  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_goal_energy_generation_win age-week 11: OPEN 77 d |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_text age-week 11: OPEN 77 days: SILENT_NON_FIRING  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_field_name_text age-week 11: OPEN 77 days: SILENT_NON_FI |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_marker age-week 11: OPEN 77 days: SILENT_NON_FIRING  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_values age-week 11: OPEN 77 days: SILENT_NON_ |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_typed_field_values age-week 11: OPEN 77 days: SILENT_NON |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_path_has_marker age-week 11: OPEN 77 days: SILENT_NON_FI |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_nontrivial_lever_run age-week 11: OPEN 77 days: SILE |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_pool_degenerate_reasons age-week 11: OPEN 77 days: SILEN |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_intrinsic_reward_exploration_win age-week 10: OPE |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta age-week  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_rising_intrinsic_reward_magnitude age-week 10: OPEN  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence age-week  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8492_v730_publication_cost_model.json age-week 8: OPEN 56 days: CLAIM |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_check_terminal_prefix_vs_partial_class age-week 4: OPEN  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_text age-week 4: OPEN 28 days: REAL_BUG on adversa |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_ceiling_saturation age-week 2: OPEN 14 days: REAL_B |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_metric_from_top_or_pass_rates age-week 2: OPEN 14 days:  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_arm_numeric_value age-week 2: OPEN 14 days: REAL_BUG on  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_sign_anomaly age-week 2: OPEN 14 days: REAL_BUG on  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9710_v820_capstone.json age-week 1: OPEN 7 days: CLAIM_OVERSTATED on  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9722_v821_capstone.json age-week 1: OPEN 7 days: CLAIM_OVERSTATED on  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9734_v822_capstone.json age-week 1: OPEN 7 days: CLAIM_OVERSTATED on  |
+| 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_s2_schema_signal age-week 0: OPEN 1 days: REAL_BUG o |
+| 2026-12-09 00:11 UTC | Milestone 2026.12.843 activated | OK | 13 tasks queued |
