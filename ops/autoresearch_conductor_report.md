@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-09T05:40:48.689856+00:00
+- started: 2026-12-09T06:12:00.552724+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 2
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8893
-- breaker_historical_tail_at_start: 1
+- breaker_invocation_start_position: 8898
+- breaker_historical_tail_at_start: 0
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 0
 - generator_exhausted: False
