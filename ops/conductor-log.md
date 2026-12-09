@@ -24264,3 +24264,4 @@ code |
 | 2026-12-09 00:37 UTC | Exp9993: Qualify 13-task V843 contract with read-o | OK | 209 passed, 1 warning in 210.65s (0:03:30) |
 | 2026-12-09 01:01 UTC | Exp9994: Seal 900 completely unexposed unique-cont | OK | 94 passed, 1 warning in 12.81s |
 | 2026-12-09 01:14 UTC | Exp9995: Advance Victris FR-11 continuous self-lea | OK | 90 passed, 1 warning in 15.98s |
+| 2026-12-09 02:12 UTC | Exp9996: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 97.51s (0:01:37) |

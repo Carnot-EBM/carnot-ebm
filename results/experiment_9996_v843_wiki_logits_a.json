@@ -26077,5 +26077,29 @@
   "work_reference": {
     "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9996_v843_wiki_logits_a/1796780120152589509/work.json",
     "sha256": "sha256:3a09759701b6e3a8181528409932237408803f96d2cb54d0ea7ed55759285fec"
-  }
+  },
+  "flagged_adversarial": true,
+  "flagged_adversarial_provenance": {
+    "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+    "gate_version_algo": "ast_normalized_docstring_stripped_sha256_v1",
+    "stamped_at": "2026-12-09T02:12:02Z",
+    "stamper": "research_conductor.completion_gate"
+  },
+  "corrigendum_pending": [
+    {
+      "kind": "TAUTOLOGY",
+      "severity": "critical",
+      "detail": "item_count=300.0 and slice_end=300.0 agree to >5 sig figs. Two distinct metrics matching this precisely is more likely a bug than a finding."
+    },
+    {
+      "kind": "TAUTOLOGY",
+      "severity": "critical",
+      "detail": "shard_item_count=300.0 and slice_end=300.0 agree to >5 sig figs. Two distinct metrics matching this precisely is more likely a bug than a finding."
+    },
+    {
+      "kind": "IMPLAUSIBLE_PERFECT",
+      "severity": "info",
+      "detail": "spot_check_max_abs_logit_error=0.0 (exactly zero). Confirm this is not a stub default."
+    }
+  ]
 }
