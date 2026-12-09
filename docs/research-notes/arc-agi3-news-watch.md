@@ -1108,3 +1108,21 @@ The **$700,000 ARC-AGI-3 grand prize remains unclaimed**. All winning solutions 
 - **November 17 — GPT-6.2 Astra:** Official ARC-AGI-3 Semi-Private scores reached **100.0% with Provider Adapter at xhigh** and **70.3% with Standard at max**. [Official results](https://arcprize.org/results/openai-gpt-6-2-astra)
 - **November 10 — Gemini 4 Carbon:** Official Semi-Private scores reached **99.1% with Provider Adapter at medium** and **65.1% with Standard at low**. The Standard high-reasoning result was omitted because session expirations left only 30 of 55 games completed. [Official results](https://arcprize.org/results/google-gemini-4-carbon)
 
+## 2026-12-09 14:12 UTC -- NEW
+
+**December 4 — Final ARC-AGI-3 results:** The private leaderboard winners are below. The $700K Grand Prize remains unclaimed; all winning solutions are open source. [Official results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+| Place | Team | Score | Award |
+|---|---|---:|---:|
+| 1 | Tufa Labs | 72.56% | $40K |
+| 2 | Yi-Chia Chen @ Fields Model | 71.16% | $15K |
+| 3 | NVARC3 | 59.30% | $10K |
+| 4 | xz | 56.68% | $5K |
+| 5 | Grigoriy Zatravkin & co | 55.67% | $5K |
+
+- **December 4 — Paper awards:** PRO-LONG won first ($50K), Looped mdlARC second ($20K), and OPINE-World third ($5K). [Official awards](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+- **December 4 — ARC-AGI-4 announced:** Target launch is Q1 2027, exploring open-ended invention and tasks where humans plus AI outperform AI alone. [Official announcement](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+- **December 2 — Evaluation-cost correction:** A calculation bug understated ARC-AGI-3 costs. At **max reasoning**, Astra’s Standard/Provider Adapter totals changed from $24,169/$4,107 to **$29,506/$12,978**; Sol’s changed from $5,466/$1,494 to **$6,598/$4,565**. [Official correction](https://x.com/arcprize/status/2128212064355406009)
+- **November 9 — Claude Fable 5.2:** Official Semi-Private Standard score is **79.3% at high**. Its **81.2% at xhigh** used an earlier checkpoint; the released model’s xhigh tuning differs. Provider Adapter reached **97.7% at high**. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
+- **October 1 — Milestone #2 winners:** Daniel Franzen **27.9%, $25K**; Lord Han Solo **23.8%, $7.5K**; Lohit Siriki **22.5%, $5K**. These awards recognize qualifying open-source submissions. [Official announcement](https://x.com/arcprize/status/2105737436450201734)
+

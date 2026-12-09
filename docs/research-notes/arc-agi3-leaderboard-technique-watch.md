@@ -952,3 +952,11 @@ Neither mechanism requires game-source access or per-game hardcoding. These meas
 - **Yi-Chia Chen — (b), general-purpose observation-delivery fixes.** SGLang silently dropped images inside tool outputs; repairs restored long-context image viewing **0/8→8/8** at **60–90K-token prefixes**. Separately, correcting assistant-phase serialization eliminated premature tool-free endings: **4–10/60 probe turns→0/64**. These mechanisms require no game source or hardcoded policies. [Report, §9.4](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=33)  
   **POSSIBLE CARNOT LEVER:** Verify that long-context generator requests preserve both tool-returned images and assistant-turn structure before attributing failures to induction.
 
+## 2026-12-09 14:33 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose drafter training; no game-source access or per-game hardcoding required.** Optimizes expected accepted-prefix length at serving temperature **0.7**, with full-vocabulary coverage KL. Its shipped drafter also downweights training prefixes containing tokens the target would rarely sample, using a **0.01 tail-mass threshold**. These changes lack isolated gameplay-gain evidence. [Report, §§E.7–E.8](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=68)  
+  **POSSIBLE CARNOT LEVER:** Train a speculative drafter against actual verification acceptance, discounting trace continuations unlikely under Carnot’s deployed generator.
+
+- **Yi-Chia Chen — (b), general-purpose speculative-decoding tuning; no game-source access or per-game hardcoding required.** With **110 concurrent games**, increasing draft depth **4→5** accepted **10.8% more tokens per cycle**, but lengthened cycles **16%**, reducing throughput **5.5%**. Greedy drafting also lost **4.7% throughput** against temperature **0.7**. [Report, §E.11](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=72)  
+  **POSSIBLE CARNOT LEVER:** Tune speculative depth and temperature on concurrent verifier traffic using measured throughput.
+
