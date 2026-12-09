@@ -20786,3 +20786,9 @@ Validation: artifact integrity, append-only history, protected-file hashes, and 
 Repository-wide spec coverage reports missing references in unchanged tests.
 The reconciliation check also reports existing stale document headers. Runtime E2E checks do not apply to this documentation task.
 The full reconciliation scan was stopped during its module/test search after reporting stale headers; it did not complete.
+
+## 2026-12-09 UTC — Milestone 2026.12.843 operational review
+
+Completed the requested artifact and log entries in `results/operational_retro_2026_12_843.json`, `ops/changelog.md`, and `docs/research-log.md`. The locked timing fields remain unchanged. Compute-bound collection is the observed timing hotspot; phase-level causes remain unknown. GPU monitor data and parallel-model runner records: no data available this milestone. The preserved false idle flag cannot establish GPU efficiency. Phase timing receipts, GPU telemetry, and conditional model-session reuse remain proposals. Savings and research acceptance: no data available this milestone.
+
+Validation: artifact structure, source-bounded numbers, locked fields, append-only history, protected-file hashes, and whitespace checks passed. The repository-wide spec check fails on missing references in unchanged tests. Reconciliation reported stale document headers; its slow freshness scan was stopped before later stages completed. No implementation changed, so unit tests and runtime E2E scenarios do not apply.

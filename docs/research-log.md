@@ -8215,3 +8215,10 @@ The operational record retains the locked timings and task flags. Its GPU-idle f
 The locked timing record reports 206.1 minutes for 14 completed experiments, including 6 compute-bound tasks.
 The next tooling priorities are phase timing, verified collection resume/cache support, and GPU/concurrency telemetry.
 Completed experiments do not establish research acceptance, and the available data supports no savings forecast.
+
+### Milestone 2026.12.843
+
+- exp_range: exp9993-exp9998 (reported endpoints only; full milestone range: no data available this milestone)
+- theme: Execution efficiency of deterministic dual-pass logit collection.
+- key result: Compute-bound collection was the longest reported work; delay causes, GPU efficiency, and parallel-model runner use remain unverified.
+- acceptance: no data available this milestone (criteria met/total, M/N, not supplied).

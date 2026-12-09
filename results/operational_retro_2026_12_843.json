@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.843",
+  "generated_at": "2026-12-09T04:24:53Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 130.5,
+  "experiments_completed": 7,
+  "compute_bound_experiments_count": 3,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp9998: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 39.33,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9997: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 34.82,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9996: Collect deterministic dual-pass L_pad=1024 frozen Qwen3.8-27B logits & ",
+      "duration_minutes": 32.93,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp9994: Seal 900 completely unexposed unique-context span-labeled encyclopedic ",
+      "duration_minutes": 9.7,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp9993: Qualify 13-task V843 contract with read-only historical_contract_inputs",
+      "duration_minutes": 7.03,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone execution took 130.5 minutes for 7 completed experiments, including 3 compute-bound tasks. Exp9998, Exp9997, and Exp9996 took 39.33, 34.82, and 32.93 minutes respectively and were the longest listed tasks. Their titles describe deterministic dual-pass logit collection, but the supplied data does not isolate the causes of their elapsed time.",
+  "bottlenecks_identified": [
+    "Compute-bound logit collection accounts for the longest listed tasks. Phase timings are absent, so loading, inference, artifact writes, and validation remain possible costs rather than established delay causes.",
+    "Missing GPU telemetry prevents assessment of utilization during compute-bound work.",
+    "Disk-mtime reconstruction does not separate active computation, waiting, or overlapping work, which limits scheduling conclusions."
+  ],
+  "improvements_suggested": [
+    "Record monotonic task and phase timings for model loading, each deterministic pass, artifact writes, and validation. Use these receipts for milestone timing instead of disk modification times.",
+    "Collect GPU utilization, device assignment, model residency, concurrent model count, and runner selection during compute-bound work. Report monitor failures as unknown.",
+    "Benchmark reuse of compatible model sessions between collection tasks if phase timings show repeated loading costs. Preserve deterministic settings and verify equivalent outputs before adopting the change.",
+    "Check DualGPURunner use only when multiple models are loaded in parallel. Dual-pass collection alone does not establish parallel model execution; a single-model inference task can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the compute-bound collection phases so the next optimization targets a measured cost.",
+    "Enable GPU monitoring and record model concurrency and runner choice to make utilization claims testable.",
+    "Test compatible model-session reuse only if measured reload costs justify it, with deterministic output checks."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU efficiency: no data available this milestone; the locked false idle flag does not establish efficient utilization. Parallel model counts and runner records: no data available this milestone, so no DualGPURunner omission can be established. Time savings: no data available this milestone; the savings percentage is an unmeasured placeholder."
+}

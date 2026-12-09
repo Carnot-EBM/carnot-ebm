@@ -128746,3 +128746,7 @@ Its timing, classification, and GPU-idle fields retain their supplied values.
 Collection durations identify where to investigate; they do not measure loading, inference, output, or waiting costs separately.
 GPU efficiency and parallel-model runner engagement lack observations. Research acceptance and prospective savings remain unknown.
 This documentation update leaves existing requirements, scenarios, and implementation status intact.
+
+## Milestone 2026.12.843 operational evidence note — 2026-12-09 UTC
+
+The operational review is recorded in `results/operational_retro_2026_12_843.json`. Existing requirements and scenarios keep their current meaning and status. The review preserves the supplied timing inputs and classifications. Missing GPU observations, phase timings, and concurrent-model runner records prevent causal or utilization conclusions. The proposed tooling changes are recommendations; this update implements no runtime behavior and asserts no research acceptance result.
