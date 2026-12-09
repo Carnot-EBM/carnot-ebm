@@ -24285,3 +24285,4 @@ code |
 | 2026-12-09 10:32 UTC | Exp10011: Admit all 900 unexposed lettucedetect-wi | OK | 94 passed, 1 warning in 46.98s |
 | 2026-12-09 10:56 UTC | Exp10012: Fit and seal 23 prospective lettucedetec | OK | 103 passed, 1 warning in 37.15s |
 | 2026-12-09 11:14 UTC | Exp10013: Run TAUTOLOGY-clean cross-length vs cros | OK | 95 passed, 1 warning in 47.22s |
+| 2026-12-09 11:40 UTC | Exp10014: Authenticate Exp10012/Exp10013 seals, op | OK | 94 passed, 1 warning in 35.72s |
