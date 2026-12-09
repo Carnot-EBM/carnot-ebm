@@ -128750,3 +128750,7 @@ This documentation update leaves existing requirements, scenarios, and implement
 ## Milestone 2026.12.843 operational evidence note — 2026-12-09 UTC
 
 The operational review is recorded in `results/operational_retro_2026_12_843.json`. Existing requirements and scenarios keep their current meaning and status. The review preserves the supplied timing inputs and classifications. Missing GPU observations, phase timings, and concurrent-model runner records prevent causal or utilization conclusions. The proposed tooling changes are recommendations; this update implements no runtime behavior and asserts no research acceptance result.
+
+### Milestone 2026.12.844 — operational evidence note
+
+The review in `results/operational_retro_2026_12_844.json` adds interpretation while retaining all supplied locked fields. Timing ranks the collection tasks but does not explain their execution costs. GPU monitoring and concurrent-model runner observations have no data available this milestone. The recommendations propose future tooling work; this note changes no requirement, scenario, or implementation status.

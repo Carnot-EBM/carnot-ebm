@@ -8222,3 +8222,9 @@ Completed experiments do not establish research acceptance, and the available da
 - theme: Execution efficiency of deterministic dual-pass logit collection.
 - key result: Compute-bound collection was the longest reported work; delay causes, GPU efficiency, and parallel-model runner use remain unverified.
 - acceptance: no data available this milestone (criteria met/total, M/N, not supplied).
+
+### Milestone 2026.12.844
+- exp_range: exp10008-exp10016 (bounds of the listed timing entries; the full milestone range is unavailable)
+- theme: Operational review of deterministic dual-pass collection and native flash-attention qualification.
+- key result: The milestone completed 13 experiments in 190.1 minutes, including 4 compute-bound tasks. Exp10008, Exp10009, and Exp10010 were the longest compute-bound runs. Their phase costs, GPU efficiency, and parallel-model runner engagement remain unknown.
+- acceptance: no data available this milestone; an M/N criteria-met fraction cannot be established from timing and GPU-state data.

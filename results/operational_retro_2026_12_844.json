@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.844",
+  "generated_at": "2026-12-09T13:45:45Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 190.1,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 4,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10008: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 35.03,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10009: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 33.62,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10010: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 32.52,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10015: Qualify Carnot's first native flash_attn=True L_pad=1024 complete-serv",
+      "duration_minutes": 21.11,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10016: Implement TAUTOLOGY-clean zero-unsafe pure-Rust lettucedetect-wikipedi",
+      "duration_minutes": 13.61,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 190.1 minutes, including 4 compute-bound tasks. Exp10008, Exp10009, and Exp10010 were the longest compute-bound runs at 35.03, 33.62, and 32.52 minutes; Exp10015 followed at 21.11 minutes. The task descriptions identify deterministic dual-pass collection and native flash-attention qualification, but the data do not explain which execution phases caused these durations.",
+  "bottlenecks_identified": [
+    "Deterministic dual-pass frozen-Qwen collection in Exp10008, Exp10009, and Exp10010 accounts for the longest observed runs. These are timing priorities for investigation; their durations alone do not prove wasted work.",
+    "Phase timings are absent, so the supplied elapsed times cannot separate model loading, inference, verification, and other overhead.",
+    "GPU monitoring is unavailable: no data available this milestone for compute-bound utilization efficiency. The preserved gpu_idle_on_compute_bound_tasks=false field is not a utilization measurement.",
+    "Concurrent model counts and runner records are absent: no data available this milestone to establish a DualGPURunner omission. Dual-pass collection does not establish parallel execution of multiple models."
+  ],
+  "improvements_suggested": [
+    "Record monotonic start and stop times for queue wait, model loading, inference, verification, and artifact writing. Keep phase records with each experiment so the longest runs have attributable costs.",
+    "Capture timestamped GPU utilization with compute-bound tags, device assignments, concurrent loaded-model counts, and runner identity. Represent missing monitoring as unknown in future reports.",
+    "Use measured phase costs to test reuse of model loads and deterministic collection setup where inputs and isolation requirements permit. Preserve frozen inputs, seeds, and verification checks when comparing elapsed time.",
+    "Check DualGPURunner engagement when multiple models run in parallel. A single-model GGUF task can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add phase timing to the deterministic collection path used by Exp10008, Exp10009, and Exp10010 before selecting an optimization.",
+    "Enable GPU monitoring and record concurrent models plus runner identity so utilization and DualGPURunner use can be assessed.",
+    "Test reuse of model loads or collection setup only after phase timing identifies a repeat cost and isolation checks permit reuse."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime reconstruction supplies elapsed intervals, not phase costs or proof of overlapping execution. The locked GPU-idle flag remains unchanged; absent monitoring leaves efficiency unknown. The savings field credits no demonstrated savings; no data available this milestone supports a percentage forecast or research acceptance fraction."
+}
