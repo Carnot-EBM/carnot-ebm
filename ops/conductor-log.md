@@ -24300,3 +24300,4 @@ code |
 | 2026-12-09 18:07 UTC | Exp10023: Collect TAUTOLOGY-clean deterministic du | OK | 104 passed, 1 warning in 59.89s |
 | 2026-12-09 18:31 UTC | Exp10024: Collect TAUTOLOGY-clean deterministic du | OK | 104 passed, 1 warning in 65.87s (0:01:05) |
 | 2026-12-09 18:55 UTC | Exp10025: Admit all 816 unexposed TruthfulQA L_pad | OK | 95 passed, 1 warning in 51.53s |
+| 2026-12-09 19:23 UTC | Exp10026: Fit and seal 24 prospective TruthfulQA i | OK | 99 passed, 1 warning in 25.22s |
