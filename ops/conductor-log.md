@@ -24307,3 +24307,4 @@ code |
 | 2026-12-09 21:23 UTC | Exp10030: Implement TAUTOLOGY-clean zero-unsafe pu | OK | 100 passed, 1 warning in 45.09s |
 | 2026-12-09 21:39 UTC | Exp10031: Execute SHA256-authenticated, read-only  | OK | 104 passed, 1 warning in 35.44s |
 | 2026-12-09 21:53 UTC | Exp10032: Unconditionally reconcile all 14 V845 ou | OK | 133 passed, 1 warning in 20.13s |
+| 2026-12-09 23:19 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |

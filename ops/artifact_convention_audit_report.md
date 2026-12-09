@@ -12,7 +12,7 @@ evidence the reviewer could not have read -- do NOT act on them.
 | CHECKABLE | 3 |
 | CANNOT_DETERMINE | 5 |
 
-## experiment_10011_v844_wiki_admission.json
+## experiment_10025_v845_truthfulqa_admission.json
 
 **CHECKABLE**
 
@@ -20,15 +20,15 @@ evidence the reviewer could not have read -- do NOT act on them.
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-This is a label-free dataset admission receipt (`honest_verdict`: `"complete_positive_v844_wiki_admission"`) making no comparative or efficacy claim, certifying that 900 Wikipedia items (`admitted_item_count`: 900) were admitted without model loading or label access (`inference_substrate_class`: `"no_model_load"`, `label_access_count`: 0, `evaluator_vault_unopened`: true) with zero recomputation discrepancy (`max_abs_recompute_diff`: 0.0) and all 10 `gate_check_summary` checks passing.
+This is a dataset-admission receipt (`honest_verdict`: `"complete_positive_v845_truthfulqa_admission"`) claiming that 816 TruthfulQA frozen-logit items were admitted with unopened labels, zero NaN/Inf/recompute discrepancies, and all milestone verification checks passing, while making no comparative performance or efficacy claim.
 
 ## WHAT IS MISSING
-nothing — verified `honest_verdict`, `methodology`, `MODEL_SPECS`, `admitted_item_count`, `admitted_dataset_reference`, `label_access_count`, `evaluator_vault_unopened`, `generated_tokens`, `nan_count`, `inf_count`, `max_abs_recompute_diff`, `gate_check_summary` (all 10 checks `passed: true`), `health_run` (`affects_gate: false`, with `repository_health` timeout/exit-code diagnostics recorded), `config_shift_feature_summary` (explicitly descriptive, `configuration_perturbation_measured: false`, `conformal_coverage_measured: false`), and `per_unit_rows` (per-item recomputation diffs, statuses, and SHA-256 input references).
+nothing (inspected `honest_verdict`, `methodology`, `MODEL_SPECS`, `inference_substrate_class`, `generated_tokens`, `label_access_count`, `evaluator_vault_opened`, `evaluator_vault_unopened`, `admitted_item_count`, `admitted_dataset_reference`, `online_view_reference`, `max_abs_recompute_diff`, `nan_count`, `inf_count`, `config_shift_feature_summary`, `gate_check_summary`, `health_run`, and `per_unit_rows`; although the pasted JSON is truncated mid-`per_unit_rows`, the artifact makes no comparative claim and is not blocked).
 
 ## THE CHECK A READER CANNOT DO
 none
 
-## experiment_10012_v844_wiki_prospective_energy.json
+## experiment_10026_v845_truthfulqa_prospective_energy.json
 
 **CANNOT_DETERMINE**
 
@@ -36,15 +36,15 @@ none
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The headline claim cannot be determined because the JSON artifact is truncated mid-string inside `gate_check_summary` before any verdict, status, or results fields appear.
+The artifact is truncated mid-JSON before any headline claim, verdict, or overall result appears, so the headline claim cannot be read from what is provided.
 
 ## WHAT IS MISSING
-The artifact is alphabetically keyed and contains `MODEL_SPECS`, `access_audit` (with item ID lists for `TRAIN360_fit` and `CAL240_certification` and a freeze hash for `all_heads_and_choices_frozen`), `arm_count` (`23`), `cal240_touched_before_pure_cert`, `calibration_lane_inventory`, `code_references`, `duration_s`, `experiment_id` (`10012`), `fitted_heads_parameters_unchanged`, `fitted_heads_reference`, `full_prediction_reference`, and an incomplete `gate_check_summary` (only `ast_importers` with `passed: true` is complete; the second entry cuts off mid-string inside `argv` at `"/home/ianblenke/github.com/ia`). Because of this truncation, everything after `gate_check_summary` is missing: the remaining `gate_check_summary` entries and their pass/fail diagnostics, any `verdict`/`status`/headline-claim field, any comparative metrics across the 23 arms, and any per-unit or per-arm result rows.
+The JSON payload cuts off mid-key at `"random_seed` inside `ecrc_phase_diagram_cal216.acl_localized_transfer.lanes.ecrc.targets["0.1"].tested[0].betting`, leaving only the alphabetically earlier top-level fields (`MODEL_SPECS`, `access_audit`, `cal216_touched_before_pure_cert`, `cal_size`, `calibration_lane_inventory`, `code_references`, `duration_s`, and the start of `ecrc_phase_diagram_cal216`). Missing from the provided text are: (1) any top-level headline claim, verdict, status, or `gate_check_summary` / blocker-diagnostic fields; (2) the remainder of `ecrc_phase_diagram_cal216` (including `alpha_grid` targets `0.2` and `0.4` and all other lanes listed in `calibration_lane_inventory` beyond the partial `ecrc` entry); and (3) any per-item scores, predictions, or loss rows corresponding to the item IDs listed in `access_audit` (`TRAIN300_fit` and `CAL216_certification` `label_item_ids`) needed to check a comparative claim if one exists later in the file.
 
 ## THE CHECK A READER CANNOT DO
-Did experiment 10012 pass its gates, block on a failed check, or claim a comparative effect across its 23 arms—and if it made a comparative claim or was blocked, does the truncated remainder of the artifact include per-unit rows or failure diagnostics to verify it?
+Did this experiment report a comparative win, an honest null, or a gated/blocked status across the ten lanes listed in `calibration_lane_inventory`, and does the truncated portion of the artifact include per-item calibration rows or a failing-check diagnostic to verify that outcome?
 
-## experiment_10013_v844_wiki_shifted_self_learning.json
+## experiment_10027_v845_truthfulqa_shifted_self_learning.json
 
 **CANNOT_DETERMINE**
 
@@ -52,15 +52,15 @@ Did experiment 10012 pass its gates, block on a failed check, or claim a compara
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-No headline claim can be identified because the JSON artifact is truncated mid-field inside the shadow diagnostics before any primary experiment results, comparative claim, or verdict fields appear.
+Cannot be determined because the JSON artifact is truncated mid-key inside `ecrc_shadow_summary` before any verdict, gate outcome, or primary experimental claim appears.
 
 ## WHAT IS MISSING
-The artifact is cut off mid-key at `"radii_` inside `diagnostic_shadows_summary.tracks.olcp.trace` (block 11), leaving the JSON object unclosed. The only top-level fields present (sorted alphabetically) are `MODEL_SPECS` (empty list), `block_count` (`12`), `config_shift_shadow_summary`, and the partial `diagnostic_shadows_summary` (with tracks `cost_aware_aci`, `counterfactual_ipw_ocp`, `cpv_trajectory_crc`, and truncated `olcp`), all of which explicitly declare `non_interfering: true`, `affects_predictions: false`, `affects_updates: false`, and `formal_guarantee_claimed: false` alongside `learner_state_hash_before`/`learner_state_hash_after`. Missing is the entire remainder of the artifact alphabetically after `diagnostic_shadows_summary` — including any primary learner metrics/outputs, headline comparative claims, per-unit evaluation rows, `verdict`, or `gate_check_summary`.
+The visible top-level fields are sorted alphabetically and consist only of `MODEL_SPECS`, `config_shift_shadow_summary`, `diagnostic_shadows_summary` (with `tracks` for `cost_aware_aci`, `counterfactual_ipw_ocp`, `cpv_trajectory_crc`, `olcp`, and `up_ocp`), `duration_s`, `e2e_020_exit73_recovery_max_abs_diff`, `e2e_020_exit_code_observed`, and an incomplete `ecrc_shadow_summary` truncated at `"abstention_after_rel` in `trace[0].cells[5]`. Because the JSON is cut off there, all subsequent top-level fields—such as any `verdict`, `gate_check_summary`, headline/summary comparison metrics, and per-unit result rows—are missing.
 
 ## THE CHECK A READER CANNOT DO
-Whether the full artifact makes a comparative headline claim backed by per-unit rows (versus aggregate-only numbers) or reports a blocked status with a diagnostic failure reason, since every top-level field after `diagnostic_shadows_summary` was truncated away.
+Whether this run claimed a comparative improvement, reported a gate met, or ended blocked—and whether the truncated remainder of the artifact provides per-unit rows or failing gate diagnostics to substantiate that outcome.
 
-## experiment_10014_v844_wiki_decision_audit.json
+## experiment_10028_v845_truthfulqa_decision_audit.json
 
 **CANNOT_DETERMINE**
 
@@ -68,17 +68,18 @@ Whether the full artifact makes a comparative headline claim backed by per-unit 
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The artifact claims an overall honest null (`"complete_null_v844_wiki_decision_audit"` in `honest_verdict`) on a TEST300 Wikipedia decision audit—with null contrasts in `length_tertile_invariance_summary`, `nonlinear_energy_certification_summary`, and two `online_bootstrap_contrasts`, alongside `"win"` contrasts in `cgm_secondary_contrast` (`cgm_semantic_energy` vs `cgm_prob_control`) and one entry of `online_bootstrap_contrasts` (`adaptive_localized_energy_from_fever` vs `frozen_fever_prior`).
+The artifact's headline claim cannot be read because the JSON is truncated mid-object after `ecrc_vs_fst_cp_phase_diagram_test300`, leaving only partial secondary/strata results visible (`adversarial_vs_nonadversarial_summary`, `cgm_secondary_contrast`, and `combined_rich_fusion_contrast` all report overall `"result": "null"`, with sub-metric `"result": "win"` on `cgm_secondary_contrast.auroc` and `combined_rich_fusion_contrast.brier`, plus `ecrc_certified_alpha01_score: 0`).
 
 ## WHAT IS MISSING
-The JSON artifact is truncated mid-token inside the fourth element of `online_bootstrap_contrasts` (stopping at `"result`), cutting off all top-level keys alphabetically after `o` in a key-sorted JSON document. The fields that ARE present (`MODEL_SPECS`, `cgm_secondary_contrast`, `final_artifact_checks`, `gate_check_summary`, `honest_verdict`, `length_tertile_invariance_summary`, `methodology`, `nonlinear_energy_certification_summary`, `official_test_in_test300_count`, `online_arm_metrics`, and the truncated `online_bootstrap_contrasts`) contain only aggregate metrics, bootstrap summaries, and (in `length_tertile_invariance_summary.length_matched_pairs.pairs`) 89 matched `negative_item_id`/`positive_item_id`/`answer_token_count` IDs without scores or outcomes. Missing from the provided text—and impossible to confirm as present or absent in the full file—are:
-- The primary arm metrics and primary contrast fields (e.g., `primary_*` or `static_*` keys) that ground `honest_verdict`, as well as the rest of `online_bootstrap_contrasts`.
-- Per-context / per-item rows for the 300 TEST300 items (e.g., `per_context_*`, `per_item_*`, `predictions`, `rows`, `scores`, or `test300_*` fields) recording each context's ground-truth label, per-arm risk/energy score, and accept/abstain/reject decision. Notably, `final_artifact_checks` shows `row_lint` (`verdict_row_consistency_lint.py --strict`) passed, so per-unit rows may reside in the truncated tail, but cannot be verified from this excerpt.
+The JSON is cut off mid-object inside `ecrc_vs_fst_cp_phase_diagram_test300.arms.cgm_prob_control.fst_cp["0.1"]` right after `"accepted_count": 0,`. Because the top-level keys are alphabetically sorted—only `MODEL_SPECS`, `adversarial_vs_nonadversarial_summary`, `authentication_monotonic_timestamp_ns`, `bootstrap_draws`, `cgm_secondary_contrast`, `code_references`, `combined_rich_fusion_contrast`, `duration_s`, `ecrc_certified_alpha01_score`, and the incomplete `ecrc_vs_fst_cp_phase_diagram_test300` are present—everything alphabetically after `ecrc_vs_fst_cp_phase_diagram_test300` is missing:
+- The headline verdict, primary contrast, and any gate/blocker status or `gate_check_summary`.
+- The rest of `ecrc_vs_fst_cp_phase_diagram_test300.arms` (only `acl_localized_transfer`, `acl_touckan_transfer`, and part of `cgm_prob_control` are shown).
+- Any per-unit rows (per-`independent TEST300 context` scores, ground-truth labels, and decisions across the 300 contexts), which would normally appear under a later key (e.g., `items`, `per_context_*`, `records`, `results`, `rows`) if present at all.
 
 ## THE CHECK A READER CANNOT DO
-Whether the full artifact actually includes per-context TEST300 rows (or is aggregate-only), and whether recomputing AUROC, Brier score, accepted error, and paired bootstrap CIs from the 300 item-level predictions reproduces the aggregate numbers in `cgm_secondary_contrast`, `length_tertile_invariance_summary`, `online_arm_metrics`, `online_bootstrap_contrasts`, and the unprinted primary contrasts behind `honest_verdict` without hidden outliers or degenerate arms.
+Because the artifact is truncated before its verdict and data-table keys, a reader cannot determine what the headline claim or gate status actually is, nor whether per-context TEST300 rows exist in the full file to verify that reported metric wins (such as `cgm_secondary_contrast.auroc` = +0.0548 and `combined_rich_fusion_contrast.brier` = +0.0098) are not driven by outliers or degenerate controls.
 
-## experiment_10015_v844_wiki_complete_cost.json
+## experiment_10029_v845_truthfulqa_complete_cost_and_pad_shift.json
 
 **CANNOT_DETERMINE**
 
@@ -86,15 +87,15 @@ Whether the full artifact actually includes per-context TEST300 rows (or is aggr
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The artifact's headline claim cannot be determined because the JSON is truncated mid-object inside `current_work_receipts`, leaving only partial readiness and cost-profile fields (`adaptation_cost_ready_score: 1`, `cost_inventory_ready_score: 1`, `adaptation_guard_overhead`, `amdahl_ceiling_summary`, and `complete_service_latency_summary`).
+The visible portion of the artifact claims a causal padding effect was identified (`causal_same_cohort_pad_shift_summary.causal_padding_effect_identified: true`) with readiness scores of `1` (`adaptation_cost_ready_score`, `causal_pad_shift_ready_score`), but the artifact is truncated mid-JSON before its overall headline claim, verdict, or gate outcomes appear.
 
 ## WHAT IS MISSING
-The JSON object has alphabetically sorted keys and is truncated inside `current_work_receipts` (at `call_id: "198"`, ending at `"s`), after `MODEL_SPECS`, `adaptation_cost_ready_score`, `adaptation_guard_overhead`, `adaptation_items`, `all_prep_tensors_equal`, `amdahl_ceiling_summary`, `benchmark_item_count`, `code_references`, `cold_model_load_timings_s`, `complete_service_latency_summary`, `concurrent_model_count`, `cost_inventory_ready_score`, and `cross_process_max_abs_drift`. Everything alphabetically after `current_work_receipts` is missing, including any headline `verdict`/`status`/`decision` field, any `gate_check_summary` (which `affects_gate: false` on `amdahl_ceiling_summary` and `complete_service_latency_summary` implies exists), the remainder of `current_work_receipts`, and any per-item or per-run metric rows covering the `benchmark_item_count: 100` items and the 3 runs implied by `cold_model_load_timings_s`.
+The artifact is truncated mid-key (`"flip_rat`) inside the 97th entry (`arm: "probability_length_rich"`, `alpha: "0.1"`) of `causal_same_cohort_pad_shift_summary.decision_rows`. The present top-level fields are sorted alphabetically and stop at `c`: `MODEL_SPECS`, `adaptation_cost_ready_score`, `adaptation_guard_overhead`, `adaptation_items`, `all_prep_tensors_equal`, `amdahl_ceiling_summary`, `benchmark_item_count`, `causal_pad_shift_ready_score`, and the partial `causal_same_cohort_pad_shift_summary` (containing `causal_padding_effect_identified` and partial `decision_rows`). Missing due to truncation are: (1) the remainder of `causal_same_cohort_pad_shift_summary.decision_rows` and any additional subfields of `causal_same_cohort_pad_shift_summary` (such as score-shift, feature-shift, or per-item rows that could substantiate `causal_padding_effect_identified: true`), and (2) all top-level fields alphabetically after `causal_same_cohort_pad_shift_summary`, including any overall verdict/status, `gate_check_summary`, and complete cost or pad-shift comparison tables.
 
 ## THE CHECK A READER CANNOT DO
-Did this run pass, fail, or get blocked at its gate—and if it makes a gated or comparative claim, are there per-unit rows and gate diagnostics in the truncated tail that substantiate it?
+Given that all 96 complete entries visible in `causal_same_cohort_pad_shift_summary.decision_rows` show `flip_count: 0`, `flip_rate: 0.0`, and `accepted_coverage_shift: 0.0`, a reader cannot check what unit-level evidence (if any) in the truncated remainder supports `causal_padding_effect_identified: true`, nor whether the experiment's overall verdict was passing, aggregate-only, or blocked with or without diagnostics.
 
-## experiment_10016_v844_wiki_rust_parity.json
+## experiment_10030_v845_truthfulqa_rust_parity.json
 
 **CHECKABLE**
 
@@ -102,15 +103,15 @@ Did this run pass, fail, or get blocked at its gate—and if it makes a gated or
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-The artifact claims (`honest_verdict`: `complete_positive_v844_wiki_rust_parity`) that its pure-Rust float64 replay achieves full deployment parity with the Python reference across 900 Wikipedia items, 23 frozen item heads, and 3 token heads (`decision_agreement_rate`: `1.0`, `max_abs_prob_diff_all_heads`: `6.661338147750939e-16`), while explicitly disclaiming efficacy certification and labeling `descriptive_batch_speedup_x` as descriptive only.
+An independent Python and zero-unsafe Rust float64 replay of 816 TruthfulQA items across all 24 frozen heads achieves full deployment parity (`honest_verdict`: `complete_positive_v845_truthfulqa_rust_parity`, `decision_agreement_rate`: `1.0`, `max_abs_prob_diff_all_heads`: `1.2212453270876722e-15`, `max_abs_ecrc_bound_diff`: `1.021405182655144e-14`, `max_abs_slice_evalue_diff`: `2.6645352591003757e-15`), without claiming efficacy, exchangeability, or speedup (`methodology`, `descriptive_batch_speedup_x`: `0.7123049666450076`).
 
 ## WHAT IS MISSING
-nothing (inspected `honest_verdict`, `methodology`, `decision_agreement_rate`, `max_abs_prob_diff_all_heads`, `head_count`, `item_count`, `parity_breakdown` covering all 23 `item_heads` across `CAL240`/`TEST300`/`TRAIN360` splits plus all 3 `token_heads`, `per_unit_rows` with SHA-256 and `row_count`: `900`, `gate_check_summary` with all 17 passing gates, and non-gating `health_run` diagnostics; note the trailing `rows` array is truncated in the excerpt, but every head's full split-level parity metrics are already present in `parity_breakdown`).
+nothing (checked `honest_verdict`, `methodology`, `decision_agreement_rate`, `max_abs_prob_diff_all_heads`, `max_abs_ecrc_bound_diff`, `max_abs_slice_evalue_diff`, the complete 24-head by 3-split `parity_breakdown` whose worst-case per-cell maxima reproduce every top-level aggregate, the hashed 816-row `per_unit_rows` reference, `gate_check_summary`, and non-gating `health_run` diagnostics).
 
 ## THE CHECK A READER CANNOT DO
 none
 
-## experiment_10017_v844_thirteen_benchmark_regime_synthesis.json
+## experiment_10031_v845_fourteen_benchmark_regime_synthesis.json
 
 **CANNOT_DETERMINE**
 
@@ -118,15 +119,19 @@ none
 CANNOT_DETERMINE
 
 ## WHAT THE CLAIM IS
-The headline claim cannot be read from this excerpt because the JSON artifact is truncated mid-array inside `conformal_certification_regime_summary` before any top-level verdict, gate, or summary fields appear, and all visible sub-checks explicitly set `affects_gate: false`.
+The headline claim cannot be identified because the artifact is truncated mid-JSON before any primary verdict or primary comparison section appears, leaving only a secondary pooled contrast (`combined_rich_fusion_meta_summary`, explicitly labeled `"role": "secondary/exploratory incremental energy fusion; cannot change primary verdict"`) and an incomplete certification table.
 
 ## WHAT IS MISSING
-Only the first five alphabetically sorted top-level keys are present—`MODEL_SPECS`, `aggregation_only`, `authenticated_audit_references` (listing 13 benchmarks across four regimes), `benchmark_count` (`13`), and a truncated `conformal_certification_regime_summary` (cut off mid-token `tru` inside `"grounded QA/fact/contradiction"` -> `fever` -> `protocol.comparison_methods.score_evalue_cal150.arms.kan_tsl_energy["0.4"].sealed_cal150.deploy`). Missing due to truncation are the rest of `conformal_certification_regime_summary` (the remaining 11 benchmarks and the `"open-domain"`, `"grounded long-form synthesis"`, and `"step/expert reasoning"` regimes) and every subsequent top-level key after `c`, including any headline claim, verdict/gate status, `gate_check_summary` (if blocked), pooled comparison metrics, and per-benchmark or per-unit result rows needed to audit that claim.
+The artifact contains only the alphabetically first top-level fields—`MODEL_SPECS`, `aggregation_only`, `authenticated_audit_references`, `authenticated_pad_shift_reference`, `benchmark_count`, `combined_rich_fusion_meta_summary`, and a truncated `conformal_and_ecrc_certification_summary` (cut off mid-object inside `cells` for `"wiki"` at `arms.probability_length_rich.fst_cp.sealed_calibration.tested[0].passed`). Missing because of truncation are:
+- The primary verdict, decision, or gate/blocker fields (e.g., primary verdict or `gate_check_summary`) referenced implicitly by `combined_rich_fusion_meta_summary.role` (`"cannot change primary verdict"`).
+- The primary comparison's summary and per-benchmark/per-arm metric rows (likely comparing `localized_contrastive_energy` vs `probability_length_rich`, which appear in `conformal_and_ecrc_certification_summary.cells`).
+- The remainder of `conformal_and_ecrc_certification_summary.cells` (the rest of `"wiki"` and `"truthfulqa"`).
+- Standalone per-arm AUROC and Brier values for `combined_rich` and `probability_length_rich` (only paired deltas in `combined_rich_fusion_meta_summary.cells[*].contrast` are present in the visible text, not the individual arm scores needed to inspect ceiling/floor headroom or control degeneracy, which may or may not appear in the truncated portion).
 
 ## THE CHECK A READER CANNOT DO
-What headline comparative claim or blocked verdict does this 13-benchmark aggregation artifact actually make, and do the truncated sections supply per-benchmark/per-unit metric rows (or a failing-gate diagnostic) to substantiate it?
+What is this artifact's primary verdict (or whether it passed, failed, or was blocked), and is that primary verdict backed by per-benchmark/per-arm rows rather than pooled aggregates alone?
 
-## experiment_10018_v844_capstone.json
+## experiment_10032_v845_capstone.json
 
 **CHECKABLE**
 
@@ -134,10 +139,10 @@ What headline comparative claim or blocked verdict does this 13-benchmark aggreg
 CHECKABLE
 
 ## WHAT THE CLAIM IS
-Administrative reconciliation for milestone 2026.12.844 completed across all 13 experiment slots with all owned verification gates passing (`honest_verdict`: `"complete_positive_v844_reconciliation"`, `claim_scope`: `"Administrative reconciliation only; no scientific success inferred."`), making no new scientific or comparative claim.
+This capstone receipt artifact (`honest_verdict`: `"complete_positive_v845_reconciliation"`) makes no comparative scientific claim (`claim_scope`: `"Administrative reconciliation only; no scientific success inferred."`), claiming only that all 14 milestone-v845 experiment slots (10019–10032) were SHA256-authenticated and reconciled and that current-milestone owned gates (`g1`–`g4`) passed.
 
 ## WHAT IS MISSING
-nothing — `claim_scope`, `methodology`, and `honest_verdict` establish this as a non-comparative, unblocked administrative reconciliation receipt, and the artifact provides all 13 per-slot entries in `outcome_rows` and `per_unit_rows` (experiments 10006–10018), every owned gate result in `gate_check_summary`, per-file coverage in `owned_statement_coverage`, and timeout diagnostics for the non-gating `health_run` checks.
+nothing — all fields needed to verify the administrative reconciliation claim are present: `claim_scope` and `methodology` disclaim any new or comparative scientific measurement (`current_measurement: false` and `scientific_success_inferred: false` across `causal_pad_shift_and_cost_summary`, `fourteen_benchmark_synthesis_summary`, and `pad1024_runtime_summary`); `outcome_rows` contains all 14 per-slot rows (experiments 10019–10032) with per-unit `disposition`, `honest_verdict`, `producer_authenticated`, `authentication_issues`, `identity_issues`, `verdict_class`, and SHA256 `reference`s (even though the duplicated `per_unit_rows` array is truncated after experiment 10027); `gate_check_summary` records every individual owned gate check (`passed: true`, `exit_code: 0`); `owned_statement_coverage` gives per-file coverage; and `health_run` explicitly records the non-gating (`affects_gate: false`) timeouts.
 
 ## THE CHECK A READER CANNOT DO
 none
