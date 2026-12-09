@@ -24261,3 +24261,4 @@ code |
 | 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9734_v822_capstone.json age-week 1: OPEN 7 days: CLAIM_OVERSTATED on  |
 | 2026-12-09 00:06 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_s2_schema_signal age-week 0: OPEN 1 days: REAL_BUG o |
 | 2026-12-09 00:11 UTC | Milestone 2026.12.843 activated | OK | 13 tasks queued |
+| 2026-12-09 00:37 UTC | Exp9993: Qualify 13-task V843 contract with read-o | OK | 209 passed, 1 warning in 210.65s (0:03:30) |
