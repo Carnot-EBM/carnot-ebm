@@ -24289,3 +24289,4 @@ code |
 | 2026-12-09 12:33 UTC | Exp10015: Qualify Carnot's first native flash_attn | OK | 100 passed, 1 warning in 22.69s |
 | 2026-12-09 13:04 UTC | Exp10016: Implement TAUTOLOGY-clean zero-unsafe pu | OK | 101 passed, 1 warning in 53.41s |
 | 2026-12-09 13:27 UTC | Exp10017: Execute SHA256-authenticated 13-benchmar | OK | 102 passed, 1 warning in 24.17s |
+| 2026-12-09 13:40 UTC | Exp10018: Unconditionally reconcile all 13 V844 ou | OK | 126 passed, 1 warning in 17.53s |
