@@ -24267,3 +24267,9 @@ code |
 | 2026-12-09 02:12 UTC | Exp9996: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 97.51s (0:01:37) |
 | 2026-12-09 03:09 UTC | Exp9997: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY, TAUTOLOGY, TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 137.81s (0:02:17) |
 | 2026-12-09 04:01 UTC | Exp9998: Collect deterministic dual-pass L_pad=102 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 100 passed, 1 warning in 145.85s (0:02:25) |
+| 2026-12-09 04:04 UTC | Exp9999: Admit all 900 unexposed lettucedetect-wik | GATE_BLOCK | gate-unsat(final): 3 of 4 gate(s) failed; first failure: exp9996-wiki-logits-a.wiki_logits_a_ready_score (actual=0 == expected=1) |
+| 2026-12-09 04:06 UTC | Exp10000: Fit and seal 23 prospective lettucedetec | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9999-wiki-admission) |
+| 2026-12-09 04:06 UTC | Exp10001: Run TAUTOLOGY-clean cross-length vs cros | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9999-wiki-admission) |
+| 2026-12-09 04:06 UTC | Exp10002: Authenticate Exp10000/Exp10001 seals, op | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9999-wiki-admission, exp10000-wiki-prospective-energy, exp10001-wiki-shifted-self-learning) |
+| 2026-12-09 04:06 UTC | Exp10003: Benchmark qualified native flash_attn=Tr | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10000-wiki-prospective-energy, exp10001-wiki-shifted-self-learning) |
+| 2026-12-09 04:06 UTC | Exp10004: Implement TAUTOLOGY-clean zero-unsafe pu | GATE_BLOCK | Pre-emptive skip: upstream retired (exp9999-wiki-admission, exp10000-wiki-prospective-energy) |
