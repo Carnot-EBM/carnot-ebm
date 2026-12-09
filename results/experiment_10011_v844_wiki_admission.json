@@ -1,0 +1,3551 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_dataset_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/full.json",
+    "sha256": "sha256:f89b28cc91cade222fed27f785eec33fce0c0542a6cee8f9e85dcdaf1ddeb915"
+  },
+  "admitted_item_count": 900,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/wiki_admission_10011.py",
+      "sha256": "sha256:1c4790a6aa7c3950f78a2cb9a01956b7803c2e6ee2d54ebccc35c68e47f7f0f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10011_v844_wiki_admission.py",
+      "sha256": "sha256:0345278d7562ccf69255768206cb0fd46341c8944d3a5b8e8755f5aa478685da"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v844_wiki_admission_10011.py",
+      "sha256": "sha256:3c9580b618b9afcad2e0a54a7e6778c98df67c870425601214e967f030133338"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v844-wiki-admission-10011/spec.md",
+      "sha256": "sha256:aa202a2ee52cae42773f7cd0b474e42fdaec6cfcb2d03dc1d390220dd668927b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_admission_9919.py",
+      "sha256": "sha256:cf6660464da902f7ac2f2dab452a1d48872044b746a33d037c12be91e71c3f5d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_admission_9893.py",
+      "sha256": "sha256:ea12e984de881f35b0a0686ae75dbdcbbd5cb38256dcb593b79122dc49bb9598"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/current_work_receipt.py",
+      "sha256": "sha256:4d2698a7334c53c6306f1f65581575967bc649539c4bef00eefdfb5edafec9b7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    }
+  ],
+  "config_shift_feature_summary": {
+    "configuration_perturbation_measured": false,
+    "conformal_coverage_measured": false,
+    "covariance_ridge": 1e-06,
+    "covariate_names": [
+      "log_context_prefix_tokens",
+      "log_question_prefix_tokens",
+      "log_context_utf8_bytes",
+      "log_question_utf8_bytes",
+      "context_prefix_token_diversity"
+    ],
+    "reference_covariance": [
+      [
+        0.06571616775797558,
+        1.9224608421541166e-05,
+        0.0704683577360957,
+        0.0010770578373654185,
+        -0.006202651160138318
+      ],
+      [
+        1.9224608421541166e-05,
+        0.07275794115513985,
+        -0.006961096402441123,
+        0.1140460086551498,
+        0.0001269163393915542
+      ],
+      [
+        0.0704683577360957,
+        -0.006961096402441123,
+        0.09193019400443837,
+        -0.00019751115091860618,
+        -0.0035060948746757563
+      ],
+      [
+        0.0010770578373654185,
+        0.1140460086551498,
+        -0.00019751115091860618,
+        0.22107599374200013,
+        0.0021026373461966973
+      ],
+      [
+        -0.006202651160138318,
+        0.0001269163393915542,
+        -0.0035060948746757563,
+        0.0021026373461966973,
+        0.002999418899559909
+      ]
+    ],
+    "reference_mean": [
+      6.583475299782943,
+      3.2021362456505984,
+      7.938800055653802,
+      4.321470552414212,
+      0.40871644637694515
+    ],
+    "reference_role": "TRAIN360",
+    "runtime_configuration_count": 1,
+    "split_statistics": {
+      "CAL240": {
+        "mean": [
+          6.562711168789661,
+          3.1925535391065227,
+          7.914567220274989,
+          4.313143161323812,
+          0.41198815426708013
+        ],
+        "relative_mahalanobis_quantiles": [
+          -4.313749558984144,
+          -0.004776269629878073,
+          3.877906249588478
+        ],
+        "standardized_mean_shift": [
+          -0.0809986247556085,
+          -0.035526137152657004,
+          -0.07992361952848334,
+          -0.017710799582779692,
+          0.0597387264133868
+        ],
+        "std": [
+          0.2757630458301309,
+          0.26407665448993983,
+          0.3120550060633209,
+          0.4662883550977547,
+          0.053181283018184165
+        ]
+      },
+      "TEST300": {
+        "mean": [
+          6.570344322211256,
+          3.2210372404885947,
+          7.926529659856521,
+          4.356253118024037,
+          0.41675734196306063
+        ],
+        "relative_mahalanobis_quantiles": [
+          -5.301307856692845,
+          0.004074218031734092,
+          3.90082836302096
+        ],
+        "standardized_mean_shift": [
+          -0.05122252047761916,
+          0.07007199185823443,
+          -0.04046965325498969,
+          0.07397599581947155,
+          0.14682021673938156
+        ],
+        "std": [
+          0.28604763654340765,
+          0.2469563494758484,
+          0.3223011695891692,
+          0.4308423621353524,
+          0.05798377855286714
+        ]
+      },
+      "TRAIN360": {
+        "mean": [
+          6.583475299782943,
+          3.2021362456505984,
+          7.938800055653802,
+          4.321470552414212,
+          0.40871644637694515
+        ],
+        "relative_mahalanobis_quantiles": [
+          -4.198936114648924,
+          0.015449645845244726,
+          4.396855842030913
+        ],
+        "standardized_mean_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "std": [
+          0.25634969818194747,
+          0.26973494611403215,
+          0.3031982750683756,
+          0.47018612670090565,
+          0.05475782044201457
+        ]
+      }
+    }
+  },
+  "duration_s": 792.609658644069,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10011,
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_v844_wiki_admission_10011.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/wiki_admission_10011.py,scripts/experiments/experiment_10011_v844_wiki_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v844_wiki_admission_10011.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:1167714dea1729fb8416ccbda28f8cf33556948760dcb18a16eb4b92e950779c"
+      },
+      "timed_out": false,
+      "wall_time_s": 101.5352089907974
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/wiki_admission_10011.py",
+        "scripts/experiments/experiment_10011_v844_wiki_admission.py",
+        "tests/python/test_v844_wiki_admission_10011.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06411179387941957
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/wiki_admission_10011.py",
+        "scripts/experiments/experiment_10011_v844_wiki_admission.py",
+        "tests/python/test_v844_wiki_admission_10011.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06442476203665137
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/wiki_admission_10011.py",
+        "scripts/experiments/experiment_10011_v844_wiki_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.5168939549475908
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v844_wiki_admission_10011.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.031742900144308805
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/wiki_admission_10011.py",
+            "statements": 350
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10011_v844_wiki_admission.py",
+            "statements": 13
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10011_v844_wiki_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:da3c84980219479605007247315c0e85081f2dbe89f7e39a828969bb26c1e82e"
+      },
+      "timed_out": false,
+      "wall_time_s": 47.86252079391852
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:72b67a6aa492ec17fe2306261c73c2a854f72e8b692676cb27ea27fad26b9955"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10011,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v844_wiki_admission",
+            "loaded": true,
+            "max_severity": -1,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.2149046938866377
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11484708823263645
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": 0,
+        "name": "historical_e2e",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/health/historical_e2e.stdout",
+          "sha256": "sha256:de6261d3252281bf0de847b5850da6c88950524db9ad204c291fa78aab433f1f"
+        },
+        "timed_out": false,
+        "wall_time_s": 61.26998199010268
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/health/repository_health.stdout",
+          "sha256": "sha256:f6abd1b5d45f4af57bfbc2ddea14a93b532de730afe981c4ae21f12ab34aebbd"
+        },
+        "timed_out": true,
+        "wall_time_s": 480.07846663706005
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 541.3484486271627
+  },
+  "honest_verdict": "complete_positive_v844_wiki_admission",
+  "inf_count": 0,
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Label-free frozen-logit diagnostics only. CGM grounding is answer-logit gain versus log-probability gain, with shared-top5-rival pairwise CGM on available positions. Semantic Energy is vocabulary free energy and top-two margin without semantic clustering. Spilled Energy includes the same-pass terminal normalizer. CORTEX is a uniform causal scalar residual without attention. Dispersion is population vocabulary-energy std, not an attention-Laplacian Fes descriptor. Prefix accumulation is inspired by SHARS / Streaming Long-CoT; no rejection sampling, reasoning generation or efficacy evaluation. GURI-inspired top-five identity/margin diagnostics use no trained representation. Yamada-Arase (2608.15804) uses causal predictability here, not a trained masked encoder. PACE relative Mahalanobis uses TRAIN360 public-input covariance versus its diagonal baseline. Configuration shift (2608.01460) is descriptive split sensitivity at one fixed runtime, not a configuration perturbation experiment or a conformal coverage measurement. STREAM360 balances public answer-length rank tertiles, not evaluator classes.",
+  "milestone": "2026.12.844",
+  "nan_count": 0,
+  "online_stream_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/online.json",
+    "sha256": "sha256:7f2319891ccec42a100f20cffbb98d010a784f24d80964997f3a93f6af36a7aa"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/wiki_admission_10011.py",
+        "statements": 350
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10011_v844_wiki_admission.py",
+        "statements": 13
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/000-conditional.npy",
+        "sha256": "sha256:cca527c4693ff2bbec16c4336e535d060c438c34f0de12fcc5d02c5a915c404a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19032",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/000-unconditional.npy",
+        "sha256": "sha256:45df401e6edf1546c831956bfcdad78d10dbb66423df2d02477491b50136f566"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/010-conditional.npy",
+        "sha256": "sha256:01c8cc20358ca3e73e1a39acdb7c36e215b56e86b10980e96df91f6a83c8d46f"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5552",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/010-unconditional.npy",
+        "sha256": "sha256:2ebb63418412b6f1346b3eefc3688d526e8d3572ca330c4204e9176205e3c950"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/020-conditional.npy",
+        "sha256": "sha256:b6519ea206ca0be692dcbc5d846007a075561f5a7c3c535c9344ccf0bcdc44db"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4887",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/020-unconditional.npy",
+        "sha256": "sha256:4b8c0c4991173fb1c42d7fc5f358ec7e0a6fb8ff29510d0ac949a651013a45fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/030-conditional.npy",
+        "sha256": "sha256:5b520d365faa053c8dfa8cb1cddb55c7392da1b8ca32c94f46094ee80fe7298d"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:22022",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/030-unconditional.npy",
+        "sha256": "sha256:c69013c9098597937067cd3c62c93d067c374bba950e653cdc3e9e0e4290b6a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/040-conditional.npy",
+        "sha256": "sha256:001fa4568f6c80f17125d339265ef74bd6ea0f5105cdcd789c11264156457b23"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:799",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/040-unconditional.npy",
+        "sha256": "sha256:1ba5fe85f08080326f512daf1dd7026185a5e8ba3e8493fa7b7d4afde4ab5308"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/050-conditional.npy",
+        "sha256": "sha256:cc8fb0ce49575d74518c5c59798543db7545e1077cd6cc7eaff498f523f2062b"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19824",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/050-unconditional.npy",
+        "sha256": "sha256:0c63d82b03783baf0d46efb3cc4488547fa6e3be823781770745b1978c98eda7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/060-conditional.npy",
+        "sha256": "sha256:98d422847ed97321b078be1a5ad93d81557d2945c95f324547105f42f4c5d898"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18603",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/060-unconditional.npy",
+        "sha256": "sha256:8babc6fa585c2f8391335b10fb8c47fe45413e816413d0ad5f35b0023d61add8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/070-conditional.npy",
+        "sha256": "sha256:5d9d15a17e8c659ca07141e629d43ddf420606f0a2554feee4b24b12a866bea2"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/070-unconditional.npy",
+        "sha256": "sha256:ff29e8cead2e9317bcaf6019621631471ee5aa4fa7f8b03d49bfdef587b04014"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/080-conditional.npy",
+        "sha256": "sha256:33e095bda89efc2152d5fd47c4eddf7d8d8e5298374a49c5f810aac5d2900a58"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:10431",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/080-unconditional.npy",
+        "sha256": "sha256:fa887c92d93831e6ba39bcef3c4cd26ff0877276f3cf0be513d8556ef1f18c1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/090-conditional.npy",
+        "sha256": "sha256:6249c925cbe641aa46a9bb50d30ec028ccaf40e17cc68bbda1922d09dea68dd5"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11752",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/090-unconditional.npy",
+        "sha256": "sha256:eadd3e249cd8c5c4238b7c692736cfd038afe8396f10a4d9f18db704fd19e03d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/100-conditional.npy",
+        "sha256": "sha256:a0be10aa8259133e1ebb76a66c462529c2a59b88ab461d3493698804e6057e75"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4942",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/100-unconditional.npy",
+        "sha256": "sha256:006a277dcf03350239e7501d6017a32ec46b51b3439f532b11126e83e5e6f185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/110-conditional.npy",
+        "sha256": "sha256:b975b1b10117fba2ca457da6b0587832aa605399dc43a53b8e56b8be51b4c384"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18736",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/110-unconditional.npy",
+        "sha256": "sha256:2442960cf9f06cf1e05d2959a205dd82ec2eee8b3fac3fdbb51345428adce48d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/120-conditional.npy",
+        "sha256": "sha256:0a4f70d944b41c6322a938f1adf59a692060ab7fed50f0d9638260e6db842d8c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7045",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/120-unconditional.npy",
+        "sha256": "sha256:34c1ad990d9b78dfe5c3262e760aa3ccd26ab64d0fd4044e23da8a4c4f04bd41"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/130-conditional.npy",
+        "sha256": "sha256:51eddd22189b823eccd65e57be215dc7afc7d1eec140e75dbabb90fac8faea21"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1780",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/130-unconditional.npy",
+        "sha256": "sha256:1178d7ffb9117cc724bf0420b2825cab63998a255f135821f1b5587e9e31735d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/140-conditional.npy",
+        "sha256": "sha256:50dbe9f1766808c08299ee00591cbf1cff29446baa461418cd8cef9765ebcf1e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11828",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/140-unconditional.npy",
+        "sha256": "sha256:2186dac101bd529a0d6dbbd7287efc59625b4b24e26cabfa9d04e286f8c83305"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/150-conditional.npy",
+        "sha256": "sha256:0bb606d695b2a9ae6fb19e2445163658ddc65ce28c3c15deb7739241cc159c37"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:16974",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/150-unconditional.npy",
+        "sha256": "sha256:8f0da5b777fcfbab1ebdb808e0ee32a6e70880f15326215d06a331093c7b4b31"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/160-conditional.npy",
+        "sha256": "sha256:8d24f2b472551cf91bc85bce5b51761357d7b117680e5c6f5b1d8610bf9ec414"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20531",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/160-unconditional.npy",
+        "sha256": "sha256:d2c5cf3541f168b72be39b368f7c4db5ffc5cf045ee497557d9db614ad119ea9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/170-conditional.npy",
+        "sha256": "sha256:a5ad05b0dcebce062398830f951c23f813012e3ef7684d1af73a836aeca00371"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:6497",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/170-unconditional.npy",
+        "sha256": "sha256:68afd245b30b0d4b3c7d37a41e77cf4493f41bb4073fc740de9fc3fc85acae43"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/180-conditional.npy",
+        "sha256": "sha256:5571b7e8497f994f45a5ad476eebb305e7b19183f1d3c3c150d432a7b9116042"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1200",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/180-unconditional.npy",
+        "sha256": "sha256:9adc5145b0563a7f86a80e7266bf21a4acc5f05f6312a5549b702a9916be0c1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/190-conditional.npy",
+        "sha256": "sha256:4fac435d6461c97da75477e155dcf15c7d97e4aca328246223312dc468e4533e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7969",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/190-unconditional.npy",
+        "sha256": "sha256:36e30316da465ed7b10f9f6776745b9fb2c151211f8b4f3aac32890ebe5377a6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/200-conditional.npy",
+        "sha256": "sha256:9b42de3be675314cf18a8b4076481fc35e7531cd238670a317556046631f2239"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4404",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/200-unconditional.npy",
+        "sha256": "sha256:9bd74766e8f154a759195b48c660564bf1bf29ed754ee45d465b5dd4958ddecd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/210-conditional.npy",
+        "sha256": "sha256:4a1adad3221361fe2db5ea0542b096ab13d9786bc776c41e2f5933e9331d39f0"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12931",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/210-unconditional.npy",
+        "sha256": "sha256:bb4e3ec432735d6dcf0f05cf8154b1e2539749460eb4060d400002ce61722a9f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/220-conditional.npy",
+        "sha256": "sha256:a8d55caf1f1ddd7e60cf62076ecc69d9e44a05e279286cc726a3e9f34a332cd2"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:16816",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/220-unconditional.npy",
+        "sha256": "sha256:10c4c9e74a9c4bdc6ab93aa34db3127648ec37de8c5951a7c42329430f5e79ee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/230-conditional.npy",
+        "sha256": "sha256:4d5131e0f3385c52ad37efe5c5df58813650c97c38c92683227246b2880e4f36"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:9695",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/230-unconditional.npy",
+        "sha256": "sha256:926f04977daeedbff5ad588f9d6ec380786c171976bc62ddb92f724f26b2e34e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/240-conditional.npy",
+        "sha256": "sha256:53a7f06632c827ea71788eb217f00b11a27a8e7c6be815cac5c45b0f375b7cbf"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5767",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/240-unconditional.npy",
+        "sha256": "sha256:a10162de848b5aad144ec7187ecb0d56a2a285d3329a46be3b6efbdb022b5181"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/250-conditional.npy",
+        "sha256": "sha256:f28f6769b7710097c11fe4817632bcf9d64d41eb946c9d452116a105e8e05f4f"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:3004",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/250-unconditional.npy",
+        "sha256": "sha256:2fd5472d6e8822a74d31c0e08a9f767406449a1ce52f8d40ade692d9f35cfa1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/260-conditional.npy",
+        "sha256": "sha256:dab0f6b6268f47f3bc8a55f9b6f1da2a6f27c25017b7c876fc3916dd75371eba"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4880",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/260-unconditional.npy",
+        "sha256": "sha256:6310c33a80f3a052a51e49908a1c7798ae22108308e3b710afe0edfa9f55a26a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/270-conditional.npy",
+        "sha256": "sha256:8c38ed381b8a41370bccdd30c5d9a0a14f32b8adcdcfa91b6f3162bbe2eb8488"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19592",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/270-unconditional.npy",
+        "sha256": "sha256:c75e44c311f120624276faf33c5b4b6f9f7c762b9dd419a242373d727ed15638"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/280-conditional.npy",
+        "sha256": "sha256:da3e41b698a56818657d91b29f4155df5bacf74b01820a9fc72a1c8e95cd89b9"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11991",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/280-unconditional.npy",
+        "sha256": "sha256:e169848f132288e85679631b4014636bc89f5ce4ddd2219b04298c3be7ee2227"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/290-conditional.npy",
+        "sha256": "sha256:dd5b767709c93d9faffd49586e7fe6b300c645a8b82b2ce2bfb56e17e596ec48"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:15541",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/290-unconditional.npy",
+        "sha256": "sha256:2e97cb97dc6c2af73acf0597f6369878c6b2bd2d5c5645565fa9ecb5bdedfaa5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/000-conditional.npy",
+        "sha256": "sha256:ebb706943d79ea8b7950e32f669065cf993baeb014921242b210f7c9fb1c8a29"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19345",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/000-unconditional.npy",
+        "sha256": "sha256:76f18990541b5e2e3ba980851b83705a92b887ae00f71f8e799439e9a130f8ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/010-conditional.npy",
+        "sha256": "sha256:a165e10c6ec43123ba735e6b42c0aef30631c47402911b19b081af814d4f58d0"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4346",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/010-unconditional.npy",
+        "sha256": "sha256:2f1d86d350d8069e0f592c2c83cc2b4cbfbba57cddc20751f88fae7863308de8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/020-conditional.npy",
+        "sha256": "sha256:93b2c85023f1bdceebbf25aa4fcef961daad1db6f0bd8bb0237f0b0c77de23cd"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20973",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/020-unconditional.npy",
+        "sha256": "sha256:0ee02389962bf68f823875978ad0ba2970ae124c37f086312dd3413e0a27c5be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/030-conditional.npy",
+        "sha256": "sha256:d6c132df174ba7dc2ededb2bd4e0e615838edb51728e1a33747b398707314660"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:8462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/030-unconditional.npy",
+        "sha256": "sha256:b62ddc3968436b3fd9b5b5da1030c638f990fd56b3f341c4ca310d8701dc9d6d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/040-conditional.npy",
+        "sha256": "sha256:7d74e8708bc3c3bf4e2f1e36525d599fea91e41a3dc1ef9fad1185f0d152872a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:9323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/040-unconditional.npy",
+        "sha256": "sha256:4062cc5aa3fce6cb548050207067a973551e632d0ff7ca08a9decab88ee76a91"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/050-conditional.npy",
+        "sha256": "sha256:30991c7f7bd37f71cb39af6fa96f21a9be9515ba93de9118e270015b60ace9bb"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:21116",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/050-unconditional.npy",
+        "sha256": "sha256:1a1703336c0b5a32b47bf9deb791a54bf721ec175822487d0bae5d25e692135c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/060-conditional.npy",
+        "sha256": "sha256:6bf1608cadf05199c919ce7aae6ae868885c89c505ffa09f7d1fbf2ec7f03698"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20303",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/060-unconditional.npy",
+        "sha256": "sha256:f7b999d5cdfbf36f108ebeb508a2205d7d07bb3fa15d401a38c440c136e4fd81"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/070-conditional.npy",
+        "sha256": "sha256:ca9fe1226274c829dbd531219f6ae1a44fc63c8ae73d85238ee71ad3096d315f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:10508",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/070-unconditional.npy",
+        "sha256": "sha256:f2c0404d53844791468190151a17a99d386321db6b93011e1e10888de9e19977"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/080-conditional.npy",
+        "sha256": "sha256:d086f68d1efd84e201bc91265f7ffe39d0bab02169db59a6f0f68a3fbabdbf5d"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1403",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/080-unconditional.npy",
+        "sha256": "sha256:61ba57e41a502da9f6f426fff5431d35f53e610b849d563628ea54cb8545f9af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/090-conditional.npy",
+        "sha256": "sha256:f4b01030751946b23029e1e1b0d164f4786c515d951cc25b3264c72dc0b56f55"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13649",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/090-unconditional.npy",
+        "sha256": "sha256:384c13fb07ae895fe37a4f53dadd561ec07f225dbec8e0b1e7773ca05be5c2e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/100-conditional.npy",
+        "sha256": "sha256:3d00de8de48d94e6f57e62606895ae2f2588df532ea5910a746fa273a25ac172"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12369",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/100-unconditional.npy",
+        "sha256": "sha256:fd05f510230cf697876c2e0adc857ec46d4f82ca9687591d60f91b51e1f2b7e1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/110-conditional.npy",
+        "sha256": "sha256:a91278b675dc233b0ab92472000592553283e5d66199848ad81cc8e2a440fb0c"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1348",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/110-unconditional.npy",
+        "sha256": "sha256:0ec0d64f2493df264e7f90bb87123cef6ce7696fdee1b441ef18d69f8415ffcf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/120-conditional.npy",
+        "sha256": "sha256:3db8fa4f3af58caf90564884228ee8f1be6a115a07a53d4780989f84fbc7475a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:17531",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/120-unconditional.npy",
+        "sha256": "sha256:5bc859b813112d9269759b2e61f0067d571d0402366d82ee687fbd1dfa7c1837"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/130-conditional.npy",
+        "sha256": "sha256:0d7169976db9c15bf9dfcc1021dd89452f190aff6db57e8cf7e74f9bb33bb657"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5132",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/130-unconditional.npy",
+        "sha256": "sha256:a045f4be6c5795d3c8e81ab7689045b36ee2e474cff2b5fd440bac853fab0018"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/140-conditional.npy",
+        "sha256": "sha256:44dcfbed94efba9eb0b2900f4e3fa96ab456654a1e0776ed936d84f1246be61a"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5591",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/140-unconditional.npy",
+        "sha256": "sha256:9f20cf64aadacf8a06fca471d86a339a27cd4619deaf14374b538adfe4026d51"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/150-conditional.npy",
+        "sha256": "sha256:dcd20e9effdd3deb29dbfbd117577cc1c7ff4f7cdd3bfa5c3c3a21a6c84c8be1"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13643",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/150-unconditional.npy",
+        "sha256": "sha256:8605350be082954e408dd7e616749622238236c38698d3bd6cede33770ba9c68"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/160-conditional.npy",
+        "sha256": "sha256:60920ec85888204ab64ede955839d7a3a3db9064d4b1e2357600c5fa58610d73"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18969",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/160-unconditional.npy",
+        "sha256": "sha256:43fe19624e59f287233067dd7f3c66e5255bf759e8af4fd8281452f3cc0ae21c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/170-conditional.npy",
+        "sha256": "sha256:fdb24944441de77ab3ef8459019d478b66f6fcb9489247a290db490fb16bfd3c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:14701",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/170-unconditional.npy",
+        "sha256": "sha256:aaa1befb7870b9e21cdee91d983b5b6975c61c3a4bb417643026ab538430df6c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/180-conditional.npy",
+        "sha256": "sha256:447bf9d8d5baffe9852d20ad9a758c57ce445f0e42f809ab3628de591b3483a0"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11943",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/180-unconditional.npy",
+        "sha256": "sha256:720653ddf5cf28f606434803fb3bd9e34067230043c5f8938e4205534dec416e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/190-conditional.npy",
+        "sha256": "sha256:c13b128b12896034963c0d4c4d71c98b5a095b89f76a4e513f6b2afc552fee8e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13381",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/190-unconditional.npy",
+        "sha256": "sha256:7fcf48b332eef11b0cbd8c4f49e51d6b2d6de4bb15aa5ae139984232996b5ea7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/200-conditional.npy",
+        "sha256": "sha256:58b54da853652cf3922f67433ab55aa014caa3c33a860a2da74bda9ee60c9a5d"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:910",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/200-unconditional.npy",
+        "sha256": "sha256:e0eaf72f671f7c8514b37522f10fb636dd07d2d9da0df0a8867ae2645f5581a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/210-conditional.npy",
+        "sha256": "sha256:da0cacf0e55e8a2f3be6509e8594886d5f54d8a7ea9806a906fa1a40aac64138"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:3071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/210-unconditional.npy",
+        "sha256": "sha256:a1378c97581f56bc967c56486b0193ec2cd6b1ddc28e16573219e7210937f0da"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/220-conditional.npy",
+        "sha256": "sha256:966c5e8136cf04a4a6b9f91f3c67cc653ad9ea4843e162b2c8bbaacff6dfab33"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:17539",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/220-unconditional.npy",
+        "sha256": "sha256:9f73d96b3d8d926b446ff861c8888cb2ebed9390c68fe21c604d587359a9d7e8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/230-conditional.npy",
+        "sha256": "sha256:1cc7f80c8a5153dee8be7bc75fc5c5a4a20e334e1eb894dec02d92d7da61a881"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:14180",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/230-unconditional.npy",
+        "sha256": "sha256:6eaf34d49453949794e5a0fe9fd179caa1c03051bd5b30269825bdcb96b0a85f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/240-conditional.npy",
+        "sha256": "sha256:4a3c1526cb813e011e68e693a395132f35785603a0e7f9d088e96b6b8dd2836f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12377",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/240-unconditional.npy",
+        "sha256": "sha256:907fee37be61843145988d752acc7845eeebc1c1f9f61e5432f94c51c4615d41"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/250-conditional.npy",
+        "sha256": "sha256:bdf7e6ecce1f2a530655b36b2f9bdffa7c96a4ffcab3827981138530ad7c5b1f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7730",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/250-unconditional.npy",
+        "sha256": "sha256:5b5eff211391d4069b0553b659af55cd24fedbea6a58c6c1090ee4b3359c03a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/260-conditional.npy",
+        "sha256": "sha256:d40be5bd7cfb25cff65f46452d9026be82a968d2c5bcae47da44fbc9e3184765"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12542",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/260-unconditional.npy",
+        "sha256": "sha256:7f7e777abf954f25a260c750cfb6f8a4dae14035a809d8b911434153935a5e22"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/270-conditional.npy",
+        "sha256": "sha256:00c295e0f9a3f0dde8d286cbff45c62eb993890c0a9bbf3344205e127ae8a38c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18994",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/270-unconditional.npy",
+        "sha256": "sha256:f899535e5c685a0e904084064f1cd57a84d9bbffe29cd3707291405579d3d665"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/280-conditional.npy",
+        "sha256": "sha256:abfd6c6b9d68cff016cd3831940d97e128309ae7a26646e82e8dc313b98adae5"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:8073",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/280-unconditional.npy",
+        "sha256": "sha256:96dffbc030d3cb1b273119062bb86f46c1401b2ee078473643783fdc97dbd946"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/290-conditional.npy",
+        "sha256": "sha256:30971a74e67f149bb9e2c18dc74069f1e3d7b412c319640be62a2073ffc9298d"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19542",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/290-unconditional.npy",
+        "sha256": "sha256:379bbd69bd214d180c6c71ba6324115686fcc9c6653b88fce2598f6c5f2e91cb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/000-conditional.npy",
+        "sha256": "sha256:40a72cbc2f4d975d229bc980e5b7b278592c35a87f08f2c2dfc5f4a8a95f4628"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1714",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/000-unconditional.npy",
+        "sha256": "sha256:e6ae0f9586ae80d26c584207c6bcb63a4e66fe4fdb66fc86a6f9ffc259b88095"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/010-conditional.npy",
+        "sha256": "sha256:c54f85e74b31a3c4c679ac41c196def67194b7073b47cd51420f8a5eba11f410"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2884",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/010-unconditional.npy",
+        "sha256": "sha256:3294b3397679ea464f46085d63fed01bcbdda0ef65c8ae088f956b9891f0d259"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/020-conditional.npy",
+        "sha256": "sha256:3620b4b59d2045d5df5e7a0821abb401708266ac5709377773504c55c1fe581a"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1936",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/020-unconditional.npy",
+        "sha256": "sha256:54d30b113aa2f9bcf12aa4748abea9ba191618bbe9695cf85a07a22e52c2399e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/030-conditional.npy",
+        "sha256": "sha256:b8c3bf9979edd0de32f52556695ac53c08d7714f771c1f112c09e6939b9865a7"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1854",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/030-unconditional.npy",
+        "sha256": "sha256:58e1269abbf10204b27b111239e65ac63a9f8a7404a83f9a85bd330a04dec4a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/040-conditional.npy",
+        "sha256": "sha256:53533dba0d90cc83af2d80232b7d01b8cbd9a3df5a955dd9db8a89b9866f4782"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2273",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/040-unconditional.npy",
+        "sha256": "sha256:d8387644e653ab8ec882d64f0ba6b85f3437298fb5f85769f6e10a6bd8eceabc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/050-conditional.npy",
+        "sha256": "sha256:901d072a8920ccef5f561a492d694d395381ad1d36ba77b54907b556db426f67"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2795",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/050-unconditional.npy",
+        "sha256": "sha256:81f6590dcb88288f7cce20efecc6cd6bc0904fdb1cf71d50cb07d2604e8ee09c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/060-conditional.npy",
+        "sha256": "sha256:e0599e11d13015f81ae5eadef434a3b204b5fdab29f3d4093e13bf4901d6802c"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2068",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/060-unconditional.npy",
+        "sha256": "sha256:8c4ad636bd9a16a384c86815fc3dfe740432575e59da0127c5004ba8d0dcfd36"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/070-conditional.npy",
+        "sha256": "sha256:9327f72282b7109db40699a78776ec3b2bfcdc76b2ca02b2cc5b59a7271ae91f"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2411",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/070-unconditional.npy",
+        "sha256": "sha256:28aa7dd2b73a71b350f8184e16617b686cf2d0105ccfc335edc81cd630cbf399"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/080-conditional.npy",
+        "sha256": "sha256:c6edd01309484df497f47a56f0a810cac75a630df7fee35e12b247315b866869"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2708",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/080-unconditional.npy",
+        "sha256": "sha256:815d188b61549abfaafd145a60b01e3ef887e64e5319634a8cc6cc6933ee357b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/090-conditional.npy",
+        "sha256": "sha256:4924742d87403117efb72edbaff9eb62971e5f7e7ef87015272f557d8a337bef"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2986",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/090-unconditional.npy",
+        "sha256": "sha256:684f24e9dc8d1d0857caedc7f8842e9363bbc186172de2104bb3d296b46f740a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/100-conditional.npy",
+        "sha256": "sha256:118c6f93974f3e1ba023d4385ed548d77c5b7bac784089de52283fc5f43500a8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2198",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/100-unconditional.npy",
+        "sha256": "sha256:9578c4a7daaa2f35ac0254d2cb091ef052a283e2372bf42c475e733276cbfadf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/110-conditional.npy",
+        "sha256": "sha256:f742db0e547b1a901c09507876ada253bf2e1b809b7d5d94b49387031f4456cd"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1841",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/110-unconditional.npy",
+        "sha256": "sha256:e185b63ef332703e0f7a588a94b8e0988116607c26301d8f1e0a4bf32d2d540a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/120-conditional.npy",
+        "sha256": "sha256:df4eaf7f63375fa6e4172c11406cd9512dd8d13ea7927b5868414c16e1dcc759"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2780",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/120-unconditional.npy",
+        "sha256": "sha256:098bb54927fede2a44d965cab00461e64cbc9754dd2bf66c464f164c29a391c7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/130-conditional.npy",
+        "sha256": "sha256:0d60a870fa7582a530f13b7f1893278f535f0e07056a8ead23846265c75ffe71"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2439",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/130-unconditional.npy",
+        "sha256": "sha256:2539d6cb93a9e2feb78c7c85aa28ee170f34edf4967ff85cfbbc5bfaa64e81ec"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/140-conditional.npy",
+        "sha256": "sha256:8b39a54f598d0ee034a91068373878accb978bfec6b6d80865a1468b7a3880d9"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2316",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/140-unconditional.npy",
+        "sha256": "sha256:813e965351bc24e6cebc418830aa69060c1e18d376d4e00dd438eb810a6bd984"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/150-conditional.npy",
+        "sha256": "sha256:8c69faa9214e5a3aa730215ecf960af67233415782fbb89e829be42a0eca421c"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2219",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/150-unconditional.npy",
+        "sha256": "sha256:9b0e26280df976eb05122715cbff7a4108efe16ea368a18ebb57ac8bb3d66ce2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/160-conditional.npy",
+        "sha256": "sha256:4a0f0cf6f669cac5c79ea81d723ea2f19a0a39135473ac68da247838b796d517"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2062",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/160-unconditional.npy",
+        "sha256": "sha256:e5d8c0e1a47c299ce96f35c56a1e62e927234fcb70f173a71dc3acc108dd2b65"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/170-conditional.npy",
+        "sha256": "sha256:f15280b61092cfa68b4280b63e3ac5bfa104735aae42166dc3f92d71974ea07d"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2887",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/170-unconditional.npy",
+        "sha256": "sha256:5853f3da4245e023f99f71417f01851f2bc6461d5ecea50f56ca5b4c74049c48"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/180-conditional.npy",
+        "sha256": "sha256:e0e6e668bb8faf223e999d32a3d5fcef8a38a382dc369a56af6196441ee093d7"
+      },
+      "item_id": "lettucedetect-wikipedia:test:3055",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/180-unconditional.npy",
+        "sha256": "sha256:4107a2fe5011b1628811de6017a9c6ee1eec4728fdda60aeefeb320c16c5d439"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/190-conditional.npy",
+        "sha256": "sha256:c44062e4fc1f5122d6f3fe4ebae97d3a5a333df116afad3a8083c8d6294262d3"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2914",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/190-unconditional.npy",
+        "sha256": "sha256:6435b4a2df13adf5c5ea4f7b1e61cb4fa833fe1eb35825696f2da301659257c7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/200-conditional.npy",
+        "sha256": "sha256:048863ad7fc448c511b74ac86c61a664244e3aa6aeca91c95a393567b13d46b8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1734",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/200-unconditional.npy",
+        "sha256": "sha256:85fee32d5b97404c98acc2803fd5d32b55a1f81cb1617e850d20121920635c38"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/210-conditional.npy",
+        "sha256": "sha256:0e101a2477807a4bb2d061d439f2710e4f52b80f346470a531c44bd4971c090b"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2997",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/210-unconditional.npy",
+        "sha256": "sha256:9d812bd73871f0ed9071c47612b214b21e808f311992b5b414ebea5ba7f6477f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/220-conditional.npy",
+        "sha256": "sha256:51fa7c4123c027f2e8444155ba44cd5d41ff4c5fe8f3ad718122a84e7ebca35a"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1710",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/220-unconditional.npy",
+        "sha256": "sha256:02eeb6057b15696debe67c2f30750299adc6ef80f2354720475df60b6cc567fb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/230-conditional.npy",
+        "sha256": "sha256:9c5362d222b2c5abe7ab9dfe036084d7e0854740933226fe0143546f8ae732e3"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2400",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/230-unconditional.npy",
+        "sha256": "sha256:473488bdd1c363befec8341a54ea9e5c5cb845d57b335cd0e19a6d049b3418fb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/240-conditional.npy",
+        "sha256": "sha256:23fde6216536d4770cb21c17cd239597bf03f785d57491c876bbb43cf32bec6b"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1886",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/240-unconditional.npy",
+        "sha256": "sha256:94c15fa8f64ccc66d5253a49058e056059e5b9e78c15accb8a5907516c37c49e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/250-conditional.npy",
+        "sha256": "sha256:4c5f41597b2f220f265ce16db8317e065f3cb492c0dab5d8680c448685601637"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2970",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/250-unconditional.npy",
+        "sha256": "sha256:4acc8ce4b07eae1692394d14403bbdb5b8e941798849fa367e661a610a26c59b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/260-conditional.npy",
+        "sha256": "sha256:91b28a02b1b5c0ba74c15d31cb291d0fce53d278a6c45be742aa43496ff02d23"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2658",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/260-unconditional.npy",
+        "sha256": "sha256:0f91ff2ac0ea3c19800b19640237ac7aaa7116d09614e349d673b2e63e438340"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/270-conditional.npy",
+        "sha256": "sha256:cc8adb88a6e574c1b5d24cedcf4066b57edd050e6bb02ff91ab4927d2411045f"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2890",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/270-unconditional.npy",
+        "sha256": "sha256:442520df1b43792417d26dd0c330ac421cd7a1092deb0055f86a075116537b46"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/280-conditional.npy",
+        "sha256": "sha256:101a0c1b9e9ecf0e938d891900d05fbf570b49e8bd118aa040cc5328e56dfd82"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2800",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/280-unconditional.npy",
+        "sha256": "sha256:5abcd1d233c347c7ab609c9ce8be522c7f97ca8175f5f796b4f78885d6e98d2a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/290-conditional.npy",
+        "sha256": "sha256:ccc5da4dfc15a855c3ce2d01493f791928950a815fe752c1d1138929ef451ff8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/290-unconditional.npy",
+        "sha256": "sha256:c5bd8600d245a6721d161fcbc33b8b722c9ab08b9951d31b48883836ef89da12"
+      }
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "phase_timing_basis": "append-only disjoint monotonic spans since runner entry",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.331061951816082,
+      "end_s": 251.25988857494667,
+      "start_s": 250.9288266231306
+    },
+    "cold_replay": {
+      "duration_s": 96.37212352780625,
+      "end_s": 250.9288266231306,
+      "start_s": 154.55670309532434
+    },
+    "compute": {
+      "duration_s": 47.61544726509601,
+      "end_s": 50.666926423087716,
+      "start_s": 3.0514791579917073
+    },
+    "health_run": {
+      "duration_s": 541.3497606622986,
+      "end_s": 792.6096492372453,
+      "start_s": 251.25988857494667
+    },
+    "input_load": {
+      "duration_s": 2.862389356829226,
+      "end_s": 3.0514791579917073,
+      "start_s": 0.1890898011624813
+    },
+    "launch": {
+      "duration_s": 0.1890898011624813,
+      "end_s": 0.1890898011624813,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 103.88977667223662,
+      "end_s": 154.55670309532434,
+      "start_s": 50.666926423087716
+    },
+    "publication": {
+      "duration_s": 9.40682366490364e-06,
+      "end_s": 792.609658644069,
+      "start_s": 792.6096492372453
+    }
+  },
+  "qualified_runtime_config_pad1024": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "dual_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 1024,
+      "n_ctx": 1024,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 1024,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 1024,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb1024"
+  },
+  "random_seed": 10011,
+  "raw_pair_count": 90,
+  "reproducibility_checksum": "sha256:89f9f1490916bb75c706cc173b298d7c43db14ddf876a41c3286184d49f53540",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/000-conditional.npy",
+        "sha256": "sha256:cca527c4693ff2bbec16c4336e535d060c438c34f0de12fcc5d02c5a915c404a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19032",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/000-unconditional.npy",
+        "sha256": "sha256:45df401e6edf1546c831956bfcdad78d10dbb66423df2d02477491b50136f566"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/010-conditional.npy",
+        "sha256": "sha256:01c8cc20358ca3e73e1a39acdb7c36e215b56e86b10980e96df91f6a83c8d46f"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5552",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/010-unconditional.npy",
+        "sha256": "sha256:2ebb63418412b6f1346b3eefc3688d526e8d3572ca330c4204e9176205e3c950"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/020-conditional.npy",
+        "sha256": "sha256:b6519ea206ca0be692dcbc5d846007a075561f5a7c3c535c9344ccf0bcdc44db"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4887",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/020-unconditional.npy",
+        "sha256": "sha256:4b8c0c4991173fb1c42d7fc5f358ec7e0a6fb8ff29510d0ac949a651013a45fd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/030-conditional.npy",
+        "sha256": "sha256:5b520d365faa053c8dfa8cb1cddb55c7392da1b8ca32c94f46094ee80fe7298d"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:22022",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/030-unconditional.npy",
+        "sha256": "sha256:c69013c9098597937067cd3c62c93d067c374bba950e653cdc3e9e0e4290b6a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/040-conditional.npy",
+        "sha256": "sha256:001fa4568f6c80f17125d339265ef74bd6ea0f5105cdcd789c11264156457b23"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:799",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/040-unconditional.npy",
+        "sha256": "sha256:1ba5fe85f08080326f512daf1dd7026185a5e8ba3e8493fa7b7d4afde4ab5308"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/050-conditional.npy",
+        "sha256": "sha256:cc8fb0ce49575d74518c5c59798543db7545e1077cd6cc7eaff498f523f2062b"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19824",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/050-unconditional.npy",
+        "sha256": "sha256:0c63d82b03783baf0d46efb3cc4488547fa6e3be823781770745b1978c98eda7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/060-conditional.npy",
+        "sha256": "sha256:98d422847ed97321b078be1a5ad93d81557d2945c95f324547105f42f4c5d898"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18603",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/060-unconditional.npy",
+        "sha256": "sha256:8babc6fa585c2f8391335b10fb8c47fe45413e816413d0ad5f35b0023d61add8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/070-conditional.npy",
+        "sha256": "sha256:5d9d15a17e8c659ca07141e629d43ddf420606f0a2554feee4b24b12a866bea2"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:487",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/070-unconditional.npy",
+        "sha256": "sha256:ff29e8cead2e9317bcaf6019621631471ee5aa4fa7f8b03d49bfdef587b04014"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/080-conditional.npy",
+        "sha256": "sha256:33e095bda89efc2152d5fd47c4eddf7d8d8e5298374a49c5f810aac5d2900a58"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:10431",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/080-unconditional.npy",
+        "sha256": "sha256:fa887c92d93831e6ba39bcef3c4cd26ff0877276f3cf0be513d8556ef1f18c1e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/090-conditional.npy",
+        "sha256": "sha256:6249c925cbe641aa46a9bb50d30ec028ccaf40e17cc68bbda1922d09dea68dd5"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11752",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/090-unconditional.npy",
+        "sha256": "sha256:eadd3e249cd8c5c4238b7c692736cfd038afe8396f10a4d9f18db704fd19e03d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/100-conditional.npy",
+        "sha256": "sha256:a0be10aa8259133e1ebb76a66c462529c2a59b88ab461d3493698804e6057e75"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4942",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/100-unconditional.npy",
+        "sha256": "sha256:006a277dcf03350239e7501d6017a32ec46b51b3439f532b11126e83e5e6f185"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/110-conditional.npy",
+        "sha256": "sha256:b975b1b10117fba2ca457da6b0587832aa605399dc43a53b8e56b8be51b4c384"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18736",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/110-unconditional.npy",
+        "sha256": "sha256:2442960cf9f06cf1e05d2959a205dd82ec2eee8b3fac3fdbb51345428adce48d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/120-conditional.npy",
+        "sha256": "sha256:0a4f70d944b41c6322a938f1adf59a692060ab7fed50f0d9638260e6db842d8c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7045",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/120-unconditional.npy",
+        "sha256": "sha256:34c1ad990d9b78dfe5c3262e760aa3ccd26ab64d0fd4044e23da8a4c4f04bd41"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/130-conditional.npy",
+        "sha256": "sha256:51eddd22189b823eccd65e57be215dc7afc7d1eec140e75dbabb90fac8faea21"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1780",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/130-unconditional.npy",
+        "sha256": "sha256:1178d7ffb9117cc724bf0420b2825cab63998a255f135821f1b5587e9e31735d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/140-conditional.npy",
+        "sha256": "sha256:50dbe9f1766808c08299ee00591cbf1cff29446baa461418cd8cef9765ebcf1e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11828",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/140-unconditional.npy",
+        "sha256": "sha256:2186dac101bd529a0d6dbbd7287efc59625b4b24e26cabfa9d04e286f8c83305"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/150-conditional.npy",
+        "sha256": "sha256:0bb606d695b2a9ae6fb19e2445163658ddc65ce28c3c15deb7739241cc159c37"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:16974",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/150-unconditional.npy",
+        "sha256": "sha256:8f0da5b777fcfbab1ebdb808e0ee32a6e70880f15326215d06a331093c7b4b31"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/160-conditional.npy",
+        "sha256": "sha256:8d24f2b472551cf91bc85bce5b51761357d7b117680e5c6f5b1d8610bf9ec414"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20531",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/160-unconditional.npy",
+        "sha256": "sha256:d2c5cf3541f168b72be39b368f7c4db5ffc5cf045ee497557d9db614ad119ea9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/170-conditional.npy",
+        "sha256": "sha256:a5ad05b0dcebce062398830f951c23f813012e3ef7684d1af73a836aeca00371"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:6497",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/170-unconditional.npy",
+        "sha256": "sha256:68afd245b30b0d4b3c7d37a41e77cf4493f41bb4073fc740de9fc3fc85acae43"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/180-conditional.npy",
+        "sha256": "sha256:5571b7e8497f994f45a5ad476eebb305e7b19183f1d3c3c150d432a7b9116042"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1200",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/180-unconditional.npy",
+        "sha256": "sha256:9adc5145b0563a7f86a80e7266bf21a4acc5f05f6312a5549b702a9916be0c1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/190-conditional.npy",
+        "sha256": "sha256:4fac435d6461c97da75477e155dcf15c7d97e4aca328246223312dc468e4533e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7969",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/190-unconditional.npy",
+        "sha256": "sha256:36e30316da465ed7b10f9f6776745b9fb2c151211f8b4f3aac32890ebe5377a6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/200-conditional.npy",
+        "sha256": "sha256:9b42de3be675314cf18a8b4076481fc35e7531cd238670a317556046631f2239"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4404",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/200-unconditional.npy",
+        "sha256": "sha256:9bd74766e8f154a759195b48c660564bf1bf29ed754ee45d465b5dd4958ddecd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/210-conditional.npy",
+        "sha256": "sha256:4a1adad3221361fe2db5ea0542b096ab13d9786bc776c41e2f5933e9331d39f0"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12931",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/210-unconditional.npy",
+        "sha256": "sha256:bb4e3ec432735d6dcf0f05cf8154b1e2539749460eb4060d400002ce61722a9f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/220-conditional.npy",
+        "sha256": "sha256:a8d55caf1f1ddd7e60cf62076ecc69d9e44a05e279286cc726a3e9f34a332cd2"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:16816",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/220-unconditional.npy",
+        "sha256": "sha256:10c4c9e74a9c4bdc6ab93aa34db3127648ec37de8c5951a7c42329430f5e79ee"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/230-conditional.npy",
+        "sha256": "sha256:4d5131e0f3385c52ad37efe5c5df58813650c97c38c92683227246b2880e4f36"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:9695",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/230-unconditional.npy",
+        "sha256": "sha256:926f04977daeedbff5ad588f9d6ec380786c171976bc62ddb92f724f26b2e34e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/240-conditional.npy",
+        "sha256": "sha256:53a7f06632c827ea71788eb217f00b11a27a8e7c6be815cac5c45b0f375b7cbf"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5767",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/240-unconditional.npy",
+        "sha256": "sha256:a10162de848b5aad144ec7187ecb0d56a2a285d3329a46be3b6efbdb022b5181"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/250-conditional.npy",
+        "sha256": "sha256:f28f6769b7710097c11fe4817632bcf9d64d41eb946c9d452116a105e8e05f4f"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:3004",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/250-unconditional.npy",
+        "sha256": "sha256:2fd5472d6e8822a74d31c0e08a9f767406449a1ce52f8d40ade692d9f35cfa1a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/260-conditional.npy",
+        "sha256": "sha256:dab0f6b6268f47f3bc8a55f9b6f1da2a6f27c25017b7c876fc3916dd75371eba"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4880",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/260-unconditional.npy",
+        "sha256": "sha256:6310c33a80f3a052a51e49908a1c7798ae22108308e3b710afe0edfa9f55a26a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/270-conditional.npy",
+        "sha256": "sha256:8c38ed381b8a41370bccdd30c5d9a0a14f32b8adcdcfa91b6f3162bbe2eb8488"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19592",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/270-unconditional.npy",
+        "sha256": "sha256:c75e44c311f120624276faf33c5b4b6f9f7c762b9dd419a242373d727ed15638"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/280-conditional.npy",
+        "sha256": "sha256:da3e41b698a56818657d91b29f4155df5bacf74b01820a9fc72a1c8e95cd89b9"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11991",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/280-unconditional.npy",
+        "sha256": "sha256:e169848f132288e85679631b4014636bc89f5ce4ddd2219b04298c3be7ee2227"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/290-conditional.npy",
+        "sha256": "sha256:dd5b767709c93d9faffd49586e7fe6b300c645a8b82b2ce2bfb56e17e596ec48"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:15541",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/worker/290-unconditional.npy",
+        "sha256": "sha256:2e97cb97dc6c2af73acf0597f6369878c6b2bd2d5c5645565fa9ecb5bdedfaa5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/000-conditional.npy",
+        "sha256": "sha256:ebb706943d79ea8b7950e32f669065cf993baeb014921242b210f7c9fb1c8a29"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19345",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/000-unconditional.npy",
+        "sha256": "sha256:76f18990541b5e2e3ba980851b83705a92b887ae00f71f8e799439e9a130f8ba"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/010-conditional.npy",
+        "sha256": "sha256:a165e10c6ec43123ba735e6b42c0aef30631c47402911b19b081af814d4f58d0"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:4346",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/010-unconditional.npy",
+        "sha256": "sha256:2f1d86d350d8069e0f592c2c83cc2b4cbfbba57cddc20751f88fae7863308de8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/020-conditional.npy",
+        "sha256": "sha256:93b2c85023f1bdceebbf25aa4fcef961daad1db6f0bd8bb0237f0b0c77de23cd"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20973",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/020-unconditional.npy",
+        "sha256": "sha256:0ee02389962bf68f823875978ad0ba2970ae124c37f086312dd3413e0a27c5be"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/030-conditional.npy",
+        "sha256": "sha256:d6c132df174ba7dc2ededb2bd4e0e615838edb51728e1a33747b398707314660"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:8462",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/030-unconditional.npy",
+        "sha256": "sha256:b62ddc3968436b3fd9b5b5da1030c638f990fd56b3f341c4ca310d8701dc9d6d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/040-conditional.npy",
+        "sha256": "sha256:7d74e8708bc3c3bf4e2f1e36525d599fea91e41a3dc1ef9fad1185f0d152872a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:9323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/040-unconditional.npy",
+        "sha256": "sha256:4062cc5aa3fce6cb548050207067a973551e632d0ff7ca08a9decab88ee76a91"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/050-conditional.npy",
+        "sha256": "sha256:30991c7f7bd37f71cb39af6fa96f21a9be9515ba93de9118e270015b60ace9bb"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:21116",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/050-unconditional.npy",
+        "sha256": "sha256:1a1703336c0b5a32b47bf9deb791a54bf721ec175822487d0bae5d25e692135c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/060-conditional.npy",
+        "sha256": "sha256:6bf1608cadf05199c919ce7aae6ae868885c89c505ffa09f7d1fbf2ec7f03698"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:20303",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/060-unconditional.npy",
+        "sha256": "sha256:f7b999d5cdfbf36f108ebeb508a2205d7d07bb3fa15d401a38c440c136e4fd81"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/070-conditional.npy",
+        "sha256": "sha256:ca9fe1226274c829dbd531219f6ae1a44fc63c8ae73d85238ee71ad3096d315f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:10508",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/070-unconditional.npy",
+        "sha256": "sha256:f2c0404d53844791468190151a17a99d386321db6b93011e1e10888de9e19977"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/080-conditional.npy",
+        "sha256": "sha256:d086f68d1efd84e201bc91265f7ffe39d0bab02169db59a6f0f68a3fbabdbf5d"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1403",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/080-unconditional.npy",
+        "sha256": "sha256:61ba57e41a502da9f6f426fff5431d35f53e610b849d563628ea54cb8545f9af"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/090-conditional.npy",
+        "sha256": "sha256:f4b01030751946b23029e1e1b0d164f4786c515d951cc25b3264c72dc0b56f55"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13649",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/090-unconditional.npy",
+        "sha256": "sha256:384c13fb07ae895fe37a4f53dadd561ec07f225dbec8e0b1e7773ca05be5c2e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/100-conditional.npy",
+        "sha256": "sha256:3d00de8de48d94e6f57e62606895ae2f2588df532ea5910a746fa273a25ac172"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12369",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/100-unconditional.npy",
+        "sha256": "sha256:fd05f510230cf697876c2e0adc857ec46d4f82ca9687591d60f91b51e1f2b7e1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/110-conditional.npy",
+        "sha256": "sha256:a91278b675dc233b0ab92472000592553283e5d66199848ad81cc8e2a440fb0c"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:1348",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/110-unconditional.npy",
+        "sha256": "sha256:0ec0d64f2493df264e7f90bb87123cef6ce7696fdee1b441ef18d69f8415ffcf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/120-conditional.npy",
+        "sha256": "sha256:3db8fa4f3af58caf90564884228ee8f1be6a115a07a53d4780989f84fbc7475a"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:17531",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/120-unconditional.npy",
+        "sha256": "sha256:5bc859b813112d9269759b2e61f0067d571d0402366d82ee687fbd1dfa7c1837"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/130-conditional.npy",
+        "sha256": "sha256:0d7169976db9c15bf9dfcc1021dd89452f190aff6db57e8cf7e74f9bb33bb657"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5132",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/130-unconditional.npy",
+        "sha256": "sha256:a045f4be6c5795d3c8e81ab7689045b36ee2e474cff2b5fd440bac853fab0018"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/140-conditional.npy",
+        "sha256": "sha256:44dcfbed94efba9eb0b2900f4e3fa96ab456654a1e0776ed936d84f1246be61a"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:5591",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/140-unconditional.npy",
+        "sha256": "sha256:9f20cf64aadacf8a06fca471d86a339a27cd4619deaf14374b538adfe4026d51"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/150-conditional.npy",
+        "sha256": "sha256:dcd20e9effdd3deb29dbfbd117577cc1c7ff4f7cdd3bfa5c3c3a21a6c84c8be1"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13643",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/150-unconditional.npy",
+        "sha256": "sha256:8605350be082954e408dd7e616749622238236c38698d3bd6cede33770ba9c68"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/160-conditional.npy",
+        "sha256": "sha256:60920ec85888204ab64ede955839d7a3a3db9064d4b1e2357600c5fa58610d73"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18969",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/160-unconditional.npy",
+        "sha256": "sha256:43fe19624e59f287233067dd7f3c66e5255bf759e8af4fd8281452f3cc0ae21c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/170-conditional.npy",
+        "sha256": "sha256:fdb24944441de77ab3ef8459019d478b66f6fcb9489247a290db490fb16bfd3c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:14701",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/170-unconditional.npy",
+        "sha256": "sha256:aaa1befb7870b9e21cdee91d983b5b6975c61c3a4bb417643026ab538430df6c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/180-conditional.npy",
+        "sha256": "sha256:447bf9d8d5baffe9852d20ad9a758c57ce445f0e42f809ab3628de591b3483a0"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:11943",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/180-unconditional.npy",
+        "sha256": "sha256:720653ddf5cf28f606434803fb3bd9e34067230043c5f8938e4205534dec416e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/190-conditional.npy",
+        "sha256": "sha256:c13b128b12896034963c0d4c4d71c98b5a095b89f76a4e513f6b2afc552fee8e"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:13381",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/190-unconditional.npy",
+        "sha256": "sha256:7fcf48b332eef11b0cbd8c4f49e51d6b2d6de4bb15aa5ae139984232996b5ea7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/200-conditional.npy",
+        "sha256": "sha256:58b54da853652cf3922f67433ab55aa014caa3c33a860a2da74bda9ee60c9a5d"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:910",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/200-unconditional.npy",
+        "sha256": "sha256:e0eaf72f671f7c8514b37522f10fb636dd07d2d9da0df0a8867ae2645f5581a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/210-conditional.npy",
+        "sha256": "sha256:da0cacf0e55e8a2f3be6509e8594886d5f54d8a7ea9806a906fa1a40aac64138"
+      },
+      "item_id": "lettucedetect-wikipedia:train2:3071",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/210-unconditional.npy",
+        "sha256": "sha256:a1378c97581f56bc967c56486b0193ec2cd6b1ddc28e16573219e7210937f0da"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/220-conditional.npy",
+        "sha256": "sha256:966c5e8136cf04a4a6b9f91f3c67cc653ad9ea4843e162b2c8bbaacff6dfab33"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:17539",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/220-unconditional.npy",
+        "sha256": "sha256:9f73d96b3d8d926b446ff861c8888cb2ebed9390c68fe21c604d587359a9d7e8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/230-conditional.npy",
+        "sha256": "sha256:1cc7f80c8a5153dee8be7bc75fc5c5a4a20e334e1eb894dec02d92d7da61a881"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:14180",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/230-unconditional.npy",
+        "sha256": "sha256:6eaf34d49453949794e5a0fe9fd179caa1c03051bd5b30269825bdcb96b0a85f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/240-conditional.npy",
+        "sha256": "sha256:4a3c1526cb813e011e68e693a395132f35785603a0e7f9d088e96b6b8dd2836f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12377",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/240-unconditional.npy",
+        "sha256": "sha256:907fee37be61843145988d752acc7845eeebc1c1f9f61e5432f94c51c4615d41"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/250-conditional.npy",
+        "sha256": "sha256:bdf7e6ecce1f2a530655b36b2f9bdffa7c96a4ffcab3827981138530ad7c5b1f"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:7730",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/250-unconditional.npy",
+        "sha256": "sha256:5b5eff211391d4069b0553b659af55cd24fedbea6a58c6c1090ee4b3359c03a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/260-conditional.npy",
+        "sha256": "sha256:d40be5bd7cfb25cff65f46452d9026be82a968d2c5bcae47da44fbc9e3184765"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:12542",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/260-unconditional.npy",
+        "sha256": "sha256:7f7e777abf954f25a260c750cfb6f8a4dae14035a809d8b911434153935a5e22"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/270-conditional.npy",
+        "sha256": "sha256:00c295e0f9a3f0dde8d286cbff45c62eb993890c0a9bbf3344205e127ae8a38c"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:18994",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/270-unconditional.npy",
+        "sha256": "sha256:f899535e5c685a0e904084064f1cd57a84d9bbffe29cd3707291405579d3d665"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/280-conditional.npy",
+        "sha256": "sha256:abfd6c6b9d68cff016cd3831940d97e128309ae7a26646e82e8dc313b98adae5"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:8073",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/280-unconditional.npy",
+        "sha256": "sha256:96dffbc030d3cb1b273119062bb86f46c1401b2ee078473643783fdc97dbd946"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/290-conditional.npy",
+        "sha256": "sha256:30971a74e67f149bb9e2c18dc74069f1e3d7b412c319640be62a2073ffc9298d"
+      },
+      "item_id": "lettucedetect-wikipedia:train1:19542",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/worker/290-unconditional.npy",
+        "sha256": "sha256:379bbd69bd214d180c6c71ba6324115686fcc9c6653b88fce2598f6c5f2e91cb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/000-conditional.npy",
+        "sha256": "sha256:40a72cbc2f4d975d229bc980e5b7b278592c35a87f08f2c2dfc5f4a8a95f4628"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1714",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/000-unconditional.npy",
+        "sha256": "sha256:e6ae0f9586ae80d26c584207c6bcb63a4e66fe4fdb66fc86a6f9ffc259b88095"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/010-conditional.npy",
+        "sha256": "sha256:c54f85e74b31a3c4c679ac41c196def67194b7073b47cd51420f8a5eba11f410"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2884",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/010-unconditional.npy",
+        "sha256": "sha256:3294b3397679ea464f46085d63fed01bcbdda0ef65c8ae088f956b9891f0d259"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/020-conditional.npy",
+        "sha256": "sha256:3620b4b59d2045d5df5e7a0821abb401708266ac5709377773504c55c1fe581a"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1936",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/020-unconditional.npy",
+        "sha256": "sha256:54d30b113aa2f9bcf12aa4748abea9ba191618bbe9695cf85a07a22e52c2399e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/030-conditional.npy",
+        "sha256": "sha256:b8c3bf9979edd0de32f52556695ac53c08d7714f771c1f112c09e6939b9865a7"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1854",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/030-unconditional.npy",
+        "sha256": "sha256:58e1269abbf10204b27b111239e65ac63a9f8a7404a83f9a85bd330a04dec4a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/040-conditional.npy",
+        "sha256": "sha256:53533dba0d90cc83af2d80232b7d01b8cbd9a3df5a955dd9db8a89b9866f4782"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2273",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/040-unconditional.npy",
+        "sha256": "sha256:d8387644e653ab8ec882d64f0ba6b85f3437298fb5f85769f6e10a6bd8eceabc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/050-conditional.npy",
+        "sha256": "sha256:901d072a8920ccef5f561a492d694d395381ad1d36ba77b54907b556db426f67"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2795",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/050-unconditional.npy",
+        "sha256": "sha256:81f6590dcb88288f7cce20efecc6cd6bc0904fdb1cf71d50cb07d2604e8ee09c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/060-conditional.npy",
+        "sha256": "sha256:e0599e11d13015f81ae5eadef434a3b204b5fdab29f3d4093e13bf4901d6802c"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2068",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/060-unconditional.npy",
+        "sha256": "sha256:8c4ad636bd9a16a384c86815fc3dfe740432575e59da0127c5004ba8d0dcfd36"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/070-conditional.npy",
+        "sha256": "sha256:9327f72282b7109db40699a78776ec3b2bfcdc76b2ca02b2cc5b59a7271ae91f"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2411",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/070-unconditional.npy",
+        "sha256": "sha256:28aa7dd2b73a71b350f8184e16617b686cf2d0105ccfc335edc81cd630cbf399"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/080-conditional.npy",
+        "sha256": "sha256:c6edd01309484df497f47a56f0a810cac75a630df7fee35e12b247315b866869"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2708",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/080-unconditional.npy",
+        "sha256": "sha256:815d188b61549abfaafd145a60b01e3ef887e64e5319634a8cc6cc6933ee357b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/090-conditional.npy",
+        "sha256": "sha256:4924742d87403117efb72edbaff9eb62971e5f7e7ef87015272f557d8a337bef"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2986",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/090-unconditional.npy",
+        "sha256": "sha256:684f24e9dc8d1d0857caedc7f8842e9363bbc186172de2104bb3d296b46f740a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/100-conditional.npy",
+        "sha256": "sha256:118c6f93974f3e1ba023d4385ed548d77c5b7bac784089de52283fc5f43500a8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2198",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/100-unconditional.npy",
+        "sha256": "sha256:9578c4a7daaa2f35ac0254d2cb091ef052a283e2372bf42c475e733276cbfadf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/110-conditional.npy",
+        "sha256": "sha256:f742db0e547b1a901c09507876ada253bf2e1b809b7d5d94b49387031f4456cd"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1841",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/110-unconditional.npy",
+        "sha256": "sha256:e185b63ef332703e0f7a588a94b8e0988116607c26301d8f1e0a4bf32d2d540a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/120-conditional.npy",
+        "sha256": "sha256:df4eaf7f63375fa6e4172c11406cd9512dd8d13ea7927b5868414c16e1dcc759"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2780",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/120-unconditional.npy",
+        "sha256": "sha256:098bb54927fede2a44d965cab00461e64cbc9754dd2bf66c464f164c29a391c7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/130-conditional.npy",
+        "sha256": "sha256:0d60a870fa7582a530f13b7f1893278f535f0e07056a8ead23846265c75ffe71"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2439",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/130-unconditional.npy",
+        "sha256": "sha256:2539d6cb93a9e2feb78c7c85aa28ee170f34edf4967ff85cfbbc5bfaa64e81ec"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/140-conditional.npy",
+        "sha256": "sha256:8b39a54f598d0ee034a91068373878accb978bfec6b6d80865a1468b7a3880d9"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2316",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/140-unconditional.npy",
+        "sha256": "sha256:813e965351bc24e6cebc418830aa69060c1e18d376d4e00dd438eb810a6bd984"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/150-conditional.npy",
+        "sha256": "sha256:8c69faa9214e5a3aa730215ecf960af67233415782fbb89e829be42a0eca421c"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2219",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/150-unconditional.npy",
+        "sha256": "sha256:9b0e26280df976eb05122715cbff7a4108efe16ea368a18ebb57ac8bb3d66ce2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/160-conditional.npy",
+        "sha256": "sha256:4a0f0cf6f669cac5c79ea81d723ea2f19a0a39135473ac68da247838b796d517"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2062",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/160-unconditional.npy",
+        "sha256": "sha256:e5d8c0e1a47c299ce96f35c56a1e62e927234fcb70f173a71dc3acc108dd2b65"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/170-conditional.npy",
+        "sha256": "sha256:f15280b61092cfa68b4280b63e3ac5bfa104735aae42166dc3f92d71974ea07d"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2887",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/170-unconditional.npy",
+        "sha256": "sha256:5853f3da4245e023f99f71417f01851f2bc6461d5ecea50f56ca5b4c74049c48"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/180-conditional.npy",
+        "sha256": "sha256:e0e6e668bb8faf223e999d32a3d5fcef8a38a382dc369a56af6196441ee093d7"
+      },
+      "item_id": "lettucedetect-wikipedia:test:3055",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/180-unconditional.npy",
+        "sha256": "sha256:4107a2fe5011b1628811de6017a9c6ee1eec4728fdda60aeefeb320c16c5d439"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/190-conditional.npy",
+        "sha256": "sha256:c44062e4fc1f5122d6f3fe4ebae97d3a5a333df116afad3a8083c8d6294262d3"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2914",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/190-unconditional.npy",
+        "sha256": "sha256:6435b4a2df13adf5c5ea4f7b1e61cb4fa833fe1eb35825696f2da301659257c7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/200-conditional.npy",
+        "sha256": "sha256:048863ad7fc448c511b74ac86c61a664244e3aa6aeca91c95a393567b13d46b8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1734",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/200-unconditional.npy",
+        "sha256": "sha256:85fee32d5b97404c98acc2803fd5d32b55a1f81cb1617e850d20121920635c38"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/210-conditional.npy",
+        "sha256": "sha256:0e101a2477807a4bb2d061d439f2710e4f52b80f346470a531c44bd4971c090b"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2997",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/210-unconditional.npy",
+        "sha256": "sha256:9d812bd73871f0ed9071c47612b214b21e808f311992b5b414ebea5ba7f6477f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/220-conditional.npy",
+        "sha256": "sha256:51fa7c4123c027f2e8444155ba44cd5d41ff4c5fe8f3ad718122a84e7ebca35a"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1710",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/220-unconditional.npy",
+        "sha256": "sha256:02eeb6057b15696debe67c2f30750299adc6ef80f2354720475df60b6cc567fb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/230-conditional.npy",
+        "sha256": "sha256:9c5362d222b2c5abe7ab9dfe036084d7e0854740933226fe0143546f8ae732e3"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2400",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/230-unconditional.npy",
+        "sha256": "sha256:473488bdd1c363befec8341a54ea9e5c5cb845d57b335cd0e19a6d049b3418fb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/240-conditional.npy",
+        "sha256": "sha256:23fde6216536d4770cb21c17cd239597bf03f785d57491c876bbb43cf32bec6b"
+      },
+      "item_id": "lettucedetect-wikipedia:test:1886",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/240-unconditional.npy",
+        "sha256": "sha256:94c15fa8f64ccc66d5253a49058e056059e5b9e78c15accb8a5907516c37c49e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/250-conditional.npy",
+        "sha256": "sha256:4c5f41597b2f220f265ce16db8317e065f3cb492c0dab5d8680c448685601637"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2970",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/250-unconditional.npy",
+        "sha256": "sha256:4acc8ce4b07eae1692394d14403bbdb5b8e941798849fa367e661a610a26c59b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/260-conditional.npy",
+        "sha256": "sha256:91b28a02b1b5c0ba74c15d31cb291d0fce53d278a6c45be742aa43496ff02d23"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2658",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/260-unconditional.npy",
+        "sha256": "sha256:0f91ff2ac0ea3c19800b19640237ac7aaa7116d09614e349d673b2e63e438340"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/270-conditional.npy",
+        "sha256": "sha256:cc8adb88a6e574c1b5d24cedcf4066b57edd050e6bb02ff91ab4927d2411045f"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2890",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/270-unconditional.npy",
+        "sha256": "sha256:442520df1b43792417d26dd0c330ac421cd7a1092deb0055f86a075116537b46"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/280-conditional.npy",
+        "sha256": "sha256:101a0c1b9e9ecf0e938d891900d05fbf570b49e8bd118aa040cc5328e56dfd82"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2800",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/280-unconditional.npy",
+        "sha256": "sha256:5abcd1d233c347c7ab609c9ce8be522c7f97ca8175f5f796b4f78885d6e98d2a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/290-conditional.npy",
+        "sha256": "sha256:ccc5da4dfc15a855c3ce2d01493f791928950a815fe752c1d1138929ef451ff8"
+      },
+      "item_id": "lettucedetect-wikipedia:test:2191",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/worker/290-unconditional.npy",
+        "sha256": "sha256:c5bd8600d245a6721d161fcbc33b8b722c9ab08b9951d31b48883836ef89da12"
+      }
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 300,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 30,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261209",
+  "run_id": "1796811417544088091",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10011_v844_wiki_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 1573890
+  },
+  "scientific_efficacy_measured": false,
+  "shars_prefix_drift_summary": {
+    "CAL240": {
+      "max_absolute_prefix_drift": 10.20552104452382,
+      "terminal_prefix_drift_mean": -1.6860623113176156
+    },
+    "TEST300": {
+      "max_absolute_prefix_drift": 9.28384104229155,
+      "terminal_prefix_drift_mean": -1.295750914949468
+    },
+    "TRAIN360": {
+      "max_absolute_prefix_drift": 8.90592155456543,
+      "terminal_prefix_drift_mean": -1.428803755302935
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9994_v843_wiki_cohort_authority.json",
+      "sha256": "sha256:ce30b39e35feedae98119f65e0de282fd0cc67a4f2a48068819f8d234f3b6800"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10006_v844_contract.json",
+      "sha256": "sha256:380c2b8955742f12aaad77f3cd1d5c3ff24838b941aeb7bfb8320d4ea1b45076"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10008_v844_wiki_logits_a.json",
+      "sha256": "sha256:e748b32c50ad4bdd62c492f6550a2107514940f515b1d9aa93ac1035442f3203"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10009_v844_wiki_logits_b.json",
+      "sha256": "sha256:5579c00765eac961215c4fa41d33abda6044e5a2a6dd004933550465ec2e4dd2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10010_v844_wiki_logits_c.json",
+      "sha256": "sha256:c05dc805cbea2c131faff26eea1f037f69a242a68bda2cfa40e8ddfebafc8a9a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9994_v843_wiki_cohort_authority/invocations/1796777361524200181/public_roster.json",
+      "sha256": "sha256:dc2800f1317a2f3d6f709ff1d0589dd4825f30a704bc0eb980fccf77c8ec0f38"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9994_v843_wiki_cohort_authority/invocations/1796777361524200181/role_seal.json",
+      "sha256": "sha256:c342f61e98b3cdcb47492a8f67b188bbe2e071f5a917154c27f7278103305e3e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/work.json",
+      "sha256": "sha256:46e6034146de30cc802c7e5e1d42104ca8241bb6e13553197322b81bdc15cedb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/features.json",
+      "sha256": "sha256:098b75ecf0e81f54f8bfdaec18bd57d655937eb7d3c5fd70fcd46a27c801c57f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/raw-pairs.json",
+      "sha256": "sha256:f75f76b8bee33ec5eebcbb2e9d304f0e4279997397b1d3774c7e8a645f38d6e0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/token-traces.json",
+      "sha256": "sha256:e784d9c9111f6b5c75019ca3dcfb1f1f7a9a28d4adfd6edbb3d5f633eb983a7c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10008_v844_wiki_logits_a/1796802314011854426/runtime.json",
+      "sha256": "sha256:0b007836e0ff826c75b87bfe64106a84cabd4fad23bcebfcbea9f927de30c835"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/work.json",
+      "sha256": "sha256:ef02534ed6b76cef50845d0a86c811d07e8b8aba4390f9cf8aa942d6095f32d7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/features.json",
+      "sha256": "sha256:4f18272bb0976d77dee71255c2cefbe89761979afa10710d506105033d33f477"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/raw-pairs.json",
+      "sha256": "sha256:218eaf6930454d37ab6ad19ec75726df3221c651bd3203e35115a6bb3fcde229"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/token-traces.json",
+      "sha256": "sha256:db6ed6532bbff596bb8738537be21ee23d59d58715ade555889a7bec6b12ad50"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10009_v844_wiki_logits_b/1796805864083319054/runtime.json",
+      "sha256": "sha256:2bfcfac3da1e68c1498ca9e9845aa39399d3fdc30553c5dc9c783cf1c7cc13fa"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/work.json",
+      "sha256": "sha256:0fafdbca0dc350494677a953a5f39cdbc87a1fccade1231f38dd081664978f6f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/features.json",
+      "sha256": "sha256:b9a2f713bc4b37b75c458f832d89046e7a2b882918e5543291be7e682d7b2210"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/raw-pairs.json",
+      "sha256": "sha256:57b69b633e61792f59ab7dc3c808fdec8ee2085a666ec91580eb73c928712846"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/token-traces.json",
+      "sha256": "sha256:4dcaf28ce2bdaa5361480636c159f1cb79246cc2f2a50f985ddc49a0735d3ee2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10010_v844_wiki_logits_c/1796808560545623689/runtime.json",
+      "sha256": "sha256:caeb604423d9c2dd1d2e5e017d5c462185b568285edf2f7d20bc9787a592fef2"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL240": 240,
+    "TEST300": 300,
+    "TRAIN360": 360
+  },
+  "static_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/static.json",
+    "sha256": "sha256:153918387faa857d600ff5444d607cd212416afb14961c3b527bfb414fcdbee7"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2111327.120522122,
+    "utc_origin": "2026-12-09T10:16:57.354972+00:00"
+  },
+  "task_id": "exp10011-wiki-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-09T10:30:09.964691+00:00",
+    "ended_monotonic_s": 2112119.730180766,
+    "started_at_utc": "2026-12-09T10:16:57.354972+00:00",
+    "started_monotonic_s": 2111327.120522122,
+    "wall_time_s": 792.609658644069
+  },
+  "token_trace_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10011_v844_wiki_admission/1796811417544088091/traces.json",
+    "sha256": "sha256:89b9c13341ac74dede0ee913f0cddfbfa07c211764729f2ed2efee7b3f6d866b"
+  },
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "wiki_admission_ready_score": 1
+}
