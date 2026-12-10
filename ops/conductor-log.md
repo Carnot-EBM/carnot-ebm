@@ -24379,3 +24379,4 @@ code |
 | 2026-12-10 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9756_v824_lowdim_delayed_learning.json age-week 1: OPEN 7 days: CLAIM |
 | 2026-12-10 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_top_level_metric age-week 1: OPEN 7 days: R |
 | 2026-12-10 00:13 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_10029_v845_truthfulqa_complete_cost_and_pad_shift.json age-week 0: OP |
+| 2026-12-10 00:39 UTC | Exp10033: Qualify 14-task V846 contract with read- | OK | 223 passed, 1 warning in 281.20s (0:04:41) |
