@@ -24429,3 +24429,4 @@ code |
 | 2026-12-10 21:07 UTC | Exp10067: Collect TAUTOLOGY-clean deterministic du | OK | 102 passed, 1 warning in 93.24s (0:01:33) |
 | 2026-12-10 21:28 UTC | Exp10068: Admit all 900 unexposed allenai/ai2_arc  | OK | 100 passed, 1 warning in 71.90s (0:01:11) |
 | 2026-12-10 21:48 UTC | Exp10069: Fit and seal 26 prospective ARC-Challeng | OK | 94 passed, 1 warning in 25.49s |
+| 2026-12-10 22:06 UTC | Exp10070: Run TAUTOLOGY-clean causal delayed-block | OK | 94 passed, 1 warning in 18.89s |
