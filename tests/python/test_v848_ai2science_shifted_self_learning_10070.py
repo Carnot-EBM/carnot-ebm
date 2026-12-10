@@ -1,0 +1,265 @@
+"""REQ-V848-AI2SCIENCE-ONLINE-1: qualify causal learning with real public evidence."""
+
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+import numpy as np
+import pytest
+
+from carnot.reporting import ai2science_shifted_self_learning_10070 as m
+from carnot.reporting.acl_shifted_self_learning_9988 import ref, verifier_check
+from carnot.reporting.current_work_receipt import atomic_json, canonical_hash
+
+
+@pytest.fixture(scope="module")
+def work() -> dict[str, Any]:
+    return m.source(m.ROOT)
+
+
+@pytest.fixture(scope="module")
+def recovery(work: dict[str, Any], tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
+    return m.recover(work, tmp_path_factory.mktemp("v848-recovery"))
+
+
+def test_identity_and_authority(work: dict[str, Any], tmp_path: Path) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-1: authenticate source roles and equal pad lengths."""
+    identity = m.envelope(work)
+    assert identity["milestone"] == "2026.12.848"
+    assert identity["task_id"] == "exp10070-ai2science-shifted-self-learning"
+    assert identity["experiment_id"] == 10070
+    assert type(identity["random_seed"]) is int and identity["random_seed"] == 10070
+    assert identity["gate_policy"] == "current_milestone_only_v1"
+    assert identity["verifier_is_oracle"] is False
+    assert identity["MODEL_SPECS"] == []
+    assert len(work["rows"]) == 900 and len(work["blocks"]) == 12
+    assert work["pad_lengths"] == dict(ai2science=512, mmlupro=512, truthfulqa=512)
+    state = m.initial(work)
+    for arm in m.ARMS:
+        p = m.predict(work, state, work["blocks"][0], "STREAM360", 0)
+        assert len(p) == 30 * len(m.ARMS)
+        assert np.array_equal(
+            m.logits(work, state["heads"][arm], arm, [0]), [work["priors"][m.origin(arm)][0]]
+        )
+    for role, index in [("TEST300", -1), ("CAL240", 360)]:
+        with pytest.raises(ValueError, match="forbidden_label_role"):
+            m.read_labels(work, [index], role)
+    with pytest.raises(FileNotFoundError):
+        m.source(tmp_path)
+
+
+def test_causality_recovery_and_shadows(
+    work: dict[str, Any], recovery: dict[str, Any], tmp_path: Path
+) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-2: real exit73 preserves pending predictions and released support."""
+    assert [r["exit_code"] for r in recovery["receipts"]] == [0, 73, 0]
+    assert recovery["passed"] and recovery["max_abs_diff"] == 0.0
+    assert recovery["shadow_non_interference_max_abs_diff"] == 0.0
+    assert recovery["checkpoint_bytes_identical"]
+    state = recovery["state"]
+    assert len(state["outcomes"]) == 360
+    assert len(state["test_predictions"]) == 300 * len(m.ARMS)
+    for block in range(12):
+        seal, release = state["events"][2 * block : 2 * block + 2]
+        assert seal["kind"] == "seal" and release["kind"] == "release"
+        assert seal["released_support"] == block * 30
+    assert all(g["after_loss"] <= g["before_loss"] for g in state["guards"])
+    assert all(c["updates"] == 12 for c in state["consolidation"].values())
+    assert any(np.ptp(c["importance"]) > 0 for c in state["consolidation"].values())
+    before = canonical_hash(state)
+    shadows = m.shadows(work, state)
+    assert set(shadows) == set(m.SHADOWS)
+    assert canonical_hash(state) == before
+    for summary in shadows.values():
+        assert summary["non_interfering"] and not summary["formal_guarantee_claimed"]
+        assert len(summary["trace"]) == 12
+        assert [r["prior_support"] for r in summary["trace"]] == list(range(0, 360, 30))
+    path = tmp_path / "resume"
+    assert m.drive(work, path) == state
+    assert m.drive(work, path) == state
+    payload = json.loads((path / "state.json").read_bytes())
+    payload["sha256"] = "changed"
+    atomic_json(path / "state.json", payload)
+    with pytest.raises(ValueError, match="checkpoint_drift"):
+        m.drive(work, path)
+    with pytest.raises(ValueError, match="release_scope"):
+        m.update(work, m.initial(work), {"future": 1})
+
+
+def test_sealed_replay(work: dict[str, Any], recovery: dict[str, Any], tmp_path: Path) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-5: replay has no outcome reader and rejects changed predictions."""
+    refs = m.export(work, recovery, tmp_path)
+    assert m.replay(refs["online_seal_reference"]["path"])["passed"]
+    receipt = m.run(
+        "cold_replay",
+        [
+            sys.executable,
+            str(m.ROOT / m.CLI),
+            "--cold-replay",
+            refs["online_seal_reference"]["path"],
+        ],
+        tmp_path / "logs",
+        120,
+    )
+    assert receipt["passed"]
+    seal = json.loads(Path(refs["online_seal_reference"]["path"]).read_bytes())
+    pred_path = Path(seal["predictions_reference"]["path"])
+    predictions = json.loads(pred_path.read_bytes())
+    predictions["test_predictions"][0]["p_error"] = 0.123
+    atomic_json(pred_path, predictions)
+    seal["predictions_reference"] = ref(pred_path)
+    atomic_json(tmp_path / "changed.json", seal)
+    with pytest.raises(ValueError):
+        m.replay(str(tmp_path / "changed.json"))
+
+
+@pytest.mark.parametrize("severity,passed", [(-1, True), (0, True), (1, False), (2, False)])
+def test_unified_verifier(tmp_path: Path, severity: int, passed: bool) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-6: all severity branches use the defining module."""
+    flags = (
+        [] if severity == -1 else [dict(severity={0: "info", 1: "warn", 2: "critical"}[severity])]
+    )
+    path = tmp_path / "verifier.json"
+    atomic_json(path, dict(reports=[dict(loaded=True, max_severity=severity, flags=flags)]))
+    result = verifier_check(
+        dict(stdout_reference=ref(path), exit_code=int(severity >= 0), timed_out=False)
+    )
+    assert result["passed"] is passed
+
+
+def test_gradient(work: dict[str, Any]) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-2: spline loss gradients agree with finite differences."""
+    arm = "kan_cl_from_mmlupro"
+    theta = np.full(len(work["designs"]["mmlupro"][0]), 0.02)
+    x = np.asarray(work["designs"]["mmlupro"])[work["blocks"][0]]
+    z = np.asarray(work["priors"]["mmlupro"])[work["blocks"][0]]
+    y = np.arange(30) % 2
+    importance = np.ones(len(theta))
+    anchor = np.zeros(len(theta))
+    loss, gradient = m.objective(theta, x, z, y, importance, anchor)
+    numerical = []
+    for j in range(len(theta)):
+        delta = np.eye(len(theta))[j] * 1e-5
+        numerical.append(
+            (
+                m.objective(theta + delta, x, z, y, importance, anchor)[0]
+                - m.objective(theta - delta, x, z, y, importance, anchor)[0]
+            )
+            / 2e-5
+        )
+    assert np.isfinite(loss) and np.allclose(gradient, numerical, atol=1e-7)
+    assert m.origin(arm) == "mmlupro"
+
+
+def test_owned_qualification(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-6: missing checks fail and coverage requires every statement."""
+    from carnot.testing.code_importers import code_importers
+
+    assert code_importers(m.ROOT, m.OWNED, m.TEST) == []
+    monkeypatch.setattr(m, "code_importers", lambda *args: ["tests/python/consumer.py"])
+    monkeypatch.setattr(m, "run", lambda name, argv, raw, timeout: dict(name=name, passed=True))
+
+    class MeasuredCoverage:
+        def __init__(self, **kwargs: Any) -> None:
+            pass
+
+        def load(self) -> None:
+            pass
+
+        def analysis2(self, path: str) -> tuple[str, list[int], list[int], list[int], str]:
+            return path, [1, 2], [], [], ""
+
+    monkeypatch.setattr(m, "Coverage", MeasuredCoverage)
+    (tmp_path / ".coverage").write_bytes(b"private test database")
+    checks, coverage = m.qualify(tmp_path)
+    assert coverage["percent_covered"] == 100.0
+    assert all(not f["missing"] and not f["excluded"] for f in coverage["per_file"])
+    assert checks[-2]["tests"] == sorted([m.TEST, "tests/python/consumer.py"])
+    checks = [dict(name=name, passed=True) for name in m.REQUIRED]
+    assert m.ready(checks, coverage, dict(passed=True)) == 1
+    assert m.ready(checks[:-1], coverage, dict(passed=True)) == 0
+    checks[0]["passed"] = False
+    assert m.ready(checks, coverage, dict(passed=True)) == 0
+
+
+@pytest.mark.parametrize("passed,timed_out", [(True, False), (False, False), (False, True)])
+def test_health_isolation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, passed: bool, timed_out: bool
+) -> None:
+    """REQ-V848-AI2SCIENCE-ONLINE-6: health records failures and timeouts without changing gates."""
+    stdout, stderr = tmp_path / "stdout", tmp_path / "stderr"
+    stdout.write_text("FAILED old_test\n")
+    stderr.write_text("ERROR old_import\n")
+    monkeypatch.setattr(
+        m,
+        "run",
+        lambda *args: dict(
+            passed=passed,
+            timed_out=timed_out,
+            stdout_reference=ref(stdout),
+            stderr_reference=ref(stderr),
+        ),
+    )
+    health = m.health_run(tmp_path)
+    assert health["affects_gate"] is False
+    assert health["timeouts"] == (["repository_health"] if timed_out else [])
+    assert health["failed"] == ([] if passed else ["repository_health"])
+    assert health["failure_details"] == ["FAILED old_test", "ERROR old_import"]
+
+
+def test_publication(
+    work: dict[str, Any], recovery: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """SCENARIO-V848-AI2SCIENCE-ONLINE-6: publication requires all owned gates and sealed predictions."""
+    monkeypatch.setattr(m, "source", lambda root: work)
+    monkeypatch.setattr(m, "recover", lambda *args: recovery)
+    coverage = dict(percent_covered=100.0)
+    monkeypatch.setattr(
+        m,
+        "qualify",
+        lambda raw: (
+            [
+                dict(name=n, passed=True)
+                for n in m.REQUIRED - {"recovery", "cold_replay", "verifier_check", "row_lint"}
+            ],
+            coverage,
+        ),
+    )
+    monkeypatch.setattr(
+        m,
+        "health_run",
+        lambda raw: dict(ran=[], failed=["old_failure"], timeouts=[], affects_gate=False),
+    )
+
+    def fake_run(name: str, argv: list[str], raw: Path, timeout: float) -> dict[str, Any]:
+        report = tmp_path / (name + ".stdout")
+        atomic_json(report, dict(reports=[dict(loaded=True, max_severity=-1, flags=[])]))
+        return dict(
+            name=name, passed=True, exit_code=0, timed_out=False, stdout_reference=ref(report)
+        )
+
+    monkeypatch.setattr(m, "run", fake_run)
+    output = tmp_path / "published.json"
+    assert m.main(["--raw", str(tmp_path / "raw"), "--output", str(output)]) == 0
+    artifact = json.loads(output.read_bytes())
+    assert artifact["milestone"] == "2026.12.848"
+    assert artifact["task_id"] == "exp10070-ai2science-shifted-self-learning"
+    assert artifact["experiment_id"] == 10070
+    assert type(artifact["random_seed"]) is int
+    checksum = artifact["reproducibility_checksum"]
+    assert checksum.startswith("sha256:") and len(checksum) == 71
+    int(checksum[7:], 16)
+    assert artifact["ai2science_online_predictions_ready_score"] == 1
+    assert artifact["owned_statement_coverage"]["percent_covered"] == 100.0
+    assert artifact["shadow_non_interference_max_abs_diff"] == 0.0
+    assert artifact["crash_recovery_max_abs_diff"] == 0.0
+    assert artifact["test_label_access_count"] == 0 and not artifact["evaluator_vault_opened"]
+    assert artifact["per_unit_rows"] == artifact["rows"] and artifact["rows"]
+    assert artifact["verdict_class"] == "null" and artifact["phase_timings_s"]
+    assert m.replay(str(output))["passed"]
+    assert m.main(["--cold-replay", str(output)], phase_timings_s={}) == 0
+    with pytest.raises(SystemExit):
+        m.main(["--date", "wrong"])
+    with pytest.raises(ValueError, match="worker_needs_raw"):
+        m.main(["--worker", str(output)])
