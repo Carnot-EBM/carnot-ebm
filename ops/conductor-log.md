@@ -24409,3 +24409,10 @@ code |
 | 2026-12-10 14:49 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-10 14:52 UTC | Exp10053: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-10 14:55 UTC | Exp10053: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-10 14:57 UTC | Exp10053: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-10 15:00 UTC | Exp10054: Admit all 900 unexposed allenai/ai2_arc | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10052-ai2science-logits-a, exp10053-ai2science-logits-b) |
+| 2026-12-10 15:00 UTC | Exp10055: Fit and seal 26 prospective allenai/ai2_ | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10054-ai2science-admission) |
+| 2026-12-10 15:00 UTC | Exp10056: Run TAUTOLOGY-clean same-regime vs cross | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10054-ai2science-admission) |
+| 2026-12-10 15:00 UTC | Exp10057: Authenticate Exp10055/Exp10056 seals, op | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10054-ai2science-admission, exp10055-ai2science-prospective-energy, exp10056-ai2science-shifted-self-learning) |
+| 2026-12-10 15:00 UTC | Exp10058: Implement TAUTOLOGY-clean zero-unsafe pu | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10054-ai2science-admission, exp10055-ai2science-prospective-energy) |
+| 2026-12-10 15:00 UTC | Exp10059: Execute SHA256-authenticated, read-only | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10057-ai2science-decision-audit) |
