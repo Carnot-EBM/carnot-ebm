@@ -242066,5 +242066,19 @@
   "total_live_forwards": 1145,
   "unreceipted_forward_may_have_started": true,
   "verdict_class": "blocked",
-  "verifier_is_oracle": false
+  "verifier_is_oracle": false,
+  "flagged_adversarial": true,
+  "flagged_adversarial_provenance": {
+    "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+    "gate_version_algo": "ast_normalized_docstring_stripped_sha256_v1",
+    "stamped_at": "2026-12-10T08:16:27Z",
+    "stamper": "research_conductor.completion_gate"
+  },
+  "corrigendum_pending": [
+    {
+      "kind": "SUBSTRATE_CLASS_MISMATCH",
+      "severity": "critical",
+      "detail": "inference_substrate_class=model_load_no_generation claims a model ran, but honest_verdict='blocked_measurement_safety_deadline_incomplete_C2' is a blocked_* verdict. Declare blocked_no_run when preconditions failed."
+    }
+  ]
 }

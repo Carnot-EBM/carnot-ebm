@@ -24390,3 +24390,4 @@ code |
 | 2026-12-10 05:09 UTC | Exp10041: Run TAUTOLOGY-clean cross-length same-co | OK | 99 passed, 1 warning in 95.52s (0:01:35) |
 | 2026-12-10 05:34 UTC | Exp10042: Authenticate Exp10040/Exp10041 seals, op | OK | 103 passed, 1 warning in 58.98s |
 | 2026-12-10 06:59 UTC | Exp10043: Benchmark native flash_attn=True L_pad=1 | FAIL | Agy CLI error: Hard wall-clock cap after 4800s. Last output: overage']['per |
+| 2026-12-10 08:16 UTC | Exp10043: Benchmark native flash_attn=True L_pad=1 | FLAGGED | adversarial_verify CRITICAL: SUBSTRATE_CLASS_MISMATCH — result quarantined, not a clean success, excluded from headline / capstone. 99 passed, 1 warning in 27.05s |
