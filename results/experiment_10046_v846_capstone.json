@@ -1,0 +1,2650 @@
+{
+  "MODEL_SPECS": [],
+  "authentication_issues": [],
+  "causal_factorial_and_cost_summary": {
+    "causal_L_pad_contrast": [
+      512,
+      1024
+    ],
+    "current_measurement": false,
+    "design": "2x2 L_pad vs n_batch/n_ubatch",
+    "disposition": "disqualified",
+    "factorial_closure_inferred": false,
+    "gate_policy": "current_milestone_only_v1",
+    "measured_outcome_available": false,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/causal_factorial_and_cost_summary.json",
+      "sha256": "sha256:2fba86810549753dfff6b9d58f6d3bba9195610366978c80f08e57571347fdfb"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10043_v846_codeagent_cost_and_factorial_shift.json",
+      "sha256": "sha256:2c284a2c9bdccff34ab45bdb12545fac327c83aae7cf5f2b30bbbddc135095ae"
+    },
+    "native_L_pad": 1024,
+    "qualification_observed": false,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/causal_factorial_and_cost_summary_reported.json",
+      "sha256": "sha256:ca86a4c78b0ba402bfd972f66acb369ed823c66059434db8e481a7cab5e2e563"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10043,
+    "target_model": "unknown_missing_producer",
+    "timings_affect_gate": false
+  },
+  "claim_scope": "Administrative reconciliation only; no scientific success inferred.",
+  "code_references": {
+    "python/carnot/reporting/v846_capstone.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/v846_capstone.py",
+      "sha256": "sha256:44b9ebfa2e552de5d5e17c251df6766eb8029750bde2b8922c6e669269873ccf"
+    },
+    "scripts/experiments/experiment_10046_v846_capstone.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10046_v846_capstone.py",
+      "sha256": "sha256:0e668a9ef3e488e0253474746dbc0458e8a9d624a81f0522a265994e165bdea0"
+    },
+    "tests/python/test_v846_capstone_10046.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v846_capstone_10046.py",
+      "sha256": "sha256:8e078f14500e09d84f12e8230a91b6a8ac1e02e8b6f3c4f9b0175624dbd71671"
+    }
+  },
+  "codeagent_cohort_and_shards_summary": {
+    "admission": {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10039,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_admission",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10039,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10039_v846_codeagent_admission.json",
+        "sha256": "sha256:f24f1a438339d0307924c132f1b5bb7acc68e4c356637e118286901e0926bb2d"
+      },
+      "reported_experiment_id": 10039,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10039,
+      "reported_task_id": "exp10039-codeagent-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0397b4003161e71418bed2942abc03c3ec1baac9b8b3cb52e1c4d61a038134ed",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10039-codeagent-admission",
+      "verdict_class": "positive"
+    },
+    "codeagent_cohort_authority_ready_score": 1,
+    "cohort_size": 510,
+    "cohort_source_experiment": 10034,
+    "current_measurement": false,
+    "dataset": "Code-Agent",
+    "disposition": "passed",
+    "gate_policy": "current_milestone_only_v1",
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_cohort_and_shards_summary.json",
+      "sha256": "sha256:03c5e1498b45efb2d0aaca1ea53b8430711a2466fe994d5f478439f1b0018c61"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10034_v846_codeagent_cohort_authority.json",
+      "sha256": "sha256:6bf942cf4b03f02503bc93e31e71aac36c7b858cc0751554b420231bf4b11abb"
+    },
+    "prior_exposure_overlap_count": 0,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_cohort_and_shards_summary_reported.json",
+      "sha256": "sha256:22c206b36b90de0a4c431cd2bcddf0c44de2ee8f3b7454a274194a23a21b0edf"
+    },
+    "roles_sealed_before_label_access": true,
+    "scientific_success_inferred": false,
+    "shards": [
+      {
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10036,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v846_codeagent_logits_a",
+        "identity_basis": "producer",
+        "identity_issues": [],
+        "milestone": "2026.12.846",
+        "producer_authenticated": true,
+        "random_seed": 10036,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10036_v846_codeagent_logits_a.json",
+          "sha256": "sha256:ca19eb821828666003e9871123301aa0787ff164a6e3fbfb288ebf3744507a58"
+        },
+        "reported_experiment_id": 10036,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.846",
+        "reported_random_seed": 10036,
+        "reported_task_id": "exp10036-codeagent-logits-a",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:3659d9a5640c24e8fceef8735cd7bbd0c656d7e598748280970de4ea040eecf8",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10036-codeagent-logits-a",
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10037,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v846_codeagent_logits_b",
+        "identity_basis": "producer",
+        "identity_issues": [],
+        "milestone": "2026.12.846",
+        "producer_authenticated": true,
+        "random_seed": 10037,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10037_v846_codeagent_logits_b.json",
+          "sha256": "sha256:2f896369dfff15a982474aa608d696496f838f037267014ea24aa5bd9231fbd1"
+        },
+        "reported_experiment_id": 10037,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.846",
+        "reported_random_seed": 10037,
+        "reported_task_id": "exp10037-codeagent-logits-b",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:cbc0ae7beac6cb82eae5b7df246a6b9c2eac230de5bbbc7346de32a6456cf0d9",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10037-codeagent-logits-b",
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10038,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v846_codeagent_logits_c",
+        "identity_basis": "producer",
+        "identity_issues": [],
+        "milestone": "2026.12.846",
+        "producer_authenticated": true,
+        "random_seed": 10038,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10038_v846_codeagent_logits_c.json",
+          "sha256": "sha256:c2bc06b344a6ba420cfa7d40e71e7272d271007815fc22e9336657ed0f4fce23"
+        },
+        "reported_experiment_id": 10038,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.846",
+        "reported_random_seed": 10038,
+        "reported_task_id": "exp10038-codeagent-logits-c",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:1850adf2eb5ba2e83ffbf8695779bc5d505617f5d93e3a81a7b22738b6676d01",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10038-codeagent-logits-c",
+        "verdict_class": "positive"
+      }
+    ],
+    "source_experiment": 10034,
+    "split_counts": {
+      "CAL150": 150,
+      "TEST180": 180,
+      "TRAIN180": 180
+    },
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    }
+  },
+  "codeagent_rust_parity_summary": {
+    "codeagent_rust_parity_ready_score": 1,
+    "current_measurement": false,
+    "decision_agreement_rate": 1.0,
+    "disposition": "passed",
+    "gate_policy": "current_milestone_only_v1",
+    "head_count": 25,
+    "intended_head_count": 25,
+    "max_abs_ecrc_bound_diff": 6.217248937900877e-15,
+    "max_abs_prob_diff_all_heads": 7.771561172376096e-16,
+    "max_abs_slice_evalue_diff": 2.4424906541753444e-15,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_rust_parity_summary.json",
+      "sha256": "sha256:719f33baa706a8f46d4add2d6df0bb3a01e447f5f253c86ac9d9515c6e2b2e3f"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10044_v846_codeagent_rust_parity.json",
+      "sha256": "sha256:7377209636969f08ec9c71d0d0d271a0cd205355f0d0926c770bf0955f02e727"
+    },
+    "qualification_observed": true,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_rust_parity_summary_reported.json",
+      "sha256": "sha256:027768c461bbb9ab61eeac1077d9e2496e0446660352906b85097d8260549f97"
+    },
+    "required_unsafe_count": 0,
+    "scientific_success_inferred": false,
+    "source_experiment": 10044,
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "token_head_count": 3,
+    "token_max_abs_diff": 2.220446049250313e-16,
+    "unsafe_block_count": 0
+  },
+  "codeagent_science_summary": {
+    "audit_source": {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10042,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_decision_audit",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10042_v846_codeagent_decision_audit.json",
+        "sha256": "sha256:3ce62b9f995b98f1de9136bc75f3d632d727dc7673868186b09aa2f96875aa7e"
+      },
+      "reported_experiment_id": 10042,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10042-codeagent-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1266fd7db5dc599136016fb2674bd76a0a7a795119f03fb57eb44a5e0d56785d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10042-codeagent-decision-audit",
+      "verdict_class": "null"
+    },
+    "claim_scope": "Authenticated audit measurements retain null results; missing or rejected evidence establishes no efficacy.",
+    "codeagent_audit_complete_score": 1,
+    "comparison": "Pure CAL150 first-stopping conformal, ECRC, slice e-values and Betting e-BH Span-FDR; retain their sampling assumptions.",
+    "current_measurement": false,
+    "disposition": "null",
+    "ecrc_certified_alpha01_score": 0,
+    "gate_policy": "current_milestone_only_v1",
+    "independent_generalization_score": 0,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_science_summary.json",
+      "sha256": "sha256:f5f19ef3ba3606cf18025e43f579185f72ee5a4f4afd1b3803b2ed9e22723fe1"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10042_v846_codeagent_decision_audit.json",
+      "sha256": "sha256:3ce62b9f995b98f1de9136bc75f3d632d727dc7673868186b09aa2f96875aa7e"
+    },
+    "prospective_energy_increment_score": 0,
+    "pure_cal_primary_fst_certified_alpha01_score": 0,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/codeagent_science_summary_reported.json",
+      "sha256": "sha256:873a08de47b6a897e3e7be35404fc5d9c4ab758c2952176abd71e00ef799a478"
+    },
+    "scientific_success_inferred": false,
+    "seals_authenticated_before_label_open": true,
+    "shifted_learning_signal_score": 0,
+    "source_experiment": 10042,
+    "static_and_transfer_source": {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10040,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_prospective_static",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10040,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10040_v846_codeagent_prospective_energy.json",
+        "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+      },
+      "reported_experiment_id": 10040,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10040,
+      "reported_task_id": "exp10040-codeagent-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4e68fd6184ed1cb8f1221cd4e1efd4d5d1cfa3677f8f707aa9daab89ba9639b4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10040-codeagent-prospective-energy",
+      "verdict_class": "positive"
+    },
+    "static_and_transfer_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/static_and_transfer_summary.json",
+      "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+    },
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "test_sample_size": 180
+  },
+  "compact_table_references": {
+    "lineage": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/lineage.json",
+      "sha256": "sha256:f733ea52c74c1290eb93f73f82dcd510c7edb13f6d3f2bf734d0b3131a2e0a16"
+    },
+    "sources": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/sources.json",
+      "sha256": "sha256:b201061ea847a4fdb3c58cf09dda7039789270b725f773a90b02a5f41f054860"
+    }
+  },
+  "continuation_decisions": {
+    "causal_factorial_and_cost": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain the blocked and flagged cost producer as diagnostic evidence only. Complete all four cells of the 2x2 L_pad versus n_batch/n_ubatch design before padding, batch or interaction claims. Native L_pad=1024 cost does not establish a factorial effect. Preserve incomplete C2 and full service/adaptation inventory; timing stays descriptive."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "codeagent_cohort_and_shards": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Keep the sealed Code-Agent 510-item TRAIN180/CAL150/TEST180 cohort, all three shards and independent admission. Do not reselect using labels."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "codeagent_rust_parity": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain qualified 25-head zero-unsafe pure-Rust numerical and decision parity; parity does not establish efficacy or acceleration."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "codeagent_science": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain the TEST180 audit null. Require admitted blinded static, transfer, Betting e-BH Span-FDR, ECRC and slice audit evidence with paired contrasts, multiplicity controls and explicit sampling assumptions before efficacy claims."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "fifteen_benchmark_synthesis": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "The intended 15-benchmark N=4280 synthesis is blocked. Require an authenticated dedicated producer; preserve dependent cohorts, missing cells, regime stratification, leave-one-out sensitivity and independent replication requirements."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "pad1024_runtime": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain qualified Exp9981 L_pad=1024; require admitted source eligibility, deterministic canary, scale-aware CPU parity, zero OOMs and VRAM evidence for any new runtime."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "publication": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Require stable G1-G4 and independent scientific replication; administrative readiness establishes neither scientific efficacy nor publication readiness."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "shifted_learning": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain the shifted learning null. Separate pad512-to-pad1024 configuration shift from TruthfulQA-to-Code-Agent domain shift. Require delayed feedback, blinded TEST180, TAUTOLOGY-clean controls, PACE shadow and hard-exit recovery."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    },
+    "victris": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+        "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+      },
+      "reopen_conditions": [
+        "Retain Victris v47 offline null and zero heldout matches; require external heldout matches within the external 1000 ms reply budget before arena-strength claims."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.847"
+    }
+  },
+  "duration_s": 205.7144951140508,
+  "experiment_id": 10046,
+  "fifteen_benchmark_synthesis_summary": {
+    "aggregation_only": true,
+    "current_measurement": false,
+    "dependency_caveats": [
+      "Dependent cohorts, missing cells, certification assumptions, leave-one-benchmark-out sensitivity and independent replication remain explicit."
+    ],
+    "disposition": "blocked",
+    "gate_policy": "current_milestone_only_v1",
+    "intended_benchmark_count": 15,
+    "intended_total_sealed_test_items": 4280,
+    "measured_outcome_available": false,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/fifteen_benchmark_synthesis_summary.json",
+      "sha256": "sha256:2fba86810549753dfff6b9d58f6d3bba9195610366978c80f08e57571347fdfb"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_v846_fifteen_benchmark_regime_synthesis.json",
+      "sha256": null
+    },
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/fifteen_benchmark_synthesis_summary_reported.json",
+      "sha256": "sha256:ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10045,
+    "target_model": "unknown_missing_producer"
+  },
+  "flagged_adversarial": false,
+  "g1": true,
+  "g2": true,
+  "g3": true,
+  "g4": true,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "-u",
+        "COVERAGE_PROCESS_START",
+        "-u",
+        "COVERAGE_CORE",
+        "-u",
+        "PYTEST_ADDOPTS",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/.coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/coverage.ini",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v846_capstone_10046.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_tests",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/owned_tests.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/owned_tests.stdout",
+        "sha256": "sha256:9dfc72d2e7b0d93d9c88dffd433a2f445f1884e23a278abff8af44963273d51a"
+      },
+      "timed_out": false,
+      "wall_time_s": 19.580818951129913
+    },
+    {
+      "exit_code": 0,
+      "importers": [],
+      "name": "ast_importer_check",
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/v846_capstone.py",
+        "scripts/experiments/experiment_10046_v846_capstone.py",
+        "tests/python/test_v846_capstone_10046.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06510490505024791
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/v846_capstone.py",
+        "scripts/experiments/experiment_10046_v846_capstone.py",
+        "tests/python/test_v846_capstone_10046.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06466053007170558
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/v846_capstone.py",
+        "scripts/experiments/experiment_10046_v846_capstone.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.21536065498366952
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v846_capstone_10046.py"
+      ],
+      "exit_code": 0,
+      "name": "spec_coverage",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/spec_coverage.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/spec_coverage.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.0649010119959712
+    },
+    {
+      "exit_code": 0,
+      "name": "owned_coverage",
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-C",
+        "/tmp",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10046_v846_capstone.py",
+        "--replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/experiment_10046_v846_capstone.candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/cold_replay.stdout",
+        "sha256": "sha256:4d746e8245411ea87ebb3d989d1b1efe7d6d74a7bda23f89a4a8f0efc63c64a9"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.2177809830754995
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/experiment_10046_v846_capstone.candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "adversarial",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/adversarial.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/adversarial.stdout",
+        "sha256": "sha256:f6bf03ee61eb83ed86fa2aacd4ca224bbd52054812eb23a40c02ca8deb851ab4"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "flagged_count": 0,
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/experiment_10046_v846_capstone.candidate.json",
+            "exp_id": 10046,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "blocked_v846_upstream_reconciliation",
+            "loaded": true,
+            "max_severity": -1,
+            "title": ""
+          }
+        ]
+      },
+      "verifier_validated": true,
+      "wall_time_s": 0.21426756400614977
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/experiment_10046_v846_capstone.candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "strict_rows",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/strict_rows.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/strict_rows.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06393223302438855
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v845_capstone_10032.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stdout",
+          "sha256": "sha256:24a2715f404d82792c9c128b274741e44a630bf82d50d40437eaca42325f8a0a"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.05992764700204
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.06675349082798
+      }
+    ],
+    "failure_detail_references": [
+      {
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stdout",
+          "sha256": "sha256:24a2715f404d82792c9c128b274741e44a630bf82d50d40437eaca42325f8a0a"
+        }
+      },
+      {
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        }
+      }
+    ],
+    "hard_time_limit_s": 180,
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v845_capstone_10032.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stdout",
+          "sha256": "sha256:24a2715f404d82792c9c128b274741e44a630bf82d50d40437eaca42325f8a0a"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.05992764700204
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.06675349082798
+      }
+    ],
+    "timeouts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v845_capstone_10032.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/historical_e2e.stdout",
+          "sha256": "sha256:24a2715f404d82792c9c128b274741e44a630bf82d50d40437eaca42325f8a0a"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.05992764700204
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.06675349082798
+      }
+    ],
+    "wall_time_s": 180.1271876390092
+  },
+  "historical_lineage_count": 57,
+  "honest_verdict": "blocked_v846_upstream_reconciliation",
+  "identity_issues": [
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_fifteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:6694a3612bb8b9835a1fe73eacadbedb523386bd073cb2f4f41ea533add2c3d9"
+      },
+      "disposition": "blocked",
+      "experiment_id": 10045,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_missing_producer",
+      "identity_basis": "contract_slot_only_no_producer_identity",
+      "identity_issues": [
+        "milestone",
+        "task_id",
+        "experiment_id",
+        "random_seed",
+        "reproducibility_checksum",
+        "gate_policy"
+      ],
+      "milestone": "2026.12.846",
+      "producer_authenticated": false,
+      "random_seed": 10045,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_v846_fifteen_benchmark_regime_synthesis.json",
+        "sha256": null
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10045-fifteen-benchmark-regime-synthesis",
+      "verdict_class": "blocked"
+    }
+  ],
+  "inference_substrate": "no_model_load_v846_capstone",
+  "inference_substrate_class": "no_model_load",
+  "methodology": "SHA256-authenticated unconditional fourteen-slot reconciliation; no new scientific measurement. Current owned checks alone determine readiness. Missing outcomes stay unknown and external blocks stay blocked.",
+  "milestone": "2026.12.846",
+  "outcome_rows": [
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10033,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_contract",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10033,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10033_v846_contract.json",
+        "sha256": "sha256:46def2cb279b20186e3482e83bc982971e6765bbc592646ab95fdaa8e80d10ff"
+      },
+      "reported_experiment_id": 10033,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10033,
+      "reported_task_id": "exp10033-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1044b75fada1dae2d61fa05080a8ddf3bf280495375e098cf8f8713892e6a8ac",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10033-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_cohort_authority",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10034_v846_codeagent_cohort_authority.json",
+        "sha256": "sha256:6bf942cf4b03f02503bc93e31e71aac36c7b858cc0751554b420231bf4b11abb"
+      },
+      "reported_experiment_id": 10034,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10034-codeagent-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:95496740f0d03351ba6156ba995f0537e5b537b630855eb07557ed2791f6844b",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10035,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v47_ebh_care_bandit_shift",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10035,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10035_v846_victris_ebh_care_bandit_shift.json",
+        "sha256": "sha256:00489fc42b6a9d56c0438ec83672827dab2b9052f9c0936c7207536559924aaf"
+      },
+      "reported_experiment_id": 10035,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10035,
+      "reported_task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1ee0f71838e6c50f6cf93034d7655a9cffeaa30cce7abf28b5472138460f538c",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10036,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_a",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10036,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10036_v846_codeagent_logits_a.json",
+        "sha256": "sha256:ca19eb821828666003e9871123301aa0787ff164a6e3fbfb288ebf3744507a58"
+      },
+      "reported_experiment_id": 10036,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10036,
+      "reported_task_id": "exp10036-codeagent-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3659d9a5640c24e8fceef8735cd7bbd0c656d7e598748280970de4ea040eecf8",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10036-codeagent-logits-a",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10037,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_b",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10037,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10037_v846_codeagent_logits_b.json",
+        "sha256": "sha256:2f896369dfff15a982474aa608d696496f838f037267014ea24aa5bd9231fbd1"
+      },
+      "reported_experiment_id": 10037,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10037,
+      "reported_task_id": "exp10037-codeagent-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:cbc0ae7beac6cb82eae5b7df246a6b9c2eac230de5bbbc7346de32a6456cf0d9",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10037-codeagent-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10038,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_c",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10038,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10038_v846_codeagent_logits_c.json",
+        "sha256": "sha256:c2bc06b344a6ba420cfa7d40e71e7272d271007815fc22e9336657ed0f4fce23"
+      },
+      "reported_experiment_id": 10038,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10038,
+      "reported_task_id": "exp10038-codeagent-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1850adf2eb5ba2e83ffbf8695779bc5d505617f5d93e3a81a7b22738b6676d01",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10038-codeagent-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10039,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_admission",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10039,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10039_v846_codeagent_admission.json",
+        "sha256": "sha256:f24f1a438339d0307924c132f1b5bb7acc68e4c356637e118286901e0926bb2d"
+      },
+      "reported_experiment_id": 10039,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10039,
+      "reported_task_id": "exp10039-codeagent-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0397b4003161e71418bed2942abc03c3ec1baac9b8b3cb52e1c4d61a038134ed",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10039-codeagent-admission",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10040,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_prospective_static",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10040,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10040_v846_codeagent_prospective_energy.json",
+        "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+      },
+      "reported_experiment_id": 10040,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10040,
+      "reported_task_id": "exp10040-codeagent-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4e68fd6184ed1cb8f1221cd4e1efd4d5d1cfa3677f8f707aa9daab89ba9639b4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10040-codeagent-prospective-energy",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10041,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_online_predictions",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10041,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10041_v846_codeagent_shifted_self_learning.json",
+        "sha256": "sha256:909283a41ed4602f219085b7f936ad54972631502bcaf97fb7141e58b84f92ad"
+      },
+      "reported_experiment_id": 10041,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10041,
+      "reported_task_id": "exp10041-codeagent-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:024ffc6a2ca0f7d44e33ba4f7eff06dc813b743a55f84b4d55708c9e40616166",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10041-codeagent-shifted-self-learning",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10042,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_decision_audit",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10042_v846_codeagent_decision_audit.json",
+        "sha256": "sha256:3ce62b9f995b98f1de9136bc75f3d632d727dc7673868186b09aa2f96875aa7e"
+      },
+      "reported_experiment_id": 10042,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10042-codeagent-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1266fd7db5dc599136016fb2674bd76a0a7a795119f03fb57eb44a5e0d56785d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10042-codeagent-decision-audit",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10043,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_measurement_safety_deadline_incomplete_C2",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10043,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10043_v846_codeagent_cost_and_factorial_shift.json",
+        "sha256": "sha256:2c284a2c9bdccff34ab45bdb12545fac327c83aae7cf5f2b30bbbddc135095ae"
+      },
+      "reported_experiment_id": 10043,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10043,
+      "reported_task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:5f3f522197571580be5b1aff2723fde22298eb3ddb0f4fd0fd88f858a3c4d1e2",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10044,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_rust_parity",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10044,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10044_v846_codeagent_rust_parity.json",
+        "sha256": "sha256:7377209636969f08ec9c71d0d0d271a0cd205355f0d0926c770bf0955f02e727"
+      },
+      "reported_experiment_id": 10044,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10044,
+      "reported_task_id": "exp10044-codeagent-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0b30fde40a85444bed0dfbdbf04fb8bc3b5971f044cbbf2acdd1fa7d1cdad496",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10044-codeagent-rust-parity",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_fifteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:6694a3612bb8b9835a1fe73eacadbedb523386bd073cb2f4f41ea533add2c3d9"
+      },
+      "disposition": "blocked",
+      "experiment_id": 10045,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_missing_producer",
+      "identity_basis": "contract_slot_only_no_producer_identity",
+      "identity_issues": [
+        "milestone",
+        "task_id",
+        "experiment_id",
+        "random_seed",
+        "reproducibility_checksum",
+        "gate_policy"
+      ],
+      "milestone": "2026.12.846",
+      "producer_authenticated": false,
+      "random_seed": 10045,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_v846_fifteen_benchmark_regime_synthesis.json",
+        "sha256": null
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10045-fifteen-benchmark-regime-synthesis",
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10046,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v846_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10046,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/capstone_identity.json",
+        "sha256": "sha256:e68c015611784547726391c5a21bed80958cdcacb21e53f3c8577679b717d0db"
+      },
+      "reported_experiment_id": 10046,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10046,
+      "reported_task_id": "exp10046-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:6441cc0a9822858ffec6d2783d3a58c40d9b8ceb594b0b020af0b8b15cbcbad3",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10046-capstone",
+      "verdict_class": "blocked"
+    }
+  ],
+  "owned_statement_coverage": {
+    "complete": true,
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/validation/.coverage",
+      "sha256": "sha256:6b0506dfdbba35be8bbf181715934563be3ed044f4847d8532d6b5e8ba96e8e2"
+    },
+    "files": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/v846_capstone.py",
+        "statements": 264
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10046_v846_capstone.py",
+        "statements": 11
+      }
+    ],
+    "percent": 100.0
+  },
+  "pad1024_runtime_summary": {
+    "blocker": {},
+    "claim_scope": "No runtime qualification, determinism, GPU or parity claim without admitted Exp9981 evidence.",
+    "cpu_reference_parity_summary": {
+      "answer_token_count": 1586,
+      "correlations": {
+        "entropy": {
+          "pearson": 0.9992446972601586
+        },
+        "marginal_energy": {
+          "pearson": 0.9953644434837005
+        },
+        "nll": {
+          "pearson": 0.9985094906213596
+        },
+        "spill": {
+          "pearson": 0.995971997736365
+        }
+      },
+      "mean_abs_delta_nll": 0.048011483845714534,
+      "passed": true,
+      "relative_dNLL": 0.029602264188596433,
+      "top1_token_agreement_rate": 0.9798234552332913
+    },
+    "current_measurement": false,
+    "disposition": "passed",
+    "gate_policy": "current_milestone_only_v1",
+    "intended_L_pad": 1024,
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9992_v842_capstone/1796766356389245915/pad1024_runtime_summary.json",
+      "sha256": "sha256:dce10001e92f01918b52566cf24611fdc34be3d2856e06ed985c5b1f7cd1a4ff"
+    },
+    "oom_count": 0,
+    "producer_invocation_counts_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9992_v842_capstone/1796766356389245915/upstream_runtime_invocation_counts.json",
+      "sha256": "sha256:8db11c2899946c83a944475792de1c59e9b7fceb8581ac4c274967881941b1f2"
+    },
+    "qualification_observed": true,
+    "qualified_runtime_config_pad1024_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9992_v842_capstone/1796766356389245915/qualified_runtime_config_pad1024.json",
+      "sha256": "sha256:3b01e6bf1eea52c7c46a16d2017479194d4e70c8595e1b5cd927b8417d6f5d2f"
+    },
+    "scientific_success_inferred": false,
+    "selected_rung_id": "gpu1_fa_fp32_nographs_nb1024",
+    "source_experiment": 9981,
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "name": "Qwen3.8-27B",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "vram_summary": {
+      "minimum_free_mb": 6946,
+      "oom_count": 0,
+      "peak_used_mb": 17200,
+      "sampling": "before/after model load and every forward; observed envelope",
+      "status": "measured"
+    }
+  },
+  "paper_ready": true,
+  "per_unit_rows": [
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10033,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_contract",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10033,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10033_v846_contract.json",
+        "sha256": "sha256:46def2cb279b20186e3482e83bc982971e6765bbc592646ab95fdaa8e80d10ff"
+      },
+      "reported_experiment_id": 10033,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10033,
+      "reported_task_id": "exp10033-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1044b75fada1dae2d61fa05080a8ddf3bf280495375e098cf8f8713892e6a8ac",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10033-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_cohort_authority",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10034_v846_codeagent_cohort_authority.json",
+        "sha256": "sha256:6bf942cf4b03f02503bc93e31e71aac36c7b858cc0751554b420231bf4b11abb"
+      },
+      "reported_experiment_id": 10034,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10034-codeagent-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:95496740f0d03351ba6156ba995f0537e5b537b630855eb07557ed2791f6844b",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10035,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v47_ebh_care_bandit_shift",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10035,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10035_v846_victris_ebh_care_bandit_shift.json",
+        "sha256": "sha256:00489fc42b6a9d56c0438ec83672827dab2b9052f9c0936c7207536559924aaf"
+      },
+      "reported_experiment_id": 10035,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10035,
+      "reported_task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1ee0f71838e6c50f6cf93034d7655a9cffeaa30cce7abf28b5472138460f538c",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10036,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_a",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10036,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10036_v846_codeagent_logits_a.json",
+        "sha256": "sha256:ca19eb821828666003e9871123301aa0787ff164a6e3fbfb288ebf3744507a58"
+      },
+      "reported_experiment_id": 10036,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10036,
+      "reported_task_id": "exp10036-codeagent-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3659d9a5640c24e8fceef8735cd7bbd0c656d7e598748280970de4ea040eecf8",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10036-codeagent-logits-a",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10037,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_b",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10037,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10037_v846_codeagent_logits_b.json",
+        "sha256": "sha256:2f896369dfff15a982474aa608d696496f838f037267014ea24aa5bd9231fbd1"
+      },
+      "reported_experiment_id": 10037,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10037,
+      "reported_task_id": "exp10037-codeagent-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:cbc0ae7beac6cb82eae5b7df246a6b9c2eac230de5bbbc7346de32a6456cf0d9",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10037-codeagent-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10038,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_c",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10038,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10038_v846_codeagent_logits_c.json",
+        "sha256": "sha256:c2bc06b344a6ba420cfa7d40e71e7272d271007815fc22e9336657ed0f4fce23"
+      },
+      "reported_experiment_id": 10038,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10038,
+      "reported_task_id": "exp10038-codeagent-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1850adf2eb5ba2e83ffbf8695779bc5d505617f5d93e3a81a7b22738b6676d01",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10038-codeagent-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10039,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_admission",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10039,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10039_v846_codeagent_admission.json",
+        "sha256": "sha256:f24f1a438339d0307924c132f1b5bb7acc68e4c356637e118286901e0926bb2d"
+      },
+      "reported_experiment_id": 10039,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10039,
+      "reported_task_id": "exp10039-codeagent-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0397b4003161e71418bed2942abc03c3ec1baac9b8b3cb52e1c4d61a038134ed",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10039-codeagent-admission",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10040,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_prospective_static",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10040,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10040_v846_codeagent_prospective_energy.json",
+        "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+      },
+      "reported_experiment_id": 10040,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10040,
+      "reported_task_id": "exp10040-codeagent-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4e68fd6184ed1cb8f1221cd4e1efd4d5d1cfa3677f8f707aa9daab89ba9639b4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10040-codeagent-prospective-energy",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10041,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_online_predictions",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10041,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10041_v846_codeagent_shifted_self_learning.json",
+        "sha256": "sha256:909283a41ed4602f219085b7f936ad54972631502bcaf97fb7141e58b84f92ad"
+      },
+      "reported_experiment_id": 10041,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10041,
+      "reported_task_id": "exp10041-codeagent-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:024ffc6a2ca0f7d44e33ba4f7eff06dc813b743a55f84b4d55708c9e40616166",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10041-codeagent-shifted-self-learning",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10042,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_decision_audit",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10042_v846_codeagent_decision_audit.json",
+        "sha256": "sha256:3ce62b9f995b98f1de9136bc75f3d632d727dc7673868186b09aa2f96875aa7e"
+      },
+      "reported_experiment_id": 10042,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10042-codeagent-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1266fd7db5dc599136016fb2674bd76a0a7a795119f03fb57eb44a5e0d56785d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10042-codeagent-decision-audit",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10043,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_measurement_safety_deadline_incomplete_C2",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10043,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10043_v846_codeagent_cost_and_factorial_shift.json",
+        "sha256": "sha256:2c284a2c9bdccff34ab45bdb12545fac327c83aae7cf5f2b30bbbddc135095ae"
+      },
+      "reported_experiment_id": 10043,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10043,
+      "reported_task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:5f3f522197571580be5b1aff2723fde22298eb3ddb0f4fd0fd88f858a3c4d1e2",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10044,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_rust_parity",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10044,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10044_v846_codeagent_rust_parity.json",
+        "sha256": "sha256:7377209636969f08ec9c71d0d0d271a0cd205355f0d0926c770bf0955f02e727"
+      },
+      "reported_experiment_id": 10044,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10044,
+      "reported_task_id": "exp10044-codeagent-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0b30fde40a85444bed0dfbdbf04fb8bc3b5971f044cbbf2acdd1fa7d1cdad496",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10044-codeagent-rust-parity",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_fifteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:6694a3612bb8b9835a1fe73eacadbedb523386bd073cb2f4f41ea533add2c3d9"
+      },
+      "disposition": "blocked",
+      "experiment_id": 10045,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_missing_producer",
+      "identity_basis": "contract_slot_only_no_producer_identity",
+      "identity_issues": [
+        "milestone",
+        "task_id",
+        "experiment_id",
+        "random_seed",
+        "reproducibility_checksum",
+        "gate_policy"
+      ],
+      "milestone": "2026.12.846",
+      "producer_authenticated": false,
+      "random_seed": 10045,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_v846_fifteen_benchmark_regime_synthesis.json",
+        "sha256": null
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10045-fifteen-benchmark-regime-synthesis",
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10046,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v846_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10046,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/capstone_identity.json",
+        "sha256": "sha256:e68c015611784547726391c5a21bed80958cdcacb21e53f3c8577679b717d0db"
+      },
+      "reported_experiment_id": 10046,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10046,
+      "reported_task_id": "exp10046-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:6441cc0a9822858ffec6d2783d3a58c40d9b8ceb594b0b020af0b8b15cbcbad3",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10046-capstone",
+      "verdict_class": "blocked"
+    }
+  ],
+  "phase_log_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/phase_spans.jsonl",
+    "sha256": "sha256:62938e011e0792b48d014efe764de615d2c9502303832a5667f801b0f8ba3550"
+  },
+  "phase_monotonic_spans": [
+    {
+      "end_monotonic": 2194218.082763199,
+      "phase": "launch",
+      "start_monotonic": 2194218.011167089
+    },
+    {
+      "end_monotonic": 2194219.51029696,
+      "phase": "input_load",
+      "start_monotonic": 2194218.082763199
+    },
+    {
+      "end_monotonic": 2194219.676455716,
+      "phase": "compute",
+      "start_monotonic": 2194219.51029696
+    },
+    {
+      "end_monotonic": 2194240.79243348,
+      "phase": "owned_gates",
+      "start_monotonic": 2194219.676455716
+    },
+    {
+      "end_monotonic": 2194242.014838845,
+      "phase": "cold_replay",
+      "start_monotonic": 2194240.79243348
+    },
+    {
+      "end_monotonic": 2194243.597678269,
+      "phase": "artifact_gates",
+      "start_monotonic": 2194242.014838845
+    },
+    {
+      "end_monotonic": 2194423.724930519,
+      "phase": "health_run",
+      "start_monotonic": 2194243.597678269
+    },
+    {
+      "end_monotonic": 2194423.725662203,
+      "phase": "publication",
+      "start_monotonic": 2194423.724930519
+    }
+  ],
+  "phase_timing_basis": "Append-only adjacent disjoint time.monotonic spans from runner entry through publication preparation; serialization follows the final sample. Descriptive timing only.",
+  "phase_timings_s": {
+    "artifact_gates": 1.582839423790574,
+    "cold_replay": 1.222405365202576,
+    "compute": 0.16615875624120235,
+    "health_run": 180.12725224997848,
+    "input_load": 1.4275337606668472,
+    "launch": 0.07159611023962498,
+    "owned_gates": 21.115977763663977,
+    "publication": 0.0007316842675209045
+  },
+  "preserved_v846_anchors": {
+    "prior": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10032_v845_capstone.json",
+      "sha256": "sha256:1c0c87be60451fde0d8883cc1e63429f3744a35202e3f715df48ed8afbac8393"
+    },
+    "prior_manifest": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/change-proposals/v845-capstone-inputs.json",
+      "sha256": "sha256:cd7d4117ef3dd9354ec53ba3fa315f79981f745fdcc1903e7a3a11fc9b6302a1"
+    }
+  },
+  "publication_gate_snapshot": {
+    "gates": {
+      "G1": {
+        "detail": "FoVer dual-condition AUROC artifact present (experiment_2850_fover_dual_condition_integrity_v4.json); CI reported=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      },
+      "G2": {
+        "detail": "reproducer confirmed: GitHub Actions workflow 'FoVer Headline Independent Reproducer' (.github/workflows/reproduce-fover-headline.yml), run 26725185125 on Carnot-EBM/carnot-ebm, 2026-05-31, conclusion=success. Clean ubuntu-latest runner, fresh CPU-only install from a clean checkout (non-operator environment), recomputed the FoVer headline AUROC via scripts/reproduce_fover_headline.py and asserted the published CIs: condition_A (production) AUROC in [0.9027, 0.9235] and learning_contribution in [0.0125, 0.0245] \u2014 both PASS. This is a CI-run independent reproducer per the Phase-1 ship gate ('could be a teammate, a CI run, or an external user'). Internally further de-risked by exp3430 (fresh git worktree + venv) and the local run on 2026-05-31 (AUROC 0.9131 within CI). NOTE: G2 attests the FoVer verifier-ensemble headline reproduces; it does NOT attest the broader energy-descent existential claim, which remains an honest-negative (Route-1/Route-2 bounded). Run: https://github.com/Carnot-EBM/carnot-ebm/actions/runs/26725185125",
+        "pass": true
+      },
+      "G3": {
+        "detail": "no retracted phrasings asserted as live claims",
+        "hits": [],
+        "pass": true
+      },
+      "G4": {
+        "detail": "experiment_2850_fover_dual_condition_integrity_v4.json: random_seed/seeds=True, reproducibility_checksum=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      }
+    },
+    "measurement_receipt": {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/publication_gate.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "publication_gates",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/publication_gates.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/publication_gates.stdout",
+        "sha256": "sha256:e1b5f037271823dc0bcb132094749a1a0ce08f27d22c7f17573e052379a2a725"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.1642491309903562
+    },
+    "note": "Stable 4-condition gate (ops/north-star.md \u00a72). Replaces the redefinable publication_blocker_count. Report unmet_gates, not a count.",
+    "paper_ready": true,
+    "unmet_gates": []
+  },
+  "random_seed": 10046,
+  "reconciliation_ready_score": 1,
+  "reproducibility_checksum": "sha256:d206ed3a4f9dfe49a7c24a9d53d4c53aed1f59c5634296f9f75a7d61697ab279",
+  "rows": [
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10033,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_contract",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10033,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10033_v846_contract.json",
+        "sha256": "sha256:46def2cb279b20186e3482e83bc982971e6765bbc592646ab95fdaa8e80d10ff"
+      },
+      "reported_experiment_id": 10033,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10033,
+      "reported_task_id": "exp10033-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1044b75fada1dae2d61fa05080a8ddf3bf280495375e098cf8f8713892e6a8ac",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10033-contract",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_cohort_authority",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10034_v846_codeagent_cohort_authority.json",
+        "sha256": "sha256:6bf942cf4b03f02503bc93e31e71aac36c7b858cc0751554b420231bf4b11abb"
+      },
+      "reported_experiment_id": 10034,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10034-codeagent-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:95496740f0d03351ba6156ba995f0537e5b537b630855eb07557ed2791f6844b",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10035,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v47_ebh_care_bandit_shift",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10035,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10035_v846_victris_ebh_care_bandit_shift.json",
+        "sha256": "sha256:00489fc42b6a9d56c0438ec83672827dab2b9052f9c0936c7207536559924aaf"
+      },
+      "reported_experiment_id": 10035,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10035,
+      "reported_task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1ee0f71838e6c50f6cf93034d7655a9cffeaa30cce7abf28b5472138460f538c",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10035-victris-ebh-care-bandit-shift",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10036,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_a",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10036,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10036_v846_codeagent_logits_a.json",
+        "sha256": "sha256:ca19eb821828666003e9871123301aa0787ff164a6e3fbfb288ebf3744507a58"
+      },
+      "reported_experiment_id": 10036,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10036,
+      "reported_task_id": "exp10036-codeagent-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3659d9a5640c24e8fceef8735cd7bbd0c656d7e598748280970de4ea040eecf8",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10036-codeagent-logits-a",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10037,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_b",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10037,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10037_v846_codeagent_logits_b.json",
+        "sha256": "sha256:2f896369dfff15a982474aa608d696496f838f037267014ea24aa5bd9231fbd1"
+      },
+      "reported_experiment_id": 10037,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10037,
+      "reported_task_id": "exp10037-codeagent-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:cbc0ae7beac6cb82eae5b7df246a6b9c2eac230de5bbbc7346de32a6456cf0d9",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10037-codeagent-logits-b",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10038,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_logits_c",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10038,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10038_v846_codeagent_logits_c.json",
+        "sha256": "sha256:c2bc06b344a6ba420cfa7d40e71e7272d271007815fc22e9336657ed0f4fce23"
+      },
+      "reported_experiment_id": 10038,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10038,
+      "reported_task_id": "exp10038-codeagent-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:1850adf2eb5ba2e83ffbf8695779bc5d505617f5d93e3a81a7b22738b6676d01",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10038-codeagent-logits-c",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10039,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_admission",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10039,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10039_v846_codeagent_admission.json",
+        "sha256": "sha256:f24f1a438339d0307924c132f1b5bb7acc68e4c356637e118286901e0926bb2d"
+      },
+      "reported_experiment_id": 10039,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10039,
+      "reported_task_id": "exp10039-codeagent-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0397b4003161e71418bed2942abc03c3ec1baac9b8b3cb52e1c4d61a038134ed",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10039-codeagent-admission",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10040,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_prospective_static",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10040,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10040_v846_codeagent_prospective_energy.json",
+        "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+      },
+      "reported_experiment_id": 10040,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10040,
+      "reported_task_id": "exp10040-codeagent-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4e68fd6184ed1cb8f1221cd4e1efd4d5d1cfa3677f8f707aa9daab89ba9639b4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10040-codeagent-prospective-energy",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10041,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_online_predictions",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10041,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10041_v846_codeagent_shifted_self_learning.json",
+        "sha256": "sha256:909283a41ed4602f219085b7f936ad54972631502bcaf97fb7141e58b84f92ad"
+      },
+      "reported_experiment_id": 10041,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10041,
+      "reported_task_id": "exp10041-codeagent-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:024ffc6a2ca0f7d44e33ba4f7eff06dc813b743a55f84b4d55708c9e40616166",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10041-codeagent-shifted-self-learning",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10042,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_v846_codeagent_decision_audit",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10034,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10042_v846_codeagent_decision_audit.json",
+        "sha256": "sha256:3ce62b9f995b98f1de9136bc75f3d632d727dc7673868186b09aa2f96875aa7e"
+      },
+      "reported_experiment_id": 10042,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10034,
+      "reported_task_id": "exp10042-codeagent-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:1266fd7db5dc599136016fb2674bd76a0a7a795119f03fb57eb44a5e0d56785d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10042-codeagent-decision-audit",
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10043,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_measurement_safety_deadline_incomplete_C2",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10043,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10043_v846_codeagent_cost_and_factorial_shift.json",
+        "sha256": "sha256:2c284a2c9bdccff34ab45bdb12545fac327c83aae7cf5f2b30bbbddc135095ae"
+      },
+      "reported_experiment_id": 10043,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10043,
+      "reported_task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:5f3f522197571580be5b1aff2723fde22298eb3ddb0f4fd0fd88f858a3c4d1e2",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10043-codeagent-cost-and-factorial-shift",
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10044,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v846_codeagent_rust_parity",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10044,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10044_v846_codeagent_rust_parity.json",
+        "sha256": "sha256:7377209636969f08ec9c71d0d0d271a0cd205355f0d0926c770bf0955f02e727"
+      },
+      "reported_experiment_id": 10044,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10044,
+      "reported_task_id": "exp10044-codeagent-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0b30fde40a85444bed0dfbdbf04fb8bc3b5971f044cbbf2acdd1fa7d1cdad496",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10044-codeagent-rust-parity",
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_fifteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:6694a3612bb8b9835a1fe73eacadbedb523386bd073cb2f4f41ea533add2c3d9"
+      },
+      "disposition": "blocked",
+      "experiment_id": 10045,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_missing_producer",
+      "identity_basis": "contract_slot_only_no_producer_identity",
+      "identity_issues": [
+        "milestone",
+        "task_id",
+        "experiment_id",
+        "random_seed",
+        "reproducibility_checksum",
+        "gate_policy"
+      ],
+      "milestone": "2026.12.846",
+      "producer_authenticated": false,
+      "random_seed": 10045,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10045_v846_fifteen_benchmark_regime_synthesis.json",
+        "sha256": null
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10045-fifteen-benchmark-regime-synthesis",
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10046,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v846_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_issues": [],
+      "milestone": "2026.12.846",
+      "producer_authenticated": true,
+      "random_seed": 10046,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/capstone_identity.json",
+        "sha256": "sha256:e68c015611784547726391c5a21bed80958cdcacb21e53f3c8577679b717d0db"
+      },
+      "reported_experiment_id": 10046,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.846",
+      "reported_random_seed": 10046,
+      "reported_task_id": "exp10046-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:6441cc0a9822858ffec6d2783d3a58c40d9b8ceb594b0b020af0b8b15cbcbad3",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10046-capstone",
+      "verdict_class": "blocked"
+    }
+  ],
+  "run_date": "20261210",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "phase_log_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/phase_spans.jsonl",
+      "sha256": "sha256:62938e011e0792b48d014efe764de615d2c9502303832a5667f801b0f8ba3550"
+    },
+    "phase_monotonic_spans": [
+      {
+        "end_monotonic": 2194218.082763199,
+        "phase": "launch",
+        "start_monotonic": 2194218.011167089
+      },
+      {
+        "end_monotonic": 2194219.51029696,
+        "phase": "input_load",
+        "start_monotonic": 2194218.082763199
+      },
+      {
+        "end_monotonic": 2194219.676455716,
+        "phase": "compute",
+        "start_monotonic": 2194219.51029696
+      },
+      {
+        "end_monotonic": 2194240.79243348,
+        "phase": "owned_gates",
+        "start_monotonic": 2194219.676455716
+      },
+      {
+        "end_monotonic": 2194242.014838845,
+        "phase": "cold_replay",
+        "start_monotonic": 2194240.79243348
+      },
+      {
+        "end_monotonic": 2194243.597678269,
+        "phase": "artifact_gates",
+        "start_monotonic": 2194242.014838845
+      },
+      {
+        "end_monotonic": 2194423.724930519,
+        "phase": "health_run",
+        "start_monotonic": 2194243.597678269
+      },
+      {
+        "end_monotonic": 2194423.725662203,
+        "phase": "publication",
+        "start_monotonic": 2194423.724930519
+      }
+    ],
+    "pid": 169213,
+    "platform": "Linux-7.3.3-1-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.12.13",
+    "task_clock_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/task_clock.json",
+      "sha256": "sha256:b446f5b0ba31c4199431c638b17d09d55ad1c0c9ae3e95513665ececf7a806ba"
+    },
+    "task_timestamps": {
+      "ended_at_utc": "2026-12-10T09:21:53.960226+00:00",
+      "started_at_utc": "2026-12-10T09:18:28.245617+00:00",
+      "wall_time_s": 205.7144951140508
+    }
+  },
+  "shifted_learning_summary": {
+    "codeagent_online_predictions_ready_score": 1,
+    "contrasts": [
+      "pad512 to pad1024 configuration shift",
+      "TruthfulQA to Code-Agent cross-domain"
+    ],
+    "current_measurement": false,
+    "disposition": "null",
+    "gate_policy": "current_milestone_only_v1",
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/shifted_learning_summary.json",
+      "sha256": "sha256:eab7879be080ef34d87b4b781ec2ac23529195a0c9eae1bd5e2ee52d0372d66e"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10041_v846_codeagent_shifted_self_learning.json",
+      "sha256": "sha256:909283a41ed4602f219085b7f936ad54972631502bcaf97fb7141e58b84f92ad"
+    },
+    "pace_shadow_required": true,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/shifted_learning_summary_reported.json",
+      "sha256": "sha256:dab10a426b04e74849c43361d4e249a56dccea8cf0d91efcbd85a080fe079726"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10041,
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    }
+  },
+  "target_model": "not_applicable_no_model_load",
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/task_clock.json",
+    "sha256": "sha256:b446f5b0ba31c4199431c638b17d09d55ad1c0c9ae3e95513665ececf7a806ba"
+  },
+  "task_id": "exp10046-capstone",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-10T09:21:53.960226+00:00",
+    "started_at_utc": "2026-12-10T09:18:28.245617+00:00",
+    "wall_time_s": 205.7144951140508
+  },
+  "unmet_gates": [],
+  "verdict_class": "blocked",
+  "verifier_is_oracle": false,
+  "victris_summary": {
+    "arena_strength_established": false,
+    "current_measurement": false,
+    "disposition": "null",
+    "external_1000ms_budget_passed": true,
+    "external_reply_budget_ms": 1000.0,
+    "gate_policy": "current_milestone_only_v1",
+    "generation": 47,
+    "heldout_matches_played": 0,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/victris_summary.json",
+      "sha256": "sha256:edd7d41579f807226aa2a51e25369d75e64d7c967b44c6cc0ff595914c9e8910"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10035_v846_victris_ebh_care_bandit_shift.json",
+      "sha256": "sha256:00489fc42b6a9d56c0438ec83672827dab2b9052f9c0936c7207536559924aaf"
+    },
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/victris_summary_reported.json",
+      "sha256": "sha256:f0969d514274bcc38a1c67c6bf95229da5c98ad90e06cde025d031fd36eb1311"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10035,
+    "target_model": "not_applicable_no_model_load",
+    "victris_v47_ready_score": 1
+  },
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10046_v846_capstone/1796894308317045532/work.json",
+    "sha256": "sha256:d97afa281e596c6f21f85d7c9bb3d413eb0fce76c2f7024dab471c3ef5e9c38c"
+  }
+}
