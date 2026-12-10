@@ -2104,7 +2104,7 @@ tasks:
 
     TASK:
 
-    Collect deterministic dual-pass L_pad=512 GPU1 logits for ARC-Challenge Shard A (nested shard_spec {"shard_id":"a","start":0,"end":450,"item_count":450},
+    Collect deterministic dual-pass L_pad=512 GPU1 logits for ARC-Challenge Shard A (nested shard_spec {{"shard_id":"a","start":0,"end":450,"item_count":450}},
     45 raw .npy pairs, 902 live forwards, sidecar atomic resume 0.0 diff, 0.0 spot-check logit error, label_access_count=0,
     evaluator_vault_opened=false). Store shard boundaries strictly inside nested `shard_spec` (NEVER emit top-level slice_start/slice_end
     or requested_live_forwards).
@@ -2627,7 +2627,7 @@ tasks:
 
     TASK:
 
-    Collect deterministic dual-pass L_pad=512 GPU1 logits for ARC-Challenge Shard B (nested shard_spec {"shard_id":"b","start":450,"end":900,"item_count":450},
+    Collect deterministic dual-pass L_pad=512 GPU1 logits for ARC-Challenge Shard B (nested shard_spec {{"shard_id":"b","start":450,"end":900,"item_count":450}},
     45 raw .npy pairs, 902 live forwards, sidecar atomic resume 0.0 diff, 0.0 spot-check logit error, label_access_count=0,
     evaluator_vault_opened=false). Store shard boundaries strictly inside nested `shard_spec` (NEVER emit top-level slice_start/slice_end
     or requested_live_forwards).

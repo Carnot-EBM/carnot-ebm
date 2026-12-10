@@ -1,5 +1,30 @@
 # Carnot — Traceability Matrix
 
+**Last Updated:** 2026-12-10 (V848 contract repair)
+
+## 2026-12-10 UTC — V848 prompt escaping repair
+
+`REQ-V848-CONTRACT-1` and `SCENARIO-V848-CONTRACT-1` bind the existing escaped
+shard prompts to byte-identical embedded YAML, current SHA256 pins and the full
+task digest. `v848_contract_evidence.authority` escapes only raw pinned literals;
+already escaped JSON remains valid, while malformed nesting and unknown fields
+fail. `tests/python/test_v848_prompt_escaping.py` adds exact pin/parity checks and
+six prompt controls. `REQ-V848-CONTRACT-3` binds importer discovery to the work
+receipt's inspected root, preserving the original private orchestration test
+when additional direct consumers exist. The original V848 test module and
+conductor bytes are preserved. Qualification receipts:
+`/tmp/carnot-v848-repair/qualification-final/`: all 173 owned tests pass with
+428/428 statements covered and zero exclusions. All ten owned gates pass,
+including real outside-checkout replay, zero-flag adversarial verification and
+strict row checks (`/tmp/carnot-v848-repair/verification.json`). Ten fix-erasure
+controls pass. The ordered historical bundle passed 150 cases, including
+E2E-018/021, before timing out. The full Python suite was attempted once with
+`--cov-fail-under=100`; it timed out during collection in the remaining half of
+the 300-second health budget. Whole-repository tests/coverage remain unverified
+(`/tmp/carnot-v848-repair/health.json`). Global spec tracing still reports 1,141
+existing missing references outside the repaired tests;
+reconciliation also reports the pre-existing stale architecture date.
+
 ## 2026-12-04 UTC — Exp9794 tokenizer provenance repair
 
 `REQ-REPORT-9794-GATES` and `SCENARIO-REPORT-9794-GATES` require the dialogue

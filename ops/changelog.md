@@ -1,5 +1,24 @@
 # Carnot — Changelog
 
+## 2026-12-10 UTC — Repair V848 contract prompt escaping
+
+- Fixed `input_drift:research-roadmap.yaml` by aligning embedded design YAML and
+  V848 manifest pins/task digest with the queue's existing escaped shard JSON.
+- Escape only raw pinned JSON literals during prompt validation, avoiding double
+  escaping while rejecting malformed nesting and unknown placeholders.
+- Bind importer coverage checks to the inspected checkout so private runner
+  paths do not discard real direct consumers.
+- Added seven regression cases without changing the original tests, active queue
+  or `scripts/research_conductor.py`. Scoped lint/format, strict mypy and spec
+  tracing pass; all 173 owned tests pass with 428/428 statements covered and zero
+  exclusions. All ten owned gates, real cold replay, zero-flag adversarial
+  verification, strict row checks and ten fix-erasure controls pass.
+- Historical health passed 150 cases (including E2E-018/021) before timing out;
+  the full Python suite, attempted once with `--cov-fail-under=100`, timed out
+  during collection. Total health budget: 300 seconds. Whole-repository tests
+  and coverage remain unverified. Repository-wide reconciliation retains the
+  stale architecture date and 1,141 existing spec-trace gaps.
+
 ## 2026-12-10 UTC — Plan milestone 2026.12.847 (Exp10047–Exp10060)
 
 - Triggered by user instruction to plan the next research milestone after `2026.12.846` completed (`results/operational_retro_2026_12_846.json`, `sha256:c6959ca9b9ec9833e8a9df4fbc483848fb9bce9a2dd9d47c8823c0979520f513`, `experiments_completed=13`, `242.6 min`).

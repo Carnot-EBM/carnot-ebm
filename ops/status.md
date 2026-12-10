@@ -1,5 +1,24 @@
 # Carnot — Operational Status
 
+**Last Updated:** 2026-12-10 (V848 contract repair)
+
+## 2026-12-10 UTC — V848 contract prompt repair
+
+The V848 contract now authenticates the active queue's existing escaped JSON
+prompts. Its design embeds the same bytes; the manifest pins and task digest
+match. Prompt validation preserves escaped literals and still rejects invalid
+braces and unknown placeholders. The active queue, original tests and conductor
+are unchanged by this repair. Scoped lint, format, strict mypy and spec tracing
+pass. All 173 owned tests pass with 100% coverage (428/428 statements, zero
+exclusions); all ten owned gates, real cold replay, zero-flag adversarial
+verification, strict row checks and ten fix-erasure controls pass.
+The historical bundle passed 150 cases, including E2E-018/021, then timed out at
+150 seconds. The full Python suite was attempted once with a 100% coverage gate
+and timed out during collection in the remaining 150 seconds. Whole-repository
+tests/coverage remain unverified; receipts live in `/tmp/carnot-v848-repair/`.
+Global spec tracing retains 1,141 existing missing references outside this change;
+reconciliation also reports the pre-existing stale architecture date.
+
 
 ## 2026-12-10 UTC — Milestone 2026.12.847 research plan proposed
 
