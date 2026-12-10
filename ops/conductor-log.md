@@ -24417,3 +24417,4 @@ code |
 | 2026-12-10 15:00 UTC | Exp10058: Implement TAUTOLOGY-clean zero-unsafe pu | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10054-ai2science-admission, exp10055-ai2science-prospective-energy) |
 | 2026-12-10 15:00 UTC | Exp10059: Execute SHA256-authenticated, read-only | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10057-ai2science-decision-audit) |
 | 2026-12-10 15:13 UTC | Exp10060: Unconditionally reconcile all 14 V847 ou | OK | 141 passed, 1 warning in 19.96s |
+| 2026-12-10 16:36 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
