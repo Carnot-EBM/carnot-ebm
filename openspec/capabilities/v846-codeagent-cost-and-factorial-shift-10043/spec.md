@@ -47,6 +47,23 @@ verification and strict row lint before canonical publication. Missing checks fa
 A bounded post-gate full pytest health run records ran/passed/failed/timeouts and
 wall time with affects_gate=false; health never changes scores or verdicts.
 
+### SCENARIO-REPORT-10043-REPLAY-BUDGET
+Cold replay uses the remaining verification budget, capped at 900 seconds. This
+is a process safety limit, not a latency gate. Retained source leads must not
+claim a current primary-source read when that source was not accessible.
+
+## REQ-REPORT-10043-INTERRUPTED
+If the measurement safety deadline interrupts a cell, retain completed receipts
+and report the actual completed forward count. Publish a null artifact with
+all readiness scores zero. Missing adaptation costs and incomplete contrasts
+remain explicitly unmeasured. Never replace missing current forwards with older
+receipts. Continue verification from the original runner-entry clock journal.
+The verdict must state that execution was interrupted. A blocked-no-run substrate
+must never replace evidence that the model actually ran.
+Cold replay of a null interruption receipt authenticates the completed forward
+count against its retained stdout. It rejects rehashed count or readiness changes.
+It verifies the failure receipt and does not certify numerical closure.
+
 ### SCENARIO-REPORT-10043-VERIFIER
 Clean max_severity=-1/exit0/flags=[] and info-only max_severity=0/exit1 pass.
 Warning max_severity=1 and critical max_severity=2 fail, as do timeouts and

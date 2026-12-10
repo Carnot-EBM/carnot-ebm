@@ -208,6 +208,18 @@ def test_build_replay_and_health_isolation(work, tmp_path, monkeypatch):
     value["health_run"]["failed"] = ["historical failure"]
     assert value["cost_inventory_ready_score"] == 1
     assert all(r["local_speedup_claim"] is False for r in d.external_map())
+    # REQ-REPORT-10043-EXTERNAL: distinguish retained leads from current source reads.
+    external = {r["lead"]: r for r in d.external_map()}
+    assert (
+        external["CN101 Digital Thermodynamic Computer"]["citation_status"]
+        == "retained_authenticated_lead"
+    )
+    assert (
+        external["Nature Reviews Electrical Engineering Oct2026 probabilistic algorithms"][
+            "citation_status"
+        ]
+        == "retained_lead_current_web_access_failed"
+    )
     assert d.command("probe", [sys.executable, "-c", "print('ok')"], tmp_path / "probe", 10)[
         "passed"
     ]
@@ -316,8 +328,11 @@ def test_worker(work, tmp_path, monkeypatch, process, fail):
 def test_measure_qualify_and_main(work, tmp_path, monkeypatch):
     """REQ-REPORT-10043-GATES/CLOCK: actual orchestration has fail-closed receipts."""
     measured, checks, cov = evidence(work, tmp_path / "evidence")
+    cold_replay_calls = []
 
     def command(name, argv, raw, timeout):
+        if name == "cold_replay":
+            cold_replay_calls.append((argv, timeout))
         d.write_json(
             raw / "stdout.json", dict(reports=[dict(loaded=True, max_severity=-1, flags=[])])
         )
@@ -360,6 +375,9 @@ def test_measure_qualify_and_main(work, tmp_path, monkeypatch):
     monkeypatch.setattr(d, "health_run", lambda *args: dict(affects_gate=False))
     path = tmp_path / "deliverable.json"
     assert d.main(["--output", str(path)]) == 0
+    # SCENARIO-REPORT-10043-REPLAY-BUDGET: check safety configuration, not elapsed latency.
+    assert cold_replay_calls[0][0][1] == "-I"
+    assert cold_replay_calls[0][1] == 900.0
     monkeypatch.setattr(d, "replay", lambda path: dict(passed=True))
     assert d.main(["--replay", str(path)]) == 0
     monkeypatch.setattr(d, "worker", lambda *args: dict(error=None))
@@ -420,3 +438,45 @@ def test_nonzero_conditional_effects(work, tmp_path):
     assert result["pure_batch_kernel_effect"]["max_abs_probability_diff"] > 0.09
     assert result["interaction_residual"]["max_abs_logit_residual"] == 0.0
     assert result["factorial_interaction_identified"] is False
+
+
+def test_interrupted_receipt(work, tmp_path, monkeypatch):
+    """REQ-REPORT-10043-INTERRUPTED: missing work cannot become a positive claim."""
+    measured, checks, cov = evidence(work, tmp_path)
+    clock = d.new_clock(time.monotonic(), "2026-12-10T00:00:00+00:00")
+    d.mark(clock, tmp_path, "launch")
+    runs = measured["runs"][:5]
+    log = tmp_path / "interrupted.stdout"
+    log.write_text("[exp10043] process_5_item_0_forward_cond_after\n" * 37)
+    reason = "C2 measurement safety timeout"
+    d.write_json(
+        tmp_path / "measurements.json",
+        dict(runs=runs, reason=reason, interrupted_cell=dict(stdout_reference=d.ref(log))),
+    )
+    value = d.interrupted_artifact(
+        work,
+        runs,
+        checks,
+        cov,
+        {"affects_gate": False},
+        clock,
+        tmp_path,
+        reason,
+        37,
+    )
+    assert value["total_live_forwards"] == 1037
+    assert value["completed_cell_live_forwards"] == 1000
+    assert value["verdict_class"] == "null"
+    assert value["honest_verdict"].startswith("complete_null_")
+    assert value["inference_substrate_class"] == "model_load_no_generation"
+    assert all(v == 0 for k, v in value.items() if k.endswith("_ready_score"))
+    assert value["causal_factorial_pad_vs_batch_summary"]["pure_padding_effect_identified"] is False
+    assert value["adaptation_guard_overhead"]["measured"] is False
+    assert value["cross_process_max_abs_drift"] is None
+    d.publish(tmp_path / "failure.json", value)
+    assert value["reproducibility_checksum"].startswith("sha256:")
+    monkeypatch.setattr(d, "source", lambda root: work)
+    assert d.replay(tmp_path / "failure.json")["passed"]
+    value["total_live_forwards"] += 1
+    d.publish(tmp_path / "failure.json", value)
+    assert not d.replay(tmp_path / "failure.json")["passed"]

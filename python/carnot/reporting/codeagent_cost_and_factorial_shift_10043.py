@@ -996,17 +996,34 @@ def external_map() -> list[Json]:
             ),
         ]
     )
+    observed_urls = {
+        "https://arxiv.org/abs/2607.00170",
+        "https://arxiv.org/abs/2602.15985",
+        "https://arxiv.org/abs/2611.25352",
+        "https://arxiv.org/abs/2611.23883",
+        "https://github.com/Duchstf/KANELE",
+        "https://github.com/srigas/jaxKAN",
+        "https://github.com/joshspeagle/spyres",
+        "https://github.com/Dicklesworthstone/frankenjax",
+        "https://extropic.ai",
+        "https://github.com/extropic-ai/thrml",
+        "https://logicalintelligence.com/kona",
+    }
     for row in rows:
         row["evidence_class"] = "external_operation_mapping_only"
         row["checked_on"] = "2026-12-10"
         row["local_speedup"] = None
-        row["verification_method"] = (
-            "Retained authenticated operation lead; current primary-source check where citation_status indicates observed"
+        row["citation_status"] = (
+            "primary_source_observed"
+            if row["source_url"] in observed_urls
+            else "retained_authenticated_lead"
         )
+        row["verification_method"] = row["citation_status"]
         row["local_speedup_claim"] = False
         row["integration_gap"] = row["integration_gap"].replace("Wikipedia", "CodeAgent")
-        if "Aleph" in row["lead"]:
+        if "Aleph" in row["lead"] or "Nature Reviews" in row["lead"]:
             row["citation_status"] = "retained_lead_current_web_access_failed"
+            row["verification_method"] = row["citation_status"]
     return rows
 
 
@@ -1212,6 +1229,98 @@ def build(
     )
 
 
+def interrupted_artifact(
+    work: Json,
+    runs: list[Json],
+    checks: list[Json],
+    coverage: Json,
+    health: Json,
+    clock: Json,
+    raw: Path,
+    reason: str,
+    interrupted_forwards: int,
+) -> Json:
+    """Keep genuine partial receipts without replacing missing work with prior runs."""
+    completed = sum(r["forward_count"] for r in runs)
+    readiness = dict.fromkeys(
+        (
+            "service_cost_ready_score",
+            "adaptation_cost_ready_score",
+            "cost_inventory_ready_score",
+            "causal_factorial_shift_ready_score",
+        ),
+        0,
+    )
+    return dict(
+        envelope(),
+        **readiness,
+        root=work["root"],
+        verdict_class="null",
+        honest_verdict="complete_null_measurement_safety_deadline_incomplete_C2",
+        execution_blocker=reason,
+        total_live_forwards=completed + interrupted_forwards,
+        completed_cell_live_forwards=completed,
+        interrupted_cell_completed_forward_receipts=interrupted_forwards,
+        requested_live_forwards=1200,
+        unreceipted_forward_may_have_started=True,
+        cross_process_max_abs_drift=None,
+        native_decision_parity_rate=None,
+        shared_prep_ab_max_abs_diff=None,
+        amdahl_ceiling_summary=[],
+        complete_service_latency_summary=dict(measured=False, reason="reduction_not_completed"),
+        adaptation_guard_overhead=dict(measured=False, reason="measurement_deadline"),
+        causal_factorial_pad_vs_batch_summary=dict(
+            measured=False,
+            matched_item_count=0,
+            pure_batch_kernel_effect_identified=False,
+            pure_padding_effect_identified=False,
+            factorial_interaction_identified=False,
+            formal_risk_guarantee_claimed=False,
+            evaluator_vault_opened=False,
+            reason="C2 did not complete; no factorial closure claimed",
+        ),
+        pure_batch_kernel_effect_identified=False,
+        pure_padding_effect_identified=False,
+        formal_risk_guarantee_claimed=False,
+        gpu_telemetry=[t for run in runs for t in run["gpu_telemetry"]],
+        gpu_monitor_available=all(run["gpu_monitor_available"] for run in runs),
+        concurrent_model_count=1,
+        runner_selection=RUNNER,
+        runner_identity=dict(pid=os.getpid(), host=platform.node(), task_id=TASK, cli=CLI),
+        phase_timing_basis="Original runner-entry append-only clock; interrupted execution and CPU recovery",
+        phase_timings_s=deepcopy(clock["phases"]),
+        gpu_phase_timings_s={str(run["process"]): run["phase_timings_s"] for run in runs},
+        task_timestamps=dict(
+            started_at_utc=clock["utc"],
+            ended_at_utc=datetime.now(UTC).isoformat(),
+            wall_time_s=clock["boundary"] - clock["began"],
+        ),
+        duration_s=clock["boundary"] - clock["began"],
+        task_clock_reference=ref(raw / "clock.json"),
+        measurement_reference=ref(raw / "measurements.json"),
+        code_references=[ref(ROOT / p) for p in [*OWNED, TEST, SPEC]],
+        source_references=work["source_references"],
+        native_references=work["native_references"],
+        health_run=health,
+        rows=[
+            dict(
+                row_id="interrupted_service_and_factorial",
+                verdict_class="null",
+                gate_policy=POLICY,
+                **readiness,
+            )
+        ],
+        per_unit_rows=[
+            dict(process=run["process"], **{k: v for k, v in row.items() if k != "features"})
+            for run in runs
+            for row in run["rows"]
+        ],
+        owned_statement_coverage=coverage,
+        gate_check_summary=checks,
+        external_hardware_rust_map=external_map(),
+    )
+
+
 def replay_features(work: Json, runs: list[Json]) -> None:
     """Recompute each unique authenticated operand once within the replay budget."""
     jobs: dict[tuple[str, tuple[int, ...]], tuple[str, list[int]]] = {}
@@ -1280,18 +1389,41 @@ def replay(path: Path) -> Json:
             require(sha256_file(Path(r["path"])) == r["sha256"], "evidence_hash_drift")
         work = source(Path(value["root"]))
         measured = read(value["measurement_reference"])
-        replay_features(work, measured["runs"])
         clock = read(value["task_clock_reference"])
         require(clock["phases"] == value["phase_timings_s"], "phase_drift")
-        expected = build(
-            work,
-            measured,
-            value["gate_check_summary"],
-            value["owned_statement_coverage"],
-            value["health_run"],
-            clock,
-            Path(value["task_clock_reference"]["path"]).parent,
-        )
+        interrupted = "execution_blocker" in value
+        if interrupted:
+            reference = measured["interrupted_cell"]["stdout_reference"]
+            log = Path(reference["path"])
+            require(sha256_file(log) == reference["sha256"], "interrupted_log_drift")
+            count = sum(
+                line.startswith("[exp10043] process_5_item_")
+                and "_forward_" in line
+                and line.endswith("_after")
+                for line in log.read_text().splitlines()
+            )
+            expected = interrupted_artifact(
+                work,
+                measured["runs"],
+                value["gate_check_summary"],
+                value["owned_statement_coverage"],
+                value["health_run"],
+                clock,
+                Path(value["task_clock_reference"]["path"]).parent,
+                measured["reason"],
+                count,
+            )
+        else:
+            replay_features(work, measured["runs"])
+            expected = build(
+                work,
+                measured,
+                value["gate_check_summary"],
+                value["owned_statement_coverage"],
+                value["health_run"],
+                clock,
+                Path(value["task_clock_reference"]["path"]).parent,
+            )
         require(
             all(
                 value.get(k) == v
@@ -1300,7 +1432,7 @@ def replay(path: Path) -> Json:
             ),
             "aggregate_drift",
         )
-        return dict(passed=True, gate_policy=POLICY)
+        return dict(passed=True, gate_policy=POLICY, measurement_complete=not interrupted)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return dict(passed=False, reason=str(error), gate_policy=POLICY)
     finally:
@@ -1365,7 +1497,7 @@ def main(
             "cold_replay",
             [sys.executable, "-I", str(ROOT / CLI), "--replay", str(candidate)],
             raw / "qa",
-            180,
+            min(900.0, max(0.01, began + 4500 - time.monotonic())),
         )
         checks.append(receipt)
         mark(clock, raw, "cold_replay")
