@@ -24408,3 +24408,4 @@ code |
 | 2026-12-10 14:46 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-10 14:49 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-10 14:52 UTC | Exp10053: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-10 14:55 UTC | Exp10053: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
