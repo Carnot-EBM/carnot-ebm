@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.847",
+  "generated_at": "2026-12-10T15:18:16Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 89.0,
+  "experiments_completed": 6,
+  "compute_bound_experiments_count": 3,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10051: Benchmark native flash_attn=True L_pad=1024 complete-service cost on t",
+      "duration_minutes": 49.42,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10050: Execute Carnot's FIRST COMPLETE 4-CELL 2x2 Causal Factorial Disentangl",
+      "duration_minutes": 19.94,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10047: Qualify 14-task V847 contract with read-only historical_contract_input",
+      "duration_minutes": 9.18,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10060: Unconditionally reconcile all 14 V847 outcomes (Exp10047-Exp10060), re",
+      "duration_minutes": 3.62,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10049: Advance Victris FR-11 continuous self-learning from v47_exp10035 to v4",
+      "duration_minutes": 3.44,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Across 89 minutes, 6 experiments completed, including 3 compute-bound tasks. The supplied ranking places Exp10051 ahead of Exp10050 as the longest named compute-bound work. Their elapsed times identify where to investigate, but the blocks contain no phase costs or GPU utilization measurements.",
+  "bottlenecks_identified": [
+    "Exp10051, the native flash-attention complete-service benchmark, has the longest listed compute-bound duration; Exp10050, the causal factorial task, follows. The blocks do not establish why either took that long.",
+    "Timing was reconstructed from disk modification times. Missing phase records prevent separation of setup, computation, verification, and artifact-writing costs.",
+    "The ranked subset does not identify or time the remaining compute-bound experiment, limiting comparison across the compute-bound workload."
+  ],
+  "improvements_suggested": [
+    "Write experiment and phase start/end events to a milestone timing ledger. Include task kind and timing provenance to replace disk-modification-time reconstruction.",
+    "Profile Exp10051 and Exp10050 by phase before changing their execution. Test resumable stages and reuse of unchanged setup where profiles justify them, preserving workload and validation requirements.",
+    "Capture GPU samples linked to compute processes and record monitor availability. Treat missing samples as unknown utilization, and keep synthesis-only GPU inactivity out of bottleneck reports.",
+    "Record concurrently loaded models and the selected runner. Check DualGPURunner engagement only for models actually running in parallel; retain single-GPU execution for single-model tasks.",
+    "Compare equivalent workloads before and after a tooling change before assigning a time-savings estimate."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the phases of Exp10051 and Exp10050, then use the profiles to select a resumable-stage or setup-reuse trial.",
+    "Add process-linked GPU monitoring and persist an explicit unavailable state when collection fails.",
+    "Generate the retrospective from a complete execution ledger that records every task, model concurrency, and runner selection."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "GPU efficiency, concurrent-model execution, and DualGPURunner compliance: no data available this milestone. The GPU monitor was unavailable, so the locked false GPU-idle field cannot establish efficient utilization. Research acceptance and potential savings have no data available this milestone; the required savings value of 0 credits no measured improvement."
+}

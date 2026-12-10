@@ -20821,3 +20821,12 @@ The operational retrospective is in `results/operational_retro_2026_12_846.json`
 Next tooling work: add event and phase timing, verified resumable collection checkpoints, and per-task GPU/concurrency receipts. These are proposals; no runtime behavior or research acceptance status changed in this documentation update.
 
 Validation: focused timing-fallback tests, scoped spec tracing, JSON contract and locked-field checks, append-only documentation checks, protected-file hashes and whitespace lint passed. Whole-repository spec coverage reports missing references in unchanged tests. Reconciliation reported stale document headers; its broad source scan was stopped before completion. No runtime E2E scenario from the plan applies to these documentation-only edits.
+
+
+## 2026-12-10 UTC — Milestone 2026.12.847 operational review recorded
+
+The retrospective is in `results/operational_retro_2026_12_847.json`. It retains the supplied locked fields and ranks Exp10051 and Exp10050 as the longest named compute-bound work. GPU monitoring was unavailable; the retained GPU-idle flag does not establish efficient utilization. The supplied blocks contain no evidence of model concurrency, runner engagement, or research acceptance. Proposed follow-up work adds phase timing, process-linked GPU sampling, and complete execution records. Savings remain unquantified. This entry records operational evidence only and does not close research acceptance criteria.
+
+Validation: artifact structure, locked-field retention, numerical-source checks, append-only checks, protected-file hashes, whitespace lint, and scoped spec tracing passed. Timing-fallback fixture cases passed; cases that depend on historical checkout data failed. Whole-repository spec tracing reports missing references in unchanged tests. Existing document metadata headers are stale. The E2E plan has no runtime scenario applicable to this artifact and prose update.
+
+Reconciliation completed and failed on stale document metadata and the existing global spec-tracing issues. These checks do not change the supplied milestone evidence.

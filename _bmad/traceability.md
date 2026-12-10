@@ -5999,3 +5999,8 @@ The operational artifact and appended research and ops entries record the suppli
 ### Milestone 2026.12.846 — Operational evidence record
 
 `results/operational_retro_2026_12_846.json` records an interpretation of the supplied timing and GPU-state data, with narrative in `docs/research-log.md` and operational notes in `ops/changelog.md` and `ops/status.md`. This documentation-only review preserves all locked fields and changes no requirement, scenario, implementation status or acceptance result. GPU efficiency, concurrent-model runner use and causes of delay remain unverified.
+
+
+## 2026-12-10 UTC — Milestone 2026.12.847 operational evidence review
+
+`results/operational_retro_2026_12_847.json` records the requested interpretation of the supplied timing and GPU-state blocks. The update preserves the locked source fields and adds recommendations for collecting missing phase, GPU, and model-concurrency evidence. Existing requirements and scenarios retain their implementation and acceptance status. No runtime code changes are part of this review. Research acceptance and a savings forecast have no data available this milestone.
