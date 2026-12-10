@@ -24385,3 +24385,4 @@ code |
 | 2026-12-10 02:24 UTC | Exp10036: Collect TAUTOLOGY-clean deterministic du | OK | 105 passed, 1 warning in 51.17s |
 | 2026-12-10 03:05 UTC | Exp10037: Collect TAUTOLOGY-clean deterministic du | OK | 105 passed, 1 warning in 50.39s |
 | 2026-12-10 03:49 UTC | Exp10038: Collect TAUTOLOGY-clean deterministic du | OK | 105 passed, 1 warning in 67.84s (0:01:07) |
+| 2026-12-10 04:22 UTC | Exp10039: Admit all 510 unexposed span-labeled let | OK | 95 passed, 1 warning in 35.66s |
