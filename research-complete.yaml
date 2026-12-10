@@ -99169,3 +99169,117 @@ milestones:
       V845'
     deliverable: results/experiment_10018_v844_capstone.json
     result: OK
+- id: 2026.12.845
+  title: V844 Retained Dual Runtimes (Exp9774 L_pad=512 & Exp9981 L_pad=1024) & 13-Source Transfer Heads (Exp10012 Wikipedia
+    through Exp9799 General), Unexposed Open-Domain Truthfulness Authority (TruthfulQA, 816 Balanced Unique-Question Items,
+    38 Categories, token_len_auroc=0.5142, Zero Overlap, Closing Open-Domain k=1 Singleton to k=2), Nested-shard_spec 3-Shard
+    L_pad=512 Logits & 816-Item Admission, Sealed TEST300 Audit with Betting e-CRC (arXiv:2606.29054) + SLICE Conformal E-Values
+    (arXiv:2610.13855) + Incremental Energy Fusion, Shifted Self-Learning (General vs Wikipedia -> TruthfulQA), Native Cost
+    + First Causal Same-Cohort L_pad=512->1024 Configuration-Shift Audit (arXiv:2610.28937), Zero-Unsafe 24-Head Pure-Rust
+    Parity, 14-Benchmark Regime & Energy-Fusion Synthesis (V828-V845, N=4,100), and Victris v46 (e-CRC / SLICE / Inference-Time
+    Model Shift / Neuromorphic Constraint Compilation 2611.25352)
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-10'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp10019-contract
+    title: 'Exp10019: Qualify 14-task V845 contract with read-only historical_contract_inputs.py (V780-V844 isolation), nested-shard_spec
+      TAUTOLOGY prevention, runner-entry dict phase_timings_s, unified verifier_check, explicit random_seed/reproducibility_checksum,
+      and retain 15 passed upstream assets (Exp9774 L_pad=512 runtime + Exp9981 L_pad=1024 runtime + all 13 passed transfer
+      head authorities Exp10012 Wikipedia through Exp9799 General) plus all 13 prior sealed audits and V844 lineage'
+    deliverable: results/experiment_10019_v845_contract.json
+    result: OK
+  - id: exp10020-truthfulqa-cohort-authority
+    title: 'Exp10020: Seal 816 completely unexposed unique-question balanced TruthfulQA items (<=512 Qwen3.8-27B tokens, 38
+      misconception categories, Adversarial vs Non-Adversarial, deterministic closest-length incorrect pairing with token_len_auroc=0.5142,
+      0 shingle overlap vs V823-V844, TRAIN300/CAL216/TEST300, 3 equal 272-item shards, sealed TEST300 evaluator vault) closing
+      the open-domain k=1 singleton gap'
+    deliverable: results/experiment_10020_v845_truthfulqa_cohort_authority.json
+    result: OK
+  - id: exp10021-victris-ecrc-slice-model-shift
+    title: 'Exp10021: Advance Victris FR-11 continuous self-learning from v45_exp10007 to v46_exp10021 with Betting-Based
+      e-CRC Certification Phase-Diagram Controller (arXiv:2606.29054), SLICE Sequential Conformal E-Value Test Martingale
+      (arXiv:2610.13855), Inference-Time Model Shift Auditor (arXiv:2610.28937), Neuromorphic Constraint-Compilation Transition
+      Guard (arXiv:2611.25352), and 46-generation Conformal Elo under the external 1000 ms reply budget only'
+    deliverable: results/experiment_10021_v845_victris_ecrc_slice_model_shift.json
+    result: OK
+  - id: exp10022-truthfulqa-logits-a
+    title: 'Exp10022: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3.8-27B GPU1 logits for TruthfulQA
+      Shard A (nested shard_spec 0:272, 272 items, 544 collection + 2 spot-check = 546 live forwards, 28 raw .npy pairs, 0.0
+      spot-check error, sidecar atomic resume, task-linked GPU telemetry, zero label access)'
+    deliverable: results/experiment_10022_v845_truthfulqa_logits_a.json
+    result: OK
+  - id: exp10023-truthfulqa-logits-b
+    title: 'Exp10023: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3.8-27B GPU1 logits for TruthfulQA
+      Shard B (nested shard_spec 272:544, 272 items, 544 collection + 2 spot-check = 546 live forwards, 28 raw .npy pairs,
+      0.0 spot-check error, sidecar atomic resume, task-linked GPU telemetry, zero label access)'
+    deliverable: results/experiment_10023_v845_truthfulqa_logits_b.json
+    result: OK
+  - id: exp10024-truthfulqa-logits-c
+    title: 'Exp10024: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3.8-27B GPU1 logits for TruthfulQA
+      Shard C (nested shard_spec 544:816, 272 items, 544 collection + 2 spot-check = 546 live forwards, 28 raw .npy pairs,
+      0.0 spot-check error, sidecar atomic resume, task-linked GPU telemetry, zero label access)'
+    deliverable: results/experiment_10024_v845_truthfulqa_logits_c.json
+    result: OK
+  - id: exp10025-truthfulqa-admission
+    title: 'Exp10025: Admit all 816 unexposed TruthfulQA L_pad=512 dual-pass items across Shards A/B/C (Exp10022-Exp10024),
+      cold-recompute all 84 raw .npy pairs in float64 (diff<=1e-12), derive symmetric CGM + Semantic-Energy + Spilled-Energy
+      + CORTEX + GURI + SHARS + PACE + Configuration-Shift features with zero label access, and publish hashed static/online
+      views'
+    deliverable: results/experiment_10025_v845_truthfulqa_admission.json
+    result: OK
+  - id: exp10026-truthfulqa-prospective-energy
+    title: 'Exp10026: Fit and seal 24 prospective TruthfulQA item arms (10 in-domain incl. localized_contrastive_energy, probability_length_rich,
+      combined_rich, symmetric cgm_semantic_energy vs cgm_prob_control, touckan_energy [2610.29909], kan_tsl_energy, svgp_kan_energy,
+      legacy_raw_energy, length_only + 14 unchanged zero-shot heads from all 13 retained authorities Exp10012 Wikipedia through
+      Exp9799 General) on TRAIN300/CAL216 with Betting-Based e-CRC & Empirical Bernstein (arXiv:2606.29054), SLICE Conformal
+      E-Values (arXiv:2610.13855), and Pure-CAL216 FST-CP/HG-CRC/DS-CP/CSA/CLIFT/e-Closure'
+    deliverable: results/experiment_10026_v845_truthfulqa_prospective_energy.json
+    result: OK
+  - id: exp10027-truthfulqa-shifted-self-learning
+    title: 'Exp10027: Run TAUTOLOGY-clean same-regime vs cross-domain FR-11 shifted continuous self-learning (V828 HaluEval/general
+      open-domain prior vs V844 lettucedetect-wikipedia grounded-factual prior -> TruthfulQA STREAM300, 10 delayed blocks
+      of 30) with KAN-CL (2605.12306), non-interfering SLICE conformal e-value martingale shift detector (arXiv:2610.13855)
+      & Betting e-CRC (arXiv:2606.29054) / PACE / 2608.01460 / UP-OCP / OLCP / IPW-OCP shadows, and real E2E-020 exit-73 crash
+      recovery (0.0 diff)'
+    deliverable: results/experiment_10027_v845_truthfulqa_shifted_self_learning.json
+    result: OK
+  - id: exp10028-truthfulqa-decision-audit
+    title: 'Exp10028: Authenticate Exp10026/Exp10027 seals, open Exp10020 TruthfulQA TEST300 labels once (N=300, 10,000 paired
+      bootstrap draws, seed=10020), audit Open-Domain GAP-ORACLE-DISTINCT, Incremental Energy Fusion (combined_rich vs probability_length_rich),
+      Betting e-CRC vs Empirical Bernstein vs Pure-CAL216 FST-CP phase diagram (arXiv:2606.29054), SLICE conformal e-values
+      (arXiv:2610.13855), symmetric CGM, TOUCKAN, Adversarial vs Non-Adversarial & TRACT length tertiles, 13-source transfer,
+      and shifted self-learning'
+    deliverable: results/experiment_10028_v845_truthfulqa_decision_audit.json
+    result: OK
+  - id: exp10029-truthfulqa-complete-cost-and-pad-shift
+    title: 'Exp10029: Benchmark native flash_attn=True L_pad=512 complete-service cost across 3 fresh GPU1 processes (first
+      100 TruthfulQA TEST300 items, 600 forwards, 0.0 drift, 100% parity, shared-prep A/B 0.0 diff) AND execute Carnot''s
+      FIRST causal same-cohort Inference-Time Configuration-Shift audit (arXiv:2610.28937 / 2608.01460) running the exact
+      same 100 items under retained Exp9981 L_pad=1024 (200 forwards, zero domain/cohort/CAL confounding, label_access_count=0),
+      plus updated 2026 external HW/Rust map (incl. 2611.25352)'
+    deliverable: results/experiment_10029_v845_truthfulqa_complete_cost_and_pad_shift.json
+    result: OK
+  - id: exp10030-truthfulqa-rust-parity
+    title: 'Exp10030: Implement TAUTOLOGY-clean zero-unsafe pure-Rust TruthfulQA 24-head item scorer (10 in-domain incl. CGM
+      energy & TOUCKAN [2610.29909] + 14 unchanged zero-shot heads from all 13 retained authorities) plus Betting-Based e-CRC
+      & Empirical Bernstein (arXiv:2606.29054), SLICE Conformal E-Values (arXiv:2610.13855), and Pure-CAL216 FST-CP/HG-CRC/DS-CP/CSA/CLIFT/e-Closure
+      parity in crates/carnot-core/src/bin/contrastive_energy_10030.rs proving <=1e-12 float64 parity across all 816 items'
+    deliverable: results/experiment_10030_v845_truthfulqa_rust_parity.json
+    result: OK
+  - id: exp10031-fourteen-benchmark-regime-synthesis
+    title: 'Exp10031: Execute SHA256-authenticated, read-only 14-benchmark cross-domain, cross-length & incremental energy-fusion
+      regime synthesis (V828-V845, N=4,100 sealed TEST items, label_access_count=0): move open-domain ungrounded from singleton
+      k=1 to k=2, add first 14-benchmark DerSimonian-Laird meta-analysis of combined_rich vs probability_length_rich (incremental
+      energy fusion), integrate Exp10029 causal same-cohort L_pad=512->1024 padding-shift audit (arXiv:2610.28937 / 2608.01460),
+      synthesize Betting e-CRC (2606.29054) vs FST-CP, CGM k=3, leave-one-out sensitivity, and 14x14 transfer matrix'
+    deliverable: results/experiment_10031_v845_fourteen_benchmark_regime_synthesis.json
+    result: OK
+  - id: exp10032-capstone
+    title: 'Exp10032: Unconditionally reconcile all 14 V845 outcomes (Exp10019-Exp10032), recompute stable G1-G4 via publication_gate.py
+      --json, preserve V789-V844 lineage read-only (56 milestones), integrate TruthfulQA TEST300 audit + Betting e-CRC (2606.29054)
+      + SLICE (2610.13855), first causal same-cohort L_pad=512->1024 Configuration-Shift audit (2610.28937), zero-unsafe 24-head
+      pure-Rust parity, 14-benchmark cross-domain & energy-fusion synthesis (N=4,100), and Victris v46, assert milestone==2026.12.845,
+      task_id & integer random_seed on every row, and freeze honest continuation boundaries for V846'
+    deliverable: results/experiment_10032_v845_capstone.json
+    result: OK
