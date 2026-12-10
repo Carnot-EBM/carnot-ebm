@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.846",
+  "generated_at": "2026-12-10T09:31:10Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 242.6,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10043: Benchmark native flash_attn=True L_pad=1024 complete-service cost on l",
+      "duration_minutes": 62.83,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10038: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 32.8,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10036: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 29.93,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10037: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=1024 frozen Qwen",
+      "duration_minutes": 28.25,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10039: Admit all 510 unexposed span-labeled lettucedetect-code-agent items ac",
+      "duration_minutes": 17.6,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.12.846 completed 13 experiments in 242.6 minutes, including 5 compute-bound tasks. Exp10043 was the longest listed compute-bound task at 62.83 minutes, followed by Exp10038 at 32.8, Exp10036 at 29.93 and Exp10037 at 28.25 minutes. The supplied evidence cannot explain the elapsed times or establish GPU efficiency or DualGPURunner engagement.",
+  "bottlenecks_identified": [
+    "Elapsed-time concentration: the native flash-attention complete-service benchmark Exp10043 leads the listed compute-bound tasks, followed by deterministic dual-pass collection in Exp10038, Exp10036 and Exp10037. Task titles identify the work; no phase timings establish why it took that long.",
+    "Timing attribution gap: the supplied timings use disk-mtime reconstruction after the live git-log path found no commits. They do not separate model loading, inference, evidence writing, validation or orchestration costs, so a cause of delay cannot be assigned.",
+    "GPU observability gap: GPU monitor not available; utilization efficiency has no data available this milestone. The locked gpu_idle_on_compute_bound_tasks=false value is preserved and does not establish observed utilization.",
+    "Concurrency evidence gap: no data available this milestone on concurrent model counts or DualGPURunner engagement. Dual-pass collection alone does not establish concurrent models, and no runner-engagement failure can be substantiated."
+  ],
+  "improvements_suggested": [
+    "Write experiment-linked monotonic start/end events and phase timings for model loading, inference, evidence writing and validation; retain clearly labeled disk-mtime reconstruction as a fallback.",
+    "Capture timestamped per-task GPU utilization and memory observations. Report unavailable monitoring as unknown so compute-bound classification cannot substitute for utilization evidence.",
+    "Record concurrent model count, device assignment and selected runner in compute-task receipts. Check DualGPURunner engagement when multiple models are loaded in parallel; allow single-model inference to use one GPU.",
+    "Add resumable checkpoints keyed by frozen-input, model, tokenizer and execution-configuration hashes for deterministic collection. Reuse verified checkpoints only when task semantics and clean evidence boundaries are preserved, and retain setup/cache costs in complete-service accounting."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument Exp10043 and the listed deterministic collection tasks with phase timers before choosing an execution optimization; elapsed duration alone cannot identify the costly phase.",
+    "Provide verified, resumable collection checkpoints so interrupted work can continue without repeating completed collection; measure the effect before forecasting savings.",
+    "Attach GPU telemetry availability, observed utilization, concurrent model counts and runner selection to each compute-task receipt so utilization and parallel-runner checks have direct evidence."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime reconstruction supports elapsed-time ranking but leaves phase causes and hardware behavior unobserved. estimated_time_savings_pct is 0 because no measured optimization comparison supports a quantified forecast; potential savings have no data available this milestone. The research-log range covers only the supplied named timing entries; the complete milestone range and research acceptance have no data available this milestone."
+}

@@ -8236,3 +8236,11 @@ Completed experiments do not establish research acceptance, and the available da
 - theme: Execution cost of native flash-attention benchmarking and deterministic dual-pass collection.
 - key result: Exp10029 was the longest listed compute-bound task at 19.1 minutes; runtime causes, GPU efficiency, and parallel-model runner compliance remain undetermined because the required telemetry is unavailable.
 - acceptance: no data available this milestone; criteria met and total criteria were not supplied.
+
+
+### Milestone 2026.12.846
+
+- exp_range: exp10036-exp10043 (bounds of the supplied named timing entries only; the full milestone range has no data available this milestone)
+- theme: Execution cost and observability for native flash-attention benchmarking and deterministic frozen-model collection.
+- key result: Exp10043 was the longest listed compute task at 62.83 minutes; missing phase and GPU observations prevent a causal explanation or utilization verdict.
+- acceptance: unknown/unknown criteria met — no data available this milestone.

@@ -5238,3 +5238,12 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | Turn | Start | End | Description | Tokens |
 |------|-------|-----|-------------|--------|
 | 1 | 2026-12-09T15:25:56Z | 2026-12-09T15:41:46Z | Plan milestone 2026.12.845 (Exp10019-Exp10032): audit V844 outcomes (13/13 clean passes in 190.1 min, zero adversarial flags; Exp10014 combined_rich +2.23pp AUROC / +0.0242 Brier & alpha=0.10 FST-CP 120/300 at 2.50% error, cgm_semantic_energy +14.15pp AUROC, acl vs fever +35.68pp transfer, Exp10015 first qualified native L_pad=1024 cost 5.78x Amdahl ceiling, Exp10016 23-head zero-unsafe Rust parity 6.66e-16, Exp10017 13-benchmark synthesis exposing open-domain k=1 singleton, missing causal same-cohort pad shift, and un-meta-analyzed combined_rich fusion), verify cached TruthfulQA (817 unique questions, 38 categories, 0 overlap, token_len_auroc=0.5142, max_tok=71), scan primary arXiv and all six secondary channels (2606.29054 Betting e-CRC, 2610.28937 NeurIPS 2026 Inference-Time Model Shift, 2610.13855 SLICE conformal e-values, 2611.25352 Neuromorphic Constraint Compilation), append `research-references.md`, preserve V844 design and queue byte-for-byte, emit matching 14-task `research-roadmap-next.yaml` (`sha256:c6e69d60...`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:440f2852...`) with exact byte-for-byte embedded YAML parity, pass all five linters (`exclusion_manifest_lint.py`, `harness_fit_lint.py`, `overdue_priority_lint.py --strict`, `audit_roadmap_gates.py`, `canonical_url_lint.py`), and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
+
+
+## Session: Milestone 2026.12.846 operational retrospective
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| current | 2026-12-10T09:32:08Z (first recorded clock reading) | 2026-12-10T09:36:58Z | User-requested retrospective and appended documentation completed; focused checks passed; repository-wide spec gaps and stale headers remain. | unavailable |
+
+Session summary: authoritative token counts and costs are unavailable because the prescribed `scripts/session-metrics.py` is absent. The task start preceded the first recorded clock reading, so full cycle time is unmeasured. Runtime E2E scenarios were not applicable; broad reconciliation stopped after reporting stale headers.
