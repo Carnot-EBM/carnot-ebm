@@ -1,0 +1,608 @@
+{
+  "MODEL_SPECS": [],
+  "ai2science_cohort_authority_ready_score": 0,
+  "answer_len_auroc": null,
+  "authentication_error": "source/tokenizer authentication failed",
+  "duration_s": 205.4679194050841,
+  "evaluator_vault_reference": null,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10048,
+  "forward_passes": 0,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ai2science_cohort_authority_10048.py,/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "tests/python/test_v847_ai2science_cohort_authority_10048.py",
+        "-q"
+      ],
+      "deadline_monotonic_s": 2206574.159682823,
+      "deadline_s": 299.9998837118037,
+      "duration_s": 14.649807729758322,
+      "ended_monotonic_s": 2206288.809606841,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "owned_tests",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447030,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/owned_tests-797dccfeb30947d598c1bdbae11979df/receipt.json",
+        "sha256": "sha256:4c97546bce25ae347fdce3b392538c377bf67894a9bdf34457c4fe4dc7f18bc7"
+      },
+      "reproducibility_checksum": "sha256:260d62200be05bcc9f9b3196fc11b783d5ce8daf9def6741f1d2996dde6c268f",
+      "started_monotonic_s": 2206274.159799111,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/owned_tests-797dccfeb30947d598c1bdbae11979df/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/owned_tests-797dccfeb30947d598c1bdbae11979df/stdout",
+      "stdout_sha256": "sha256:ffa5cc5640cb192b6774997831f81dcc6d9bb1d6b0597670a7ef4bfd8dbb7ad9",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "executed_tests": [
+        "tests/python/test_v847_ai2science_cohort_authority_10048.py"
+      ],
+      "importers": [],
+      "name": "ast_importer_check",
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "check",
+        "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+        "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py",
+        "tests/python/test_v847_ai2science_cohort_authority_10048.py"
+      ],
+      "deadline_monotonic_s": 2206468.813158374,
+      "deadline_s": 179.9999301088974,
+      "duration_s": 0.01585715403780341,
+      "ended_monotonic_s": 2206288.829085419,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "ruff",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447345,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/ruff-f7b5471665ad43c588cbcee24a9cb8a7/receipt.json",
+        "sha256": "sha256:d740edc95d16d6bbbc5d8479ce30e43f0e4d784b8641625bbd4c15d7fbf4e727"
+      },
+      "reproducibility_checksum": "sha256:c95b7987064c3eea8cb6e7448a2ac6fcadbab6371fc44982c13259e31e1d49ba",
+      "started_monotonic_s": 2206288.813228265,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/ruff-f7b5471665ad43c588cbcee24a9cb8a7/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/ruff-f7b5471665ad43c588cbcee24a9cb8a7/stdout",
+      "stdout_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+        "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py",
+        "tests/python/test_v847_ai2science_cohort_authority_10048.py"
+      ],
+      "deadline_monotonic_s": 2206468.830912858,
+      "deadline_s": 179.9999136775732,
+      "duration_s": 0.01561851566657424,
+      "ended_monotonic_s": 2206288.846617696,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "format",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447382,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/format-9dd9a713e7f74b8c918823d234487c67/receipt.json",
+        "sha256": "sha256:e94a0691b65a4d0d8aabd9e199df640371242c875cf73351b21e42aea6364068"
+      },
+      "reproducibility_checksum": "sha256:4043583d1ac3355456c06ef4e01784c497e481baa745d56eda795fab0435fa00",
+      "started_monotonic_s": 2206288.83099918,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/format-9dd9a713e7f74b8c918823d234487c67/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/format-9dd9a713e7f74b8c918823d234487c67/stdout",
+      "stdout_sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+        "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py"
+      ],
+      "deadline_monotonic_s": 2206468.847815463,
+      "deadline_s": 179.9999170950614,
+      "duration_s": 0.5652207173407078,
+      "ended_monotonic_s": 2206289.413119085,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "mypy",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447419,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/mypy-b775328e875e4de598b34d5b5cba588a/receipt.json",
+        "sha256": "sha256:5bd87142b18aace4a65031931e8e435bb018edc0c509da0af1f182859520fde9"
+      },
+      "reproducibility_checksum": "sha256:7730f10bbc78261809cc7ec2d9d5a76810ad7bf2a4fcfd1df09b5d7c7a647645",
+      "started_monotonic_s": 2206288.847898368,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/mypy-b775328e875e4de598b34d5b5cba588a/stderr",
+      "stderr_sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/mypy-b775328e875e4de598b34d5b5cba588a/stdout",
+      "stdout_sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v847_ai2science_cohort_authority_10048.py"
+      ],
+      "deadline_monotonic_s": 2206469.536678114,
+      "deadline_s": 179.99991060281172,
+      "duration_s": 0.03214781079441309,
+      "ended_monotonic_s": 2206289.568915322,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "spec_coverage",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447422,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/spec_coverage-e472bc0215cf45bb9a59c24710373f7e/receipt.json",
+        "sha256": "sha256:7dd8b0ba9c52a22e4713026fdc66dc4017e4918fce8a8d7837f2949757fa61f1"
+      },
+      "reproducibility_checksum": "sha256:3376bbf29a3c2b1e5fa43ff94b3469ccfe8a7afcfe0f6172686cf8ff14759097",
+      "started_monotonic_s": 2206289.536767511,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/spec_coverage-e472bc0215cf45bb9a59c24710373f7e/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/gates/spec_coverage-e472bc0215cf45bb9a59c24710373f7e/stdout",
+      "stdout_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+            "statements": 219
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py",
+            "statements": 167
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "name": "outside_checkout_cold_replay",
+      "passed": false,
+      "reason": "Source authentication blocked sealing"
+    },
+    {
+      "name": "cohort_admission",
+      "passed": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "--json",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/candidate.json"
+      ],
+      "critical_count": 0,
+      "deadline_monotonic_s": 2206469.588310854,
+      "deadline_s": 179.99992194306105,
+      "duration_s": 0.1645017210394144,
+      "ended_monotonic_s": 2206289.752890632,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "loaded": true,
+      "max_severity": -1,
+      "milestone": "2026.12.847",
+      "name": "verifier_check",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447423,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/adversarial_verify-a91de47491f4495fb04205a421fc0142/receipt.json",
+        "sha256": "sha256:17cd5c7baa803e5f3ddc9f20c81bfec754b5133b605143b566162b7e7e3187d2"
+      },
+      "reproducibility_checksum": "sha256:5f9515057e961606a22ea26442f63e854e0904a16602266cb3cc31f4326b2d86",
+      "started_monotonic_s": 2206289.588388911,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/adversarial_verify-a91de47491f4495fb04205a421fc0142/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/adversarial_verify-a91de47491f4495fb04205a421fc0142/stdout",
+      "stdout_sha256": "sha256:80f3b25bd32be9cb6eca0b5a6afc52bb5ba09ec6b7b78559d9d76df525dd6515",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false,
+      "warning_count": 0
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/candidate.json"
+      ],
+      "deadline_monotonic_s": 2206469.754690129,
+      "deadline_s": 179.99994545802474,
+      "duration_s": 0.11454468499869108,
+      "ended_monotonic_s": 2206289.869289356,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10048,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.847",
+      "name": "row_lint",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 447424,
+      "ppid": 446966,
+      "random_seed": 10048,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/row_lint-84e3cc12e579439bbe02dbd52505511f/receipt.json",
+        "sha256": "sha256:b3412d93dbd1cb2877866a14b37370e919f98f27ca9c5ea59ffdec3cd1fd797a"
+      },
+      "reproducibility_checksum": "sha256:ebc345d86e8ac5a0156a792a247e6d24f7a69b6e4015b88633a8bea44253528f",
+      "started_monotonic_s": 2206289.754744671,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/row_lint-84e3cc12e579439bbe02dbd52505511f/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/artifact_gates/row_lint-84e3cc12e579439bbe02dbd52505511f/stdout",
+      "stdout_sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f",
+      "task_id": "exp10048-ai2science-cohort-authority",
+      "timed_out": false
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [],
+    "hard_time_limit_s": 180,
+    "observed_test_failures": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "deadline_monotonic_s": 2206349.871433409,
+        "deadline_s": 59.999870656989515,
+        "duration_s": 59.07702647289261,
+        "ended_monotonic_s": 2206348.948589225,
+        "exit_code": 0,
+        "expected_exit": 0,
+        "experiment_id": 10048,
+        "gate_policy": "current_milestone_only_v1",
+        "milestone": "2026.12.847",
+        "name": "historical_e2e",
+        "normal_exit": true,
+        "passed": true,
+        "pid": 447425,
+        "ppid": 446966,
+        "random_seed": 10048,
+        "receipt_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/historical_e2e-4b83decbee534bdfa36a79eac894051e/receipt.json",
+          "sha256": "sha256:774e476cfb1683a46d3e6a763110d246ffed39601349136c623b02adec3ed98b"
+        },
+        "reproducibility_checksum": "sha256:8e376725b214a084dc11308fdfdaa7eb1b5ad0ca862cad3d1de6cecf14a85c67",
+        "started_monotonic_s": 2206289.871562752,
+        "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/historical_e2e-4b83decbee534bdfa36a79eac894051e/stderr",
+        "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/historical_e2e-4b83decbee534bdfa36a79eac894051e/stdout",
+        "stdout_sha256": "sha256:a73120c36e45376ca79493cb8b5e90eac994812fca7ba84996d07529f0985d73",
+        "task_id": "exp10048-ai2science-cohort-authority",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "deadline_monotonic_s": 2206469.871438318,
+        "deadline_s": 120.91916444897652,
+        "duration_s": 120.73243014281616,
+        "ended_monotonic_s": 2206469.684704012,
+        "exit_code": -9,
+        "expected_exit": 0,
+        "experiment_id": 10048,
+        "gate_policy": "current_milestone_only_v1",
+        "milestone": "2026.12.847",
+        "name": "repository_health",
+        "normal_exit": false,
+        "passed": false,
+        "pid": 448821,
+        "ppid": 446966,
+        "random_seed": 10048,
+        "receipt_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/repository_health-8982ab7a032e44b093cd9315385fc30f/receipt.json",
+          "sha256": "sha256:6d84168dee33e5376de86c109d9a3063b78661d8384f9b2afc6bca83c1a8cfe8"
+        },
+        "reproducibility_checksum": "sha256:18968b19e3ecc37064768a7d9c2cd4b475381e1038ce74f24eff89e0b8e2d5f2",
+        "started_monotonic_s": 2206348.952273869,
+        "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/repository_health-8982ab7a032e44b093cd9315385fc30f/stderr",
+        "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/health/repository_health-8982ab7a032e44b093cd9315385fc30f/stdout",
+        "stdout_sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4",
+        "task_id": "exp10048-ai2science-cohort-authority",
+        "timed_out": true
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 179.81582294404507
+  },
+  "honest_verdict": "blocked: source bytes differ from the approved digest",
+  "inference_substrate": "authenticated_gguf_vocabulary_only",
+  "inference_substrate_class": "no_model_load",
+  "item_count": 0,
+  "max_token_length": null,
+  "methodology": "Authenticate official ARC-Challenge sources and frozen Qwen vocabulary. Use no inference. Pair each correct choice with its closest wrong token length. Scan all retained V823-V846 rosters with bounded twelve-word shingles. Select seed10048 balanced TRAIN360, CAL240, TEST300 from official splits. Seal public roles before exclusive TEST vault creation. Keep the retained vault unopened. Replay from authenticated sources outside checkout. Register Expert/Science MCQA k=2. Measure no detector efficacy; pretraining exposure remains unknown.",
+  "milestone": "2026.12.847",
+  "official_split_purity_summary": {},
+  "outside_checkout_cold_replay": {
+    "name": "outside_checkout_cold_replay",
+    "passed": false,
+    "reason": "Source authentication blocked sealing"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+        "statements": 219
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py",
+        "statements": 167
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "expected_sha256": "sha256:62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "hash_matched": true,
+      "observed_sha256": "sha256:62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "unit_id": "test"
+    },
+    {
+      "expected_sha256": "sha256:395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "hash_matched": true,
+      "observed_sha256": "sha256:395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "unit_id": "validation"
+    },
+    {
+      "expected_sha256": "sha256:e488c1587ffdcfc8443f55c653488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "hash_matched": false,
+      "observed_sha256": "sha256:e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "unit_id": "train"
+    }
+  ],
+  "phase_timing_basis": "Append-only disjoint monotonic spans initialized at runner entry; final publication span ends before canonical serialization",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.28421243000775576,
+      "end_s": 25.651979863177985,
+      "start_s": 25.36776743317023
+    },
+    "cold_replay": {
+      "duration_s": 8.663209155201912e-05,
+      "end_s": 25.36776743317023,
+      "start_s": 25.367680801078677
+    },
+    "compute": {
+      "duration_s": 9.146928926929832,
+      "end_s": 9.364763940218836,
+      "start_s": 0.21783501328900456
+    },
+    "health_run": {
+      "duration_s": 179.81588487979025,
+      "end_s": 205.46786474296823,
+      "start_s": 25.651979863177985
+    },
+    "input_load": {
+      "duration_s": 0.002641556318849325,
+      "end_s": 0.21783501328900456,
+      "start_s": 0.21519345697015524
+    },
+    "launch": {
+      "duration_s": 0.21519345697015524,
+      "end_s": 0.21519345697015524,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 16.00291686085984,
+      "end_s": 25.367680801078677,
+      "start_s": 9.364763940218836
+    },
+    "publication": {
+      "duration_s": 5.466211587190628e-05,
+      "end_s": 205.4679194050841,
+      "start_s": 205.46786474296823
+    }
+  },
+  "prior_exposure_overlap_count": null,
+  "public_roster_reference": null,
+  "question_len_auroc": null,
+  "random_seed": 10048,
+  "reproducibility_checksum": "sha256:0305f4b5e6fcbb45e9451b25317af6da18bee72b7439cdf83ea1deb672113f91",
+  "requested_item_count": 900,
+  "requested_split_counts": {
+    "CAL240": 240,
+    "TEST300": 300,
+    "TRAIN360": 360
+  },
+  "rows": [
+    {
+      "expected_sha256": "sha256:62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "hash_matched": true,
+      "observed_sha256": "sha256:62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "unit_id": "test"
+    },
+    {
+      "expected_sha256": "sha256:395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "hash_matched": true,
+      "observed_sha256": "sha256:395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "unit_id": "validation"
+    },
+    {
+      "expected_sha256": "sha256:e488c1587ffdcfc8443f55c653488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "hash_matched": false,
+      "observed_sha256": "sha256:e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "unit_id": "train"
+    }
+  ],
+  "run_date": "2026-12-10",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "pid": 446966,
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "runner": "v847_ai2science_cohort_cpu",
+    "source_paths": [
+      "python/carnot/reporting/ai2science_cohort_authority_10048.py",
+      "scripts/experiments/experiment_10048_v847_ai2science_cohort_authority.py"
+    ]
+  },
+  "scientific_efficacy_measured": false,
+  "shard_boundaries": {
+    "a": [
+      0,
+      450
+    ],
+    "b": [
+      450,
+      900
+    ]
+  },
+  "source_references": {
+    "test": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/datasets--allenai--ai2_arc/blobs/62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "sha256": "sha256:62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+    },
+    "train": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/datasets--allenai--ai2_arc/blobs/e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "sha256": "sha256:e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb"
+    },
+    "validation": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/datasets--allenai--ai2_arc/blobs/395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "sha256": "sha256:395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    }
+  },
+  "split_counts": {},
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {},
+    "role": "gguf_tokenizer_metadata_only",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2206264.219391199,
+    "utc_clock": "time.time",
+    "utc_origin": "2026-12-10T12:39:14.453841+00:00"
+  },
+  "task_id": "exp10048-ai2science-cohort-authority",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-10T12:42:39.921788+00:00",
+    "monotonic_end_s": 2206469.687310604,
+    "monotonic_start_s": 2206264.219391199,
+    "started_at_utc": "2026-12-10T12:39:14.453841+00:00",
+    "wall_time_s": 205.4679194050841
+  },
+  "unique_question_count": 0,
+  "verdict_class": "blocked",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10048_v847_ai2science_cohort_authority/invocations/1796906354668140236/work.json",
+    "sha256": "sha256:e31f2d9d1b3c5a369e27b4344d566e120010a3935c1e26826e99a3e813645392"
+  }
+}
