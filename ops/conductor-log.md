@@ -24399,3 +24399,4 @@ code |
 | 2026-12-10 10:57 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
 | 2026-12-10 11:36 UTC | Plan milestone 2026.12.847 | OK | 14 tasks proposed |
 | 2026-12-10 11:55 UTC | Milestone 2026.12.847 activated | OK | 14 tasks queued |
+| 2026-12-10 12:28 UTC | Exp10047: Qualify 14-task V847 contract with read- | OK | 232 passed, 1 warning in 295.26s (0:04:55) |
