@@ -1,0 +1,2398 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_features_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/full.json",
+    "sha256": "sha256:de62353105aa9ece2f22b922a52656335d601ea5ebd2f29d4531503924967462"
+  },
+  "admitted_token_traces_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/traces.json",
+    "sha256": "sha256:d1f74adf70586674280e523c8ed992b3ac93ab2f1443b356d0cf81ae7fb43cd3"
+  },
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/codeagent_admission_10039.py",
+      "sha256": "sha256:e750f86f0926cde62245822aa78e2a5eaf907caa99110ff567ac1b6a55752065"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+      "sha256": "sha256:7a349e1d426ffe5721d1c28e8caa8709492ba9975c542b6a4d0e791618b0a74f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v846_codeagent_admission_10039.py",
+      "sha256": "sha256:a2649f6267cf891895ae673fcd70288017d674da1151f8e14e1c0622c3c861d8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v846-codeagent-admission-10039/spec.md",
+      "sha256": "sha256:d55b02acce0d51b36b37a154e1207017b713563e6bf2dd110ecd17de02805fb3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/wiki_admission_10011.py",
+      "sha256": "sha256:1c4790a6aa7c3950f78a2cb9a01956b7803c2e6ee2d54ebccc35c68e47f7f0f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_admission_9919.py",
+      "sha256": "sha256:cf6660464da902f7ac2f2dab452a1d48872044b746a33d037c12be91e71c3f5d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_admission_9893.py",
+      "sha256": "sha256:ea12e984de881f35b0a0686ae75dbdcbbd5cb38256dcb593b79122dc49bb9598"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/current_work_receipt.py",
+      "sha256": "sha256:4d2698a7334c53c6306f1f65581575967bc649539c4bef00eefdfb5edafec9b7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    }
+  ],
+  "codeagent_admission_ready_score": 1,
+  "cold_recompute_max_abs_diff": 0.0,
+  "config_shift_feature_summary": {
+    "configuration_perturbation_measured": false,
+    "conformal_coverage_measured": false,
+    "covariance_ridge": 1e-06,
+    "covariate_names": [
+      "log_context_prefix_tokens",
+      "log_question_prefix_tokens",
+      "log_context_utf8_bytes",
+      "log_question_utf8_bytes",
+      "context_prefix_token_diversity"
+    ],
+    "reference_covariance": [
+      [
+        0.2793980402345284,
+        0.009031996102613531,
+        0.3626322657404903,
+        0.009807197442119784,
+        -0.044236329642196606
+      ],
+      [
+        0.009031996102613531,
+        0.09146736555323108,
+        0.011041298545540658,
+        0.10723195516338774,
+        0.0020196056064922564
+      ],
+      [
+        0.3626322657404903,
+        0.011041298545540658,
+        0.5007891230694145,
+        0.015687155595980773,
+        -0.05472663717084865
+      ],
+      [
+        0.009807197442119784,
+        0.10723195516338774,
+        0.015687155595980773,
+        0.1404917046284448,
+        0.0038399756571675624
+      ],
+      [
+        -0.044236329642196606,
+        0.0020196056064922564,
+        -0.05472663717084865,
+        0.0038399756571675624,
+        0.010296368242405903
+      ]
+    ],
+    "reference_mean": [
+      6.184303386438519,
+      4.02132749953121,
+      7.3688609573233,
+      5.368467363552052,
+      0.4236399112356203
+    ],
+    "reference_role": "TRAIN180",
+    "runtime_configuration_count": 1,
+    "split_statistics": {
+      "CAL150": {
+        "mean": [
+          6.1895289709157595,
+          4.051350066493042,
+          7.35533404372415,
+          5.408191056736138,
+          0.42303998499739476
+        ],
+        "relative_mahalanobis_quantiles": [
+          -4.1708676942205285,
+          0.5436023428071342,
+          7.777927997176387
+        ],
+        "standardized_mean_shift": [
+          0.009886058936268215,
+          0.09926924910537033,
+          -0.019114866633605912,
+          0.1059800885067158,
+          -0.005912291295047541
+        ],
+        "std": [
+          0.47956539041781193,
+          0.28033669879379086,
+          0.6745041385542929,
+          0.32356314063744557,
+          0.10048902343202093
+        ]
+      },
+      "TEST180": {
+        "mean": [
+          6.203940903079034,
+          4.064358542002864,
+          7.429084040024244,
+          5.446911168055617,
+          0.4226673802160604
+        ],
+        "relative_mahalanobis_quantiles": [
+          -6.450079405373398,
+          0.24103002816155403,
+          6.16701337145901
+        ],
+        "standardized_mean_shift": [
+          0.03715137468653206,
+          0.1422816136878951,
+          0.08510117150193314,
+          0.2092826894409166,
+          -0.009584322729599078
+        ],
+        "std": [
+          0.4986363989698326,
+          0.31773064695348563,
+          0.6424464577033545,
+          0.3577891607516908,
+          0.09517025080475086
+        ]
+      },
+      "TRAIN180": {
+        "mean": [
+          6.184303386438519,
+          4.02132749953121,
+          7.3688609573233,
+          5.368467363552052,
+          0.4236399112356203
+        ],
+        "relative_mahalanobis_quantiles": [
+          -5.689242777430663,
+          0.07403103943437513,
+          4.865202564729014
+        ],
+        "standardized_mean_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "std": [
+          0.5285802117318888,
+          0.3024340681094494,
+          0.7076638489208096,
+          0.37482089673395314,
+          0.10146609405316587
+        ]
+      }
+    }
+  },
+  "duration_s": 1056.1288931448944,
+  "evaluator_vault_opened": false,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10039,
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_v846_codeagent_admission_10039.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/codeagent_admission_10039.py,scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v846_codeagent_admission_10039.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:23698061e57f16be65ba06ab1fb77043fa1b21b65ec15426a7daa0170968392c"
+      },
+      "timed_out": false,
+      "wall_time_s": 108.1635307436809
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/codeagent_admission_10039.py",
+        "scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+        "tests/python/test_v846_codeagent_admission_10039.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06534977210685611
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/codeagent_admission_10039.py",
+        "scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+        "tests/python/test_v846_codeagent_admission_10039.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06456934614107013
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/codeagent_admission_10039.py",
+        "scripts/experiments/experiment_10039_v846_codeagent_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 2.523199916817248
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v846_codeagent_admission_10039.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06443460239097476
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/codeagent_admission_10039.py",
+            "statements": 397
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+            "statements": 13
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10039_v846_codeagent_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:c87b346560adb29c0771ef95bbec167290ead53f703ae2a524d09a5834017d27"
+      },
+      "timed_out": false,
+      "wall_time_s": 102.52209487976506
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:d6e0717d29f9984b69b8a99b12fdd84aa40031dbadba63d52e447adad8b24ea1"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10039,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v846_codeagent_admission",
+            "loaded": true,
+            "max_severity": -1,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.21435175277292728
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06433752411976457
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": 0,
+        "name": "historical_e2e",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/health/historical_e2e.stdout",
+          "sha256": "sha256:732f1e2c0f1c8d9c99b99d2daf5e1cb5769794746591387bb952665fe84ce284"
+        },
+        "timed_out": false,
+        "wall_time_s": 70.55538537213579
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/health/repository_health.stdout",
+          "sha256": "sha256:9e5bacd69a679d0afa3f63081233fadbe6c22995123dd331b3ce36256fa1d591"
+        },
+        "timed_out": true,
+        "wall_time_s": 480.0200917618349
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 550.5754771339707
+  },
+  "honest_verdict": "complete_positive_v846_codeagent_admission",
+  "inf_count": 0,
+  "inference_substrate_class": "no_model_load",
+  "item_count": 510,
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Label-free frozen-logit diagnostics only. CGM grounding is answer-logit gain versus log-probability gain, with shared-top5-rival pairwise CGM on available positions. Semantic Energy is vocabulary free energy and top-two margin without semantic clustering. Spilled Energy includes the same-pass terminal normalizer. CORTEX is a uniform causal scalar residual without attention. Dispersion is population vocabulary-energy std, not an attention-Laplacian Fes descriptor. Prefix accumulation is inspired by SHARS / Streaming Long-CoT; no rejection sampling, reasoning generation or efficacy evaluation. GURI-inspired top-five identity/margin diagnostics use no trained representation. Yamada-Arase (2608.15804) uses causal predictability here, not a trained masked encoder. PACE relative Mahalanobis uses TRAIN180 public-input covariance versus its diagonal baseline. Configuration shift (2608.01460) is descriptive split sensitivity at one fixed runtime, not a configuration perturbation experiment or a conformal coverage measurement. STREAM180 balances public answer-length rank tertiles; labels remain unopened.",
+  "milestone": "2026.12.846",
+  "nan_count": 0,
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/codeagent_admission_10039.py",
+        "statements": 397
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+        "statements": 13
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/000-conditional.npy",
+        "sha256": "sha256:73848e9dd1af2008c6f7295942ba32d913ca86990cd2917b12c6d5f45c3f6a8c"
+      },
+      "item_id": "lettucedetect-code-agent:train2:21184",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/000-unconditional.npy",
+        "sha256": "sha256:695857099092ebcfdc272e1c13b628ab1eccfb28d75ae8f3435ea525c5cdd52d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/010-conditional.npy",
+        "sha256": "sha256:14e91e9a8a9e642e11ad95f87d1bd0a6bc8ba29b739c7237034d01b292f67629"
+      },
+      "item_id": "lettucedetect-code-agent:train2:22036",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/010-unconditional.npy",
+        "sha256": "sha256:bb80c1f102fe675a046591d4ad7475bccc9929b430e044e4fb9ff856abdfd0b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/020-conditional.npy",
+        "sha256": "sha256:d28a94d9e4dcccbd1497804dd31a39e7a9bf3cb11328bf2344d9ae5d875fa547"
+      },
+      "item_id": "lettucedetect-code-agent:train2:15002",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/020-unconditional.npy",
+        "sha256": "sha256:fa6663c8e48e411a8551fd6c44c39350da6c3dfa4bdd71b42053b9e04c1d1d2a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/030-conditional.npy",
+        "sha256": "sha256:498126239d56bd6ee1ca6e35877646708a058ea36e371ae9cbfc5e62063139fa"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13454",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/030-unconditional.npy",
+        "sha256": "sha256:e23d8624a7ec06586735e937f4bf2830d7cfc47473e3a970d7803981133b40a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/040-conditional.npy",
+        "sha256": "sha256:173013920824242d60848c38262497741af59119fb9c7373be659fa2447519bc"
+      },
+      "item_id": "lettucedetect-code-agent:train2:11625",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/040-unconditional.npy",
+        "sha256": "sha256:1e5bfbdcd87f7eeaa10606a1b03a554736dd49735eaebd7b6f20e2df1b2fe535"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/050-conditional.npy",
+        "sha256": "sha256:c4646029c5647e95e9e87d44d2efe8a028feaa2527026a52a7dff6084b5eb0e8"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19005",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/050-unconditional.npy",
+        "sha256": "sha256:f83d7302b95a347e6221a8647f3635bade83c8f06d7ce52f66a68d7f80ca6d66"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/060-conditional.npy",
+        "sha256": "sha256:2bea57c03dded6ac4696879dbc67785980291dc525b62424a602cfa1059f5204"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7719",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/060-unconditional.npy",
+        "sha256": "sha256:0df8cf77a97183e5c034f66d7cfc5936819f27f5bcb0c5351097abc1ff9879a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/070-conditional.npy",
+        "sha256": "sha256:417b1f11e43afeeaca21e1c5b777c563ade11de9c0e6809179ee7a81edd40f63"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7621",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/070-unconditional.npy",
+        "sha256": "sha256:b4146750ca883eb1ca9f496825fa867f204c1a865458a456e70e0d0fd061d416"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/080-conditional.npy",
+        "sha256": "sha256:81ab0884bbb222b8d1600678ae4995cef8e0c73db5a0c8fb8bebbf4efd4f4848"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19997",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/080-unconditional.npy",
+        "sha256": "sha256:9d9d41d0ad1f7e7e4ec558304fa1cef60e0192472b7553ecdb0678786178cd56"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/090-conditional.npy",
+        "sha256": "sha256:73a9b3ff042231edba0929177dd32961e59ddcd114ced88515327bc2fea95aa6"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9581",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/090-unconditional.npy",
+        "sha256": "sha256:044085c96c1fd7df8054e898ed05e134cb00e702c727853d30751d229d34bb8d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/100-conditional.npy",
+        "sha256": "sha256:5abdc0aad6892f6bc923b116d96e570323cefcd9b2b2fb247dadd78ecee6af84"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9609",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/100-unconditional.npy",
+        "sha256": "sha256:080a28f9b78938e09c76ae71aa946192e51c9459fb713fbe665c29edff2b0cd1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/110-conditional.npy",
+        "sha256": "sha256:1587dbde1194b8b6b46be2337bdfea68e0696770eaec8dc8a6d775fed0823120"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6440",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/110-unconditional.npy",
+        "sha256": "sha256:017f5ea06189529e41a20f3bd6d7151a42dc09ee61c6a46c25e220715803ea39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/120-conditional.npy",
+        "sha256": "sha256:c193048503e17feddc44404a47c34497ef8bf359b44f1c89f765bb561237bdfd"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7275",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/120-unconditional.npy",
+        "sha256": "sha256:a065dc70cb9a6c5d7d8079cf8dbc56d08268455598d14b21e1ee59250f7f57bc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/130-conditional.npy",
+        "sha256": "sha256:5dda6e5973f3ae88550ac70fb767a6d9d248b4d4dbaf7f28c3e40c263cc83083"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6605",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/130-unconditional.npy",
+        "sha256": "sha256:24db903a408c8695cedce21b7b81db806e1ca837d9b98689fc487ec9780d31a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/140-conditional.npy",
+        "sha256": "sha256:623654849a217738abc76ceda19490c1cfe8ac06adc96b5ebc61768fd717d369"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19606",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/140-unconditional.npy",
+        "sha256": "sha256:76ac03bc29e998d07c1a0aa78babd71fcb57727e0526234f578531dff5aa2810"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/150-conditional.npy",
+        "sha256": "sha256:208c3853b1479eed156769bb8fe13e3113a4ee70b982cff407e01f0f270ae46c"
+      },
+      "item_id": "lettucedetect-code-agent:train2:15930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/150-unconditional.npy",
+        "sha256": "sha256:e1aa6ab42b3de6007547be78e3b4488e1f117c46f1df2199cbbb9085c1834dcc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/160-conditional.npy",
+        "sha256": "sha256:e92cb34dce2dfbc17a6ee9a981aac04fa7562cd49d89293a65f2351251be3e5b"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7821",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/160-unconditional.npy",
+        "sha256": "sha256:4ba027ae75e98804975558c8bc29a5675e723039b1cc24f94bcb3099df80b9ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/000-conditional.npy",
+        "sha256": "sha256:9c43b2fd4ab9dc5edc7c9fd6b7c296a962fd9e698886866cb830c6e0c72a16d2"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14264",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/000-unconditional.npy",
+        "sha256": "sha256:8af19a7926b803eb9a959b92bad703dd13b88bb07f19b4d592e9bf6de141c930"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/010-conditional.npy",
+        "sha256": "sha256:ef5527aa498ed7605b133f472edb415bf866ebcdf36f23f62e6f6ff412b74fdd"
+      },
+      "item_id": "lettucedetect-code-agent:train2:21159",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/010-unconditional.npy",
+        "sha256": "sha256:34996851e09eeebaf93b2f0543115b3b68ff327523da33dbe70079c4ba30cec6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/020-conditional.npy",
+        "sha256": "sha256:1d2af3505f27bb2a0e12a9cbd0e9d0aaae4b6c67f1108de7e99f61f8ae33b937"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7390",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/020-unconditional.npy",
+        "sha256": "sha256:a979d9f2f55c1ac90d0dff30076ad8ac731d8292d6e4ba062f10dd484833f667"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/030-conditional.npy",
+        "sha256": "sha256:13cefc992cfacadfd72e5783f4c59ae58eee6fd3857f8d13da4fc020ebca79c4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19108",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/030-unconditional.npy",
+        "sha256": "sha256:8b4986516b27cde8588cad0d4a8152edab2548d8cf067e57a8303afcd181e4b0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/040-conditional.npy",
+        "sha256": "sha256:46350b99c3c1931ba1cdb7c53954483668538eece4a3934e0bc58ca203b5b430"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9642",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/040-unconditional.npy",
+        "sha256": "sha256:f7b1efe90ccd756e3b4cf751888b3c26be9f577f9a9aaa9338e8e5473e3e82a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/050-conditional.npy",
+        "sha256": "sha256:ea151c8aeac52f7774fe91c47ae3e995ec7880cd4bb3316985eda58b1427b363"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9966",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/050-unconditional.npy",
+        "sha256": "sha256:7b152953d42f59b929be95224ad23c2c263bd316b4569f0d14ada04e05866534"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/060-conditional.npy",
+        "sha256": "sha256:c11b5255ffcc6608649dc5096ed050a00b3bab4b670b0f7411e7314157cd7ad7"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6127",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/060-unconditional.npy",
+        "sha256": "sha256:2f1105d6b62e1cffb489a55725ac9a6bc21ef711509173a752eed16589ee445f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/070-conditional.npy",
+        "sha256": "sha256:b5a52bec0c67a931156a90ed70d2a7e2ba945fc899673279dc6c5a8861843f50"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14240",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/070-unconditional.npy",
+        "sha256": "sha256:2f9b68f9d05e9e2e13a8ac60a87ff0cc1cbc96e67475c3510b5897fbb5c73f63"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/080-conditional.npy",
+        "sha256": "sha256:c4cdcaa11a899da7becc428baa5532659e6387279d9031910799fc9379f78a00"
+      },
+      "item_id": "lettucedetect-code-agent:train2:10574",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/080-unconditional.npy",
+        "sha256": "sha256:a59c10908b5af801e623637688277298277327111a1f822dffdfdb4ea3595329"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/090-conditional.npy",
+        "sha256": "sha256:c60034ee1c8c48871ba8caa2a2bd9a0cf004efa5cde27753a35b804e15a10937"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19217",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/090-unconditional.npy",
+        "sha256": "sha256:68094bf44bf39c21045e0f7e86cf62e61624628a6e5d74f0f3d9e76062c405f7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/100-conditional.npy",
+        "sha256": "sha256:940f24282d8e84e98e20987c2f61c1fb589a36877028032f5debfabc2826f784"
+      },
+      "item_id": "lettucedetect-code-agent:train2:10788",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/100-unconditional.npy",
+        "sha256": "sha256:c5f53c17029a66595b34936780e4c6964f682d848b098ae519cba4683f04487f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/110-conditional.npy",
+        "sha256": "sha256:eb78b2b3a5e04ddd94eec1593031a05ed14982e19972732a8281bbc7dd0e0a61"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6172",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/110-unconditional.npy",
+        "sha256": "sha256:622541307ef4985d7532a33e4d2c8204b2616b82e8b53306545a7cb464f7bafe"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/120-conditional.npy",
+        "sha256": "sha256:23abfc297c145e9a0cae86fd9261f40aea8f1df4d80db3d3de4965fef603f74f"
+      },
+      "item_id": "lettucedetect-code-agent:train2:20945",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/120-unconditional.npy",
+        "sha256": "sha256:b944280d0a36bc6c3a3d54af57cf56a654e73e725bc0176ec662a1d4ff543526"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/130-conditional.npy",
+        "sha256": "sha256:44dd9acf710e566cd649c2d850e2070eb8dc8954e3099b7821352732d3eb3a01"
+      },
+      "item_id": "lettucedetect-code-agent:train2:8299",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/130-unconditional.npy",
+        "sha256": "sha256:07f68cf390c2028c7b6d624830fc8a0f65c22001f90a9430b8e02cba329dc6c9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/140-conditional.npy",
+        "sha256": "sha256:cf95b1c1fc02d43be815efead3cc308978d83428c5ddcd00cd61de0291ff7578"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14040",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/140-unconditional.npy",
+        "sha256": "sha256:ebb2e0e82af5b2192b6299813e0787295f6aa66029b9835ebc42091ccec15dd2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/150-conditional.npy",
+        "sha256": "sha256:76f65d61500181513de7a7f29dbe325f14ae09be2b1a6f8e12a0b4aecb785c8f"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13020",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/150-unconditional.npy",
+        "sha256": "sha256:c5ec34c88fbfe1b2720929713a213d9fb39e515415c462748e561d8fac541831"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/160-conditional.npy",
+        "sha256": "sha256:ec57dba79eb2e57018bec0a95dc41e21790cf7da5d735e922aa8fcbc85a2b2bc"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/160-unconditional.npy",
+        "sha256": "sha256:48aef570c9f10e6d22d3f0ef6aab38c4363b705ce1695846d2ed59a1313a078a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/000-conditional.npy",
+        "sha256": "sha256:7bff0588100002469208ab1d7e8049d7d2a762dc05ce866a0e84ebfd5d3c5f7d"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19068",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/000-unconditional.npy",
+        "sha256": "sha256:8141b60ade5721f7d5b480fbe7a615b2c50f3a2df71e021c1f1286a3194ca75c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/010-conditional.npy",
+        "sha256": "sha256:527cf9f149954d03efa7c118d5f4a8e8d237bf074fea61f8a9691d65cc28ccb6"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7419",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/010-unconditional.npy",
+        "sha256": "sha256:54a27063680a5aeb473fbdea6aaf23123174610c8586bc230bcbc726565102cc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/020-conditional.npy",
+        "sha256": "sha256:1740c71c4055f060d5bf5a318ebb0771212f46b2d3e7fe36e16eed77d0e04743"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19107",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/020-unconditional.npy",
+        "sha256": "sha256:de6590c45a5f8c293e0ac29c34a1caf14356d1a9fc568c6875d59875e875d5e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/030-conditional.npy",
+        "sha256": "sha256:8a949d35a74b2a1a4519cdeb413a39ee38c7fa2a84b6faf1c788b24ea684086a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/030-unconditional.npy",
+        "sha256": "sha256:2c7acb2fdbe627b4591058c8efd1bf0608d7046f029591b888fd42643bf916e5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/040-conditional.npy",
+        "sha256": "sha256:0a792e69748a2887479067bc2c58fdf9702ae1a3ca6e320a334b6cfcc4259ea4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:8644",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/040-unconditional.npy",
+        "sha256": "sha256:f8e801d49909cb34faa3cc1d1f5749fd879f2ae8600f18a846af3fa361ab1ca3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/050-conditional.npy",
+        "sha256": "sha256:cc3cc5b353defe83188db9c29e57e1253813a1c753e2eec30a9b460bb890edce"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/050-unconditional.npy",
+        "sha256": "sha256:92772a23e02f0e2f49f1674550a7ddcf3579834e4baeb7cc7794bac2e316acc6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/060-conditional.npy",
+        "sha256": "sha256:d9a540c0c12a176164a2233d462bebec82929ce93e3a75782cc1deb815306d32"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7290",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/060-unconditional.npy",
+        "sha256": "sha256:cfa0d2d357bdea9373ceb7dbd9143c726105ace5654ba04cf02b4766b6efc0e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/070-conditional.npy",
+        "sha256": "sha256:8c85f2b82ca584395bd71834a10624da02134941533761db1481399a059968ab"
+      },
+      "item_id": "lettucedetect-code-agent:test:5072",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/070-unconditional.npy",
+        "sha256": "sha256:61be8562da0ae2e7584e5ccaec62d87bf0b34610862306cb6a6c682cfc5d7276"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/080-conditional.npy",
+        "sha256": "sha256:d4b529ab943e65a1693d7aa5de4e74e91556917472d203b687f02bc81e8fff64"
+      },
+      "item_id": "lettucedetect-code-agent:train2:17359",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/080-unconditional.npy",
+        "sha256": "sha256:888b14d3dca0fe86376f9d1f0e85c66eb244ed506d887a4e008c1f6d270547c2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/090-conditional.npy",
+        "sha256": "sha256:e67dec90c5132f1d51f04000992331f386a624401473ca1d1786ec39d623e7d4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6274",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/090-unconditional.npy",
+        "sha256": "sha256:30a011e60289ab1a5abee12db21f2c8538a231392daa5b56965b216b5541a685"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/100-conditional.npy",
+        "sha256": "sha256:3bbb57b054f46982c58318e0ed595432d36ea7f756edd297f102baed4b9f17e1"
+      },
+      "item_id": "lettucedetect-code-agent:test:4671",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/100-unconditional.npy",
+        "sha256": "sha256:77d2e4e425d15de34d23d2680e97a8ecd25224cf32850f26736cb573386f7cf5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/110-conditional.npy",
+        "sha256": "sha256:a9f3be860603047cbbb0dfdba5a335128323e945ee957cb83cce8522090a681a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19315",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/110-unconditional.npy",
+        "sha256": "sha256:e65242a8b823a8ed2576f1b6d2078bfc13a450206bb2c3fef813e06acdfdb399"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/120-conditional.npy",
+        "sha256": "sha256:3e3c0a3a3beacd49a863acd1dffb5f713d59a3ff0db357ded6ee577d69caf68a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14083",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/120-unconditional.npy",
+        "sha256": "sha256:8adc2f9d33faacf4db1a0630479901f5d62783603ef5897cfc5428414f28d6b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/130-conditional.npy",
+        "sha256": "sha256:c0751ce54e54b543a5cc85445c1b11993d76ad8a12ae0e0437ef2a9bbe4e549e"
+      },
+      "item_id": "lettucedetect-code-agent:train2:11712",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/130-unconditional.npy",
+        "sha256": "sha256:58c9ffc0cc691f4dda2f79fec6bdd309443742df2e2faf54162a9cbccfe8d062"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/140-conditional.npy",
+        "sha256": "sha256:cb5bd5b2c9a72f0e14deb7a3789e2a63585489c0facfba06162645def2fdb049"
+      },
+      "item_id": "lettucedetect-code-agent:test:3192",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/140-unconditional.npy",
+        "sha256": "sha256:b888d43f4cc18641cb5c8a1782b3dd7d1b5fd0ee6dc7c21751d0b4e9afd90929"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/150-conditional.npy",
+        "sha256": "sha256:9bbc192c5fa29bc31f21ad075d600faf92b3e86b8f16f8a3313685cf64ff2e42"
+      },
+      "item_id": "lettucedetect-code-agent:test:4338",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/150-unconditional.npy",
+        "sha256": "sha256:2e1ce7cdf2c7696dff3d82a63996c8c6308ea7d91be85090dc278872f49fb373"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/160-conditional.npy",
+        "sha256": "sha256:a6f4a9bce4954cb412ed6dc52f4d98fa53d55b9bcb427e57839d8d716bcbb513"
+      },
+      "item_id": "lettucedetect-code-agent:test:5009",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/160-unconditional.npy",
+        "sha256": "sha256:c453e0d0270cae3bc3d82d68259535a37e0f24116c13cb2c49af2b5e541cc983"
+      }
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "phase_timing_basis": "append-only disjoint monotonic spans since runner entry",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.2795814019627869,
+      "end_s": 505.55233370885253,
+      "start_s": 505.27275230688974
+    },
+    "cold_replay": {
+      "duration_s": 259.469649116043,
+      "end_s": 505.27275230688974,
+      "start_s": 245.80310319084674
+    },
+    "compute": {
+      "duration_s": 123.76202102471143,
+      "end_s": 134.15188856469467,
+      "start_s": 10.389867539983243
+    },
+    "health_run": {
+      "duration_s": 550.5765506601892,
+      "end_s": 1056.1288843690418,
+      "start_s": 505.55233370885253
+    },
+    "input_load": {
+      "duration_s": 10.041347401216626,
+      "end_s": 10.389867539983243,
+      "start_s": 0.3485201387666166
+    },
+    "launch": {
+      "duration_s": 0.3485201387666166,
+      "end_s": 0.3485201387666166,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 111.65121462615207,
+      "end_s": 245.80310319084674,
+      "start_s": 134.15188856469467
+    },
+    "publication": {
+      "duration_s": 8.775852620601654e-06,
+      "end_s": 1056.1288931448944,
+      "start_s": 1056.1288843690418
+    }
+  },
+  "qualified_runtime_config_pad1024": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "dual_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 1024,
+      "n_ctx": 1024,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 1024,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 1024,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb1024"
+  },
+  "random_seed": 10039,
+  "raw_pair_count": 51,
+  "raw_pair_recompute_count": 51,
+  "reproducibility_checksum": "sha256:0397b4003161e71418bed2942abc03c3ec1baac9b8b3cb52e1c4d61a038134ed",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/000-conditional.npy",
+        "sha256": "sha256:73848e9dd1af2008c6f7295942ba32d913ca86990cd2917b12c6d5f45c3f6a8c"
+      },
+      "item_id": "lettucedetect-code-agent:train2:21184",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/000-unconditional.npy",
+        "sha256": "sha256:695857099092ebcfdc272e1c13b628ab1eccfb28d75ae8f3435ea525c5cdd52d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/010-conditional.npy",
+        "sha256": "sha256:14e91e9a8a9e642e11ad95f87d1bd0a6bc8ba29b739c7237034d01b292f67629"
+      },
+      "item_id": "lettucedetect-code-agent:train2:22036",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/010-unconditional.npy",
+        "sha256": "sha256:bb80c1f102fe675a046591d4ad7475bccc9929b430e044e4fb9ff856abdfd0b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/020-conditional.npy",
+        "sha256": "sha256:d28a94d9e4dcccbd1497804dd31a39e7a9bf3cb11328bf2344d9ae5d875fa547"
+      },
+      "item_id": "lettucedetect-code-agent:train2:15002",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/020-unconditional.npy",
+        "sha256": "sha256:fa6663c8e48e411a8551fd6c44c39350da6c3dfa4bdd71b42053b9e04c1d1d2a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/030-conditional.npy",
+        "sha256": "sha256:498126239d56bd6ee1ca6e35877646708a058ea36e371ae9cbfc5e62063139fa"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13454",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/030-unconditional.npy",
+        "sha256": "sha256:e23d8624a7ec06586735e937f4bf2830d7cfc47473e3a970d7803981133b40a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/040-conditional.npy",
+        "sha256": "sha256:173013920824242d60848c38262497741af59119fb9c7373be659fa2447519bc"
+      },
+      "item_id": "lettucedetect-code-agent:train2:11625",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/040-unconditional.npy",
+        "sha256": "sha256:1e5bfbdcd87f7eeaa10606a1b03a554736dd49735eaebd7b6f20e2df1b2fe535"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/050-conditional.npy",
+        "sha256": "sha256:c4646029c5647e95e9e87d44d2efe8a028feaa2527026a52a7dff6084b5eb0e8"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19005",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/050-unconditional.npy",
+        "sha256": "sha256:f83d7302b95a347e6221a8647f3635bade83c8f06d7ce52f66a68d7f80ca6d66"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/060-conditional.npy",
+        "sha256": "sha256:2bea57c03dded6ac4696879dbc67785980291dc525b62424a602cfa1059f5204"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7719",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/060-unconditional.npy",
+        "sha256": "sha256:0df8cf77a97183e5c034f66d7cfc5936819f27f5bcb0c5351097abc1ff9879a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/070-conditional.npy",
+        "sha256": "sha256:417b1f11e43afeeaca21e1c5b777c563ade11de9c0e6809179ee7a81edd40f63"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7621",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/070-unconditional.npy",
+        "sha256": "sha256:b4146750ca883eb1ca9f496825fa867f204c1a865458a456e70e0d0fd061d416"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/080-conditional.npy",
+        "sha256": "sha256:81ab0884bbb222b8d1600678ae4995cef8e0c73db5a0c8fb8bebbf4efd4f4848"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19997",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/080-unconditional.npy",
+        "sha256": "sha256:9d9d41d0ad1f7e7e4ec558304fa1cef60e0192472b7553ecdb0678786178cd56"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/090-conditional.npy",
+        "sha256": "sha256:73a9b3ff042231edba0929177dd32961e59ddcd114ced88515327bc2fea95aa6"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9581",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/090-unconditional.npy",
+        "sha256": "sha256:044085c96c1fd7df8054e898ed05e134cb00e702c727853d30751d229d34bb8d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/100-conditional.npy",
+        "sha256": "sha256:5abdc0aad6892f6bc923b116d96e570323cefcd9b2b2fb247dadd78ecee6af84"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9609",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/100-unconditional.npy",
+        "sha256": "sha256:080a28f9b78938e09c76ae71aa946192e51c9459fb713fbe665c29edff2b0cd1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/110-conditional.npy",
+        "sha256": "sha256:1587dbde1194b8b6b46be2337bdfea68e0696770eaec8dc8a6d775fed0823120"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6440",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/110-unconditional.npy",
+        "sha256": "sha256:017f5ea06189529e41a20f3bd6d7151a42dc09ee61c6a46c25e220715803ea39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/120-conditional.npy",
+        "sha256": "sha256:c193048503e17feddc44404a47c34497ef8bf359b44f1c89f765bb561237bdfd"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7275",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/120-unconditional.npy",
+        "sha256": "sha256:a065dc70cb9a6c5d7d8079cf8dbc56d08268455598d14b21e1ee59250f7f57bc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/130-conditional.npy",
+        "sha256": "sha256:5dda6e5973f3ae88550ac70fb767a6d9d248b4d4dbaf7f28c3e40c263cc83083"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6605",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/130-unconditional.npy",
+        "sha256": "sha256:24db903a408c8695cedce21b7b81db806e1ca837d9b98689fc487ec9780d31a1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/140-conditional.npy",
+        "sha256": "sha256:623654849a217738abc76ceda19490c1cfe8ac06adc96b5ebc61768fd717d369"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19606",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/140-unconditional.npy",
+        "sha256": "sha256:76ac03bc29e998d07c1a0aa78babd71fcb57727e0526234f578531dff5aa2810"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/150-conditional.npy",
+        "sha256": "sha256:208c3853b1479eed156769bb8fe13e3113a4ee70b982cff407e01f0f270ae46c"
+      },
+      "item_id": "lettucedetect-code-agent:train2:15930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/150-unconditional.npy",
+        "sha256": "sha256:e1aa6ab42b3de6007547be78e3b4488e1f117c46f1df2199cbbb9085c1834dcc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/160-conditional.npy",
+        "sha256": "sha256:e92cb34dce2dfbc17a6ee9a981aac04fa7562cd49d89293a65f2351251be3e5b"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7821",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/worker/160-unconditional.npy",
+        "sha256": "sha256:4ba027ae75e98804975558c8bc29a5675e723039b1cc24f94bcb3099df80b9ce"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/000-conditional.npy",
+        "sha256": "sha256:9c43b2fd4ab9dc5edc7c9fd6b7c296a962fd9e698886866cb830c6e0c72a16d2"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14264",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/000-unconditional.npy",
+        "sha256": "sha256:8af19a7926b803eb9a959b92bad703dd13b88bb07f19b4d592e9bf6de141c930"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/010-conditional.npy",
+        "sha256": "sha256:ef5527aa498ed7605b133f472edb415bf866ebcdf36f23f62e6f6ff412b74fdd"
+      },
+      "item_id": "lettucedetect-code-agent:train2:21159",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/010-unconditional.npy",
+        "sha256": "sha256:34996851e09eeebaf93b2f0543115b3b68ff327523da33dbe70079c4ba30cec6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/020-conditional.npy",
+        "sha256": "sha256:1d2af3505f27bb2a0e12a9cbd0e9d0aaae4b6c67f1108de7e99f61f8ae33b937"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7390",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/020-unconditional.npy",
+        "sha256": "sha256:a979d9f2f55c1ac90d0dff30076ad8ac731d8292d6e4ba062f10dd484833f667"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/030-conditional.npy",
+        "sha256": "sha256:13cefc992cfacadfd72e5783f4c59ae58eee6fd3857f8d13da4fc020ebca79c4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19108",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/030-unconditional.npy",
+        "sha256": "sha256:8b4986516b27cde8588cad0d4a8152edab2548d8cf067e57a8303afcd181e4b0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/040-conditional.npy",
+        "sha256": "sha256:46350b99c3c1931ba1cdb7c53954483668538eece4a3934e0bc58ca203b5b430"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9642",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/040-unconditional.npy",
+        "sha256": "sha256:f7b1efe90ccd756e3b4cf751888b3c26be9f577f9a9aaa9338e8e5473e3e82a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/050-conditional.npy",
+        "sha256": "sha256:ea151c8aeac52f7774fe91c47ae3e995ec7880cd4bb3316985eda58b1427b363"
+      },
+      "item_id": "lettucedetect-code-agent:train2:9966",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/050-unconditional.npy",
+        "sha256": "sha256:7b152953d42f59b929be95224ad23c2c263bd316b4569f0d14ada04e05866534"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/060-conditional.npy",
+        "sha256": "sha256:c11b5255ffcc6608649dc5096ed050a00b3bab4b670b0f7411e7314157cd7ad7"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6127",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/060-unconditional.npy",
+        "sha256": "sha256:2f1105d6b62e1cffb489a55725ac9a6bc21ef711509173a752eed16589ee445f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/070-conditional.npy",
+        "sha256": "sha256:b5a52bec0c67a931156a90ed70d2a7e2ba945fc899673279dc6c5a8861843f50"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14240",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/070-unconditional.npy",
+        "sha256": "sha256:2f9b68f9d05e9e2e13a8ac60a87ff0cc1cbc96e67475c3510b5897fbb5c73f63"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/080-conditional.npy",
+        "sha256": "sha256:c4cdcaa11a899da7becc428baa5532659e6387279d9031910799fc9379f78a00"
+      },
+      "item_id": "lettucedetect-code-agent:train2:10574",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/080-unconditional.npy",
+        "sha256": "sha256:a59c10908b5af801e623637688277298277327111a1f822dffdfdb4ea3595329"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/090-conditional.npy",
+        "sha256": "sha256:c60034ee1c8c48871ba8caa2a2bd9a0cf004efa5cde27753a35b804e15a10937"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19217",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/090-unconditional.npy",
+        "sha256": "sha256:68094bf44bf39c21045e0f7e86cf62e61624628a6e5d74f0f3d9e76062c405f7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/100-conditional.npy",
+        "sha256": "sha256:940f24282d8e84e98e20987c2f61c1fb589a36877028032f5debfabc2826f784"
+      },
+      "item_id": "lettucedetect-code-agent:train2:10788",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/100-unconditional.npy",
+        "sha256": "sha256:c5f53c17029a66595b34936780e4c6964f682d848b098ae519cba4683f04487f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/110-conditional.npy",
+        "sha256": "sha256:eb78b2b3a5e04ddd94eec1593031a05ed14982e19972732a8281bbc7dd0e0a61"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6172",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/110-unconditional.npy",
+        "sha256": "sha256:622541307ef4985d7532a33e4d2c8204b2616b82e8b53306545a7cb464f7bafe"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/120-conditional.npy",
+        "sha256": "sha256:23abfc297c145e9a0cae86fd9261f40aea8f1df4d80db3d3de4965fef603f74f"
+      },
+      "item_id": "lettucedetect-code-agent:train2:20945",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/120-unconditional.npy",
+        "sha256": "sha256:b944280d0a36bc6c3a3d54af57cf56a654e73e725bc0176ec662a1d4ff543526"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/130-conditional.npy",
+        "sha256": "sha256:44dd9acf710e566cd649c2d850e2070eb8dc8954e3099b7821352732d3eb3a01"
+      },
+      "item_id": "lettucedetect-code-agent:train2:8299",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/130-unconditional.npy",
+        "sha256": "sha256:07f68cf390c2028c7b6d624830fc8a0f65c22001f90a9430b8e02cba329dc6c9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/140-conditional.npy",
+        "sha256": "sha256:cf95b1c1fc02d43be815efead3cc308978d83428c5ddcd00cd61de0291ff7578"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14040",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/140-unconditional.npy",
+        "sha256": "sha256:ebb2e0e82af5b2192b6299813e0787295f6aa66029b9835ebc42091ccec15dd2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/150-conditional.npy",
+        "sha256": "sha256:76f65d61500181513de7a7f29dbe325f14ae09be2b1a6f8e12a0b4aecb785c8f"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13020",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/150-unconditional.npy",
+        "sha256": "sha256:c5ec34c88fbfe1b2720929713a213d9fb39e515415c462748e561d8fac541831"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/160-conditional.npy",
+        "sha256": "sha256:ec57dba79eb2e57018bec0a95dc41e21790cf7da5d735e922aa8fcbc85a2b2bc"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/worker/160-unconditional.npy",
+        "sha256": "sha256:48aef570c9f10e6d22d3f0ef6aab38c4363b705ce1695846d2ed59a1313a078a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/000-conditional.npy",
+        "sha256": "sha256:7bff0588100002469208ab1d7e8049d7d2a762dc05ce866a0e84ebfd5d3c5f7d"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19068",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/000-unconditional.npy",
+        "sha256": "sha256:8141b60ade5721f7d5b480fbe7a615b2c50f3a2df71e021c1f1286a3194ca75c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/010-conditional.npy",
+        "sha256": "sha256:527cf9f149954d03efa7c118d5f4a8e8d237bf074fea61f8a9691d65cc28ccb6"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7419",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/010-unconditional.npy",
+        "sha256": "sha256:54a27063680a5aeb473fbdea6aaf23123174610c8586bc230bcbc726565102cc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/020-conditional.npy",
+        "sha256": "sha256:1740c71c4055f060d5bf5a318ebb0771212f46b2d3e7fe36e16eed77d0e04743"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19107",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/020-unconditional.npy",
+        "sha256": "sha256:de6590c45a5f8c293e0ac29c34a1caf14356d1a9fc568c6875d59875e875d5e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/030-conditional.npy",
+        "sha256": "sha256:8a949d35a74b2a1a4519cdeb413a39ee38c7fa2a84b6faf1c788b24ea684086a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:13327",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/030-unconditional.npy",
+        "sha256": "sha256:2c7acb2fdbe627b4591058c8efd1bf0608d7046f029591b888fd42643bf916e5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/040-conditional.npy",
+        "sha256": "sha256:0a792e69748a2887479067bc2c58fdf9702ae1a3ca6e320a334b6cfcc4259ea4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:8644",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/040-unconditional.npy",
+        "sha256": "sha256:f8e801d49909cb34faa3cc1d1f5749fd879f2ae8600f18a846af3fa361ab1ca3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/050-conditional.npy",
+        "sha256": "sha256:cc3cc5b353defe83188db9c29e57e1253813a1c753e2eec30a9b460bb890edce"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7930",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/050-unconditional.npy",
+        "sha256": "sha256:92772a23e02f0e2f49f1674550a7ddcf3579834e4baeb7cc7794bac2e316acc6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/060-conditional.npy",
+        "sha256": "sha256:d9a540c0c12a176164a2233d462bebec82929ce93e3a75782cc1deb815306d32"
+      },
+      "item_id": "lettucedetect-code-agent:train2:7290",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/060-unconditional.npy",
+        "sha256": "sha256:cfa0d2d357bdea9373ceb7dbd9143c726105ace5654ba04cf02b4766b6efc0e0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/070-conditional.npy",
+        "sha256": "sha256:8c85f2b82ca584395bd71834a10624da02134941533761db1481399a059968ab"
+      },
+      "item_id": "lettucedetect-code-agent:test:5072",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/070-unconditional.npy",
+        "sha256": "sha256:61be8562da0ae2e7584e5ccaec62d87bf0b34610862306cb6a6c682cfc5d7276"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/080-conditional.npy",
+        "sha256": "sha256:d4b529ab943e65a1693d7aa5de4e74e91556917472d203b687f02bc81e8fff64"
+      },
+      "item_id": "lettucedetect-code-agent:train2:17359",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/080-unconditional.npy",
+        "sha256": "sha256:888b14d3dca0fe86376f9d1f0e85c66eb244ed506d887a4e008c1f6d270547c2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/090-conditional.npy",
+        "sha256": "sha256:e67dec90c5132f1d51f04000992331f386a624401473ca1d1786ec39d623e7d4"
+      },
+      "item_id": "lettucedetect-code-agent:train2:6274",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/090-unconditional.npy",
+        "sha256": "sha256:30a011e60289ab1a5abee12db21f2c8538a231392daa5b56965b216b5541a685"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/100-conditional.npy",
+        "sha256": "sha256:3bbb57b054f46982c58318e0ed595432d36ea7f756edd297f102baed4b9f17e1"
+      },
+      "item_id": "lettucedetect-code-agent:test:4671",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/100-unconditional.npy",
+        "sha256": "sha256:77d2e4e425d15de34d23d2680e97a8ecd25224cf32850f26736cb573386f7cf5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/110-conditional.npy",
+        "sha256": "sha256:a9f3be860603047cbbb0dfdba5a335128323e945ee957cb83cce8522090a681a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:19315",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/110-unconditional.npy",
+        "sha256": "sha256:e65242a8b823a8ed2576f1b6d2078bfc13a450206bb2c3fef813e06acdfdb399"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/120-conditional.npy",
+        "sha256": "sha256:3e3c0a3a3beacd49a863acd1dffb5f713d59a3ff0db357ded6ee577d69caf68a"
+      },
+      "item_id": "lettucedetect-code-agent:train2:14083",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/120-unconditional.npy",
+        "sha256": "sha256:8adc2f9d33faacf4db1a0630479901f5d62783603ef5897cfc5428414f28d6b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/130-conditional.npy",
+        "sha256": "sha256:c0751ce54e54b543a5cc85445c1b11993d76ad8a12ae0e0437ef2a9bbe4e549e"
+      },
+      "item_id": "lettucedetect-code-agent:train2:11712",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/130-unconditional.npy",
+        "sha256": "sha256:58c9ffc0cc691f4dda2f79fec6bdd309443742df2e2faf54162a9cbccfe8d062"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/140-conditional.npy",
+        "sha256": "sha256:cb5bd5b2c9a72f0e14deb7a3789e2a63585489c0facfba06162645def2fdb049"
+      },
+      "item_id": "lettucedetect-code-agent:test:3192",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/140-unconditional.npy",
+        "sha256": "sha256:b888d43f4cc18641cb5c8a1782b3dd7d1b5fd0ee6dc7c21751d0b4e9afd90929"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/150-conditional.npy",
+        "sha256": "sha256:9bbc192c5fa29bc31f21ad075d600faf92b3e86b8f16f8a3313685cf64ff2e42"
+      },
+      "item_id": "lettucedetect-code-agent:test:4338",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/150-unconditional.npy",
+        "sha256": "sha256:2e1ce7cdf2c7696dff3d82a63996c8c6308ea7d91be85090dc278872f49fb373"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/160-conditional.npy",
+        "sha256": "sha256:a6f4a9bce4954cb412ed6dc52f4d98fa53d55b9bcb427e57839d8d716bcbb513"
+      },
+      "item_id": "lettucedetect-code-agent:test:5009",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/worker/160-unconditional.npy",
+        "sha256": "sha256:c453e0d0270cae3bc3d82d68259535a37e0f24116c13cb2c49af2b5e541cc983"
+      }
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261210",
+  "run_id": "1796875320920340311",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10039_v846_codeagent_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 3300478
+  },
+  "scientific_efficacy_measured": false,
+  "shars_prefix_drift_summary": {
+    "CAL150": {
+      "max_absolute_prefix_drift": 10.051206724984304,
+      "terminal_prefix_drift_mean": -1.5535599902479287
+    },
+    "TEST180": {
+      "max_absolute_prefix_drift": 12.388435459136963,
+      "terminal_prefix_drift_mean": -1.596246034866286
+    },
+    "TRAIN180": {
+      "max_absolute_prefix_drift": 10.3913594186306,
+      "terminal_prefix_drift_mean": -1.7349713932679744
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10034_v846_codeagent_cohort_authority.json",
+      "sha256": "sha256:6bf942cf4b03f02503bc93e31e71aac36c7b858cc0751554b420231bf4b11abb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10036_v846_codeagent_logits_a.json",
+      "sha256": "sha256:ca19eb821828666003e9871123301aa0787ff164a6e3fbfb288ebf3744507a58"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10037_v846_codeagent_logits_b.json",
+      "sha256": "sha256:2f896369dfff15a982474aa608d696496f838f037267014ea24aa5bd9231fbd1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10038_v846_codeagent_logits_c.json",
+      "sha256": "sha256:c2bc06b344a6ba420cfa7d40e71e7272d271007815fc22e9336657ed0f4fce23"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/public_roster.json",
+      "sha256": "sha256:469b5cf061665543a00cfdffe6fd97f5320258b19461427f69cd8109c5552a84"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/role_seal.json",
+      "sha256": "sha256:67b62b6f2ab9f7cd89778b166dc625a1ba32b8de7672cd12d77907502c09c8b4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/work.json",
+      "sha256": "sha256:432c3dee4bc0d56ad502a5bdd2d01af79898f051c93ca31fb93e029e856a5e27"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/features.json",
+      "sha256": "sha256:419d7450bcd3aabcccf85f8f54aedec9ca4bd602c9ab377bc1ac28d307b69280"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/raw-pairs.json",
+      "sha256": "sha256:2ebec668a6895ee34e1055b54d1bd212da4733fe4e4c8b419e2189835486857d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/token-traces.json",
+      "sha256": "sha256:10ec2b1e370b55be28cc9748dca5c865ca4ad75d9e67d848a5be54a72c9dabd9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10036_v846_codeagent_logits_a/1796867489954719162/runtime.json",
+      "sha256": "sha256:e26fb0184ef243589ec33b59a17548428c915fa0b2a77e77f7c8bc5e8d93b4a6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_a.json",
+      "sha256": "sha256:f0dfa6832e4a4af9735a9a8aa67eb1884005d0b324daa2aa544cfb5610c1b821"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/work.json",
+      "sha256": "sha256:7dfd300d9a7a7b29efe9bb35f1fe482294b0f528dd804994ce1026b8beddbc27"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/features.json",
+      "sha256": "sha256:d7309d0206b7d828aa0bf8464243e95d1f45099dc7cbae1e0613a5108cdc8d3f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/raw-pairs.json",
+      "sha256": "sha256:d03f3a4c79182e10712b8aacdc8a79ac7f7630ce770eed8cce8823430cd011a9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/token-traces.json",
+      "sha256": "sha256:18b4d97a7fb00819ad46c7ccf46dcc61a0396e9debdf881f379f6beadc81ecf7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10037_v846_codeagent_logits_b/1796870053531473601/runtime.json",
+      "sha256": "sha256:87a8216aeacaebcab0255885b2c57428ac934e5af67719c0f321f046344857ff"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_b.json",
+      "sha256": "sha256:0a3a39fc6e1d1ae0c1002fc0c1a6c70728311e86e354e7fed4f8d23508981cbf"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/work.json",
+      "sha256": "sha256:49f75a74aa5004f19756bfc749c57747ede972e9550eae7217dd5f91be888833"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/features.json",
+      "sha256": "sha256:abb763e7feacc1bf2f4aa24a72c3b0f33634b4bafaeb4c956ea626614b27d91e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/raw-pairs.json",
+      "sha256": "sha256:bf89d012dc587cf9c7fa571eb7d3ff9a44e479fd7252a176e1cf67dd3a8f82ad"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/token-traces.json",
+      "sha256": "sha256:f70b9bee4b2c932ba17847da0cf865c9709488b5d8af06c5acc0a22c3a7e9644"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10038_v846_codeagent_logits_c/1796872380301696815/runtime.json",
+      "sha256": "sha256:96e1d5a7fc567b14a6581a313515265984743a2da51669ae470cd547f31f50ae"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_c.json",
+      "sha256": "sha256:8c515cd8b5a589769b3e4f7e3544d30a9ee96bd82a4be6690bb6274f9fe8dbc6"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL150": 150,
+    "TEST180": 180,
+    "TRAIN180": 180
+  },
+  "split_views_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/static.json",
+    "sha256": "sha256:07b503b1a36ac7967c8451a0e575b7d5658a839bdeff9e669cf4489355e114eb"
+  },
+  "stream_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10039_v846_codeagent_admission/1796875320920340311/online.json",
+    "sha256": "sha256:49a649f60cc5dc5f6f63f46b3b1802897fabd1b235f11961e42d5c95123b9ee0"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2175230.337307467,
+    "utc_origin": "2026-12-10T04:02:00.571758+00:00"
+  },
+  "task_id": "exp10039-codeagent-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-10T04:19:36.700706+00:00",
+    "ended_monotonic_s": 2176286.466200612,
+    "started_at_utc": "2026-12-10T04:02:00.571758+00:00",
+    "started_monotonic_s": 2175230.337307467,
+    "wall_time_s": 1056.1288931448944
+  },
+  "token_trace_count": 510,
+  "verdict_class": "positive",
+  "verified_raw_pair_count": 51,
+  "verifier_is_oracle": false
+}
