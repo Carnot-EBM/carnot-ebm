@@ -24396,3 +24396,4 @@ code |
 | 2026-12-10 09:06 UTC | Exp10045: Execute SHA256-authenticated 15-benchmar | GATE_BLOCK | 1 of 3 gate(s) failed; first failure: exp10043-codeagent-cost-and-factorial-shift.causal_factorial_shift_ready_score (actual=0 == expected=1) |
 | 2026-12-10 09:08 UTC | Exp10045: Execute SHA256-authenticated 15-benchmar | GATE_BLOCK | 1 of 3 gate(s) failed; first failure: exp10043-codeagent-cost-and-factorial-shift.causal_factorial_shift_ready_score (actual=0 == expected=1) |
 | 2026-12-10 09:25 UTC | Exp10046: Unconditionally reconcile all 14 V846 ou | OK | 137 passed, 1 warning in 27.44s |
+| 2026-12-10 10:57 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
