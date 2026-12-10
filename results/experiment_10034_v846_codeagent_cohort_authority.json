@@ -1,0 +1,5817 @@
+{
+  "MODEL_SPECS": [],
+  "answer_len_auroc": 0.6005997693194925,
+  "class_counts": {
+    "faith": 255,
+    "hallu": 255
+  },
+  "codeagent_cohort_authority_ready_score": 1,
+  "ctx_len_auroc": 0.45006535947712417,
+  "duration_s": 961.1458656480536,
+  "eligible_candidate_count": 581,
+  "eligible_split_class_counts": {
+    "test": {
+      "faith": 27,
+      "hallu": 23
+    },
+    "train2": {
+      "faith": 289,
+      "hallu": 242
+    }
+  },
+  "evaluator_vault_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/evaluator_vault.json",
+    "sha256": "sha256:e4b11e7308c542202a21ecd1e09077d7715cf3908535dcf117d4bf7b51de55e6"
+  },
+  "evaluator_vault_unopened": true,
+  "excluded_counts": {
+    "cross_source_overlap": 6,
+    "duplicate_context": 781,
+    "shingle_overlap": 88,
+    "tokens": 16878
+  },
+  "experiment_id": 10034,
+  "forward_passes": 0,
+  "gate_check_summary": [
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/codeagent_cohort_authority_10034.py,/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "tests/python/test_v846_codeagent_cohort_authority_10034.py",
+        "-q"
+      ],
+      "deadline_monotonic_s": 2164460.585706077,
+      "deadline_s": 299.99986380385235,
+      "duration_s": 13.297326537780464,
+      "ended_monotonic_s": 2164173.883168811,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "owned_tests",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632517,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/owned_tests-b8e06c46a5ee4aaab713c6deab501047/receipt.json",
+        "sha256": "sha256:214dec41d13c3205a598c597ab6c5c2e69aea96996b3fdde0edb7d83d2dc67a4"
+      },
+      "reproducibility_checksum": "sha256:4232d15680379b1d8f2a877f0e8f8905bed257f53e829734d9fb1e109339cda5",
+      "started_monotonic_s": 2164160.585842273,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/owned_tests-b8e06c46a5ee4aaab713c6deab501047/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/owned_tests-b8e06c46a5ee4aaab713c6deab501047/stdout",
+      "stdout_sha256": "sha256:32ad15195c4ee31a6752e82fd6834c74afdd72b5b073a9a20562f655abf4d609",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "executed_tests": [
+        "tests/python/test_v846_codeagent_cohort_authority_10034.py"
+      ],
+      "importers": [],
+      "name": "ast_importer_check",
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "check",
+        "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+        "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py",
+        "tests/python/test_v846_codeagent_cohort_authority_10034.py"
+      ],
+      "deadline_monotonic_s": 2164353.886711926,
+      "deadline_s": 179.99992963811383,
+      "duration_s": 0.016172824893146753,
+      "ended_monotonic_s": 2164173.902955113,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "ruff",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632745,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/ruff-84b13be89c0840d09eaa3a1d24198e8c/receipt.json",
+        "sha256": "sha256:7912f04dbbf4e3c14f32e38baa2475beec850db4496035ff0361c3d74a0bd9eb"
+      },
+      "reproducibility_checksum": "sha256:aec3cf00f73fea619f5262b4ea09783a3d8d5f5e6c896f30e21fbaf2baf24ca7",
+      "started_monotonic_s": 2164173.886782288,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/ruff-84b13be89c0840d09eaa3a1d24198e8c/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/ruff-84b13be89c0840d09eaa3a1d24198e8c/stdout",
+      "stdout_sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+        "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py",
+        "tests/python/test_v846_codeagent_cohort_authority_10034.py"
+      ],
+      "deadline_monotonic_s": 2164353.904348761,
+      "deadline_s": 179.9999579708092,
+      "duration_s": 0.015761762857437134,
+      "ended_monotonic_s": 2164173.920152553,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "format",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632782,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/format-c8c40009c28c47599217be9c18b06b62/receipt.json",
+        "sha256": "sha256:7a5c862fbd6c76de96eee7195a544af85abeb7206552bbe0c1b9ef4cfb573a29"
+      },
+      "reproducibility_checksum": "sha256:94976b598e95828cbb75811bcd8d10091f155175c0445b91fefbbfdd5707495b",
+      "started_monotonic_s": 2164173.90439079,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/format-c8c40009c28c47599217be9c18b06b62/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/format-c8c40009c28c47599217be9c18b06b62/stdout",
+      "stdout_sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+        "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py"
+      ],
+      "deadline_monotonic_s": 2164353.921500274,
+      "deadline_s": 179.99992779409513,
+      "duration_s": 0.7161844959482551,
+      "ended_monotonic_s": 2164174.637756976,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "mypy",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632819,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/mypy-50f1aa6938614811bb8be57d09a3aedb/receipt.json",
+        "sha256": "sha256:14aa04fa282ca4fc7f48e2cc32d7afa6d4379f056822a021d88dd74d1a9386ce"
+      },
+      "reproducibility_checksum": "sha256:0b37e29f9e00159fb1ab7ffdb55938660978fac246a9df6e4b3f1158d794d288",
+      "started_monotonic_s": 2164173.92157248,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/mypy-50f1aa6938614811bb8be57d09a3aedb/stderr",
+      "stderr_sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/mypy-50f1aa6938614811bb8be57d09a3aedb/stdout",
+      "stdout_sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v846_codeagent_cohort_authority_10034.py"
+      ],
+      "deadline_monotonic_s": 2164354.83795914,
+      "deadline_s": 179.99989336030558,
+      "duration_s": 0.033876486122608185,
+      "ended_monotonic_s": 2164174.871942266,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "spec_coverage",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632844,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/spec_coverage-85b09d51d38740b4bc1cbac22e9d2dfa/receipt.json",
+        "sha256": "sha256:942d362f459ceff8ad16684e03915b13afc14a8814bbfcb2f476031e6c04fe06"
+      },
+      "reproducibility_checksum": "sha256:1382c92d4de9acf7897dad7e5314ed7859189373a68fb9462698de5ebeada15c",
+      "started_monotonic_s": 2164174.83806578,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/spec_coverage-85b09d51d38740b4bc1cbac22e9d2dfa/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/spec_coverage-85b09d51d38740b4bc1cbac22e9d2dfa/stdout",
+      "stdout_sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+            "statements": 230
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py",
+            "statements": 161
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-I",
+        "-c",
+        "import os,runpy; os.chdir(\"/tmp\"); runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py',run_name=\"__main__\")",
+        "--replay-work",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/work.json"
+      ],
+      "deadline_monotonic_s": 2164774.897246973,
+      "deadline_s": 599.9999299189076,
+      "duration_s": 305.5761247067712,
+      "ended_monotonic_s": 2164480.473441761,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "outside_checkout_cold_replay",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2632845,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/receipt.json",
+        "sha256": "sha256:f8ec42f916ab690cf70572566ec01238f0bff23d0cc3c5ba2c10d6c954505314"
+      },
+      "reproducibility_checksum": "sha256:95fcfcae2aaedbb77cd6b41f2b0c1dfcd1c22f4e7ac797449a32182bc7e7be6b",
+      "started_monotonic_s": 2164174.897317054,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/stderr",
+      "stderr_sha256": "sha256:975617f9883b7af11976429b6b1650af0bbf9f97551a5b641acc61f489717084",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/stdout",
+      "stdout_sha256": "sha256:c194049268436bbcede92f32ee7f51ac8b8598004ed75962043f4f308a83512f",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    },
+    {
+      "name": "cohort_admission",
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "--json",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/candidate.json"
+      ],
+      "critical_count": 0,
+      "deadline_monotonic_s": 2164660.484357341,
+      "deadline_s": 179.9999275840819,
+      "duration_s": 0.36533438274636865,
+      "ended_monotonic_s": 2164480.84976414,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "loaded": true,
+      "max_severity": -1,
+      "milestone": "2026.12.846",
+      "name": "verifier_check",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2634164,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/adversarial_verify-f9fccb5cabcf4b1780bc18901ed127e0/receipt.json",
+        "sha256": "sha256:f08d5641cfeb93b045472aacdb87f3ef70a8619e12a348199a7eb423bf094951"
+      },
+      "reproducibility_checksum": "sha256:856befce5a2bf843263b0c22e983bfa01cc5b0fb0d6af83b9c17e7ac53bd91ae",
+      "started_monotonic_s": 2164480.484429757,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/adversarial_verify-f9fccb5cabcf4b1780bc18901ed127e0/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/adversarial_verify-f9fccb5cabcf4b1780bc18901ed127e0/stdout",
+      "stdout_sha256": "sha256:8a2957246db76a82da5a24b200e057625cb45a3301611480f76da44f329b9175",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false,
+      "warning_count": 0
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/candidate.json"
+      ],
+      "deadline_monotonic_s": 2164660.852698281,
+      "deadline_s": 179.99991188477725,
+      "duration_s": 0.11601549293845892,
+      "ended_monotonic_s": 2164480.968801889,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "experiment_id": 10034,
+      "gate_policy": "current_milestone_only_v1",
+      "milestone": "2026.12.846",
+      "name": "row_lint",
+      "normal_exit": true,
+      "passed": true,
+      "pid": 2634165,
+      "ppid": 2631059,
+      "random_seed": 10034,
+      "receipt_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/row_lint-4d0117b88a514523b8a5d16af0042444/receipt.json",
+        "sha256": "sha256:a8556fbbd34615d07c00444e8fae0ef6b1c1b2afa2fcd519849b97b5bdcd1204"
+      },
+      "reproducibility_checksum": "sha256:a59b31ed338a0157b66146a7ceb537ff862fee0eff3fdf2d4f46782cb5418a95",
+      "started_monotonic_s": 2164480.852786396,
+      "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/row_lint-4d0117b88a514523b8a5d16af0042444/stderr",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/artifact_gates/row_lint-4d0117b88a514523b8a5d16af0042444/stdout",
+      "stdout_sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f",
+      "task_id": "exp10034-codeagent-cohort-authority",
+      "timed_out": false
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "gt512_fraction": 0.7411764705882353,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [],
+    "hard_time_limit_s": 300,
+    "observed_test_failures": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "deadline_monotonic_s": 2164540.975485962,
+        "deadline_s": 59.999882829841226,
+        "duration_s": 59.47281843982637,
+        "ended_monotonic_s": 2164540.448421572,
+        "exit_code": 0,
+        "expected_exit": 0,
+        "experiment_id": 10034,
+        "gate_policy": "current_milestone_only_v1",
+        "milestone": "2026.12.846",
+        "name": "historical_e2e",
+        "normal_exit": true,
+        "passed": true,
+        "pid": 2634166,
+        "ppid": 2631059,
+        "random_seed": 10034,
+        "receipt_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/historical_e2e-550218b1d1e14094a06c37c7fb182e5f/receipt.json",
+          "sha256": "sha256:6a5e2002985ef483df3b3f28cafe019a5851be36fd9b77fbe2ab215eadb7e933"
+        },
+        "reproducibility_checksum": "sha256:098aef5f67a5957ff41c32024bc3b86971e4a65e36e4ab55e444f9f192065361",
+        "started_monotonic_s": 2164480.975603132,
+        "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/historical_e2e-550218b1d1e14094a06c37c7fb182e5f/stderr",
+        "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/historical_e2e-550218b1d1e14094a06c37c7fb182e5f/stdout",
+        "stdout_sha256": "sha256:b79bf88a645129ffb5d5927a1d17157d47809ea3344ece04cc5571086d329e37",
+        "task_id": "exp10034-codeagent-cohort-authority",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "deadline_monotonic_s": 2164780.9754876248,
+        "deadline_s": 240.52408710774034,
+        "duration_s": 240.33807300496846,
+        "ended_monotonic_s": 2164780.789473522,
+        "exit_code": -9,
+        "expected_exit": 0,
+        "experiment_id": 10034,
+        "gate_policy": "current_milestone_only_v1",
+        "milestone": "2026.12.846",
+        "name": "repository_health",
+        "normal_exit": false,
+        "passed": false,
+        "pid": 2635548,
+        "ppid": 2631059,
+        "random_seed": 10034,
+        "receipt_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/repository_health-3b49efc807da4ef588955dc6f3f10c64/receipt.json",
+          "sha256": "sha256:52e5f03ca821c04b358721a5e17e4d96493ceca3a110565249523b4019518b4f"
+        },
+        "reproducibility_checksum": "sha256:b98faedfd6b4b5a67b6598a77fd2a1952994718c9db895cdb362651df11de7d9",
+        "started_monotonic_s": 2164540.451400517,
+        "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/repository_health-3b49efc807da4ef588955dc6f3f10c64/stderr",
+        "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/health/repository_health-3b49efc807da4ef588955dc6f3f10c64/stdout",
+        "stdout_sha256": "sha256:06feb8f346739c1347922103c71c20606cf3d4e645e90fc44932b37bacdec2c3",
+        "task_id": "exp10034-codeagent-cohort-authority",
+        "timed_out": true
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 299.8185753962025
+  },
+  "honest_verdict": "complete_positive_v846_codeagent_cohort_authority",
+  "inference_substrate_class": "no_model_load",
+  "inventory_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/exposure_inventory.json",
+    "sha256": "sha256:54f07b843eca53d7c5a6fd6a9e3589512ba5036ccf286d9157c8a6507e4b927a"
+  },
+  "item_count": 510,
+  "label_materialization_timestamp_ns": 2164159884956976,
+  "max_total_tokens": 1024,
+  "median_hallu_span_fraction": 0.2471655328798186,
+  "methodology": "Authenticated lettucedetect-code-agent test-00000 and train-00002; exact dual-pass <=1024 vocabulary-only Qwen tokenization, zero forwards and generation. Candidate-bounded12-word prose/code exclusion across ALL retained V823-V845 rosters, Exp9738..10020; exclude cross-source passages and duplicate normalized contexts. Range-checked40..90 all-eligible official holdout and algebraic255/class feasibility. Seed10034 deterministic balanced TRAIN180/CAL150/TEST180, three170-item shards. Public role seal precedes private span/label evaluator creation; retained vault never decoded. Fifth lettucedetect subcorpus registered; L_pad1024 k=3 and span localization k=4. No detector efficacy measured; pretraining and undocumented exposure unknown.",
+  "milestone": "2026.12.846",
+  "model_reference": {
+    "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+  },
+  "official_test_eligible_count": 50,
+  "official_test_rows_admitted": 50,
+  "outside_checkout_cold_replay": {
+    "argv": [
+      "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+      "-I",
+      "-c",
+      "import os,runpy; os.chdir(\"/tmp\"); runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py',run_name=\"__main__\")",
+      "--replay-work",
+      "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/work.json"
+    ],
+    "deadline_monotonic_s": 2164774.897246973,
+    "deadline_s": 599.9999299189076,
+    "duration_s": 305.5761247067712,
+    "ended_monotonic_s": 2164480.473441761,
+    "exit_code": 0,
+    "expected_exit": 0,
+    "experiment_id": 10034,
+    "gate_policy": "current_milestone_only_v1",
+    "milestone": "2026.12.846",
+    "name": "outside_checkout_cold_replay",
+    "normal_exit": true,
+    "passed": true,
+    "pid": 2632845,
+    "ppid": 2631059,
+    "random_seed": 10034,
+    "receipt_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/receipt.json",
+      "sha256": "sha256:f8ec42f916ab690cf70572566ec01238f0bff23d0cc3c5ba2c10d6c954505314"
+    },
+    "reproducibility_checksum": "sha256:95fcfcae2aaedbb77cd6b41f2b0c1dfcd1c22f4e7ac797449a32182bc7e7be6b",
+    "started_monotonic_s": 2164174.897317054,
+    "stderr_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/stderr",
+    "stderr_sha256": "sha256:975617f9883b7af11976429b6b1650af0bbf9f97551a5b641acc61f489717084",
+    "stdout_path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/gates/outside_checkout_cold_replay-0e8a7d97b59047889059222447d62fb5/stdout",
+    "stdout_sha256": "sha256:c194049268436bbcede92f32ee7f51ac8b8598004ed75962043f4f308a83512f",
+    "task_id": "exp10034-codeagent-cohort-authority",
+    "timed_out": false
+  },
+  "overlap_excluded_count": 88,
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+        "statements": 230
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py",
+        "statements": 161
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21184"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14139"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19564"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14107"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19655"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13796"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16273"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7224"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13505"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7814"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:22036"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21106"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12278"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18813"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13819"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11067"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19133"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13504"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15813"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21292"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15002"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:22073"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21796"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19668"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16444"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19240"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18654"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18867"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15678"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12104"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13454"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:8077"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:20694"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6058"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:20924"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13704"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:10890"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14183"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14508"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15071"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11625"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14343"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11855"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13723"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13049"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:10958"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13365"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18777"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7297"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19038"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19005"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14308"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:20506"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11400"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19938"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21639"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:17723"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6853"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7254"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19464"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7719"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13574"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:17370"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9549"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7222"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19321"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15687"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9773"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9684"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14037"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7621"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14132"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19935"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19651"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14122"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11933"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9737"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7617"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:10488"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:20417"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19997"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15107"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19058"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14192"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11135"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6750"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18806"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12391"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6016"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6117"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9581"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6031"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:5878"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7876"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12590"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14388"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7997"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18624"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11730"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14533"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9609"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:20635"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7923"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16941"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13446"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:8117"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7979"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14097"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19056"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7790"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6440"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:17590"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7070"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15790"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16290"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14177"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6193"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19093"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18964"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9738"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7275"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13343"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19278"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13588"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21316"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21315"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16768"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21945"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6198"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19511"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6605"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15976"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13371"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7856"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9685"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15112"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7449"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21392"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12733"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7890"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19606"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18040"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9589"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16429"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19096"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:8322"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18750"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16981"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7299"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13310"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15930"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19508"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15024"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6402"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19168"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6015"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:9803"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:21539"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:6298"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19500"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:7821"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14124"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16015"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:17584"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13206"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19090"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14026"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:19111"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:15986"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14302"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14264"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:8089"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12186"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:12439"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:18843"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:8073"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:14653"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:16341"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:13299"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TRAIN180",
+      "unit_id": "lettucedetect-code-agent:train2:11856"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21159"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13134"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13569"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19299"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19562"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14059"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7722"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21848"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14203"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7672"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7390"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12667"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6270"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21991"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8506"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:17060"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11978"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18245"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21727"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21337"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19108"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16840"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:22018"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:17357"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7968"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:20164"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19284"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8065"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:17327"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21295"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9642"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13287"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7647"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:17555"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13428"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9650"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7068"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12177"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18732"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:22052"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9966"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:20254"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11867"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18524"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14089"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14025"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7646"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9429"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7714"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19609"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6127"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16758"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8680"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12321"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18471"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:20826"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14325"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19522"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13431"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19098"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14240"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8088"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8078"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11597"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14213"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11947"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6004"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14878"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21011"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:22102"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:10574"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8070"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13271"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7967"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16650"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16666"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9707"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8134"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19406"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15652"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19217"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19717"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18840"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16649"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7643"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12163"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21629"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6124"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15160"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7980"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:10788"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19603"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:17118"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14474"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8519"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13686"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12082"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:20545"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:21040"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13478"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6172"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11699"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7704"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7204"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7964"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15801"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15963"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6167"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13653"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6074"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:20945"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12157"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16925"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19289"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15206"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15979"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14256"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15984"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16213"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:16006"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:8299"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15696"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9677"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19148"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19140"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19653"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13413"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18647"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11581"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6638"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14040"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15200"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15149"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:12492"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6494"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14585"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15126"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15853"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9671"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:19634"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:13020"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:18621"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:7851"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:5860"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:9730"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15225"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:15182"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:6053"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:14427"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "CAL150",
+      "unit_id": "lettucedetect-code-agent:train2:11916"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14930"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14028"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19139"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7680"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8107"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7525"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6598"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13013"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6055"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6186"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19068"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:22101"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:5959"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9557"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19248"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14954"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7973"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8224"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3336"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11453"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7419"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:5962"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:17066"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:22082"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14120"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:5986"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4236"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13069"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21658"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21340"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19107"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7807"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19749"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7899"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:17587"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16756"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15806"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9704"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4631"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8092"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13327"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14678"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21955"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19585"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3181"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19887"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16379"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21801"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19281"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6311"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8644"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19483"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11689"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15955"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16380"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13844"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4080"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19298"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9360"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6748"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7930"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:10566"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8082"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14873"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7924"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:12859"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6282"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4668"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6183"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:18912"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7290"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9562"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4066"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:10759"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9620"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:5976"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6809"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19033"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13346"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15053"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:5072"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7137"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16204"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:5096"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:22071"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21854"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6842"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8062"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8108"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6327"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:17359"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16849"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6829"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:20213"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7941"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11939"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4161"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21355"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14884"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7448"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6274"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7454"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15197"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7685"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6224"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19951"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16749"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:16461"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:17094"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11827"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4671"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19953"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13405"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9741"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11752"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19097"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:17116"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3723"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3408"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13040"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:19315"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:12600"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15165"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14593"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14773"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13541"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:20940"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14055"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:13719"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:9596"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14083"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4898"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:8267"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4648"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:7977"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4283"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3247"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:21031"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3388"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15174"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:11712"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:20120"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:15097"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:14153"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:20258"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6025"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:20025"
+    },
+    {
+      "source_split": "train2",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:train2:6185"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4085"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3148"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3192"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4132"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4439"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3841"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3219"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3491"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3171"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3205"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4216"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4046"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4338"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3420"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4711"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3233"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3515"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3280"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3422"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4643"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3100"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3779"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:5009"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4753"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3790"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3211"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4616"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3346"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4110"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:4640"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3144"
+    },
+    {
+      "source_split": "test",
+      "static_role": "TEST180",
+      "unit_id": "lettucedetect-code-agent:test:3339"
+    }
+  ],
+  "phase_timing_basis": "Append-only disjoint monotonic spans initialized at runner entry; final publication span ends before canonical serialization",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.4993560411967337,
+      "end_s": 661.3271289481781,
+      "start_s": 660.8277729069814
+    },
+    "cold_replay": {
+      "duration_s": 305.57893433375284,
+      "end_s": 660.8277729069814,
+      "start_s": 355.24883857322857
+    },
+    "compute": {
+      "duration_s": 339.9573870082386,
+      "end_s": 340.25792882218957,
+      "start_s": 0.30054181395098567
+    },
+    "health_run": {
+      "duration_s": 299.8186342581175,
+      "end_s": 961.1457632062957,
+      "start_s": 661.3271289481781
+    },
+    "input_load": {
+      "duration_s": 0.19340984104201198,
+      "end_s": 0.30054181395098567,
+      "start_s": 0.1071319729089737
+    },
+    "launch": {
+      "duration_s": 0.1071319729089737,
+      "end_s": 0.1071319729089737,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 14.990909751038998,
+      "end_s": 355.24883857322857,
+      "start_s": 340.25792882218957
+    },
+    "publication": {
+      "duration_s": 0.00010244175791740417,
+      "end_s": 961.1458656480536,
+      "start_s": 961.1457632062957
+    }
+  },
+  "prior_exposure_overlap_count": 0,
+  "public_roster_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/public_roster.json",
+    "sha256": "sha256:469b5cf061665543a00cfdffe6fd97f5320258b19461427f69cd8109c5552a84"
+  },
+  "random_seed": 10034,
+  "reproducibility_checksum": "sha256:95496740f0d03351ba6156ba995f0537e5b537b630855eb07557ed2791f6844b",
+  "role_seal_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/role_seal.json",
+    "sha256": "sha256:67b62b6f2ab9f7cd89778b166dc625a1ba32b8de7672cd12d77907502c09c8b4"
+  },
+  "roles_sealed_before_label_access": true,
+  "roles_sealed_before_label_access_scope": "Evaluator creation/access only; trusted sampler reads source annotations for eligibility and class balance",
+  "roles_sealed_timestamp_ns": 2164159883697941,
+  "root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "rows": [
+    {
+      "total_tokens_cond": 844,
+      "total_tokens_uncond": 136,
+      "unit_id": "lettucedetect-code-agent:train2:21184"
+    },
+    {
+      "total_tokens_cond": 746,
+      "total_tokens_uncond": 178,
+      "unit_id": "lettucedetect-code-agent:train2:14139"
+    },
+    {
+      "total_tokens_cond": 901,
+      "total_tokens_uncond": 158,
+      "unit_id": "lettucedetect-code-agent:train2:19564"
+    },
+    {
+      "total_tokens_cond": 835,
+      "total_tokens_uncond": 300,
+      "unit_id": "lettucedetect-code-agent:train2:14107"
+    },
+    {
+      "total_tokens_cond": 638,
+      "total_tokens_uncond": 123,
+      "unit_id": "lettucedetect-code-agent:train2:19655"
+    },
+    {
+      "total_tokens_cond": 479,
+      "total_tokens_uncond": 222,
+      "unit_id": "lettucedetect-code-agent:train2:13796"
+    },
+    {
+      "total_tokens_cond": 767,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:train2:16273"
+    },
+    {
+      "total_tokens_cond": 887,
+      "total_tokens_uncond": 150,
+      "unit_id": "lettucedetect-code-agent:train2:7224"
+    },
+    {
+      "total_tokens_cond": 559,
+      "total_tokens_uncond": 183,
+      "unit_id": "lettucedetect-code-agent:train2:13505"
+    },
+    {
+      "total_tokens_cond": 618,
+      "total_tokens_uncond": 237,
+      "unit_id": "lettucedetect-code-agent:train2:7814"
+    },
+    {
+      "total_tokens_cond": 307,
+      "total_tokens_uncond": 169,
+      "unit_id": "lettucedetect-code-agent:train2:22036"
+    },
+    {
+      "total_tokens_cond": 954,
+      "total_tokens_uncond": 432,
+      "unit_id": "lettucedetect-code-agent:train2:21106"
+    },
+    {
+      "total_tokens_cond": 509,
+      "total_tokens_uncond": 202,
+      "unit_id": "lettucedetect-code-agent:train2:12278"
+    },
+    {
+      "total_tokens_cond": 997,
+      "total_tokens_uncond": 187,
+      "unit_id": "lettucedetect-code-agent:train2:18813"
+    },
+    {
+      "total_tokens_cond": 832,
+      "total_tokens_uncond": 171,
+      "unit_id": "lettucedetect-code-agent:train2:13819"
+    },
+    {
+      "total_tokens_cond": 133,
+      "total_tokens_uncond": 92,
+      "unit_id": "lettucedetect-code-agent:train2:11067"
+    },
+    {
+      "total_tokens_cond": 867,
+      "total_tokens_uncond": 230,
+      "unit_id": "lettucedetect-code-agent:train2:19133"
+    },
+    {
+      "total_tokens_cond": 769,
+      "total_tokens_uncond": 154,
+      "unit_id": "lettucedetect-code-agent:train2:13504"
+    },
+    {
+      "total_tokens_cond": 899,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:15813"
+    },
+    {
+      "total_tokens_cond": 737,
+      "total_tokens_uncond": 325,
+      "unit_id": "lettucedetect-code-agent:train2:21292"
+    },
+    {
+      "total_tokens_cond": 975,
+      "total_tokens_uncond": 380,
+      "unit_id": "lettucedetect-code-agent:train2:15002"
+    },
+    {
+      "total_tokens_cond": 760,
+      "total_tokens_uncond": 192,
+      "unit_id": "lettucedetect-code-agent:train2:22073"
+    },
+    {
+      "total_tokens_cond": 836,
+      "total_tokens_uncond": 238,
+      "unit_id": "lettucedetect-code-agent:train2:21796"
+    },
+    {
+      "total_tokens_cond": 992,
+      "total_tokens_uncond": 139,
+      "unit_id": "lettucedetect-code-agent:train2:19668"
+    },
+    {
+      "total_tokens_cond": 213,
+      "total_tokens_uncond": 124,
+      "unit_id": "lettucedetect-code-agent:train2:16444"
+    },
+    {
+      "total_tokens_cond": 972,
+      "total_tokens_uncond": 165,
+      "unit_id": "lettucedetect-code-agent:train2:19240"
+    },
+    {
+      "total_tokens_cond": 758,
+      "total_tokens_uncond": 173,
+      "unit_id": "lettucedetect-code-agent:train2:18654"
+    },
+    {
+      "total_tokens_cond": 930,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:train2:18867"
+    },
+    {
+      "total_tokens_cond": 756,
+      "total_tokens_uncond": 341,
+      "unit_id": "lettucedetect-code-agent:train2:15678"
+    },
+    {
+      "total_tokens_cond": 505,
+      "total_tokens_uncond": 76,
+      "unit_id": "lettucedetect-code-agent:train2:12104"
+    },
+    {
+      "total_tokens_cond": 562,
+      "total_tokens_uncond": 181,
+      "unit_id": "lettucedetect-code-agent:train2:13454"
+    },
+    {
+      "total_tokens_cond": 605,
+      "total_tokens_uncond": 144,
+      "unit_id": "lettucedetect-code-agent:train2:8077"
+    },
+    {
+      "total_tokens_cond": 550,
+      "total_tokens_uncond": 236,
+      "unit_id": "lettucedetect-code-agent:train2:20694"
+    },
+    {
+      "total_tokens_cond": 1002,
+      "total_tokens_uncond": 287,
+      "unit_id": "lettucedetect-code-agent:train2:6058"
+    },
+    {
+      "total_tokens_cond": 971,
+      "total_tokens_uncond": 112,
+      "unit_id": "lettucedetect-code-agent:train2:20924"
+    },
+    {
+      "total_tokens_cond": 980,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:train2:13704"
+    },
+    {
+      "total_tokens_cond": 254,
+      "total_tokens_uncond": 114,
+      "unit_id": "lettucedetect-code-agent:train2:10890"
+    },
+    {
+      "total_tokens_cond": 1015,
+      "total_tokens_uncond": 142,
+      "unit_id": "lettucedetect-code-agent:train2:14183"
+    },
+    {
+      "total_tokens_cond": 658,
+      "total_tokens_uncond": 92,
+      "unit_id": "lettucedetect-code-agent:train2:14508"
+    },
+    {
+      "total_tokens_cond": 930,
+      "total_tokens_uncond": 155,
+      "unit_id": "lettucedetect-code-agent:train2:15071"
+    },
+    {
+      "total_tokens_cond": 780,
+      "total_tokens_uncond": 111,
+      "unit_id": "lettucedetect-code-agent:train2:11625"
+    },
+    {
+      "total_tokens_cond": 698,
+      "total_tokens_uncond": 186,
+      "unit_id": "lettucedetect-code-agent:train2:14343"
+    },
+    {
+      "total_tokens_cond": 374,
+      "total_tokens_uncond": 104,
+      "unit_id": "lettucedetect-code-agent:train2:11855"
+    },
+    {
+      "total_tokens_cond": 407,
+      "total_tokens_uncond": 212,
+      "unit_id": "lettucedetect-code-agent:train2:13723"
+    },
+    {
+      "total_tokens_cond": 794,
+      "total_tokens_uncond": 401,
+      "unit_id": "lettucedetect-code-agent:train2:13049"
+    },
+    {
+      "total_tokens_cond": 662,
+      "total_tokens_uncond": 174,
+      "unit_id": "lettucedetect-code-agent:train2:10958"
+    },
+    {
+      "total_tokens_cond": 572,
+      "total_tokens_uncond": 108,
+      "unit_id": "lettucedetect-code-agent:train2:13365"
+    },
+    {
+      "total_tokens_cond": 985,
+      "total_tokens_uncond": 103,
+      "unit_id": "lettucedetect-code-agent:train2:18777"
+    },
+    {
+      "total_tokens_cond": 475,
+      "total_tokens_uncond": 132,
+      "unit_id": "lettucedetect-code-agent:train2:7297"
+    },
+    {
+      "total_tokens_cond": 821,
+      "total_tokens_uncond": 137,
+      "unit_id": "lettucedetect-code-agent:train2:19038"
+    },
+    {
+      "total_tokens_cond": 242,
+      "total_tokens_uncond": 131,
+      "unit_id": "lettucedetect-code-agent:train2:19005"
+    },
+    {
+      "total_tokens_cond": 855,
+      "total_tokens_uncond": 268,
+      "unit_id": "lettucedetect-code-agent:train2:14308"
+    },
+    {
+      "total_tokens_cond": 634,
+      "total_tokens_uncond": 149,
+      "unit_id": "lettucedetect-code-agent:train2:20506"
+    },
+    {
+      "total_tokens_cond": 889,
+      "total_tokens_uncond": 116,
+      "unit_id": "lettucedetect-code-agent:train2:11400"
+    },
+    {
+      "total_tokens_cond": 503,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:19938"
+    },
+    {
+      "total_tokens_cond": 810,
+      "total_tokens_uncond": 102,
+      "unit_id": "lettucedetect-code-agent:train2:21639"
+    },
+    {
+      "total_tokens_cond": 908,
+      "total_tokens_uncond": 177,
+      "unit_id": "lettucedetect-code-agent:train2:17723"
+    },
+    {
+      "total_tokens_cond": 577,
+      "total_tokens_uncond": 101,
+      "unit_id": "lettucedetect-code-agent:train2:6853"
+    },
+    {
+      "total_tokens_cond": 662,
+      "total_tokens_uncond": 198,
+      "unit_id": "lettucedetect-code-agent:train2:7254"
+    },
+    {
+      "total_tokens_cond": 498,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:train2:19464"
+    },
+    {
+      "total_tokens_cond": 990,
+      "total_tokens_uncond": 224,
+      "unit_id": "lettucedetect-code-agent:train2:7719"
+    },
+    {
+      "total_tokens_cond": 268,
+      "total_tokens_uncond": 150,
+      "unit_id": "lettucedetect-code-agent:train2:13574"
+    },
+    {
+      "total_tokens_cond": 688,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:17370"
+    },
+    {
+      "total_tokens_cond": 870,
+      "total_tokens_uncond": 203,
+      "unit_id": "lettucedetect-code-agent:train2:9549"
+    },
+    {
+      "total_tokens_cond": 603,
+      "total_tokens_uncond": 374,
+      "unit_id": "lettucedetect-code-agent:train2:7222"
+    },
+    {
+      "total_tokens_cond": 526,
+      "total_tokens_uncond": 165,
+      "unit_id": "lettucedetect-code-agent:train2:19321"
+    },
+    {
+      "total_tokens_cond": 417,
+      "total_tokens_uncond": 192,
+      "unit_id": "lettucedetect-code-agent:train2:15687"
+    },
+    {
+      "total_tokens_cond": 389,
+      "total_tokens_uncond": 158,
+      "unit_id": "lettucedetect-code-agent:train2:9773"
+    },
+    {
+      "total_tokens_cond": 541,
+      "total_tokens_uncond": 147,
+      "unit_id": "lettucedetect-code-agent:train2:9684"
+    },
+    {
+      "total_tokens_cond": 600,
+      "total_tokens_uncond": 97,
+      "unit_id": "lettucedetect-code-agent:train2:14037"
+    },
+    {
+      "total_tokens_cond": 742,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:7621"
+    },
+    {
+      "total_tokens_cond": 502,
+      "total_tokens_uncond": 258,
+      "unit_id": "lettucedetect-code-agent:train2:14132"
+    },
+    {
+      "total_tokens_cond": 543,
+      "total_tokens_uncond": 78,
+      "unit_id": "lettucedetect-code-agent:train2:19935"
+    },
+    {
+      "total_tokens_cond": 859,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:19651"
+    },
+    {
+      "total_tokens_cond": 530,
+      "total_tokens_uncond": 240,
+      "unit_id": "lettucedetect-code-agent:train2:14122"
+    },
+    {
+      "total_tokens_cond": 443,
+      "total_tokens_uncond": 282,
+      "unit_id": "lettucedetect-code-agent:train2:11933"
+    },
+    {
+      "total_tokens_cond": 267,
+      "total_tokens_uncond": 104,
+      "unit_id": "lettucedetect-code-agent:train2:9737"
+    },
+    {
+      "total_tokens_cond": 506,
+      "total_tokens_uncond": 129,
+      "unit_id": "lettucedetect-code-agent:train2:7617"
+    },
+    {
+      "total_tokens_cond": 183,
+      "total_tokens_uncond": 79,
+      "unit_id": "lettucedetect-code-agent:train2:10488"
+    },
+    {
+      "total_tokens_cond": 894,
+      "total_tokens_uncond": 145,
+      "unit_id": "lettucedetect-code-agent:train2:20417"
+    },
+    {
+      "total_tokens_cond": 939,
+      "total_tokens_uncond": 315,
+      "unit_id": "lettucedetect-code-agent:train2:19997"
+    },
+    {
+      "total_tokens_cond": 327,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:15107"
+    },
+    {
+      "total_tokens_cond": 966,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:19058"
+    },
+    {
+      "total_tokens_cond": 637,
+      "total_tokens_uncond": 293,
+      "unit_id": "lettucedetect-code-agent:train2:14192"
+    },
+    {
+      "total_tokens_cond": 926,
+      "total_tokens_uncond": 247,
+      "unit_id": "lettucedetect-code-agent:train2:11135"
+    },
+    {
+      "total_tokens_cond": 502,
+      "total_tokens_uncond": 152,
+      "unit_id": "lettucedetect-code-agent:train2:6750"
+    },
+    {
+      "total_tokens_cond": 366,
+      "total_tokens_uncond": 198,
+      "unit_id": "lettucedetect-code-agent:train2:18806"
+    },
+    {
+      "total_tokens_cond": 205,
+      "total_tokens_uncond": 133,
+      "unit_id": "lettucedetect-code-agent:train2:12391"
+    },
+    {
+      "total_tokens_cond": 818,
+      "total_tokens_uncond": 653,
+      "unit_id": "lettucedetect-code-agent:train2:6016"
+    },
+    {
+      "total_tokens_cond": 714,
+      "total_tokens_uncond": 286,
+      "unit_id": "lettucedetect-code-agent:train2:6117"
+    },
+    {
+      "total_tokens_cond": 706,
+      "total_tokens_uncond": 327,
+      "unit_id": "lettucedetect-code-agent:train2:9581"
+    },
+    {
+      "total_tokens_cond": 566,
+      "total_tokens_uncond": 199,
+      "unit_id": "lettucedetect-code-agent:train2:6031"
+    },
+    {
+      "total_tokens_cond": 238,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:5878"
+    },
+    {
+      "total_tokens_cond": 946,
+      "total_tokens_uncond": 167,
+      "unit_id": "lettucedetect-code-agent:train2:7876"
+    },
+    {
+      "total_tokens_cond": 707,
+      "total_tokens_uncond": 183,
+      "unit_id": "lettucedetect-code-agent:train2:12590"
+    },
+    {
+      "total_tokens_cond": 293,
+      "total_tokens_uncond": 199,
+      "unit_id": "lettucedetect-code-agent:train2:14388"
+    },
+    {
+      "total_tokens_cond": 735,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:train2:7997"
+    },
+    {
+      "total_tokens_cond": 700,
+      "total_tokens_uncond": 97,
+      "unit_id": "lettucedetect-code-agent:train2:18624"
+    },
+    {
+      "total_tokens_cond": 632,
+      "total_tokens_uncond": 195,
+      "unit_id": "lettucedetect-code-agent:train2:11730"
+    },
+    {
+      "total_tokens_cond": 939,
+      "total_tokens_uncond": 367,
+      "unit_id": "lettucedetect-code-agent:train2:14533"
+    },
+    {
+      "total_tokens_cond": 643,
+      "total_tokens_uncond": 191,
+      "unit_id": "lettucedetect-code-agent:train2:9609"
+    },
+    {
+      "total_tokens_cond": 506,
+      "total_tokens_uncond": 62,
+      "unit_id": "lettucedetect-code-agent:train2:20635"
+    },
+    {
+      "total_tokens_cond": 416,
+      "total_tokens_uncond": 178,
+      "unit_id": "lettucedetect-code-agent:train2:7923"
+    },
+    {
+      "total_tokens_cond": 972,
+      "total_tokens_uncond": 116,
+      "unit_id": "lettucedetect-code-agent:train2:16941"
+    },
+    {
+      "total_tokens_cond": 904,
+      "total_tokens_uncond": 157,
+      "unit_id": "lettucedetect-code-agent:train2:13446"
+    },
+    {
+      "total_tokens_cond": 631,
+      "total_tokens_uncond": 201,
+      "unit_id": "lettucedetect-code-agent:train2:8117"
+    },
+    {
+      "total_tokens_cond": 849,
+      "total_tokens_uncond": 284,
+      "unit_id": "lettucedetect-code-agent:train2:7979"
+    },
+    {
+      "total_tokens_cond": 984,
+      "total_tokens_uncond": 283,
+      "unit_id": "lettucedetect-code-agent:train2:14097"
+    },
+    {
+      "total_tokens_cond": 439,
+      "total_tokens_uncond": 219,
+      "unit_id": "lettucedetect-code-agent:train2:19056"
+    },
+    {
+      "total_tokens_cond": 891,
+      "total_tokens_uncond": 439,
+      "unit_id": "lettucedetect-code-agent:train2:7790"
+    },
+    {
+      "total_tokens_cond": 913,
+      "total_tokens_uncond": 184,
+      "unit_id": "lettucedetect-code-agent:train2:6440"
+    },
+    {
+      "total_tokens_cond": 773,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:17590"
+    },
+    {
+      "total_tokens_cond": 920,
+      "total_tokens_uncond": 119,
+      "unit_id": "lettucedetect-code-agent:train2:7070"
+    },
+    {
+      "total_tokens_cond": 1023,
+      "total_tokens_uncond": 372,
+      "unit_id": "lettucedetect-code-agent:train2:15790"
+    },
+    {
+      "total_tokens_cond": 932,
+      "total_tokens_uncond": 210,
+      "unit_id": "lettucedetect-code-agent:train2:16290"
+    },
+    {
+      "total_tokens_cond": 480,
+      "total_tokens_uncond": 239,
+      "unit_id": "lettucedetect-code-agent:train2:14177"
+    },
+    {
+      "total_tokens_cond": 994,
+      "total_tokens_uncond": 194,
+      "unit_id": "lettucedetect-code-agent:train2:6193"
+    },
+    {
+      "total_tokens_cond": 316,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:train2:19093"
+    },
+    {
+      "total_tokens_cond": 654,
+      "total_tokens_uncond": 122,
+      "unit_id": "lettucedetect-code-agent:train2:18964"
+    },
+    {
+      "total_tokens_cond": 1014,
+      "total_tokens_uncond": 193,
+      "unit_id": "lettucedetect-code-agent:train2:9738"
+    },
+    {
+      "total_tokens_cond": 602,
+      "total_tokens_uncond": 250,
+      "unit_id": "lettucedetect-code-agent:train2:7275"
+    },
+    {
+      "total_tokens_cond": 967,
+      "total_tokens_uncond": 127,
+      "unit_id": "lettucedetect-code-agent:train2:13343"
+    },
+    {
+      "total_tokens_cond": 518,
+      "total_tokens_uncond": 335,
+      "unit_id": "lettucedetect-code-agent:train2:19278"
+    },
+    {
+      "total_tokens_cond": 851,
+      "total_tokens_uncond": 68,
+      "unit_id": "lettucedetect-code-agent:train2:13588"
+    },
+    {
+      "total_tokens_cond": 406,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:train2:21316"
+    },
+    {
+      "total_tokens_cond": 1023,
+      "total_tokens_uncond": 116,
+      "unit_id": "lettucedetect-code-agent:train2:21315"
+    },
+    {
+      "total_tokens_cond": 489,
+      "total_tokens_uncond": 83,
+      "unit_id": "lettucedetect-code-agent:train2:16768"
+    },
+    {
+      "total_tokens_cond": 866,
+      "total_tokens_uncond": 355,
+      "unit_id": "lettucedetect-code-agent:train2:21945"
+    },
+    {
+      "total_tokens_cond": 454,
+      "total_tokens_uncond": 422,
+      "unit_id": "lettucedetect-code-agent:train2:6198"
+    },
+    {
+      "total_tokens_cond": 723,
+      "total_tokens_uncond": 235,
+      "unit_id": "lettucedetect-code-agent:train2:19511"
+    },
+    {
+      "total_tokens_cond": 820,
+      "total_tokens_uncond": 175,
+      "unit_id": "lettucedetect-code-agent:train2:6605"
+    },
+    {
+      "total_tokens_cond": 375,
+      "total_tokens_uncond": 266,
+      "unit_id": "lettucedetect-code-agent:train2:15976"
+    },
+    {
+      "total_tokens_cond": 589,
+      "total_tokens_uncond": 307,
+      "unit_id": "lettucedetect-code-agent:train2:13371"
+    },
+    {
+      "total_tokens_cond": 888,
+      "total_tokens_uncond": 201,
+      "unit_id": "lettucedetect-code-agent:train2:7856"
+    },
+    {
+      "total_tokens_cond": 688,
+      "total_tokens_uncond": 320,
+      "unit_id": "lettucedetect-code-agent:train2:9685"
+    },
+    {
+      "total_tokens_cond": 971,
+      "total_tokens_uncond": 395,
+      "unit_id": "lettucedetect-code-agent:train2:15112"
+    },
+    {
+      "total_tokens_cond": 491,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:train2:7449"
+    },
+    {
+      "total_tokens_cond": 389,
+      "total_tokens_uncond": 271,
+      "unit_id": "lettucedetect-code-agent:train2:21392"
+    },
+    {
+      "total_tokens_cond": 267,
+      "total_tokens_uncond": 88,
+      "unit_id": "lettucedetect-code-agent:train2:12733"
+    },
+    {
+      "total_tokens_cond": 336,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:train2:7890"
+    },
+    {
+      "total_tokens_cond": 870,
+      "total_tokens_uncond": 109,
+      "unit_id": "lettucedetect-code-agent:train2:19606"
+    },
+    {
+      "total_tokens_cond": 417,
+      "total_tokens_uncond": 164,
+      "unit_id": "lettucedetect-code-agent:train2:18040"
+    },
+    {
+      "total_tokens_cond": 946,
+      "total_tokens_uncond": 124,
+      "unit_id": "lettucedetect-code-agent:train2:9589"
+    },
+    {
+      "total_tokens_cond": 204,
+      "total_tokens_uncond": 76,
+      "unit_id": "lettucedetect-code-agent:train2:16429"
+    },
+    {
+      "total_tokens_cond": 961,
+      "total_tokens_uncond": 211,
+      "unit_id": "lettucedetect-code-agent:train2:19096"
+    },
+    {
+      "total_tokens_cond": 728,
+      "total_tokens_uncond": 127,
+      "unit_id": "lettucedetect-code-agent:train2:8322"
+    },
+    {
+      "total_tokens_cond": 982,
+      "total_tokens_uncond": 97,
+      "unit_id": "lettucedetect-code-agent:train2:18750"
+    },
+    {
+      "total_tokens_cond": 198,
+      "total_tokens_uncond": 131,
+      "unit_id": "lettucedetect-code-agent:train2:16981"
+    },
+    {
+      "total_tokens_cond": 795,
+      "total_tokens_uncond": 180,
+      "unit_id": "lettucedetect-code-agent:train2:7299"
+    },
+    {
+      "total_tokens_cond": 613,
+      "total_tokens_uncond": 229,
+      "unit_id": "lettucedetect-code-agent:train2:13310"
+    },
+    {
+      "total_tokens_cond": 981,
+      "total_tokens_uncond": 232,
+      "unit_id": "lettucedetect-code-agent:train2:15930"
+    },
+    {
+      "total_tokens_cond": 641,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:19508"
+    },
+    {
+      "total_tokens_cond": 547,
+      "total_tokens_uncond": 177,
+      "unit_id": "lettucedetect-code-agent:train2:15024"
+    },
+    {
+      "total_tokens_cond": 561,
+      "total_tokens_uncond": 71,
+      "unit_id": "lettucedetect-code-agent:train2:6402"
+    },
+    {
+      "total_tokens_cond": 626,
+      "total_tokens_uncond": 177,
+      "unit_id": "lettucedetect-code-agent:train2:19168"
+    },
+    {
+      "total_tokens_cond": 977,
+      "total_tokens_uncond": 444,
+      "unit_id": "lettucedetect-code-agent:train2:6015"
+    },
+    {
+      "total_tokens_cond": 942,
+      "total_tokens_uncond": 251,
+      "unit_id": "lettucedetect-code-agent:train2:9803"
+    },
+    {
+      "total_tokens_cond": 883,
+      "total_tokens_uncond": 331,
+      "unit_id": "lettucedetect-code-agent:train2:21539"
+    },
+    {
+      "total_tokens_cond": 805,
+      "total_tokens_uncond": 197,
+      "unit_id": "lettucedetect-code-agent:train2:6298"
+    },
+    {
+      "total_tokens_cond": 948,
+      "total_tokens_uncond": 145,
+      "unit_id": "lettucedetect-code-agent:train2:19500"
+    },
+    {
+      "total_tokens_cond": 791,
+      "total_tokens_uncond": 293,
+      "unit_id": "lettucedetect-code-agent:train2:7821"
+    },
+    {
+      "total_tokens_cond": 676,
+      "total_tokens_uncond": 600,
+      "unit_id": "lettucedetect-code-agent:train2:14124"
+    },
+    {
+      "total_tokens_cond": 542,
+      "total_tokens_uncond": 153,
+      "unit_id": "lettucedetect-code-agent:train2:16015"
+    },
+    {
+      "total_tokens_cond": 944,
+      "total_tokens_uncond": 236,
+      "unit_id": "lettucedetect-code-agent:train2:17584"
+    },
+    {
+      "total_tokens_cond": 887,
+      "total_tokens_uncond": 335,
+      "unit_id": "lettucedetect-code-agent:train2:13206"
+    },
+    {
+      "total_tokens_cond": 886,
+      "total_tokens_uncond": 213,
+      "unit_id": "lettucedetect-code-agent:train2:19090"
+    },
+    {
+      "total_tokens_cond": 324,
+      "total_tokens_uncond": 123,
+      "unit_id": "lettucedetect-code-agent:train2:14026"
+    },
+    {
+      "total_tokens_cond": 295,
+      "total_tokens_uncond": 126,
+      "unit_id": "lettucedetect-code-agent:train2:19111"
+    },
+    {
+      "total_tokens_cond": 894,
+      "total_tokens_uncond": 172,
+      "unit_id": "lettucedetect-code-agent:train2:15986"
+    },
+    {
+      "total_tokens_cond": 576,
+      "total_tokens_uncond": 219,
+      "unit_id": "lettucedetect-code-agent:train2:14302"
+    },
+    {
+      "total_tokens_cond": 685,
+      "total_tokens_uncond": 427,
+      "unit_id": "lettucedetect-code-agent:train2:14264"
+    },
+    {
+      "total_tokens_cond": 617,
+      "total_tokens_uncond": 263,
+      "unit_id": "lettucedetect-code-agent:train2:8089"
+    },
+    {
+      "total_tokens_cond": 730,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:12186"
+    },
+    {
+      "total_tokens_cond": 631,
+      "total_tokens_uncond": 98,
+      "unit_id": "lettucedetect-code-agent:train2:12439"
+    },
+    {
+      "total_tokens_cond": 670,
+      "total_tokens_uncond": 165,
+      "unit_id": "lettucedetect-code-agent:train2:18843"
+    },
+    {
+      "total_tokens_cond": 452,
+      "total_tokens_uncond": 85,
+      "unit_id": "lettucedetect-code-agent:train2:8073"
+    },
+    {
+      "total_tokens_cond": 741,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:train2:14653"
+    },
+    {
+      "total_tokens_cond": 517,
+      "total_tokens_uncond": 222,
+      "unit_id": "lettucedetect-code-agent:train2:16341"
+    },
+    {
+      "total_tokens_cond": 578,
+      "total_tokens_uncond": 219,
+      "unit_id": "lettucedetect-code-agent:train2:13299"
+    },
+    {
+      "total_tokens_cond": 878,
+      "total_tokens_uncond": 136,
+      "unit_id": "lettucedetect-code-agent:train2:11856"
+    },
+    {
+      "total_tokens_cond": 1001,
+      "total_tokens_uncond": 184,
+      "unit_id": "lettucedetect-code-agent:train2:21159"
+    },
+    {
+      "total_tokens_cond": 969,
+      "total_tokens_uncond": 227,
+      "unit_id": "lettucedetect-code-agent:train2:13134"
+    },
+    {
+      "total_tokens_cond": 963,
+      "total_tokens_uncond": 491,
+      "unit_id": "lettucedetect-code-agent:train2:13569"
+    },
+    {
+      "total_tokens_cond": 696,
+      "total_tokens_uncond": 133,
+      "unit_id": "lettucedetect-code-agent:train2:19299"
+    },
+    {
+      "total_tokens_cond": 756,
+      "total_tokens_uncond": 232,
+      "unit_id": "lettucedetect-code-agent:train2:19562"
+    },
+    {
+      "total_tokens_cond": 1005,
+      "total_tokens_uncond": 278,
+      "unit_id": "lettucedetect-code-agent:train2:14059"
+    },
+    {
+      "total_tokens_cond": 887,
+      "total_tokens_uncond": 114,
+      "unit_id": "lettucedetect-code-agent:train2:7722"
+    },
+    {
+      "total_tokens_cond": 837,
+      "total_tokens_uncond": 131,
+      "unit_id": "lettucedetect-code-agent:train2:21848"
+    },
+    {
+      "total_tokens_cond": 607,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:14203"
+    },
+    {
+      "total_tokens_cond": 843,
+      "total_tokens_uncond": 138,
+      "unit_id": "lettucedetect-code-agent:train2:7672"
+    },
+    {
+      "total_tokens_cond": 824,
+      "total_tokens_uncond": 86,
+      "unit_id": "lettucedetect-code-agent:train2:7390"
+    },
+    {
+      "total_tokens_cond": 289,
+      "total_tokens_uncond": 117,
+      "unit_id": "lettucedetect-code-agent:train2:12667"
+    },
+    {
+      "total_tokens_cond": 1015,
+      "total_tokens_uncond": 288,
+      "unit_id": "lettucedetect-code-agent:train2:6270"
+    },
+    {
+      "total_tokens_cond": 704,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:21991"
+    },
+    {
+      "total_tokens_cond": 546,
+      "total_tokens_uncond": 106,
+      "unit_id": "lettucedetect-code-agent:train2:8506"
+    },
+    {
+      "total_tokens_cond": 560,
+      "total_tokens_uncond": 162,
+      "unit_id": "lettucedetect-code-agent:train2:17060"
+    },
+    {
+      "total_tokens_cond": 284,
+      "total_tokens_uncond": 98,
+      "unit_id": "lettucedetect-code-agent:train2:11978"
+    },
+    {
+      "total_tokens_cond": 229,
+      "total_tokens_uncond": 84,
+      "unit_id": "lettucedetect-code-agent:train2:18245"
+    },
+    {
+      "total_tokens_cond": 447,
+      "total_tokens_uncond": 88,
+      "unit_id": "lettucedetect-code-agent:train2:21727"
+    },
+    {
+      "total_tokens_cond": 674,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:21337"
+    },
+    {
+      "total_tokens_cond": 602,
+      "total_tokens_uncond": 90,
+      "unit_id": "lettucedetect-code-agent:train2:19108"
+    },
+    {
+      "total_tokens_cond": 747,
+      "total_tokens_uncond": 128,
+      "unit_id": "lettucedetect-code-agent:train2:16840"
+    },
+    {
+      "total_tokens_cond": 832,
+      "total_tokens_uncond": 133,
+      "unit_id": "lettucedetect-code-agent:train2:22018"
+    },
+    {
+      "total_tokens_cond": 869,
+      "total_tokens_uncond": 292,
+      "unit_id": "lettucedetect-code-agent:train2:17357"
+    },
+    {
+      "total_tokens_cond": 668,
+      "total_tokens_uncond": 135,
+      "unit_id": "lettucedetect-code-agent:train2:7968"
+    },
+    {
+      "total_tokens_cond": 976,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:20164"
+    },
+    {
+      "total_tokens_cond": 816,
+      "total_tokens_uncond": 147,
+      "unit_id": "lettucedetect-code-agent:train2:19284"
+    },
+    {
+      "total_tokens_cond": 501,
+      "total_tokens_uncond": 140,
+      "unit_id": "lettucedetect-code-agent:train2:8065"
+    },
+    {
+      "total_tokens_cond": 873,
+      "total_tokens_uncond": 111,
+      "unit_id": "lettucedetect-code-agent:train2:17327"
+    },
+    {
+      "total_tokens_cond": 698,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:21295"
+    },
+    {
+      "total_tokens_cond": 808,
+      "total_tokens_uncond": 303,
+      "unit_id": "lettucedetect-code-agent:train2:9642"
+    },
+    {
+      "total_tokens_cond": 995,
+      "total_tokens_uncond": 390,
+      "unit_id": "lettucedetect-code-agent:train2:13287"
+    },
+    {
+      "total_tokens_cond": 794,
+      "total_tokens_uncond": 106,
+      "unit_id": "lettucedetect-code-agent:train2:7647"
+    },
+    {
+      "total_tokens_cond": 451,
+      "total_tokens_uncond": 140,
+      "unit_id": "lettucedetect-code-agent:train2:17555"
+    },
+    {
+      "total_tokens_cond": 662,
+      "total_tokens_uncond": 194,
+      "unit_id": "lettucedetect-code-agent:train2:13428"
+    },
+    {
+      "total_tokens_cond": 628,
+      "total_tokens_uncond": 129,
+      "unit_id": "lettucedetect-code-agent:train2:9650"
+    },
+    {
+      "total_tokens_cond": 612,
+      "total_tokens_uncond": 149,
+      "unit_id": "lettucedetect-code-agent:train2:7068"
+    },
+    {
+      "total_tokens_cond": 415,
+      "total_tokens_uncond": 146,
+      "unit_id": "lettucedetect-code-agent:train2:12177"
+    },
+    {
+      "total_tokens_cond": 278,
+      "total_tokens_uncond": 121,
+      "unit_id": "lettucedetect-code-agent:train2:18732"
+    },
+    {
+      "total_tokens_cond": 842,
+      "total_tokens_uncond": 86,
+      "unit_id": "lettucedetect-code-agent:train2:22052"
+    },
+    {
+      "total_tokens_cond": 591,
+      "total_tokens_uncond": 134,
+      "unit_id": "lettucedetect-code-agent:train2:9966"
+    },
+    {
+      "total_tokens_cond": 544,
+      "total_tokens_uncond": 237,
+      "unit_id": "lettucedetect-code-agent:train2:20254"
+    },
+    {
+      "total_tokens_cond": 803,
+      "total_tokens_uncond": 211,
+      "unit_id": "lettucedetect-code-agent:train2:11867"
+    },
+    {
+      "total_tokens_cond": 601,
+      "total_tokens_uncond": 342,
+      "unit_id": "lettucedetect-code-agent:train2:18524"
+    },
+    {
+      "total_tokens_cond": 463,
+      "total_tokens_uncond": 255,
+      "unit_id": "lettucedetect-code-agent:train2:14089"
+    },
+    {
+      "total_tokens_cond": 534,
+      "total_tokens_uncond": 96,
+      "unit_id": "lettucedetect-code-agent:train2:14025"
+    },
+    {
+      "total_tokens_cond": 393,
+      "total_tokens_uncond": 126,
+      "unit_id": "lettucedetect-code-agent:train2:7646"
+    },
+    {
+      "total_tokens_cond": 569,
+      "total_tokens_uncond": 106,
+      "unit_id": "lettucedetect-code-agent:train2:9429"
+    },
+    {
+      "total_tokens_cond": 269,
+      "total_tokens_uncond": 68,
+      "unit_id": "lettucedetect-code-agent:train2:7714"
+    },
+    {
+      "total_tokens_cond": 900,
+      "total_tokens_uncond": 253,
+      "unit_id": "lettucedetect-code-agent:train2:19609"
+    },
+    {
+      "total_tokens_cond": 238,
+      "total_tokens_uncond": 75,
+      "unit_id": "lettucedetect-code-agent:train2:6127"
+    },
+    {
+      "total_tokens_cond": 802,
+      "total_tokens_uncond": 603,
+      "unit_id": "lettucedetect-code-agent:train2:16758"
+    },
+    {
+      "total_tokens_cond": 536,
+      "total_tokens_uncond": 191,
+      "unit_id": "lettucedetect-code-agent:train2:8680"
+    },
+    {
+      "total_tokens_cond": 335,
+      "total_tokens_uncond": 75,
+      "unit_id": "lettucedetect-code-agent:train2:12321"
+    },
+    {
+      "total_tokens_cond": 936,
+      "total_tokens_uncond": 269,
+      "unit_id": "lettucedetect-code-agent:train2:18471"
+    },
+    {
+      "total_tokens_cond": 439,
+      "total_tokens_uncond": 104,
+      "unit_id": "lettucedetect-code-agent:train2:20826"
+    },
+    {
+      "total_tokens_cond": 810,
+      "total_tokens_uncond": 156,
+      "unit_id": "lettucedetect-code-agent:train2:14325"
+    },
+    {
+      "total_tokens_cond": 572,
+      "total_tokens_uncond": 281,
+      "unit_id": "lettucedetect-code-agent:train2:19522"
+    },
+    {
+      "total_tokens_cond": 933,
+      "total_tokens_uncond": 197,
+      "unit_id": "lettucedetect-code-agent:train2:13431"
+    },
+    {
+      "total_tokens_cond": 841,
+      "total_tokens_uncond": 159,
+      "unit_id": "lettucedetect-code-agent:train2:19098"
+    },
+    {
+      "total_tokens_cond": 263,
+      "total_tokens_uncond": 147,
+      "unit_id": "lettucedetect-code-agent:train2:14240"
+    },
+    {
+      "total_tokens_cond": 856,
+      "total_tokens_uncond": 335,
+      "unit_id": "lettucedetect-code-agent:train2:8088"
+    },
+    {
+      "total_tokens_cond": 880,
+      "total_tokens_uncond": 197,
+      "unit_id": "lettucedetect-code-agent:train2:8078"
+    },
+    {
+      "total_tokens_cond": 857,
+      "total_tokens_uncond": 170,
+      "unit_id": "lettucedetect-code-agent:train2:11597"
+    },
+    {
+      "total_tokens_cond": 618,
+      "total_tokens_uncond": 203,
+      "unit_id": "lettucedetect-code-agent:train2:14213"
+    },
+    {
+      "total_tokens_cond": 255,
+      "total_tokens_uncond": 77,
+      "unit_id": "lettucedetect-code-agent:train2:11947"
+    },
+    {
+      "total_tokens_cond": 700,
+      "total_tokens_uncond": 266,
+      "unit_id": "lettucedetect-code-agent:train2:6004"
+    },
+    {
+      "total_tokens_cond": 631,
+      "total_tokens_uncond": 122,
+      "unit_id": "lettucedetect-code-agent:train2:14878"
+    },
+    {
+      "total_tokens_cond": 738,
+      "total_tokens_uncond": 201,
+      "unit_id": "lettucedetect-code-agent:train2:21011"
+    },
+    {
+      "total_tokens_cond": 814,
+      "total_tokens_uncond": 251,
+      "unit_id": "lettucedetect-code-agent:train2:22102"
+    },
+    {
+      "total_tokens_cond": 935,
+      "total_tokens_uncond": 286,
+      "unit_id": "lettucedetect-code-agent:train2:10574"
+    },
+    {
+      "total_tokens_cond": 785,
+      "total_tokens_uncond": 115,
+      "unit_id": "lettucedetect-code-agent:train2:8070"
+    },
+    {
+      "total_tokens_cond": 293,
+      "total_tokens_uncond": 155,
+      "unit_id": "lettucedetect-code-agent:train2:13271"
+    },
+    {
+      "total_tokens_cond": 745,
+      "total_tokens_uncond": 143,
+      "unit_id": "lettucedetect-code-agent:train2:7967"
+    },
+    {
+      "total_tokens_cond": 883,
+      "total_tokens_uncond": 97,
+      "unit_id": "lettucedetect-code-agent:train2:16650"
+    },
+    {
+      "total_tokens_cond": 498,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:16666"
+    },
+    {
+      "total_tokens_cond": 1004,
+      "total_tokens_uncond": 408,
+      "unit_id": "lettucedetect-code-agent:train2:9707"
+    },
+    {
+      "total_tokens_cond": 923,
+      "total_tokens_uncond": 147,
+      "unit_id": "lettucedetect-code-agent:train2:8134"
+    },
+    {
+      "total_tokens_cond": 935,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:19406"
+    },
+    {
+      "total_tokens_cond": 506,
+      "total_tokens_uncond": 111,
+      "unit_id": "lettucedetect-code-agent:train2:15652"
+    },
+    {
+      "total_tokens_cond": 289,
+      "total_tokens_uncond": 173,
+      "unit_id": "lettucedetect-code-agent:train2:19217"
+    },
+    {
+      "total_tokens_cond": 565,
+      "total_tokens_uncond": 167,
+      "unit_id": "lettucedetect-code-agent:train2:19717"
+    },
+    {
+      "total_tokens_cond": 561,
+      "total_tokens_uncond": 230,
+      "unit_id": "lettucedetect-code-agent:train2:18840"
+    },
+    {
+      "total_tokens_cond": 421,
+      "total_tokens_uncond": 106,
+      "unit_id": "lettucedetect-code-agent:train2:16649"
+    },
+    {
+      "total_tokens_cond": 908,
+      "total_tokens_uncond": 170,
+      "unit_id": "lettucedetect-code-agent:train2:7643"
+    },
+    {
+      "total_tokens_cond": 584,
+      "total_tokens_uncond": 403,
+      "unit_id": "lettucedetect-code-agent:train2:12163"
+    },
+    {
+      "total_tokens_cond": 653,
+      "total_tokens_uncond": 214,
+      "unit_id": "lettucedetect-code-agent:train2:21629"
+    },
+    {
+      "total_tokens_cond": 983,
+      "total_tokens_uncond": 117,
+      "unit_id": "lettucedetect-code-agent:train2:6124"
+    },
+    {
+      "total_tokens_cond": 417,
+      "total_tokens_uncond": 96,
+      "unit_id": "lettucedetect-code-agent:train2:15160"
+    },
+    {
+      "total_tokens_cond": 374,
+      "total_tokens_uncond": 237,
+      "unit_id": "lettucedetect-code-agent:train2:7980"
+    },
+    {
+      "total_tokens_cond": 310,
+      "total_tokens_uncond": 107,
+      "unit_id": "lettucedetect-code-agent:train2:10788"
+    },
+    {
+      "total_tokens_cond": 425,
+      "total_tokens_uncond": 150,
+      "unit_id": "lettucedetect-code-agent:train2:19603"
+    },
+    {
+      "total_tokens_cond": 932,
+      "total_tokens_uncond": 308,
+      "unit_id": "lettucedetect-code-agent:train2:17118"
+    },
+    {
+      "total_tokens_cond": 754,
+      "total_tokens_uncond": 451,
+      "unit_id": "lettucedetect-code-agent:train2:14474"
+    },
+    {
+      "total_tokens_cond": 564,
+      "total_tokens_uncond": 99,
+      "unit_id": "lettucedetect-code-agent:train2:8519"
+    },
+    {
+      "total_tokens_cond": 376,
+      "total_tokens_uncond": 213,
+      "unit_id": "lettucedetect-code-agent:train2:13686"
+    },
+    {
+      "total_tokens_cond": 856,
+      "total_tokens_uncond": 137,
+      "unit_id": "lettucedetect-code-agent:train2:12082"
+    },
+    {
+      "total_tokens_cond": 828,
+      "total_tokens_uncond": 252,
+      "unit_id": "lettucedetect-code-agent:train2:20545"
+    },
+    {
+      "total_tokens_cond": 789,
+      "total_tokens_uncond": 207,
+      "unit_id": "lettucedetect-code-agent:train2:21040"
+    },
+    {
+      "total_tokens_cond": 711,
+      "total_tokens_uncond": 154,
+      "unit_id": "lettucedetect-code-agent:train2:13478"
+    },
+    {
+      "total_tokens_cond": 753,
+      "total_tokens_uncond": 71,
+      "unit_id": "lettucedetect-code-agent:train2:6172"
+    },
+    {
+      "total_tokens_cond": 675,
+      "total_tokens_uncond": 165,
+      "unit_id": "lettucedetect-code-agent:train2:11699"
+    },
+    {
+      "total_tokens_cond": 504,
+      "total_tokens_uncond": 147,
+      "unit_id": "lettucedetect-code-agent:train2:7704"
+    },
+    {
+      "total_tokens_cond": 928,
+      "total_tokens_uncond": 250,
+      "unit_id": "lettucedetect-code-agent:train2:7204"
+    },
+    {
+      "total_tokens_cond": 754,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:train2:7964"
+    },
+    {
+      "total_tokens_cond": 676,
+      "total_tokens_uncond": 208,
+      "unit_id": "lettucedetect-code-agent:train2:15801"
+    },
+    {
+      "total_tokens_cond": 984,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:15963"
+    },
+    {
+      "total_tokens_cond": 900,
+      "total_tokens_uncond": 831,
+      "unit_id": "lettucedetect-code-agent:train2:6167"
+    },
+    {
+      "total_tokens_cond": 939,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:13653"
+    },
+    {
+      "total_tokens_cond": 674,
+      "total_tokens_uncond": 143,
+      "unit_id": "lettucedetect-code-agent:train2:6074"
+    },
+    {
+      "total_tokens_cond": 380,
+      "total_tokens_uncond": 180,
+      "unit_id": "lettucedetect-code-agent:train2:20945"
+    },
+    {
+      "total_tokens_cond": 438,
+      "total_tokens_uncond": 141,
+      "unit_id": "lettucedetect-code-agent:train2:12157"
+    },
+    {
+      "total_tokens_cond": 978,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:16925"
+    },
+    {
+      "total_tokens_cond": 700,
+      "total_tokens_uncond": 156,
+      "unit_id": "lettucedetect-code-agent:train2:19289"
+    },
+    {
+      "total_tokens_cond": 367,
+      "total_tokens_uncond": 225,
+      "unit_id": "lettucedetect-code-agent:train2:15206"
+    },
+    {
+      "total_tokens_cond": 509,
+      "total_tokens_uncond": 122,
+      "unit_id": "lettucedetect-code-agent:train2:15979"
+    },
+    {
+      "total_tokens_cond": 456,
+      "total_tokens_uncond": 254,
+      "unit_id": "lettucedetect-code-agent:train2:14256"
+    },
+    {
+      "total_tokens_cond": 668,
+      "total_tokens_uncond": 164,
+      "unit_id": "lettucedetect-code-agent:train2:15984"
+    },
+    {
+      "total_tokens_cond": 357,
+      "total_tokens_uncond": 237,
+      "unit_id": "lettucedetect-code-agent:train2:16213"
+    },
+    {
+      "total_tokens_cond": 484,
+      "total_tokens_uncond": 168,
+      "unit_id": "lettucedetect-code-agent:train2:16006"
+    },
+    {
+      "total_tokens_cond": 332,
+      "total_tokens_uncond": 274,
+      "unit_id": "lettucedetect-code-agent:train2:8299"
+    },
+    {
+      "total_tokens_cond": 997,
+      "total_tokens_uncond": 313,
+      "unit_id": "lettucedetect-code-agent:train2:15696"
+    },
+    {
+      "total_tokens_cond": 862,
+      "total_tokens_uncond": 129,
+      "unit_id": "lettucedetect-code-agent:train2:9677"
+    },
+    {
+      "total_tokens_cond": 732,
+      "total_tokens_uncond": 271,
+      "unit_id": "lettucedetect-code-agent:train2:19148"
+    },
+    {
+      "total_tokens_cond": 820,
+      "total_tokens_uncond": 123,
+      "unit_id": "lettucedetect-code-agent:train2:19140"
+    },
+    {
+      "total_tokens_cond": 1000,
+      "total_tokens_uncond": 384,
+      "unit_id": "lettucedetect-code-agent:train2:19653"
+    },
+    {
+      "total_tokens_cond": 745,
+      "total_tokens_uncond": 304,
+      "unit_id": "lettucedetect-code-agent:train2:13413"
+    },
+    {
+      "total_tokens_cond": 219,
+      "total_tokens_uncond": 178,
+      "unit_id": "lettucedetect-code-agent:train2:18647"
+    },
+    {
+      "total_tokens_cond": 790,
+      "total_tokens_uncond": 159,
+      "unit_id": "lettucedetect-code-agent:train2:11581"
+    },
+    {
+      "total_tokens_cond": 572,
+      "total_tokens_uncond": 189,
+      "unit_id": "lettucedetect-code-agent:train2:6638"
+    },
+    {
+      "total_tokens_cond": 251,
+      "total_tokens_uncond": 112,
+      "unit_id": "lettucedetect-code-agent:train2:14040"
+    },
+    {
+      "total_tokens_cond": 404,
+      "total_tokens_uncond": 99,
+      "unit_id": "lettucedetect-code-agent:train2:15200"
+    },
+    {
+      "total_tokens_cond": 890,
+      "total_tokens_uncond": 142,
+      "unit_id": "lettucedetect-code-agent:train2:15149"
+    },
+    {
+      "total_tokens_cond": 331,
+      "total_tokens_uncond": 119,
+      "unit_id": "lettucedetect-code-agent:train2:12492"
+    },
+    {
+      "total_tokens_cond": 785,
+      "total_tokens_uncond": 145,
+      "unit_id": "lettucedetect-code-agent:train2:6494"
+    },
+    {
+      "total_tokens_cond": 752,
+      "total_tokens_uncond": 300,
+      "unit_id": "lettucedetect-code-agent:train2:14585"
+    },
+    {
+      "total_tokens_cond": 493,
+      "total_tokens_uncond": 158,
+      "unit_id": "lettucedetect-code-agent:train2:15126"
+    },
+    {
+      "total_tokens_cond": 579,
+      "total_tokens_uncond": 210,
+      "unit_id": "lettucedetect-code-agent:train2:15853"
+    },
+    {
+      "total_tokens_cond": 579,
+      "total_tokens_uncond": 103,
+      "unit_id": "lettucedetect-code-agent:train2:9671"
+    },
+    {
+      "total_tokens_cond": 811,
+      "total_tokens_uncond": 393,
+      "unit_id": "lettucedetect-code-agent:train2:19634"
+    },
+    {
+      "total_tokens_cond": 932,
+      "total_tokens_uncond": 233,
+      "unit_id": "lettucedetect-code-agent:train2:13020"
+    },
+    {
+      "total_tokens_cond": 1024,
+      "total_tokens_uncond": 373,
+      "unit_id": "lettucedetect-code-agent:train2:18621"
+    },
+    {
+      "total_tokens_cond": 749,
+      "total_tokens_uncond": 342,
+      "unit_id": "lettucedetect-code-agent:train2:7851"
+    },
+    {
+      "total_tokens_cond": 616,
+      "total_tokens_uncond": 134,
+      "unit_id": "lettucedetect-code-agent:train2:5860"
+    },
+    {
+      "total_tokens_cond": 784,
+      "total_tokens_uncond": 278,
+      "unit_id": "lettucedetect-code-agent:train2:9730"
+    },
+    {
+      "total_tokens_cond": 1007,
+      "total_tokens_uncond": 99,
+      "unit_id": "lettucedetect-code-agent:train2:15225"
+    },
+    {
+      "total_tokens_cond": 776,
+      "total_tokens_uncond": 126,
+      "unit_id": "lettucedetect-code-agent:train2:15182"
+    },
+    {
+      "total_tokens_cond": 529,
+      "total_tokens_uncond": 398,
+      "unit_id": "lettucedetect-code-agent:train2:6053"
+    },
+    {
+      "total_tokens_cond": 774,
+      "total_tokens_uncond": 267,
+      "unit_id": "lettucedetect-code-agent:train2:14427"
+    },
+    {
+      "total_tokens_cond": 576,
+      "total_tokens_uncond": 251,
+      "unit_id": "lettucedetect-code-agent:train2:11916"
+    },
+    {
+      "total_tokens_cond": 734,
+      "total_tokens_uncond": 141,
+      "unit_id": "lettucedetect-code-agent:train2:14930"
+    },
+    {
+      "total_tokens_cond": 212,
+      "total_tokens_uncond": 115,
+      "unit_id": "lettucedetect-code-agent:train2:14028"
+    },
+    {
+      "total_tokens_cond": 662,
+      "total_tokens_uncond": 124,
+      "unit_id": "lettucedetect-code-agent:train2:19139"
+    },
+    {
+      "total_tokens_cond": 896,
+      "total_tokens_uncond": 91,
+      "unit_id": "lettucedetect-code-agent:train2:7680"
+    },
+    {
+      "total_tokens_cond": 635,
+      "total_tokens_uncond": 282,
+      "unit_id": "lettucedetect-code-agent:train2:8107"
+    },
+    {
+      "total_tokens_cond": 937,
+      "total_tokens_uncond": 190,
+      "unit_id": "lettucedetect-code-agent:train2:7525"
+    },
+    {
+      "total_tokens_cond": 888,
+      "total_tokens_uncond": 106,
+      "unit_id": "lettucedetect-code-agent:train2:6598"
+    },
+    {
+      "total_tokens_cond": 727,
+      "total_tokens_uncond": 228,
+      "unit_id": "lettucedetect-code-agent:train2:13013"
+    },
+    {
+      "total_tokens_cond": 816,
+      "total_tokens_uncond": 262,
+      "unit_id": "lettucedetect-code-agent:train2:6055"
+    },
+    {
+      "total_tokens_cond": 746,
+      "total_tokens_uncond": 337,
+      "unit_id": "lettucedetect-code-agent:train2:6186"
+    },
+    {
+      "total_tokens_cond": 297,
+      "total_tokens_uncond": 168,
+      "unit_id": "lettucedetect-code-agent:train2:19068"
+    },
+    {
+      "total_tokens_cond": 944,
+      "total_tokens_uncond": 102,
+      "unit_id": "lettucedetect-code-agent:train2:22101"
+    },
+    {
+      "total_tokens_cond": 637,
+      "total_tokens_uncond": 185,
+      "unit_id": "lettucedetect-code-agent:train2:5959"
+    },
+    {
+      "total_tokens_cond": 612,
+      "total_tokens_uncond": 159,
+      "unit_id": "lettucedetect-code-agent:train2:9557"
+    },
+    {
+      "total_tokens_cond": 992,
+      "total_tokens_uncond": 146,
+      "unit_id": "lettucedetect-code-agent:train2:19248"
+    },
+    {
+      "total_tokens_cond": 634,
+      "total_tokens_uncond": 186,
+      "unit_id": "lettucedetect-code-agent:train2:14954"
+    },
+    {
+      "total_tokens_cond": 638,
+      "total_tokens_uncond": 105,
+      "unit_id": "lettucedetect-code-agent:train2:7973"
+    },
+    {
+      "total_tokens_cond": 773,
+      "total_tokens_uncond": 105,
+      "unit_id": "lettucedetect-code-agent:train2:8224"
+    },
+    {
+      "total_tokens_cond": 927,
+      "total_tokens_uncond": 175,
+      "unit_id": "lettucedetect-code-agent:test:3336"
+    },
+    {
+      "total_tokens_cond": 400,
+      "total_tokens_uncond": 143,
+      "unit_id": "lettucedetect-code-agent:train2:11453"
+    },
+    {
+      "total_tokens_cond": 343,
+      "total_tokens_uncond": 118,
+      "unit_id": "lettucedetect-code-agent:train2:7419"
+    },
+    {
+      "total_tokens_cond": 720,
+      "total_tokens_uncond": 181,
+      "unit_id": "lettucedetect-code-agent:train2:5962"
+    },
+    {
+      "total_tokens_cond": 282,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:17066"
+    },
+    {
+      "total_tokens_cond": 599,
+      "total_tokens_uncond": 156,
+      "unit_id": "lettucedetect-code-agent:train2:22082"
+    },
+    {
+      "total_tokens_cond": 969,
+      "total_tokens_uncond": 305,
+      "unit_id": "lettucedetect-code-agent:train2:14120"
+    },
+    {
+      "total_tokens_cond": 971,
+      "total_tokens_uncond": 230,
+      "unit_id": "lettucedetect-code-agent:train2:5986"
+    },
+    {
+      "total_tokens_cond": 1012,
+      "total_tokens_uncond": 72,
+      "unit_id": "lettucedetect-code-agent:test:4236"
+    },
+    {
+      "total_tokens_cond": 880,
+      "total_tokens_uncond": 181,
+      "unit_id": "lettucedetect-code-agent:train2:13069"
+    },
+    {
+      "total_tokens_cond": 256,
+      "total_tokens_uncond": 154,
+      "unit_id": "lettucedetect-code-agent:train2:21658"
+    },
+    {
+      "total_tokens_cond": 914,
+      "total_tokens_uncond": 144,
+      "unit_id": "lettucedetect-code-agent:train2:21340"
+    },
+    {
+      "total_tokens_cond": 732,
+      "total_tokens_uncond": 522,
+      "unit_id": "lettucedetect-code-agent:train2:19107"
+    },
+    {
+      "total_tokens_cond": 866,
+      "total_tokens_uncond": 232,
+      "unit_id": "lettucedetect-code-agent:train2:7807"
+    },
+    {
+      "total_tokens_cond": 589,
+      "total_tokens_uncond": 96,
+      "unit_id": "lettucedetect-code-agent:train2:19749"
+    },
+    {
+      "total_tokens_cond": 310,
+      "total_tokens_uncond": 117,
+      "unit_id": "lettucedetect-code-agent:train2:7899"
+    },
+    {
+      "total_tokens_cond": 790,
+      "total_tokens_uncond": 179,
+      "unit_id": "lettucedetect-code-agent:train2:17587"
+    },
+    {
+      "total_tokens_cond": 699,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:16756"
+    },
+    {
+      "total_tokens_cond": 762,
+      "total_tokens_uncond": 145,
+      "unit_id": "lettucedetect-code-agent:train2:15806"
+    },
+    {
+      "total_tokens_cond": 827,
+      "total_tokens_uncond": 260,
+      "unit_id": "lettucedetect-code-agent:train2:9704"
+    },
+    {
+      "total_tokens_cond": 784,
+      "total_tokens_uncond": 173,
+      "unit_id": "lettucedetect-code-agent:test:4631"
+    },
+    {
+      "total_tokens_cond": 803,
+      "total_tokens_uncond": 189,
+      "unit_id": "lettucedetect-code-agent:train2:8092"
+    },
+    {
+      "total_tokens_cond": 779,
+      "total_tokens_uncond": 143,
+      "unit_id": "lettucedetect-code-agent:train2:13327"
+    },
+    {
+      "total_tokens_cond": 702,
+      "total_tokens_uncond": 134,
+      "unit_id": "lettucedetect-code-agent:train2:14678"
+    },
+    {
+      "total_tokens_cond": 829,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:21955"
+    },
+    {
+      "total_tokens_cond": 551,
+      "total_tokens_uncond": 229,
+      "unit_id": "lettucedetect-code-agent:train2:19585"
+    },
+    {
+      "total_tokens_cond": 344,
+      "total_tokens_uncond": 234,
+      "unit_id": "lettucedetect-code-agent:test:3181"
+    },
+    {
+      "total_tokens_cond": 642,
+      "total_tokens_uncond": 116,
+      "unit_id": "lettucedetect-code-agent:train2:19887"
+    },
+    {
+      "total_tokens_cond": 918,
+      "total_tokens_uncond": 155,
+      "unit_id": "lettucedetect-code-agent:train2:16379"
+    },
+    {
+      "total_tokens_cond": 819,
+      "total_tokens_uncond": 303,
+      "unit_id": "lettucedetect-code-agent:train2:21801"
+    },
+    {
+      "total_tokens_cond": 734,
+      "total_tokens_uncond": 386,
+      "unit_id": "lettucedetect-code-agent:train2:19281"
+    },
+    {
+      "total_tokens_cond": 802,
+      "total_tokens_uncond": 195,
+      "unit_id": "lettucedetect-code-agent:train2:6311"
+    },
+    {
+      "total_tokens_cond": 710,
+      "total_tokens_uncond": 378,
+      "unit_id": "lettucedetect-code-agent:train2:8644"
+    },
+    {
+      "total_tokens_cond": 558,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:train2:19483"
+    },
+    {
+      "total_tokens_cond": 856,
+      "total_tokens_uncond": 205,
+      "unit_id": "lettucedetect-code-agent:train2:11689"
+    },
+    {
+      "total_tokens_cond": 655,
+      "total_tokens_uncond": 95,
+      "unit_id": "lettucedetect-code-agent:train2:15955"
+    },
+    {
+      "total_tokens_cond": 459,
+      "total_tokens_uncond": 118,
+      "unit_id": "lettucedetect-code-agent:train2:16380"
+    },
+    {
+      "total_tokens_cond": 896,
+      "total_tokens_uncond": 96,
+      "unit_id": "lettucedetect-code-agent:train2:13844"
+    },
+    {
+      "total_tokens_cond": 355,
+      "total_tokens_uncond": 163,
+      "unit_id": "lettucedetect-code-agent:test:4080"
+    },
+    {
+      "total_tokens_cond": 485,
+      "total_tokens_uncond": 135,
+      "unit_id": "lettucedetect-code-agent:train2:19298"
+    },
+    {
+      "total_tokens_cond": 472,
+      "total_tokens_uncond": 195,
+      "unit_id": "lettucedetect-code-agent:train2:9360"
+    },
+    {
+      "total_tokens_cond": 571,
+      "total_tokens_uncond": 180,
+      "unit_id": "lettucedetect-code-agent:train2:6748"
+    },
+    {
+      "total_tokens_cond": 959,
+      "total_tokens_uncond": 132,
+      "unit_id": "lettucedetect-code-agent:train2:7930"
+    },
+    {
+      "total_tokens_cond": 892,
+      "total_tokens_uncond": 131,
+      "unit_id": "lettucedetect-code-agent:train2:10566"
+    },
+    {
+      "total_tokens_cond": 834,
+      "total_tokens_uncond": 135,
+      "unit_id": "lettucedetect-code-agent:train2:8082"
+    },
+    {
+      "total_tokens_cond": 686,
+      "total_tokens_uncond": 124,
+      "unit_id": "lettucedetect-code-agent:train2:14873"
+    },
+    {
+      "total_tokens_cond": 722,
+      "total_tokens_uncond": 104,
+      "unit_id": "lettucedetect-code-agent:train2:7924"
+    },
+    {
+      "total_tokens_cond": 1021,
+      "total_tokens_uncond": 141,
+      "unit_id": "lettucedetect-code-agent:train2:12859"
+    },
+    {
+      "total_tokens_cond": 422,
+      "total_tokens_uncond": 216,
+      "unit_id": "lettucedetect-code-agent:train2:6282"
+    },
+    {
+      "total_tokens_cond": 262,
+      "total_tokens_uncond": 144,
+      "unit_id": "lettucedetect-code-agent:test:4668"
+    },
+    {
+      "total_tokens_cond": 880,
+      "total_tokens_uncond": 319,
+      "unit_id": "lettucedetect-code-agent:train2:6183"
+    },
+    {
+      "total_tokens_cond": 241,
+      "total_tokens_uncond": 110,
+      "unit_id": "lettucedetect-code-agent:train2:18912"
+    },
+    {
+      "total_tokens_cond": 697,
+      "total_tokens_uncond": 337,
+      "unit_id": "lettucedetect-code-agent:train2:7290"
+    },
+    {
+      "total_tokens_cond": 614,
+      "total_tokens_uncond": 234,
+      "unit_id": "lettucedetect-code-agent:train2:9562"
+    },
+    {
+      "total_tokens_cond": 986,
+      "total_tokens_uncond": 282,
+      "unit_id": "lettucedetect-code-agent:test:4066"
+    },
+    {
+      "total_tokens_cond": 642,
+      "total_tokens_uncond": 182,
+      "unit_id": "lettucedetect-code-agent:train2:10759"
+    },
+    {
+      "total_tokens_cond": 455,
+      "total_tokens_uncond": 215,
+      "unit_id": "lettucedetect-code-agent:train2:9620"
+    },
+    {
+      "total_tokens_cond": 357,
+      "total_tokens_uncond": 112,
+      "unit_id": "lettucedetect-code-agent:train2:5976"
+    },
+    {
+      "total_tokens_cond": 990,
+      "total_tokens_uncond": 713,
+      "unit_id": "lettucedetect-code-agent:train2:6809"
+    },
+    {
+      "total_tokens_cond": 221,
+      "total_tokens_uncond": 124,
+      "unit_id": "lettucedetect-code-agent:train2:19033"
+    },
+    {
+      "total_tokens_cond": 329,
+      "total_tokens_uncond": 95,
+      "unit_id": "lettucedetect-code-agent:train2:13346"
+    },
+    {
+      "total_tokens_cond": 684,
+      "total_tokens_uncond": 343,
+      "unit_id": "lettucedetect-code-agent:train2:15053"
+    },
+    {
+      "total_tokens_cond": 462,
+      "total_tokens_uncond": 93,
+      "unit_id": "lettucedetect-code-agent:test:5072"
+    },
+    {
+      "total_tokens_cond": 918,
+      "total_tokens_uncond": 287,
+      "unit_id": "lettucedetect-code-agent:train2:7137"
+    },
+    {
+      "total_tokens_cond": 801,
+      "total_tokens_uncond": 260,
+      "unit_id": "lettucedetect-code-agent:train2:16204"
+    },
+    {
+      "total_tokens_cond": 825,
+      "total_tokens_uncond": 145,
+      "unit_id": "lettucedetect-code-agent:test:5096"
+    },
+    {
+      "total_tokens_cond": 282,
+      "total_tokens_uncond": 98,
+      "unit_id": "lettucedetect-code-agent:train2:22071"
+    },
+    {
+      "total_tokens_cond": 483,
+      "total_tokens_uncond": 127,
+      "unit_id": "lettucedetect-code-agent:train2:21854"
+    },
+    {
+      "total_tokens_cond": 484,
+      "total_tokens_uncond": 225,
+      "unit_id": "lettucedetect-code-agent:train2:6842"
+    },
+    {
+      "total_tokens_cond": 813,
+      "total_tokens_uncond": 141,
+      "unit_id": "lettucedetect-code-agent:train2:8062"
+    },
+    {
+      "total_tokens_cond": 659,
+      "total_tokens_uncond": 177,
+      "unit_id": "lettucedetect-code-agent:train2:8108"
+    },
+    {
+      "total_tokens_cond": 577,
+      "total_tokens_uncond": 99,
+      "unit_id": "lettucedetect-code-agent:train2:6327"
+    },
+    {
+      "total_tokens_cond": 943,
+      "total_tokens_uncond": 123,
+      "unit_id": "lettucedetect-code-agent:train2:17359"
+    },
+    {
+      "total_tokens_cond": 622,
+      "total_tokens_uncond": 146,
+      "unit_id": "lettucedetect-code-agent:train2:16849"
+    },
+    {
+      "total_tokens_cond": 333,
+      "total_tokens_uncond": 186,
+      "unit_id": "lettucedetect-code-agent:train2:6829"
+    },
+    {
+      "total_tokens_cond": 916,
+      "total_tokens_uncond": 261,
+      "unit_id": "lettucedetect-code-agent:train2:20213"
+    },
+    {
+      "total_tokens_cond": 608,
+      "total_tokens_uncond": 203,
+      "unit_id": "lettucedetect-code-agent:train2:7941"
+    },
+    {
+      "total_tokens_cond": 359,
+      "total_tokens_uncond": 70,
+      "unit_id": "lettucedetect-code-agent:train2:11939"
+    },
+    {
+      "total_tokens_cond": 1016,
+      "total_tokens_uncond": 507,
+      "unit_id": "lettucedetect-code-agent:test:4161"
+    },
+    {
+      "total_tokens_cond": 486,
+      "total_tokens_uncond": 120,
+      "unit_id": "lettucedetect-code-agent:train2:21355"
+    },
+    {
+      "total_tokens_cond": 686,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:train2:14884"
+    },
+    {
+      "total_tokens_cond": 663,
+      "total_tokens_uncond": 392,
+      "unit_id": "lettucedetect-code-agent:train2:7448"
+    },
+    {
+      "total_tokens_cond": 749,
+      "total_tokens_uncond": 191,
+      "unit_id": "lettucedetect-code-agent:train2:6274"
+    },
+    {
+      "total_tokens_cond": 854,
+      "total_tokens_uncond": 381,
+      "unit_id": "lettucedetect-code-agent:train2:7454"
+    },
+    {
+      "total_tokens_cond": 859,
+      "total_tokens_uncond": 132,
+      "unit_id": "lettucedetect-code-agent:train2:15197"
+    },
+    {
+      "total_tokens_cond": 420,
+      "total_tokens_uncond": 103,
+      "unit_id": "lettucedetect-code-agent:train2:7685"
+    },
+    {
+      "total_tokens_cond": 655,
+      "total_tokens_uncond": 305,
+      "unit_id": "lettucedetect-code-agent:train2:6224"
+    },
+    {
+      "total_tokens_cond": 944,
+      "total_tokens_uncond": 146,
+      "unit_id": "lettucedetect-code-agent:train2:19951"
+    },
+    {
+      "total_tokens_cond": 156,
+      "total_tokens_uncond": 91,
+      "unit_id": "lettucedetect-code-agent:train2:16749"
+    },
+    {
+      "total_tokens_cond": 158,
+      "total_tokens_uncond": 87,
+      "unit_id": "lettucedetect-code-agent:train2:16461"
+    },
+    {
+      "total_tokens_cond": 779,
+      "total_tokens_uncond": 285,
+      "unit_id": "lettucedetect-code-agent:train2:17094"
+    },
+    {
+      "total_tokens_cond": 367,
+      "total_tokens_uncond": 173,
+      "unit_id": "lettucedetect-code-agent:train2:11827"
+    },
+    {
+      "total_tokens_cond": 574,
+      "total_tokens_uncond": 176,
+      "unit_id": "lettucedetect-code-agent:test:4671"
+    },
+    {
+      "total_tokens_cond": 931,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:train2:19953"
+    },
+    {
+      "total_tokens_cond": 712,
+      "total_tokens_uncond": 186,
+      "unit_id": "lettucedetect-code-agent:train2:13405"
+    },
+    {
+      "total_tokens_cond": 772,
+      "total_tokens_uncond": 279,
+      "unit_id": "lettucedetect-code-agent:train2:9741"
+    },
+    {
+      "total_tokens_cond": 251,
+      "total_tokens_uncond": 105,
+      "unit_id": "lettucedetect-code-agent:train2:11752"
+    },
+    {
+      "total_tokens_cond": 970,
+      "total_tokens_uncond": 215,
+      "unit_id": "lettucedetect-code-agent:train2:19097"
+    },
+    {
+      "total_tokens_cond": 815,
+      "total_tokens_uncond": 142,
+      "unit_id": "lettucedetect-code-agent:train2:17116"
+    },
+    {
+      "total_tokens_cond": 954,
+      "total_tokens_uncond": 341,
+      "unit_id": "lettucedetect-code-agent:test:3723"
+    },
+    {
+      "total_tokens_cond": 490,
+      "total_tokens_uncond": 100,
+      "unit_id": "lettucedetect-code-agent:test:3408"
+    },
+    {
+      "total_tokens_cond": 725,
+      "total_tokens_uncond": 328,
+      "unit_id": "lettucedetect-code-agent:train2:13040"
+    },
+    {
+      "total_tokens_cond": 1016,
+      "total_tokens_uncond": 307,
+      "unit_id": "lettucedetect-code-agent:train2:19315"
+    },
+    {
+      "total_tokens_cond": 240,
+      "total_tokens_uncond": 125,
+      "unit_id": "lettucedetect-code-agent:train2:12600"
+    },
+    {
+      "total_tokens_cond": 714,
+      "total_tokens_uncond": 174,
+      "unit_id": "lettucedetect-code-agent:train2:15165"
+    },
+    {
+      "total_tokens_cond": 500,
+      "total_tokens_uncond": 310,
+      "unit_id": "lettucedetect-code-agent:train2:14593"
+    },
+    {
+      "total_tokens_cond": 599,
+      "total_tokens_uncond": 95,
+      "unit_id": "lettucedetect-code-agent:train2:14773"
+    },
+    {
+      "total_tokens_cond": 917,
+      "total_tokens_uncond": 96,
+      "unit_id": "lettucedetect-code-agent:train2:13541"
+    },
+    {
+      "total_tokens_cond": 391,
+      "total_tokens_uncond": 95,
+      "unit_id": "lettucedetect-code-agent:train2:20940"
+    },
+    {
+      "total_tokens_cond": 860,
+      "total_tokens_uncond": 403,
+      "unit_id": "lettucedetect-code-agent:train2:14055"
+    },
+    {
+      "total_tokens_cond": 527,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:13719"
+    },
+    {
+      "total_tokens_cond": 1008,
+      "total_tokens_uncond": 132,
+      "unit_id": "lettucedetect-code-agent:train2:9596"
+    },
+    {
+      "total_tokens_cond": 396,
+      "total_tokens_uncond": 139,
+      "unit_id": "lettucedetect-code-agent:train2:14083"
+    },
+    {
+      "total_tokens_cond": 923,
+      "total_tokens_uncond": 205,
+      "unit_id": "lettucedetect-code-agent:test:4898"
+    },
+    {
+      "total_tokens_cond": 515,
+      "total_tokens_uncond": 259,
+      "unit_id": "lettucedetect-code-agent:train2:8267"
+    },
+    {
+      "total_tokens_cond": 935,
+      "total_tokens_uncond": 130,
+      "unit_id": "lettucedetect-code-agent:test:4648"
+    },
+    {
+      "total_tokens_cond": 365,
+      "total_tokens_uncond": 171,
+      "unit_id": "lettucedetect-code-agent:train2:7977"
+    },
+    {
+      "total_tokens_cond": 943,
+      "total_tokens_uncond": 232,
+      "unit_id": "lettucedetect-code-agent:test:4283"
+    },
+    {
+      "total_tokens_cond": 449,
+      "total_tokens_uncond": 127,
+      "unit_id": "lettucedetect-code-agent:test:3247"
+    },
+    {
+      "total_tokens_cond": 519,
+      "total_tokens_uncond": 148,
+      "unit_id": "lettucedetect-code-agent:train2:21031"
+    },
+    {
+      "total_tokens_cond": 712,
+      "total_tokens_uncond": 200,
+      "unit_id": "lettucedetect-code-agent:test:3388"
+    },
+    {
+      "total_tokens_cond": 458,
+      "total_tokens_uncond": 135,
+      "unit_id": "lettucedetect-code-agent:train2:15174"
+    },
+    {
+      "total_tokens_cond": 165,
+      "total_tokens_uncond": 93,
+      "unit_id": "lettucedetect-code-agent:train2:11712"
+    },
+    {
+      "total_tokens_cond": 796,
+      "total_tokens_uncond": 257,
+      "unit_id": "lettucedetect-code-agent:train2:20120"
+    },
+    {
+      "total_tokens_cond": 1012,
+      "total_tokens_uncond": 219,
+      "unit_id": "lettucedetect-code-agent:train2:15097"
+    },
+    {
+      "total_tokens_cond": 1005,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:train2:14153"
+    },
+    {
+      "total_tokens_cond": 543,
+      "total_tokens_uncond": 245,
+      "unit_id": "lettucedetect-code-agent:train2:20258"
+    },
+    {
+      "total_tokens_cond": 956,
+      "total_tokens_uncond": 429,
+      "unit_id": "lettucedetect-code-agent:train2:6025"
+    },
+    {
+      "total_tokens_cond": 430,
+      "total_tokens_uncond": 193,
+      "unit_id": "lettucedetect-code-agent:train2:20025"
+    },
+    {
+      "total_tokens_cond": 553,
+      "total_tokens_uncond": 495,
+      "unit_id": "lettucedetect-code-agent:train2:6185"
+    },
+    {
+      "total_tokens_cond": 990,
+      "total_tokens_uncond": 229,
+      "unit_id": "lettucedetect-code-agent:test:4085"
+    },
+    {
+      "total_tokens_cond": 627,
+      "total_tokens_uncond": 310,
+      "unit_id": "lettucedetect-code-agent:test:3148"
+    },
+    {
+      "total_tokens_cond": 761,
+      "total_tokens_uncond": 160,
+      "unit_id": "lettucedetect-code-agent:test:3192"
+    },
+    {
+      "total_tokens_cond": 786,
+      "total_tokens_uncond": 204,
+      "unit_id": "lettucedetect-code-agent:test:4132"
+    },
+    {
+      "total_tokens_cond": 936,
+      "total_tokens_uncond": 154,
+      "unit_id": "lettucedetect-code-agent:test:4439"
+    },
+    {
+      "total_tokens_cond": 928,
+      "total_tokens_uncond": 342,
+      "unit_id": "lettucedetect-code-agent:test:3841"
+    },
+    {
+      "total_tokens_cond": 924,
+      "total_tokens_uncond": 319,
+      "unit_id": "lettucedetect-code-agent:test:3219"
+    },
+    {
+      "total_tokens_cond": 238,
+      "total_tokens_uncond": 86,
+      "unit_id": "lettucedetect-code-agent:test:3491"
+    },
+    {
+      "total_tokens_cond": 876,
+      "total_tokens_uncond": 435,
+      "unit_id": "lettucedetect-code-agent:test:3171"
+    },
+    {
+      "total_tokens_cond": 837,
+      "total_tokens_uncond": 298,
+      "unit_id": "lettucedetect-code-agent:test:3205"
+    },
+    {
+      "total_tokens_cond": 794,
+      "total_tokens_uncond": 168,
+      "unit_id": "lettucedetect-code-agent:test:4216"
+    },
+    {
+      "total_tokens_cond": 460,
+      "total_tokens_uncond": 113,
+      "unit_id": "lettucedetect-code-agent:test:4046"
+    },
+    {
+      "total_tokens_cond": 468,
+      "total_tokens_uncond": 130,
+      "unit_id": "lettucedetect-code-agent:test:4338"
+    },
+    {
+      "total_tokens_cond": 410,
+      "total_tokens_uncond": 123,
+      "unit_id": "lettucedetect-code-agent:test:3420"
+    },
+    {
+      "total_tokens_cond": 918,
+      "total_tokens_uncond": 152,
+      "unit_id": "lettucedetect-code-agent:test:4711"
+    },
+    {
+      "total_tokens_cond": 760,
+      "total_tokens_uncond": 164,
+      "unit_id": "lettucedetect-code-agent:test:3233"
+    },
+    {
+      "total_tokens_cond": 646,
+      "total_tokens_uncond": 263,
+      "unit_id": "lettucedetect-code-agent:test:3515"
+    },
+    {
+      "total_tokens_cond": 955,
+      "total_tokens_uncond": 131,
+      "unit_id": "lettucedetect-code-agent:test:3280"
+    },
+    {
+      "total_tokens_cond": 822,
+      "total_tokens_uncond": 253,
+      "unit_id": "lettucedetect-code-agent:test:3422"
+    },
+    {
+      "total_tokens_cond": 750,
+      "total_tokens_uncond": 175,
+      "unit_id": "lettucedetect-code-agent:test:4643"
+    },
+    {
+      "total_tokens_cond": 957,
+      "total_tokens_uncond": 498,
+      "unit_id": "lettucedetect-code-agent:test:3100"
+    },
+    {
+      "total_tokens_cond": 930,
+      "total_tokens_uncond": 231,
+      "unit_id": "lettucedetect-code-agent:test:3779"
+    },
+    {
+      "total_tokens_cond": 368,
+      "total_tokens_uncond": 170,
+      "unit_id": "lettucedetect-code-agent:test:5009"
+    },
+    {
+      "total_tokens_cond": 1023,
+      "total_tokens_uncond": 135,
+      "unit_id": "lettucedetect-code-agent:test:4753"
+    },
+    {
+      "total_tokens_cond": 918,
+      "total_tokens_uncond": 224,
+      "unit_id": "lettucedetect-code-agent:test:3790"
+    },
+    {
+      "total_tokens_cond": 974,
+      "total_tokens_uncond": 326,
+      "unit_id": "lettucedetect-code-agent:test:3211"
+    },
+    {
+      "total_tokens_cond": 837,
+      "total_tokens_uncond": 97,
+      "unit_id": "lettucedetect-code-agent:test:4616"
+    },
+    {
+      "total_tokens_cond": 555,
+      "total_tokens_uncond": 200,
+      "unit_id": "lettucedetect-code-agent:test:3346"
+    },
+    {
+      "total_tokens_cond": 764,
+      "total_tokens_uncond": 150,
+      "unit_id": "lettucedetect-code-agent:test:4110"
+    },
+    {
+      "total_tokens_cond": 713,
+      "total_tokens_uncond": 212,
+      "unit_id": "lettucedetect-code-agent:test:4640"
+    },
+    {
+      "total_tokens_cond": 789,
+      "total_tokens_uncond": 254,
+      "unit_id": "lettucedetect-code-agent:test:3144"
+    },
+    {
+      "total_tokens_cond": 593,
+      "total_tokens_uncond": 126,
+      "unit_id": "lettucedetect-code-agent:test:3339"
+    }
+  ],
+  "run_date": "2026-12-10",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "pid": 2631059,
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "runner": "v846_codeagent_cohort_cpu",
+    "source_paths": [
+      "python/carnot/reporting/codeagent_cohort_authority_10034.py",
+      "scripts/experiments/experiment_10034_v846_codeagent_cohort_authority.py"
+    ]
+  },
+  "scientific_efficacy_measured": false,
+  "shard_boundaries": {
+    "a": [
+      0,
+      170
+    ],
+    "b": [
+      170,
+      340
+    ],
+    "c": [
+      340,
+      510
+    ]
+  },
+  "shard_roster_references": {
+    "a": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_a.json",
+      "sha256": "sha256:f0dfa6832e4a4af9735a9a8aa67eb1884005d0b324daa2aa544cfb5610c1b821"
+    },
+    "b": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_b.json",
+      "sha256": "sha256:0a3a39fc6e1d1ae0c1002fc0c1a6c70728311e86e354e7fed4f8d23508981cbf"
+    },
+    "c": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/shard_c.json",
+      "sha256": "sha256:8c515cd8b5a589769b3e4f7e3544d30a9ee96bd82a4be6690bb6274f9fe8dbc6"
+    }
+  },
+  "source_annotations_accessed_for_stratification": true,
+  "source_references": {
+    "test": {
+      "path": "/home/ianblenke/.cache/carnot/lettucedetect-code-hallucination/866a7c5392c3cf87e4fbc2b3808815d524f54331/data/test-00000-of-00001.parquet",
+      "sha256": "sha256:b0c28111ce1dfe21a3d8082438b561c7001cd8e5406cf5c1c3b48aa156524572"
+    },
+    "train2": {
+      "path": "/home/ianblenke/.cache/carnot/lettucedetect-code-hallucination/866a7c5392c3cf87e4fbc2b3808815d524f54331/data/train-00002-of-00003.parquet",
+      "sha256": "sha256:1a88072ec680fad260d1e2e9e72ab0f82d29b1bd7613a79e2943190cb6036b7d"
+    }
+  },
+  "split_class_counts": {
+    "CAL150": {
+      "faith": 75,
+      "hallu": 75
+    },
+    "TEST180": {
+      "faith": 90,
+      "hallu": 90
+    },
+    "TRAIN180": {
+      "faith": 90,
+      "hallu": 90
+    }
+  },
+  "split_counts": {
+    "CAL150": 150,
+    "TEST180": 180,
+    "TRAIN180": 180
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "gguf_tokenizer_metadata_only",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2163819.648300958,
+    "utc_clock": "time.time",
+    "utc_origin": "2026-12-10T00:51:49.882751+00:00"
+  },
+  "task_id": "exp10034-codeagent-cohort-authority",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-10T01:07:51.028685+00:00",
+    "monotonic_end_s": 2164780.794166606,
+    "monotonic_start_s": 2163819.648300958,
+    "started_at_utc": "2026-12-10T00:51:49.882751+00:00",
+    "wall_time_s": 961.1458656480536
+  },
+  "train_test_rows_admitted": 130,
+  "unique_context_count": 510,
+  "vault_metadata": {
+    "public_roster_sha256": "sha256:469b5cf061665543a00cfdffe6fd97f5320258b19461427f69cd8109c5552a84",
+    "role_seal_sha256": "sha256:67b62b6f2ab9f7cd89778b166dc625a1ba32b8de7672cd12d77907502c09c8b4"
+  },
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10034_v846_codeagent_cohort_authority/invocations/1796863909989589618/work.json",
+    "sha256": "sha256:1d1d652952b87f802b1cca3970d229cc953e1fd37e0ceb2a8f1d888665a1432a"
+  }
+}
