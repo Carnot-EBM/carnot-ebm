@@ -24388,3 +24388,4 @@ code |
 | 2026-12-10 04:22 UTC | Exp10039: Admit all 510 unexposed span-labeled let | OK | 95 passed, 1 warning in 35.66s |
 | 2026-12-10 04:49 UTC | Exp10040: Fit and seal 25 prospective lettucedetec | OK | 104 passed, 1 warning in 43.31s |
 | 2026-12-10 05:09 UTC | Exp10041: Run TAUTOLOGY-clean cross-length same-co | OK | 99 passed, 1 warning in 95.52s (0:01:35) |
+| 2026-12-10 05:34 UTC | Exp10042: Authenticate Exp10040/Exp10041 seals, op | OK | 103 passed, 1 warning in 58.98s |
