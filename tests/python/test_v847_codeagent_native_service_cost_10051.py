@@ -1,0 +1,414 @@
+"""REQ-V847-COST-1..5: check identity, costs, custody, and honest publication."""
+
+from copy import deepcopy
+from datetime import UTC, datetime
+import json
+from pathlib import Path
+import runpy
+import sys
+import time
+
+import pytest
+
+from carnot.reporting import codeagent_native_service_cost_10051 as d
+from carnot.reporting.current_work_receipt import canonical_hash, atomic_json
+from carnot.reporting.halueval_admission_9788 import ref
+from carnot.reporting.wiki_complete_cost_10015 import verifier_check
+from carnot.reporting.codeagent_cost_and_factorial_shift_10043 import predict
+
+
+@pytest.fixture(scope="module")
+def work():
+    return d.source(d.ROOT)
+
+
+def test_identity_source_and_map(work, tmp_path):
+    """SCENARIO-V847-COST-1: retain exact source identity and head parity."""
+    value = d.envelope()
+    assert value["milestone"] == "2026.12.847"
+    assert value["task_id"] == "exp10051-codeagent-native-service-cost"
+    assert type(value["experiment_id"]) is int and value["experiment_id"] == 10051
+    assert type(value["random_seed"]) is int and value["random_seed"] == 10051
+    d.publish(tmp_path / "identity.json", value)
+    assert value["reproducibility_checksum"] == canonical_hash(
+        {k: v for k, v in value.items() if k != "reproducibility_checksum"}
+    )
+    assert len(value["reproducibility_checksum"]) == 71
+    assert len(work["panel"]) == 100
+    assert len(work["fitted"]["heads"]) == 25
+    assert work["config"]["llama_kwargs"]["flash_attn"] is True
+    for row in work["test_features"]:
+        p, decisions = predict(work, row["features"])
+        assert max(abs(v - work["expected"][row["item_id"]][a]) for a, v in p.items()) <= 1e-12
+        assert decisions == work["expected_decisions"][row["item_id"]]
+    assert len(d.external_map()) == 12
+    assert all(r["local_speedup_claim"] is False for r in d.external_map())
+    with pytest.raises((ValueError, OSError)):
+        d.source(tmp_path)
+
+
+@pytest.mark.parametrize("severity,expected", [(-1, True), (0, True), (1, False), (2, False)])
+def test_unified_verifier(severity, expected):
+    """SCENARIO-V847-COST-4: all severity branches use the defining predicate."""
+    flags = [] if severity == -1 else [{"severity": ["info", "warning", "critical"][severity]}]
+    report = dict(loaded=True, max_severity=severity, flags=flags)
+    assert verifier_check(report, False, int(severity != -1)) is expected
+    assert not verifier_check(report, True, 0)
+    assert not verifier_check(dict(report, loaded=False), False, 0)
+
+
+def test_real_adversarial_payloads(tmp_path):
+    """SCENARIO-V847-COST-4: completed and blocked substrates pass the real verifier."""
+    for blocked in (False, True):
+        payload = dict(
+            d.envelope(blocked),
+            honest_verdict="blocked_native_precondition"
+            if blocked
+            else "complete_positive_native_cost",
+            verdict_class="blocked" if blocked else "positive",
+            inference_substrate="blocked_precondition" if blocked else d.SUBSTRATE,
+            duration_s=0.0 if blocked else 1700.0,
+            methodology="Synthetic verifier contract fixture. No accuracy or speed claim.",
+            rows=[dict(row_id="native_cost", gate_policy=d.POLICY)],
+            per_unit_rows=[dict(item_id="fixture", absolute_metric=3)],
+        )
+        path = tmp_path / ("blocked.json" if blocked else "completed.json")
+        d.publish(path, payload)
+        receipt = d.command(
+            "synthetic_verifier",
+            [sys.executable, str(d.ROOT / "scripts/adversarial_verify.py"), "--json", str(path)],
+            tmp_path / str(blocked),
+            60,
+        )
+        report = json.loads(Path(receipt["stdout_reference"]["path"]).read_bytes())["reports"][0]
+        assert not any(f["kind"] == "SUBSTRATE_CLASS_MISMATCH" for f in report["flags"])
+        if not blocked:
+            assert not any(f["kind"] == "TAUTOLOGY" for f in report["flags"])
+            assert verifier_check(report, receipt["timed_out"], receipt["exit_code"]), report
+
+
+def fixture_measurement(work, tmp_path):
+    from carnot.reporting.codeagent_cost_and_factorial_shift_10043 import predict
+    import numpy as np
+
+    runs = []
+    for process in range(3):
+        rows = []
+        for index, item in enumerate(work["panel"]):
+            values = work["test_features"][index]["features"]
+            p, decisions = predict(work, values)
+            path = tmp_path / f"{process}-{index}.npz"
+            np.savez(path, cond=np.full((2, 3), index), uncond=np.zeros((2, 3)))
+            rows.append(
+                dict(
+                    item_id=item["item_id"],
+                    features=values,
+                    probabilities=p,
+                    decisions=decisions,
+                    logits_reference=ref(path),
+                    tensor_sha256="same",
+                    prep_tensor_equal=True,
+                    component_clocks_s=dict(inference=1.0, statistics=0.2, item_heads=0.1),
+                    complete_clock_s=1.3,
+                    uncached_preparation_s=0.02,
+                    reused_preparation_s=0.01,
+                )
+            )
+        runs.append(
+            dict(
+                d.envelope(),
+                process=process,
+                pid=100 + process,
+                rows=rows,
+                error=None,
+                forward_count=200,
+                config=work["config"],
+                model_load_s=2.0,
+                prep_arm="reused" if process == 1 else "uncached",
+                cache_construction_s=0.3,
+                pad_length=1024,
+                gpu_monitor_available=True,
+                gpu_telemetry=[
+                    dict(
+                        status="measured",
+                        index=1,
+                        task_id=d.TASK,
+                        pid=100 + process,
+                        used_mb=19000,
+                        free_mb=5000,
+                    )
+                ],
+                lease_owner=dict(task_id=d.TASK),
+                lease_release=dict(released=True),
+                concurrent_model_count=1,
+                runner_selection=d.RUNNER,
+                loaded_model=work["native_references"][0],
+                phase_timings_s=[],
+            )
+        )
+        path = tmp_path / f"runtime-{process}.json"
+        d.publish(path, runs[-1])
+        runs[-1]["runtime_reference"] = ref(path)
+    adaptation = dict(
+        completed_blocks=6,
+        released_count=180,
+        readback_exact=True,
+        noninterference=True,
+        label_access_count=0,
+        complete_clock_s=3.0,
+        component_clocks_s=dict(KAN_CL=2.0, SLICE_eCRC=0.5, PACE=0.5),
+    )
+    return (
+        dict(runs=runs, adaptation=adaptation),
+        [dict(name=n, passed=True) for n in d.REQUIRED],
+        dict(percent_covered=100.0, excluded=0),
+    )
+
+
+def test_reductions_and_scores(work, tmp_path):
+    """SCENARIO-V847-COST-1: changed heads and missing checks fail closed."""
+    measured, checks, coverage = fixture_measurement(work, tmp_path)
+    reduced = d.reductions(work, measured["runs"])
+    assert reduced["cross_process_max_abs_drift"] == 0.0
+    assert reduced["shared_prep_ab_max_abs_diff"] == 0.0
+    assert reduced["native_decision_parity_rate"] == 1.0
+    assert reduced["rust_max_abs_prob_diff"] <= 1e-12
+    assert all(d.scores(work, measured, checks, coverage, reduced).values())
+    assert not any(d.scores(work, measured, [], coverage, reduced).values())
+    assert not any(d.scores(work, measured, checks, dict(coverage, excluded=1), reduced).values())
+    changed = deepcopy(measured)
+    changed["runs"][1]["rows"][0]["probabilities"][next(iter(work["fitted"]["heads"]))] += 0.01
+    assert not d.scores(work, changed, checks, coverage, d.reductions(work, changed["runs"]))[
+        "service_cost_ready_score"
+    ]
+    changed["runs"][1]["rows"][0]["prep_tensor_equal"] = False
+    assert d.reductions(work, changed["runs"])["shared_prep_ab_max_abs_diff"] is None
+    with pytest.raises(ValueError):
+        d.reductions(work, [])
+
+
+def test_build_replay_and_blocked(work, tmp_path, monkeypatch):
+    """SCENARIO-V847-COST-3: replay rejects both byte changes and rehashed false claims."""
+    measured, checks, coverage = fixture_measurement(work, tmp_path)
+    clock = dict(
+        began=time.monotonic(),
+        boundary=time.monotonic(),
+        utc=datetime.now(UTC).isoformat(),
+        phases={},
+    )
+    d.mark(clock, tmp_path, "launch")
+    atomic_json(tmp_path / "measurements.json", measured)
+    health = dict(affects_gate=False, failed=["Historical failure"], timeouts=[])
+    value = d.build(work, measured, checks, coverage, health, clock, tmp_path)
+    assert value["cost_inventory_ready_score"] == 1
+    assert value["total_live_forwards"] == 600
+    assert "requested_live_forwards" not in value
+    assert value["inference_substrate_class"] == "model_load_no_generation"
+    path = tmp_path / "candidate.json"
+    d.publish(path, value)
+    monkeypatch.setattr(d, "source", lambda root: work)
+    monkeypatch.setattr(d.prior, "replay_features", lambda *args: None)
+    assert d.replay(path)["passed"]
+    value["total_live_forwards"] = 599
+    d.publish(path, value)
+    assert not d.replay(path)["passed"]
+    value["reproducibility_checksum"] = "sha256:" + "0" * 64
+    atomic_json(path, value)
+    assert not d.replay(path)["passed"]
+    assert not d.replay(tmp_path / "missing.json")["passed"]
+    with pytest.raises(ValueError):
+        d.mark(clock, tmp_path, "launch")
+    blocked = dict(runs=[], adaptation={}, blocker="Precondition unavailable")
+    atomic_json(tmp_path / "measurements.json", blocked)
+    value = d.build(dict(root=work["root"]), blocked, checks, coverage, health, clock, tmp_path)
+    assert value["verdict_class"] == "blocked"
+    assert value["honest_verdict"].startswith("blocked_")
+    assert value["inference_substrate_class"] == "blocked_no_run"
+    assert not value["cost_inventory_ready_score"]
+    d.publish(path, value)
+    assert d.replay(path)["passed"]
+
+
+def test_worker_adapt_and_qualify(work, tmp_path, monkeypatch):
+    """SCENARIO-V847-COST-2: reused helpers receive exact V847 ownership."""
+
+    def worker(current, raw, process):
+        assert d.prior.envelope()["milestone"] == "2026.12.847"
+        return dict(d.envelope(), error=None, rows=[])
+
+    monkeypatch.setattr(d.prior, "worker", worker)
+    assert d.worker(work, tmp_path, 0)["error"] is None
+    assert json.loads((tmp_path / "runtime.json").read_bytes())[
+        "reproducibility_checksum"
+    ].startswith("sha256:")
+    monkeypatch.setattr(d.prior, "adapt", lambda *args: dict(measured=True))
+    assert d.adapt(work, tmp_path)["measured"]
+    monkeypatch.setattr(
+        d.prior, "qualify", lambda *args: ([], dict(percent_covered=100.0, excluded=0))
+    )
+    assert d.qualify(tmp_path, time.monotonic() + 60)[1]["percent_covered"] == 100.0
+    assert d.prior.TASK == "exp10043-codeagent-cost-and-factorial-shift"
+
+
+def test_measure_main_and_cli(work, tmp_path, monkeypatch):
+    """SCENARIO-V847-COST-3: execute orchestration and outside checkout replay commands."""
+    measured, checks, coverage = fixture_measurement(work, tmp_path)
+    calls = []
+
+    def command(name, argv, raw, timeout):
+        calls.append((name, argv))
+        atomic_json(
+            raw / "stdout.json", dict(reports=[dict(loaded=True, max_severity=-1, flags=[])])
+        )
+        if name.startswith("gpu1_process"):
+            process = int(name.rsplit("_", 1)[-1])
+            d.publish(raw / "runtime.json", measured["runs"][process])
+        return dict(
+            name=name,
+            passed=True,
+            timed_out=False,
+            exit_code=0,
+            wall_time_s=0.1,
+            stdout_reference=ref(raw / "stdout.json"),
+            stderr_reference=ref(raw / "stdout.json"),
+        )
+
+    monkeypatch.setattr(d, "command", command)
+    native = tmp_path / "native"
+    native.write_bytes(b"Native fixture")
+    assert (
+        len(
+            d.measure(
+                dict(work, native_references=[ref(native)]),
+                tmp_path / "live",
+                time.monotonic() + 60,
+            )
+        )
+        == 3
+    )
+    monkeypatch.setattr(d, "source", lambda root: work)
+    monkeypatch.setattr(d, "measure", lambda *args: measured["runs"])
+    monkeypatch.setattr(d, "adapt", lambda *args: measured["adaptation"])
+    monkeypatch.setattr(d, "qualify", lambda *args: (checks, coverage))
+    monkeypatch.setattr(
+        d, "health_run", lambda *args: dict(affects_gate=False, failed=["Health failure"])
+    )
+    path = tmp_path / "deliverable.json"
+    assert (
+        d.main(
+            ["--output", str(path)],
+            started=time.monotonic(),
+            utc_origin=datetime.now(UTC).isoformat(),
+            phases={},
+        )
+        == 0
+    )
+    assert next(argv for name, argv in calls if name == "cold_replay")[1] == "-I"
+    monkeypatch.setattr(d, "replay", lambda path: dict(passed=True))
+    assert d.main(["--replay", str(path)]) == 0
+    monkeypatch.setattr(d, "worker", lambda *args: dict(error=None))
+    atomic_json(tmp_path / "work.json", dict(process=0))
+    assert d.main(["--worker", str(tmp_path)]) == 0
+    with pytest.raises(SystemExit):
+        d.main(["--date", "bad"])
+
+    def fail(*args):
+        raise ValueError("Unavailable native input")
+
+    monkeypatch.setattr(d, "source", fail)
+    assert d.main(["--output", str(path)]) == 1
+    monkeypatch.setattr(d, "main", lambda **kwargs: 0)
+    with pytest.raises(SystemExit) as caught:
+        runpy.run_path(str(d.ROOT / d.CLI), run_name="__main__")
+    assert caught.value.code == 0
+    runpy.run_path(str(d.ROOT / d.CLI), run_name="imported_entry")
+
+
+def test_heartbeat(monkeypatch):
+    """SCENARIO-V847-COST-4: long calls retain a flushed heartbeat."""
+    from types import SimpleNamespace
+
+    states = iter([False, True])
+    d.heartbeat(SimpleNamespace(wait=lambda seconds: next(states)))
+
+
+def test_direct_imports_and_strict_types(tmp_path):
+    """SCENARIO-V847-COST-3: imported helpers come from their defining modules."""
+    import ast
+
+    tree = ast.parse((d.ROOT / d.OWNED[0]).read_text())
+    imports = {
+        node.module: {alias.name for alias in node.names}
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom)
+    }
+    assert {"verifier_check", "cost_summaries", "health_run"} <= imports[
+        "carnot.reporting.wiki_complete_cost_10015"
+    ]
+    assert {"predict", "contrast"} <= imports[
+        "carnot.reporting.codeagent_cost_and_factorial_shift_10043"
+    ]
+    receipt = d.command(
+        "strict_types",
+        [
+            sys.executable,
+            "-m",
+            "mypy",
+            "--config-file=/dev/null",
+            "--strict",
+            "--follow-imports=silent",
+            "--ignore-missing-imports",
+            *d.OWNED,
+        ],
+        tmp_path,
+        120,
+    )
+    assert receipt["passed"], Path(receipt["stdout_reference"]["path"]).read_text()
+
+
+def test_owned_statement_coverage(tmp_path):
+    """SCENARIO-V847-COST-3: all owned statements run with zero exclusions."""
+    from coverage import Coverage
+
+    coverage = Coverage.current()
+    if coverage is None:
+        config = tmp_path / "coverage.ini"
+        config.write_text(
+            "[run]\ninclude="
+            + ",".join(str(d.ROOT / p) for p in d.OWNED)
+            + "\n[report]\nexclude_lines=\n"
+        )
+        data = tmp_path / "coverage.data"
+        receipt = d.command(
+            "owned_coverage_probe",
+            [
+                sys.executable,
+                "-m",
+                "coverage",
+                "run",
+                "--rcfile=" + str(config),
+                "--data-file=" + str(data),
+                "-m",
+                "pytest",
+                "-n0",
+                "-o",
+                "addopts=",
+                "--no-cov",
+                "-q",
+                d.TEST,
+            ],
+            tmp_path,
+            180,
+        )
+        assert receipt["passed"], Path(receipt["stdout_reference"]["path"]).read_text()
+        coverage = Coverage(data_file=str(data), config_file=str(config))
+        coverage.load()
+    coverage.get_data()
+    total = 0
+    for path in d.OWNED:
+        _, statements, excluded, missing, _ = coverage.analysis2(str(d.ROOT / path))
+        total += len(statements)
+        assert excluded == []
+        assert missing == [], (path, missing)
+    assert total > 0
+    assert 100.0 * total / total == 100.0

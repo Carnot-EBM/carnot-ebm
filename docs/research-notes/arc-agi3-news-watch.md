@@ -1126,3 +1126,5 @@ The **$700,000 ARC-AGI-3 grand prize remains unclaimed**. All winning solutions 
 - **November 9 — Claude Fable 5.2:** Official Semi-Private Standard score is **79.3% at high**. Its **81.2% at xhigh** used an earlier checkpoint; the released model’s xhigh tuning differs. Provider Adapter reached **97.7% at high**. [Official results](https://arcprize.org/results/anthropic-claude-fable-5-2)
 - **October 1 — Milestone #2 winners:** Daniel Franzen **27.9%, $25K**; Lord Han Solo **23.8%, $7.5K**; Lohit Siriki **22.5%, $5K**. These awards recognize qualifying open-source submissions. [Official announcement](https://x.com/arcprize/status/2105737436450201734)
 
+## 2026-12-10 14:12 UTC -- checked, nothing new
+

@@ -960,3 +960,11 @@ Neither mechanism requires game-source access or per-game hardcoding. These meas
 - **Yi-Chia Chen — (b), general-purpose speculative-decoding tuning; no game-source access or per-game hardcoding required.** With **110 concurrent games**, increasing draft depth **4→5** accepted **10.8% more tokens per cycle**, but lengthened cycles **16%**, reducing throughput **5.5%**. Greedy drafting also lost **4.7% throughput** against temperature **0.7**. [Report, §E.11](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=72)  
   **POSSIBLE CARNOT LEVER:** Tune speculative depth and temperature on concurrent verifier traffic using measured throughput.
 
+## 2026-12-10 14:35 UTC -- NEW
+
+- **Yi-Chia Chen — (b), general-purpose dense drafter conversion; requires no game-source access or per-game hardcoding.** Selects 16 experts per layer by router mass, combines them into a 10,240-wide SwiGLU, and fits mixing coefficients by least squares. After 804 training steps, offline expected accepted drafts recovered **2.03→2.80**, exceeding the MoE source’s **2.48**; gameplay gains weren’t isolated. [Report, §E.5](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=67)  
+  **POSSIBLE CARNOT LEVER:** Train a compact dense speculative drafter to reduce routing overhead and free generator memory.
+
+- **Yi-Chia Chen — (b), general-purpose drafter context reuse; requires no game-source access or per-game hardcoding.** Its adopted “Plan B” removes hyper-connections, folds the shared expert into the dense network, and injects target-context K/V so committed tokens skip the drafter trunk. At **110 concurrent requests**, trunk time fell **5.68→3.49 ms (39%)**. Retraining was necessary: offline acceptance initially dropped **3.618→0.569**, recovering to **3.531 after 8,251 steps**. Gameplay gains weren’t isolated. [Report, §E.9](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=70)  
+  **POSSIBLE CARNOT LEVER:** Reuse target-model context inside speculative drafting to avoid processing committed history twice.
+
