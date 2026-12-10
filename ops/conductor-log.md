@@ -24406,3 +24406,4 @@ code |
 | 2026-12-10 14:40 UTC | Exp10051: Benchmark native flash_attn=True L_pad=1 | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 94 passed, 1 warning in 65.47s (0:01:05) |
 | 2026-12-10 14:43 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
 | 2026-12-10 14:46 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
+| 2026-12-10 14:49 UTC | Exp10052: Collect TAUTOLOGY-clean deterministic du | GATE_BLOCK | 1 of 2 gate(s) failed; first failure: exp10048-ai2science-cohort-authority.ai2science_cohort_authority_ready_score (actual=0 == expected=1) |
