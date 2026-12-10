@@ -24392,3 +24392,4 @@ code |
 | 2026-12-10 06:59 UTC | Exp10043: Benchmark native flash_attn=True L_pad=1 | FAIL | Agy CLI error: Hard wall-clock cap after 4800s. Last output: overage']['per |
 | 2026-12-10 08:16 UTC | Exp10043: Benchmark native flash_attn=True L_pad=1 | FLAGGED | adversarial_verify CRITICAL: SUBSTRATE_CLASS_MISMATCH — result quarantined, not a clean success, excluded from headline / capstone. 99 passed, 1 warning in 27.05s |
 | 2026-12-10 09:00 UTC | Exp10044: Implement TAUTOLOGY-clean zero-unsafe pu | OK | 102 passed, 1 warning in 85.27s (0:01:25) |
+| 2026-12-10 09:02 UTC | Exp10045: Execute SHA256-authenticated 15-benchmar | GATE_BLOCK | 1 of 3 gate(s) failed; first failure: exp10043-codeagent-cost-and-factorial-shift.causal_factorial_shift_ready_score (actual=0 == expected=1) |
