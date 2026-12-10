@@ -24431,3 +24431,4 @@ code |
 | 2026-12-10 21:48 UTC | Exp10069: Fit and seal 26 prospective ARC-Challeng | OK | 94 passed, 1 warning in 25.49s |
 | 2026-12-10 22:06 UTC | Exp10070: Run TAUTOLOGY-clean causal delayed-block | OK | 94 passed, 1 warning in 18.89s |
 | 2026-12-10 22:33 UTC | Exp10071: Authenticate Exp10069/Exp10070 seals, op | OK | 96 passed, 1 warning in 30.54s |
+| 2026-12-10 23:05 UTC | Exp10072: Implement TAUTOLOGY-clean, Kani-discipli | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 94 passed, 1 warning in 47.74s |
