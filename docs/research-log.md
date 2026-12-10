@@ -8254,3 +8254,12 @@ Completed experiments do not establish research acceptance, and the available da
 - acceptance: unknown/unknown criteria met; no data available this milestone.
 
 GPU monitoring was unavailable. Compute utilization, concurrent-model execution, and DualGPURunner engagement remain unverified. The next tooling trial should add phase timing, process-linked GPU samples, and model-concurrency records before testing resumable stages or setup reuse. Completion counts do not establish research acceptance, and potential time savings remain unquantified.
+
+### Milestone 2026.12.848
+
+- exp_range: exp10061-exp10067 (bounds of timing-listed entries only; the complete milestone range is unavailable).
+- theme: Measure execution costs and restore the evidence needed to assess compute efficiency.
+- key result: Exp10065 and Exp10064 took longest among the listed compute-bound runs; causes, GPU efficiency, and DualGPURunner engagement remain unknown.
+- acceptance: no data available this milestone; criteria met/total were not supplied, so an M/N result cannot be stated.
+
+The reconstructed wall time was 134.8 minutes for 14 experiments, including 5 compute-bound experiments. GPU monitoring was unavailable: no data available this milestone. Record phase timings and GPU/runner receipts, then profile the longest workloads before claiming savings. See [the operational retrospective](../results/operational_retro_2026_12_848.json).

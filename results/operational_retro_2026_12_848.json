@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.848",
+  "generated_at": "2026-12-10T23:44:32Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 134.8,
+  "experiments_completed": 14,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10065: Benchmark TAUTOLOGY-clean native flash_attn=True L_pad=1024 complete-s",
+      "duration_minutes": 31.01,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10064: Execute TAUTOLOGY-clean, <10MB-compact 4-Cell 2x2 Causal Factorial Dis",
+      "duration_minutes": 20.73,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10066: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3",
+      "duration_minutes": 15.4,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10067: Collect TAUTOLOGY-clean deterministic dual-pass L_pad=512 frozen Qwen3",
+      "duration_minutes": 15.2,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10061: Qualify 14-task V848 contract with read-only historical_contract_input",
+      "duration_minutes": 9.63,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Reconstructed milestone wall time was 134.8 minutes across 14 completed experiments, including 5 compute-bound experiments. Exp10065 and Exp10064 were the longest listed compute-bound runs at 31.01 and 20.73 minutes; their causes are not established. GPU efficiency and DualGPURunner use cannot be assessed from the supplied evidence.",
+  "bottlenecks_identified": [
+    "Exp10065 took 31.01 minutes and Exp10064 took 20.73 minutes, making them the longest listed compute-bound runs. Benchmarking and factorial workload labels do not establish why they took longest. Exp10066 followed at 15.4 minutes and Exp10067 at 15.2 minutes; matching dual-pass labels do not prove redundant work.",
+    "Diagnostic limit: disk-mtime reconstruction provides elapsed estimates without phase or dependency timings. The data cannot distinguish useful compute from model loading, queueing, validation, or other overhead.",
+    "Diagnostic limit: GPU monitoring was unavailable; no data available this milestone for utilization. The data supplies neither concurrent model-load counts nor runner selection, so it cannot establish a DualGPURunner failure. Dual-pass does not establish parallel model loading."
+  ],
+  "improvements_suggested": [
+    "Record structured task start/end events and monotonic phase durations for setup, model loading, inference, validation, and artifact writes. Include dependency links so the next retrospective can identify the critical path without inferring it from disk modification times.",
+    "Attach timestamped GPU samples, monitor availability, concurrent model-load counts, and runner selection to compute-bound task receipts. Represent missing utilization as unknown and keep synthesis-only tasks outside GPU-idle checks.",
+    "Use the new phase profiles to target Exp10065 and Exp10064 workloads first. Optimize setup or validation repetition only if it is measured, then compare equivalent workloads before claiming savings.",
+    "Check DualGPURunner engagement only when task receipts establish parallel model loading. A single-model GGUF task can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add durable task and phase timing receipts to replace disk-mtime reconstruction as the primary timing source.",
+    "Restore compute-bound GPU monitoring and record concurrent model loads and runner selection, with explicit unavailable states.",
+    "Profile the Exp10065 and Exp10064 workloads, then measure any targeted optimization against unchanged workload and acceptance rules."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Elapsed times rank the listed runs but cannot establish causes or prove execution efficiency. GPU monitoring has no data available this milestone; the locked false GPU-idle flag is preserved and does not prove efficient utilization. The savings value is a conservative placeholder for an unquantifiable benefit; acceptance counts and the complete milestone experiment range are unavailable."
+}
