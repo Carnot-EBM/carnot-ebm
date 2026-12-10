@@ -24382,3 +24382,4 @@ code |
 | 2026-12-10 00:39 UTC | Exp10033: Qualify 14-task V846 contract with read- | OK | 223 passed, 1 warning in 281.20s (0:04:41) |
 | 2026-12-10 01:10 UTC | Exp10034: Seal 510 completely unexposed unique-con | OK | 96 passed, 1 warning in 12.76s |
 | 2026-12-10 01:34 UTC | Exp10035: Advance Victris FR-11 continuous self-le | OK | 91 passed, 1 warning in 12.88s |
+| 2026-12-10 02:24 UTC | Exp10036: Collect TAUTOLOGY-clean deterministic du | OK | 105 passed, 1 warning in 51.17s |
