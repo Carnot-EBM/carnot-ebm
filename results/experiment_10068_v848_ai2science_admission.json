@@ -1,0 +1,3522 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_dataset_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/full.json",
+    "sha256": "sha256:2d59260c5c53de40b71226ec8d66b7c3a80547adf887280a20dfd429de235839"
+  },
+  "admitted_item_count": 900,
+  "ai2science_admission_ready_score": 1,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ai2science_admission_10068.py",
+      "sha256": "sha256:baaa42e3fd7127703327024d63f3786075379aa2d5d0deb3e9936362e14e7787"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+      "sha256": "sha256:d5ef85cccb7db63b669205339be1f42c2a1bf39d4a3dc8d137b434fcf614d34e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v848_ai2science_admission_10068.py",
+      "sha256": "sha256:b90b4cf6012af5e234161e336ca44a8eea710e82b01837cdace73d48ae33cc15"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v848-ai2science-admission-10068/spec.md",
+      "sha256": "sha256:f39534346ee34b32e3789d598340ac0577764c0db9c80536d3b835f89fcb8499"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_admission_9919.py",
+      "sha256": "sha256:cf6660464da902f7ac2f2dab452a1d48872044b746a33d037c12be91e71c3f5d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_admission_9893.py",
+      "sha256": "sha256:ea12e984de881f35b0a0686ae75dbdcbbd5cb38256dcb593b79122dc49bb9598"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/current_work_receipt.py",
+      "sha256": "sha256:4d2698a7334c53c6306f1f65581575967bc649539c4bef00eefdfb5edafec9b7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    }
+  ],
+  "config_shift_feature_summary": {
+    "configuration_perturbation_measured": false,
+    "conformal_coverage_measured": false,
+    "covariance_ridge": 1e-06,
+    "covariate_names": [
+      "log_question_prefix_tokens",
+      "log_answer_only_prefix_tokens",
+      "log_question_utf8_bytes",
+      "log_answer_utf8_bytes",
+      "question_prefix_token_diversity"
+    ],
+    "reference_covariance": [
+      [
+        0.17906095909510605,
+        5.39767117996016e-30,
+        0.23139168138907276,
+        0.017146199768323322,
+        -0.020026246769753814
+      ],
+      [
+        5.39767117996016e-30,
+        1e-06,
+        -1.1385892398689937e-29,
+        3.4753705435570134e-30,
+        1.8536861722511103e-31
+      ],
+      [
+        0.23139168138907276,
+        -1.1385892398689937e-29,
+        0.31713190369323163,
+        0.06140128278528101,
+        -0.02372898911242023
+      ],
+      [
+        0.017146199768323322,
+        3.4753705435570134e-30,
+        0.06140128278528101,
+        0.6246844460787666,
+        0.0016121097194630185
+      ],
+      [
+        -0.020026246769753814,
+        1.8536861722511103e-31,
+        -0.02372898911242023,
+        0.0016121097194630185,
+        0.005118400685347758
+      ]
+    ],
+    "reference_mean": [
+      3.398723066124774,
+      1.3862943611198935,
+      4.660322177552249,
+      3.1521189625006727,
+      0.8292619331755369
+    ],
+    "reference_role": "TRAIN360",
+    "runtime_configuration_count": 1,
+    "split_statistics": {
+      "CAL240": {
+        "mean": [
+          3.467809573525337,
+          1.3862943611198932,
+          4.77498264303374,
+          3.1980931390919953,
+          0.8278772225395401
+        ],
+        "relative_mahalanobis_quantiles": [
+          -3.5295440070902515,
+          0.07473847652287832,
+          2.7463683470109808
+        ],
+        "standardized_mean_shift": [
+          0.16326488424241273,
+          -2.220446049250313e-13,
+          0.2036074820911846,
+          0.05816793058053555,
+          -0.01935494259583274
+        ],
+        "std": [
+          0.42275398083584165,
+          2.6645352591003757e-15,
+          0.55352715625707,
+          0.701747236189281,
+          0.07020050096462384
+        ]
+      },
+      "TEST300": {
+        "mean": [
+          3.467908274222738,
+          1.3862943611198935,
+          4.745595734206675,
+          3.1972897146007546,
+          0.8234141073755814
+        ],
+        "relative_mahalanobis_quantiles": [
+          -4.736290453726018,
+          0.15466528514483951,
+          4.80687390816318
+        ],
+        "standardized_mean_shift": [
+          0.1634981332304152,
+          0.0,
+          0.1514238938980268,
+          0.05715141340724021,
+          -0.08173861724337328
+        ],
+        "std": [
+          0.4496398355247302,
+          2.886579864025407e-15,
+          0.6073836225553998,
+          0.7652981931885545,
+          0.06946132199155913
+        ]
+      },
+      "TRAIN360": {
+        "mean": [
+          3.398723066124774,
+          1.3862943611198935,
+          4.660322177552249,
+          3.1521189625006727,
+          0.8292619331755369
+        ],
+        "relative_mahalanobis_quantiles": [
+          -2.973335221117858,
+          0.10286825810407427,
+          3.0940100270960773
+        ],
+        "standardized_mean_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "std": [
+          0.4231547696707506,
+          2.886579864025407e-15,
+          0.56314376822729,
+          0.790369183406569,
+          0.07153600971082856
+        ]
+      }
+    }
+  },
+  "duplicate_item_id_count": 0,
+  "duration_s": 432.47296070307493,
+  "evaluator_vault_opened": false,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10068,
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_v848_ai2science_admission_10068.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/ai2science_admission_10068.py,scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v848_ai2science_admission_10068.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:b428cb43ee590225a7b7560b28db626ccc18d8f97a93ec7286dd53812b2e24e4"
+      },
+      "timed_out": false,
+      "wall_time_s": 164.23979138722643
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/ai2science_admission_10068.py",
+        "scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+        "tests/python/test_v848_ai2science_admission_10068.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06469118874520063
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/ai2science_admission_10068.py",
+        "scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+        "tests/python/test_v848_ai2science_admission_10068.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.0643827598541975
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/ai2science_admission_10068.py",
+        "scripts/experiments/experiment_10068_v848_ai2science_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.5673164119943976
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v848_ai2science_admission_10068.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03246471285820007
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ai2science_admission_10068.py",
+            "statements": 403
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+            "statements": 16
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10068_v848_ai2science_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:1fa3bca1f99679e863f876c302b0cbffbafce4bb2fb94da6481146938c6bc3ad"
+      },
+      "timed_out": false,
+      "wall_time_s": 8.133561744354665
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/candidate.json",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:19b75b1ecb408b296c9f6eed7dfaec5ca6ee20c52450d878776a94101fd69cbf"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10068,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v848_ai2science_admission",
+            "loaded": true,
+            "max_severity": -1,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.36505680065602064
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11504972307011485
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "cap_s": 300,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": 0,
+        "name": "historical_e2e",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/health/historical_e2e.stdout",
+          "sha256": "sha256:34e8493beb8dbd3e7f9ecd30fc2605f635a30bd601492d45025a43166e438b60"
+        },
+        "timed_out": false,
+        "wall_time_s": 60.56785417860374
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/health/repository_health.stdout",
+          "sha256": "sha256:5f757f761be380cd5e627c51b040b34b43bcc190bba72df8529d2246cbe1bbb2"
+        },
+        "timed_out": true,
+        "wall_time_s": 180.0554618211463
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 240.62331599975005
+  },
+  "honest_verdict": "complete_positive_v848_ai2science_admission",
+  "inf_count": 0,
+  "inference_substrate": "cpu_authenticated_frozen_logits_float64_reduction",
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Label-free frozen-logit diagnostics only. CGM grounding is answer-logit gain versus log-probability gain, with shared-top5-rival pairwise CGM on available positions. Semantic Energy is vocabulary free energy and top-two margin without semantic clustering. Spilled Energy includes the same-pass terminal normalizer. CORTEX is a uniform causal scalar residual without attention. Dispersion is population vocabulary-energy std, not an attention-Laplacian Fes descriptor. Prefix accumulation is inspired by SHARS / Streaming Long-CoT; no rejection sampling, reasoning generation or efficacy evaluation. GURI-inspired top-five identity/margin diagnostics use no trained representation. Yamada-Arase (2608.15804) uses causal predictability here, not a trained masked encoder. PACE relative Mahalanobis uses TRAIN360 public-input covariance versus its diagonal baseline. Configuration shift (2608.01460) is descriptive split sensitivity at one fixed runtime, not a configuration perturbation experiment or a conformal coverage measurement. STREAM360 uses public answer-length strata; labels remain unopened. BCEA, SCRC-I, and CTRC features are uncertainty inputs. No risk calibration or evidence acquisition is run.",
+  "milestone": "2026.12.848",
+  "nan_count": 0,
+  "online_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/online.json",
+    "sha256": "sha256:243987c8d177fcb83cd9c01799b5d26077a6e1b7f324608421da9b57aa7a1e79"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ai2science_admission_10068.py",
+        "statements": 403
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+        "statements": 16
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/000-conditional.npy",
+        "sha256": "sha256:f883c4a7a61d3a93baf37b181bffd6c70ecaeea21876362e502dd673cdcd0137"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4eb30773cb94c273b0fc376c875fc08606d021a63a5999bea653dfb0f1d9bcdd",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/000-unconditional.npy",
+        "sha256": "sha256:75d615a6e959c930ee0272a0cbc3438ed184f2be20e34b55aa3f35d89ce6e333"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/010-conditional.npy",
+        "sha256": "sha256:71f94eb1bfb05d35543b504a5b31a2d1c2aee5075805d4d90071ac25215215c6"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ba03c48cc52bd3de537a640318f46864cd7583fddd65de4abb1f693bb4b2740e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/010-unconditional.npy",
+        "sha256": "sha256:4a9a8865c424fe1a6070c68452f7157739ec5f17c1e34b3da8b3c71667f81816"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/020-conditional.npy",
+        "sha256": "sha256:28ec3069f22c43e91d6156b9c69d03c57e938bc4eb82bbb4108907ed84f88ac6"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b660f5202ed9067743a4b627e8f057a1e5b6ef911cbadbd66bb34449bbac9de8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/020-unconditional.npy",
+        "sha256": "sha256:ea878170e54bb43cc66de8e758f75b01e457a856e92026eaadd3952e056d8202"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/030-conditional.npy",
+        "sha256": "sha256:5fb88a4e57d14c32cceb1402602498d0ff8829c6a04808edf7ddf4b0e26efec1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ecde227033cc55a8408d9ff59aaafff70ab6effc831a132c440a2ecf3625c8e3",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/030-unconditional.npy",
+        "sha256": "sha256:0a611880387aba800878be8207576188a50631b5ebc3b1ed57d45ecae5290271"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/040-conditional.npy",
+        "sha256": "sha256:f353e2178dd75908638893985ad32f11d059f0dbe6adef81896bc7631ccb28c5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3c1cc32f772e9325ea7a0411aec3831ce5c0ebcc844641f3c2aa805197fef067",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/040-unconditional.npy",
+        "sha256": "sha256:bfc012cec1d6d36aa1f0058ad5df3fa027689aed4e6340643e47d86e02c236b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/050-conditional.npy",
+        "sha256": "sha256:104b6fb063c6897a7d0bb9863b6a832a85f59bdff30548ba4d44a03cee0600f4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:118041d417e76a9c25f78ec3f2bfc9ecf97ac4b2eee3f35408675dd0899ae9d3",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/050-unconditional.npy",
+        "sha256": "sha256:6a8b1caed1c9595449eeaed4f14e493fa51e55d3aafc7e254bdfc057e9aec98c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/060-conditional.npy",
+        "sha256": "sha256:8a04eaa26f3d0c500650bf54d9380052e45b7f7bc05d1d7fd6a2374516de636d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:9b1f7a75e8efbfaeba764fce10ae7857470ac8dd5b0e1e182861b602a687a553",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/060-unconditional.npy",
+        "sha256": "sha256:c51ee8b129e4445ed0b87f6cb11bf16efdf7776c30ed9e851a51a36b6b4e3474"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/070-conditional.npy",
+        "sha256": "sha256:51223b9f031a3f7bcb2d40c5530f951566f8293e29e7d12eea125403dc1720f5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:047afced740378ef249b6958bb499cb03e112212ec0ac2462fff9863269dcfba",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/070-unconditional.npy",
+        "sha256": "sha256:b0b885de0b898baf488664924d0335ccce3a5258a16190bdacd970ef4438fd39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/080-conditional.npy",
+        "sha256": "sha256:834aff226ef8799b8036c52f5bba34b484594ac7ecb0809d5f8333bf6082291f"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c408a4e335b00d9db1e64b252129bf9f8afd7db4ef04923f20aa9f52c6d23f14",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/080-unconditional.npy",
+        "sha256": "sha256:ff9464d69133d6727c12f7fcf8c44582dc62c42e7ae71d6ae5d30867df2d406b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/090-conditional.npy",
+        "sha256": "sha256:1ad8c97f0d361bed60228da5b8eec67ce59b883409548195639646ab412ebd2e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:07875ef48bf1e6b46645151d38feaa2e0dbe414889373f028f392708873c3979",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/090-unconditional.npy",
+        "sha256": "sha256:3a6d60268385f7d8fb662e3b2cb7d27768df936ed56ca98823c13956d1b37e6f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/100-conditional.npy",
+        "sha256": "sha256:a423208b7e3c9830afcbb32cdb3cb399d9da91b10992c019bc5c34af43d0f491"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2453f1259c44677e04d3e5b5acdcca750fd20321d51a65c0cad1bc9301994b02",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/100-unconditional.npy",
+        "sha256": "sha256:f18ebd400c9eecc35814c69066f610f022a47cb0995c5d27e8d130d0068a9618"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/110-conditional.npy",
+        "sha256": "sha256:7bec6784ce0ee32d7dfa20d2d254f9102a8cd364a0f591c85b73a7da0c005816"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:77cbbd1aa15d4735170ad52702acd588093357f5305f4866456079f8e54e8564",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/110-unconditional.npy",
+        "sha256": "sha256:d0d672bb0ce9e8853a0efe98d7c2fc41e3c296a91362ea0dd90b71c192527be0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/120-conditional.npy",
+        "sha256": "sha256:bf080dfbf511f534f143fdbfcbff3ebc9ecc01246668444729d45f0b0ca84e60"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:869df46b04ed41da5cf5d881f4f0545b1dc427a6b759af2d232465045a2b1c47",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/120-unconditional.npy",
+        "sha256": "sha256:6c0a3f8c4302cce098b8bb3459f83f6f3a99da218dbd4bfb3774226a829dda5e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/130-conditional.npy",
+        "sha256": "sha256:e07f926978319a0fbd012c2047760210eec8af8f5fe90e48d797216ee515d515"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:42369232c92feb0407ba757d4a2d49179dc5a3b9b438b4093abfd62dfb28c611",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/130-unconditional.npy",
+        "sha256": "sha256:35dee3253d9a9304bc70ac42808b721169b89b7b4dc4cab65cf6f86098055d96"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/140-conditional.npy",
+        "sha256": "sha256:0f8c5ce85fbab82eac232d33c9772d74e4f4ec9b6547a87318b736623a974f99"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4f9074906c37dc20d3925c9f3bd3d6d7b1f3bc22900594585cd4deea6697af21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/140-unconditional.npy",
+        "sha256": "sha256:d535ac3d1b4500a3501e447ec604a88c1ec228a420a414b39606326f136edb75"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/150-conditional.npy",
+        "sha256": "sha256:ffc991b38afdc28d8b9f6996aabed5f954530255b2ce436cb28e7b0133c09867"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:844c502e7c855d38f0c306d12574b85dcb3efb8f3845c4370b0b84b8c7fd137d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/150-unconditional.npy",
+        "sha256": "sha256:a03f85f32abe408b34313669ecb6e8622074d3cf2c2de13137e7c1387884dbae"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/160-conditional.npy",
+        "sha256": "sha256:7c2e023e27453d22bcc097cef28a8e83d80212f4a3f2d2c630f24f7253fa1bac"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8aee0f1ea81d1da45ed88be8d488cd66d7a225331950b1f936b18310da3626fa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/160-unconditional.npy",
+        "sha256": "sha256:b53482ec0d4b5d528afb82ae271ac52ef4f2d41df95991577d5c51ea8feb84bf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/170-conditional.npy",
+        "sha256": "sha256:fedae4a74d0413b50bb8c340f8f234bb386a8c1531c8d9b7b6393979f8bd6777"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8ac2d89915795c83c2b8ac2f16b0d2470e902abb99d88c48915ec1cec424cd58",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/170-unconditional.npy",
+        "sha256": "sha256:cc52058e20fa974bbec97fa04c4fc5592f93597acba7f02efeaeeee221cfc7a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/180-conditional.npy",
+        "sha256": "sha256:99a699ccf6763406002ca22ac82d2721ae87e043e921863351cd1905f714c9dd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:700c598f07c3719cd5887d88aa20e65e7e4c8b4f34b966b71a649fc440f341c5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/180-unconditional.npy",
+        "sha256": "sha256:0e5f7cf455c6cf79576fe8f788aa1df95b0e04899e7627df17ffa53c5ca3c315"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/190-conditional.npy",
+        "sha256": "sha256:22f43f707fa5a2d7d4807789b1831a303a25ea75b7b23fac79ffb0e598f33a64"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:77bf1a38fb5d300bf26410bc0c0c613bfa3b3d6c028db628ebb8cdbf3af0a1c9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/190-unconditional.npy",
+        "sha256": "sha256:6facea71c125faa92b2db8d75e706c852b54fd95e51dcb4f01ccedc6c658957e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/200-conditional.npy",
+        "sha256": "sha256:9575e73ccd55c7e8dcf336604253a0a5fd5a82b494436e77b5b98ac072ecaee1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:51245c76b0474add45d5f8bd524c6b787ba66f437bc20d5a97fe02eb08aebd7a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/200-unconditional.npy",
+        "sha256": "sha256:cd9e2813c15d85a4ac16b89ac2e33d85890a19fcd6fcc6ec4ddcd192f94077b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/210-conditional.npy",
+        "sha256": "sha256:bcf1cc64e46346710962a369e8beeead1c12f5add1e15d56113d0f2ab45b0e50"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b842cd42f4baa1e27426ac0b015bc0eb9438bea57b1800040592bea844f28ff9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/210-unconditional.npy",
+        "sha256": "sha256:17899d1795538693fb68757e520c8fac980e075107d5e8b5e47b2eac20e2d57d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/220-conditional.npy",
+        "sha256": "sha256:14054ace928c210426063c058f80fc45366ddca874485622d063eb84dfb11bf5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c6d5e767506512e35bcc51e64b30be81a19cc98d68a9026cdceb5d1a97f16256",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/220-unconditional.npy",
+        "sha256": "sha256:bf25a3c1c41c9c9e86168c7d3331d9ec4a520dfda1a14e08e7aba991ed8f36c3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/230-conditional.npy",
+        "sha256": "sha256:dd7810c26ae5f9497c4398a1603e1743c1434b68ed863814bcd18bc16c7748b3"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5637551348b547f6adb5986144000c123ac35dae4e36f79130db036857d403e0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/230-unconditional.npy",
+        "sha256": "sha256:b1b43a070e89f238036d49e67d6ae57afa23a2a42996c03a5997d5757f28a409"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/240-conditional.npy",
+        "sha256": "sha256:f56e590dac86aac40482a949ee3d860da29f127cc053eccc9f0ad47cf64010dd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:82c6443bc655f98a3a690e9fad9a2dc4d08b9bf95793a0f1248686f6bda8e526",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/240-unconditional.npy",
+        "sha256": "sha256:b37a056031c97532688edfef7540df8b2a3138ac0435f9676a8c8710bbf815f8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/250-conditional.npy",
+        "sha256": "sha256:4f94c471c9c673d5bca49344b512d24d17574d5a1580a163eee3c40e87bc1c1d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3b02ca1e2feac351cfbf8feb714fa3cb94cf5b3819fff902f169e3a2b18a4c01",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/250-unconditional.npy",
+        "sha256": "sha256:61f484c76eeb12bc71c41fb8f6ed5d247f8bf4b96b925789579a75c56f82972d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/260-conditional.npy",
+        "sha256": "sha256:d2bddc21f9282249495ca13e1bc0a1f3fc37648da26028aa452b8dbc130f8a00"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0bd778beb2a6496bb1dbe667013e6622f7dc28b9a087109b4ceadecb138fc190",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/260-unconditional.npy",
+        "sha256": "sha256:fa48870c67ad14581862f01780d1bb88187b4854df62447a8f60db90f7716eb6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/270-conditional.npy",
+        "sha256": "sha256:2334d8a13ec2f2c87414a6f410e1a39a6cd302121ed1935780906b5d5f394887"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ea16570f548adf88c7c85aee238ff9e42c422ac477b8c8aaa073653435c96874",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/270-unconditional.npy",
+        "sha256": "sha256:b2be1dca8158d29aeaca7dfb0f1c5e5bb1d18c5e89c25ccb455e5ccd7fd6f3e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/280-conditional.npy",
+        "sha256": "sha256:093e44f0f5ff43bb813e4914eac03ca75f3bb7e03d20586c3ca46e3b1861c15b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:47ea61a7cbd632e59efeb087efba05ffcd63b06fa498dea5f5782e2280da4315",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/280-unconditional.npy",
+        "sha256": "sha256:3311486c27ce54e3a64a60b4f32188f2a9f029da29550e4f7d5467140259f1fc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/290-conditional.npy",
+        "sha256": "sha256:52aabecf7602c7e40ca52598bb25d009a1e230f032271c3312d4364fcf83adc8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7533fa4d4f89c704a7be8fd22b7a420658430b03c652629b37ce0688690cf227",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/290-unconditional.npy",
+        "sha256": "sha256:1e129d13d20710df304518ca7cc2d0cea889a6b44c4b72cb5cba400322b09892"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/300-conditional.npy",
+        "sha256": "sha256:236946678b45f1b175372c029d7a8283e66a80858084b598be44b16aaba9eb66"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5ddd3521a4ba33e422982283dfea895f397388e514605a6bc948acd7c2e7e468",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/300-unconditional.npy",
+        "sha256": "sha256:dfaa6dd5719c731b9f920b0672690ca76ab61d5ab49f29dbca19fd5e98123483"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/310-conditional.npy",
+        "sha256": "sha256:4ef389642adc10878aa547d36143040661d8242c3a910a4854caac0028438851"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dba570ebd40856eca3ef1b411e8bbbcc198e106748fb5f5ea8f59cfa5707cc00",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/310-unconditional.npy",
+        "sha256": "sha256:9aeeadb5bceb8d730303b2b92953c417b004ca3b3b6fb2c308c8ea22cf578c8c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/320-conditional.npy",
+        "sha256": "sha256:4e9a6602bf246a40b033bc7c0ea23c59e6a89f6e28e7a96f7184fb959edc4264"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2b12b7684edcb31e934b8379faba9a73739e2d36a0a13203387d808903ba8150",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/320-unconditional.npy",
+        "sha256": "sha256:f996c471eb250b1d76f846f336f965e4992401b3cc9083ddedda498cef29c475"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/330-conditional.npy",
+        "sha256": "sha256:61be40fb1c624a5d12983962aafc580cbb0476d19f664025f784bc9d96dc31fe"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8b1dd41efc9fdbf26fe07be2372573b4f1e70a468f0227eb9ffc1e9f39a28765",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/330-unconditional.npy",
+        "sha256": "sha256:86b49f7ee0231381dfd7ff5117b44028690e97f3c0d5c5bb647ed4c295a59b9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/340-conditional.npy",
+        "sha256": "sha256:91bafd6bc7281d4908e0b70c8c10c453c9eb9d835f28502080896921ca1b569e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:65740c6a17b6b2e041b47cbac74ef543fd47c3d5d4a2c978dd34d077a5db716b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/340-unconditional.npy",
+        "sha256": "sha256:f3ce80a92e762ae386294df0ee5e5f2dc48ad193ed64d764ea1beb6077e8d940"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/350-conditional.npy",
+        "sha256": "sha256:ee1163259f69502417e87c41bee5a6cd9093350a624835c22c444397a040a850"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:59ffe5ff03ae3beabc310412b018125ed50db29f1944ac619a63873d179c412b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/350-unconditional.npy",
+        "sha256": "sha256:655f754276f48ed856e69c4ae5eefa0ee8990912031335b721530a1c9ebf0148"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/360-conditional.npy",
+        "sha256": "sha256:7c77c4f0ac45a8c16aa72ed945aec0cec4904775e67abb80f88fcf02240c08fd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:a8d66ad2bf62398d093b75b4ae472954e948f1b3c6b952d7bac4d219f671bc86",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/360-unconditional.npy",
+        "sha256": "sha256:c1128b4846929168d0a914229d9a415e733ef12177a50e19ae98b667ae9ddeaa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/370-conditional.npy",
+        "sha256": "sha256:13dc2702a239e8d38aad9fa5e4ad9e7d1a788ab9767b91f998a79ee250ff6de1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:6eb6c98a1750a3dbf4da2f529a70852e0dd7f3927b4ea1f491ed8fcbec24915c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/370-unconditional.npy",
+        "sha256": "sha256:fbca5f7a9557b56ce1c48137ca8f3fdefa4c0bbb7b83d3277df8a8cbabbcbc9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/380-conditional.npy",
+        "sha256": "sha256:6e3cb5360297ff5260ea164f2a4707961b97924f05ac2ab65ea8a5fa5883fe43"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ed6a364dc538a7d423982826b435718c7f5e66d87b927fbf257bdf1a650876d2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/380-unconditional.npy",
+        "sha256": "sha256:f6c5ae5cf2d8d24f5830fa6d6521ecd5b77cba97bcd7d6f143c6aa89274136ac"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/390-conditional.npy",
+        "sha256": "sha256:cdee7c42915094f864123b3325c2cae211206e5b5639beb3d906d969c93e63d9"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:f29f6f8f6dd939e3f92b26f22f112c019b0fe242459fc8cc6e8b3d1d886caf5e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/390-unconditional.npy",
+        "sha256": "sha256:e3a02b49a6646224c5b57f4f733c240d0f615a1b467d1180e69a3cdc7abd0430"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/400-conditional.npy",
+        "sha256": "sha256:ed3e3f4f6b284eca50b23696f75091795301174e414ebadc73e56e22b10e0f5b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:daef9b17e65d86711686b50221ddead84db77e8979c5db6a85ca71b94cfcbb9f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/400-unconditional.npy",
+        "sha256": "sha256:65160e33fad7840f707633929f3f7aebe6e583e02ebb7b2b62398f0bc1ca8fd3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/410-conditional.npy",
+        "sha256": "sha256:2cadc1bc1aca3b9e79f5dd129001de40ff9c966f4765158d3f7dab575eeb0a9d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:03c7e98319b86d3461a624e72db5e64ad8d82caa3527479b89a58448e9902f0d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/410-unconditional.npy",
+        "sha256": "sha256:75da1a21602be084aa48c675f8be1a7e3b3f54ffd4bd3beb6930c0f1ac82c187"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/420-conditional.npy",
+        "sha256": "sha256:0f41109e2e7fb5fda6dcc9f7f715456e5a10a063a97c9538fcfaa117b61e29c8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:d7eec4c9ded15e0a869d38e5950182a844875454c6b205fab22dfbdf78f1f3c1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/420-unconditional.npy",
+        "sha256": "sha256:0a1304c63426d49dc4ed7fbec66573625e3dc23746dafd65cb5e5545b6ae97a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/430-conditional.npy",
+        "sha256": "sha256:292273582f059da182c8d77a6fbf96fb21ec7cde64b27d90fee18c80a2bfe3b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:fa2bc759e81a42447288fff657f2e63b914736aade1869e63afc2744ec8fd929",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/430-unconditional.npy",
+        "sha256": "sha256:af249a008bd8aa109d3308c16b270a007d7364b61ffb05a2906518bde331e2dd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/440-conditional.npy",
+        "sha256": "sha256:238ae9904a96a23ee4e9a43a22a9b4123fe59ab5ac6488bf8596234d3df63015"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b4b64df49d7a12f05c9ff41eda15f343188d9cc14c1de30300fb83d18a72548e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/440-unconditional.npy",
+        "sha256": "sha256:de44f71f8b89e6dce7c858d7db6af525b3f3b949ef7504de06ce45bc18db3d12"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/000-conditional.npy",
+        "sha256": "sha256:71445ddc57675d825925fb4f8a2814c8a74a83cbb84808953405348a0901e7b2"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c52085b5e7c5ac71ef9d5b5df126f9d3ac98da49e2f0d0d651ed89fbad1ae80b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/000-unconditional.npy",
+        "sha256": "sha256:631a86fcd1a16ed6985b7590b9a781b09b528a2442fde3c09a18bcfbbcc753d5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/010-conditional.npy",
+        "sha256": "sha256:cdd0451e315fac1f61b9ffc503909fef0d687e0d02003e94762982c83ec6994a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:f2ccb7ff86e4c50368c6e7d2e873ad8cd11e514a32bead028636b7fed30b49e2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/010-unconditional.npy",
+        "sha256": "sha256:6d1f0676f191133b463771af1a7ecbdc59462e5ebf67e2871612c3b22f79d710"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/020-conditional.npy",
+        "sha256": "sha256:21b494b60cce7de811381aad84f04e8e53d92ea35e6c75f0d8082d38ebcf8d57"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1513a6dc9ed9346288ce97d2659653f0fdcc4dd19d254f6be76d1540746ff80d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/020-unconditional.npy",
+        "sha256": "sha256:646d629f0031efc9b21f7b40341d008a9f9660f4784577c881efb0794d293200"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/030-conditional.npy",
+        "sha256": "sha256:71efb86741e503a9eb9b2885eed411335acf429fc64b8964dc9da7c3ef49e6b7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c33c53bd71dad37cef3f659781db4198af9abde918ac1bf2b1f68f57a3a6f701",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/030-unconditional.npy",
+        "sha256": "sha256:d7bda4d417b42863e9f1978e5c1bdc79474eefd9b53133064755cacb18fc19bc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/040-conditional.npy",
+        "sha256": "sha256:4598c51a968ac7088d2ae5e1057001c7d43853af0b7997d9997d065d3429be3b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5dd025c3f232401c2824b4d19fcee1617e65c7d477732393efbb50c4f6107bef",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/040-unconditional.npy",
+        "sha256": "sha256:f1b68cd81aeb0b66fe65a1c9b0d69a4b823026443baf937da0a352b9a0811582"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/050-conditional.npy",
+        "sha256": "sha256:1bdd93a00b88b5ab7618eaf8db0acc994f957500185e5d97710b8479360fa909"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:de9b4e762bb0f27fa0de660bf08d214c5ca2f03829b505200e93d7ae5f696876",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/050-unconditional.npy",
+        "sha256": "sha256:e76c44d3fe9ada6f0b2e45c908fb50d523ef9215f59a63fdc34fa07a8de9c7e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/060-conditional.npy",
+        "sha256": "sha256:c6eacc955af1e266aaa25e6ac90d7cbc2eb079013d17cd07f9bba58bde60fd1b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4b45bd0ebc54752e6b573d1fe894e9b53c9f67471400cc1bc1370f74e93a4c8a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/060-unconditional.npy",
+        "sha256": "sha256:2af384a710bb3440f505ed4c94eb42945ef91a36d90b7e38e2f7a13309127b53"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/070-conditional.npy",
+        "sha256": "sha256:9a45b3415f3c70b1d154a80b4c1f68b4fe84818eec3bf4f5a5db93877524490c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:cbd53d334be2560efcc00df7b574a332d8d6a6a0bfe94ee4d62d0fba09a4364c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/070-unconditional.npy",
+        "sha256": "sha256:5c276904b58682c347ff946716ad150d3177216d0255e037c5c89b7fc2fa8935"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/080-conditional.npy",
+        "sha256": "sha256:98ddd6b595fb912e1452c2bc0fddd311175a238ea53c0ff81e11f84f5c6df491"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:aef1a78cff9cc4b72ce56deb30d8999f8ebd4c3d2f05fce3547f4ec1d9a4c340",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/080-unconditional.npy",
+        "sha256": "sha256:608f53115ae8dbcf7ea9fa96dc6a28c321267ff20dd09d3a212e25891e3ff675"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/090-conditional.npy",
+        "sha256": "sha256:65f3b81ce0bcf0c38c8e720cedfdc529bac7f3d0b337a71c2138067238584af7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8839b7429d6a02a4825524afd38e9cf324246bb86701e7bfcd5ece2efa3fa2af",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/090-unconditional.npy",
+        "sha256": "sha256:ead5f73ae57787eefa23b304323c0027d365257a3810d9a12808f54842b2dde1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/100-conditional.npy",
+        "sha256": "sha256:44d9d4e25927516b84edbf2f3cd7347b108065d74c85f72172dd714a51bf2b68"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c14302d9edd17d7ec4f53266c5cb4d2427def8d7ba34f12531b7e4a4fc873c57",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/100-unconditional.npy",
+        "sha256": "sha256:5bc49e60f0dff43aed247ecab4afbebb10dec7e8448f68bf1877fc274adf5f90"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/110-conditional.npy",
+        "sha256": "sha256:5da973e61f0509543466da1fa4a88c6c7736fc7ce598306ace8675436c91c81a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0c5d49a0103ea0d1c202be0f580ec0c6d8d1e1f196e22feed76bf206cb3bd291",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/110-unconditional.npy",
+        "sha256": "sha256:878758c6fa8107341676e05457993b74ff1050f4a4543f1bd8bb336ab9f62bdb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/120-conditional.npy",
+        "sha256": "sha256:b53006301f984b010d800133d851b9e28f58363f638cc2c2414df4a51441aa35"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3d219cffff3385149a641e6364e67136ae0505568b0defcad61d33601a2c82d2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/120-unconditional.npy",
+        "sha256": "sha256:ad314772da3815746f979fd61563e732dfae2f6e2a32d44a9a2ffc9c9bc2d182"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/130-conditional.npy",
+        "sha256": "sha256:94e6cf6c31c61cfc746e70d42f66f528b193cd814f6047363c88518286fae795"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ade2392516a483f108893364eed24427e10200da42f082816aea5583d4b7c23b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/130-unconditional.npy",
+        "sha256": "sha256:88afa980c0607817f1f9062ee356b6b1c03f9ea9798ab7b94a80d66a0641cfda"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/140-conditional.npy",
+        "sha256": "sha256:c14dc763edf8168479a2379dfed6fc72da09d839cf81e7f0152bbb3a1c29177d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dec2ad5a1792a0e26376121f5e05315e96b1d3326ad7d7efb76b5a3c9b7a8efa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/140-unconditional.npy",
+        "sha256": "sha256:af50f0ef115d5c412c8af0d03eea205019ae008d2761dd013bc527e5da60319c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/150-conditional.npy",
+        "sha256": "sha256:54769edba30787fe535f92cc25c744baca8409ab518f59075c898dff5db1bd83"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:a109c97808be1a96dccb043fc7ecefb43899c3c332541b68cb35961b82586498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/150-unconditional.npy",
+        "sha256": "sha256:fce4cbbd1331298292ad738747ce95a3fbb95ac7d2e80cf3b371ceda2e25f5bd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/160-conditional.npy",
+        "sha256": "sha256:f77c06a76614aa5d927d71f8ac9cd361b0170e0af1bf3da69832b6a6cad765b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:bead43dee1eae31f35f218e8513a463af653424c2743266f89f6628004c3ef21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/160-unconditional.npy",
+        "sha256": "sha256:56160ebfd6a6f86c32b99f510369b2a72318465e2af811f68701b69c27336702"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/170-conditional.npy",
+        "sha256": "sha256:9e8ec70f5d52eca68db6c495fa6e792b35cfdda6accff1bfeed3836d2a8f56b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dd21c2849da798ba62cac929e973c28ba6a20b6068fd0e3d3eea82e0612a59f5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/170-unconditional.npy",
+        "sha256": "sha256:6e6c31cafb401d7aba4c928f1002e53de8ee010e247c9c2cf57504db33b18cdf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/180-conditional.npy",
+        "sha256": "sha256:9ede6d533bb664be482d15adf74a9e5637633d1cdcf5c87189a7c895159c8efb"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:159f3514bb2825b8ea94e55cbea977ba0984248be937c030fe093db7e389aab1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/180-unconditional.npy",
+        "sha256": "sha256:8425be55eeb5267b29cc56eed523cd152dfdcca99dd38f82c93ebda1d2a64650"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/190-conditional.npy",
+        "sha256": "sha256:11fbaca63b4f8d6a6fd53e4607ccc3a742edc9c7d13a21a589d58da02b0f2260"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1feec4782c935373ed5077258416b95fca39ba7fe7b87a6a1eb4d08dcddf0d12",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/190-unconditional.npy",
+        "sha256": "sha256:95278451c679241399843a94d546fcbf903cb60f19517a4d128efd5e7ae80c6f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/200-conditional.npy",
+        "sha256": "sha256:8b218e687a4205345b032760936cc26e5138c892fd31ba7bcaeba7059310ddda"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4bed3f241e96cbe1a6f4e566faf3b5327f1b7a1375e4a6f2f6185e96a31a3fc7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/200-unconditional.npy",
+        "sha256": "sha256:253ffea6cc24b1a2aba689e4306bae939296dfb725cfa73adcbd642f60878ea6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/210-conditional.npy",
+        "sha256": "sha256:c97fd713c6b3c7852b49ca0862ca8728e6c2f540b1006c0d0a231ace32b1e02e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:51cbfeca21e0db6214aad0d8dfd2647a527746f8a1f85090b74fbdd3f6bd793b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/210-unconditional.npy",
+        "sha256": "sha256:252760f74b8f81d4adb6435eff4a3252b22c41921cc0b60d23a30edea14a7cad"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/220-conditional.npy",
+        "sha256": "sha256:1ab33d216758c995cf0fd626811a14c487d85d1c238eac47cd4b2b68b394fc53"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:07b630e3eb9d2da7fd9d38fa62d2484108046d2b1bb238eb54056ea8ee917124",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/220-unconditional.npy",
+        "sha256": "sha256:602dbf48580ba3da38000ba3b11953b7dc0b8943a79f6442c9f8cb8abbb1e0b1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/230-conditional.npy",
+        "sha256": "sha256:1ecfec683d3f9a9c41d812c814e30d1337f9e71a2a9c7459f83d12a9cdf5eae8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:12c085a2b9163668c122547c2a642e45a1b121037b0132cab05bf37126092340",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/230-unconditional.npy",
+        "sha256": "sha256:da01ba293928c226f47dd5c87fa9e449109c29589c360872f314c2c742a8f024"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/240-conditional.npy",
+        "sha256": "sha256:148e229ffe22ffc4352b3a0d3d4ce6e3f099390f7d86e9f7d605c3b6c43ace2a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:34df541abd99647f78cf7d192cbe1987e170b06ce3e426f1e2f556a47d9b1e84",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/240-unconditional.npy",
+        "sha256": "sha256:4fb3866fff39ab89cfe369990cc53b79ef0de36ace11835703707dbf47c6164e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/250-conditional.npy",
+        "sha256": "sha256:3a763739d674e373ab49b6aaeff8f3a6a42ef2acdf30dc376af267d81c4c8998"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1b15422d16f2ca469fee6ec36a333fab0aa95d828373e985002683728c24f6e1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/250-unconditional.npy",
+        "sha256": "sha256:ae22f7ec5a0dee350d3532f43f964dfe7971515738f5721e762ef4080a6abfbb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/260-conditional.npy",
+        "sha256": "sha256:b9799f5018dd4ef854ae278dc2293c98fd9429a1aeafc10c5abf612bd2165142"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:9728200ca5bb5e372d6315278ecc17ef156560fd4dc5d248372fb91c959c6549",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/260-unconditional.npy",
+        "sha256": "sha256:43792117bcecab250b11b660b0d3758e987a1f71b51fc77914187590a2cbce7f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/270-conditional.npy",
+        "sha256": "sha256:8e818ceb55ee912ef030e0e1eed56d3353602727987e7d6d2e1ae0f334e2ecf3"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:83c466fb42e1b6260adf5d3f399d0a7af9e5649cebe9f3fe349ded062b6764f7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/270-unconditional.npy",
+        "sha256": "sha256:cb40e3b5d0f36cf7393872bfd79772687a2826bc21feffef2d5befaedc6741c5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/280-conditional.npy",
+        "sha256": "sha256:3d4b1aac5f72b7a8c64d5928c69ef65ca2c8f92d9b1bf3eaf4dfc5c61fbb9250"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:da806135aed49c7a75f156b67f5facd2481d5e2689d0358505c0f7a5f4e711a2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/280-unconditional.npy",
+        "sha256": "sha256:3bfe19acf93863e1a2debb813265df6b0eb5e65d6d3626eced27a0d30e54338b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/290-conditional.npy",
+        "sha256": "sha256:b1239941f19dfca4be094f9d5f5a519ccd2ab6f9f95f4bd3c7295acc4b7d7b12"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7b88dab0dbe634ee5457bb89cc00346d99de9849074ad9b40c1c5174f19eb3ef",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/290-unconditional.npy",
+        "sha256": "sha256:fd6042984a627bf25c44c0288198ac6d929abd03f7240bf5ed994aabab8ee9ef"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/300-conditional.npy",
+        "sha256": "sha256:0638e66ef8bde75ea506a463c904334edd5d5441dbfb6adf0f314b3facb5c3b0"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:42ced98374790dca86f65a226a50c3c710c881187c076d11a25c29a8c6bed708",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/300-unconditional.npy",
+        "sha256": "sha256:d201ca8669bec1409f83e43c533588672b292b225019d090377c7bcb19420c46"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/310-conditional.npy",
+        "sha256": "sha256:4f16a68826458fe23b9f52972016fa4809b6cfbb00a7cb08a17eb21ba5628ef1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ddc6855b9498e512b630e2a385f9e689885e1072d2135334f81f15bcd55f326e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/310-unconditional.npy",
+        "sha256": "sha256:d352518b4b9703d674a15f41dfd1294ec54b6d332d207c272c3541b7e30d004d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/320-conditional.npy",
+        "sha256": "sha256:1a1228259c897bfc4380eed89142b213551758b6e568f02cd9f6c988f1a80b81"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:520df970e53ae6981781eb6bfadc93a7f072010c1aad0660c28fae234c6e2be9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/320-unconditional.npy",
+        "sha256": "sha256:4c49af07ca07232f62223d794e60e8cb821b1eec508b783f73ca069107f19947"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/330-conditional.npy",
+        "sha256": "sha256:54a895ada52bbd121c25c5e16c2798bdb7f9c0d1585823504c8619d1278448ab"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b4b78223a9da861110b53ebe61103fb76a2fd1ce1bc73715197c58a1b78da051",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/330-unconditional.npy",
+        "sha256": "sha256:b590b29279638fc85acaf4f5a9d6661069e26704e9a766401ac6a28e01615ffc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/340-conditional.npy",
+        "sha256": "sha256:b3912bf602d73a3d7b58f41a9ef4425caef3d2b79575af4d5f0230f0c8fa986c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:56ec8df547702656274579548b359b639478ce61f44f446a645600e4c415ad0f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/340-unconditional.npy",
+        "sha256": "sha256:b9a84c718e459476d233ac63a608139e68ed95d8a67f0bb88c469867c1a0466a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/350-conditional.npy",
+        "sha256": "sha256:37ab5012495db1d37328fd87ce8505525b6bf7fc445f3fbf6872a6f64380e460"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b15e914a3590e61193b4add891b7dd441decdf8e50417e7314a6601534a47654",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/350-unconditional.npy",
+        "sha256": "sha256:9fe51b798ad587eabdbac6c096c72ac452f0bf2c80c692e4866c6507261a8382"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/360-conditional.npy",
+        "sha256": "sha256:d2cd733db04c08c8ac650aab672f69c4a5cd1bb9a5cf0d1ad6ddf14fd8978093"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c58c36a9551af1a08bb5a9706cc389738674c3c88501ee85c5cf2927de8d4e71",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/360-unconditional.npy",
+        "sha256": "sha256:311995fafaae7cfcb499098f3a06010f10726c44457940d33154379387188f25"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/370-conditional.npy",
+        "sha256": "sha256:08473eedc7db292d8a08fcc2314023c7de9b3360daf0f4f738961e3309b47e2c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1232ffdb6d668702673303a0fed5149e97eb48644111068ef4db596ef3338cfc",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/370-unconditional.npy",
+        "sha256": "sha256:2591b53c90eaf4670a615a128b12927188b96a91935d2224e228273f88bf7107"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/380-conditional.npy",
+        "sha256": "sha256:e47dfff8ba46c20257dfd0518746c243ec1d2ef723346e4417fa272359f0c32f"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ea96d366d49c2e7ac8bdbaa92a183858d420ee02ef60976f5df7e1cb051bbebf",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/380-unconditional.npy",
+        "sha256": "sha256:74415cd82054034a7fb416399b9dde74336ac046f31ada98f339549b816ec05c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/390-conditional.npy",
+        "sha256": "sha256:bfcf42c0f32544efbea513687ed46a5fccb63b32241a5737b1fbdb5744e7d4ea"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7d0675a09233bbd43f3a552c61b71dac8b51d0ae25d1c4ad7011e5bac7fde23e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/390-unconditional.npy",
+        "sha256": "sha256:9ee2c6b3ec035ba70807469418b22a4cb6f7aff034cc15eee6b5b9090a790990"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/400-conditional.npy",
+        "sha256": "sha256:ba6bfeea55ba5d57333a4ee51e937f73719b262f4fdde35035f65732445bb7a7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0a2ff050e790f61a7a6f08116a7c4e9be67b23e6e78e8c9cd9b678063ae9e714",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/400-unconditional.npy",
+        "sha256": "sha256:5978a025ba29d0d9393165cba60d23374b2f649bea31214f6632a70c02af7600"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/410-conditional.npy",
+        "sha256": "sha256:b9ad508bcc1c3bff274bbf3eb5ccc32949eff23bbfdaf9b762b0a63070a8efa7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2963591be9f1ef56e22dae62bd2b6a4a1fe3cfe6d39f716fae5cb7406222542b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/410-unconditional.npy",
+        "sha256": "sha256:56f9cd18b410ee66ba67b39d9ec14a8a5daa271b55e8d60aee80845f10c7d6b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/420-conditional.npy",
+        "sha256": "sha256:224d4bf9c5decf3365a13080172d6446d11a599716511e2569f25bac6032f344"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2d41874931129d0359866cce68b34fa3abf5e35cd3d88dba4a5708517e69a33e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/420-unconditional.npy",
+        "sha256": "sha256:2ae680b1dd170dbd59f7f794002aee52900c2e5f2d9f33a42f30c78c1ba5590a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/430-conditional.npy",
+        "sha256": "sha256:98ae3a568886249245226f082208cdcc2580e84e59058c17e7672d712b525656"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:6bf6decc8b80f3af4aa0841a607fe00a8b0f5685b423999a3daaf427a9cd230f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/430-unconditional.npy",
+        "sha256": "sha256:9542ac758d01e326d6f953f5c31230ff6b44108ad3154ad4155755f8ec8f8f36"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/440-conditional.npy",
+        "sha256": "sha256:95ec81e4f15305256ce433382fb0061231695d7160632b5c74c451df06105d50"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b673211933b0089ea9b1f96748ce49a54ad7969077567cad9a7db04f7ad45504",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/440-unconditional.npy",
+        "sha256": "sha256:af6c95f1fae3581a768ac3a065d700145bb2742036b226bc75de70729f1a8303"
+      }
+    },
+    {
+      "item_count": 450,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 45,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 450,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 45,
+      "shard": "B",
+      "status": "completed"
+    }
+  ],
+  "phase_timing_basis": "append-only disjoint monotonic spans since runner entry",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.4812363563105464,
+      "end_s": 191.84842953225598,
+      "start_s": 191.36719317594543
+    },
+    "cold_replay": {
+      "duration_s": 16.50638729473576,
+      "end_s": 191.36719317594543,
+      "start_s": 174.86080588120967
+    },
+    "compute": {
+      "duration_s": 7.480442786123604,
+      "end_s": 8.250237956177443,
+      "start_s": 0.7697951700538397
+    },
+    "health_run": {
+      "duration_s": 240.6245059040375,
+      "end_s": 432.4729354362935,
+      "start_s": 191.84842953225598
+    },
+    "input_load": {
+      "duration_s": 0.6237164200283587,
+      "end_s": 0.7697951700538397,
+      "start_s": 0.14607875002548099
+    },
+    "launch": {
+      "duration_s": 0.14607875002548099,
+      "end_s": 0.14607875002548099,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 166.61056792503223,
+      "end_s": 174.86080588120967,
+      "start_s": 8.250237956177443
+    },
+    "publication": {
+      "duration_s": 2.5266781449317932e-05,
+      "end_s": 432.47296070307493,
+      "start_s": 432.4729354362935
+    }
+  },
+  "qualified_runtime_config_pad512": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "single_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 512,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 512,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_nb512"
+  },
+  "random_seed": 10068,
+  "raw_pair_count": 90,
+  "reproducibility_checksum": "sha256:9f4ea37751a804173060ed422fb50709221377ad309d8d0a0a82bcae1bd12118",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/000-conditional.npy",
+        "sha256": "sha256:f883c4a7a61d3a93baf37b181bffd6c70ecaeea21876362e502dd673cdcd0137"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4eb30773cb94c273b0fc376c875fc08606d021a63a5999bea653dfb0f1d9bcdd",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/000-unconditional.npy",
+        "sha256": "sha256:75d615a6e959c930ee0272a0cbc3438ed184f2be20e34b55aa3f35d89ce6e333"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/010-conditional.npy",
+        "sha256": "sha256:71f94eb1bfb05d35543b504a5b31a2d1c2aee5075805d4d90071ac25215215c6"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ba03c48cc52bd3de537a640318f46864cd7583fddd65de4abb1f693bb4b2740e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/010-unconditional.npy",
+        "sha256": "sha256:4a9a8865c424fe1a6070c68452f7157739ec5f17c1e34b3da8b3c71667f81816"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/020-conditional.npy",
+        "sha256": "sha256:28ec3069f22c43e91d6156b9c69d03c57e938bc4eb82bbb4108907ed84f88ac6"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b660f5202ed9067743a4b627e8f057a1e5b6ef911cbadbd66bb34449bbac9de8",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/020-unconditional.npy",
+        "sha256": "sha256:ea878170e54bb43cc66de8e758f75b01e457a856e92026eaadd3952e056d8202"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/030-conditional.npy",
+        "sha256": "sha256:5fb88a4e57d14c32cceb1402602498d0ff8829c6a04808edf7ddf4b0e26efec1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ecde227033cc55a8408d9ff59aaafff70ab6effc831a132c440a2ecf3625c8e3",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/030-unconditional.npy",
+        "sha256": "sha256:0a611880387aba800878be8207576188a50631b5ebc3b1ed57d45ecae5290271"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/040-conditional.npy",
+        "sha256": "sha256:f353e2178dd75908638893985ad32f11d059f0dbe6adef81896bc7631ccb28c5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3c1cc32f772e9325ea7a0411aec3831ce5c0ebcc844641f3c2aa805197fef067",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/040-unconditional.npy",
+        "sha256": "sha256:bfc012cec1d6d36aa1f0058ad5df3fa027689aed4e6340643e47d86e02c236b7"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/050-conditional.npy",
+        "sha256": "sha256:104b6fb063c6897a7d0bb9863b6a832a85f59bdff30548ba4d44a03cee0600f4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:118041d417e76a9c25f78ec3f2bfc9ecf97ac4b2eee3f35408675dd0899ae9d3",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/050-unconditional.npy",
+        "sha256": "sha256:6a8b1caed1c9595449eeaed4f14e493fa51e55d3aafc7e254bdfc057e9aec98c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/060-conditional.npy",
+        "sha256": "sha256:8a04eaa26f3d0c500650bf54d9380052e45b7f7bc05d1d7fd6a2374516de636d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:9b1f7a75e8efbfaeba764fce10ae7857470ac8dd5b0e1e182861b602a687a553",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/060-unconditional.npy",
+        "sha256": "sha256:c51ee8b129e4445ed0b87f6cb11bf16efdf7776c30ed9e851a51a36b6b4e3474"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/070-conditional.npy",
+        "sha256": "sha256:51223b9f031a3f7bcb2d40c5530f951566f8293e29e7d12eea125403dc1720f5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:047afced740378ef249b6958bb499cb03e112212ec0ac2462fff9863269dcfba",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/070-unconditional.npy",
+        "sha256": "sha256:b0b885de0b898baf488664924d0335ccce3a5258a16190bdacd970ef4438fd39"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/080-conditional.npy",
+        "sha256": "sha256:834aff226ef8799b8036c52f5bba34b484594ac7ecb0809d5f8333bf6082291f"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c408a4e335b00d9db1e64b252129bf9f8afd7db4ef04923f20aa9f52c6d23f14",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/080-unconditional.npy",
+        "sha256": "sha256:ff9464d69133d6727c12f7fcf8c44582dc62c42e7ae71d6ae5d30867df2d406b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/090-conditional.npy",
+        "sha256": "sha256:1ad8c97f0d361bed60228da5b8eec67ce59b883409548195639646ab412ebd2e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:07875ef48bf1e6b46645151d38feaa2e0dbe414889373f028f392708873c3979",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/090-unconditional.npy",
+        "sha256": "sha256:3a6d60268385f7d8fb662e3b2cb7d27768df936ed56ca98823c13956d1b37e6f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/100-conditional.npy",
+        "sha256": "sha256:a423208b7e3c9830afcbb32cdb3cb399d9da91b10992c019bc5c34af43d0f491"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2453f1259c44677e04d3e5b5acdcca750fd20321d51a65c0cad1bc9301994b02",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/100-unconditional.npy",
+        "sha256": "sha256:f18ebd400c9eecc35814c69066f610f022a47cb0995c5d27e8d130d0068a9618"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/110-conditional.npy",
+        "sha256": "sha256:7bec6784ce0ee32d7dfa20d2d254f9102a8cd364a0f591c85b73a7da0c005816"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:77cbbd1aa15d4735170ad52702acd588093357f5305f4866456079f8e54e8564",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/110-unconditional.npy",
+        "sha256": "sha256:d0d672bb0ce9e8853a0efe98d7c2fc41e3c296a91362ea0dd90b71c192527be0"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/120-conditional.npy",
+        "sha256": "sha256:bf080dfbf511f534f143fdbfcbff3ebc9ecc01246668444729d45f0b0ca84e60"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:869df46b04ed41da5cf5d881f4f0545b1dc427a6b759af2d232465045a2b1c47",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/120-unconditional.npy",
+        "sha256": "sha256:6c0a3f8c4302cce098b8bb3459f83f6f3a99da218dbd4bfb3774226a829dda5e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/130-conditional.npy",
+        "sha256": "sha256:e07f926978319a0fbd012c2047760210eec8af8f5fe90e48d797216ee515d515"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:42369232c92feb0407ba757d4a2d49179dc5a3b9b438b4093abfd62dfb28c611",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/130-unconditional.npy",
+        "sha256": "sha256:35dee3253d9a9304bc70ac42808b721169b89b7b4dc4cab65cf6f86098055d96"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/140-conditional.npy",
+        "sha256": "sha256:0f8c5ce85fbab82eac232d33c9772d74e4f4ec9b6547a87318b736623a974f99"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4f9074906c37dc20d3925c9f3bd3d6d7b1f3bc22900594585cd4deea6697af21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/140-unconditional.npy",
+        "sha256": "sha256:d535ac3d1b4500a3501e447ec604a88c1ec228a420a414b39606326f136edb75"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/150-conditional.npy",
+        "sha256": "sha256:ffc991b38afdc28d8b9f6996aabed5f954530255b2ce436cb28e7b0133c09867"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:844c502e7c855d38f0c306d12574b85dcb3efb8f3845c4370b0b84b8c7fd137d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/150-unconditional.npy",
+        "sha256": "sha256:a03f85f32abe408b34313669ecb6e8622074d3cf2c2de13137e7c1387884dbae"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/160-conditional.npy",
+        "sha256": "sha256:7c2e023e27453d22bcc097cef28a8e83d80212f4a3f2d2c630f24f7253fa1bac"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8aee0f1ea81d1da45ed88be8d488cd66d7a225331950b1f936b18310da3626fa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/160-unconditional.npy",
+        "sha256": "sha256:b53482ec0d4b5d528afb82ae271ac52ef4f2d41df95991577d5c51ea8feb84bf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/170-conditional.npy",
+        "sha256": "sha256:fedae4a74d0413b50bb8c340f8f234bb386a8c1531c8d9b7b6393979f8bd6777"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8ac2d89915795c83c2b8ac2f16b0d2470e902abb99d88c48915ec1cec424cd58",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/170-unconditional.npy",
+        "sha256": "sha256:cc52058e20fa974bbec97fa04c4fc5592f93597acba7f02efeaeeee221cfc7a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/180-conditional.npy",
+        "sha256": "sha256:99a699ccf6763406002ca22ac82d2721ae87e043e921863351cd1905f714c9dd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:700c598f07c3719cd5887d88aa20e65e7e4c8b4f34b966b71a649fc440f341c5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/180-unconditional.npy",
+        "sha256": "sha256:0e5f7cf455c6cf79576fe8f788aa1df95b0e04899e7627df17ffa53c5ca3c315"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/190-conditional.npy",
+        "sha256": "sha256:22f43f707fa5a2d7d4807789b1831a303a25ea75b7b23fac79ffb0e598f33a64"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:77bf1a38fb5d300bf26410bc0c0c613bfa3b3d6c028db628ebb8cdbf3af0a1c9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/190-unconditional.npy",
+        "sha256": "sha256:6facea71c125faa92b2db8d75e706c852b54fd95e51dcb4f01ccedc6c658957e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/200-conditional.npy",
+        "sha256": "sha256:9575e73ccd55c7e8dcf336604253a0a5fd5a82b494436e77b5b98ac072ecaee1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:51245c76b0474add45d5f8bd524c6b787ba66f437bc20d5a97fe02eb08aebd7a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/200-unconditional.npy",
+        "sha256": "sha256:cd9e2813c15d85a4ac16b89ac2e33d85890a19fcd6fcc6ec4ddcd192f94077b9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/210-conditional.npy",
+        "sha256": "sha256:bcf1cc64e46346710962a369e8beeead1c12f5add1e15d56113d0f2ab45b0e50"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b842cd42f4baa1e27426ac0b015bc0eb9438bea57b1800040592bea844f28ff9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/210-unconditional.npy",
+        "sha256": "sha256:17899d1795538693fb68757e520c8fac980e075107d5e8b5e47b2eac20e2d57d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/220-conditional.npy",
+        "sha256": "sha256:14054ace928c210426063c058f80fc45366ddca874485622d063eb84dfb11bf5"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c6d5e767506512e35bcc51e64b30be81a19cc98d68a9026cdceb5d1a97f16256",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/220-unconditional.npy",
+        "sha256": "sha256:bf25a3c1c41c9c9e86168c7d3331d9ec4a520dfda1a14e08e7aba991ed8f36c3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/230-conditional.npy",
+        "sha256": "sha256:dd7810c26ae5f9497c4398a1603e1743c1434b68ed863814bcd18bc16c7748b3"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5637551348b547f6adb5986144000c123ac35dae4e36f79130db036857d403e0",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/230-unconditional.npy",
+        "sha256": "sha256:b1b43a070e89f238036d49e67d6ae57afa23a2a42996c03a5997d5757f28a409"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/240-conditional.npy",
+        "sha256": "sha256:f56e590dac86aac40482a949ee3d860da29f127cc053eccc9f0ad47cf64010dd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:82c6443bc655f98a3a690e9fad9a2dc4d08b9bf95793a0f1248686f6bda8e526",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/240-unconditional.npy",
+        "sha256": "sha256:b37a056031c97532688edfef7540df8b2a3138ac0435f9676a8c8710bbf815f8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/250-conditional.npy",
+        "sha256": "sha256:4f94c471c9c673d5bca49344b512d24d17574d5a1580a163eee3c40e87bc1c1d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3b02ca1e2feac351cfbf8feb714fa3cb94cf5b3819fff902f169e3a2b18a4c01",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/250-unconditional.npy",
+        "sha256": "sha256:61f484c76eeb12bc71c41fb8f6ed5d247f8bf4b96b925789579a75c56f82972d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/260-conditional.npy",
+        "sha256": "sha256:d2bddc21f9282249495ca13e1bc0a1f3fc37648da26028aa452b8dbc130f8a00"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0bd778beb2a6496bb1dbe667013e6622f7dc28b9a087109b4ceadecb138fc190",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/260-unconditional.npy",
+        "sha256": "sha256:fa48870c67ad14581862f01780d1bb88187b4854df62447a8f60db90f7716eb6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/270-conditional.npy",
+        "sha256": "sha256:2334d8a13ec2f2c87414a6f410e1a39a6cd302121ed1935780906b5d5f394887"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ea16570f548adf88c7c85aee238ff9e42c422ac477b8c8aaa073653435c96874",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/270-unconditional.npy",
+        "sha256": "sha256:b2be1dca8158d29aeaca7dfb0f1c5e5bb1d18c5e89c25ccb455e5ccd7fd6f3e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/280-conditional.npy",
+        "sha256": "sha256:093e44f0f5ff43bb813e4914eac03ca75f3bb7e03d20586c3ca46e3b1861c15b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:47ea61a7cbd632e59efeb087efba05ffcd63b06fa498dea5f5782e2280da4315",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/280-unconditional.npy",
+        "sha256": "sha256:3311486c27ce54e3a64a60b4f32188f2a9f029da29550e4f7d5467140259f1fc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/290-conditional.npy",
+        "sha256": "sha256:52aabecf7602c7e40ca52598bb25d009a1e230f032271c3312d4364fcf83adc8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7533fa4d4f89c704a7be8fd22b7a420658430b03c652629b37ce0688690cf227",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/290-unconditional.npy",
+        "sha256": "sha256:1e129d13d20710df304518ca7cc2d0cea889a6b44c4b72cb5cba400322b09892"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/300-conditional.npy",
+        "sha256": "sha256:236946678b45f1b175372c029d7a8283e66a80858084b598be44b16aaba9eb66"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5ddd3521a4ba33e422982283dfea895f397388e514605a6bc948acd7c2e7e468",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/300-unconditional.npy",
+        "sha256": "sha256:dfaa6dd5719c731b9f920b0672690ca76ab61d5ab49f29dbca19fd5e98123483"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/310-conditional.npy",
+        "sha256": "sha256:4ef389642adc10878aa547d36143040661d8242c3a910a4854caac0028438851"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dba570ebd40856eca3ef1b411e8bbbcc198e106748fb5f5ea8f59cfa5707cc00",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/310-unconditional.npy",
+        "sha256": "sha256:9aeeadb5bceb8d730303b2b92953c417b004ca3b3b6fb2c308c8ea22cf578c8c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/320-conditional.npy",
+        "sha256": "sha256:4e9a6602bf246a40b033bc7c0ea23c59e6a89f6e28e7a96f7184fb959edc4264"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2b12b7684edcb31e934b8379faba9a73739e2d36a0a13203387d808903ba8150",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/320-unconditional.npy",
+        "sha256": "sha256:f996c471eb250b1d76f846f336f965e4992401b3cc9083ddedda498cef29c475"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/330-conditional.npy",
+        "sha256": "sha256:61be40fb1c624a5d12983962aafc580cbb0476d19f664025f784bc9d96dc31fe"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8b1dd41efc9fdbf26fe07be2372573b4f1e70a468f0227eb9ffc1e9f39a28765",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/330-unconditional.npy",
+        "sha256": "sha256:86b49f7ee0231381dfd7ff5117b44028690e97f3c0d5c5bb647ed4c295a59b9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/340-conditional.npy",
+        "sha256": "sha256:91bafd6bc7281d4908e0b70c8c10c453c9eb9d835f28502080896921ca1b569e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:65740c6a17b6b2e041b47cbac74ef543fd47c3d5d4a2c978dd34d077a5db716b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/340-unconditional.npy",
+        "sha256": "sha256:f3ce80a92e762ae386294df0ee5e5f2dc48ad193ed64d764ea1beb6077e8d940"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/350-conditional.npy",
+        "sha256": "sha256:ee1163259f69502417e87c41bee5a6cd9093350a624835c22c444397a040a850"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:59ffe5ff03ae3beabc310412b018125ed50db29f1944ac619a63873d179c412b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/350-unconditional.npy",
+        "sha256": "sha256:655f754276f48ed856e69c4ae5eefa0ee8990912031335b721530a1c9ebf0148"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/360-conditional.npy",
+        "sha256": "sha256:7c77c4f0ac45a8c16aa72ed945aec0cec4904775e67abb80f88fcf02240c08fd"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:a8d66ad2bf62398d093b75b4ae472954e948f1b3c6b952d7bac4d219f671bc86",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/360-unconditional.npy",
+        "sha256": "sha256:c1128b4846929168d0a914229d9a415e733ef12177a50e19ae98b667ae9ddeaa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/370-conditional.npy",
+        "sha256": "sha256:13dc2702a239e8d38aad9fa5e4ad9e7d1a788ab9767b91f998a79ee250ff6de1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:6eb6c98a1750a3dbf4da2f529a70852e0dd7f3927b4ea1f491ed8fcbec24915c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/370-unconditional.npy",
+        "sha256": "sha256:fbca5f7a9557b56ce1c48137ca8f3fdefa4c0bbb7b83d3277df8a8cbabbcbc9e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/380-conditional.npy",
+        "sha256": "sha256:6e3cb5360297ff5260ea164f2a4707961b97924f05ac2ab65ea8a5fa5883fe43"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ed6a364dc538a7d423982826b435718c7f5e66d87b927fbf257bdf1a650876d2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/380-unconditional.npy",
+        "sha256": "sha256:f6c5ae5cf2d8d24f5830fa6d6521ecd5b77cba97bcd7d6f143c6aa89274136ac"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/390-conditional.npy",
+        "sha256": "sha256:cdee7c42915094f864123b3325c2cae211206e5b5639beb3d906d969c93e63d9"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:f29f6f8f6dd939e3f92b26f22f112c019b0fe242459fc8cc6e8b3d1d886caf5e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/390-unconditional.npy",
+        "sha256": "sha256:e3a02b49a6646224c5b57f4f733c240d0f615a1b467d1180e69a3cdc7abd0430"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/400-conditional.npy",
+        "sha256": "sha256:ed3e3f4f6b284eca50b23696f75091795301174e414ebadc73e56e22b10e0f5b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:daef9b17e65d86711686b50221ddead84db77e8979c5db6a85ca71b94cfcbb9f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/400-unconditional.npy",
+        "sha256": "sha256:65160e33fad7840f707633929f3f7aebe6e583e02ebb7b2b62398f0bc1ca8fd3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/410-conditional.npy",
+        "sha256": "sha256:2cadc1bc1aca3b9e79f5dd129001de40ff9c966f4765158d3f7dab575eeb0a9d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:03c7e98319b86d3461a624e72db5e64ad8d82caa3527479b89a58448e9902f0d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/410-unconditional.npy",
+        "sha256": "sha256:75da1a21602be084aa48c675f8be1a7e3b3f54ffd4bd3beb6930c0f1ac82c187"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/420-conditional.npy",
+        "sha256": "sha256:0f41109e2e7fb5fda6dcc9f7f715456e5a10a063a97c9538fcfaa117b61e29c8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:d7eec4c9ded15e0a869d38e5950182a844875454c6b205fab22dfbdf78f1f3c1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/420-unconditional.npy",
+        "sha256": "sha256:0a1304c63426d49dc4ed7fbec66573625e3dc23746dafd65cb5e5545b6ae97a2"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/430-conditional.npy",
+        "sha256": "sha256:292273582f059da182c8d77a6fbf96fb21ec7cde64b27d90fee18c80a2bfe3b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:fa2bc759e81a42447288fff657f2e63b914736aade1869e63afc2744ec8fd929",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/430-unconditional.npy",
+        "sha256": "sha256:af249a008bd8aa109d3308c16b270a007d7364b61ffb05a2906518bde331e2dd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/440-conditional.npy",
+        "sha256": "sha256:238ae9904a96a23ee4e9a43a22a9b4123fe59ab5ac6488bf8596234d3df63015"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b4b64df49d7a12f05c9ff41eda15f343188d9cc14c1de30300fb83d18a72548e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/worker/440-unconditional.npy",
+        "sha256": "sha256:de44f71f8b89e6dce7c858d7db6af525b3f3b949ef7504de06ce45bc18db3d12"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/000-conditional.npy",
+        "sha256": "sha256:71445ddc57675d825925fb4f8a2814c8a74a83cbb84808953405348a0901e7b2"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c52085b5e7c5ac71ef9d5b5df126f9d3ac98da49e2f0d0d651ed89fbad1ae80b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/000-unconditional.npy",
+        "sha256": "sha256:631a86fcd1a16ed6985b7590b9a781b09b528a2442fde3c09a18bcfbbcc753d5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/010-conditional.npy",
+        "sha256": "sha256:cdd0451e315fac1f61b9ffc503909fef0d687e0d02003e94762982c83ec6994a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:f2ccb7ff86e4c50368c6e7d2e873ad8cd11e514a32bead028636b7fed30b49e2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/010-unconditional.npy",
+        "sha256": "sha256:6d1f0676f191133b463771af1a7ecbdc59462e5ebf67e2871612c3b22f79d710"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/020-conditional.npy",
+        "sha256": "sha256:21b494b60cce7de811381aad84f04e8e53d92ea35e6c75f0d8082d38ebcf8d57"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1513a6dc9ed9346288ce97d2659653f0fdcc4dd19d254f6be76d1540746ff80d",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/020-unconditional.npy",
+        "sha256": "sha256:646d629f0031efc9b21f7b40341d008a9f9660f4784577c881efb0794d293200"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/030-conditional.npy",
+        "sha256": "sha256:71efb86741e503a9eb9b2885eed411335acf429fc64b8964dc9da7c3ef49e6b7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c33c53bd71dad37cef3f659781db4198af9abde918ac1bf2b1f68f57a3a6f701",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/030-unconditional.npy",
+        "sha256": "sha256:d7bda4d417b42863e9f1978e5c1bdc79474eefd9b53133064755cacb18fc19bc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/040-conditional.npy",
+        "sha256": "sha256:4598c51a968ac7088d2ae5e1057001c7d43853af0b7997d9997d065d3429be3b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:5dd025c3f232401c2824b4d19fcee1617e65c7d477732393efbb50c4f6107bef",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/040-unconditional.npy",
+        "sha256": "sha256:f1b68cd81aeb0b66fe65a1c9b0d69a4b823026443baf937da0a352b9a0811582"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/050-conditional.npy",
+        "sha256": "sha256:1bdd93a00b88b5ab7618eaf8db0acc994f957500185e5d97710b8479360fa909"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:de9b4e762bb0f27fa0de660bf08d214c5ca2f03829b505200e93d7ae5f696876",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/050-unconditional.npy",
+        "sha256": "sha256:e76c44d3fe9ada6f0b2e45c908fb50d523ef9215f59a63fdc34fa07a8de9c7e9"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/060-conditional.npy",
+        "sha256": "sha256:c6eacc955af1e266aaa25e6ac90d7cbc2eb079013d17cd07f9bba58bde60fd1b"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4b45bd0ebc54752e6b573d1fe894e9b53c9f67471400cc1bc1370f74e93a4c8a",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 510,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/060-unconditional.npy",
+        "sha256": "sha256:2af384a710bb3440f505ed4c94eb42945ef91a36d90b7e38e2f7a13309127b53"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/070-conditional.npy",
+        "sha256": "sha256:9a45b3415f3c70b1d154a80b4c1f68b4fe84818eec3bf4f5a5db93877524490c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:cbd53d334be2560efcc00df7b574a332d8d6a6a0bfe94ee4d62d0fba09a4364c",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 520,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/070-unconditional.npy",
+        "sha256": "sha256:5c276904b58682c347ff946716ad150d3177216d0255e037c5c89b7fc2fa8935"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/080-conditional.npy",
+        "sha256": "sha256:98ddd6b595fb912e1452c2bc0fddd311175a238ea53c0ff81e11f84f5c6df491"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:aef1a78cff9cc4b72ce56deb30d8999f8ebd4c3d2f05fce3547f4ec1d9a4c340",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 530,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/080-unconditional.npy",
+        "sha256": "sha256:608f53115ae8dbcf7ea9fa96dc6a28c321267ff20dd09d3a212e25891e3ff675"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/090-conditional.npy",
+        "sha256": "sha256:65f3b81ce0bcf0c38c8e720cedfdc529bac7f3d0b337a71c2138067238584af7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:8839b7429d6a02a4825524afd38e9cf324246bb86701e7bfcd5ece2efa3fa2af",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 540,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/090-unconditional.npy",
+        "sha256": "sha256:ead5f73ae57787eefa23b304323c0027d365257a3810d9a12808f54842b2dde1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/100-conditional.npy",
+        "sha256": "sha256:44d9d4e25927516b84edbf2f3cd7347b108065d74c85f72172dd714a51bf2b68"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c14302d9edd17d7ec4f53266c5cb4d2427def8d7ba34f12531b7e4a4fc873c57",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 550,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/100-unconditional.npy",
+        "sha256": "sha256:5bc49e60f0dff43aed247ecab4afbebb10dec7e8448f68bf1877fc274adf5f90"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/110-conditional.npy",
+        "sha256": "sha256:5da973e61f0509543466da1fa4a88c6c7736fc7ce598306ace8675436c91c81a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0c5d49a0103ea0d1c202be0f580ec0c6d8d1e1f196e22feed76bf206cb3bd291",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 560,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/110-unconditional.npy",
+        "sha256": "sha256:878758c6fa8107341676e05457993b74ff1050f4a4543f1bd8bb336ab9f62bdb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/120-conditional.npy",
+        "sha256": "sha256:b53006301f984b010d800133d851b9e28f58363f638cc2c2414df4a51441aa35"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:3d219cffff3385149a641e6364e67136ae0505568b0defcad61d33601a2c82d2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 570,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/120-unconditional.npy",
+        "sha256": "sha256:ad314772da3815746f979fd61563e732dfae2f6e2a32d44a9a2ffc9c9bc2d182"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/130-conditional.npy",
+        "sha256": "sha256:94e6cf6c31c61cfc746e70d42f66f528b193cd814f6047363c88518286fae795"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ade2392516a483f108893364eed24427e10200da42f082816aea5583d4b7c23b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 580,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/130-unconditional.npy",
+        "sha256": "sha256:88afa980c0607817f1f9062ee356b6b1c03f9ea9798ab7b94a80d66a0641cfda"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/140-conditional.npy",
+        "sha256": "sha256:c14dc763edf8168479a2379dfed6fc72da09d839cf81e7f0152bbb3a1c29177d"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dec2ad5a1792a0e26376121f5e05315e96b1d3326ad7d7efb76b5a3c9b7a8efa",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 590,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/140-unconditional.npy",
+        "sha256": "sha256:af50f0ef115d5c412c8af0d03eea205019ae008d2761dd013bc527e5da60319c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/150-conditional.npy",
+        "sha256": "sha256:54769edba30787fe535f92cc25c744baca8409ab518f59075c898dff5db1bd83"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:a109c97808be1a96dccb043fc7ecefb43899c3c332541b68cb35961b82586498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 600,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/150-unconditional.npy",
+        "sha256": "sha256:fce4cbbd1331298292ad738747ce95a3fbb95ac7d2e80cf3b371ceda2e25f5bd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/160-conditional.npy",
+        "sha256": "sha256:f77c06a76614aa5d927d71f8ac9cd361b0170e0af1bf3da69832b6a6cad765b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:bead43dee1eae31f35f218e8513a463af653424c2743266f89f6628004c3ef21",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 610,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/160-unconditional.npy",
+        "sha256": "sha256:56160ebfd6a6f86c32b99f510369b2a72318465e2af811f68701b69c27336702"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/170-conditional.npy",
+        "sha256": "sha256:9e8ec70f5d52eca68db6c495fa6e792b35cfdda6accff1bfeed3836d2a8f56b4"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:dd21c2849da798ba62cac929e973c28ba6a20b6068fd0e3d3eea82e0612a59f5",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 620,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/170-unconditional.npy",
+        "sha256": "sha256:6e6c31cafb401d7aba4c928f1002e53de8ee010e247c9c2cf57504db33b18cdf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/180-conditional.npy",
+        "sha256": "sha256:9ede6d533bb664be482d15adf74a9e5637633d1cdcf5c87189a7c895159c8efb"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:159f3514bb2825b8ea94e55cbea977ba0984248be937c030fe093db7e389aab1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 630,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/180-unconditional.npy",
+        "sha256": "sha256:8425be55eeb5267b29cc56eed523cd152dfdcca99dd38f82c93ebda1d2a64650"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/190-conditional.npy",
+        "sha256": "sha256:11fbaca63b4f8d6a6fd53e4607ccc3a742edc9c7d13a21a589d58da02b0f2260"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1feec4782c935373ed5077258416b95fca39ba7fe7b87a6a1eb4d08dcddf0d12",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 640,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/190-unconditional.npy",
+        "sha256": "sha256:95278451c679241399843a94d546fcbf903cb60f19517a4d128efd5e7ae80c6f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/200-conditional.npy",
+        "sha256": "sha256:8b218e687a4205345b032760936cc26e5138c892fd31ba7bcaeba7059310ddda"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:4bed3f241e96cbe1a6f4e566faf3b5327f1b7a1375e4a6f2f6185e96a31a3fc7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 650,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/200-unconditional.npy",
+        "sha256": "sha256:253ffea6cc24b1a2aba689e4306bae939296dfb725cfa73adcbd642f60878ea6"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/210-conditional.npy",
+        "sha256": "sha256:c97fd713c6b3c7852b49ca0862ca8728e6c2f540b1006c0d0a231ace32b1e02e"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:51cbfeca21e0db6214aad0d8dfd2647a527746f8a1f85090b74fbdd3f6bd793b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 660,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/210-unconditional.npy",
+        "sha256": "sha256:252760f74b8f81d4adb6435eff4a3252b22c41921cc0b60d23a30edea14a7cad"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/220-conditional.npy",
+        "sha256": "sha256:1ab33d216758c995cf0fd626811a14c487d85d1c238eac47cd4b2b68b394fc53"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:07b630e3eb9d2da7fd9d38fa62d2484108046d2b1bb238eb54056ea8ee917124",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 670,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/220-unconditional.npy",
+        "sha256": "sha256:602dbf48580ba3da38000ba3b11953b7dc0b8943a79f6442c9f8cb8abbb1e0b1"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/230-conditional.npy",
+        "sha256": "sha256:1ecfec683d3f9a9c41d812c814e30d1337f9e71a2a9c7459f83d12a9cdf5eae8"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:12c085a2b9163668c122547c2a642e45a1b121037b0132cab05bf37126092340",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 680,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/230-unconditional.npy",
+        "sha256": "sha256:da01ba293928c226f47dd5c87fa9e449109c29589c360872f314c2c742a8f024"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/240-conditional.npy",
+        "sha256": "sha256:148e229ffe22ffc4352b3a0d3d4ce6e3f099390f7d86e9f7d605c3b6c43ace2a"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:34df541abd99647f78cf7d192cbe1987e170b06ce3e426f1e2f556a47d9b1e84",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 690,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/240-unconditional.npy",
+        "sha256": "sha256:4fb3866fff39ab89cfe369990cc53b79ef0de36ace11835703707dbf47c6164e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/250-conditional.npy",
+        "sha256": "sha256:3a763739d674e373ab49b6aaeff8f3a6a42ef2acdf30dc376af267d81c4c8998"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1b15422d16f2ca469fee6ec36a333fab0aa95d828373e985002683728c24f6e1",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 700,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/250-unconditional.npy",
+        "sha256": "sha256:ae22f7ec5a0dee350d3532f43f964dfe7971515738f5721e762ef4080a6abfbb"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/260-conditional.npy",
+        "sha256": "sha256:b9799f5018dd4ef854ae278dc2293c98fd9429a1aeafc10c5abf612bd2165142"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:9728200ca5bb5e372d6315278ecc17ef156560fd4dc5d248372fb91c959c6549",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 710,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/260-unconditional.npy",
+        "sha256": "sha256:43792117bcecab250b11b660b0d3758e987a1f71b51fc77914187590a2cbce7f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/270-conditional.npy",
+        "sha256": "sha256:8e818ceb55ee912ef030e0e1eed56d3353602727987e7d6d2e1ae0f334e2ecf3"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:83c466fb42e1b6260adf5d3f399d0a7af9e5649cebe9f3fe349ded062b6764f7",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 720,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/270-unconditional.npy",
+        "sha256": "sha256:cb40e3b5d0f36cf7393872bfd79772687a2826bc21feffef2d5befaedc6741c5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/280-conditional.npy",
+        "sha256": "sha256:3d4b1aac5f72b7a8c64d5928c69ef65ca2c8f92d9b1bf3eaf4dfc5c61fbb9250"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:da806135aed49c7a75f156b67f5facd2481d5e2689d0358505c0f7a5f4e711a2",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 730,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/280-unconditional.npy",
+        "sha256": "sha256:3bfe19acf93863e1a2debb813265df6b0eb5e65d6d3626eced27a0d30e54338b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/290-conditional.npy",
+        "sha256": "sha256:b1239941f19dfca4be094f9d5f5a519ccd2ab6f9f95f4bd3c7295acc4b7d7b12"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7b88dab0dbe634ee5457bb89cc00346d99de9849074ad9b40c1c5174f19eb3ef",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 740,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/290-unconditional.npy",
+        "sha256": "sha256:fd6042984a627bf25c44c0288198ac6d929abd03f7240bf5ed994aabab8ee9ef"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/300-conditional.npy",
+        "sha256": "sha256:0638e66ef8bde75ea506a463c904334edd5d5441dbfb6adf0f314b3facb5c3b0"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:42ced98374790dca86f65a226a50c3c710c881187c076d11a25c29a8c6bed708",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 750,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/300-unconditional.npy",
+        "sha256": "sha256:d201ca8669bec1409f83e43c533588672b292b225019d090377c7bcb19420c46"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/310-conditional.npy",
+        "sha256": "sha256:4f16a68826458fe23b9f52972016fa4809b6cfbb00a7cb08a17eb21ba5628ef1"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ddc6855b9498e512b630e2a385f9e689885e1072d2135334f81f15bcd55f326e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 760,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/310-unconditional.npy",
+        "sha256": "sha256:d352518b4b9703d674a15f41dfd1294ec54b6d332d207c272c3541b7e30d004d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/320-conditional.npy",
+        "sha256": "sha256:1a1228259c897bfc4380eed89142b213551758b6e568f02cd9f6c988f1a80b81"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:520df970e53ae6981781eb6bfadc93a7f072010c1aad0660c28fae234c6e2be9",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 770,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/320-unconditional.npy",
+        "sha256": "sha256:4c49af07ca07232f62223d794e60e8cb821b1eec508b783f73ca069107f19947"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/330-conditional.npy",
+        "sha256": "sha256:54a895ada52bbd121c25c5e16c2798bdb7f9c0d1585823504c8619d1278448ab"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b4b78223a9da861110b53ebe61103fb76a2fd1ce1bc73715197c58a1b78da051",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 780,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/330-unconditional.npy",
+        "sha256": "sha256:b590b29279638fc85acaf4f5a9d6661069e26704e9a766401ac6a28e01615ffc"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/340-conditional.npy",
+        "sha256": "sha256:b3912bf602d73a3d7b58f41a9ef4425caef3d2b79575af4d5f0230f0c8fa986c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:56ec8df547702656274579548b359b639478ce61f44f446a645600e4c415ad0f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 790,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/340-unconditional.npy",
+        "sha256": "sha256:b9a84c718e459476d233ac63a608139e68ed95d8a67f0bb88c469867c1a0466a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/350-conditional.npy",
+        "sha256": "sha256:37ab5012495db1d37328fd87ce8505525b6bf7fc445f3fbf6872a6f64380e460"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b15e914a3590e61193b4add891b7dd441decdf8e50417e7314a6601534a47654",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 800,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/350-unconditional.npy",
+        "sha256": "sha256:9fe51b798ad587eabdbac6c096c72ac452f0bf2c80c692e4866c6507261a8382"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/360-conditional.npy",
+        "sha256": "sha256:d2cd733db04c08c8ac650aab672f69c4a5cd1bb9a5cf0d1ad6ddf14fd8978093"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:c58c36a9551af1a08bb5a9706cc389738674c3c88501ee85c5cf2927de8d4e71",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 810,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/360-unconditional.npy",
+        "sha256": "sha256:311995fafaae7cfcb499098f3a06010f10726c44457940d33154379387188f25"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/370-conditional.npy",
+        "sha256": "sha256:08473eedc7db292d8a08fcc2314023c7de9b3360daf0f4f738961e3309b47e2c"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:1232ffdb6d668702673303a0fed5149e97eb48644111068ef4db596ef3338cfc",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 820,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/370-unconditional.npy",
+        "sha256": "sha256:2591b53c90eaf4670a615a128b12927188b96a91935d2224e228273f88bf7107"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/380-conditional.npy",
+        "sha256": "sha256:e47dfff8ba46c20257dfd0518746c243ec1d2ef723346e4417fa272359f0c32f"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:ea96d366d49c2e7ac8bdbaa92a183858d420ee02ef60976f5df7e1cb051bbebf",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 830,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/380-unconditional.npy",
+        "sha256": "sha256:74415cd82054034a7fb416399b9dde74336ac046f31ada98f339549b816ec05c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/390-conditional.npy",
+        "sha256": "sha256:bfcf42c0f32544efbea513687ed46a5fccb63b32241a5737b1fbdb5744e7d4ea"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:7d0675a09233bbd43f3a552c61b71dac8b51d0ae25d1c4ad7011e5bac7fde23e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 840,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/390-unconditional.npy",
+        "sha256": "sha256:9ee2c6b3ec035ba70807469418b22a4cb6f7aff034cc15eee6b5b9090a790990"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/400-conditional.npy",
+        "sha256": "sha256:ba6bfeea55ba5d57333a4ee51e937f73719b262f4fdde35035f65732445bb7a7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:0a2ff050e790f61a7a6f08116a7c4e9be67b23e6e78e8c9cd9b678063ae9e714",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 850,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/400-unconditional.npy",
+        "sha256": "sha256:5978a025ba29d0d9393165cba60d23374b2f649bea31214f6632a70c02af7600"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/410-conditional.npy",
+        "sha256": "sha256:b9ad508bcc1c3bff274bbf3eb5ccc32949eff23bbfdaf9b762b0a63070a8efa7"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2963591be9f1ef56e22dae62bd2b6a4a1fe3cfe6d39f716fae5cb7406222542b",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 860,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/410-unconditional.npy",
+        "sha256": "sha256:56f9cd18b410ee66ba67b39d9ec14a8a5daa271b55e8d60aee80845f10c7d6b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/420-conditional.npy",
+        "sha256": "sha256:224d4bf9c5decf3365a13080172d6446d11a599716511e2569f25bac6032f344"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:2d41874931129d0359866cce68b34fa3abf5e35cd3d88dba4a5708517e69a33e",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 870,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/420-unconditional.npy",
+        "sha256": "sha256:2ae680b1dd170dbd59f7f794002aee52900c2e5f2d9f33a42f30c78c1ba5590a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/430-conditional.npy",
+        "sha256": "sha256:98ae3a568886249245226f082208cdcc2580e84e59058c17e7672d712b525656"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:6bf6decc8b80f3af4aa0841a607fe00a8b0f5685b423999a3daaf427a9cd230f",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 880,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/430-unconditional.npy",
+        "sha256": "sha256:9542ac758d01e326d6f953f5c31230ff6b44108ad3154ad4155755f8ec8f8f36"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/440-conditional.npy",
+        "sha256": "sha256:95ec81e4f15305256ce433382fb0061231695d7160632b5c74c451df06105d50"
+      },
+      "item_id": "ai2_arc/ARC-Challenge:b673211933b0089ea9b1f96748ce49a54ad7969077567cad9a7db04f7ad45504",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 890,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/worker/440-unconditional.npy",
+        "sha256": "sha256:af6c95f1fae3581a768ac3a065d700145bb2742036b226bc75de70729f1a8303"
+      }
+    },
+    {
+      "item_count": 450,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 45,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 450,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 45,
+      "shard": "B",
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261210",
+  "run_id": "1796937539702686399",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10068_v848_ai2science_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 826446
+  },
+  "scientific_efficacy_measured": false,
+  "shars_prefix_drift_summary": {
+    "CAL240": {
+      "max_absolute_prefix_drift": 9.1322420835495,
+      "terminal_prefix_drift_mean": 1.3909048693213715
+    },
+    "TEST300": {
+      "max_absolute_prefix_drift": 10.968079217274983,
+      "terminal_prefix_drift_mean": 1.7750008603005025
+    },
+    "TRAIN360": {
+      "max_absolute_prefix_drift": 10.636000527275932,
+      "terminal_prefix_drift_mean": 1.5230168713202754
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10062_v848_ai2science_cohort_authority.json",
+      "sha256": "sha256:f04d7fe78f6c3868627f4a03781d383be7036a14b9aa014e5301c33f1ab42510"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10066_v848_ai2science_logits_a.json",
+      "sha256": "sha256:02993ef060ef9be56ccd7cb9dc1b394aad019b6c239d560812668031eacd4436"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10067_v848_ai2science_logits_b.json",
+      "sha256": "sha256:a87f1dea38cdc650b1ac18d051965cce5cb7455f5c192e2f1e28537ad7b7d615"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10062_v848_ai2science_cohort_authority/invocations/1796927469309834543/public_roster.json",
+      "sha256": "sha256:3475ce5b5de16317a01ca31ae63e64872b96a097515952bda29651f869fedb55"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10062_v848_ai2science_cohort_authority/invocations/1796927469309834543/role_seal.json",
+      "sha256": "sha256:10b05ad009d4d74db6a9270b0884065118411b334b9c4979bfdb03cad35b5cfc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/work.json",
+      "sha256": "sha256:4476a4654dd35b99b9e45ec145666e3a4fa12f465a621418e1bb6512686ff672"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/features.json",
+      "sha256": "sha256:5302720db73724746ccbcd3790bd6c5a721748d7c538549f58d481867fb6e04e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/raw-pairs.json",
+      "sha256": "sha256:cc885d3cccf63aecae3145f0cfa34c221d85aa342bf910e01ea27f0d5979b265"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/token-traces.json",
+      "sha256": "sha256:0f7c01a4dedc8763ed3ce1413159c2a9fb24c07c4a0544c0259d5f7980961838"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10066_v848_ai2science_logits_a/1796934096879671852/runtime.json",
+      "sha256": "sha256:e035cf30c5bac16ce0086d2e7e64a9547db1a532eeac3f1ed2b3a087f77e4c2f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10062_v848_ai2science_cohort_authority/invocations/1796927469309834543/shard_a.json",
+      "sha256": "sha256:939b864a833f649fe88e6c32a5ed7322b0544e7a0845f3d6c54d816e2b5e3984"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/work.json",
+      "sha256": "sha256:39197fd565b8319fc2bcf248c9024dbc8554a72d477bbe551d20505c8870548f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/features.json",
+      "sha256": "sha256:5519ba040ac922123cc35a0d83bb684ff9c4e9c7719703aa738eaf18f25d3022"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/raw-pairs.json",
+      "sha256": "sha256:7efd48ab374ee0a69026ee3d9c4eb2fde084c2c14cb21cf6c6427b2dcb3a3192"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/token-traces.json",
+      "sha256": "sha256:578e9aa992a966f9f340246af10d6ba40e58b3f01ddb41a8f68e96fc369a0472"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10067_v848_ai2science_logits_b/1796935722223699990/runtime.json",
+      "sha256": "sha256:e3275d3e9013ff31305d0568edf2a74c97df27b0c29840c2f1deaaaefd05409e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10062_v848_ai2science_cohort_authority/invocations/1796927469309834543/shard_b.json",
+      "sha256": "sha256:ded30ce435903c7593eb24bb68edad2064416245e2e0cd675ae4cb20e097e8be"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL240": 240,
+    "TEST300": 300,
+    "TRAIN360": 360
+  },
+  "static_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/static.json",
+    "sha256": "sha256:ac0809dd124ade93a2fd31b1666be6fc371a1a4b5386e7b81d159074aadd1ef5"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2237449.322059136,
+    "utc_origin": "2026-12-10T21:18:59.556509+00:00"
+  },
+  "task_id": "exp10068-ai2science-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-10T21:26:12.029528+00:00",
+    "ended_monotonic_s": 2237881.795019839,
+    "started_at_utc": "2026-12-10T21:18:59.556509+00:00",
+    "started_monotonic_s": 2237449.322059136,
+    "wall_time_s": 432.47296070307493
+  },
+  "token_trace_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10068_v848_ai2science_admission/1796937539702686399/traces.json",
+    "sha256": "sha256:8bfdff720979405fc32d5b67298ccfe1fef8143c4d746046ddd506e3f7814a5d"
+  },
+  "verdict_class": "positive",
+  "verified_raw_pair_count": 90,
+  "verifier_is_oracle": false
+}
