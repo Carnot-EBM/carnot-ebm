@@ -24427,3 +24427,4 @@ code |
 | 2026-12-10 20:07 UTC | Exp10065: Benchmark TAUTOLOGY-clean native flash_a | OK | 94 passed, 1 warning in 99.13s (0:01:39) |
 | 2026-12-10 20:40 UTC | Exp10066: Collect TAUTOLOGY-clean deterministic du | OK | 102 passed, 1 warning in 103.89s (0:01:43) |
 | 2026-12-10 21:07 UTC | Exp10067: Collect TAUTOLOGY-clean deterministic du | OK | 102 passed, 1 warning in 93.24s (0:01:33) |
+| 2026-12-10 21:28 UTC | Exp10068: Admit all 900 unexposed allenai/ai2_arc  | OK | 100 passed, 1 warning in 71.90s (0:01:11) |
