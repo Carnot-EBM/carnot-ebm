@@ -24433,3 +24433,4 @@ code |
 | 2026-12-10 22:33 UTC | Exp10071: Authenticate Exp10069/Exp10070 seals, op | OK | 96 passed, 1 warning in 30.54s |
 | 2026-12-10 23:05 UTC | Exp10072: Implement TAUTOLOGY-clean, Kani-discipli | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 94 passed, 1 warning in 47.74s |
 | 2026-12-10 23:26 UTC | Exp10073: Execute SHA256-authenticated 16-benchmar | OK | 93 passed, 1 warning in 40.05s |
+| 2026-12-10 23:39 UTC | Exp10074: Unconditionally reconcile all 14 V848 ou | OK | 144 passed, 1 warning in 21.42s |
