@@ -24424,3 +24424,4 @@ code |
 | 2026-12-10 18:36 UTC | Exp10062: Seal 900 completely unexposed unique-que | OK | 96 passed, 1 warning in 16.02s |
 | 2026-12-10 18:52 UTC | Exp10063: Advance Victris FR-11 continuous self-le | OK | 93 passed, 1 warning in 16.42s |
 | 2026-12-10 19:24 UTC | Exp10064: Execute TAUTOLOGY-clean, <10MB-compact 4 | OK | 101 passed, 1 warning in 23.31s |
+| 2026-12-10 20:07 UTC | Exp10065: Benchmark TAUTOLOGY-clean native flash_a | OK | 94 passed, 1 warning in 99.13s (0:01:39) |
