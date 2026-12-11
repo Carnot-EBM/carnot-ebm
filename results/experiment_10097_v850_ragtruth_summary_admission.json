@@ -1,0 +1,2434 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_dataset_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/full.json",
+    "sha256": "sha256:7fb562ca083d8f3c0ca61bf2be1ed36e5a62a315192055ab215c91955c9702ba"
+  },
+  "admitted_item_count": 510,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ragtruth_summary_admission_10097.py",
+      "sha256": "sha256:230b363209d17ad7385365169081319d8b86280be9fcf9379b0aa5551a566105"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+      "sha256": "sha256:52372bf0de3f79d39b0d9cdd3f263125decb05020ed7f45891d21452439b5479"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v850_ragtruth_summary_admission_10097.py",
+      "sha256": "sha256:fd62d0b164ee8c43121fe7b2e3b75c2237398a57589f348ac5124724fc89692c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v850-ragtruth-summary-admission-10097/spec.md",
+      "sha256": "sha256:2ce4acca9c7d9afa6de5a43f9f20ca95bc3867ae2c87c0a130ed07226c523b1f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ragtruth_summary_cohort_authority_10090.py",
+      "sha256": "sha256:6c55938908de28092d1bc8f9307459b6ae8a8506c2d738a014a7b30bce9ef503"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/tool_admission_9919.py",
+      "sha256": "sha256:cf6660464da902f7ac2f2dab452a1d48872044b746a33d037c12be91e71c3f5d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_admission_9893.py",
+      "sha256": "sha256:ea12e984de881f35b0a0686ae75dbdcbbd5cb38256dcb593b79122dc49bb9598"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/current_work_receipt.py",
+      "sha256": "sha256:4d2698a7334c53c6306f1f65581575967bc649539c4bef00eefdfb5edafec9b7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    }
+  ],
+  "cold_recompute_max_abs_error": 0.0,
+  "config_shift_feature_summary": {
+    "configuration_perturbation_measured": false,
+    "conformal_coverage_measured": false,
+    "covariance_ridge": 1e-06,
+    "covariate_names": [
+      "log_context_prefix_tokens",
+      "log_answer_only_prefix_tokens",
+      "log_context_utf8_bytes",
+      "log_answer_utf8_bytes",
+      "context_prefix_token_diversity"
+    ],
+    "reference_covariance": [
+      [
+        0.0834167609070973,
+        4.76822591600256e-30,
+        0.08397177652879152,
+        0.05585038427303914,
+        -0.010240368610428941
+      ],
+      [
+        4.76822591600256e-30,
+        1e-06,
+        -9.024787883757603e-30,
+        -4.5885409320355525e-30,
+        -1.917370255745515e-33
+      ],
+      [
+        0.08397177652879152,
+        -9.024787883757603e-30,
+        0.08906241742907241,
+        0.060430017673308065,
+        -0.009744799925763277
+      ],
+      [
+        0.05585038427303914,
+        -4.5885409320355525e-30,
+        0.060430017673308065,
+        0.08091858443108589,
+        -0.006653739722198976
+      ],
+      [
+        -0.010240368610428941,
+        -1.917370255745515e-33,
+        -0.009744799925763277,
+        -0.006653739722198976,
+        0.002925953794159874
+      ]
+    ],
+    "reference_mean": [
+      6.277037330120705,
+      1.386294361119893,
+      7.793170562617119,
+      6.319872196335415,
+      0.5092942632343334
+    ],
+    "reference_role": "TRAIN180",
+    "runtime_configuration_count": 1,
+    "split_statistics": {
+      "CAL150": {
+        "mean": [
+          6.28475353308503,
+          1.3862943611198926,
+          7.789578640687379,
+          6.300379102795579,
+          0.5023150964023851
+        ],
+        "relative_mahalanobis_quantiles": [
+          -3.6098496419311656,
+          0.558437085720936,
+          6.066271430340487
+        ],
+        "standardized_mean_shift": [
+          0.026716341219706993,
+          -4.440892098500626e-13,
+          -0.012035929887731084,
+          -0.0685261966856277,
+          -0.12902380582157716
+        ],
+        "std": [
+          0.24421822772925053,
+          1.9984014443252818e-15,
+          0.2629978539209011,
+          0.3058957706415589,
+          0.046905976060328716
+        ]
+      },
+      "TEST180": {
+        "mean": [
+          6.265486366244727,
+          1.386294361119893,
+          7.774367632939315,
+          6.287664718516614,
+          0.506624353846089
+        ],
+        "relative_mahalanobis_quantiles": [
+          -3.5522301663992497,
+          0.4970615388581981,
+          6.81606944378137
+        ],
+        "standardized_mean_shift": [
+          -0.03999369816396999,
+          0.0,
+          -0.06300547386963468,
+          -0.11322245775144998,
+          -0.049358595196941454
+        ],
+        "std": [
+          0.276867403591895,
+          2.4424906541753444e-15,
+          0.29579223490534995,
+          0.2817299823990118,
+          0.051880118393222194
+        ]
+      },
+      "TRAIN180": {
+        "mean": [
+          6.277037330120705,
+          1.386294361119893,
+          7.793170562617119,
+          6.319872196335415,
+          0.5092942632343334
+        ],
+        "relative_mahalanobis_quantiles": [
+          -5.298610816304393,
+          0.7579248972686207,
+          4.565421377738393
+        ],
+        "standardized_mean_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "std": [
+          0.2888178680537222,
+          2.4424906541753444e-15,
+          0.29843159589606527,
+          0.28446016317067296,
+          0.05408284195712974
+        ]
+      }
+    }
+  },
+  "critical_token_feature_summary": {
+    "feature_names": [
+      "local_log_prob_drop",
+      "entropy_surge",
+      "topk_margin_collapse",
+      "contrastive_energy_spike",
+      "windowed_local_gradient_proxy",
+      "critical_token_attribution"
+    ],
+    "item_count": 510,
+    "label_access_count": 0,
+    "pooled_feature_means": {
+      "contrastive_energy_spike": 1.5067390618634007,
+      "critical_token_attribution": 7.875628466387599,
+      "entropy_surge": 0.350026914866401,
+      "local_log_prob_drop": 0.6003102825891671,
+      "topk_margin_collapse": 1.232411101414831,
+      "windowed_local_gradient_proxy": 4.1861411056538
+    },
+    "reference": "https://arxiv.org/abs/2612.12952",
+    "token_count": 59410,
+    "trained_attribution_measured": false,
+    "window_tokens": 5
+  },
+  "duplicate_item_id_count": 0,
+  "duplicate_source_id_count": 0,
+  "duration_s": 622.8074697819538,
+  "evaluator_vault_opened": false,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10097,
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_v850_ragtruth_summary_admission_10097.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/ragtruth_summary_admission_10097.py,scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v850_ragtruth_summary_admission_10097.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:3128fe68e3b19c0ccc720c582980b92a476f8d275d4d6d194c707119a123556e"
+      },
+      "timed_out": false,
+      "wall_time_s": 137.17992277024314
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/ragtruth_summary_admission_10097.py",
+        "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+        "tests/python/test_v850_ragtruth_summary_admission_10097.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06435170583426952
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/ragtruth_summary_admission_10097.py",
+        "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+        "tests/python/test_v850_ragtruth_summary_admission_10097.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06411774689331651
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/ragtruth_summary_admission_10097.py",
+        "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.666570357978344
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v850_ragtruth_summary_admission_10097.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06429372821003199
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ragtruth_summary_admission_10097.py",
+            "statements": 425
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+            "statements": 16
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/cold_replay.stdout",
+        "sha256": "sha256:d4166251d52fbc8b13d4819896bd0ad523baeeb844b94b2fe33991457720c06f"
+      },
+      "timed_out": false,
+      "wall_time_s": 71.94179307017475
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/candidate.json",
+        "--json"
+      ],
+      "exit_code": 1,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/verifier_check.stdout",
+        "sha256": "sha256:13e9bc82345d198fd38b81a8d491541860eb07f8d952d9d36655bd55f9430ed9"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10097,
+            "flag_count": 1,
+            "flags": [
+              {
+                "detail": "cold_recompute_max_abs_error=0.0 (exactly zero). Confirm this is not a stub default.",
+                "kind": "IMPLAUSIBLE_PERFECT",
+                "severity": "info"
+              }
+            ],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+            "loaded": true,
+            "max_severity": 0,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.3150033880956471
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/qa/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11435357481241226
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "cap_s": 300,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "passed": [
+      "historical_e2e"
+    ],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": 0,
+        "name": "historical_e2e",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/health/historical_e2e.stdout",
+          "sha256": "sha256:d4c16c6bc1696c3e5a3750bc05080c7fa1bb078324640fb64fa1358b3c8a0c49"
+        },
+        "timed_out": false,
+        "wall_time_s": 67.9450908252038
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/health/repository_health.stdout",
+          "sha256": "sha256:1d3ed1959019552514542a416780d08647b6d7439bb254198deee062e8bf6a30"
+        },
+        "timed_out": true,
+        "wall_time_s": 180.05172502389178
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 247.99681584909558
+  },
+  "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+  "inf_count": 0,
+  "inference_substrate": "cpu_authenticated_frozen_logits_float64_reduction",
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "max_abs_recompute_diff": 0.0,
+  "methodology": "Frozen-logit diagnostics use no labels or trained detector. Symmetric CGM uses the smallest shared top-five rival. Semantic Energy uses vocabulary free energy without semantic clustering. Spilled Energy uses the same-pass terminal normalizer. CORTEX uses uniform causal scalar residuals without attention. GURI uses top-five identity and margin stability. SHARS uses causal prefix drift. Yamada-Arase uses causal answer predictability. PACE fits public-input covariance on TRAIN180 only. CAELUM uses binary answer-probability Jensen-Shannon divergence, mean pass entropy, and geometric mean answer probability. No semantic ensemble or conformal calibration runs. Critical-token diagnostics follow https://arxiv.org/abs/2612.12952 in scope only. They use positive backward changes in NLL, entropy, and contrastive energy, plus positive margin decreases. The gradient proxy averages absolute NLL and energy changes over five trailing tokens. The attribution score sums these five nonnegative proxies. First changes are zero. No recurrent classifier, SHAP, LIME, or detection accuracy is measured.",
+  "milestone": "2026.12.850",
+  "missing_item_count": 0,
+  "nan_count": 0,
+  "online_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/online.json",
+    "sha256": "sha256:7eafde05b63b6d308d6f068d76acce7c9cce175fa6b16490bf90b4e65c1db0cd"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ragtruth_summary_admission_10097.py",
+        "statements": 425
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+        "statements": 16
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/000-conditional.npy",
+        "sha256": "sha256:5e8eb95fca70e95fc96d124b744830f0009b920b84d994e0527639705e0d9d8e"
+      },
+      "item_id": "ragtruth:2828",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/000-unconditional.npy",
+        "sha256": "sha256:6b7182fa56e8287d8063885b92edde4d41e1a3e18b71d71849ab48ad39b8ea03"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/010-conditional.npy",
+        "sha256": "sha256:6befd3518a6180ae94023401cdc6bc504ded6c39c40da66ac84ea3b92c32f3ef"
+      },
+      "item_id": "ragtruth:5331",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/010-unconditional.npy",
+        "sha256": "sha256:c706a3bbd96f7750e956ab2bc4ade04ea46c2a6a7508ec30ea4512f9a3b2068c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/020-conditional.npy",
+        "sha256": "sha256:c3069bc3e3f14c42efa76bcb2c55350d4ab5187386a5a9bb320592fdb2590842"
+      },
+      "item_id": "ragtruth:5322",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/020-unconditional.npy",
+        "sha256": "sha256:f8a0dfdffe478bb995366347895edcedaf97dcc453f02c0a16f3fade312b9b00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/030-conditional.npy",
+        "sha256": "sha256:9be7089e4b1ce4f0604a9c002e2230b99c838167a24d9a53651422891157b4e1"
+      },
+      "item_id": "ragtruth:5626",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/030-unconditional.npy",
+        "sha256": "sha256:8dc590fe94f1770d34ff561486741b980851031da7781d53a9c9b6bf5fbe92f3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/040-conditional.npy",
+        "sha256": "sha256:b1b694dcd0d416dd04fc92650c5301223ea7f1ffc6d1bcb2da66b38d05b146fe"
+      },
+      "item_id": "ragtruth:1872",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/040-unconditional.npy",
+        "sha256": "sha256:463afb694b580eb388ef07398e46dd68fa08bc412006ec128a64b6f0fee729b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/050-conditional.npy",
+        "sha256": "sha256:1029e2e02ba44c7fbf0e223f8b0e039ca3d13a4eaa508fd2dae561eea867b627"
+      },
+      "item_id": "ragtruth:4683",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/050-unconditional.npy",
+        "sha256": "sha256:1940d9e6b1749c6de6025da32f176e494eafe32dae7ecf2e5a43ed3dfdd20dca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/060-conditional.npy",
+        "sha256": "sha256:4954542a728e6a2fb646a205951c5b95428cea881bec9823b6e46ef9012c30af"
+      },
+      "item_id": "ragtruth:3880",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/060-unconditional.npy",
+        "sha256": "sha256:633db72f629ab3bf388cc553ff132326208c3700cc572e014f1aa0ce34ea0246"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/070-conditional.npy",
+        "sha256": "sha256:85ae7ce5d5c1892fa7fe5edb3db118e71fa510a9bb50668cd5d6f64e4b89ca55"
+      },
+      "item_id": "ragtruth:5176",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/070-unconditional.npy",
+        "sha256": "sha256:82839a483e75886f814662304cc27e563675946f3c0fe70480eb1ec874e1f39a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/080-conditional.npy",
+        "sha256": "sha256:5d6556058c024fed79b77317466b2c5aa3f25bab4f7085c22a598de36754f24a"
+      },
+      "item_id": "ragtruth:1270",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/080-unconditional.npy",
+        "sha256": "sha256:5e4259923d317941928698a6119f3b23a63aaca3323025b699a894f2dcc84eaf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/090-conditional.npy",
+        "sha256": "sha256:9d760a90064c15277e21cba9a378254706e8eb608b47aa2a59d3a6841b9afed3"
+      },
+      "item_id": "ragtruth:3213",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/090-unconditional.npy",
+        "sha256": "sha256:3c20479d2ae0204383d3344ed0e759001850db75a4a341c8fc8f813b2cb3649a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/100-conditional.npy",
+        "sha256": "sha256:81ffcd3fbff0b8665905172ef7490f5cf542299274535b8a20580c824e2ed35b"
+      },
+      "item_id": "ragtruth:1864",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/100-unconditional.npy",
+        "sha256": "sha256:ca91ee21cabc185d6d84d407d3224323c31d3e967823a865fc80f306ff14a395"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/110-conditional.npy",
+        "sha256": "sha256:3ce8c8d87d5405028ae09480ee0f6005fa19ecffb305bb53122a86265f7704af"
+      },
+      "item_id": "ragtruth:627",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/110-unconditional.npy",
+        "sha256": "sha256:95feb6f9331df9ee291b3d3014b0fba7900a147ba3c48dede90fd4c6ebe6c340"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/120-conditional.npy",
+        "sha256": "sha256:cd7702de52e71f7f8913aa62be03b86d6c389c202358d46b77c69bfb27cf46d7"
+      },
+      "item_id": "ragtruth:4679",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/120-unconditional.npy",
+        "sha256": "sha256:bcee54dbb9165b040568de76e2793f8134ad11d438aed496c9b0e0c1513b6e8e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/130-conditional.npy",
+        "sha256": "sha256:8ef63678c5e918c93056b72690ef38c464c412c7c0baa88f49246e0993aeae50"
+      },
+      "item_id": "ragtruth:5146",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/130-unconditional.npy",
+        "sha256": "sha256:4d6d3654ded18f91d5c7bc67ae6b5d5a6ffc4b594da4774abb29ea1b5cfca9f5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/140-conditional.npy",
+        "sha256": "sha256:c5dd18a1cad58be8b21623791100336c3b8dca668b487bb866aaafb53a72afb0"
+      },
+      "item_id": "ragtruth:431",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/140-unconditional.npy",
+        "sha256": "sha256:85150acdfa8141e4494073da72e8faeefb4757d87520c188c44a8289b12716cd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/150-conditional.npy",
+        "sha256": "sha256:f7347de74a4c5fc00dab3a4cc7ea74584af491ff3cb7f348d00142be9d573f1f"
+      },
+      "item_id": "ragtruth:2318",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/150-unconditional.npy",
+        "sha256": "sha256:a5d83f9f5a9ce506bc57a9c8cca97f10c8cec2c0e7c83616d599d19aeb687721"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/160-conditional.npy",
+        "sha256": "sha256:c08c8b94e4c50b56d34d3627aabc3921f3bd23a0413b02d6d5a1bdd25d54a070"
+      },
+      "item_id": "ragtruth:4744",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/160-unconditional.npy",
+        "sha256": "sha256:fa4d4f4a2796f5be1ca32eba6b436f174c1fe9c10718d9b225bd825da440a269"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/000-conditional.npy",
+        "sha256": "sha256:11e1c29c28483d5ea56776bc8c557ef9fe86cc7198c8aaa37bb01f27e5422926"
+      },
+      "item_id": "ragtruth:2498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/000-unconditional.npy",
+        "sha256": "sha256:1e55e94cf9e49bb4ae78041a4efa1e59fd4da90dbf690cdeca78d2c339ec38dd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/010-conditional.npy",
+        "sha256": "sha256:6e885a4308fbc823db28db2d0a5f40e9dd032bb9672cbfb15279f4ef64fa1d54"
+      },
+      "item_id": "ragtruth:3602",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/010-unconditional.npy",
+        "sha256": "sha256:aea1cec25f8368f3399608beb36d1e63b79d43ab7656a47492ba239b84f81708"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/020-conditional.npy",
+        "sha256": "sha256:6f2a23ed9ba9e46d550e7156e75f3ba15373e3f8994ca75eb620aae1f493e8e1"
+      },
+      "item_id": "ragtruth:759",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/020-unconditional.npy",
+        "sha256": "sha256:64b712366eb72604c74683a0b771b2d39f46be65db1efcfa8d5eaa127d8bbb29"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/030-conditional.npy",
+        "sha256": "sha256:d8f0d99b696676f0322e8f85ac1e5cff0fdecd23dd67ffd612ff4a8ed2be758c"
+      },
+      "item_id": "ragtruth:4313",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/030-unconditional.npy",
+        "sha256": "sha256:ad4562a094709091b62188d3eb6b522633f04d1f2a0544a00e58f51049f2708a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/040-conditional.npy",
+        "sha256": "sha256:c7054e520e96f3e7ca15533bf7a48d9e37462c002c2848349f1f37905edfd5ab"
+      },
+      "item_id": "ragtruth:3892",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/040-unconditional.npy",
+        "sha256": "sha256:88e56d64ffc7058c0723b7798e215711b9d0e38cc9e89510575d4642378dfbd8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/050-conditional.npy",
+        "sha256": "sha256:6a03f901c8e6e0361cd86c036b229780626a2a37b37aa66978e06610b6673c81"
+      },
+      "item_id": "ragtruth:3582",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/050-unconditional.npy",
+        "sha256": "sha256:3ff5ef6cd813b2b02f7b51848818e3a5f4d3e31c5203364c8547e6709e76748f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/060-conditional.npy",
+        "sha256": "sha256:2e54aa847054ff09aa65cdf440cbc8631d28b7661951023ceb754c8fcef6351d"
+      },
+      "item_id": "ragtruth:1922",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/060-unconditional.npy",
+        "sha256": "sha256:be6f6f84c05e25dcc54d5697962ac81d80a08a7e3fb48ff9a8b43e9d8c337829"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/070-conditional.npy",
+        "sha256": "sha256:06329447384ea0eb44684cd62fb9767fbecef56fc291f822989807f88974567d"
+      },
+      "item_id": "ragtruth:3792",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/070-unconditional.npy",
+        "sha256": "sha256:90f8ecb8c2107d8b538a006b4a6c37815b6f7841a2861e7d430a42960db4204e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/080-conditional.npy",
+        "sha256": "sha256:e1cad61fec4c6fee02782a5f9c57ed886cdc7db73422ec5ccd088f0c9fe32977"
+      },
+      "item_id": "ragtruth:4000",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/080-unconditional.npy",
+        "sha256": "sha256:af3fc2b1577c3f9cfc7ace6ad7df8b7b643ec3f337ce31caa34035433ba6defd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/090-conditional.npy",
+        "sha256": "sha256:d773b847b0e635c0120cccada15059e770646582940367526f57b355a6eb59e4"
+      },
+      "item_id": "ragtruth:5230",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/090-unconditional.npy",
+        "sha256": "sha256:fa17b7ef82a1a8ff75193d95e225221d29f557e4a76b99bc882e7a86caa3ead8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/100-conditional.npy",
+        "sha256": "sha256:25f98ebf01e81066eb49169e75fe2c87780d933042a54ca04046e7f26f131801"
+      },
+      "item_id": "ragtruth:4731",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/100-unconditional.npy",
+        "sha256": "sha256:416672e64dd9c07907d6324882209039eeecd536052f866dc475da9d034d1043"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/110-conditional.npy",
+        "sha256": "sha256:90eec06c4cd62e8839df7f75f850106dba6ef36b90cd477fba498cfe9a33f6e8"
+      },
+      "item_id": "ragtruth:3280",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/110-unconditional.npy",
+        "sha256": "sha256:83002fa8f9c762a475cc28c95f5f88067946b9cbafb777e89bbccf3a39d63ba8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/120-conditional.npy",
+        "sha256": "sha256:7c2ceef4fd260cdb397962810a7f5b020104664458b249411c04d211c1af78cf"
+      },
+      "item_id": "ragtruth:5496",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/120-unconditional.npy",
+        "sha256": "sha256:dda29bef77a556ff3b0a37ce42f8e24f63c2e4904f99375e6530b320da89a816"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/130-conditional.npy",
+        "sha256": "sha256:eea5db33aba9ed2d1bff2162804ca5111271cf63c206700a7dd654d5824d305f"
+      },
+      "item_id": "ragtruth:633",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/130-unconditional.npy",
+        "sha256": "sha256:5f87c5bed83ceb4f9eb7939203254633e30f1566115e576cc78bdab57443d9a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/140-conditional.npy",
+        "sha256": "sha256:194b7429fe799e4d6942a8aac6290b46ccc67ec00c1e9e67275605fd89798452"
+      },
+      "item_id": "ragtruth:1889",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/140-unconditional.npy",
+        "sha256": "sha256:e0ab40e60ac3cdaf2103019d8be64c003fc17f31c8e265689b60feb51787df51"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/150-conditional.npy",
+        "sha256": "sha256:16326a90b467b65b50215a00fa42ee280307eef112caf1ea29e8f47ed67a1b6c"
+      },
+      "item_id": "ragtruth:1579",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/150-unconditional.npy",
+        "sha256": "sha256:c1335ecc1fc89844a25c8260b59a06d6f806a5730b39bfd9350b86cf8d661a98"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/160-conditional.npy",
+        "sha256": "sha256:866264aca29cb093b00c058c3ac0d23c768938d292b53f4a9c60b895ca15e936"
+      },
+      "item_id": "ragtruth:4419",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/160-unconditional.npy",
+        "sha256": "sha256:0e911e7146c59777a75ea5d6ed0fa06508ff335be59ea18a5d276915128bf7a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/000-conditional.npy",
+        "sha256": "sha256:4655043b57419989fc3161c00381333d87d18cc6e09a4a21ed577a96dfd6a674"
+      },
+      "item_id": "ragtruth:574",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/000-unconditional.npy",
+        "sha256": "sha256:0977bf40650199a27295f8fc9eb68343959cc934e612806cb3d1692c12754729"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/010-conditional.npy",
+        "sha256": "sha256:aee5c28af3704b78e160abe206519341bd1206459a2e5175eac6245f7a55d9da"
+      },
+      "item_id": "ragtruth:2813",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/010-unconditional.npy",
+        "sha256": "sha256:0919d933f365ad6ca1eed25ad74eefa1f8790d9990e59c6299271ee75b741681"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/020-conditional.npy",
+        "sha256": "sha256:3cef6ec1cdaa460c17560270dd382261e039d513ea0c08d09dc9296e64d04548"
+      },
+      "item_id": "ragtruth:5463",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/020-unconditional.npy",
+        "sha256": "sha256:2e5aa0881fc159429d8ddee89682526bb8ab311dce7ec9805283654edb49872d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/030-conditional.npy",
+        "sha256": "sha256:9d216d1495ecd3080e28aabca95268196fdd05d6c7054147ce726b17733d6992"
+      },
+      "item_id": "ragtruth:1015",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/030-unconditional.npy",
+        "sha256": "sha256:242227aee003d6e22f15ae9a499c4854638fdda6bd9b5576d9ce71ae049c7563"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/040-conditional.npy",
+        "sha256": "sha256:1fe1be9c6f2a1af4620b8a6b09f48ace93b27111d8b06c4c0890a19c1b441172"
+      },
+      "item_id": "ragtruth:4323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/040-unconditional.npy",
+        "sha256": "sha256:c8c7bf08c61521dd95d13640ba9dd5ca0ba51be267a63a0fc6535e402c6c2c9b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/050-conditional.npy",
+        "sha256": "sha256:570394f5249ca0c45d4b96713bd0fb2ef9c7bb0457357b96f47ae8ba3134efe9"
+      },
+      "item_id": "ragtruth:1197",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/050-unconditional.npy",
+        "sha256": "sha256:9454a07829953ff5f0cc52e6b9b8896081f4e17fcbbdb7209ad27d6712a39410"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/060-conditional.npy",
+        "sha256": "sha256:c58d3370dc0b2bd43b36c4d93e20835a9d44d16caa8129a0defd0a3f7f0aab3c"
+      },
+      "item_id": "ragtruth:5435",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/060-unconditional.npy",
+        "sha256": "sha256:6eb994c606461f96350a8c8acdad754e398714f97e4e3dbba651c48a30566c80"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/070-conditional.npy",
+        "sha256": "sha256:d0ff09039d24571120dc76ef76a5e62a102f4e15f87d6f534aacfca156191fd0"
+      },
+      "item_id": "ragtruth:200",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/070-unconditional.npy",
+        "sha256": "sha256:c2eb42a18c63a707e80b4d540b18222405c73b0c66cf3834a5cffa745ff3450d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/080-conditional.npy",
+        "sha256": "sha256:f74629b0796b156c99118757f5f922b347853753aefe5a41b195fde97a3ee4c2"
+      },
+      "item_id": "ragtruth:2409",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/080-unconditional.npy",
+        "sha256": "sha256:7e568dbbb1cf6611c0329bc2d0de54a4b9f67ec048451d4dd35ad6a582a0888f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/090-conditional.npy",
+        "sha256": "sha256:8231919421f74dd38dab4f957cc7887c7dc3d12a7b71fe8c0a1761c14d9bca84"
+      },
+      "item_id": "ragtruth:1609",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/090-unconditional.npy",
+        "sha256": "sha256:697c78ead94a4f0ad7406645bf92a2f47daa7949f109d5d6d505d6283be5065d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/100-conditional.npy",
+        "sha256": "sha256:e639394b828e368859a8d2cd39ee6a947459e2189ccbf766d7c1a7f677b72c34"
+      },
+      "item_id": "ragtruth:4897",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/100-unconditional.npy",
+        "sha256": "sha256:4be577416707e75ca7044784fb6e220b9508fa9587db0613dc21c81eb0160b3b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/110-conditional.npy",
+        "sha256": "sha256:8091e06a12580906b8569688d46f33106075d96dce7303726f8f1f66c2cbe3a5"
+      },
+      "item_id": "ragtruth:2506",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/110-unconditional.npy",
+        "sha256": "sha256:7927db788ccb3d653f1374d6310ba3e03d74f408c0e8a072f9f953492d6bd44d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/120-conditional.npy",
+        "sha256": "sha256:19a36f6ac4b6c02f0ca732297217533c048419fc1f51c9b06ad0e4a9bf202b09"
+      },
+      "item_id": "ragtruth:1638",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/120-unconditional.npy",
+        "sha256": "sha256:e4ea5e79113025ef512b151d376279ada530811ee7b0576aab31cea4ae6d844c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/130-conditional.npy",
+        "sha256": "sha256:2c56813e5e44de1429ccad7adf37b53cf58dc0abe307ff53f698b7313b127a50"
+      },
+      "item_id": "ragtruth:4928",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/130-unconditional.npy",
+        "sha256": "sha256:3c43250472f85be6486cb7095e0714f1418291325b17e0094ab4588482395f4b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/140-conditional.npy",
+        "sha256": "sha256:d7c7c1abd688bd09bb7bc8c20cf4c141960585fbcbf29eb5fc123dd8113809d7"
+      },
+      "item_id": "ragtruth:5293",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/140-unconditional.npy",
+        "sha256": "sha256:5284b3aba0c25cd6c5699974ec71d60dd0f73a472013f40ad1c6aef0da562cd8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/150-conditional.npy",
+        "sha256": "sha256:e3a5d035b064e1eda3ddb08633eb95736acb103514143580c488457b7348b6c2"
+      },
+      "item_id": "ragtruth:5132",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/150-unconditional.npy",
+        "sha256": "sha256:b8ebdf9f40865dd6d6a3b94c5790f599d4645bc47f494f028c5418e57b6757fa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/160-conditional.npy",
+        "sha256": "sha256:ab7835a50690140d436bd9d66587ced25fc38720faeda0d742729ca43fc0fdc4"
+      },
+      "item_id": "ragtruth:2927",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/160-unconditional.npy",
+        "sha256": "sha256:d7bdb2c38c7b0370d41477700c0e14e06368c5e6774818f36a69447549369c90"
+      }
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "phase_timing_basis": "append-only disjoint monotonic spans since runner entry",
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.43042659014463425,
+      "end_s": 374.8096426539123,
+      "start_s": 374.3792160637677
+    },
+    "cold_replay": {
+      "duration_s": 143.44458157289773,
+      "end_s": 374.3792160637677,
+      "start_s": 230.93463449086994
+    },
+    "compute": {
+      "duration_s": 86.89490532176569,
+      "end_s": 92.13046063063666,
+      "start_s": 5.235555308870971
+    },
+    "health_run": {
+      "duration_s": 247.99781738966703,
+      "end_s": 622.8074600435793,
+      "start_s": 374.8096426539123
+    },
+    "input_load": {
+      "duration_s": 5.038953443989158,
+      "end_s": 5.235555308870971,
+      "start_s": 0.19660186488181353
+    },
+    "launch": {
+      "duration_s": 0.19660186488181353,
+      "end_s": 0.19660186488181353,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 138.80417386023328,
+      "end_s": 230.93463449086994,
+      "start_s": 92.13046063063666
+    },
+    "publication": {
+      "duration_s": 9.738374501466751e-06,
+      "end_s": 622.8074697819538,
+      "start_s": 622.8074600435793
+    }
+  },
+  "qualified_runtime_config_pad1024": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "dual_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 2048,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 1024,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_lp1024_nb512"
+  },
+  "ragtruth_summary_admission_ready_score": 1,
+  "random_seed": 10097,
+  "raw_npy_pairs_recomputed": 51,
+  "raw_pair_count": 51,
+  "recomputed_raw_pair_count": 51,
+  "reproducibility_checksum": "sha256:5babb9f3b98ccb5469a97979ee94c0e2233f49a4d28d0897838c551c9152af4d",
+  "rows": [
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/000-conditional.npy",
+        "sha256": "sha256:5e8eb95fca70e95fc96d124b744830f0009b920b84d994e0527639705e0d9d8e"
+      },
+      "item_id": "ragtruth:2828",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 0,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/000-unconditional.npy",
+        "sha256": "sha256:6b7182fa56e8287d8063885b92edde4d41e1a3e18b71d71849ab48ad39b8ea03"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/010-conditional.npy",
+        "sha256": "sha256:6befd3518a6180ae94023401cdc6bc504ded6c39c40da66ac84ea3b92c32f3ef"
+      },
+      "item_id": "ragtruth:5331",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 10,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/010-unconditional.npy",
+        "sha256": "sha256:c706a3bbd96f7750e956ab2bc4ade04ea46c2a6a7508ec30ea4512f9a3b2068c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/020-conditional.npy",
+        "sha256": "sha256:c3069bc3e3f14c42efa76bcb2c55350d4ab5187386a5a9bb320592fdb2590842"
+      },
+      "item_id": "ragtruth:5322",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 20,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/020-unconditional.npy",
+        "sha256": "sha256:f8a0dfdffe478bb995366347895edcedaf97dcc453f02c0a16f3fade312b9b00"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/030-conditional.npy",
+        "sha256": "sha256:9be7089e4b1ce4f0604a9c002e2230b99c838167a24d9a53651422891157b4e1"
+      },
+      "item_id": "ragtruth:5626",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 30,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/030-unconditional.npy",
+        "sha256": "sha256:8dc590fe94f1770d34ff561486741b980851031da7781d53a9c9b6bf5fbe92f3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/040-conditional.npy",
+        "sha256": "sha256:b1b694dcd0d416dd04fc92650c5301223ea7f1ffc6d1bcb2da66b38d05b146fe"
+      },
+      "item_id": "ragtruth:1872",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 40,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/040-unconditional.npy",
+        "sha256": "sha256:463afb694b580eb388ef07398e46dd68fa08bc412006ec128a64b6f0fee729b3"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/050-conditional.npy",
+        "sha256": "sha256:1029e2e02ba44c7fbf0e223f8b0e039ca3d13a4eaa508fd2dae561eea867b627"
+      },
+      "item_id": "ragtruth:4683",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 50,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/050-unconditional.npy",
+        "sha256": "sha256:1940d9e6b1749c6de6025da32f176e494eafe32dae7ecf2e5a43ed3dfdd20dca"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/060-conditional.npy",
+        "sha256": "sha256:4954542a728e6a2fb646a205951c5b95428cea881bec9823b6e46ef9012c30af"
+      },
+      "item_id": "ragtruth:3880",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 60,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/060-unconditional.npy",
+        "sha256": "sha256:633db72f629ab3bf388cc553ff132326208c3700cc572e014f1aa0ce34ea0246"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/070-conditional.npy",
+        "sha256": "sha256:85ae7ce5d5c1892fa7fe5edb3db118e71fa510a9bb50668cd5d6f64e4b89ca55"
+      },
+      "item_id": "ragtruth:5176",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 70,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/070-unconditional.npy",
+        "sha256": "sha256:82839a483e75886f814662304cc27e563675946f3c0fe70480eb1ec874e1f39a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/080-conditional.npy",
+        "sha256": "sha256:5d6556058c024fed79b77317466b2c5aa3f25bab4f7085c22a598de36754f24a"
+      },
+      "item_id": "ragtruth:1270",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 80,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/080-unconditional.npy",
+        "sha256": "sha256:5e4259923d317941928698a6119f3b23a63aaca3323025b699a894f2dcc84eaf"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/090-conditional.npy",
+        "sha256": "sha256:9d760a90064c15277e21cba9a378254706e8eb608b47aa2a59d3a6841b9afed3"
+      },
+      "item_id": "ragtruth:3213",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 90,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/090-unconditional.npy",
+        "sha256": "sha256:3c20479d2ae0204383d3344ed0e759001850db75a4a341c8fc8f813b2cb3649a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/100-conditional.npy",
+        "sha256": "sha256:81ffcd3fbff0b8665905172ef7490f5cf542299274535b8a20580c824e2ed35b"
+      },
+      "item_id": "ragtruth:1864",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 100,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/100-unconditional.npy",
+        "sha256": "sha256:ca91ee21cabc185d6d84d407d3224323c31d3e967823a865fc80f306ff14a395"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/110-conditional.npy",
+        "sha256": "sha256:3ce8c8d87d5405028ae09480ee0f6005fa19ecffb305bb53122a86265f7704af"
+      },
+      "item_id": "ragtruth:627",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 110,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/110-unconditional.npy",
+        "sha256": "sha256:95feb6f9331df9ee291b3d3014b0fba7900a147ba3c48dede90fd4c6ebe6c340"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/120-conditional.npy",
+        "sha256": "sha256:cd7702de52e71f7f8913aa62be03b86d6c389c202358d46b77c69bfb27cf46d7"
+      },
+      "item_id": "ragtruth:4679",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 120,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/120-unconditional.npy",
+        "sha256": "sha256:bcee54dbb9165b040568de76e2793f8134ad11d438aed496c9b0e0c1513b6e8e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/130-conditional.npy",
+        "sha256": "sha256:8ef63678c5e918c93056b72690ef38c464c412c7c0baa88f49246e0993aeae50"
+      },
+      "item_id": "ragtruth:5146",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 130,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/130-unconditional.npy",
+        "sha256": "sha256:4d6d3654ded18f91d5c7bc67ae6b5d5a6ffc4b594da4774abb29ea1b5cfca9f5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/140-conditional.npy",
+        "sha256": "sha256:c5dd18a1cad58be8b21623791100336c3b8dca668b487bb866aaafb53a72afb0"
+      },
+      "item_id": "ragtruth:431",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 140,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/140-unconditional.npy",
+        "sha256": "sha256:85150acdfa8141e4494073da72e8faeefb4757d87520c188c44a8289b12716cd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/150-conditional.npy",
+        "sha256": "sha256:f7347de74a4c5fc00dab3a4cc7ea74584af491ff3cb7f348d00142be9d573f1f"
+      },
+      "item_id": "ragtruth:2318",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 150,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/150-unconditional.npy",
+        "sha256": "sha256:a5d83f9f5a9ce506bc57a9c8cca97f10c8cec2c0e7c83616d599d19aeb687721"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/160-conditional.npy",
+        "sha256": "sha256:c08c8b94e4c50b56d34d3627aabc3921f3bd23a0413b02d6d5a1bdd25d54a070"
+      },
+      "item_id": "ragtruth:4744",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 160,
+      "shard": "A",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/160-unconditional.npy",
+        "sha256": "sha256:fa4d4f4a2796f5be1ca32eba6b436f174c1fe9c10718d9b225bd825da440a269"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/000-conditional.npy",
+        "sha256": "sha256:11e1c29c28483d5ea56776bc8c557ef9fe86cc7198c8aaa37bb01f27e5422926"
+      },
+      "item_id": "ragtruth:2498",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 170,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/000-unconditional.npy",
+        "sha256": "sha256:1e55e94cf9e49bb4ae78041a4efa1e59fd4da90dbf690cdeca78d2c339ec38dd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/010-conditional.npy",
+        "sha256": "sha256:6e885a4308fbc823db28db2d0a5f40e9dd032bb9672cbfb15279f4ef64fa1d54"
+      },
+      "item_id": "ragtruth:3602",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 180,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/010-unconditional.npy",
+        "sha256": "sha256:aea1cec25f8368f3399608beb36d1e63b79d43ab7656a47492ba239b84f81708"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/020-conditional.npy",
+        "sha256": "sha256:6f2a23ed9ba9e46d550e7156e75f3ba15373e3f8994ca75eb620aae1f493e8e1"
+      },
+      "item_id": "ragtruth:759",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 190,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/020-unconditional.npy",
+        "sha256": "sha256:64b712366eb72604c74683a0b771b2d39f46be65db1efcfa8d5eaa127d8bbb29"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/030-conditional.npy",
+        "sha256": "sha256:d8f0d99b696676f0322e8f85ac1e5cff0fdecd23dd67ffd612ff4a8ed2be758c"
+      },
+      "item_id": "ragtruth:4313",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 200,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/030-unconditional.npy",
+        "sha256": "sha256:ad4562a094709091b62188d3eb6b522633f04d1f2a0544a00e58f51049f2708a"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/040-conditional.npy",
+        "sha256": "sha256:c7054e520e96f3e7ca15533bf7a48d9e37462c002c2848349f1f37905edfd5ab"
+      },
+      "item_id": "ragtruth:3892",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 210,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/040-unconditional.npy",
+        "sha256": "sha256:88e56d64ffc7058c0723b7798e215711b9d0e38cc9e89510575d4642378dfbd8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/050-conditional.npy",
+        "sha256": "sha256:6a03f901c8e6e0361cd86c036b229780626a2a37b37aa66978e06610b6673c81"
+      },
+      "item_id": "ragtruth:3582",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 220,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/050-unconditional.npy",
+        "sha256": "sha256:3ff5ef6cd813b2b02f7b51848818e3a5f4d3e31c5203364c8547e6709e76748f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/060-conditional.npy",
+        "sha256": "sha256:2e54aa847054ff09aa65cdf440cbc8631d28b7661951023ceb754c8fcef6351d"
+      },
+      "item_id": "ragtruth:1922",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 230,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/060-unconditional.npy",
+        "sha256": "sha256:be6f6f84c05e25dcc54d5697962ac81d80a08a7e3fb48ff9a8b43e9d8c337829"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/070-conditional.npy",
+        "sha256": "sha256:06329447384ea0eb44684cd62fb9767fbecef56fc291f822989807f88974567d"
+      },
+      "item_id": "ragtruth:3792",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 240,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/070-unconditional.npy",
+        "sha256": "sha256:90f8ecb8c2107d8b538a006b4a6c37815b6f7841a2861e7d430a42960db4204e"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/080-conditional.npy",
+        "sha256": "sha256:e1cad61fec4c6fee02782a5f9c57ed886cdc7db73422ec5ccd088f0c9fe32977"
+      },
+      "item_id": "ragtruth:4000",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 250,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/080-unconditional.npy",
+        "sha256": "sha256:af3fc2b1577c3f9cfc7ace6ad7df8b7b643ec3f337ce31caa34035433ba6defd"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/090-conditional.npy",
+        "sha256": "sha256:d773b847b0e635c0120cccada15059e770646582940367526f57b355a6eb59e4"
+      },
+      "item_id": "ragtruth:5230",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 260,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/090-unconditional.npy",
+        "sha256": "sha256:fa17b7ef82a1a8ff75193d95e225221d29f557e4a76b99bc882e7a86caa3ead8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/100-conditional.npy",
+        "sha256": "sha256:25f98ebf01e81066eb49169e75fe2c87780d933042a54ca04046e7f26f131801"
+      },
+      "item_id": "ragtruth:4731",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 270,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/100-unconditional.npy",
+        "sha256": "sha256:416672e64dd9c07907d6324882209039eeecd536052f866dc475da9d034d1043"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/110-conditional.npy",
+        "sha256": "sha256:90eec06c4cd62e8839df7f75f850106dba6ef36b90cd477fba498cfe9a33f6e8"
+      },
+      "item_id": "ragtruth:3280",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 280,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/110-unconditional.npy",
+        "sha256": "sha256:83002fa8f9c762a475cc28c95f5f88067946b9cbafb777e89bbccf3a39d63ba8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/120-conditional.npy",
+        "sha256": "sha256:7c2ceef4fd260cdb397962810a7f5b020104664458b249411c04d211c1af78cf"
+      },
+      "item_id": "ragtruth:5496",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 290,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/120-unconditional.npy",
+        "sha256": "sha256:dda29bef77a556ff3b0a37ce42f8e24f63c2e4904f99375e6530b320da89a816"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/130-conditional.npy",
+        "sha256": "sha256:eea5db33aba9ed2d1bff2162804ca5111271cf63c206700a7dd654d5824d305f"
+      },
+      "item_id": "ragtruth:633",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 300,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/130-unconditional.npy",
+        "sha256": "sha256:5f87c5bed83ceb4f9eb7939203254633e30f1566115e576cc78bdab57443d9a5"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/140-conditional.npy",
+        "sha256": "sha256:194b7429fe799e4d6942a8aac6290b46ccc67ec00c1e9e67275605fd89798452"
+      },
+      "item_id": "ragtruth:1889",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 310,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/140-unconditional.npy",
+        "sha256": "sha256:e0ab40e60ac3cdaf2103019d8be64c003fc17f31c8e265689b60feb51787df51"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/150-conditional.npy",
+        "sha256": "sha256:16326a90b467b65b50215a00fa42ee280307eef112caf1ea29e8f47ed67a1b6c"
+      },
+      "item_id": "ragtruth:1579",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 320,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/150-unconditional.npy",
+        "sha256": "sha256:c1335ecc1fc89844a25c8260b59a06d6f806a5730b39bfd9350b86cf8d661a98"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/160-conditional.npy",
+        "sha256": "sha256:866264aca29cb093b00c058c3ac0d23c768938d292b53f4a9c60b895ca15e936"
+      },
+      "item_id": "ragtruth:4419",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 330,
+      "shard": "B",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/160-unconditional.npy",
+        "sha256": "sha256:0e911e7146c59777a75ea5d6ed0fa06508ff335be59ea18a5d276915128bf7a8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/000-conditional.npy",
+        "sha256": "sha256:4655043b57419989fc3161c00381333d87d18cc6e09a4a21ed577a96dfd6a674"
+      },
+      "item_id": "ragtruth:574",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 340,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/000-unconditional.npy",
+        "sha256": "sha256:0977bf40650199a27295f8fc9eb68343959cc934e612806cb3d1692c12754729"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/010-conditional.npy",
+        "sha256": "sha256:aee5c28af3704b78e160abe206519341bd1206459a2e5175eac6245f7a55d9da"
+      },
+      "item_id": "ragtruth:2813",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 350,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/010-unconditional.npy",
+        "sha256": "sha256:0919d933f365ad6ca1eed25ad74eefa1f8790d9990e59c6299271ee75b741681"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/020-conditional.npy",
+        "sha256": "sha256:3cef6ec1cdaa460c17560270dd382261e039d513ea0c08d09dc9296e64d04548"
+      },
+      "item_id": "ragtruth:5463",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 360,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/020-unconditional.npy",
+        "sha256": "sha256:2e5aa0881fc159429d8ddee89682526bb8ab311dce7ec9805283654edb49872d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/030-conditional.npy",
+        "sha256": "sha256:9d216d1495ecd3080e28aabca95268196fdd05d6c7054147ce726b17733d6992"
+      },
+      "item_id": "ragtruth:1015",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 370,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/030-unconditional.npy",
+        "sha256": "sha256:242227aee003d6e22f15ae9a499c4854638fdda6bd9b5576d9ce71ae049c7563"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/040-conditional.npy",
+        "sha256": "sha256:1fe1be9c6f2a1af4620b8a6b09f48ace93b27111d8b06c4c0890a19c1b441172"
+      },
+      "item_id": "ragtruth:4323",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 380,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/040-unconditional.npy",
+        "sha256": "sha256:c8c7bf08c61521dd95d13640ba9dd5ca0ba51be267a63a0fc6535e402c6c2c9b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/050-conditional.npy",
+        "sha256": "sha256:570394f5249ca0c45d4b96713bd0fb2ef9c7bb0457357b96f47ae8ba3134efe9"
+      },
+      "item_id": "ragtruth:1197",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 390,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/050-unconditional.npy",
+        "sha256": "sha256:9454a07829953ff5f0cc52e6b9b8896081f4e17fcbbdb7209ad27d6712a39410"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/060-conditional.npy",
+        "sha256": "sha256:c58d3370dc0b2bd43b36c4d93e20835a9d44d16caa8129a0defd0a3f7f0aab3c"
+      },
+      "item_id": "ragtruth:5435",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 400,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/060-unconditional.npy",
+        "sha256": "sha256:6eb994c606461f96350a8c8acdad754e398714f97e4e3dbba651c48a30566c80"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/070-conditional.npy",
+        "sha256": "sha256:d0ff09039d24571120dc76ef76a5e62a102f4e15f87d6f534aacfca156191fd0"
+      },
+      "item_id": "ragtruth:200",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 410,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/070-unconditional.npy",
+        "sha256": "sha256:c2eb42a18c63a707e80b4d540b18222405c73b0c66cf3834a5cffa745ff3450d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/080-conditional.npy",
+        "sha256": "sha256:f74629b0796b156c99118757f5f922b347853753aefe5a41b195fde97a3ee4c2"
+      },
+      "item_id": "ragtruth:2409",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 420,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/080-unconditional.npy",
+        "sha256": "sha256:7e568dbbb1cf6611c0329bc2d0de54a4b9f67ec048451d4dd35ad6a582a0888f"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/090-conditional.npy",
+        "sha256": "sha256:8231919421f74dd38dab4f957cc7887c7dc3d12a7b71fe8c0a1761c14d9bca84"
+      },
+      "item_id": "ragtruth:1609",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 430,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/090-unconditional.npy",
+        "sha256": "sha256:697c78ead94a4f0ad7406645bf92a2f47daa7949f109d5d6d505d6283be5065d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/100-conditional.npy",
+        "sha256": "sha256:e639394b828e368859a8d2cd39ee6a947459e2189ccbf766d7c1a7f677b72c34"
+      },
+      "item_id": "ragtruth:4897",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 440,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/100-unconditional.npy",
+        "sha256": "sha256:4be577416707e75ca7044784fb6e220b9508fa9587db0613dc21c81eb0160b3b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/110-conditional.npy",
+        "sha256": "sha256:8091e06a12580906b8569688d46f33106075d96dce7303726f8f1f66c2cbe3a5"
+      },
+      "item_id": "ragtruth:2506",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 450,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/110-unconditional.npy",
+        "sha256": "sha256:7927db788ccb3d653f1374d6310ba3e03d74f408c0e8a072f9f953492d6bd44d"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/120-conditional.npy",
+        "sha256": "sha256:19a36f6ac4b6c02f0ca732297217533c048419fc1f51c9b06ad0e4a9bf202b09"
+      },
+      "item_id": "ragtruth:1638",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 460,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/120-unconditional.npy",
+        "sha256": "sha256:e4ea5e79113025ef512b151d376279ada530811ee7b0576aab31cea4ae6d844c"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/130-conditional.npy",
+        "sha256": "sha256:2c56813e5e44de1429ccad7adf37b53cf58dc0abe307ff53f698b7313b127a50"
+      },
+      "item_id": "ragtruth:4928",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 470,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/130-unconditional.npy",
+        "sha256": "sha256:3c43250472f85be6486cb7095e0714f1418291325b17e0094ab4588482395f4b"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/140-conditional.npy",
+        "sha256": "sha256:d7c7c1abd688bd09bb7bc8c20cf4c141960585fbcbf29eb5fc123dd8113809d7"
+      },
+      "item_id": "ragtruth:5293",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 480,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/140-unconditional.npy",
+        "sha256": "sha256:5284b3aba0c25cd6c5699974ec71d60dd0f73a472013f40ad1c6aef0da562cd8"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/150-conditional.npy",
+        "sha256": "sha256:e3a5d035b064e1eda3ddb08633eb95736acb103514143580c488457b7348b6c2"
+      },
+      "item_id": "ragtruth:5132",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 490,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/150-unconditional.npy",
+        "sha256": "sha256:b8ebdf9f40865dd6d6a3b94c5790f599d4645bc47f494f028c5418e57b6757fa"
+      }
+    },
+    {
+      "conditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/160-conditional.npy",
+        "sha256": "sha256:ab7835a50690140d436bd9d66587ced25fc38720faeda0d742729ca43fc0fdc4"
+      },
+      "item_id": "ragtruth:2927",
+      "max_abs_recompute_diff": 0.0,
+      "selection_order": 500,
+      "shard": "C",
+      "status": "completed",
+      "unconditional": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/160-unconditional.npy",
+        "sha256": "sha256:d7bdb2c38c7b0370d41477700c0e14e06368c5e6774818f36a69447549369c90"
+      }
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "A",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "B",
+      "status": "completed"
+    },
+    {
+      "item_count": 170,
+      "label_access_count": 0,
+      "raw_npy_pairs_verified": 17,
+      "shard": "C",
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261211",
+  "run_id": "1797000443208250263",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10097_v850_ragtruth_summary_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 1465614
+  },
+  "scientific_efficacy_measured": false,
+  "shars_prefix_drift_summary": {
+    "CAL150": {
+      "max_absolute_prefix_drift": 14.223478693480885,
+      "terminal_prefix_drift_mean": 3.854591831084249
+    },
+    "TEST180": {
+      "max_absolute_prefix_drift": 12.87460354100103,
+      "terminal_prefix_drift_mean": 3.4750977155611094
+    },
+    "TRAIN180": {
+      "max_absolute_prefix_drift": 12.84605686380229,
+      "terminal_prefix_drift_mean": 3.287286176023829
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10090_v850_ragtruth_summary_cohort_authority.json",
+      "sha256": "sha256:2abe88f54e62b69684504c0f150f24b9519214a9eb937f43558f4ae3e6ab59d8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10094_v850_ragtruth_summary_logits_a.json",
+      "sha256": "sha256:4e2d07a701c5436862db31a840cff87b3ab9006174042c455f1bc0f26e165db3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10095_v850_ragtruth_summary_logits_b.json",
+      "sha256": "sha256:9efbcaae62ee45aae96db065ed4029ec2a75d5345dca5de27722a2f44538347c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10096_v850_ragtruth_summary_logits_c.json",
+      "sha256": "sha256:1237dffdcbba81e942f62c30dee1bfb9b45d6936bb6114fce23bb3a062f4b713"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10090_v850_ragtruth_summary_cohort_authority/invocations/1796988675315323412/public_roster.json",
+      "sha256": "sha256:c6df831bcfb57a3de0ff8117bac2c36a9b123ce8d26b77668d262a92f4d80ed5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10090_v850_ragtruth_summary_cohort_authority/invocations/1796988675315323412/role_seal.json",
+      "sha256": "sha256:05b6d5c7f16b510bba1fc0f557846fae30cdc0ea0bfde165b0c55f6be09328b4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/work.json",
+      "sha256": "sha256:8e3ca08556f60eb0b57610e90e9383b81a3e1b2b25747f84fe72146c57ceaef6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/features.json",
+      "sha256": "sha256:8d9129ce7a09442d9c98fa6a9b53585d4ec7978a10668d9ce9d27468ec62d932"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/raw-manifest.json",
+      "sha256": "sha256:7142531ff577b59eb2fff638ebabcf7ad42407475cb6cf856700050e8168edca"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/token-traces.json",
+      "sha256": "sha256:b436645a4247411b7752ccda2080d5e0cc21871c81898d4938601b7e0e38d7e4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10094_v850_ragtruth_summary_logits_a/invocations/1796994484041353693/runtime.json",
+      "sha256": "sha256:62bcbf1eeb443283373e973983244d09a371f6b063910a02b19746e31accb6e2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10090_v850_ragtruth_summary_cohort_authority/invocations/1796988675315323412/shard_a.json",
+      "sha256": "sha256:57b49bbbf8fa51331b9862b3d0a0873c68743f86462f50f52652e78f758feccd"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/work.json",
+      "sha256": "sha256:d45f7f119a58b240c861209cb69f582180d35d42a50912c73b1baf84a582b760"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/features.json",
+      "sha256": "sha256:6c27e8a5903eafd1ebda00e3f5905151fdc7ac299b96f1181652ddb338686f34"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/raw-manifest.json",
+      "sha256": "sha256:232648a7c99e069ebe75aefe08c524a6f4795e540ba86079857966828eeef069"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/token-traces.json",
+      "sha256": "sha256:852f0c342ecde52bdc6856df7dab88d9e870c77043a99f1568368f659af5860c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10095_v850_ragtruth_summary_logits_b/invocations/1796996202613305394/runtime.json",
+      "sha256": "sha256:23142e0f6b5b85e4743c48bf3b8444b4f95f878b63c85f53c7f6d7e5593a00a9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10090_v850_ragtruth_summary_cohort_authority/invocations/1796988675315323412/shard_b.json",
+      "sha256": "sha256:2f58cdecb63e5744440f4f908a626b688f6b8e9d5d6dab17b27dd9e3c95196b5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/work.json",
+      "sha256": "sha256:f764f8a92fb92f3853b41ec52b87366b0d6667530176f0433905782525180250"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/features.json",
+      "sha256": "sha256:23d5822eb69d66d355b7e47f5afb7cdf606e4254539ab88125c905ffb410bf68"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/raw-manifest.json",
+      "sha256": "sha256:b7feba03a2d01aa635aaf64d88e2d0e78bd6818bcafc2f65232b2e06be2b39ad"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/token-traces.json",
+      "sha256": "sha256:035da831639fbf201a2f3d2fb7e7dac19a0796972fe97d5ffc3ce1c6f5a7e2a3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10096_v850_ragtruth_summary_logits_c/invocations/1796998255197285531/runtime.json",
+      "sha256": "sha256:ae5c9201bb06d8e05e0d9ff38200ddc4a29fa61ea506ca2fd193ed9fe1522e97"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10090_v850_ragtruth_summary_cohort_authority/invocations/1796988675315323412/shard_c.json",
+      "sha256": "sha256:db5a5cd02c9f282ff4712c9fc09d41292914242a0a7dc7b7a0089ae4ab5a27e9"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL150": 150,
+    "TEST180": 180,
+    "TRAIN180": 180
+  },
+  "static_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/static.json",
+    "sha256": "sha256:156db84c232eeaa085c6311d693ac9669dfc7063fdd766bdd8652ebd8b3a0fd9"
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "reference": {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/blobs/7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "role": "pinned_upstream_gguf_provenance",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "vocab_only": true,
+    "weights_loaded_for_inference": false
+  },
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2300352.777164466,
+    "utc_origin": "2026-12-11T14:47:23.011614+00:00"
+  },
+  "task_id": "exp10097-ragtruth-summary-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-11T14:57:45.819124+00:00",
+    "ended_monotonic_s": 2300975.584634248,
+    "started_at_utc": "2026-12-11T14:47:23.011614+00:00",
+    "started_monotonic_s": 2300352.777164466,
+    "wall_time_s": 622.8074697819538
+  },
+  "token_view_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10097_v850_ragtruth_summary_admission/1797000443208250263/traces.json",
+    "sha256": "sha256:4c0a01fcb52dffb73061d8ae26094d620bd4e1547b5618afa0f716f1e873ede7"
+  },
+  "unique_source_count": 510,
+  "verdict_class": "positive",
+  "verified_raw_pair_count": 51,
+  "verifier_is_oracle": false
+}
