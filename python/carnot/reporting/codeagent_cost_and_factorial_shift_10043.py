@@ -95,6 +95,33 @@ PINS = {
 }
 
 
+_LOGITS_HASHES: dict[str, str] = {}
+
+
+def write_logits(path: Path, matrices: dict[str, Any]) -> None:
+    """Save logits, or only hash them when CARNOT_LOGITS_RETENTION=hash_only.
+
+    The hash is of the same npz bytes, so receipts stay comparable.
+    Default stays "full": drift analyses re-read the files.
+    """
+    if os.environ.get("CARNOT_LOGITS_RETENTION", "full") != "hash_only":
+        np.savez(path, **matrices)
+        return
+    import hashlib
+    import io
+
+    buffer = io.BytesIO()
+    np.savez(buffer, **matrices)
+    _LOGITS_HASHES[str(path.resolve())] = hashlib.sha256(buffer.getbuffer()).hexdigest()
+
+
+def logits_ref(path: Path) -> dict[str, Any]:
+    digest = _LOGITS_HASHES.get(str(path.resolve()))
+    if digest is None:
+        return ref(path)
+    return dict(path=str(path.resolve()), sha256=digest, retained=False)
+
+
 def progress(phase: str) -> None:
     """Keep long native operations visible to the supervising process."""
     print("[exp10043] " + phase, flush=True)
@@ -467,7 +494,7 @@ def worker(work: Json, raw: Path, process: int) -> Json:
             )
             p, decisions = meter.call("item_heads", call, "item_heads", predict, work, values)
             path = raw / f"logits-{index:03}.npz"
-            meter.call("output", call, "logits_write", np.savez, path, **matrices)
+            meter.call("output", call, "logits_write", write_logits, path, matrices)
             clocks = dict(meter.clocks, preparation=costs["reused" if process == 1 else "uncached"])
             clocks["orchestration"] = time.monotonic() - began - sum(meter.clocks.values())
             row = dict(
@@ -481,7 +508,7 @@ def worker(work: Json, raw: Path, process: int) -> Json:
                 reused_preparation_s=costs["reused"],
                 prep_tensor_equal=True,
                 tensor_sha256=canonical_hash(tensors),
-                logits_reference=ref(path),
+                logits_reference=logits_ref(path),
             )
             result["rows"].append(row)
             if (index + 1) % 20 == 0:

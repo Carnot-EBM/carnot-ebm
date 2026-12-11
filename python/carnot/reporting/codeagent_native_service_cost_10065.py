@@ -184,6 +184,8 @@ def bindings() -> Json:
 
 def worker(work: Json, raw: Path, process: int) -> Json:
     """Use the passed native worker and seal each new process receipt."""
+    # Only hashes are compared here; skip writing 135 MB per row.
+    os.environ.setdefault("CARNOT_LOGITS_RETENTION", "hash_only")
     with patch.multiple(prior, **bindings()):
         value = prior.worker(work, raw, process)
     publish(raw / "runtime.json", value)
