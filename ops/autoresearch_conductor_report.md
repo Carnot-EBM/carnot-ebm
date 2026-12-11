@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-11T10:30:07.705161+00:00
+- started: 2026-12-11T17:51:48.099224+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 5
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8957
-- breaker_historical_tail_at_start: 33
+- breaker_invocation_start_position: 8962
+- breaker_historical_tail_at_start: 38
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 5
 - generator_exhausted: False
@@ -40,7 +40,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: entity uptake and falsifiability need different weights—and possibly different signs—to distinguish incorrect steps. For `verifier_auroc`, measure the default, search a signed grid, then refine the best pair using tie-aware training AUROC.: Time budget exceeded
+- Hypothesis: Tuning the relative signal weights can improve `verifier_auroc` over equal weighting. Search 101 nonnegative weight pairs summing to one, maximize training AUROC with “incorrect” as positive, and select the median equally optimal candidate. Reject constant scores.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -63,7 +63,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Equal weighting dilutes the stronger signal. Search 18 nonnegative weight pairs, emphasizing individual signals, and select the highest tie-aware training AUROC. Every candidate is evaluated directly through the supplied probe.: Energy regression on: verifier_auroc
+- Hypothesis: the two signals may require opposite signs to distinguish incorrect steps. Search signed weight pairs at three scales, then refine the best direction. Select by training AUROC, reject constant scores, and prefer weights closest to the measured baseline when AUROC ties.: Time budget exceeded
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -86,7 +86,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Regularized NCE training with a validation-selected learning rate and epoch count will improve `calibrated_decision` while limiting overconfidence. Search two Adam learning rates, then retrain the fixed architecture on all supplied training rows.: Energy regression on: calibrated_decision
+- Hypothesis: lightly regularized NCE training can improve `calibrated_decision`. Select the learning rate and epoch count using a stratified validation split of the supplied training rows, then retrain on all supplied rows.: Energy regression on: calibrated_decision
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -109,7 +109,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Opposite-signed weights may suppress a misleading signal. Search a signed grid, then refine the best pair using tie-aware training AUROC, with “incorrect” as the positive class.: Time budget exceeded
+- Hypothesis: unequal weighting improves `verifier_auroc` over the default. Search nine nonnegative weight ratios, then refine around the best with six additional candidates. Every candidate uses actual probe scores; constant scores are rejected.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -132,5 +132,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Tuning the balance between the two signals with a bounded, nonnegative grid can improve `verifier_auroc`. Search 33 weight pairs using actual probe scores, maximize tie-aware AUROC with “incorrect” positive, and reject constant predictions.: Energy regression on: verifier_auroc
+- Hypothesis: opposite-sign weights may improve separation missed by the previous nonnegative search. Evaluate 256 signed weight pairs, including `(0.5, 0.5)`, and maximize training AUROC with `"incorrect"` as the positive class. Break ties using neighboring candidates’ performance.: Time budget exceeded
 No hypothesis both won this round and committed cleanly.

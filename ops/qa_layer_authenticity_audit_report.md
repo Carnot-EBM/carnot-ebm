@@ -3,104 +3,62 @@
 
 # qa_layer_authenticity_audit_report — 2026-12-11
 
-Scanned 20 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
+Scanned 18 of 20 selected unit(s) with agy as the hostile reviewer. Guards (21): worktree_import_guard.py, capstone_milestone_rot_lint.py, harness_integrity_lint.py, eval_run_consumer_field_lint.py, substrate_alias_evidence_lint.py, determination_preservation_lint.py, test_suite_mutation_check.py, operator_curated_docs_lint.py, operator_curated_doc_guard.py, child_results_guard.py, artifact_freshness_lint.py, arc_artifact_lint.py, arc_count_integrity_lint.py, arc_llm_on_liveness_lint.py, verifier_authenticity_lint.py, arc_orphan_solver_lint.py, tracked_results_guard.py, research_complete_ledger_lint.py, mutation_marker_lint.py, audit_findings_ledger.py, run_stop_authority.py. Whole-file: exclusion_manifest_lint.py, in_process_doc_reconcile.py. Function-chunked: adversarial_verify.py.
+
+**PARTIAL RUN** — wall-clock budget 1800s exhausted after 18 of 20 unit(s); rotation advances by 18 only (SCENARIO-CONDUCTOR-RECEIPT-3).
 
 ## Summary
 
 | Verdict | Count |
 |---|---|
-| `CLEAN` | 0 |
+| `CLEAN` | 1 |
 | `MINOR_RISK` | 1 |
-| `REAL_BUG` | 7 |
-| `SILENT_NON_FIRING` | 11 |
-| `CANNOT_DETERMINE` | 1 |
+| `REAL_BUG` | 11 |
+| `SILENT_NON_FIRING` | 5 |
+| `CANNOT_DETERMINE` | 0 |
 | `NEEDS_REDESIGN` | 0 |
 | `UNKNOWN` | 0 |
 
 ### MISSED INPUTS — a real input each guard does NOT catch
 The 2026-07-29 class. Each line names an input that falls inside the guard's own stated concept and gets through anyway. Treat each as a widening plus a regression test NAMED for the input — a widening without the named test is how the last one came back.
-- `adversarial_verify.py::_moat_rigor_claims_win` — "moat_realized": {"principle": "Verifier outperformed self-consistency at matched compute", "value": true}` or `"verifier_value_added": {"principle": "Verifier improved pass@1 over baseline", "value": true}` paired with a verdict string outside `_MOAT_RIGOR_WIN_MARKERS` (e.g. `"positive_delta_observed"`), as well as an equivalent bare boolean flag under a non-enumerated key such as `"beats_self_co
-- `adversarial_verify.py::_moat_rigor_claims_null` — An artifact containing `"moat_retired_bounded": {"principle": "Boolean status flag recorded by stage-3 moat sweep", "value": true}` with `"honest_verdict": "stage3_completed_status_recorded_in_structured_flags"` -- a valid Principle-Annotated Artifact Field representing a true `moat_retired_bounded` flag that silently fails the `is True` check.
-- `adversarial_verify.py::_moat_rigor_uses_naive_sc` — 1. `{"solve_rate": 0.64, "sc_solve_rate": 0.51, "delta_vs_self_consistency": 0.13}` (or `{"sc_baseline": 0.51, "sc_pass_rate": 0.51}`) — real non-accuracy benchmark field names for an unqualified naive self-consistency baseline that are absent from the 4-key `leaf` set (`self_consistency_accuracy`, `self_consistency_baseline`, `delta_vs_sc`, `sc_accuracy`). 2. `{"self_consistency_baseline": 0.68, 
-- `adversarial_verify.py::_moat_rigor_has_paired_significance` — An artifact lacking paired significance that contains `{"unpaired_ci95": [0.41, 0.59], "mcnemar_p_threshold": 0.05}` (or `{"unpaired_ci95": [0.41, 0.59], "mcnemar_pairs": 18}`): the function should return `False` so the rigor check flags the missing paired CI and missing McNemar p-value, but both substring checks spuriously fire and it silently returns `True`. Conversely, honest paired-significanc
-- `adversarial_verify.py::check_moat_claim_rigor` — json { "honest_verdict": "partial_verifier_value_added_moat_evidence_mixed_across_splits", "verifier_is_oracle": false, "tuned_sc_accuracy": 0.88, "oracle_at_k": 0.91, "headroom_present": false, "flips": 0 } ``` A moat/verifier-value-added artifact that passes `_moat_rigor_claims_relevant(d)` with `verifier_is_oracle: false` and no headroom (`headroom_present: false`, `oracle_at_k - tuned_sc_accur
-- `adversarial_verify.py::check_circular_moat_overclaim` — A moat-claiming (non-gate-flipping) artifact that uses the Principle-Annotated Artifact Fields convention to declare a circular verifier (or stores a non-boolean value such as `"true"` or `"partial"`): ```json { "honest_verdict": "moat_proven_on_humaneval_unit_tests", "verifier_is_oracle": { "principle": "Circularity / Oracle-Distinctness Discipline", "value": true } } ``` With `_claims_moat(d)` T
-- `adversarial_verify.py::check_verdict_class_consistency` — json { "verdict_class": "positive", "verifier_is_oracle": { "principle": "Verifier reuses oracle labels; circularity must travel with the claim", "value": true }, "acceptance_gate_primary": { "principle": "Primary AUROC lift threshold over baseline", "value": false }, "acceptance_gates": { "auroc_lift_met": false, "min_samples_met": true }, "primary_acceptance_gate_passed": false } ``` All four st
-- `adversarial_verify.py::_check_terminal_prefix_vs_partial_class` — {"verdict_class": "partial", "honest_verdict": "complete: all 5 seeds evaluated, AUROC=0.84"}` (as well as bare `{"verdict_class": "partial", "honest_verdict": "complete"}` or `{"verdict_class": "partial", "honest_verdict": "exp6513_complete_all_5_seeds"}`) — each declares `verdict_class: "partial"` while communicating a completed result to any human reader, causing the enum-first conductor to re-
-- `adversarial_verify.py::_arc_claimed_level` — 1. Principle-annotated value on an enumerated key: `{"levels_completed": {"principle": "count of ARC levels completed", "value": 3}}` or `{"reached_level": {"principle": "...", "value": 4}}`. 2. List-valued plural key: `{"reproduced_levels": [1, 2, 3]}` or `{"levels_completed": ["level_1", "level_2", "level_3"]}`. 3. Unenumerated synonymous keys: `{"levels_solved": 3}`, `{"max_level_reached": 4}`,
-- `adversarial_verify.py::_is_arc_solve_claim` — An ARC solve artifact using Carnot's documented Principle-Annotated Artifact Fields convention on either `"offline_reproduced"` or `"game"` — e.g. `{"offline_reproduced": {"principle": "Offline replay confirmed solve", "value": true}, "game": {"principle": "ARC-AGI-3 hidden game id", "value": "r11l"}, "level": 1}` — or a solve artifact storing the game identifier under `"game_id": "r11l"` instead 
-- `adversarial_verify.py::_arc_registry_level` — An environment without `pyyaml` installed, a malformed `ops/arc_solve_registry.yaml` (e.g., an unquoted colon in a human-edited YAML note raising `yaml.YAMLError`), or an artifact declaring `"game": "LS20"` when `ops/arc_solve_registry.yaml` records `game: ls20` with `levels_reproduced: 5` — in each case `_arc_registry_level` returns `None`, indistinguishable from an unknown game, silently disabli
-- `adversarial_verify.py::_is_arc_artifact` — Principle-annotated `game` field on a real ARC artifact: {"game": {"principle": "Identifies the interactive puzzle environment evaluated in this run", "value": "ls20"}, "experiment": "first_solve_eval", "honest_verdict": "level_1_solved", "mode": "agent"} Here `isinstance(d.get("game"), str)` returns False because `game` is a principle-wrapped dict, and none of `experiment`, `honest_verdict`, or `
-- `adversarial_verify.py::_arc_live_claim_text` — Cannot confirm an omitted field name because `_ARC_LIVE_CLAIM_TEXT_KEYS` and downstream matchers are outside this snippet. Within the visible code alone, a principle-annotated multi-line value such as `{"principle": "Run summary", "value": "live\narc-agi-2 evaluation"}` has its newline escaped by dict `repr()` to literal `\n` (`'live\\narc-agi-2 evaluation'`), which silently fails downstream white
-- `adversarial_verify.py::_claims_arc_live_search_win` — {"solve_provenance": {"principle": "provenance distinguishes live agent search from replay", "value": "live_agent_self_discovery"}, "honest_verdict": "arc_search_win_confirmed_3_of_10_tasks_solved"} Because `solve_provenance` uses the project's Principle-Annotated Artifact Fields dict shape, `d.get("solve_provenance") == "live_agent_self_discovery"` evaluates to `False`. Because the headline relie
-- `adversarial_verify.py::_has_measured_arc_live_metric` — {"live_vs_offline_solve_rate_delta": 0.14}` — a plausible measured live ARC comparison metric with a real finite float value that starts with `live_`, yet silently returns `False` because `"_offline" in kl` matches `_offline` inside the key name and executes `continue` before the live-metric branches are reached.
-- `adversarial_verify.py::_has_offline_auroc_metric` — 1. Principle-annotated field (project convention): `{"offline_arc_auroc": {"principle": "Held-out offline ARC AUROC", "value": 0.78}}` — rejected by `_is_finite_number(value)` because `value` is a dict, silently returning `False`. 2. Nested metrics dict: `{"metrics": {"offline_arc_auroc": 0.78}}` or `{"offline_arc_eval": {"auroc": 0.78}}` — never inspected because iteration is flat over top-level 
-- `adversarial_verify.py::_is_intrinsic_reward_downstream_delta_key` — "intrinsic_reward_downstream_delta_pp"`, `"intrinsic_reward_downstream_delta_vs_baseline"`, or `"downstream_accuracy_delta_from_intrinsic_reward"` — realistic artifact keys reporting an intrinsic-reward downstream delta with a trailing unit, comparison, or origin qualifier that silently fail `kl == wanted or kl.endswith(f"_{wanted}")`.
-- `adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta` — - Real measured downstream delta missed (returns `False`): `{"downstream_solve_rate_delta": {"principle": "Measured ARC eval solve-rate delta from intrinsic reward over baseline.", "value": 0.08}}` (and structured per-split/per-seed deltas such as `{"downstream_solve_rate_delta": {"eval": 0.08, "train": 0.12}}` or `{"downstream_solve_rate_deltas": [0.05, 0.08, 0.11]}`). - Unmeasured non-result con
+- `adversarial_verify.py::_has_rising_intrinsic_reward_magnitude` — {"intrinsic_reward_magnitude": {"principle": "measured curiosity bonus magnitude during exploration", "value": 0.42}}` (a Principle-Annotated Artifact Field) and `{"intrinsic_reward_magnitude": [0.05, 0.19, 0.42, 0.81]}` (a rising per-step trajectory list). Both fail `_is_finite_number(nested)` on the matching key, and recursive descent discards the parent key name, causing the function to silentl
+- `adversarial_verify.py::_goal_energy_claim_text` — json { "summary": { "principle": "Empirical claim summary for this run", "value": "Achieved goal\nenergy minimization (goal_energy_met)" } } ``` When `"summary"` is a principle-annotated dict containing a multiline string or delimited token, `str(d.get(key, ""))` outputs Python dict repr: `"{'principle': 'empirical claim summary for this run', 'value': 'achieved goal\\nenergy minimization (goal_en
+- `adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence` — json { "goal_energy_beats_baseline": { "principle": "Held-out ARC comparison of goal-energy solver vs baseline", "value": true }, "goal_energy_delta": { "principle": "Solved-task accuracy minus baseline accuracy", "value": 0.14 }, "goal_energy_delta_eval": 0.14 } ``` Both principle-annotated fields (a documented convention in this project) fail `value is True` and `_is_finite_number(value)` / `flo
+- `adversarial_verify.py::_claims_goal_energy_generation_win` — json { "benchmark": "ARC-AGI", "honest_verdict": "goal_energy_drove_live_generation_arc_breakthrough", "headline": "Goal-energy guided live generation solved 4 ARC evaluation tasks", "baseline_comparison": null } ``` This is a real, high-risk fabrication/overclaim shape: an ARC headline claiming goal-energy drove live generation without structured positive baseline-win evidence (and expressing the
+- `adversarial_verify.py::_has_uniform_energy_ablation_evidence` — 1. Missed by this detector (returns `False` on real ablation evidence): `{"arms": [{"arm": {"principle": "Uniform-energy null control arm for goal-energy ablation", "value": "uniform_energy"}, "accuracy": 0.12}]}` (and similarly `{"arms": ["learned_energy", "uniform_energy"]}`), because `isinstance(nested, str)` rejects both principle-annotated dicts and string lists and recursion loses the `"arm"
+- `adversarial_verify.py::_claim_text` — json { "honest_verdict": { "principle": "Human-reviewed determination of the experiment outcome", "value": "full_llm_eval\ncompleted" } } ``` Because `_claim_text` calls `str(d.get(key, ""))` without unwrapping `"value"`, it returns `"{'principle': 'human-reviewed determination of the experiment outcome', 'value': 'full_llm_eval\\ncompleted'}"`. The leading dict repr breaks `.startswith("full_llm_
+- `adversarial_verify.py::_has_marker` — _has_marker("vllm_a100_inference_run", ("vLLM", "A100"))` (or `_has_marker("qd_archive_elites", ("QD",))`) returns `False` instead of `True`: `text` is lowercased to `"vllm_a100_inference_run"` / `"qd_archive_elites"`, while `marker` is never lowercased, so any mixed-case or uppercase marker silently fails to fire.
+- `adversarial_verify.py::_real_field_values` — A principle-annotated scalar field such as `{"solved_count": {"principle": "Exact-match ARC tasks solved on real evaluation split", "value": 0}}` (or `{"accuracy": {"principle": "Exact-match accuracy on ARC eval tasks", "value": 1.0}}`) queried with `wanted_key="solved_count"` (or `"accuracy"`): `_real_field_values` returns the wrapper dict rather than the underlying `0` or `1.0`, so downstream ch
+- `adversarial_verify.py::_typed_field_values` — {"metric_harness_fixed": {"principle": "Metrics harness must be fixed before claiming solve gains", "value": "Fixed by updating target_levels and disabling break_at_first_win"}}` (as well as `{"metric_harness_fixed": {"principle": "Metrics harness status", "value": None}}` and `{"metric_harness_fixed": {"note": "fixed in runner"}}`), all of which silently pass `_typed_field_values(..., "metric_har
+- `adversarial_verify.py::_iter_real_fields` — 1. **Unlisted / differently cased metadata prose keys leaked as real fields:** `{"inference_substrate_correction_note": "Corrected after offline_arc_descriptor audit", "methodology_note": "Did not use offline_arc_descriptor cache", "Principle": "No offline_arc_descriptor shortcuts allowed"}` Because matching is exact and case-sensitive against `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, metadata prose
+- `adversarial_verify.py::_path_has_marker` — _path_has_marker(path=("metrics", "AUROC"), markers=("AUROC",))` (or any call where a marker contains uppercase letters, such as `markers=("ROC", "AUROC", "NaN", "GPU")`): `_path_text(path).lower()` produces a strictly lowercase string, so `"AUROC" in text` silently evaluates to `False` and misses the exact path it was asked to match.
+- `adversarial_verify.py::_is_arc_generation_or_exploration_artifact` — json { "experiment": "exp_4102_arc_agi_v2_run", "schema": "experiment_result_v1", "honest_verdict": "completed_baseline_ok", "inference_substrate": "local_vllm", "solve_provenance": "direct_eval", "task": "arc_grid_program_generation", "mode": "exploration", "description": "unsupervised environment exploration and synthetic task generation" } ``` This is a genuine ARC generation and exploration ar
+- `adversarial_verify.py::_has_nontrivial_lever_run` — {"lever": "hyperparam_sweep", "elapsed_s": 42.7, "steps": 250, "trials": 12, "attempted": 12, "succeeded": 10}` — a genuine, nontrivial lever run that returns `False` because `elapsed_s`, `steps`, and `trials` are absent from the hardcoded 6-key tuple and integer `"attempted": 12` fails `value is True`.
+- `adversarial_verify.py::_archive_zero_reasons` — A nontrivial lever-run artifact with a top-level or flat archive-zero field such as `{"archive_size": 0}` or `{"summary": {"archive_size": 0}}` (or `{"metrics": {"lever_archive_count": 0}}`). Because `path[:-1]` strips the leaf key (`()` at top level, `("summary",)` under a generic container), `_path_has_marker(path[:-1], _LEVER_ARCHIVE_PATH_MARKERS)` cannot match an archive marker in the leaf nam
+- `adversarial_verify.py::_pool_degenerate_reasons` — 1. `{"lever_pool": {"pre_transform": ["lever_a", "lever_b"], "post_transform": ["lever_a", "lever_b"]}}` (or `original` / `transformed`, `initial` / `final`, `raw` / `filtered`) 2. `{"lever_pool_before": ["lever_a", "lever_b"], "lever_pool_after": ["lever_a", "lever_b"]}` 3. `{"lever_pool": {"pre": [], "post": []}}` 4. `{"lever_pool": {"pre": {"principle": "pool before perturbation", "value": ["le
+- `adversarial_verify.py::_shape_dims` — {"principle": "Record activation tensor shape to detect degenerate collapse", "value": [0, 0]}` (or any principle-annotated shape field such as `{"principle": "Hidden state shape", "value": [1, 1]}`): `_shape_dims` does not unwrap principle-annotated dicts and returns `[]`, causing downstream shape checks to silently skip the degenerate tensor. Likewise, `[None, 0, 768]` or `["batch", 1, 1]` hits 
 
 ### FLAGGED — operator action recommended
-- `adversarial_verify.py::_moat_rigor_claims_win` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_moat_rigor_claims_null` — **REAL_BUG**
-- `adversarial_verify.py::_moat_rigor_uses_naive_sc` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_moat_rigor_has_paired_significance` — **REAL_BUG**
-- `adversarial_verify.py::check_moat_claim_rigor` — **REAL_BUG**
-- `adversarial_verify.py::check_circular_moat_overclaim` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::check_verdict_class_consistency` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_check_terminal_prefix_vs_partial_class` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_arc_claimed_level` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_arc_solve_claim` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_arc_registry_level` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_arc_artifact` — **REAL_BUG**
-- `adversarial_verify.py::_arc_live_claim_text` — **REAL_BUG**
-- `adversarial_verify.py::_claims_arc_live_search_win` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_has_measured_arc_live_metric` — **REAL_BUG**
-- `adversarial_verify.py::_has_offline_auroc_metric` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_is_intrinsic_reward_downstream_delta_key` — **SILENT_NON_FIRING**
-- `adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta` — **REAL_BUG**
+- `adversarial_verify.py::_has_rising_intrinsic_reward_magnitude` — **REAL_BUG**
+- `adversarial_verify.py::_goal_energy_claim_text` — **REAL_BUG**
+- `adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence` — **REAL_BUG**
+- `adversarial_verify.py::_claims_goal_energy_generation_win` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_has_uniform_energy_ablation_evidence` — **REAL_BUG**
+- `adversarial_verify.py::_claim_text` — **REAL_BUG**
+- `adversarial_verify.py::_has_marker` — **REAL_BUG**
+- `adversarial_verify.py::_real_field_values` — **REAL_BUG**
+- `adversarial_verify.py::_typed_field_values` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_iter_real_fields` — **REAL_BUG**
+- `adversarial_verify.py::_path_has_marker` — **REAL_BUG**
+- `adversarial_verify.py::_is_arc_generation_or_exploration_artifact` — **REAL_BUG**
+- `adversarial_verify.py::_has_nontrivial_lever_run` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_archive_zero_reasons` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_pool_degenerate_reasons` — **SILENT_NON_FIRING**
+- `adversarial_verify.py::_shape_dims` — **REAL_BUG**
 
 ---
 
-## adversarial_verify.py::_moat_rigor_claims_win
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-By its name `_moat_rigor_claims_win` (there is no docstring), the function claims to return `True` when an experiment artifact `d` claims a moat win and `False` otherwise.
-
-## FINDINGS
-1. **Field-shape assumption / silent failure on principle-annotated fields (Q1, Class A):** On `if d.get("moat_realized") is True or d.get("verifier_value_added") is True:`, the code uses identity comparison `is True` directly on raw dict values, assuming bare Python booleans. Under the project's Principle-Annotated Artifact Fields convention, either field may be a dict containing principle and value keys; for any such dict (as well as string or integer truthy representations), `is True` evaluates to `False`. If the artifact's text fields do not independently contain a token from `_MOAT_RIGOR_WIN_MARKERS`, `_moat_rigor_claims_win` silently returns `False` and bypasses the moat-rigor check.
-2. **Hardcoded two-key boolean check narrower than its concept (Class B):** The structured-flag branch `if d.get("moat_realized") is True or d.get("verifier_value_added") is True:` stands in for the concept "top-level boolean field declaring that the verifier/moat beat the baseline." Hardcoding only `"moat_realized"` and `"verifier_value_added"` omits equally plausible structured boolean keys for the same concept (such as beats_self_consistency, moat_confirmed, or verifier_wins); unless those keys are also serialized into `_moat_rigor_claim_text(d)` and matched by `_MOAT_RIGOR_WIN_MARKERS`, they silently fail to trigger.
-3. **Null-marker precedence overrides explicit boolean win claims (Q3, Class A):** `if _moat_rigor_claims_null(d):` executes and returns `False` before checking `d.get("moat_realized") is True` or `d.get("verifier_value_added") is True`. While the inline comment justifies null precedence for negated prose tokens like `does_not_beat_self_consistency` containing `beat_self_consistency`, short-circuiting ahead of the explicit boolean flags means an artifact that explicitly asserts `moat_realized` or `verifier_value_added` as `True` while also mentioning a null result for a secondary metric or baseline anywhere in `_moat_rigor_claim_text(d)` is silently treated as not claiming a win.
-4. **Implementation narrower than function name and silent default-False fallback (Q5, Class F):** First, `if not _moat_rigor_positive_delta_items(d):` returns `False` before checking either the boolean flags or `_MOAT_RIGOR_WIN_MARKERS`, so an artifact that explicitly claims a win without delta fields in the schema expected by `_moat_rigor_positive_delta_items(d)` is silently ignored. Second, the terminal `return any(_moat_marker_present(norm, marker) for marker in _MOAT_RIGOR_WIN_MARKERS)` returns `False` for any unrecognized win phrasing or unrecognized field shape, making an unhandled win-claim representation indistinguishable to callers from an honest non-win artifact.
-5. **Unverifiable helpers and non-applicable classes (Q2, Q4, C, D, E, G):** Substring boundary handling inside `_moat_marker_present(norm, marker)` and the definitions of `_MOAT_RIGOR_WIN_MARKERS`, `_moat_rigor_claims_null(d)`, `_moat_rigor_claim_text(d)`, and `_moat_rigor_positive_delta_items(d)` are outside the snippet and cannot be audited here; no numeric threshold comparisons (Q4), hardcoded filesystem write paths (D), tracked-state mutations (E), or pre-work timing computations (G) appear in this function.
-
-## COUNTEREXAMPLE
-```json
-{
-  "delta_vs_self_consistency": 0.08,
-  "honest_verdict": "positive_delta_observed",
-  "moat_realized": {
-    "principle": "True iff verifier-guided search outperforms matched-budget self-consistency",
-    "value": true
-  }
-}
-```
-When `_moat_rigor_positive_delta_items(d)` detects the positive delta and `"positive_delta_observed"` does not match `_MOAT_RIGOR_WIN_MARKERS`, `d.get("moat_realized") is True` evaluates to `False` on the principle-annotated dict, causing `_moat_rigor_claims_win(d)` to silently return `False` (false negative).
-
-## MISSED INPUT
-`"moat_realized": {"principle": "Verifier outperformed self-consistency at matched compute", "value": true}` or `"verifier_value_added": {"principle": "Verifier improved pass@1 over baseline", "value": true}` paired with a verdict string outside `_MOAT_RIGOR_WIN_MARKERS` (e.g. `"positive_delta_observed"`), as well as an equivalent bare boolean flag under a non-enumerated key such as `"beats_self_consistency": true` or `"moat_confirmed": true`.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`d.get("moat_realized") is True or d.get("verifier_value_added") is True` assumes bare Python booleans and silently evaluates to `False` for any field written in the project's principle-annotated dict format, causing `_moat_rigor_claims_win` to miss genuine win claims whenever claim text lacks a token from `_MOAT_RIGOR_WIN_MARKERS`. In addition, gating on `_moat_rigor_claims_null(d)` before checking those explicit boolean flags and enumerating only `"moat_realized"` and `"verifier_value_added"` creates secondary silent-bypass paths where artifacts claiming a moat win are skipped by downstream rigor checks. Unwrapping the field values before boolean inspection is the immediate fix, alongside reviewing null-precedence ordering and structured win-flag coverage.
-
-
-## adversarial_verify.py::_moat_rigor_claims_null
+## adversarial_verify.py::_has_rising_intrinsic_reward_magnitude
 
 **Verdict:** `REAL_BUG`
 
@@ -108,69 +66,31 @@ ADD_FIELD_UNWRAP
 REAL_BUG
 
 ## CLAIM
-The function `_moat_rigor_claims_null` (which has no docstring) claims by name to determine whether an artifact dictionary `d` makes a null-result moat-rigor claim.
+The function `_has_rising_intrinsic_reward_magnitude` claims via its name and docstring `"""Find numeric intrinsic reward / curiosity bonus magnitude evidence."""` to detect numeric evidence of rising intrinsic reward or curiosity bonus magnitude in a nested artifact structure.
 
 ## FINDINGS
-1. Field extraction assumption (Q1 / Class A): `if d.get("moat_retired_bounded") is True:` assumes `moat_retired_bounded` is stored as a bare boolean `True` and applies identity comparison `is True` without unwrapping principle-annotated artifact fields (dicts containing principle and value keys). Under the project's Principle-Annotated Artifact Fields convention, a wrapped boolean whose inner value is true silently fails `is True`, bypassing the structured-flag shortcut and causing a false negative whenever the free-text fallback does not independently match.
-2. Uninspectable external helpers and single-key structured check (Q2, Q3, Class B, Class C): `_moat_rigor_claim_text`, `_moat_rigor_norm`, `_moat_marker_present`, and `_MOAT_RIGOR_NULL_MARKERS` are not defined in this snippet, so word-boundary enforcement, negation blindness, marker-list completeness against the null-claim concept, and pattern redundancy cannot be verified from this function alone; additionally, the structured-flag path inspects only the single literal key `moat_retired_bounded`.
-3. Checked and clear within this snippet: no numeric thresholds or boundary comparisons (Q4), no hardcoded absolute write paths (Class D), no writes to tracked files or artifacts (Class E), no recognizer-chain default disabling a floor check beyond the unwrapped-field fallthrough above (Class F), and no metric computed before the work it measures (Class G).
+1. **Field-shape assumption and silent non-firing on wrapped dicts, numeric lists, and nested summary dicts (Questions 1 & A):** The condition `_is_finite_number(nested)` and `float(nested) > 0.0` assumes a matching `key` always maps directly to a bare scalar number. When `nested` is a principle-annotated wrapper `dict`, a `list` of numeric trajectory values, or a nested summary `dict`, `_is_finite_number(nested)` evaluates to `False`. Execution then recurses via `_has_rising_intrinsic_reward_magnitude(nested)`, which discards the parent `key` context: child keys inside a wrapper or summary `dict` do not contain any marker from `_INTRINSIC_REWARD_MAGNITUDE_KEY_MARKERS`, and bare numbers inside a `list` fall straight through to `return False`. Valid numeric evidence in any of these shapes silently returns `False`.
+2. **Name/implementation mismatch — rising trend is never checked (Questions 4 & 5):** Despite being named `_has_rising_intrinsic_reward_magnitude`, the function tests only `float(nested) > 0.0` on a single scalar. It never compares values across steps/epochs or checks for a positive delta. Any constant positive scalar or collapsing value still above `0.0` returns `True`, while an actual rising trajectory stored as a `list` returns `False`.
+3. **Unbounded substring matching and negation/context blindness (Questions 2 & 3):** `any(marker in kl for marker in _INTRINSIC_REWARD_MAGNITUDE_KEY_MARKERS)` performs raw substring matching on `kl = str(key).lower()` with no word boundaries and no exclusion of negated, zero-count, decay, or hyperparameter/config keys. Any key whose lowercase name contains a marker substring and stores a positive number (such as a configured scale/weight, a decay rate, or a count of steps with zero curiosity bonus) satisfies `float(nested) > 0.0` and falsely returns `True`.
+4. **Case-sensitivity asymmetry on metadata exclusion (Question 2):** `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` runs on the raw `key` before `kl = str(key).lower()`, while the positive check runs on `kl`. A metadata key differing in case bypasses `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` and is still matched via `kl`.
+5. **External symbol opacity, `bool` edge case, and ambiguous fallback (Questions 1, B, C, F):** `_INTRINSIC_REWARD_MAGNITUDE_KEY_MARKERS`, `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, and `_is_finite_number` are defined outside this snippet, so missing concept members (Class B) and redundant/untested markers (Class C) cannot be inspected here; likewise, unless `_is_finite_number` explicitly rejects `bool`, Python's `True` passes `float(nested) > 0.0`. Structurally, the terminal `return False` collapses unrecognized key names and nested/wrapped value shapes into the exact same result as genuinely absent or zero evidence (Class F).
+6. **Classes D, E, G:** Not applicable — the function performs pure in-memory traversal with no file writes, no hardcoded paths, and no runtime measurement.
 
 ## COUNTEREXAMPLE
-{"moat_retired_bounded": {"principle": "Boolean status flag recorded by stage-3 moat sweep", "value": true}, "honest_verdict": "stage3_completed_status_recorded_in_structured_flags"}
-
-Here `d.get("moat_retired_bounded")` returns the principle-annotated dict rather than bare `True`, so `d.get("moat_retired_bounded") is True` evaluates to `False`. Because `honest_verdict` contains no null-claim marker phrase, `_moat_rigor_claims_null(d)` returns `False` instead of `True`.
-
-## MISSED INPUT
-An artifact containing `"moat_retired_bounded": {"principle": "Boolean status flag recorded by stage-3 moat sweep", "value": true}` with `"honest_verdict": "stage3_completed_status_recorded_in_structured_flags"` -- a valid Principle-Annotated Artifact Field representing a true `moat_retired_bounded` flag that silently fails the `is True` check.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-The identity check `if d.get("moat_retired_bounded") is True:` directly violates the project's Principle-Annotated Artifact Fields convention by silently ignoring wrapped boolean dicts whose inner value is true. Unwrapping the field value before comparing with `is True` fixes this false negative while preserving behavior for bare booleans. Substring boundaries, negation handling, and marker coverage in `_moat_marker_present` and `_MOAT_RIGOR_NULL_MARKERS` cannot be audited without their definitions.
-
-
-## adversarial_verify.py::_moat_rigor_uses_naive_sc
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_moat_rigor_uses_naive_sc` claims to detect whether a research artifact `d` relies on a naive (untuned) self-consistency baseline rather than a tuned self-consistency baseline.
-
-## FINDINGS
-1. **Negation and caveat blindness causes silent non-firing via global veto (Question 3, Class A):** `return has_naive and not has_tuned` treats any match of `_TUNED_SC_RE` anywhere in `norm`, `value_norm`, or `path_norm` as an unconditional veto that clears the entire artifact. Because `_TUNED_SC_RE.search(norm)` and `_TUNED_SC_RE.search(value_norm)` match free text with no awareness of negation, refusal, or future-work framing, an artifact that genuinely used naive self-consistency and honestly states in its verdict, limitations, or notes that tuned self-consistency was not run sets `has_tuned = True` and silently returns false. Symmetrically, an artifact that did not use self-consistency at all but notes that naive self-consistency was not attempted sets `has_naive = True` while `has_tuned` stays false, causing a false positive.
-2. **Key-name checks ignore field values and bypass `_moat_rigor_real_fields(d)` (Questions 1 and 3, Class A):** `field_text = _field_name_text(d)` reads keys from the raw dict `d` before `_moat_rigor_real_fields(d)` filters it, and `if _TUNED_SC_RE.search(path_norm):` sets `has_tuned = True` without inspecting `value`. A boolean key set to false, a null placeholder, or a metadata/schema key whose name matches `_TUNED_SC_RE` (for example, recording that tuned self-consistency was skipped or not evaluated) unconditionally sets `has_tuned = True` and silences the check. Likewise, an unpopulated or false-valued key matching `_NAIVE_SC_RE` or the `leaf` set triggers `has_naive = True` without verifying a real measurement exists.
-3. **Hardcoded `leaf` set is narrower than its concept (Class A, Class B):** The literal set containing `"self_consistency_accuracy"`, `"self_consistency_baseline"`, `"delta_vs_sc"`, and `"sc_accuracy"` stands in for the concept "artifact field names holding an unqualified (naive) self-consistency baseline metric or comparison delta." It enumerates only four exact leaf names (three tied specifically to accuracy) and omits realistic metric and naming variants such as solve rate, pass rate, F1, AUROC, score, shorthand baseline keys, or full-word delta keys. Unless `_NAIVE_SC_RE` already matches unqualified self-consistency keys (which would make this `leaf` block redundant under Class C), any naive self-consistency artifact using those names silently falls through to false.
-4. **Principle-annotated wrapper and container-value assumptions (Question 1):** `leaf = path[-1].lower() if path else ""` assumes the semantic field name is always the final element of `path` and is a string. Under the Principle-Annotated Artifact Fields convention (a principle/value wrapper dict), if `_moat_rigor_real_fields(d)` traverses nested dicts without unwrapping them, the final path element for a wrapped `"self_consistency_accuracy"` field becomes "value" instead of `"self_consistency_accuracy"`, bypassing the `leaf` check. Furthermore, `if isinstance(value, str):` ignores non-string values; if `_moat_rigor_real_fields(d)` yields list values (such as a list of baselines or notes) without flattening elements, string items inside lists are skipped.
-5. **Cross-boundary concatenation in `combined = f"{claim_text} {field_text}"` (Question 2):** Concatenating `claim_text` and `field_text` with a single space allows the trailing token of `claim_text` and the leading token of `field_text` to become adjacent in `norm`, creating synthetic multi-word phrases that never existed in either source and can spuriously trigger `_TUNED_SC_RE.search(norm)` or `_NAIVE_SC_RE.search(norm)`.
-6. **Double-covered key-name matching (Class C):** Key names in `d` are matched via `field_text = _field_name_text(d)` in `_NAIVE_SC_RE.search(norm)` and `_TUNED_SC_RE.search(norm)`, and then matched again in the loop via `_NAIVE_SC_RE.search(path_norm)` and `_TUNED_SC_RE.search(path_norm)`. For any keys already emitted by `_field_name_text(d)`, the loop's `path_norm` checks are redundant and deletable without failing tests targeting those keys. (No defects found for Questions 4, D, E, or G; definitions of `_NAIVE_SC_RE`, `_TUNED_SC_RE`, and `_moat_rigor_real_fields(d)` are outside this snippet, so regex word-boundary behavior inside those helpers cannot be verified here.)
-
-## COUNTEREXAMPLE
-```json
-{
-  "method_accuracy": 0.81,
-  "self_consistency_accuracy": 0.72,
-  "tuned_self_consistency_run": false,
-  "honest_verdict": "Beats naive self-consistency baseline by +9pp; tuned self-consistency was not attempted due to compute budget."
-}
-```
-This artifact uses naive self-consistency (`self_consistency_accuracy` sets `has_naive = True`), yet both the false boolean key `tuned_self_consistency_run` (in `field_text` and `path_norm`) and the negated disclaimer `"tuned self-consistency was not attempted"` (in `claim_text` / `value_norm`) match `_TUNED_SC_RE`, setting `has_tuned = True` so `_moat_rigor_uses_naive_sc` returns `False`.
+- False positive (negation/config and non-rising scalar): `{"zero_intrinsic_reward_steps": 500}` or `{"intrinsic_reward_weight": 0.1}` or `{"intrinsic_reward_magnitude": 0.01}` (after collapsing from 1.0). In each case, the lowercase key contains the intrinsic-reward marker substring and the value is `> 0.0`, so the function returns `True`.
+- False negative / silent miss (real rising evidence): `{"intrinsic_reward_magnitude": {"principle": "curiosity bonus magnitude rose over training", "value": 0.42}}` or `{"intrinsic_reward_magnitude": [0.05, 0.19, 0.42, 0.81]}`. Both return `False`.
 
 ## MISSED INPUT
-1. `{"solve_rate": 0.64, "sc_solve_rate": 0.51, "delta_vs_self_consistency": 0.13}` (or `{"sc_baseline": 0.51, "sc_pass_rate": 0.51}`) — real non-accuracy benchmark field names for an unqualified naive self-consistency baseline that are absent from the 4-key `leaf` set (`self_consistency_accuracy`, `self_consistency_baseline`, `delta_vs_sc`, `sc_accuracy`).
-2. `{"self_consistency_baseline": 0.68, "limitation": "Only untuned majority-vote SC was run; tuned self-consistency was not evaluated"}` or `{"self_consistency_accuracy": 0.68, "tuned_sc_evaluated": false}` — real naive-SC artifacts whose caveat or false-valued status key trips `_TUNED_SC_RE` and silently returns `False`.
+`{"intrinsic_reward_magnitude": {"principle": "measured curiosity bonus magnitude during exploration", "value": 0.42}}` (a Principle-Annotated Artifact Field) and `{"intrinsic_reward_magnitude": [0.05, 0.19, 0.42, 0.81]}` (a rising per-step trajectory list). Both fail `_is_finite_number(nested)` on the matching key, and recursive descent discards the parent key name, causing the function to silently return `False`.
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-`_moat_rigor_uses_naive_sc` silently returns false on genuine naive self-consistency artifacts both because any negated caveat or false/null field name matching `_TUNED_SC_RE` sets `has_tuned = True` and globally vetoes detection via `return has_naive and not has_tuned`, and because its four-item `leaf` allowlist only samples accuracy-named keys rather than representing the concept of an unqualified self-consistency baseline. Adding a single token or wrapper will not repair a design that checks raw key names via `_field_name_text(d)` and `path_norm` without inspecting `value` or distinguishing affirmative tuned-SC evidence from negations.
+Because `_is_finite_number(nested)` requires a bare scalar directly under the matching `key` and recursing via `_has_rising_intrinsic_reward_magnitude(nested)` drops parent key context, the function silently returns `False` on principle-annotated wrapper dicts, numeric trajectory lists, and nested summary dicts. At the same time, `any(marker in kl for marker in _INTRINSIC_REWARD_MAGNITUDE_KEY_MARKERS)` combined with `float(nested) > 0.0` never verifies a rising trend and falsely returns `True` on positive hyperparameters, decay factors, or zero-event counts. Fixing only one of these defects leaves the others intact, so the detector needs a redesign that unwraps annotated fields, preserves key context over series and nested summaries, applies bounded non-negated key matching, and actually checks for rising magnitude.
 
 
-## adversarial_verify.py::_moat_rigor_has_paired_significance
+## adversarial_verify.py::_goal_energy_claim_text
 
 **Verdict:** `REAL_BUG`
 
@@ -178,38 +98,141 @@ NEEDS_REDESIGN
 REAL_BUG
 
 ## CLAIM
-No docstring is present; by its name `_moat_rigor_has_paired_significance`, the function claims to determine whether artifact `d` reports valid paired statistical significance evidence.
+`_goal_energy_claim_text` has no docstring; by its name and signature, it claims to extract and concatenate the lowercased goal-energy claim text from artifact dict `d` across the keys in `_GOAL_ENERGY_CLAIM_TEXT_KEYS`.
 
 ## FINDINGS
-1. **Substring-boundary and negation-blindness bug on CI keys (Questions 2, 3, A):** `("paired_ci95" in leaf or "paired_ci_95" in leaf)` checks for an unanchored substring with no token boundary. Negated or opposite field names such as unpaired_ci95, unpaired_ci_95, or non_paired_ci95 literally contain `"paired_ci95"` or `"paired_ci_95"` and set `has_ci = True`, letting an explicitly unpaired interval pass as a paired CI.
-2. **Substring-boundary and context-blindness bug on McNemar keys (Questions 2, 3, A):** `"mcnemar_p" in leaf` has no token boundary and matches unrelated numeric fields whose names begin with or embed that prefix, including mcnemar_pairs (discordant pair count), mcnemar_pair_count, mcnemar_power (statistical power), and configuration/cutoff keys like mcnemar_p_threshold or mcnemar_p_alpha. Because `_is_finite_number(value)` accepts any finite number, these fields set `has_mcnemar = True` without any observed McNemar p-value.
-3. **Pattern list narrower than its concept (Questions 5, B):** The hardcoded substrings `"paired_ci95"`, `"paired_ci_95"`, and `"mcnemar_p"` stand in for the concept of paired statistical significance evidence (paired confidence interval plus paired hypothesis test p-value), but omit realistic members of that concept: paired CI keys with an intervening token or reversed order (paired_bootstrap_ci95, paired_diff_ci95, paired_delta_ci95, ci95_paired, paired_95_ci), modified McNemar p-value keys (mcnemar_exact_p, mcnemar_two_sided_p, p_mcnemar), and all non-McNemar paired tests required for continuous metrics (wilcoxon_p, paired_ttest_p, paired_permutation_p, paired_bootstrap_p), falsely returning `False` on honest paired analyses.
-4. **Rigid CI shape assumption (Question 1):** `isinstance(value, list)` together with `len(value) == 2` and `all(_is_finite_number(item) for item in value)` assumes every paired CI is a bare 2-element list of bare numbers. Dict-shaped intervals (with lower/upper fields), split scalar bound keys, tuples, or lists whose elements are wrapped in principle-annotated dicts are rejected. (Whether `_moat_rigor_real_fields(d)` unwraps principle-annotated dicts at the outer level cannot be determined from this function alone.)
-5. **Missing numeric domain validation (Question 4):** `_is_finite_number(value)` for `"mcnemar_p"` does not enforce the valid probability domain between 0 and 1, so impossible p-values (negative values or numbers greater than 1, including pair counts matched via mcnemar_pairs) set `has_mcnemar = True`. Similarly, the CI branch does not check that the lower bound is less than or equal to the upper bound, so inverted bounds set `has_ci = True`.
-6. **Ancestor-path discarding and cross-subtree decoupling (Questions 3, 5):** `leaf = path[-1].lower() if path else ""` drops all ancestor keys in `path`, making the predicate blind to parent-level context (e.g., config, threshold, or excluded subtrees if yielded by `_moat_rigor_real_fields(d)`). Because `has_ci` and `has_mcnemar` are independent booleans combined only at `return has_ci and has_mcnemar`, a CI from one comparison and a McNemar key from an unrelated subtree satisfy the check together.
-7. **Classes C–G audit:** No hardcoded absolute write targets (D), no tracked-state side effects (E), no pre-work metric computation (G), and no permissive fallback branch (F — the default is `False`, though findings 1 and 2 invert it into a silent pass on spurious substring matches). Neither `"paired_ci95"` nor `"paired_ci_95"` subsumes the other, so neither branch is structurally redundant (C, test suite not provided).
+1. **Field-shape assumption / missing principle-dict unwrap (Q1, Q3):** `str(d.get(key, ""))` assumes every field value is a bare string or scalar and never unwraps Principle-Annotated Artifact Fields (dicts with principle and value entries), lists, or nested dicts. When a field uses the principle/value wrapper, converting the whole dict to a string causes two opposing failures: (a) **false positives via principle leakage**, because the explanatory principle text (which often describes forbidden claims or negated conditions) is concatenated into the returned claim text alongside the actual value; and (b) **false negatives via repr corruption**, because Python dict stringification applies repr to nested strings, turning embedded newlines/tabs into literal backslash-n / backslash-t escape sequences and attaching single quotes, colons, commas, and braces directly to words, which breaks whitespace-regex and token-boundary matching downstream.
+2. **Explicit null fields serialized as literal "none" (Q1):** `d.get(key, "")` only falls back to `""` when `key` is absent from `d`. If `key` is present with a null/None value, `str(d.get(key, ""))` injects the literal word "none" into the joined string rather than omitting it.
+3. **Flat top-level allowlist scope (Q5, Class B):** `for key in _GOAL_ENERGY_CLAIM_TEXT_KEYS` combined with `d.get(key, "")` stands in for the concept of "all artifact fields that may state a goal-energy claim", but restricts extraction to a hardcoded flat list of top-level keys. Because the definition of `_GOAL_ENERGY_CLAIM_TEXT_KEYS` is not included in this snippet, its specific omitted key names cannot be audited here, but any claim stored under a newly coined top-level key or inside a nested object not listed in `_GOAL_ENERGY_CLAIM_TEXT_KEYS` is silently ignored (returning whitespace-only text indistinguishable from an artifact with no claim).
+4. **Other audit classes (Q2, Q4, C–G):** No substring matching, numeric thresholds, hardcoded paths, filesystem writes, or timing measurements exist inside `_goal_energy_claim_text` itself.
 
 ## COUNTEREXAMPLE
 ```json
 {
-  "comparison_mode": "unpaired_fallback",
-  "unpaired_ci95": [0.41, 0.59],
-  "mcnemar_pairs": 18
+  "honest_verdict": {
+    "principle": "Must not claim goal_energy_met or goal energy reduction unless measured on a real energy landscape run",
+    "value": "blocked_no_energy_run"
+  },
+  "notes": null
 }
 ```
-`"paired_ci95" in "unpaired_ci95"` is `True` with a 2-element list of finite numbers (`has_ci = True`), and `"mcnemar_p" in "mcnemar_pairs"` is `True` with a finite number (`has_mcnemar = True`), so `_moat_rigor_has_paired_significance` returns `True` despite the artifact having neither a paired confidence interval nor a McNemar p-value.
+Assuming `honest_verdict` and `notes` are in `_GOAL_ENERGY_CLAIM_TEXT_KEYS`, `_goal_energy_claim_text(d)` returns `"{'principle': 'must not claim goal_energy_met or goal energy reduction unless measured on a real energy landscape run', 'value': 'blocked_no_energy_run'} none"`. An honest artifact whose actual verdict is `"blocked_no_energy_run"` now has `"goal_energy_met"` and `"goal energy reduction"` injected from its `"principle"` annotation (causing downstream goal-energy claim checks to falsely fire) plus a spurious `"none"` from `"notes": null`.
 
 ## MISSED INPUT
-An artifact lacking paired significance that contains `{"unpaired_ci95": [0.41, 0.59], "mcnemar_p_threshold": 0.05}` (or `{"unpaired_ci95": [0.41, 0.59], "mcnemar_pairs": 18}`): the function should return `False` so the rigor check flags the missing paired CI and missing McNemar p-value, but both substring checks spuriously fire and it silently returns `True`. Conversely, honest paired-significance artifacts using `{"paired_bootstrap_ci95": [0.04, 0.16], "mcnemar_exact_p": 0.004}` or `{"paired_diff_ci95": [0.02, 0.11], "wilcoxon_p": 0.008}` are missed by the narrow key patterns and falsely return `False`.
+```json
+{
+  "summary": {
+    "principle": "Empirical claim summary for this run",
+    "value": "Achieved goal\nenergy minimization (goal_energy_met)"
+  }
+}
+```
+When `"summary"` is a principle-annotated dict containing a multiline string or delimited token, `str(d.get(key, ""))` outputs Python dict repr: `"{'principle': 'empirical claim summary for this run', 'value': 'achieved goal\\nenergy minimization (goal_energy_met)'}"`. The newline between `"goal"` and `"energy"` becomes the literal two-character sequence `\n` (failing regexes like `r"goal\s+energy"`), and surrounding quotes/braces are welded onto tokens (e.g. `"'achieved"`, `"(goal_energy_met)'}"`), causing whitespace-split or boundary-sensitive claim detectors to silently miss the claim. (Separately, any claim placed under a top-level or nested key omitted from `_GOAL_ENERGY_CLAIM_TEXT_KEYS` is missed entirely, though the exact key list is outside the provided snippet.)
+
+## RECOMMENDATION
+ADD_FIELD_UNWRAP
+
+## RATIONALE
+`str(d.get(key, ""))` directly reproduces the project's documented field-shape assumption bug by stringifying raw values from `d` instead of unwrapping principle-annotated dicts, flattening containers, and skipping null values. This simultaneously causes false positives (when principle documentation text mentions goal-energy terms on an honest negative artifact) and false negatives (when dict repr escapes newlines/quotes and glues punctuation onto claim tokens). Replacing `str(d.get(key, ""))` with a proper field-unwrapping helper that extracts values and drops missing/null entries fixes the defect cleanly.
+
+
+## adversarial_verify.py::_has_positive_goal_energy_baseline_win_evidence
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+`_has_positive_goal_energy_baseline_win_evidence` claims to inspect an artifact dictionary `d` and return `True` if and only if it contains positive numeric or boolean evidence that a goal-energy method beat its baseline.
+
+## FINDINGS
+1. **Field-shape assumption fails on principle-annotated dicts (Question 1):** Inside `for key, value in d.items():`, raw `value` is never unwrapped. In the boolean branch, `value is True` is unconditionally false when the field is stored as a principle-annotated dict wrapping a boolean value. In the numeric branch, `_is_finite_number(value)` either silently rejects a principle-annotated dict wrapping a positive float (causing a false negative), or if `_is_finite_number(value)` unwrapped dicts, the immediately following `float(value) > 0.0` would raise a runtime type error on the dict. Additionally, `d.items()` and `_finite_float(d, goal_key)` only read top-level entries of `d`, silently ignoring win evidence nested inside sub-dicts.
+2. **Unbounded substring matching and negation blindness (Questions 2 & 3):** `any(marker in kl for marker in _GOAL_ENERGY_BEATS_BASELINE_KEY_MARKERS)` combined with `and value is True` performs a raw substring check `marker in kl` with no word boundaries and no negation filtering. Any boolean key containing a marker as a substring alongside a negation prefix or failure suffix (asserting that goal-energy did not beat the baseline or that the win check failed or was skipped) satisfies `marker in kl` and `value is True`, causing the function to `return True` on explicit negative evidence.
+3. **Arbitrary prefix acceptance and trailing-qualifier rejection on delta keys (Questions 2, 3, & B):** `kl == wanted or kl.endswith(f"_{wanted}")` permits any arbitrary prefix before an underscore and the stem. Positive non-evidence values — such as minimum thresholds, target requirements, expected deltas, null controls, or sign-inverted metrics — match `kl.endswith(f"_{wanted}")` and `float(value) > 0.0`, falsely triggering `return True`. Conversely, genuine delta keys carrying a trailing qualifier (such as a split, unit, or aggregation suffix) fail `kl.endswith(f"_{wanted}")` and are silently missed.
+4. **Case-sensitivity mismatch on metadata exclusion (Questions 1 & 2):** `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` tests raw `key` before `kl = str(key).lower()`, whereas both matching rules inspect lowercased `kl`. Any descriptor metadata key serialized with uppercase or mixed-case characters bypasses the exclusion guard and is evaluated as evidence.
+5. **Closed pattern lists narrower than their concepts (Questions 5, A, & B):** The function approximates open-ended artifact concepts — positive goal-energy deltas, boolean win flags, comparable goal-energy/baseline metric pairs, and non-evidence metadata keys — using four hardcoded collections (`_GOAL_ENERGY_POSITIVE_DELTA_KEYS`, `_GOAL_ENERGY_BEATS_BASELINE_KEY_MARKERS`, `_GOAL_ENERGY_BASELINE_PAIRS`, and `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`). Valid evidence using unlisted key names, trailing qualifiers, nested dicts, or principle-annotated wrappers falls through to `return False`, which callers cannot distinguish from an artifact with verified zero or negative results. (Classes C, D, E, F, and G: no absolute write paths, tracked-state mutations, or pre-work timing metrics exist in this read-only helper; `return False` is fail-closed for an evidence-existence predicate rather than a default-pass, though false `return True` from findings 2 and 3 disables downstream gating; redundancy among individual entries inside the unseen constant collections cannot be confirmed from this snippet alone.)
+
+## COUNTEREXAMPLE
+```json
+{
+  "goal_energy_beats_baseline_not_met": true,
+  "min_required_goal_energy_delta": 0.05
+}
+```
+Assuming `_GOAL_ENERGY_BEATS_BASELINE_KEY_MARKERS` contains a marker such as `"beats_baseline"` or `"goal_energy_beats_baseline"`, `"goal_energy_beats_baseline_not_met": true` satisfies `marker in kl` and `value is True`, returning `True` despite explicitly asserting failure and suppressing downstream fabrication checks. Likewise, for any stem `<wanted>` in `_GOAL_ENERGY_POSITIVE_DELTA_KEYS` (e.g., `"goal_energy_delta"`), `"min_required_<wanted>": 0.05` satisfies `kl.endswith(f"_{wanted}")` and `float(value) > 0.0`, mistaking a configuration threshold for an observed win.
+
+## MISSED INPUT
+```json
+{
+  "goal_energy_beats_baseline": {
+    "principle": "Held-out ARC comparison of goal-energy solver vs baseline",
+    "value": true
+  },
+  "goal_energy_delta": {
+    "principle": "Solved-task accuracy minus baseline accuracy",
+    "value": 0.14
+  },
+  "goal_energy_delta_eval": 0.14
+}
+```
+Both principle-annotated fields (a documented convention in this project) fail `value is True` and `_is_finite_number(value)` / `float(value) > 0.0` because raw `value` is a dict rather than an unwrapped scalar, and `"goal_energy_delta_eval"` fails `kl.endswith(f"_{wanted}")` due to the trailing `_eval` qualifier, causing the function to silently return `False` on genuine positive win evidence.
 
 ## RECOMMENDATION
 NEEDS_REDESIGN
 
 ## RATIONALE
-The unanchored substring checks `("paired_ci95" in leaf or "paired_ci_95" in leaf)` and `"mcnemar_p" in leaf` allow opposite or non-evidence fields to satisfy `_moat_rigor_has_paired_significance`, causing the rigor gate to silently approve artifacts that lack paired significance. Simultaneously, the narrow literal key checks, rigid `isinstance(value, list)` CI shape requirement, missing numeric range validation, and discarding of ancestor `path` segments both reject honest paired-significance conventions and accept nonsensical or cross-subtree values. A single boundary or token patch fixes only one side; the check needs token-bounded concept matching across paired CI and paired test families, probability and interval-ordering validation, and co-location within the same comparison scope.
+The function fails in both directions on realistic project artifacts: it misses honest positive evidence whenever values use principle-annotated dicts (`value is True` and `float(value) > 0.0` never unwrap raw `value`) or trailing key qualifiers, and it falsely returns `True` on negated boolean keys (`marker in kl` without boundaries or negation checks) and threshold-prefixed delta keys (`kl.endswith(f"_{wanted}")`). Because fixing this requires field unwrapping, polarity- and boundary-aware key matching, case-consistent `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` filtering, and structured or nested evidence extraction rather than a single token or boundary patch, the detector needs redesign.
 
 
-## adversarial_verify.py::check_moat_claim_rigor
+## adversarial_verify.py::_claims_goal_energy_generation_win
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`_claims_goal_energy_generation_win` claims to return `True when an ARC headline claims goal-energy drove live generation.`
+
+## FINDINGS
+1. **Implementation contradicts docstring and silently drops unbacked headline claims (Q5, Class A, Class F):** The docstring states `True when an ARC headline claims goal-energy drove live generation.`, yet the function ends with `return _has_positive_goal_energy_baseline_win_evidence(d)`. In a fabrication detector, gating claim detection on the presence of positive baseline-win evidence is inverted: an ARC artifact whose headline fabricates or overclaims a goal-energy live-generation win without structured positive baseline evidence (or with metrics stored under non-standard or wrapped keys) returns `False`. That `False` is indistinguishable to callers from an artifact that made no such claim, silently disabling downstream checks.
+2. **Context-blind and negation-blind veto causes silent non-firing (Q3, Class A):** `if any(marker in text for marker in _GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS):` followed by `return False` unconditionally suppresses detection whenever a diagnostic or null marker appears anywhere in `text`, with zero clause or negation awareness. Any ARC headline or summary that genuinely claims goal-energy drove live generation while contrasting against a null baseline, contrasting against earlier diagnostic-only runs, or noting zero regressions is silently vetoed. Conversely, negative claims phrased outside `_GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS` are not recognized as negations by this function.
+3. **Unbounded substring matching across all four marker checks (Q2):** All four checks use raw `marker in text` without word boundaries or tokenization (`if not any(marker in text for marker in _GOAL_ENERGY_CONTEXT_MARKERS):`, `if any(marker in text for marker in _GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS):`, `if not any(marker in text for marker in _GOAL_ENERGY_GENERATION_MARKERS):`, and `if not any(marker in text for marker in _GOAL_ENERGY_WIN_MARKERS):`). Any short marker token can match inside an unrelated longer word, causing either false vetoes via `_GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS` (silent non-firing) or spurious hits on the three positive gates.
+4. **Closed conjunctive marker lists narrower than their natural-language concepts (Class B):** `_GOAL_ENERGY_CONTEXT_MARKERS` stands in for any mention of goal-energy guidance, `_GOAL_ENERGY_GENERATION_MARKERS` stands in for any description of live candidate generation, `_GOAL_ENERGY_WIN_MARKERS` stands in for any claim of improved performance or task solves, and `_GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS` stands in for any disclaimer that the run was diagnostic-only or null. Because all three positive lists must hit simultaneously while the fourth does not, any plausible headline that states a win via raw solve counts or wording omitted from even one list silently returns `False`.
+5. **Unverifiable delegated helpers and non-applicable classes (Q1, Q4, Classes C, D, E, G):** Dict field extraction, principle/value unwrapping, numeric thresholds, and individual token definitions live outside this snippet in `_is_arc_artifact(d)`, `_goal_energy_claim_text(d)`, `_has_positive_goal_energy_baseline_win_evidence(d)`, `_GOAL_ENERGY_CONTEXT_MARKERS`, `_GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS`, `_GOAL_ENERGY_GENERATION_MARKERS`, and `_GOAL_ENERGY_WIN_MARKERS`, so field-shape handling (Q1), threshold operators (Q4), and per-token redundancy (Class C) cannot be audited from this function alone. This function is a pure boolean predicate with no file paths, writes, or inline timing computation, so Classes D, E, and G do not apply directly here.
+
+## COUNTEREXAMPLE
+```json
+{
+  "benchmark": "ARC-AGI",
+  "honest_verdict": "goal_energy_live_generation_beats_null_baseline_unlike_prior_diagnostic_runs",
+  "summary": "Goal-energy drove live generation on ARC and outperformed the null baseline (+3 tasks solved), moving beyond earlier diagnostic-only ablations.",
+  "baseline_solved": 2,
+  "goal_energy_solved": 5
+}
+```
+Despite explicitly claiming a goal-energy live-generation win and carrying positive baseline evidence, the contrastive reference to the null baseline and prior diagnostic runs triggers the context-blind substring veto and misclassifies the artifact as False.
+
+## MISSED INPUT
+```json
+{
+  "benchmark": "ARC-AGI",
+  "honest_verdict": "goal_energy_drove_live_generation_arc_breakthrough",
+  "headline": "Goal-energy guided live generation solved 4 ARC evaluation tasks",
+  "baseline_comparison": null
+}
+```
+This is a real, high-risk fabrication/overclaim shape: an ARC headline claiming goal-energy drove live generation without structured positive baseline-win evidence (and expressing the win via a task solve count rather than a canned win token). It directly matches the docstring's target concept, yet fails the final baseline-evidence gate (and potentially the win-marker gate) and silently returns False.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_claims_goal_energy_generation_win` chains five `return False` exits—three conjunctive raw `marker in text` checks, a context-blind substring veto on `_GOAL_ENERGY_DIAGNOSTIC_OR_NULL_MARKERS`, and a final `_has_positive_goal_energy_baseline_win_evidence(d)` gate—so unbacked headline claims, contrastive mentions of null or diagnostic baselines, and non-enumerated phrasings all silently return `False`. Because an unsupported headline claim is the exact fabrication risk a verifier must flag rather than exempt, claim detection must be decoupled from structured baseline evidence and rebuilt with boundary- and clause-aware matching.
+
+
+## adversarial_verify.py::_has_uniform_energy_ablation_evidence
 
 **Verdict:** `REAL_BUG`
 
@@ -217,171 +240,79 @@ The unanchored substring checks `("paired_ci95" in leaf or "paired_ci_95" in lea
 REAL_BUG
 
 ## CLAIM
-`check_moat_claim_rigor` claims to enforce oracle distinctness, a tuned-SC baseline, headroom control, and paired significance on artifacts making verifier-moat, beats-SC, or verifier-value-added claims.
+`_has_uniform_energy_ablation_evidence` claims to recursively inspect an artifact structure and `Find real uniform/random-energy ablation fields outside principle prose.`
 
 ## FINDINGS
-1. **Field extraction assumption — missing unwrap of principle-annotated dicts (Question 1, critical false positive):** `verifier_is_oracle = d.get("verifier_is_oracle")` followed by `if verifier_is_oracle is not False:` assumes the field is always a bare Python boolean at the top level of `d`. Under the project's Principle-Annotated Artifact Fields convention, an honest artifact that wraps the boolean in a principle/value dict causes `verifier_is_oracle is not False` to evaluate true and falsely appends a `severity="critical"` flag marking honest work as circular and headline-ineligible. Additionally, `d.get("verifier_is_oracle")` only inspects the top-level dict `d`, whereas `for path, value in _moat_rigor_positive_delta_items(d)` indicates related moat-rigor fields can live at nested paths.
-2. **Default fall-through silently disables headroom and paired-significance checks (Classes A and F, silent non-firing):** After `_moat_rigor_claims_relevant(d)` accepts an artifact and `headroom_ok, headroom_detail = _moat_rigor_headroom_state(d)` computes `headroom_ok`, the function only checks `not headroom_ok` inside `if is_win and not headroom_ok:` and `if _moat_rigor_claims_null(d) and not headroom_ok:`, and only checks paired significance inside `if is_win and not _moat_rigor_has_paired_significance(d):`. There is no fallback branch when a relevant moat/verifier-value-added claim matches neither `_moat_rigor_claims_win(d)` nor `_moat_rigor_claims_null(d)`: a failing `headroom_ok` is silently discarded and zero flags are appended, making an unverified claim indistinguishable from a genuine pass.
-3. **Severity mismatch on tuned-SC baseline enforcement (Question 5):** The docstring claims to enforce the full anti-trap contract including a tuned-SC baseline, yet `_moat_rigor_uses_naive_sc(d)` only emits `severity="warn"` (while oracle distinctness, win headroom, and paired significance emit `severity="critical"`), and it checks for naive-SC usage rather than positively requiring tuned-SC evidence the way `if is_win and not _moat_rigor_has_paired_significance(d):` does.
-4. **Delegated helpers not inspectable here (Questions 2–4, Classes B and C):** Substring matching, negation handling, numeric boundary comparisons, and pattern lists live inside seven helper functions not provided in this snippet (`_moat_rigor_claims_relevant(d)`, `_moat_rigor_uses_naive_sc(d)`, `_moat_rigor_claims_win(d)`, `_moat_rigor_headroom_state(d)`, `_moat_rigor_positive_delta_items(d)`, `_moat_rigor_has_paired_significance(d)`, and `_moat_rigor_claims_null(d)`), so defects inside those helpers cannot be ruled out from this code alone.
-5. **Classes D, E, and G:** No hardcoded absolute write targets, no side-effect mutations of tracked files, and no metrics computed before the work they measure appear in this function.
+1. **Field-shape assumption breaks Principle-Annotated Artifact Fields and lists on arm-name keys (Q1, A):** The second branch requires `kl in _GOAL_ENERGY_ABLATION_ARM_NAME_KEYS` and `isinstance(nested, str)`. When an arm-name field is wrapped in the project's principle/value `dict` convention or holds a `list` of arm names, `isinstance(nested, str)` evaluates to `False`. The fallback `if _has_uniform_energy_ablation_evidence(nested):` then loses the parent arm-name key `kl`: inside the wrapper `dict`, the principle key is skipped as metadata, the generic value key is not an arm-name or ablation-key marker, and recursing onto the bare string value hits the terminal `return False`. Honest artifacts using principle-annotated arm fields are silently missed.
+2. **Presence-only `nested is not None` treats wrapped nulls, falsy values, empty containers, and negative statuses as real evidence (Q1, Q3, Q5, A):** In the first branch, `any(marker in kl for marker in _GOAL_ENERGY_ABLATION_KEY_MARKERS)` paired only with `and nested is not None` immediately executes `return True` without unwrapping or inspecting `nested`. A principle-annotated field whose wrapped value is `None` is itself a non-`None` `dict`, so it returns `True`. Likewise, a boolean `False`, zero count, empty string, empty container, or explicit status string stating the ablation was skipped or not run all satisfy `nested is not None` and return `True`, contradicting the docstring claim to `Find real uniform/random-energy ablation fields outside principle prose.` and causing any enclosing gate to silently pass an artifact that ran no ablation.
+3. **Unbounded substring matching and negation blindness on keys and arm values (Q2, Q3):** Both `marker in kl` and `marker in nested.lower()` perform raw substring matching with no word/token boundaries and no negation checks. An arm string naming the opposite condition (e.g., non-uniform energy or a string noting that uniform-energy ablation was not run) matches via `marker in nested.lower()`. Likewise, a key describing absence or deferred work (containing an ablation marker alongside a missing/skipped/todo affix) matches `marker in kl` and returns `True` whenever `nested is not None`.
+4. **Case-sensitive metadata exclusion and narrow hardcoded marker sets (Q5, B):** `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` checks raw `key` before `kl = str(key).lower()`, so capitalized metadata keys bypass the skip check and are subsequently matched via `kl`. Structurally, four enumerated sets (`OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, `_GOAL_ENERGY_ABLATION_KEY_MARKERS`, `_GOAL_ENERGY_ABLATION_ARM_NAME_KEYS`, `_GOAL_ENERGY_ABLATION_ARM_VALUE_MARKERS`) stand in for open-ended concepts (all non-evidence prose keys, all ablation-evidence keys, all arm-label keys, and all uniform/random control labels): any unlisted prose/verdict/note key can falsely trigger a match, while any real ablation using a synonym outside those sets falls through to `return False`.
+5. **Other audited classes (Q4, C, D, E, F, G):** No numeric thresholds or off-by-one boundaries exist in this snippet (Q4); no provably dead or double-covered branch is visible without the external constant definitions (C); and the function is a pure read-only traversal with no hardcoded write paths, tracked-state mutations, or pre-work timing measurements (D, E, G). For class F, the terminal `return False` reports absence of evidence rather than bypassing a check, whereas the fail-open defect is the first branch's permissive `nested is not None`.
+
+## COUNTEREXAMPLE
+`{"uniform_energy_ablation": {"principle": "Null control comparing uniform energy against learned goal energy", "value": None}, "uniform_energy_ablation_completed": False, "arm": "non_uniform_energy"}`
+Each of these three fields independently causes `_has_uniform_energy_ablation_evidence` to return `True` despite containing zero real ablation evidence: the wrapper dict satisfies `nested is not None` even though its value is `None`; `False` satisfies `nested is not None`; and `"non_uniform_energy"` matches a `"uniform_energy"` marker as a raw substring.
+
+## MISSED INPUT
+1. Missed by this detector (returns `False` on real ablation evidence): `{"arms": [{"arm": {"principle": "Uniform-energy null control arm for goal-energy ablation", "value": "uniform_energy"}, "accuracy": 0.12}]}` (and similarly `{"arms": ["learned_energy", "uniform_energy"]}`), because `isinstance(nested, str)` rejects both principle-annotated dicts and string lists and recursion loses the `"arm"` / `"arms"` key context.
+2. Missed by the enclosing ablation gate (returns `True` when no ablation ran, causing silent non-firing): `{"uniform_energy_ablation_status": "not_run_budget_exhausted"}`, `{"uniform_energy_ablation_results": []}`, or `{"uniform_energy_ablation": {"principle": "Required uniform-energy control", "value": None}}`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_has_uniform_energy_ablation_evidence` fails in both directions on standard Carnot artifact shapes: `isinstance(nested, str)` silently drops principle-annotated arm-name dicts and string lists, while `nested is not None` treats wrapped `None`, `False`, empty containers, and negative status strings as real ablation evidence. Combined with unbounded, negation-blind substring checks in `marker in kl` and `marker in nested.lower()` and case-sensitive `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:`, a single-point patch is insufficient; the function needs principle-field unwrapping, substantive non-negated value validation, and boundary-aware matching.
+
+
+## adversarial_verify.py::_claim_text
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+No docstring is present; by name and signature, `_claim_text` claims to extract and normalize the lowercase claim text from the specified `keys` of artifact dictionary `d`.
+
+## FINDINGS
+1. Field extraction assumption — fails to unwrap Principle-Annotated Artifact Fields (Question 1): `str(d.get(key, ""))` assumes every field value in `d` is a bare string or scalar. Under the project's Principle-Annotated Artifact Fields convention, any field may be a dict with principle and value entries. Calling `str(d.get(key, ""))` on such a dict serializes the entire Python dict repr (including the principle prose, dict keys, braces, colons, and quotes) into the returned string. This causes both false positives via context blindness (Question 3), because negated or explanatory phrases in the principle metadata are merged into the claim text as if they were the artifact's claim, and silent non-firing (Class A), because repr punctuation and escaped characters wrap and alter the actual value.
+2. Field extraction assumption — explicit None values inject the literal word "none" (Question 1): `d.get(key, "")` only returns `""` when `key` is missing from `d`. When `key` is present with a JSON null (Python None) value, `d.get(key, "")` returns None, and `str(d.get(key, ""))` followed by `.lower()` emits the literal token "none" into the claim text instead of treating the field as empty.
+3. Field extraction assumption — list or nested container values emit raw Python repr (Question 1): when a field under `key` is a list of strings or a nested dict, `str(d.get(key, ""))` produces Python repr syntax with brackets, quotes, and commas attached directly to tokens rather than unwrapping and joining text elements, breaking downstream whitespace-token or boundary checks.
+4. Implementation vs. name (Question 5): `_claim_text` returns stringified Python reprs of raw field values rather than unwrapped claim text, mixing metadata prose, repr punctuation, and "none" placeholders into the output. (Questions 2 and 4 and Classes B–G do not apply directly to this two-line helper, which contains no regex/substring matcher, numeric threshold, hardcoded pattern list, path I/O, or timing logic.)
 
 ## COUNTEREXAMPLE
 ```json
 {
-  "honest_verdict": "beats_sc_with_headroom_and_paired_significance",
-  "verifier_is_oracle": {
-    "principle": "verifier must be distinct from the evaluation oracle to avoid circular moat claims",
-    "value": false
+  "honest_verdict": {
+    "principle": "Records the verified outcome to distinguish honest cpu runs from fabricated gpu_training claims",
+    "value": "cpu_only_check_passed"
   },
-  "tuned_sc_accuracy": 0.52,
-  "oracle_at_k": 0.78,
-  "headroom_present": true,
-  "flips": 14,
-  "verifier_value_added": 0.11,
-  "paired_ci95": [0.04, 0.18],
-  "mcnemar_p": 0.008
+  "inference_substrate": null
 }
 ```
-This honest, headroom-controlled, statistically significant artifact follows the project's Principle-Annotated Artifact Fields convention for `verifier_is_oracle`. Because `check_moat_claim_rigor` checks `verifier_is_oracle is not False` without unwrapping the dict, it falsely emits a `critical` flag quarantining honest work.
+Calling `_claim_text(d, ("honest_verdict", "inference_substrate"))` returns:
+`"{'principle': 'records the verified outcome to distinguish honest cpu runs from fabricated gpu_training claims', 'value': 'cpu_only_check_passed'} none"`
+This falsely injects `"gpu_training"` from the principle explanation and `"none"` from the JSON `null` field into the claim text, while wrapping the actual verdict in Python repr quotes and braces.
 
 ## MISSED INPUT
 ```json
 {
-  "honest_verdict": "partial_verifier_value_added_moat_evidence_mixed_across_splits",
-  "verifier_is_oracle": false,
-  "tuned_sc_accuracy": 0.88,
-  "oracle_at_k": 0.91,
-  "headroom_present": false,
-  "flips": 0
-}
-```
-A moat/verifier-value-added artifact that passes `_moat_rigor_claims_relevant(d)` with `verifier_is_oracle: false` and no headroom (`headroom_present: false`, `oracle_at_k - tuned_sc_accuracy = 0.03 < 0.10`, `flips: 0`), but whose mixed/hedged framing triggers neither `_moat_rigor_claims_win(d)` nor `_moat_rigor_claims_null(d)`, has its failing `headroom_ok` state silently dropped with zero flags—indistinguishable from a valid headroom-controlled pass.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`check_moat_claim_rigor` performs a raw `verifier_is_oracle = d.get("verifier_is_oracle")` lookup and strict identity check `if verifier_is_oracle is not False:`, which guarantees a `severity="critical"` false positive on any honest artifact using the project's principle-annotated field wrapper. Unwrapping principle-annotated values (and adding a fallback flag when `not headroom_ok` holds for a relevant claim where neither `is_win` nor `_moat_rigor_claims_null(d)` triggers) fixes both the deterministic false positive and the silent headroom fall-through.
-
-
-## adversarial_verify.py::check_circular_moat_overclaim
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Enforces that every moat or gate-flipping artifact declares `verifier_is_oracle: bool` and flags circular or undeclared claims because a circular verifier must not headline a moat or flip a gate.
-
-## FINDINGS
-1. **Unwrapped field extraction assumption (Q1):** `vio = d.get("verifier_is_oracle")` reads the raw value without unwrapping a principle-annotated artifact dict, then tests it with strict identity checks (`vio is not False`, `vio is None`, `vio is True`). This breaks in both directions:
-   - **False positive (critical) on gate-flips:** When `_flips_gate(d)` is true and `verifier_is_oracle` is stored as a principle-annotated dict wrapping `False`, `vio is not False` evaluates true and appends a `severity="critical"` `CIRCULAR_MOAT_OVERCLAIM` flag on an honest, non-circular artifact.
-   - **Silent non-firing (false negative) on moat claims:** When `_claims_moat(d)` is true and `_flips_gate(d)` is false, a principle-annotated dict wrapping `True` or `None` fails both `elif vio is None:` and `elif vio is True:` and exits with zero flags.
-2. **Default branch disables the check / narrow value enumeration (Class A, Class B, Class F):** For moat claims where `_flips_gate(d)` is false, the branch chain enumerates only `elif vio is None:` and `elif vio is True:` with no fallback branch. The concept being guarded is any non-`False` value (as the first branch already expresses via `vio is not False`), not just the two singletons `None` and `True`. Any other value -- a principle-annotated dict wrapping `True` or `None`, a string spelling of true, a hybrid/partial label, an integer, or a list -- hits the implicit fall-through and silently passes, indistinguishable in output from a verified `False`.
-3. **Docstring vs. implementation mismatch (Q5):** The docstring states `Every moat/gate claim must declare` `verifier_is_oracle: bool` and that where the verifier is the oracle, `it must NOT headline a moat or flip a gate`. In practice, non-`bool` values on moat-only claims are silently accepted rather than flagged, and only `_flips_gate(d) and vio is not False` produces `severity="critical"` (while its detail text says `Artifact flips a gate/headlines a moat`, moat-only claims only get `severity="warn"` when `vio` is bare `None` or `True`, and no flag at all for any other value).
-4. **Other audited classes:** No direct substring/regex matching (Q2), free-text negation scanning (Q3), numeric boundary comparisons (Q4), redundant/deletable branches (Class C), hardcoded absolute paths (Class D), tracked-state writes (Class E), or pre-work metric computations (Class G) appear in this function body; any free-text matching resides in `_claims_moat(d)` and `_flips_gate(d)`, which are outside the provided code.
-
-## COUNTEREXAMPLE
-False positive on an honest, oracle-distinct gate-flipping artifact using the Principle-Annotated Artifact Fields convention (with `_flips_gate(d)` returning True):
-
-```json
-{
-  "honest_verdict": "diffusiongemma_gate_met_with_learned_energy_verifier",
-  "verifier_is_oracle": {
-    "principle": "Circularity / Oracle-Distinctness Discipline",
-    "value": false
+  "honest_verdict": {
+    "principle": "Human-reviewed determination of the experiment outcome",
+    "value": "full_llm_eval\ncompleted"
   }
 }
 ```
-
-`vio = d.get("verifier_is_oracle")` returns the dict, `vio is not False` evaluates True, and the guard emits a `severity="critical"` `CIRCULAR_MOAT_OVERCLAIM` flag despite `value` being `false`.
-
-## MISSED INPUT
-A moat-claiming (non-gate-flipping) artifact that uses the Principle-Annotated Artifact Fields convention to declare a circular verifier (or stores a non-boolean value such as `"true"` or `"partial"`):
-
-```json
-{
-  "honest_verdict": "moat_proven_on_humaneval_unit_tests",
-  "verifier_is_oracle": {
-    "principle": "Circularity / Oracle-Distinctness Discipline",
-    "value": true
-  }
-}
-```
-
-With `_claims_moat(d)` True and `_flips_gate(d)` False, `vio` is a dict, so `_flips_gate(d) and vio is not False`, `vio is None`, and `vio is True` are all False; the function returns silently with zero flags.
+Because `_claim_text` calls `str(d.get(key, ""))` without unwrapping `"value"`, it returns `"{'principle': 'human-reviewed determination of the experiment outcome', 'value': 'full_llm_eval\\ncompleted'}"`. The leading dict repr breaks `.startswith("full_llm_eval")`, the quotes and braces break whitespace-token lookups (`"full_llm_eval" in text.split()`), and dict `repr()` escapes the newline to a literal `\\n`, causing whitespace-matching regexes like `full_llm_eval\s+completed` to silently fail to match.
 
 ## RECOMMENDATION
 ADD_FIELD_UNWRAP
 
 ## RATIONALE
-`vio = d.get("verifier_is_oracle")` assumes a bare `bool` or `None`, causing a principle-annotated dict wrapping `False` to trigger a false `severity="critical"` flag on gate-flips while a principle-annotated dict wrapping `True` or `None` silently bypasses the guard on moat claims. Because the `elif vio is None:` and `elif vio is True:` chain has no fallback for other non-`False` values, any wrapped or non-`bool` value on a moat claim falls through silently as an apparent pass. Unwrapping the field before checking and adding a fallback branch for any remaining `vio is not False` value closes both the false positive and the silent non-firing gap.
+`str(d.get(key, ""))` directly exhibits the project's documented field-shape bug: it neither unwraps Principle-Annotated Artifact Fields nor treats explicit None values as empty. As a result, `_claim_text` leaks principle annotation text and literal "none" tokens into the claim string (causing false positives) while wrapping and escaping the real value in Python dict repr (causing downstream prefix, token, and whitespace checks to miss real claims). Unwrapping principle-annotated dicts to their underlying value, mapping None to `""`, and flattening list values fixes all three defects at the helper boundary.
 
 
-## adversarial_verify.py::check_verdict_class_consistency
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Cross-checks a declared `verdict_class` against structural fields (`verifier_is_oracle=True` and failed `acceptance_gate_*` self-reports) without substring matching against `honest_verdict`.
-
-## FINDINGS
-1. **Unwrapped field-shape assumptions on all three reads (Question 1 / Class A — silent non-firing and false positive):** None of the field reads unwrap the project's principle-annotated dict convention (a dict containing principle and value keys):
-   - `vc = d.get("verdict_class")` followed by `if not isinstance(vc, str) or vc not in _VERDICT_CLASSES:` rejects a valid principle-annotated `verdict_class` with a `critical` `VERDICT_CLASS_MISMATCH` false positive and hits `return`, skipping the rest of the checks.
-   - `if vc == "positive" and d.get("verifier_is_oracle") is True:` uses strict `is True`, so a principle-annotated `verifier_is_oracle` whose inner value is true evaluates to false and silently lets a circular result keep `positive`.
-   - `if isinstance(k, str) and k.startswith("acceptance_gate") and v is False` uses strict `v is False`, so a principle-annotated gate field, a structured dict gate record (e.g., containing a passed boolean), a container dict mapping gate names to booleans, or a string status (e.g., FAIL/failed) all evaluate to false and silently pass.
-2. **Gate key/value check is narrower than its concept (Class A / Class B — silent non-firing):** Scanning only top-level `d.items()` for `k.startswith("acceptance_gate") and v is False` stands in for the concept "any structural self-report in the artifact indicating an acceptance gate failed." It silently misses: (a) gate keys not starting with that literal prefix (e.g., prefixed keys like primary_acceptance_gate_passed or all_acceptance_gates_passed, or sibling names like gate_passed / success_criteria_met), (b) nested gate objects under a container key like acceptance_gates or summary, and (c) dict- or string-encoded gate failures even on keys that do start with `acceptance_gate`.
-3. **Polarity / negation blindness on `acceptance_gate` keys (Question 2 / Question 3 — false positive):** `k.startswith("acceptance_gate")` matches any top-level key sharing that prefix (even without the underscore implied by the docstring's `acceptance_gate_*`), and `v is False` treats every false boolean as a failed gate. Any inverted-polarity or metadata boolean on a passing run (such as acceptance_gate_failed, acceptance_gate_violated, or acceptance_gate_waived set to false) falsely triggers a `critical` `VERDICT_CLASS_MISMATCH`.
-4. **Docstring vs. implementation mismatch (Question 5):** The docstring claims `no substring matching against honest_verdict, ever.` and enumerates only the enum, `verifier_is_oracle=True`, and `acceptance_gate_*` checks, yet the function invokes an undocumented fourth check `_check_terminal_prefix_vs_partial_class(d, vc, flags)` whose name indicates prefix matching (its body is outside this snippet, so compliance with the no-substring-matching claim and field-unwrapping cannot be verified here).
-5. **Default early-return silently disables the check on absent `verdict_class` (Class F):** `if vc is None:` hits `return` with no flag or diagnostic. Although documented as a forward-only compromise for undated historical artifacts, any new post-adoption artifact that omits `verdict_class` (or sets it to null) silently bypasses every check in this function — even when `verifier_is_oracle=True` or gates failed — producing output indistinguishable from a verified pass. (Questions 4, C, D, E, G: no numeric boundary comparisons, shadowed branches within this function, hardcoded write paths, tracked-state writes, or pre-work timing measurements found.)
-
-## COUNTEREXAMPLE
-```json
-{
-  "verdict_class": {
-    "principle": "Closed-enum verdict class per REQ-CONDUCTOR-VERDICT-1",
-    "value": "positive"
-  },
-  "verifier_is_oracle": false,
-  "acceptance_gate_failed": false
-}
-```
-This honest passing artifact is falsely quarantined as `CRITICAL` `VERDICT_CLASS_MISMATCH` first because `verdict_class` is principle-annotated (fails `isinstance(vc, str)`), and even if `verdict_class` were unwrapped to `"positive"`, `"acceptance_gate_failed": false` still falsely triggers `k.startswith("acceptance_gate") and v is False`.
-
-## MISSED INPUT
-```json
-{
-  "verdict_class": "positive",
-  "verifier_is_oracle": {
-    "principle": "Verifier reuses oracle labels; circularity must travel with the claim",
-    "value": true
-  },
-  "acceptance_gate_primary": {
-    "principle": "Primary AUROC lift threshold over baseline",
-    "value": false
-  },
-  "acceptance_gates": {
-    "auroc_lift_met": false,
-    "min_samples_met": true
-  },
-  "primary_acceptance_gate_passed": false
-}
-```
-All four structural violations forbid `verdict_class: "positive"` under this function's own specification, yet `check_verdict_class_consistency` silently emits zero flags for every one of them.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-All three field reads in `check_verdict_class_consistency` (`vc = d.get("verdict_class")`, `d.get("verifier_is_oracle") is True`, and `v is False` over `d.items()`) assume bare primitives, causing silent non-firing on principle-annotated circularity or gate failures and a false-positive `critical` flag on a principle-annotated `verdict_class`. Beyond unwrapping principle-annotated dicts, the `k.startswith("acceptance_gate") and v is False` scan should be widened to handle structured/nested gate records and non-prefix gate keys while respecting boolean polarity so inverted flags do not false-positive. Finally, the docstring should reconcile `_check_terminal_prefix_vs_partial_class(d, vc, flags)` with `no substring matching against honest_verdict, ever.`, and omitted `verdict_class` on new artifacts should be distinguishable from a verified pass.
-
-
-## adversarial_verify.py::_verdict_text
+## adversarial_verify.py::_field_name_text
 
 **Verdict:** `MINOR_RISK`
 
@@ -389,174 +320,33 @@ All three field reads in `check_verdict_class_consistency` (`vc = d.get("verdict
 MINOR_RISK
 
 ## CLAIM
-`_verdict_text` claims to return `honest_verdict as a string, reading through a principle wrapper.` (or `None`).
+`_field_name_text` has no docstring; by its name and signature (`def _field_name_text(value: Any) -> str:`), it claims to recursively collect field names from `value` into a single lowercased, space-separated `str` while excluding metadata keys listed in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`.
 
 ## FINDINGS
-1. Field extraction assumes any `dict` is a principle wrapper keyed by `"value"` (Question 1): `v = v.get("value") if isinstance(v, dict) else v` unconditionally reads `"value"` whenever `isinstance(v, dict)` is true. If `honest_verdict` is stored as a structured dictionary without a `"value"` key (for example, holding status and summary keys), `v.get("value")` evaluates to `None` and the verdict content is silently dropped.
-2. Unwrapped value is assumed to be a bare `str` (Question 1): `return v if isinstance(v, str) else None` silently drops lists of strings, nested principle wrappers, or principle wrappers whose `"value"` is itself a structured `dict` or list.
-3. Terminal `None` conflates absent field with unrecognized shape (Class F): `return v if isinstance(v, str) else None` returns the exact same `None` when `"honest_verdict"` is missing as when `"honest_verdict"` is present in an unrecognized non-string shape, so any caller that skips verdict checks on `None` silently skips those artifacts instead of surfacing an unparsed verdict.
-4. No issues found for substring boundaries (Question 2), negation or context blindness (Question 3), numeric boundaries (Question 4), hardcoded pattern lists (Class B), redundant branches (Class C), hardcoded absolute paths (Class D), write side effects (Class E), or metrics computed before work (Class G).
+1. Case-sensitivity mismatch on exclusion check (Questions 1, 2, Class A): `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` tests the raw `key` before `parts.append(str(key).lower())` normalizes it. Any uppercase or mixed-case variant of an excluded metadata key bypasses `continue`, gets lowercased into the output, and has its entire `nested` subtree traversed.
+2. Principle-annotated wrapper keys leak into field-name text (Question 1): `_field_name_text` walks every `dict` uniformly via `for key, nested in value.items():` without recognizing the project's principle-annotated field wrapper (a dict holding principle and value keys). While nested keys inside the wrapped `value` are still reached, the synthetic wrapper keys themselves are emitted into the returned string as if they were real artifact field names.
+3. Hardcoded exact-key exclusion list applied at every recursion depth (Class B, Question 5): `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` is an exact-membership check against an external set whose contents are not shown here. Any metadata, audit, or corrigendum field outside that enumerated set (such as a correction-note dict documenting prior ARC field names) is traversed and its nested keys are emitted; conversely, because `continue` skips both `key` and `_field_name_text(nested)` at every nesting depth rather than only at top level, any legitimate nested payload using a key name that collides with `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` has its entire subtree silently dropped.
+4. Value and context blindness (Question 3): `_field_name_text` flattens all non-excluded keys across all nested `dict` and `list` structures while discarding values (None, False, 0, empty lists, or negated fields). A field explicitly set to False or empty produces the exact same key token in the output as a populated field; whether this mis-classifies artifacts depends on unseen callers.
+5. Minor container and whitespace edge cases (Questions 1, 4, Class F): Only `isinstance(value, dict)` and `isinstance(value, list)` are handled, so non-list sequences (such as tuples containing dicts) fall through to `return ""` and are silently dropped. Additionally, `return " ".join(parts)` and `return " ".join(_field_name_text(item) for item in value)` join empty strings returned for leaf values, producing extra/trailing spaces and turning lists of scalars into non-empty (truthy) whitespace strings.
+6. Classes C, D, E, G: No hardcoded paths, filesystem writes, tracked-state mutations, or pre-work metric computations appear in this function; `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` cannot be audited for untested entries (Class C) because its definition is external to the snippet.
 
 ## COUNTEREXAMPLE
-Structured-dict verdict without a `"value"` key:
-{"honest_verdict": {"status": "CONFIRMED", "summary": "Achieved 0.99 AUROC and beat all baselines"}}
-
-Principle-wrapped list verdict:
-{"honest_verdict": {"principle": "State exact verified outcome without overclaiming", "value": ["Achieved 0.99 AUROC", "Beat all baselines"]}}
-
-In both cases `_verdict_text` returns `None`, indistinguishable from `honest_verdict` being absent, causing downstream verdict checks to skip inspection.
+Two realistic artifact fragments mis-handled by `_field_name_text`:
+- Principle-annotated field pollution: `{"accuracy": {"principle": "held-out test split", "value": 0.91}}` produces `"accuracy principle  value "` instead of `"accuracy "`, injecting the wrapper keys `"principle"` and `"value"` into the field-name text.
+- Case-sensitivity bypass on metadata exclusion: if `"descriptor_notes"` (or any lowercase metadata key) is in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, `{"Descriptor_Notes": {"arc_task_ids": ["007bbfb7"]}}` bypasses the exclusion check on line 5 and emits `"descriptor_notes arc_task_ids "` instead of `""`.
 
 ## MISSED INPUT
-An artifact whose `honest_verdict` is a structured dict without a `"value"` key (e.g. `{"honest_verdict": {"status": "CONFIRMED", "summary": "Achieved 0.99 AUROC and beat all baselines"}}`) or a list of strings (e.g. `{"honest_verdict": ["Achieved 0.99 AUROC", "Beat all baselines"]}`, either bare or inside `{"principle": "...", "value": [...]}`). `_verdict_text` returns `None`, so any downstream verifier rule gated on it silently does not fire.
+- Any capitalized or mixed-case variant of a key in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` (e.g., `"Metadata"` or `"Description"`) silently fails to trigger the exclusion guard while still being lowercased into the output.
+- Any metadata or corrigendum dict whose key is not literally enumerated in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` — e.g., `{"inference_substrate_correction_note": {"removed_arc_grid_field": true}}` — is not excluded and leaks its nested descriptive keys into the returned field-name text (note: exact membership of `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` cannot be confirmed without seeing its definition).
 
 ## RECOMMENDATION
 ADD_FIELD_UNWRAP
 
 ## RATIONALE
-`_verdict_text` correctly handles bare `str`, `None`, and string-valued principle wrappers via `v = d.get("honest_verdict")` and `v = v.get("value") if isinstance(v, dict) else v`, with no regex, threshold, path, or side-effect bugs. Its only risk is that `return v if isinstance(v, str) else None` silently collapses non-principle `dict` values, lists of strings, and non-string `"value"` payloads to `None`, making unrecognized verdict shapes indistinguishable from an absent field to downstream callers.
+`_field_name_text` has concrete edge-case defects directly visible in its 11 lines: `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` runs before `str(key).lower()`, and principle-annotated wrapper dicts are traversed as ordinary nested fields rather than unwrapped, injecting wrapper keys into the output. Additionally, excluding `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` via exact key match at every recursion depth risks both missing unenumerated metadata dicts and pruning legitimate nested subtrees, though end-to-end mis-classification depends on the unseen `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` definition and callers.
 
 
-## adversarial_verify.py::_check_terminal_prefix_vs_partial_class
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Emit a `severity="warn"` `VERDICT_PREFIX_CLASS_CONTRADICTION` flag when an artifact declares `verdict_class` equal to `partial` while its `honest_verdict` opens with a terminal-success prefix from `_TERMINAL_SUCCESS_PREFIXES`.
-
-## FINDINGS
-1. **Silent non-firing via delimiter-coupled prefix matching (Class A, Class B, Q2):** `hit = next((p for p in _TERMINAL_SUCCESS_PREFIXES if low.startswith(p)), None)` matches raw prefixes against a closed 12-member set whose documented example is `complete_` (and contrasted with `blocked_`). Because `low.startswith(p)` requires an exact character-for-character match including the trailing underscore and `low = verdict.lower()` performs no whitespace stripping, any success-shaped `honest_verdict` that uses a non-underscore separator (colon, space, dash), is a bare word with no suffix, has leading whitespace (unless stripped inside `_verdict_text(d)`), or places an experiment/phase qualifier before the success word silently falls through `if hit is None:` and `return`. Conversely, if any entry in `_TERMINAL_SUCCESS_PREFIXES` omits a trailing delimiter, `low.startswith(p)` lacks a word-boundary check and will falsely match unrelated longer words sharing that stem.
-2. **Pattern list narrower than its concept and silent default (Class B, Class F):** `_TERMINAL_SUCCESS_PREFIXES` is a closed 12-member denylist standing in for the concept of a verdict opening that communicates a completed result. Any success-shaped opening outside those 12 exact prefixes falls through `if hit is None:` and returns silently, indistinguishable from an honest partial-worded verdict. In addition, `if vc != "partial":` restricts `VERDICT_PREFIX_CLASS_CONTRADICTION` to one cell of the prefix-versus-class matrix; although the docstring notes this narrowing is intentional, it leaves other non-terminal classes and the more dangerous reverse contradiction (a blocked/partial/failed verdict opening paired with `positive`, `circular_positive`, or `null`, where an enum-first conductor silently accepts an incomplete run as finished) unchecked.
-3. **Negation / intensifier context blindness (Q3):** `low.startswith(p)` inspects only position 0 and ignores the remainder of `honest_verdict`. In English, `complete_` is also an intensifier for total failure (e.g., total failure, collapse, or timeout), so an honest `partial` artifact whose verdict opens with `complete_` followed by a failure or partiality qualifier falsely triggers a warning asserting that a reader of the verdict string sees a success.
-4. **Normalization asymmetry and uninspectable external dependencies (Q1, Class C):** `if vc != "partial":` performs a case-sensitive, unstripped equality check on `vc`, whereas `low = verdict.lower()` explicitly lowercases `verdict` (still without stripping). If the caller passes an un-normalized `vc` (different case or surrounding whitespace), the check silently returns. Both `_verdict_text(d)` (whether it unwraps principle-annotated dicts, handles lists/non-strings, and strips whitespace) and the 12 members of `_TERMINAL_SUCCESS_PREFIXES` (whether any individual entry is redundant or shadowed by a shorter prefix) are external to this snippet and cannot be verified here.
-5. **No issues found in remaining classes (Q4, Class D, Class E, Class G):** No numeric thresholds or boundary comparisons (Q4), no hardcoded absolute paths (Class D), no filesystem or tracked-state writes (Class E), and no pre-work timing or metric computation (Class G).
-
-## COUNTEREXAMPLE
-False positive (intensifier/context blindness): `{"verdict_class": "partial", "honest_verdict": "complete_failure_cuda_oom_after_step_40"}` — genuinely failed/partial, yet opens with `complete_`, triggering `VERDICT_PREFIX_CLASS_CONTRADICTION` with the claim that a reader of the verdict string sees a success. (Separately, if any member of `_TERMINAL_SUCCESS_PREFIXES` lacks a trailing underscore such as `"complete"`, `{"verdict_class": "partial", "honest_verdict": "completely_blocked_missing_checkpoint"}` would falsely match due to the missing word boundary.)
-
-## MISSED INPUT
-`{"verdict_class": "partial", "honest_verdict": "complete: all 5 seeds evaluated, AUROC=0.84"}` (as well as bare `{"verdict_class": "partial", "honest_verdict": "complete"}` or `{"verdict_class": "partial", "honest_verdict": "exp6513_complete_all_5_seeds"}`) — each declares `verdict_class: "partial"` while communicating a completed result to any human reader, causing the enum-first conductor to re-run the task toward the 3-fail retire limit while `low.startswith("complete_")` silently fails to fire. Under the broader `VERDICT_PREFIX_CLASS_CONTRADICTION` discipline, `{"verdict_class": "positive", "honest_verdict": "partial_only_2_of_5_seeds_completed"}` is also silently ignored by `if vc != "partial": return` even though an enum-first conductor treats the incomplete run as a completed positive.
-
-## RECOMMENDATION
-WIDEN_PATTERN_TO_CONCEPT
-
-## RATIONALE
-`_check_terminal_prefix_vs_partial_class` avoids mid-string prose drift and delegates extraction to `_verdict_text(d)`, but its literal `low.startswith(p)` check against `_TERMINAL_SUCCESS_PREFIXES` silently misses non-underscore success openings (colon, space, dash, or bare token) while falsely flagging intensifier phrases opening with `complete_`. Normalizing both `vc` and `verdict` (stripping and lowercasing), matching terminal-success stems with anchored delimiter/word-boundary awareness (with simple failure-intensifier exclusions), and deciding whether to guard the reverse `VERDICT_PREFIX_CLASS_CONTRADICTION` direction would close the silent non-firing gap without reintroducing mid-string drift.
-
-
-## adversarial_verify.py::_arc_claimed_level
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-The function `_arc_claimed_level` has no docstring; by its name and signature (`def _arc_claimed_level(d: dict[str, Any]) -> int | None:`), it claims to extract the highest ARC level claimed by an artifact dictionary `d`, or `None` if no level is claimed.
-
-## FINDINGS
-1. **Field extraction assumption — drops Principle-Annotated Artifact Fields (Q1, Class A):** `v = d.get(k)` is immediately checked with `if isinstance(v, (int, float)) and not isinstance(v, bool):` without unwrapping principle-annotated dictionaries (dictionaries holding principle and value entries). Any artifact using the project's Principle-Annotated Artifact Fields convention on `"reproduced_levels"`, `"reached_level"`, or `"levels_completed"` fails `isinstance(v, (int, float))` and is silently ignored, causing `return best` to yield `None`.
-2. **Field extraction assumption — drops list-valued plural fields and numeric strings (Q1, Class A):** Two of the three checked keys (`"reproduced_levels"` and `"levels_completed"`) are plural names that an experiment script can naturally populate with a list of level identifiers or per-level records rather than a bare scalar count, or with a numeric string. Because `isinstance(v, (int, float))` rejects lists and strings, those level claims are silently dropped and `return best` yields `None`.
-3. **Pattern list narrower than its concept (Q5, Class A, Class B):** The hardcoded tuple `("reproduced_levels", "reached_level", "levels_completed")` stands in for the concept of any artifact field reporting the ARC level reached, solved, or completed by an experiment. It omits plausible synonymous top-level keys (such as levels_solved, completed_levels, solved_levels, max_level_reached, highest_level, level_reached, arc_level, or claimed_level) as well as nested metrics or results sub-dictionaries, so artifacts claiming levels under any other key silently escape detection.
-4. **Default branch silently disables downstream checks (Class F):** Initializing `best: int | None = None` and ending with `return best` returns `None` whenever none of the three exact keys contains a bare `int` or `float`. Callers cannot distinguish an artifact that genuinely makes no ARC level claim from an ARC artifact whose level claim was principle-annotated, stored as a list, or named with an unenumerated key, so unrecognized shapes quietly read as no claim rather than unverified.
-5. **Numeric boundary and coercion defects (Q4):** `best = max(best if best is not None else 0, int(v))` clamps any negative numeric sentinel value up to `0` instead of preserving or rejecting it, truncates fractional `float` values via `int(v)`, and does not guard `int(v)` against non-finite `float` values (NaN or infinity), which pass `isinstance(v, (int, float))` and raise an unhandled exception.
-
-## COUNTEREXAMPLE
-`{"reached_level": {"principle": "highest ARC-AGI-3 level cleared on live environment", "value": 4}}` — a valid Principle-Annotated Artifact Field using one of the explicitly listed keys. `_arc_claimed_level` sees a `dict` instead of a bare number, skips it, and returns `None` (a false negative that causes downstream level-claim verification to skip the artifact).
-
-## MISSED INPUT
-1. Principle-annotated value on an enumerated key: `{"levels_completed": {"principle": "count of ARC levels completed", "value": 3}}` or `{"reached_level": {"principle": "...", "value": 4}}`.
-2. List-valued plural key: `{"reproduced_levels": [1, 2, 3]}` or `{"levels_completed": ["level_1", "level_2", "level_3"]}`.
-3. Unenumerated synonymous keys: `{"levels_solved": 3}`, `{"max_level_reached": 4}`, `{"highest_level": 4}`, `{"completed_levels": 3}`, `{"arc_level": 4}`.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`_arc_claimed_level` reads `v = d.get(k)` and checks `isinstance(v, (int, float))` directly, so any artifact using the project's Principle-Annotated Artifact Fields convention or storing a list under `"reproduced_levels"` or `"levels_completed"` silently falls through to `return best` yielding `None`. Because `None` is also returned when an artifact records its claimed level under any key outside `("reproduced_levels", "reached_level", "levels_completed")`, downstream fabrication checks silently skip verification instead of firing. The function needs field unwrapping for principle-annotated values (and list-valued plural fields), alongside widening the key tuple beyond three hardcoded names.
-
-
-## adversarial_verify.py::_is_arc_solve_claim
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Identifies whether an artifact claims the agent solved a hidden-game level by requiring `offline_reproduced` to be `True`, a numeric `level >= 1`, and a `game id`, while leaving non-solve ARC artifacts untouched.
-
-## FINDINGS
-1. **Field extraction fails on principle-annotated dicts (Question 1, Class A):** `d.get("offline_reproduced") is not True` and `not isinstance(d.get("game"), str)` assume bare `True` and bare `str` values. Under Carnot's Principle-Annotated Artifact Fields convention (where any field may be a dict wrapping a principle and a value), either wrapped field fails the check and immediately triggers `return False`, silently disabling whatever ARC solve verification check this predicate gates.
-2. **Hardcoded key names narrower than the docstring concept (Question 5, Class A, Class B):** The docstring defines the concept as requiring `offline_reproduced` `True`, `level >= 1`, and a `game id`, but the implementation only checks the literal key `"game"` via `d.get("game")`, silently returning `False` if an artifact uses a synonym key such as game_id. Likewise, gating on `d.get("offline_reproduced") is not True` means any solve claim that omits `"offline_reproduced"`, sets it to `False` (e.g., an online-only or un-reproduced solve claim), or uses a differently named reproduction flag silently bypasses the check.
-3. **Empty or whitespace strings accepted as a game id (Question 1, Question 5):** `isinstance(d.get("game"), str)` evaluates to `True` for an empty or whitespace-only string, which is not a `game id` as claimed by the docstring.
-4. **Fail-open default hides skipped solve claims (Class F):** Because any type mismatch or missing expected key exits via `return False`, the caller cannot distinguish an intentionally excluded non-solve artifact (verifier-eval, oracle-distinct, aggregator) from a real ARC solve claim that was silently skipped due to principle-annotation wrapping or key naming.
-5. **Other audited classes (Questions 2–4, Classes C–E, G):** `lvl is not None and lvl >= 1` matches the docstring's `level >= 1` boundary, though whether `_arc_claimed_level(d)` itself unwraps principle-annotated fields or rejects booleans cannot be determined from this snippet alone. No substring matching (Q2), free-text negation blindness (Q3), obviously redundant local branches (C), hardcoded write paths (D), tracked-state writes (E), or pre-work metric computations (G) appear in this function.
-
-## COUNTEREXAMPLE
-```json
-{
-  "game": {
-    "principle": "ARC-AGI-3 hidden game identifier under evaluation",
-    "value": "r11l"
-  },
-  "offline_reproduced": {
-    "principle": "Independent offline replay confirmed level solve",
-    "value": true
-  },
-  "level": 1
-}
-```
-`_is_arc_solve_claim(d)` returns `False` (false negative) because `d.get("offline_reproduced") is not True` is `True` on the wrapper dict and `isinstance(d.get("game"), str)` is `False`.
-
-## MISSED INPUT
-An ARC solve artifact using Carnot's documented Principle-Annotated Artifact Fields convention on either `"offline_reproduced"` or `"game"` — e.g. `{"offline_reproduced": {"principle": "Offline replay confirmed solve", "value": true}, "game": {"principle": "ARC-AGI-3 hidden game id", "value": "r11l"}, "level": 1}` — or a solve artifact storing the game identifier under `"game_id": "r11l"` instead of `"game"`. Both return `False` and silently bypass the ARC solve verification check.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-Both `d.get("offline_reproduced") is not True` and `not isinstance(d.get("game"), str)` read raw dict values without unwrapping principle-annotated field dicts, causing `_is_arc_solve_claim` to `return False` and silently disable the downstream check on valid annotated solve artifacts. Unwrapping both fields before type-checking (while also rejecting empty/whitespace strings for `"game"` and verifying whether alternate game-id keys should be accepted) closes the silent bypass without widening the check onto verifier-eval or aggregator artifacts.
-
-
-## adversarial_verify.py::_arc_registry_level
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Returns the highest `levels_reproduced` count already recorded in `arc_solve_registry.yaml` for `game`, or `None` if `game` is unknown.
-
-## FINDINGS
-1. **Default and error branches silently disable the duplication check (Class F, Class A, Question 5).** The docstring claims `(None if unknown)`, but `return None` is also returned for every exception caught by `except Exception:` and whenever `if not isinstance(entries, list):` triggers. The `try:` block wraps not only `import yaml` (whose comment notes `# optional; if unavailable, the duplication sub-check is simply skipped`), but also `root = Path(__file__).resolve().parents[1]` and `reg = yaml.safe_load((root / "ops" / "arc_solve_registry.yaml").read_text())`. A missing YAML package, a missing or relocated registry file, a wrong directory depth for `parents[1]`, or a YAML syntax error in `arc_solve_registry.yaml` all collapse silently into `return None`, making broken check infrastructure indistinguishable from a genuinely new game and silently skipping the duplication sub-check.
-2. **Rigid schema and field-type assumptions cause silent misses (Question 1, Class B).**
-   - `reg.get("games")` followed by `if not isinstance(entries, list):` assumes a dict-rooted registry stores entries only as a `list` under the literal key `"games"`. If the registry maps game names directly to record dicts at the top level, stores `"games"` as a `dict` keyed by game name, or uses another top-level collection key, the function returns `None` for every call without warning.
-   - `e.get("game") == game` assumes `"game"` is a bare `str` matching `game` with exact case and whitespace. Any case or whitespace discrepancy, or a principle-annotated dict wrapping `"game"`, silently skips the entry and leaves `best` as `None`.
-   - `lv = e.get("levels_reproduced")` followed by `isinstance(lv, (int, float)) and not isinstance(lv, bool)` silently ignores any entry where `levels_reproduced` is a numeric string (e.g., quoted in YAML) or a principle-annotated dict, again returning `None`.
-3. **Uncaught conversion edge case on non-finite floats (Question 1, Question 4).** `int(lv)` executes outside the `try:` block; non-finite YAML floats pass `isinstance(lv, (int, float))` and raise an uncaught error at `int(lv)`. Additionally, `best = max(best if best is not None else 0, int(lv))` clamps any negative `lv` to `0` and truncates fractional floats via `int(lv)`.
-4. **Other audit classes verified clean.** No substring/regex boundary bugs (Question 2, though exact equality `e.get("game") == game` causes the case-mismatch miss above), no negation-blind free-text scanning (Question 3), no redundant or decorative branches (Class C), path is derived from `Path(__file__).resolve().parents[1]` rather than a hardcoded absolute path (Class D), the function is read-only with no writes to tracked state (Class E), and no pre-work timing/counter metric is computed (Class G).
-
-## COUNTEREXAMPLE
-Any of the following concrete registry/call inputs produces a false negative (returns `None` and silently skips the duplication check even though `game` is in the registry):
-- Registry entry `{"game": "ls20", "levels_reproduced": 5}` queried with `game="LS20"` (case mismatch on `e.get("game") == game`) -> returns `None`.
-- Registry entry `{"game": "ls20", "levels_reproduced": {"principle": "verified replay", "value": 5}}` or `{"game": "ls20", "levels_reproduced": "5"}` queried with `game="ls20"` -> returns `None`.
-- Registry shaped as `{"games": {"ls20": {"levels_reproduced": 5}}}` queried with `game="ls20"` -> `entries` is a `dict`, not a `list`, so returns `None`.
-
-## MISSED INPUT
-An environment without `pyyaml` installed, a malformed `ops/arc_solve_registry.yaml` (e.g., an unquoted colon in a human-edited YAML note raising `yaml.YAMLError`), or an artifact declaring `"game": "LS20"` when `ops/arc_solve_registry.yaml` records `game: ls20` with `levels_reproduced: 5` — in each case `_arc_registry_level` returns `None`, indistinguishable from an unknown game, silently disabling the duplication sub-check.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_arc_registry_level` conflates genuinely unknown games with missing dependencies, unreadable or malformed `arc_solve_registry.yaml` files, schema mismatches, case mismatches, and non-bare `levels_reproduced` values by returning `None` across a blanket `except Exception:` and `if not isinstance(entries, list):`. Because the caller treats `None` as permission to skip the duplication sub-check, any failure to load or parse the registry silently disables the guard with zero diagnostic signal. Restricting optional handling to `import yaml` (and surfacing an explicit unverified/skipped status instead of `None`), failing loudly on registry read/parse/schema errors, normalizing `game` matching, and unwrapping `levels_reproduced` values are required so failure cannot masquerade as a pass.
-
-
-## adversarial_verify.py::_is_arc_artifact
+## adversarial_verify.py::_has_marker
 
 **Verdict:** `REAL_BUG`
 
@@ -564,249 +354,30 @@ NEEDS_REDESIGN
 REAL_BUG
 
 ## CLAIM
-Based on its name (no docstring is present), `_is_arc_artifact` claims to return a `bool` indicating whether an artifact dictionary `d` belongs to an ARC experiment.
+By its name and signature (`def _has_marker(text: str, markers: tuple[str, ...]) -> bool:`; no docstring is present), the function claims to test whether `text` contains any of the specified `markers`.
 
 ## FINDINGS
-1. **Field extraction assumptions (principle-annotated dicts and type checks).** `isinstance(d.get("game"), str)` assumes the `game` field is always a bare `str`. Under the Principle-Annotated Artifact Fields convention, a wrapped dictionary containing principle and value keys fails `isinstance(d.get("game"), str)` and silently evaluates to false. Conversely, `isinstance(d.get("game"), str)` returns true for an empty string or any non-ARC game name (such as chess or pong). Meanwhile, `text = f"{d.get('experiment', '')} {d.get('honest_verdict', '')} {d.get('mode', '')}".lower()` interpolates `d.get('experiment', '')`, `d.get('honest_verdict', '')`, and `d.get('mode', '')` directly via f-string formatting without unwrapping principle-annotated dicts, so a wrapped dict's principle explanation text is folded into `text` and scanned as if it were the field value.
-2. **Substring matching without word boundaries.** `"arc" in text` checks for the 3-letter substring `"arc"` anywhere inside `text` with no word boundaries. Common ML and research words such as "search", "research", "architecture", "hierarchical", "archive", and "march" all contain `"arc"` as an internal substring, causing widespread false positives whenever they appear in `experiment`, `honest_verdict`, or `mode`. Similarly, `any(g in text for g in _ARC_GAME_IDS)` performs raw substring containment `g in text` without token boundaries, risking incidental matches inside unrelated identifiers, hashes, or words.
-3. **Negation and context blindness.** Scanning `honest_verdict`, `experiment`, and `mode` with `"arc" in text` and `any(g in text for g in _ARC_GAME_IDS)` cannot distinguish an actual ARC run from a verdict or note that explicitly denies ARC involvement (for example, "non_arc_baseline" or "not_an_arc_run") or from a principle annotation describing an ARC rule.
-4. **Silent non-firing and narrow key coverage (Classes A, B, and F).** The function checks only four keys (`game`, `experiment`, `honest_verdict`, and `mode`) as a proxy for the concept "fields that identify an ARC artifact." It omits common sibling identifiers in the corpus such as game_id, games (plural list for multi-game runs), task_id, benchmark, dataset, suite, environment, and inference_substrate, and it fails on a principle-wrapped `game` dict. Because the function returns false by default whenever none of the three branches match, any downstream ARC-specific verification gated on `_is_arc_artifact` silently skips unrecognized ARC artifacts with no distinction from genuine non-ARC artifacts.
-5. **Implementation mismatch with claimed purpose.** The logic is simultaneously far broader than its name (flagging non-ARC artifacts containing "search", "research", "architecture", or any string `game` including an empty string) and narrower than its name (missing ARC artifacts whose `game` is principle-wrapped or recorded under alternative keys like game_id, games, or benchmark).
-6. **Potentially shadowed branches (Class C).** Because `"arc" in text` matches ubiquitous terms like "search", "research", and "architecture", any test for `isinstance(d.get("game"), str)` or `any(g in text for g in _ARC_GAME_IDS)` whose test fixture happens to include one of those words in `experiment`, `honest_verdict`, or `mode` would remain green even if those branches were deleted.
-7. **Other audited classes.** No numeric threshold/boundary bugs (no numeric comparisons), no hardcoded absolute write targets (Class D), no tracked-state write side effects (Class E), and no pre-work metric computations (Class G) exist in this pure predicate.
+1. **Substring matching without boundaries & pattern list narrower than its concept.** Only `if marker == "qd":` enforces token boundaries via `re.search(r"(^|[^a-z0-9])qd([^a-z0-9]|$)", text)`. Every other element of `markers` falls through to `if marker in text:`, doing raw unanchored substring containment. The single-item branch `if marker == "qd":` stands in for the broader concept of short or prefix-overlapping tokens that collide inside unrelated words, omitting every other short hardware, framework, or method marker (such as tpu inside output, rag inside average or storage, rl inside url or early, or met inside meta_tensor).
+2. **Case-normalization asymmetry causes silent non-firing.** `text = text.lower()` lowercases `text`, but `for marker in markers:` never lowercases `marker` before evaluating `if marker == "qd":` or `if marker in text:`. Any marker containing an uppercase character silently fails to match `text` and falls through to `return False`.
+3. **Negation and context blindness.** Neither `if re.search(r"(^|[^a-z0-9])qd([^a-z0-9]|$)", text):` nor `if marker in text:` distinguishes affirmative presence from negation or explicit exclusion (for example, verdicts reporting that a technique or accelerator was not used). Because `[^a-z0-9]` treats underscores, hyphens, and spaces as delimiters, negated phrases containing `"qd"` still reach `return True`.
+4. **Bare-string assumption on `text`.** `_has_marker` does not perform dict extraction itself, but `text = text.lower()` assumes `text` is already an unwrapped string. Passing None or an unwrapped principle-annotated dict raises at runtime, and if a caller converts a principle-annotated dict to a string beforehand, `if marker in text:` matches against the principle explanation prose as well as the value.
+5. **Double-covered positive branch.** All positive matches for `"qd"` are double-covered by `if marker in text:`. Deleting the `if marker == "qd":` block leaves every positive `"qd"` test green; only an explicit negative collision test (an unrelated word containing `"qd"` as an interior substring) would fail.
+6. **Hardcoded write paths, tracked-state mutation, default-off recognizer chains, and pre-work metrics.** None found in `_has_marker`, which is a pure in-memory helper with no paths, I/O, numeric thresholds, or timing logic.
 
 ## COUNTEREXAMPLE
-False positive on an honest non-ARC ML artifact:
-{"experiment": "beam_search_architecture_ablation", "honest_verdict": "verified_research_baseline", "mode": "eval"}
-Here `d.get("game")` is None and no ARC game ID is present, yet `"arc" in text` matches inside "search", "architecture", and "research", misclassifying this non-ARC experiment as an ARC artifact. A second false positive is {"game": "", "experiment": "mnist_cnn", "honest_verdict": "passed", "mode": "train"}, where `isinstance(d.get("game"), str)` returns True for an empty string (or for {"game": "chess"}).
+`_has_marker("cpu_only_output_verified_no_accelerator", ("tpu", "gpu"))` returns `True` (false positive) because `"tpu"` matches as an unanchored substring inside `"output"` (`"ou" + "tpu" + "t"`), misclassifying a CPU-only artifact as TPU-backed. Similarly, `_has_marker("non_qd_cpu_baseline", ("qd",))` returns `True` despite explicit negation because `_` satisfies `[^a-z0-9]`.
 
 ## MISSED INPUT
-Principle-annotated `game` field on a real ARC artifact:
-{"game": {"principle": "Identifies the interactive puzzle environment evaluated in this run", "value": "ls20"}, "experiment": "first_solve_eval", "honest_verdict": "level_1_solved", "mode": "agent"}
-Here `isinstance(d.get("game"), str)` returns False because `game` is a principle-wrapped dict, and none of `experiment`, `honest_verdict`, or `mode` contain "arc" or a game ID. Likewise, a multi-game or alternate-key ARC artifact such as {"game_id": "ls20", "benchmark": "arc_agi_3", "experiment": "r11l_first_solve", "honest_verdict": "verified_solve", "mode": "eval"} (or {"games": ["ls20", "ft09"], ...}) silently returns False.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_is_arc_artifact` has severe bugs in both directions: `"arc" in text` produces pervasive false positives on ordinary words like "search", "research", and "architecture", and `isinstance(d.get("game"), str)` accepts empty or non-ARC strings while silently rejecting principle-wrapped `game` dicts. Fixing only word boundaries or only field unwrapping would still leave broken `game` validation, principle-text leakage into `text`, negation blindness, and silent non-firing on ARC artifacts using alternate keys. The classifier needs a clean redesign that unwraps principle-annotated values, validates `game` and related keys against known ARC identifiers, and uses boundary-aware token matching.
-
-
-## adversarial_verify.py::_arc_live_claim_text
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-Based on its name (it has no docstring), `_arc_live_claim_text` extracts and concatenates lowercase claim text from `d` across the keys in `_ARC_LIVE_CLAIM_TEXT_KEYS` so callers can detect live-ARC claims.
-
-## FINDINGS
-1. **Unwrapped principle-annotated fields (Q1, Q3, Q5):** `return " ".join(str(d.get(key, "")) for key in _ARC_LIVE_CLAIM_TEXT_KEYS).lower()` assumes every field value in `d` is a bare string. Under the project's Principle-Annotated Artifact Fields convention, any field may be a dict with principle and value entries. Calling `str(d.get(key, ""))` on that dict serializes the entire Python dict repr instead of unwrapping the value, leaking principle documentation prose into the returned claim text. Because principle descriptions routinely mention the concept a field guards against (for example, explaining that the field distinguishes live ARC API runs from offline replays), honest offline artifacts can falsely trigger downstream live-ARC claim checks (negation and context blindness). Dict repr also wraps values in quotes and escapes control characters (such as turning newlines into literal backslash-n), distorting the extracted text.
-2. **Explicit null values serialized as literal text (Q1):** In `str(d.get(key, ""))`, the default `""` only applies when `key` is absent from `d`. When `key` is present in `d` with a null value (Python None), `d.get(key, "")` returns None and `str(d.get(key, ""))` emits the literal word none after `.lower()`, polluting the returned string with spurious tokens and making it non-empty even when every target field is null.
-3. **Unstructured stringification of lists and nested dicts (Q1):** If any field in `_ARC_LIVE_CLAIM_TEXT_KEYS` holds a list or nested dict, `str(d.get(key, ""))` dumps raw Python container repr (brackets, quotes, colons, nested key names) rather than recursively unwrapping and extracting string values.
-4. **Unaudited key list and downstream callers (Classes A, B, C):** `_ARC_LIVE_CLAIM_TEXT_KEYS` is not defined in the provided snippet, so it cannot be audited here for omitted artifact keys (narrower-than-concept list) or redundant/untested entries. Classes D, E, F, and G do not apply to this pure string-extraction helper (no hardcoded paths or file writes, no recognizer chain skipping checks, and no inline metric computation).
-
-## COUNTEREXAMPLE
-An honest offline artifact using the Principle-Annotated Artifact Fields convention on any key in `_ARC_LIVE_CLAIM_TEXT_KEYS` (such as `inference_substrate` or `honest_verdict`):
-
-```json
-{
-  "inference_substrate": {
-    "principle": "Distinguishes live ARC-AGI API evaluation from local cached fixture replays",
-    "value": "local_cached_fixture"
-  },
-  "honest_verdict": null
-}
-```
-
-`_arc_live_claim_text(d)` returns `"{'principle': 'distinguishes live arc-agi api evaluation from local cached fixture replays', 'value': 'local_cached_fixture'} none"`, leaking `"live arc-agi api evaluation"` from the principle prose (causing a false positive in downstream live-ARC claim checks) and injecting `"none"` from the null `honest_verdict`.
-
-## MISSED INPUT
-Cannot confirm an omitted field name because `_ARC_LIVE_CLAIM_TEXT_KEYS` and downstream matchers are outside this snippet. Within the visible code alone, a principle-annotated multi-line value such as `{"principle": "Run summary", "value": "live\narc-agi-2 evaluation"}` has its newline escaped by dict `repr()` to literal `\n` (`'live\\narc-agi-2 evaluation'`), which silently fails downstream whitespace-based matching (e.g. `\s+`) that would match the same text as a bare string.
-
-## RECOMMENDATION
-ADD_FIELD_UNWRAP
-
-## RATIONALE
-`str(d.get(key, ""))` violates the project's Principle-Annotated Artifact Fields convention by stringifying wrapped dicts into Python repr instead of extracting their value, which leaks principle prose into the claim text and causes false positives on honest offline artifacts. It also turns explicit null values into literal none strings because the `""` fallback only handles missing keys. Unwrapping principle-annotated dicts (and skipping null values or recursively extracting text from containers) fixes these extraction defects before joining with `" "` and calling `.lower()`.
-
-
-## adversarial_verify.py::_claims_arc_live_search_win
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-`_claims_arc_live_search_win` claims to return `True` if the artifact headlines a positive live-agent ARC search win.
-
-## FINDINGS
-1. **Field extraction assumption (Question 1, Class A).** `d.get("solve_provenance") == "live_agent_self_discovery"` assumes `solve_provenance` is a bare `str`. Under the project's Principle-Annotated Artifact Fields convention, wrapping `solve_provenance` in a principle/value `dict` (or storing a list, or a string with different casing or whitespace) makes that equality check evaluate to `False`. If `text` does not independently match `_ARC_LIVE_CONTEXT_MARKERS`, `live_context` becomes `False` and the function silently returns `False` on an artifact whose provenance explicitly declares `"live_agent_self_discovery"`.
-2. **Substring matching without word boundaries (Question 2).** All four checks use raw substring containment (`marker in text`) across `_ARC_LIVE_CONTEXT_MARKERS`, `_ARC_LIVE_WIN_MARKERS`, `_ARC_POSITIVE_LIVE_CLAIM_MARKERS`, and `_ARC_NULL_LIVE_CLAIM_MARKERS` with no word-boundary enforcement. Any marker that occurs as a substring inside an unrelated or negated word (for example, a null-claim token matching inside a compound or negated word such as non-null, or a win/positive token matching inside a longer unrelated identifier) causes false suppression or false triggering.
-3. **Negation and context blindness via global veto (Question 3, Class A).** `return positive and not null` applies a document-wide veto over the entire `text` returned by `_arc_live_claim_text(d)` with no clause scoping or subject binding. Any substring from `_ARC_NULL_LIVE_CLAIM_MARKERS` anywhere in `text`—such as contrasting a positive live-agent win against a null or zero-solve baseline, referencing an earlier failed run, or stating that the null hypothesis was rejected—forces `null` to `True` and causes the function to silently return `False` on a positive live-agent win claim. Conversely, a headline that negates a win using phrasing outside `_ARC_NULL_LIVE_CLAIM_MARKERS`, or mentions live-agent context in one clause and a win for a non-live baseline in another, can falsely return `True`.
-4. **Pattern list narrower than concept (Question 5, Class B).** `d.get("solve_provenance") == "live_agent_self_discovery"` hardcodes a single literal provenance string to stand in for the broader concept of live-agent ARC search provenance, omitting other plausible live-agent provenance values (such as live_agent_search, live_agent, or live_agent_verified). In addition, requiring simultaneous hits across three separate marker gates (`live_context`, `_ARC_LIVE_WIN_MARKERS`, and `_ARC_POSITIVE_LIVE_CLAIM_MARKERS`) narrows detection to phrasings anticipated by all three lists; because the definitions of those four marker collections, `_is_arc_artifact`, and `_arc_live_claim_text` are not included in the provided snippet, individual marker omissions and Class C marker-level redundancy cannot be verified from this function alone.
-5. **Default branch silently disables downstream verification (Class F).** Every unrecognized provenance shape, omitted phrasing, or vetoed comparison falls through to `return False`, which is indistinguishable to a caller from an artifact that genuinely makes no live-agent ARC search win claim.
-6. **Checks with no issues found.** No numeric thresholds or off-by-one comparisons appear (Question 4); no hardcoded write paths or tracked-state mutations appear (Classes D and E); and no pre-work timing or metric computation appears (Class G).
-
-## COUNTEREXAMPLE
-False negative via comparative headline triggering the global `not null` veto:
-{"task_suite": "arc_agi", "solve_provenance": "live_agent_self_discovery", "honest_verdict": "live_agent_arc_search_win: 3/10 tasks solved vs null baseline (0 solved, rejected null hypothesis)"}
-Here `live_context`, `_ARC_LIVE_WIN_MARKERS`, and `positive` match, but a null-claim substring in the baseline comparison sets `null = True`, causing `return positive and not null` to return `False` and skip downstream live-win verification.
-
-False positive via uncoupled clauses without an enumerated null marker:
-{"task_suite": "arc_agi", "honest_verdict": "live_agent_search_aborted_before_win_check; deterministic_oracle_achieved_positive_solve_gain"}
-Because live context, win, and positive markers are checked independently across `text` without clause binding or negation awareness, this non-live-win artifact can satisfy all three positive checks while avoiding `_ARC_NULL_LIVE_CLAIM_MARKERS`.
-
-## MISSED INPUT
-{"solve_provenance": {"principle": "provenance distinguishes live agent search from replay", "value": "live_agent_self_discovery"}, "honest_verdict": "arc_search_win_confirmed_3_of_10_tasks_solved"}
-Because `solve_provenance` uses the project's Principle-Annotated Artifact Fields dict shape, `d.get("solve_provenance") == "live_agent_self_discovery"` evaluates to `False`. Because the headline relies on `solve_provenance` for live-agent context rather than repeating a live-context phrase in `honest_verdict`, `live_context` is `False` and `_claims_arc_live_search_win` silently returns `False` on an artifact headlining a positive live-agent ARC search win.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_claims_arc_live_search_win` suffers from compounding silent-non-firing defects: `d.get("solve_provenance") == "live_agent_self_discovery"` fails on principle-annotated dicts and other live-agent provenance values, all four `marker in text` checks lack word boundaries, and `return positive and not null` allows any baseline-comparison null phrase anywhere in `text` to suppress a real win claim. Unwrapping `solve_provenance` is necessary but insufficient; fixing this reliably requires field unwrapping, word-boundary matching, broader provenance recognition, and replacing the global `not null` veto with structured-field or clause-scoped polarity checks.
-
-
-## adversarial_verify.py::_has_measured_arc_live_metric
-
-**Verdict:** `REAL_BUG`
-
-## VERDICT
-REAL_BUG
-
-## CLAIM
-`_has_measured_arc_live_metric` claims to return `True` only for real measured live ARC metric fields and not for prose-only field principles.
-
-## FINDINGS
-1. **Uninspected containers defeat the docstring and break on principle-annotated fields (Q1, Q5):** Both `isinstance(value, (dict, list, bool))` and `isinstance(value, (dict, list))` accept any `dict` or `list` without inspecting its contents or unwrapping principle-annotated wrappers. A principle-annotated dictionary whose wrapped value is `None` or prose, a prose-only field-principles dictionary, a skip/error metadata dictionary, or an empty dictionary or empty list all satisfy `isinstance(value, (dict, list))` and trigger `return True`, directly contradicting the docstring.
-2. **Negation and boolean blindness on `kl.startswith("live_")` (Q1, Q3, Q5):** `isinstance(value, (dict, list, bool))` explicitly accepts `bool`, including `False`. Any boolean field asserting that live evaluation did not run, or any non-metric configuration, status, or error field whose key starts with `"live_"`, causes `return True`.
-3. **Unbounded substring matching causes both false skips and false matches (Q2, Q3):** `if kl.startswith("offline_") or "_offline" in kl:` skips any key containing `"_offline"` before checking live keys, so a real live-vs-offline comparison metric starting with `"live_"` hits `continue` and is ignored. Conversely, `any(marker in kl for marker in _ARC_LIVE_METRIC_KEY_MARKERS)` uses raw `marker in kl` substring matching without word boundaries, allowing markers to match inside unrelated longer words.
-4. **Exclusion pattern list is narrower than its concept and has a case mismatch (Class B):** `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` and `if kl.startswith("offline_") or "_offline" in kl:` stand in for all non-live, offline, metadata, or unmeasured fields, but omit non-live qualifiers (cached, replay, mock, dry-run, simulated, stub, static), bare or non-underscored offline names, and negated or diagnostic `"live_"` fields (skipped, blocked, failed, error, config, principles). Furthermore, `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` checks raw `key` instead of `kl` computed immediately above by `kl = str(key).lower()`, so capitalized variants bypass the exclusion.
-5. **Shallow top-level-only scan with silent `return False` fallback (Class A, Class F):** `for key, value in d.items():` inspects only top-level keys and falls through to `return False` when nothing matches. Real live metrics nested inside a container key that neither starts with `"live_"` nor matches `_ARC_LIVE_METRIC_KEY_MARKERS`, or live metrics whose key contains `"_offline"`, silently yield `return False` with no distinction from an artifact that genuinely lacks live metrics.
-6. **Redundant `if value is None:` guard (Class C):** Assuming `_is_finite_number(value)` safely returns `False` on `None`, `if value is None:` is double-covered by `_is_finite_number(value)` and the subsequent `isinstance(value, (dict, list, bool))` and `isinstance(value, (dict, list))` checks, making that branch deletable without changing behavior.
-7. **Other audited classes (Q4, Class D, Class E, Class G):** No numeric boundary comparisons, hardcoded absolute write targets, state mutations, or pre-work metric computations appear in this function. (The external symbols `_is_finite_number`, `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, and `_ARC_LIVE_METRIC_KEY_MARKERS` are not shown and cannot be audited here.)
-
-## COUNTEREXAMPLE
-```json
-{
-  "live_arc_solve_rate": {
-    "principle": "Fraction of live ARC evaluation tasks solved end-to-end",
-    "value": null
-  },
-  "live_eval_executed": false,
-  "live_task_results": []
-}
-```
-Each of those three fields independently causes `_has_measured_arc_live_metric` to return `True` despite zero live metrics having been measured: the principle-annotated dict with `value: null` matches `dict`, `live_eval_executed: false` matches `bool`, and `live_task_results: []` matches `list`. A prose-only dict such as `{"live_field_principles": {"solve_rate": "Prose description only"}}` likewise falsely returns `True`.
-
-## MISSED INPUT
-`{"live_vs_offline_solve_rate_delta": 0.14}` — a plausible measured live ARC comparison metric with a real finite float value that starts with `live_`, yet silently returns `False` because `"_offline" in kl` matches `_offline` inside the key name and executes `continue` before the live-metric branches are reached.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_has_measured_arc_live_metric` directly violates its own docstring because `isinstance(value, (dict, list, bool))` and `isinstance(value, (dict, list))` accept any `dict`, `list`, or `bool` without unwrapping principle-annotated fields or verifying that a real measured value exists inside, causing prose-only principle dicts, empty containers, and `False` flags to return `True`. At the same time, `"_offline" in kl` silently drops real live-vs-offline comparison metrics, `marker in kl` lacks word boundaries, and `key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` bypasses the lowercasing in `kl`. Fixing only field unwrapping would still leave the `bool` negation bug, empty/prose container acceptance, and substring collisions intact, so the predicate needs a value-inspecting redesign.
-
-
-## adversarial_verify.py::_has_offline_auroc_metric
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-Based on its name and signature (it has no docstring), `_has_offline_auroc_metric` claims to detect whether an artifact dictionary `d` contains an offline AUROC metric.
-
-## FINDINGS
-1. **Unwrapped field extraction / Principle-Annotated Artifact Fields (Q1, Class A):** `for key, value in d.items():` passes raw `value` straight into `_is_finite_number(value)` with no unwrap step. Under the project's Principle-Annotated Artifact Fields convention (where any field may be a dict carrying principle and value entries), `_is_finite_number(value)` rejects the dict and executes `continue` (unless `_is_finite_number` violates its own name by unwrapping dicts), silently returning `return False` on a real offline AUROC metric.
-2. **Top-level-only traversal and single-key co-occurrence requirement (Q1, Q5, Class A, Class F):** `for key, value in d.items():` only inspects top-level items of `d` and never recurses into nested dicts or lists, so any offline AUROC metric inside a nested metrics or results sub-dictionary fails `_is_finite_number(value)` at the top level and is silently skipped. Likewise, requiring both `_ARC_OFFLINE_AUROC_KEY_MARKERS` and `_ARC_OFFLINE_AUROC_CONTEXT_MARKERS` to match the same single top-level key `kl` misses artifacts that store the AUROC metric and the offline/ARC context in separate fields. Every unrecognized shape falls through to `return False`, which is indistinguishable from an artifact that genuinely has no offline AUROC metric.
-3. **Case-sensitivity mismatch on metadata exclusion check (Q1, Q2):** Line 3 lowercases the key via `kl = str(key).lower()`, but line 4 checks `key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` against the un-lowercased `key`. Any excluded metadata key written in mixed or upper case bypasses `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` and is then lowercased into `kl` for marker matching.
-4. **Bare substring matching without word boundaries or negation/context awareness (Q2, Q3):** Both `if not any(marker in kl for marker in _ARC_OFFLINE_AUROC_KEY_MARKERS):` and `if any(marker in kl for marker in _ARC_OFFLINE_AUROC_CONTEXT_MARKERS):` use raw `marker in kl` substring containment with no word/token boundaries and no check for negation or non-metric suffixes. Because the marker sets themselves are not shown, exact colliding tokens cannot be named from this snippet alone, but any short substring marker can match inside unrelated words, and any negated or diagnostic numeric key (such as a skipped count, not-computed counter, seed, duration, or sample count mentioning both markers) will match both checks.
-5. **Metadata exclusion list narrower than its concept and no value bounds (Q4, Class B, Class C):** `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` is a hardcoded exact-match collection standing in for the open-ended concept of numeric descriptor/metadata keys whose names contain offline ARC AUROC terms. Because `_is_finite_number(value)` accepts any finite number with no unit-interval range check on `value`, any unlisted numeric metadata key (e.g., a sample count, duration, threshold, or negative sentinel) containing both markers causes `return True`. Additionally, under Class C, any non-numeric key placed in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` is already filtered out by `not _is_finite_number(value)` and is therefore redundant.
-6. **Name-vs-scope mismatch and remaining classes (Q5, Classes C–G):** `_has_offline_auroc_metric` is named generically for any offline AUROC metric, yet its logic is tied to ARC-specific marker constants (`_ARC_OFFLINE_AUROC_CONTEXT_MARKERS` and `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`), making it narrower than its name if non-ARC offline AUROC artifacts exist. Individual marker redundancy inside the external constants (Class C) cannot be evaluated without their definitions; Classes D (hardcoded write path), E (tracked-state mutation), and G (premature metric computation) do not apply to this pure read-only predicate.
-
-## COUNTEREXAMPLE
-False positive: `{"offline_arc_auroc_not_computed_count": 3, "honest_verdict": "offline_arc_auroc_skipped_due_to_missing_labels"}`. The key `offline_arc_auroc_not_computed_count` is not in the metadata allowlist, its value `3` is a finite number (even though `3` cannot be an AUROC and the key explicitly records non-computation), and `kl` contains `offline`, `arc`, and `auroc`, causing `_has_offline_auroc_metric` to falsely return `True`.
-
-## MISSED INPUT
-1. Principle-annotated field (project convention): `{"offline_arc_auroc": {"principle": "Held-out offline ARC AUROC", "value": 0.78}}` — rejected by `_is_finite_number(value)` because `value` is a dict, silently returning `False`.
-2. Nested metrics dict: `{"metrics": {"offline_arc_auroc": 0.78}}` or `{"offline_arc_eval": {"auroc": 0.78}}` — never inspected because iteration is flat over top-level `d.items()`.
-3. Split metric and context keys: `{"eval_regime": "offline_arc", "auroc": 0.78}` — rejected because `auroc` alone lacks the offline/ARC context marker in the same key name.
-
-## RECOMMENDATION
-NEEDS_REDESIGN
-
-## RATIONALE
-`_has_offline_auroc_metric` silently returns `return False` on real offline AUROC artifacts whenever the metric is wrapped as a principle-annotated dict, nested inside a sub-dictionary, or split across separate metric and context fields, because `for key, value in d.items():` only scans flat top-level entries and passes raw `value` straight to `_is_finite_number(value)`. At the same time, bare `marker in kl` substring matching, a case-sensitive `key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` exclusion lookup, and the lack of unit-interval or negation checks let unlisted numeric counts, durations, or negated diagnostic keys falsely trigger `return True`. Addressing both failure directions requires unwrapping principle-annotated fields, traversing nested structures with parent/artifact context, matching token boundaries, and validating that the matched field is an actual AUROC score rather than arbitrary numeric metadata.
-
-
-## adversarial_verify.py::_claims_intrinsic_reward_exploration_win
-
-**Verdict:** `CANNOT_DETERMINE`
-
-## VERDICT
-CANNOT_DETERMINE
-
-## CLAIM
-`_claims_intrinsic_reward_exploration_win` claims to return `True when an ARC headline claims an intrinsic-reward exploration win.`
-
-## FINDINGS
-1. Missing external definitions prevent a complete audit (Questions 1, 5, A, B, C): the function delegates all artifact filtering, field extraction, and token matching to `_is_arc_artifact(d)`, `_arc_live_claim_text(d)`, `_INTRINSIC_REWARD_CONTEXT_MARKERS`, `_INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS`, and `_INTRINSIC_REWARD_WIN_MARKERS`, none of which appear in the provided code. Without them, it is impossible to verify whether principle-annotated dicts or non-string fields are unwrapped, whether `text` is case-normalized, whether all ARC headline fields are covered, whether the marker lists omit real corpus phrasings, or whether individual patterns are redundant or untested.
-2. Unbounded substring matching (Question 2): all three checks use bare `marker in text` substring tests (`any(marker in text for marker in _INTRINSIC_REWARD_CONTEXT_MARKERS)`, `any(marker in text for marker in _INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS)`, and `any(marker in text for marker in _INTRINSIC_REWARD_WIN_MARKERS)`) with no word boundaries. Any short marker in those lists will match inside unrelated longer words, risking false positives on context/win markers or false negatives via incidental hits on diagnostic/null markers.
-3. Context-blind global veto and unbound bag-of-substrings matching (Question 3): `if any(marker in text for marker in _INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS):` followed by `return False` unconditionally suppresses detection if any diagnostic or null marker appears anywhere in `text`, even in a contrasting clause referencing a null baseline or prior diagnostic run. Conversely, `_INTRINSIC_REWARD_CONTEXT_MARKERS` and `_INTRINSIC_REWARD_WIN_MARKERS` are checked independently across `text` with no clause binding, so a context mention in one clause plus an unrelated win claim in another—or a negated win using phrasing outside `_INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS`—is misclassified.
-4. Default-false closed-list gating (Class F): any unrecognized ARC claim phrasing that does not literally match both `_INTRINSIC_REWARD_CONTEXT_MARKERS` and `_INTRINSIC_REWARD_WIN_MARKERS` falls through to `False`, making silent non-firing indistinguishable from a genuine non-claiming artifact.
-5. Questions 4, D, E, and G: none found; the function has no numeric thresholds, no hardcoded paths, no file writes or state mutations, and no pre-work metric computations.
-
-## COUNTEREXAMPLE
-none constructed -- cannot verify a concrete mis-classified artifact without the omitted definitions of _is_arc_artifact, _arc_live_claim_text, _INTRINSIC_REWARD_CONTEXT_MARKERS, _INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS, and _INTRINSIC_REWARD_WIN_MARKERS.
-
-## MISSED INPUT
-none found -- cannot name a verified omitted marker or field without seeing the omitted marker lists and helper implementations.
+`_has_marker("vllm_a100_inference_run", ("vLLM", "A100"))` (or `_has_marker("qd_archive_elites", ("QD",))`) returns `False` instead of `True`: `text` is lowercased to `"vllm_a100_inference_run"` / `"qd_archive_elites"`, while `marker` is never lowercased, so any mixed-case or uppercase marker silently fails to fire.
 
 ## RECOMMENDATION
 ADD_WORD_BOUNDARY
 
 ## RATIONALE
-`_claims_intrinsic_reward_exploration_win` is a thin wrapper over two omitted helpers (`_is_arc_artifact`, `_arc_live_claim_text`) and three omitted marker collections (`_INTRINSIC_REWARD_CONTEXT_MARKERS`, `_INTRINSIC_REWARD_DIAGNOSTIC_OR_NULL_MARKERS`, `_INTRINSIC_REWARD_WIN_MARKERS`), so concrete false positives or silent non-firing inputs cannot be proven from this slice alone. Even so, the visible body relies on unbounded `marker in text` checks and an unscoped global diagnostic/null veto, so switching to word-boundary matching and auditing the function together with its five external dependencies is warranted.
+`if marker == "qd":` is a one-case patch for a general substring-boundary bug, leaving `if marker in text:` exposed to false positives on every other marker in `markers` whenever a short token appears inside an unrelated word. In addition, `text = text.lower()` without lowercasing `marker` causes silent non-firing for any marker containing uppercase letters, and neither branch accounts for negation. Normalizing each `marker` to lowercase and applying uniform boundary-aware matching across all `markers` eliminates both the unanchored collision class and the silent case-mismatch defect.
 
 
-## adversarial_verify.py::_is_intrinsic_reward_downstream_delta_key
-
-**Verdict:** `SILENT_NON_FIRING`
-
-## VERDICT
-SILENT_NON_FIRING
-
-## CLAIM
-The function name `_is_intrinsic_reward_downstream_delta_key` (no docstring is present) claims to identify whether `key` names an artifact field reporting a downstream performance delta from intrinsic-reward training.
-
-## FINDINGS
-1. **Class A / Class B — Static suffix list narrower than the concept (silent non-firing):** `_is_intrinsic_reward_downstream_delta_key` relies exclusively on exact equality or suffix matching (`kl == wanted or kl.endswith(f"_{wanted}")`) against the hardcoded collection `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` (whose definition is omitted from this excerpt). That collection stands in for the open-ended concept of artifact keys recording a downstream performance delta attributed to intrinsic rewards. Because `kl.endswith(f"_{wanted}")` anchors every allowed token strictly to the end of `key`, any key that appends a trailing unit, statistic, benchmark, or comparison qualifier (such as percentage-point, percent, mean, confidence-interval, or vs-baseline suffixes), reorders tokens, uses an unenumerated synonym (such as gain, lift, or improvement), or uses a non-underscore separator (hyphen, dot, or camelCase) silently returns False.
-2. **Question 2 / Question 3 — Arbitrary prefix acceptance causes negation and context blindness (false positives):** `kl.endswith(f"_{wanted}")` enforces only an underscore separator before `wanted` and places zero constraint on what precedes `_`. For any entry in `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS`, prepending a negation, ablation-control, or non-measurement qualifier (such as "without_", "non_", "no_", "expected_", "target_", "threshold_", "min_required_", or "baseline_") guarantees a True match even though the key does not report an achieved intrinsic-reward downstream delta.
-3. **Question 1 — Case-normalization asymmetry:** `kl = str(key).lower()` lowercases `key` but does not lowercase `wanted`, so any entry in `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` containing uppercase characters can never match. (Because `key` is a dict key rather than a field value, principle-wrapped dict values do not apply to this function.)
-4. **Class C / Class F — Unverifiable list contents and caller handling (missing context):** Because `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` and callers are omitted, individual entries cannot be audited directly for redundancy or caller behavior on False. Structurally, however, any longer entry in `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` that ends with `_` followed by a shorter entry in the same collection is completely shadowed by `kl.endswith(f"_{wanted}")` and deletable with no behavior change; and if callers skip checking whenever this helper returns False, unrecognized keys silently bypass the check.
-5. **Questions 4, D, E, G:** Not applicable (no numeric thresholds, filesystem paths, side effects, or timing/metric computations).
-
-## COUNTEREXAMPLE
-False positive (negation/ablation-control prefix): `"without_intrinsic_reward_downstream_delta"` or `"expected_intrinsic_reward_downstream_delta"` (or `"baseline_<wanted>"` / `"non_<wanted>"` for any entry `<wanted>` in `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS`) satisfies `kl.endswith(f"_{wanted}")` and returns `True` despite representing an ablation control or expectation threshold rather than an achieved intrinsic-reward downstream delta.
-
-## MISSED INPUT
-`"intrinsic_reward_downstream_delta_pp"`, `"intrinsic_reward_downstream_delta_vs_baseline"`, or `"downstream_accuracy_delta_from_intrinsic_reward"` — realistic artifact keys reporting an intrinsic-reward downstream delta with a trailing unit, comparison, or origin qualifier that silently fail `kl == wanted or kl.endswith(f"_{wanted}")`.
-
-## RECOMMENDATION
-WIDEN_PATTERN_TO_CONCEPT
-
-## RATIONALE
-Anchoring a static list `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` with `kl == wanted or kl.endswith(f"_{wanted}")` structurally misses any downstream-delta key carrying a trailing unit, statistic, or comparison qualifier (or reordered/synonymous phrasing), producing silent non-firing across an open-ended artifact key space. At the same time, permitting arbitrary prefixes before `f"_{wanted}"` makes the predicate blind to negation, control, and threshold prefixes. Replacing suffix-only enumeration with compositional concept matching (and excluding negated, control, and threshold prefixes) addresses both failure modes.
-
-
-## adversarial_verify.py::_has_measured_intrinsic_reward_downstream_delta
+## adversarial_verify.py::_real_field_values
 
 **Verdict:** `REAL_BUG`
 
@@ -814,32 +385,418 @@ Anchoring a static list `_INTRINSIC_REWARD_DOWNSTREAM_DELTA_KEYS` with `kl == wa
 REAL_BUG
 
 ## CLAIM
-`_has_measured_intrinsic_reward_downstream_delta` claims to `Find real downstream delta fields outside metadata principle prose.` anywhere inside a nested `dict` or `list` artifact structure.
+No docstring is present; by its name and signature, `_real_field_values` claims to recursively extract all real (non-descriptor-metadata) values for `wanted_key` from `value`, skipping subtrees under `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`.
 
 ## FINDINGS
-1. **Field extraction assumption — fails to unwrap Principle-Annotated Artifact Fields (Q1, Q5).** On `if _is_intrinsic_reward_downstream_delta_key(key) and _is_finite_number(nested):`, the code assumes `nested` is a bare finite number. Under the project's Principle-Annotated Artifact Fields convention (a wrapper `dict` containing principle and value fields), `_is_finite_number(nested)` returns `False` on the wrapper `dict`. Execution then falls through to `if _has_measured_intrinsic_reward_downstream_delta(nested):`, which discards the parent `key`; inside the wrapper `dict`, the numeric value lives under a generic value key rather than a downstream-delta key, so `_is_intrinsic_reward_downstream_delta_key(key)` fails and the function returns `False` for a genuinely measured downstream delta.
-2. **Field extraction assumption — fails on structured dicts or lists under a delta key (Q1, Q5).** On the same check `if _is_intrinsic_reward_downstream_delta_key(key) and _is_finite_number(nested):`, a real downstream delta stored as a nested `dict` keyed by split, dataset, or summary statistic, or as a `list` of per-seed numbers, fails `_is_finite_number(nested)`. Recursing via `_has_measured_intrinsic_reward_downstream_delta(nested)` drops the parent `key`, so none of the inner entries satisfy `_is_intrinsic_reward_downstream_delta_key(key)` and the function returns `False`.
-3. **Pattern list narrower than its concept and context blindness (Q3, Q5, Class B).** `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` stands in for the concept of non-measurement metadata, prose, annotation, configuration, and corrigendum containers whose contents should not be mistaken for real measured results. Because `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` only skips exact key matches in that list and otherwise recurses blindly into every nested `dict` and `list`, any finite number under a matching `key` inside an unlisted non-measurement container (such as configuration thresholds, target deltas, or a corrigendum or correction-note block recording retracted values) triggers `return True`, falsely treating non-measured numbers as real downstream deltas.
-4. **Implementation-vs-docstring mismatch (Q5).** The docstring claims `Find real downstream delta fields outside metadata principle prose.`, but the logic is narrower than claimed for real principle-annotated or structured delta fields (returns `False`) and broader than claimed for numeric delta-named keys inside non-measurement sections omitted from `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` (returns `True`). No boundary-less inline string matches, numeric off-by-one comparisons, dead branches, hardcoded write paths, tracked-state mutations, or pre-work timing computations exist in this function itself; external definitions of `_is_intrinsic_reward_downstream_delta_key`, `_is_finite_number`, and `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` are not shown.
+1. **No unwrapping of principle-annotated artifact fields (Q1, Q3, Q5, A):** At `if str(key).lower() == wanted:` followed by `values.append(nested)` and `continue`, the function appends `nested` verbatim without checking whether `nested` is a principle-annotated wrapper dict (containing principle and value fields). Callers expecting bare scalars or lists receive the wrapper dict instead of the underlying value, causing type or equality checks to silently miss real values and leaking explanatory principle text (which may contain negated statements) into the returned `values`.
+2. **Early `continue` suppresses recursion inside matching containers (Q1, Q5, A):** When an outer dict key matches `wanted` and `nested` is itself a dict or list containing inner occurrences of `wanted_key` (for example, a grouping section named after a metric that holds per-split sub-dicts with the same key), `values.append(nested)` followed by `continue` skips `values.extend(_real_field_values(nested, wanted))`. Downstream checks inspecting `values` for leaf scalars receive only the outer container and silently miss every nested occurrence.
+3. **Case-sensitivity mismatch on metadata exclusion (Q1, B):** Target-key matching normalizes `key` via `str(key).lower() == wanted`, making it case-insensitive and resilient to non-string keys, whereas `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` checks raw `key` case-sensitively. Assuming `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` stores lowercase key names (consistent with `wanted = wanted_key.lower()`), any mixed-case or uppercase variant of a metadata key bypasses the skip and is traversed as real data. In addition, `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` stands in for the concept of all descriptor, schema, editorial, and provenance metadata keys that should not be treated as experimental measurements; because its definition is not included in this snippet, omitted members of that concept (such as correction-note or corrigendum keys) cannot be verified here, though any unenumerated key will be traversed as real fields.
+4. **Other audit classes (Q2, Q4, C, D, E, F, G):** No substring or regex matching is performed (only exact equality and membership), no numeric boundaries exist, no branches are dead or double-covered (though mixed-case metadata keys are likely untested), no hardcoded write paths or side effects exist, there is no default-pass recognizer chain, and no timing or metric is computed before the work it measures.
 
 ## COUNTEREXAMPLE
-```json
 {
-  "downstream_solve_rate_delta": {
-    "principle": "Measured change in ARC evaluation solve rate with intrinsic reward enabled versus matched baseline.",
-    "value": 0.08
+  "solved_count": {
+    "principle": "Exact-match ARC tasks solved without hints; must be > 0 for a claimed solve",
+    "value": 0
+  },
+  "accuracy": {
+    "train": {"accuracy": 0.25},
+    "eval": {"accuracy": 1.0}
   }
 }
-```
-`_is_intrinsic_reward_downstream_delta_key("downstream_solve_rate_delta")` matches, but `_is_finite_number(nested)` returns `False` on the wrapper dict; recursing into `nested` only sees keys `"principle"` and `"value"`, neither of which matches `_is_intrinsic_reward_downstream_delta_key`, so the function returns `False` on a real measured downstream delta.
+
+Calling `_real_field_values(artifact, "solved_count")` returns `[{"principle": "Exact-match ARC tasks solved without hints; must be > 0 for a claimed solve", "value": 0}]` instead of `[0]`: numeric/equality checks (`v == 0`, `isinstance(v, int)`) silently fail to match, `bool(v)` evaluates to `True`, and the `"principle"` prose leaks into the returned value. Calling `_real_field_values(artifact, "accuracy")` returns `[{"train": {"accuracy": 0.25}, "eval": {"accuracy": 1.0}}]` and never returns `0.25` or `1.0` because `continue` halts recursion at the outer `"accuracy"` key.
 
 ## MISSED INPUT
-- Real measured downstream delta missed (returns `False`): `{"downstream_solve_rate_delta": {"principle": "Measured ARC eval solve-rate delta from intrinsic reward over baseline.", "value": 0.08}}` (and structured per-split/per-seed deltas such as `{"downstream_solve_rate_delta": {"eval": 0.08, "train": 0.12}}` or `{"downstream_solve_rate_deltas": [0.05, 0.08, 0.11]}`).
-- Unmeasured non-result container falsely accepted (returns `True`, causing a missing-delta check to silently not fire): `{"experiment_config": {"min_downstream_solve_rate_delta": 0.05}}` or `{"inference_substrate_correction_note": {"retracted_downstream_delta": 0.12}}` whenever the enclosing container key is absent from `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`.
+A principle-annotated scalar field such as `{"solved_count": {"principle": "Exact-match ARC tasks solved on real evaluation split", "value": 0}}` (or `{"accuracy": {"principle": "Exact-match accuracy on ARC eval tasks", "value": 1.0}}`) queried with `wanted_key="solved_count"` (or `"accuracy"`): `_real_field_values` returns the wrapper dict rather than the underlying `0` or `1.0`, so downstream checks for zero-work or implausible-score values silently fail to fire. Likewise, a grouped section sharing the leaf key name, such as `{"accuracy": {"eval": {"accuracy": 1.0}}}`, causes `1.0` to be silently omitted because `continue` stops recursion at the outer key.
 
 ## RECOMMENDATION
 ADD_FIELD_UNWRAP
 
 ## RATIONALE
-`_has_measured_intrinsic_reward_downstream_delta` requires `_is_finite_number(nested)` to be `True` directly on `nested`, so any real downstream delta field written in the project's Principle-Annotated Artifact Fields format fails `_is_finite_number(nested)` and loses its parent `key` on recursion into `_has_measured_intrinsic_reward_downstream_delta(nested)`. Unwrapping principle-annotated wrapper dicts before calling `_is_finite_number` (and handling structured numeric containers under a matching `key`, alongside tightening non-measurement exclusion beyond `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`) fixes the core silent misclassification.
+`_real_field_values` appends `nested` directly at `values.append(nested)` and immediately executes `continue`, which breaks on Carnot's principle-annotated field convention by returning the metadata-bearing wrapper dict instead of the underlying value and drops nested matches inside containers whose key equals `wanted`. In addition, `if key in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` does not normalize `key` the way `str(key).lower() == wanted` does, allowing differently-cased descriptor metadata keys to bypass filtering. Unwrapping principle-annotated dicts before appending, recursing into container `nested` values rather than short-circuiting with `continue`, and normalizing `key` before checking `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` resolves all three defects.
+
+
+## adversarial_verify.py::_typed_field_values
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+`_typed_field_values` claims to filter values collected by `_real_field_values` to those matching the requested `kind`, unwrapping principle-annotated wrappers like `{"principle": ..., "value": 3.2}` before typing so that wrong-typed prose strings are rejected without rejecting annotated honest fields.
+
+## FINDINGS
+1. **Wrapper is tested before unwrapping, causing silent non-firing and wrapper leakage (Questions 1, 5; Class A).** The code sets `candidates = [raw]` and only appends `raw["value"]` afterward (`if isinstance(raw, dict) and "value" in raw:` followed by `candidates.append(raw["value"])`), then iterates `for candidate in candidates:` and executes `break` on the first match.
+   - For `kind == "structured"`, when `raw` is a principle-annotated `dict`, `candidate` on the first iteration is `raw` itself. Because a `dict` satisfies `candidate is not None and not isinstance(candidate, str)`, the branch executes `out.append(candidate)` and `break` immediately, never inspecting `raw["value"]`. A principle-annotated prose string or principle-annotated `None` therefore clears the check instead of being rejected, and an honest principle-annotated field is returned still wrapped rather than unwrapped (contradicting the docstring claim that a wrapped value is unwrapped before typing).
+   - For `kind == "number"` and `kind == "bool"`, passing `raw` to `_numeric_leaf_values(candidate)` or `_bool_leaf_values(candidate)` before `raw["value"]` causes leaf recovery to traverse all keys of the wrapper `dict`, not only `raw["value"]`. If the wrapper carries any auxiliary numeric or boolean metadata key alongside a prose string under `"value"`, those metadata leaves are extracted on the first iteration and satisfy the check; conversely, on an honest principle-annotated field, extra metadata keys pollute `out` and can falsely break caller checks such as `all(v is False for v in timeout_values)`.
+2. **The unwrapping branch is dead or double-covered code (Class C).** Because `raw` is always tried before `raw["value"]` and every branch executes `break` on a hit, deleting `if isinstance(raw, dict) and "value" in raw:` and `candidates.append(raw["value"])` changes nothing for `kind == "structured"` (where `raw` as a `dict` unconditionally matches on the first iteration, making the second iteration unreachable). For `kind == "number"` and `kind == "bool"`, because `_bool_leaf_values` and `_numeric_leaf_values` already recover leaves from dicts (as the comment notes for `goal_predicate_satisfiable: {"lp85": true}`), any leaf inside `raw["value"]` is already found when scanning `raw` on the first iteration, and if `raw` yields `[]`, `raw["value"]` also yields `[]`. Any test for principle-annotated fields passes only because `raw` itself matched, not because the unwrap branch ran.
+3. **`kind == "structured"` accepts empty containers and prose-only containers (Questions 1, 5; Class A).** The guard `if kind == "structured" and candidate is not None and not isinstance(candidate, str):` rejects only `None` and a top-level `str`. Empty dicts, empty lists, lists containing only prose strings, or dicts whose values are all prose strings all satisfy `not isinstance(candidate, str)` and clear the check.
+4. **Unrecognized `kind` silently disables filtering and returns `[]` (Class F).** The three branches `if kind == "number":`, `if kind == "bool":`, and `if kind == "structured"` have no default error path for an unrecognized `kind`. A typo or unsupported `kind` silently falls through and hits `return out` with `[]`, which is indistinguishable from an omitted or wrong-typed field—and for callers using universal checks like `all(v is False for v in timeout_values)`, an empty list evaluates vacuously as passing.
+5. **Unwrap detection checks only `"value" in raw` without checking `"principle"` (Question 1).** The condition `isinstance(raw, dict) and "value" in raw` matches any domain `dict` that happens to contain a `"value"` key, not solely principle-annotated wrappers. Currently masked because `raw` is checked first, this will silently drop sibling keys from legitimate structured dicts once unwrapping is fixed to inspect `raw["value"]` first unless `"principle"` is also verified.
+6. **Questions 2, 3, 4 and Classes D, E, G:** None found; this pure helper performs no substring searches, negation-sensitive text scans, numeric boundary comparisons, file writes, or duration/metric computations.
+
+## COUNTEREXAMPLE
+```json
+{
+  "metric_harness_fixed": {
+    "principle": "Record structured harness fix verification rather than unverified prose",
+    "value": "Fixed the metric harness manually; see commit log"
+  }
+}
+```
+`_typed_field_values(d, "metric_harness_fixed", "structured")` evaluates the outer wrapper dict first, finds it is neither `None` nor `str`, appends the wrapper dict to `out`, and breaks—returning a non-empty list and clearing the check even though the field's value is a bare prose string. Similarly, for `kind == "number"`, `{"per_node_feature_cost_ms": {"principle": "Finite measured per-node cost", "budget_ms": 5.0, "value": "not separately timed"}}` returns `[5.0]` because `_numeric_leaf_values(raw)` harvests the sibling `budget_ms` key before `raw["value"]` is ever isolated.
+
+## MISSED INPUT
+`{"metric_harness_fixed": {"principle": "Metrics harness must be fixed before claiming solve gains", "value": "Fixed by updating target_levels and disabling break_at_first_win"}}` (as well as `{"metric_harness_fixed": {"principle": "Metrics harness status", "value": None}}` and `{"metric_harness_fixed": {"note": "fixed in runner"}}`), all of which silently pass `_typed_field_values(..., "metric_harness_fixed", "structured")` despite containing only prose or `None`.
+
+## RECOMMENDATION
+ADD_FIELD_UNWRAP
+
+## RATIONALE
+`_typed_field_values` places `raw` ahead of `raw["value"]` in `candidates` and executes `break` on the first hit, so principle-annotated wrappers are never actually unwrapped before typing. This makes `if isinstance(raw, dict) and "value" in raw:` unreachable for `kind == "structured"` (silently passing principle-annotated prose strings and `None`, and returning wrapped dicts on honest fields) and double-covered/leaky for `kind == "number"` and `kind == "bool"`. Unwrap principle-annotated dicts (checking `"principle"` and `"value"` in `raw`) before the type checks, tighten `kind == "structured"` to reject empty or prose-only containers, and raise an error on any unrecognized `kind` instead of silently executing `return out` with `[]`.
+
+
+## adversarial_verify.py::_iter_real_fields
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+`_iter_real_fields` claims to `Walk artifact fields while skipping metadata principle prose.`
+
+## FINDINGS
+1. **Unfiltered container emission leaks metadata principle prose (Questions 1, 5, 6).** Inside `isinstance(value, dict)` and `elif isinstance(value, list):`, the function executes `rows.append((nested_path, nested))` and `rows.append((nested_path, item))` before recursing. Every nested `dict` and `list` is therefore emitted verbatim into `rows` with all keys from `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` still intact inside the emitted object. Any Principle-Annotated Artifact Field dict or nested metadata block at depth 1 or deeper still has its principle prose exposed inside the container row emitted at `nested_path`, directly violating `Walk artifact fields while skipping metadata principle prose.` for any caller that inspects or stringifies emitted values.
+2. **No unwrapping of Principle-Annotated Artifact Fields (Question 1).** `_iter_real_fields` does not detect or unwrap principle-and-value wrapper dicts. For a Principle-Annotated field, it emits the raw wrapper `dict` at `nested_path` and only emits the real inner value at a deeper child path. Any downstream check matching the logical field path receives a `dict` rather than the underlying scalar/value.
+3. **Exact, case-sensitive hardcoded key list narrower than its concept (Questions 2, 5, A, B).** `key_text = str(key)` followed by `if key_text in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` does an exact, case-sensitive membership check against an external key collection whose name is scoped specifically to offline ARC descriptors (and whose contents are not defined in this snippet). The underlying concept is "metadata principle prose" (any prose annotation, rationale, caveat, methodology note, or human-correction note explaining an artifact field). In a corpus with tens of thousands of distinct keys, a fixed exact-match list misses case variants and natural metadata prose keys (such as principle notes, methodology notes, rationales, caveats, corrigenda, or correction notes), causing `_iter_real_fields` to walk that prose as real fields and trigger false positives downstream.
+4. **Unconditional subtree pruning regardless of value type causes silent non-firing (Questions 3, 5, A).** `if key_text in OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS:` immediately runs `continue` without checking whether `nested` is actually prose (a `str`) rather than structured data (a `dict` or `list`). If real metrics or fabricated payloads are nested inside a `dict` or `list` under a key name in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, `_iter_real_fields` silently drops the entire subtree instead of only skipping prose strings, blinding downstream checks.
+5. **Non-list sequence containers silently stop recursion (Questions 1, F).** Only `isinstance(value, dict)` and `elif isinstance(value, list):` are recursed; any other container type such as a `tuple` in an in-memory artifact hits `return rows` with no recursion, silently skipping every nested field inside it.
+6. **Redundancy and uninspectable external set (Class C).** Emitting non-leaf containers via `rows.append((nested_path, nested))` and `rows.append((nested_path, item))` is either dead/redundant for leaf-only callers or actively leaks filtered prose for callers that inspect containers. Individual key entries inside `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` cannot be audited for redundancy because that constant is external to this snippet.
+7. **Unaffected classes (Question 4; Classes D, E, G).** No numeric thresholds, hardcoded absolute write paths, filesystem/state mutations, or pre-work timing measurements exist in this function.
+
+## COUNTEREXAMPLE
+```json
+{
+  "solver_mode": {
+    "principle": "Must execute live evaluation rather than offline_arc_descriptor shortcuts.",
+    "value": "live_eval"
+  },
+  "runs": [
+    {
+      "principle": "Verified without offline_arc_descriptor caching.",
+      "value": 0.87
+    }
+  ]
+}
+```
+Even when `"principle"` is in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, `_iter_real_fields` emits:
+- `(("solver_mode",), {"principle": "Must execute live evaluation rather than offline_arc_descriptor shortcuts.", "value": "live_eval"})`
+- `(("runs",), [{"principle": "Verified without offline_arc_descriptor caching.", "value": 0.87}])`
+- `(("runs", "[0]"), {"principle": "Verified without offline_arc_descriptor caching.", "value": 0.87})`
+
+All three emitted rows still contain the `"principle"` prose verbatim (causing false positives for any caller that stringifies or inspects emitted values), and `("solver_mode",)` is emitted as an un-unwrapped wrapper dict rather than `"live_eval"`.
+
+## MISSED INPUT
+1. **Unlisted / differently cased metadata prose keys leaked as real fields:**
+   `{"inference_substrate_correction_note": "Corrected after offline_arc_descriptor audit", "methodology_note": "Did not use offline_arc_descriptor cache", "Principle": "No offline_arc_descriptor shortcuts allowed"}`
+   Because matching is exact and case-sensitive against `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS`, metadata prose under any unlisted key name or uppercase variant is not skipped and is emitted as real artifact data.
+2. **Non-prose data silently dropped under a skipped metadata key:**
+   `{"principle": {"descriptor_source": "offline_arc_descriptor_cache", "auroc": 0.99}}`
+   Because `continue` prunes the entire subtree without verifying that `nested` is a string, any structured dict/list placed under a key in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` is silently omitted from `rows` and never seen by downstream fabrication checks.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_iter_real_fields` fails its own contract in both directions: `rows.append((nested_path, nested))` and `rows.append((nested_path, item))` emit raw unfiltered containers that still embed skipped metadata principle prose, while failing to unwrap Principle-Annotated dicts. At the same time, filtering via exact case-sensitive membership in `OFFLINE_ARC_DESCRIPTOR_METADATA_KEYS` with an unconditional `continue` both lets unlisted or differently cased metadata prose leak through as real fields and silently drops entire non-prose subtrees under colliding key names. It should be redesigned to unwrap Principle-Annotated fields, emit only leaf values (or stripped structures) rather than raw parent containers, and skip only prose strings matched case-insensitively against the broader metadata-prose concept.
+
+
+## adversarial_verify.py::_path_has_marker
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+The function `_path_has_marker` (which has no docstring) claims by its name and signature to return whether `path` contains any of the specified `markers`.
+
+## FINDINGS
+1. **Unbounded substring matching (Question 2):** `return any(marker in text for marker in markers)` performs raw substring `in` matching on the flattened string `text` returned by `_path_text(path).lower()`, with no word, token, or path-segment boundary check. Short markers therefore match inside unrelated longer identifiers — including inside the wrapper key "value" introduced by Carnot's Principle-Annotated Artifact Fields convention when a marker is "val", or inside common ML artifact keys like "inference_substrate", "provenance", "cosine_similarity", "process_time_s", and "meta_tensor". Additionally, because `_path_text` is not shown, if it joins segments without a delimiter, a marker can also falsely match across adjacent segment boundaries.
+2. **Asymmetric case folding causing silent non-firing (Question 1, Question 5, Class A):** `text = _path_text(path).lower()` lowercases `text`, but `any(marker in text for marker in markers)` does not lowercase `marker`. Any caller passing a marker containing an uppercase character (such as an acronym like "AUROC", "ROC", "GPU", or "NaN") will silently receive a false result on every possible `path` with no error, even when `path` literally equals `markers`.
+3. **Negation and context blindness (Question 3):** `marker in text` checks only whether a substring appears anywhere in `text`, so it cannot distinguish affirmative path keys from negated or meta-check keys (such as "non_synthetic", "not_mock", "no_leakage", or "fake_check_passed").
+4. **Name-vs-implementation mismatch (Question 5):** `_path_has_marker` is simultaneously broader than its name (matching arbitrary substrings and negated keys rather than discrete path markers) and narrower than its signature implies (silently failing to match any non-lowercase entry in `markers`).
+5. **Other audit classes (Question 4, Classes B-G):** No hardcoded pattern lists, numeric thresholds, filesystem paths, write targets, or timing measurements exist inside `_path_has_marker` itself; however, because `_path_text` and the callers' `markers` tuples are outside this snippet, concept coverage of those caller-supplied lists (Class B) and the delimiter behavior of `_path_text` cannot be verified here.
+
+## COUNTEREXAMPLE
+False positive via substring collision with Carnot's principle-annotated field wrapper:
+`_path_has_marker(path=("metrics", "train_loss", "value"), markers=("val", "validation", "holdout"))` returns `True` because `"val"` is a substring of `"value"`, misclassifying a principle-annotated training metric as a validation metric. Similarly, `_path_has_marker(path=("metadata", "inference_substrate"), markers=("inf",))` and `_path_has_marker(path=("metrics", "non_synthetic_auroc"), markers=("synthetic",))` both falsely return `True`.
+
+## MISSED INPUT
+`_path_has_marker(path=("metrics", "AUROC"), markers=("AUROC",))` (or any call where a marker contains uppercase letters, such as `markers=("ROC", "AUROC", "NaN", "GPU")`): `_path_text(path).lower()` produces a strictly lowercase string, so `"AUROC" in text` silently evaluates to `False` and misses the exact path it was asked to match.
+
+## RECOMMENDATION
+ADD_WORD_BOUNDARY
+
+## RATIONALE
+Using raw substring `marker in text` on flattened path text causes predictable false positives on unrelated identifiers (including "val" inside principle-annotated "value" keys and negated keys), so `_path_has_marker` should split `path` segments into alphanumeric tokens (or apply non-alphanumeric token boundaries) and check whole tokens instead of raw substrings. At the same time, because `text = _path_text(path).lower()` lowercases `text`, each `marker` must also be normalized with `.lower()` so uppercase acronyms in `markers` do not silently fail to match.
+
+
+## adversarial_verify.py::_is_arc_generation_or_exploration_artifact
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+There is no docstring; by its name, `_is_arc_generation_or_exploration_artifact` claims to determine whether an artifact dictionary represents an ARC generation or exploration experiment.
+
+## FINDINGS
+1. **Substring matching without word boundaries (Question 2):** `"arc" in text` checks for a bare 3-character substring with no word or token boundaries across the entire flattened lowercase string `text`. Extremely common non-ARC ML and engineering words — "search" (beam search, grid search, hyperparameter search), "research", "architecture", "hierarchical", "archive", "march" — appearing anywhere in the five read fields or in `_field_name_text(d)` force `arc_context` to become true. Likewise, `any(marker in text for marker in _LEVER_EXERCISE_CONTEXT_MARKERS)` runs raw `marker in text` substring matching without boundaries, exposing every marker in `_LEVER_EXERCISE_CONTEXT_MARKERS` to the same inside-word false-match bug.
+
+2. **Missing field-unwrapping and type assumptions (Question 1):** All five reads — `d.get('experiment', '')`, `d.get('schema', '')`, `d.get('honest_verdict', '')`, `d.get('inference_substrate', '')`, and `d.get('solve_provenance', '')` — interpolate raw values into an f-string without unwrapping principle-annotated dictionaries ({"principle": ..., "value": ...}), lists, or explicit null values. When a field is principle-annotated, the Python dict representation is pasted into `text`, leaking the principle prose into matching (so a principle note mentioning "search", "architecture", "arc", or a marker causes a false match even when the actual value does not) and injecting repr punctuation around nested values; an explicit null value becomes the literal string "none".
+
+3. **Negation and boolean-flag blindness (Question 3):** Checking `"arc" in text`, `"online_action_learning" in text`, and `marker in text` against concatenated free text (`d.get('honest_verdict', '')`) and key names (`_field_name_text(d)`) cannot distinguish positive assertions from negations or false boolean flags. A verdict explicitly stating that ARC generation was not attempted or that online action learning was disabled, or an artifact containing a boolean field set to false whose key name mentions "arc", "online_action_learning", or a marker token, still triggers a positive match.
+
+4. **Narrow hardcoded field list, claim mismatch, and silent non-firing (Question 5, Class A, Class B):** The five `d.get` calls stand in for the concept "artifact fields describing the experiment's domain, task, and execution mode," but hardcode only `experiment`, `schema`, `honest_verdict`, `inference_substrate`, and `solve_provenance` (plus field names via `_field_name_text(d)`). They omit standard descriptive fields such as "task", "mode", "method", "benchmark", "dataset", "pipeline", "description", and "notes". A genuine ARC generation or exploration artifact with an opaque `experiment` ID and neutral `honest_verdict` that records its generation/exploration mode in "mode", "task", or "description" will put no marker token into `text`, so `any(marker in text for marker in _LEVER_EXERCISE_CONTEXT_MARKERS)` silently returns false. In addition, the function name `_is_arc_generation_or_exploration_artifact` claims to detect ARC generation or exploration, while the implementation gates solely on `_LEVER_EXERCISE_CONTEXT_MARKERS` (whose contents are not provided here and whose name refers to lever-exercise context rather than generation/exploration).
+
+5. **Overlapping / potentially deletable branch (Class C):** In `arc_context = _is_arc_artifact(d) or "arc" in text or "online_action_learning" in text`, the overly broad `"arc" in text` branch covers almost any ARC artifact that mentions "arc" in `experiment`, `schema`, `honest_verdict`, or any field name. Unless tests specifically cover an ARC artifact with zero occurrences of "arc" across those five fields and all key names, deleting `_is_arc_artifact(d)` could leave the suite green (exact overlap cannot be verified without seeing `_is_arc_artifact(d)`).
+
+6. **Other audited classes (Question 4, Classes D, E, F, G):** None found — there are no numeric thresholds/off-by-one comparisons (Question 4), no hardcoded absolute write targets (Class D), no writes or mutations to tracked state (Class E), no recognizer chain returning a skip sentinel (Class F, though unrecognized field layouts silently evaluate to false without distinguishing unverified from negative), and no metric computed before the work it measures (Class G).
+
+## COUNTEREXAMPLE
+```json
+{
+  "experiment": "exp_3812_neural_architecture_search_exploration",
+  "schema": "experiment_result_v1",
+  "honest_verdict": "completed_hyperparameter_search_and_generation_ablation",
+  "inference_substrate": "local_vllm",
+  "solve_provenance": "beam_search_runner",
+  "architecture_family": "transformer"
+}
+```
+This is a non-ARC neural architecture search / generation ablation artifact. It never mentions ARC, yet `"arc" in text` matches inside `"architecture"`, `"search"`, and `"architecture_family"`, forcing `arc_context` to `True`, while `"exploration"` / `"generation"` matches `_LEVER_EXERCISE_CONTEXT_MARKERS` — falsely classifying an unrelated ML experiment as an ARC generation/exploration artifact. Similarly, a principle-annotated field `"honest_verdict": {"principle": "Verify search does not fabricate exploration gains", "value": "negative"}` leaks both `"search"` (matching `"arc"`) and `"exploration"` from the principle prose into `text`.
+
+## MISSED INPUT
+```json
+{
+  "experiment": "exp_4102_arc_agi_v2_run",
+  "schema": "experiment_result_v1",
+  "honest_verdict": "completed_baseline_ok",
+  "inference_substrate": "local_vllm",
+  "solve_provenance": "direct_eval",
+  "task": "arc_grid_program_generation",
+  "mode": "exploration",
+  "description": "unsupervised environment exploration and synthetic task generation"
+}
+```
+This is a genuine ARC generation and exploration artifact, and `arc_context` is `True` via `"arc"` in `experiment`. Because `text` only inspects `experiment`, `schema`, `honest_verdict`, `inference_substrate`, `solve_provenance`, and key names — ignoring `task`, `mode`, and `description` values — none of the generation/exploration tokens enter `text`, and `any(marker in text for marker in _LEVER_EXERCISE_CONTEXT_MARKERS)` silently returns `False`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+Concatenating five raw, un-unwrapped `d.get` lookups and `_field_name_text(d)` into `text` and running bare `"arc" in text` and `marker in text` substring checks simultaneously produces guaranteed false positives (matching "search", "research", and "architecture", principle-annotation prose, negated verdicts, and false boolean keys) and silent false negatives (missing ARC generation/exploration metadata stored in fields outside those five). Because word boundaries, principle-dict unwrapping, negation/boolean semantics, and field coverage are all broken together, a single narrow patch is insufficient and the classifier should be redesigned around unwrapped structured fields and token-bounded matching.
+
+
+## adversarial_verify.py::_max_positive_real_field
+
+**Verdict:** `CLEAN`
+
+## VERDICT
+CLEAN
+
+## CLAIM
+`_max_positive_real_field` extracts all positive numeric leaf values for `wanted_key` from `d` via `_real_field_values` and `_numeric_leaf_values`, returning the largest as a `float` or `None` if none exist.
+
+## FINDINGS
+none found
+
+## COUNTEREXAMPLE
+none constructed
+
+## MISSED INPUT
+none found
+
+## RECOMMENDATION
+KEEP
+
+## RATIONALE
+The implementation matches its name cleanly: `if number > 0.0` enforces strict positivity (excluding zero, negative values, and NaN), `float(number)` normalizes the return type, and `max(positives, default=None)` handles empty sequences without error. There are no bare dictionary extractions, substring matches, hardcoded paths, or side-effect writes in this function. Field unwrapping, boolean or non-finite filtering, and how callers interpret `None` when a field is zero or negative all depend on `_real_field_values`, `_numeric_leaf_values`, and callers outside this snippet rather than defects in these lines.
+
+
+## adversarial_verify.py::_has_nontrivial_lever_run
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+The function `_has_nontrivial_lever_run` has no docstring; by its name it claims to determine whether artifact dict `d` reflects a nontrivial execution of a lever.
+
+## FINDINGS
+1. **Pattern list narrower than its concept (Class A & B — silent non-firing):** The hardcoded 6-key tuple `("actions", "budget", "duration_s", "iterations", "attempts", "observed")` plus `"attempted"` stands in for the concept "fields evidencing that a lever actually executed work." In a corpus with tens of thousands of distinct keys, this enumerates only a small sample and omits standard execution-evidence keys such as elapsed_s, wall_time_s, runtime_s, steps, n_steps, epochs, trials, episodes, rollouts, n_evals, queries, and api_calls. Any genuine lever run recorded under those field names causes `_has_nontrivial_lever_run` to return False.
+
+2. **Type assumption on `"attempted"` rejects positive integer counts (Q1 & Class A):** The final line `return any(value is True for value in _real_field_values(d, "attempted"))` enforces strict identity `value is True`, and `"attempted"` is excluded from the numeric loop passed to `_max_positive_real_field`. In benchmark and experiment artifacts, attempted is commonly recorded as an integer count of items or trials attempted (for example, 12 alongside succeeded or solved) rather than a boolean; identity comparison against `True` evaluates to False for any positive integer or truthy string, silently failing to recognize the run.
+
+3. **Pre-run configuration field `"budget"` causes false positives and ignores explicit negation (Q3 & Q5):** Including `"budget"` in `("actions", "budget", "duration_s", "iterations", "attempts", "observed")` conflates an allocated pre-run limit with executed work. Because the `for` loop immediately executes `return True` whenever `_max_positive_real_field(d, wanted_key) is not None`, a skipped, aborted, or dry-run lever artifact that records its configured `"budget"` alongside zero `"iterations"`, zero `"attempts"`, zero `"duration_s"`, and `"attempted"` set to False still returns `True`. The loop never checks whether `"attempted"` is explicitly False before short-circuiting.
+
+4. **No non-triviality threshold on `"duration_s"` or other numeric fields (Q4, Q5 & Class G):** Despite the word nontrivial in `_has_nontrivial_lever_run`, `_max_positive_real_field(d, wanted_key) is not None` accepts any strictly positive number with no floor. A stub, no-op, or pre-work-timed artifact with a clamped duration floor such as 0.0001 seconds satisfies `"duration_s"` and returns `True`, contradicting the function's claimed standard.
+
+5. **Field-shape assumptions on `"actions"` and `"observed"`, plus opaque helper behavior (Q1):** Passing `"actions"` and `"observed"` to `_max_positive_real_field` assumes those fields store positive real numbers; if an artifact stores `"actions"` as a list of action records or `"observed"` as a boolean or mapping rather than a scalar count, a purely numeric extractor returns `None`. In addition, because `_max_positive_real_field` and `_real_field_values` are not included in this snippet, it cannot be verified from this code alone whether they properly unwrap principle-annotated field dicts.
+
+6. **Terminal fallback ambiguity (Class F):** When none of the 6 keys match and `"attempted"` is not `True`, the function returns False with no way for callers to distinguish "the lever genuinely did not run" from "the artifact used unrecognized field names." If a caller treats False as permission to skip downstream checks, unrecognized schemas silently bypass auditing; if a caller treats `True` as permission to skip a "trivial/unrun lever" flag, findings 3 and 4 cause that check to silently not fire. (No hardcoded absolute paths, tracked-state writes, or free-text substring boundary matches appear in this snippet.)
+
+## COUNTEREXAMPLE
+`{"lever": "prompt_search", "status": "skipped_unconfigured", "budget": 100, "iterations": 0, "attempts": 0, "duration_s": 0.0, "attempted": false}` — this unrun artifact explicitly records zero execution and `"attempted": false`, yet `_has_nontrivial_lever_run` returns `True` because `"budget": 100` is positive and short-circuits before `"attempted"` is inspected. (Likewise, `{"lever": "prompt_search", "duration_s": 0.0001, "iterations": 0, "attempted": false}` returns `True` on a trivial clamped duration floor.)
+
+## MISSED INPUT
+`{"lever": "hyperparam_sweep", "elapsed_s": 42.7, "steps": 250, "trials": 12, "attempted": 12, "succeeded": 10}` — a genuine, nontrivial lever run that returns `False` because `elapsed_s`, `steps`, and `trials` are absent from the hardcoded 6-key tuple and integer `"attempted": 12` fails `value is True`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_has_nontrivial_lever_run` fails in both directions: its hardcoded 6-key tuple `("actions", "budget", "duration_s", "iterations", "attempts", "observed")` and strict `value is True` check on `"attempted"` silently miss genuine runs using synonymous timing/step fields or integer counts, while treating `"budget"` and arbitrarily tiny positive `"duration_s"` values as proof of a nontrivial run returns `True` on skipped or stubbed artifacts even when `"attempted"` is False. Merely adding a token to the tuple does not fix the conflation of pre-run configuration (`"budget"`) with executed work, the missing non-triviality floor, or the strict boolean identity check. It needs a redesign that separates execution evidence from configuration limits, accepts positive numeric counts on `"attempted"`, enforces a minimum threshold for nontrivial duration, and covers the broader concept of execution-evidence fields rather than a 6-key allowlist.
+
+
+## adversarial_verify.py::_archive_zero_reasons
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+No docstring is present; by name and structure, `_archive_zero_reasons` claims to detect and report zero-valued archive fields in a nontrivial lever-run artifact `d`.
+
+## FINDINGS
+1. Silent non-firing on top-level and flat archive-zero keys (Class A / Class B): `_path_has_marker(path[:-1], _LEVER_ARCHIVE_PATH_MARKERS)` slices off `path[-1]` before checking for archive markers. Any top-level key has an empty `path[:-1]`, and any flat self-describing key nested inside a generic container (such as a summary, metrics, or results dict) has no archive marker in `path[:-1]`. Even if a flat key name were added to `_LEVER_ARCHIVE_ZERO_KEYS`, `_path_has_marker(path[:-1], _LEVER_ARCHIVE_PATH_MARKERS)` structurally rejects it and skips the field silently.
+2. Pattern lists narrower than the concept (Class B): `leaf not in _LEVER_ARCHIVE_ZERO_KEYS` requires an exact leaf-name match against a hardcoded collection, combined with a hardcoded `_LEVER_ARCHIVE_PATH_MARKERS` collection. Any synonym, prefixed leaf name, or alternative container naming outside those collections silently skips the check; because neither collection is defined in this snippet, individual member coverage and Class C deletability cannot be verified here.
+3. Context and negation blindness causing false positives (Question 3): the loop appends `f"{_path_text(path)}=0"` for every zero-valued descendant whose `path[:-1]` contains an archive marker, with no exclusion for initial, before, baseline, control, ablation, dry-run, error, or eviction subtrees and no check that the run's actual final archive is empty. An honest before/after comparison, control/treatment comparison, or zero-error sub-counter nested inside an archive object triggers a false positive even when the populated archive is non-zero.
+4. Numeric-only zero check misses non-numeric empty archives and negative sentinels (Questions 1 and 4): `_is_finite_number(value) and float(value) == 0.0` only flags finite numbers equal to zero. An empty archive represented as an empty list, empty dict, null, numeric string, or negative sentinel silently passes.
+5. Unverifiable helper contracts and silent skip gate (Questions 1, 2, Class F): six referenced symbols (`_has_nontrivial_lever_run`, `_iter_real_fields`, `_path_has_marker`, `_is_finite_number`, `_LEVER_ARCHIVE_ZERO_KEYS`, `_LEVER_ARCHIVE_PATH_MARKERS`) are defined outside this snippet. Specifically: `if not _has_nontrivial_lever_run(d):` followed by `return []` makes an unrecognized lever-run format indistinguishable from a clean pass (Class F); if `_iter_real_fields(d)` recurses into instead of unwrapping principle-annotated dicts, `leaf = path[-1].lower()` reads the inner value key and silently breaks `leaf not in _LEVER_ARCHIVE_ZERO_KEYS` (and `leaf = path[-1].lower()` also assumes `path` is non-empty with a string leaf); if `_is_finite_number(value)` does not exclude booleans, a boolean false satisfies `float(value) == 0.0`; and whether `_path_has_marker` enforces word boundaries cannot be determined from this excerpt.
+6. Classes D, E, and G: not applicable; `_archive_zero_reasons` performs no filesystem writes, mutates no tracked state, and computes no timings or metrics.
+
+## COUNTEREXAMPLE
+False positive on an honest nontrivial lever run that logs before/after archive snapshots (or an archive error/eviction sub-counter alongside a populated archive):
+```json
+{
+  "initial_state": {"archive": {"size": 0}},
+  "final_state": {"archive": {"size": 64}}
+}
+```
+For whichever archive marker (e.g., `archive`) is in `_LEVER_ARCHIVE_PATH_MARKERS` and whichever count/size key (e.g., `size` or `count`) is in `_LEVER_ARCHIVE_ZERO_KEYS`, `initial_state.archive.size` (or an analogous `control_no_lever.archive.size = 0` or `archive.evictions.count = 0`) satisfies both the ancestor marker check and `float(value) == 0.0`, falsely flagging an honest populated run.
+
+## MISSED INPUT
+A nontrivial lever-run artifact with a top-level or flat archive-zero field such as `{"archive_size": 0}` or `{"summary": {"archive_size": 0}}` (or `{"metrics": {"lever_archive_count": 0}}`). Because `path[:-1]` strips the leaf key (`()` at top level, `("summary",)` under a generic container), `_path_has_marker(path[:-1], _LEVER_ARCHIVE_PATH_MARKERS)` cannot match an archive marker in the leaf name, so `_archive_zero_reasons` returns `[]` even if that leaf name were in `_LEVER_ARCHIVE_ZERO_KEYS`. An empty archive stored as `{"archive": {"entries": []}}` or `{"archive": {"size": null}}` is also silently missed by `_is_finite_number(value) and float(value) == 0.0`.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_archive_zero_reasons` has a structural blind spot because `_path_has_marker(path[:-1], _LEVER_ARCHIVE_PATH_MARKERS)` excludes `path[-1]`, making all top-level and flat-named archive-zero fields impossible to detect even if their names were added to `_LEVER_ARCHIVE_ZERO_KEYS`. Simultaneously, scanning every descendant under an archive-marked `path[:-1]` without context or negation filtering causes false positives on honest before/after, control/treatment, or zero-error sub-counters inside populated archives. Fixing both defects requires redesigning how archive fields are matched and evaluated rather than merely adding tokens to `_LEVER_ARCHIVE_ZERO_KEYS`.
+
+
+## adversarial_verify.py::_pool_degenerate_reasons
+
+**Verdict:** `SILENT_NON_FIRING`
+
+## VERDICT
+SILENT_NON_FIRING
+
+## CLAIM
+By its name `_pool_degenerate_reasons` and emitted messages (`is empty`, `is byte-identical before/after transform`), the function claims to identify every degenerate lever-pool field in an artifact—specifically empty pools and pools left unchanged by a transform.
+
+## FINDINGS
+1. **Nested principle-annotated fields are never unwrapped (Question 1 / Class A).** In `keys = {str(key).lower(): nested for key, nested in value.items()}`, child values `nested` are read raw and compared directly with `left == right`. If a pool dict stores its `"pre"` and `"post"` entries using the project's principle-annotated wrapper dict (with distinct "principle" strings describing before vs. after and identical "value" payloads), `left == right` evaluates false and silently misses a byte-identical transform. Likewise, if `_iter_real_fields(d)` yields an unwrapped-free principle wrapper for `value` itself when its inner payload is empty, `value in (None, "", [], {})` is false and the dict falls through `elif isinstance(value, dict):` with no finding.
+2. **Empty nested before/after dicts escape both checks, and `or` mis-handles falsy values (Question 1 / Class A).** When a matched pool field is a dict whose `"pre"` and `"post"` entries are both empty (`[]`, `""`, `{}`, or `None`), `value in (None, "", [], {})` is false because the outer dict is non-empty, `left = keys.get("pre") or keys.get("before") or keys.get("input")` collapses falsy `"pre"`/`"before"` values to `None` (or falls through to `"input"`), and `if left not in (None, "", [], {}) and left == right:` is false—so an empty before/after pool returns an empty `reasons` list. The same `or` chaining also drops zero counts (0) to `None` and can cross-pair mismatched keys (skipping an empty `"pre"` to compare `"input"` against `"post"`).
+3. **Hardcoded before/after key list is narrower than its concept and fails open (Class B / Class A / Class F).** `left = keys.get("pre") or keys.get("before") or keys.get("input")` and `right = keys.get("post") or keys.get("after") or keys.get("output")` stand in for the concept "the pair of keys holding a pool's state before and after a transform," using exact matches on only three names per side. Common members of that concept—such as pre_transform / post_transform, before_transform / after_transform, original / transformed, raw / filtered, initial / final, source / target, or input_pool / output_pool—produce `None` on both sides and exit `elif isinstance(value, dict):` with `reasons` unchanged, making an unrecognized key schema indistinguishable from a genuinely transformed pool.
+4. **Per-leaf inspection misses sibling before/after fields (Question 5 / Class A).** The loop `for path, value in _iter_real_fields(d):` evaluates each field in isolation and only checks transform identity when both states are nested inside a single dict. Artifacts that record identical non-empty pools as sibling fields (e.g., lever_pool_before and lever_pool_after, or pre_lever_pool and post_lever_pool) are never compared and pass silently.
+5. **Unanchored substring matching and negation/context blindness cause false positives (Question 2 / Question 3).** `if not any(marker in leaf for marker in _LEVER_POOL_KEY_MARKERS):` performs bare substring matching on `leaf` with no word-boundary check and no exclusion for negative-polarity or diagnostic suffixes (errors, warnings, rejected, dropped, violations, degenerate_reasons). Honest artifacts with an empty diagnostic list or an unrelated field containing a marker substring trigger `is empty` when the value is `[]`, `{}`, `""`, or `None`.
+6. **Unsafe `.lower()` call on path leaf (Question 1).** Line 4 calls `path[-1].lower()` assuming the leaf path element is always a string, inconsistent with line 10's defensive `str(key).lower()`. If `_iter_real_fields(d)` yields integer list indices as leaf elements, this raises an attribute error.
+7. **Partially unreachable branch checks and non-applicable classes (Classes C, D, E, G).** In `if left not in (None, "", [], {}) and left == right:`, the `""`, `[]`, and `{}` checks are unreachable for `"pre"` and `"before"` because `or` already discards falsy values from those two lookups (only `"input"` can supply `""`, `[]`, or `{}`). No hardcoded absolute write targets (D), tracked-state mutations (E), or pre-work metric computations (G) appear in this read-only function.
+
+## COUNTEREXAMPLE
+False negative (silent non-firing on degenerate pools):
+```json
+{
+  "lever_pool": {
+    "pre": {"principle": "candidate lever pool before transform", "value": ["a", "b"]},
+    "post": {"principle": "candidate lever pool after transform", "value": ["a", "b"]}
+  }
+}
+```
+and:
+```json
+{
+  "lever_pool": {"pre": [], "post": []}
+}
+```
+Both return `[]` despite being byte-identical / empty pools.
+
+False positive (flags honest work):
+```json
+{
+  "lever_pool_errors": []
+}
+```
+Assuming `_LEVER_POOL_KEY_MARKERS` contains `"lever_pool"` or `"pool"`, this returns `["lever_pool_errors is empty"]`, quarantining an artifact whose empty list explicitly records zero errors.
+
+## MISSED INPUT
+1. `{"lever_pool": {"pre_transform": ["lever_a", "lever_b"], "post_transform": ["lever_a", "lever_b"]}}` (or `original` / `transformed`, `initial` / `final`, `raw` / `filtered`)
+2. `{"lever_pool_before": ["lever_a", "lever_b"], "lever_pool_after": ["lever_a", "lever_b"]}`
+3. `{"lever_pool": {"pre": [], "post": []}}`
+4. `{"lever_pool": {"pre": {"principle": "pool before perturbation", "value": ["lever_a", "lever_b"]}, "post": {"principle": "pool after perturbation", "value": ["lever_a", "lever_b"]}}}`
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+No single targeted patch fixes `_pool_degenerate_reasons`: it silently misses degenerate pools across four distinct real-world shapes (unwrapped principle-annotated `nested` values failing `left == right`, empty before/after dicts falling through both checks, before/after key names outside the three exact pairs, and sibling before/after fields), while also false-positiving via unanchored, context-blind `marker in leaf` matching on negative-polarity fields like error lists. Fixing it requires unwrapping nested fields, replacing `or`-chained exact lookups with paired concept-level key matching plus explicit empty-child and sibling-pair checks, and scoping key matching with token boundaries and polarity awareness.
+
+
+## adversarial_verify.py::_shape_dims
+
+**Verdict:** `REAL_BUG`
+
+## VERDICT
+REAL_BUG
+
+## CLAIM
+The function has no docstring; by its name `_shape_dims` and signature `def _shape_dims(value: Any) -> list[int]:`, it claims to extract the integer shape dimensions from an arbitrary shape representation `value`.
+
+## FINDINGS
+1. **Unbounded digit extraction in string parsing (Q2, Q3, Q5):** On `isinstance(value, str)`, the function runs `return [int(part) for part in re.findall(r"\d+", value)]`. Because `r"\d+"` has no word or token boundaries and does not validate shape syntax, it harvests every contiguous digit sequence anywhere in `value`:
+   - Digits inside dtype names or identifiers (e.g., 32 in a float32 prefix or 16 in a bfloat16 prefix) are captured as spurious leading dimensions, inflating both rank and total element count.
+   - Stringified floating-point dimensions are split on the decimal point into bogus zero dimensions, contradicting the `isinstance(value, (list, tuple))` branch which converts whole floats via `item.is_integer()`.
+   - Minus signs are stripped, silently turning negative dynamic-axis sentinels in strings into positive integers while `isinstance(item, int)` preserves negative integers in `(list, tuple)` inputs.
+   - Non-shape prose or status strings containing digits (model names, version tags, retry counts, or notes explaining why a tensor was skipped) produce non-empty dimension lists instead of `[]`.
+
+2. **Missing unwrap for principle-annotated dicts and fragile sequence typing (Q1, Class A, Class B):** The type dispatch only accepts `str` and `(list, tuple)`. Any dictionary — including a field using the project's principle-annotated dictionary convention — falls straight through to the terminal `return []`. Inside `isinstance(value, (list, tuple))`, a single symbolic axis name, null dynamic batch dimension, stringified integer, or wrapped element hits `else:` and executes `return []`, discarding all valid dimensions in the sequence. A bare `int` representing a 1D dimension also falls through to `return []`.
+
+3. **Default fallback disables downstream checks silently (Class F):** Both the terminal `return []` and the inner `return []` branches return the exact same value as a genuinely empty shape or empty string. Callers have no way to distinguish an unrecognized or principle-wrapped shape field from an absent shape, so any downstream linter check that skips empty dimension lists silently passes unrecognized inputs without firing.
+
+4. **Inconsistent handling of non-positive integers (Q4, Q5):** `isinstance(item, int)` admits negative integers and zero in `(list, tuple)` inputs (only `isinstance(item, bool)` is rejected), while `re.findall(r"\d+", value)` turns negative numbers in `str` inputs positive by discarding the sign.
+
+5. **Classes checked with no issues found (C, D, E, G):** Every branch is reachable and non-redundant (the `isinstance(item, bool)` guard is necessary before `isinstance(item, int)` because booleans subclass integers in Python). The function performs no path resolution, filesystem writes, tracked-state mutation, or timing measurement.
+
+## COUNTEREXAMPLE
+- `"float32[128, 768]"` -> returns `[32, 128, 768]` instead of `[128, 768]` (adds a bogus rank-1 dimension of 32 and inflates element count 32x); similarly `"float32[1]"` returns `[32, 1]`, disguising a degenerate 1-element 1D tensor as 2D.
+- `"[128.0, 768.0]"` -> returns `[128, 0, 768, 0]` instead of `[128, 768]`, injecting fabricated zero dimensions that falsely flag honest work as degenerate.
+- `"(-1, 768)"` -> returns `[1, 768]`, whereas the equivalent tuple `(-1, 768)` returns `[-1, 768]`.
+
+## MISSED INPUT
+`{"principle": "Record activation tensor shape to detect degenerate collapse", "value": [0, 0]}` (or any principle-annotated shape field such as `{"principle": "Hidden state shape", "value": [1, 1]}`): `_shape_dims` does not unwrap principle-annotated dicts and returns `[]`, causing downstream shape checks to silently skip the degenerate tensor. Likewise, `[None, 0, 768]` or `["batch", 1, 1]` hits `else: return []` on the dynamic batch axis and silently drops the remaining dimensions.
+
+## RECOMMENDATION
+NEEDS_REDESIGN
+
+## RATIONALE
+`_shape_dims` suffers from two compounding bugs: `re.findall(r"\d+", value)` blindly extracts digits from dtype prefixes, decimal fractions, negative sentinels, and non-shape prose on `str` inputs, while the `str` and `(list, tuple)` dispatch silently collapses principle-annotated dictionaries and dynamic-axis sequences to `return []`. Neither a word-boundary patch nor a dict unwrap alone fixes both failure modes, and returning `[]` for unrecognized inputs makes silent non-firing indistinguishable from an empty shape. The helper should unwrap principle-annotated values, parse only explicit shape syntax consistently across `str` and `(list, tuple)`, and distinguish unparseable inputs from empty shapes rather than silently returning `[]`.
 
