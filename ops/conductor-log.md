@@ -24434,3 +24434,37 @@ code |
 | 2026-12-10 23:05 UTC | Exp10072: Implement TAUTOLOGY-clean, Kani-discipli | FLAGGED | adversarial_verify CRITICAL: TAUTOLOGY — result quarantined, not a clean success, excluded from headline / capstone. 94 passed, 1 warning in 47.74s |
 | 2026-12-10 23:26 UTC | Exp10073: Execute SHA256-authenticated 16-benchmar | OK | 93 passed, 1 warning in 40.05s |
 | 2026-12-10 23:39 UTC | Exp10074: Unconditionally reconcile all 14 V848 ou | OK | 144 passed, 1 warning in 21.42s |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | harness_integrity_lint.py age-week 15: OPEN 105 days: SILENT_NON_FIRING on harne |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_emit_no_llm_by_name_warning age-week 13: OPEN 91 days: S |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_path_tokens age-week 13: OPEN 91 days: SILENT_NON_ |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claim_evidence_scope age-week 13: OPEN 91 days: SILENT_N |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_methodology_claims_live_inference age-week 13: OPEN 91 d |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_identity_claims_live_inference age-week 13: OPEN 91 days |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_declared_null_delta_descriptor age-week 12: OPEN 84 days |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_novelty_proposal_ablation_overclaim age-week 11: OP |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_proposal_filter_coverage_up age-week 11: OPEN 77  |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_proposal_filter_heldout_rejection_overclaim age-wee |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_perception_overclaim age-week 11: OPEN 77 days: SIL |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_world_model_trust_pass age-week 11: OPEN 77 days: |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_grid_changing_correct_evidence age-week 11: OPEN 77 days |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_s2_schema_signal age-week 11: OPEN 77 days: SILENT_N |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_engine_selection_game_rows age-week 11: OPEN 77 days: SI |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_candidate_outcome_values age-week 11: OPEN 77 days: SILE |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_count_effective_selection_games age-week 11: OPEN 77 day |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_top_level_metric age-week 9: OPEN 63 days:  |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_metric_pair age-week 9: OPEN 63 days: SILEN |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_has_positive_multilevel_solve_rate age-week 9: OPEN 63 d |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_real_field_all_true age-week 9: OPEN 63 days: SILENT_NON |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_generation_coverage_up age-week 9: OPEN 63 days:  |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_8871_v759_size_aware_verifier.json age-week 5: OPEN 35 days: CLAIM_OV |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_control_arm_key age-week 3: OPEN 21 days: REAL_BUG on |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_documented_identical_controls age-week 3: OPEN 21 days:  |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_declared_honest_null age-week 3: OPEN 21 days: REAL_B |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_passing_positive_control_key age-week 3: OPEN 21 days: R |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_legitimate_pair age-week 3: OPEN 21 days: REAL_BUG on ad |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_declared_honest_zero_delta age-week 3: OPEN 21 days:  |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_claims_compute_in_own_identity age-week 3: OPEN 21 days: |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_arc_outer_loop_calibration_solve age-week 1: OPEN 7 d |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9774_v826_pad512_runtime_determinism.json age-week 1: OPEN 7 days: CL |
+| 2026-12-11 00:20 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::main age-week 1: OPEN 7 days: REAL_BUG on adversarial_ver |
+| 2026-12-11 01:04 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
