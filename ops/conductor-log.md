@@ -24513,3 +24513,4 @@ code |
 | 2026-12-11 20:59 UTC | Exp10107: Implement ULP-tie-safe, Kani-disciplined | OK | 97 passed, 1 warning in 65.76s (0:01:05) |
 | 2026-12-11 21:41 UTC | Exp10108: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 153.04s (0:02:33) |
 | 2026-12-11 22:18 UTC | Exp10109: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 146.95s (0:02:26) |
+| 2026-12-11 22:56 UTC | Exp10110: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 145.31s (0:02:25) |
