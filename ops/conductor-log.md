@@ -24493,3 +24493,4 @@ code |
 | 2026-12-11 12:12 UTC | Exp10092: Benchmark Carnot's FIRST native Zero-Shi | OK | 97 passed, 1 warning in 70.55s (0:01:10) |
 | 2026-12-11 12:55 UTC | Exp10093: Implement ULP-tie-safe, Kani-disciplined | OK | 96 passed, 1 warning in 95.98s (0:01:35) |
 | 2026-12-11 13:29 UTC | Exp10094: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 103.12s (0:01:43) |
+| 2026-12-11 14:02 UTC | Exp10095: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 97.66s (0:01:37) |
