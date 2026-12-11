@@ -24491,3 +24491,4 @@ code |
 | 2026-12-11 11:37 UTC | Exp10090: Seal 510 strictly unexposed unique-sourc | OK | 95 passed, 1 warning in 12.73s |
 | 2026-12-11 11:52 UTC | Exp10091: Advance Victris FR-11 continuous self-le | OK | 96 passed, 1 warning in 16.87s |
 | 2026-12-11 12:12 UTC | Exp10092: Benchmark Carnot's FIRST native Zero-Shi | OK | 97 passed, 1 warning in 70.55s (0:01:10) |
+| 2026-12-11 12:55 UTC | Exp10093: Implement ULP-tie-safe, Kani-disciplined | OK | 96 passed, 1 warning in 95.98s (0:01:35) |
