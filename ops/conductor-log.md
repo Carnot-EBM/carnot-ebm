@@ -24484,3 +24484,4 @@ code |
 | 2026-12-11 07:45 UTC | Exp10086: Authenticate Exp10084/Exp10085 seals, op | OK | 97 passed, 1 warning in 51.21s |
 | 2026-12-11 08:06 UTC | Exp10087: Execute SHA256-authenticated, read-only  | OK | 97 passed, 1 warning in 49.67s |
 | 2026-12-11 08:21 UTC | Exp10088: Unconditionally reconcile all 14 V849 ou | OK | 146 passed, 1 warning in 18.39s |
+| 2026-12-11 09:56 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
