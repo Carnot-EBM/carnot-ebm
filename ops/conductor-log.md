@@ -24499,3 +24499,4 @@ code |
 | 2026-12-11 15:25 UTC | Exp10098: Fit and seal 28 prospective RAGTruth/Sum | OK | 100 passed, 1 warning in 74.93s (0:01:14) |
 | 2026-12-11 15:41 UTC | Exp10099: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 25.17s |
 | 2026-12-11 16:00 UTC | Exp10100: Authenticate Exp10098/Exp10099 seals, op | OK | 101 passed, 1 warning in 67.18s (0:01:07) |
+| 2026-12-11 16:03 UTC | Exp10101: Execute SHA256-authenticated, read-only  | GATE_BLOCK | 1 of 3 gate(s) failed; first failure: exp10092-ragtruth-data2txt-c2-complete-cost.c2_complete_cost_ready_score (actual=0 == expected=1) |
