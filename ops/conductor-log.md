@@ -24471,3 +24471,4 @@ code |
 | 2026-12-11 01:38 UTC | Plan milestone 2026.12.849 | OK | 14 tasks proposed |
 | 2026-12-11 01:56 UTC | Milestone 2026.12.849 activated | OK | 14 tasks queued |
 | 2026-12-11 02:25 UTC | Exp10075: Qualify 14-task V849 contract with read- | OK | 262 passed, 1 warning in 394.92s (0:06:34) |
+| 2026-12-11 02:47 UTC | Exp10076: Seal 600 strictly unexposed unique-sourc | OK | 95 passed, 1 warning in 14.03s |
