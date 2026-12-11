@@ -24509,3 +24509,4 @@ code |
 | 2026-12-11 19:11 UTC | Exp10103: Qualify 14-task V851 contract with read- | OK | 288 passed, 1 warning in 292.87s (0:04:52) |
 | 2026-12-11 19:29 UTC | Exp10104: Seal 600 strictly unexposed unique-sourc | OK | 95 passed, 1 warning in 14.38s |
 | 2026-12-11 19:43 UTC | Exp10105: Advance Victris FR-11 continuous self-le | OK | 95 passed, 1 warning in 17.73s |
+| 2026-12-11 20:27 UTC | Exp10106: Benchmark Carnot's FIRST qualified nativ | OK | 98 passed, 1 warning in 74.67s (0:01:14) |
