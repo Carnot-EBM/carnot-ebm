@@ -24473,3 +24473,4 @@ code |
 | 2026-12-11 02:25 UTC | Exp10075: Qualify 14-task V849 contract with read- | OK | 262 passed, 1 warning in 394.92s (0:06:34) |
 | 2026-12-11 02:47 UTC | Exp10076: Seal 600 strictly unexposed unique-sourc | OK | 95 passed, 1 warning in 14.03s |
 | 2026-12-11 03:01 UTC | Exp10077: Advance Victris FR-11 continuous self-le | OK | 95 passed, 1 warning in 17.25s |
+| 2026-12-11 03:58 UTC | Exp10078: Qualify Carnot's FIRST Zero-Shift Unifie | OK | 98 passed, 1 warning in 16.27s |
