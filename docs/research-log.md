@@ -8271,3 +8271,10 @@ The reconstructed wall time was 134.8 minutes for 14 experiments, including 5 co
 - theme: Execution cost review of Zero-Shift Chunked-1024 runtime qualification and deterministic dual-pass collection.
 - key result: Runtime qualification led the listed compute durations; phase causes, GPU efficiency, and parallel-model runner use remain unknown. Timing receipts and GPU telemetry are the next tooling priorities. See the [operational retrospective](../results/operational_retro_2026_12_849.json).
 - acceptance: no data available this milestone (M/N criteria met cannot be determined from timing and GPU-state data).
+
+### Milestone 2026.12.850
+
+- exp_range: exp10089-exp10096 (lowest and highest IDs named in the timing block; the full milestone range is unknown)
+- theme: Execution cost of deterministic dual-pass Zero-Shift collection and missing runtime telemetry.
+- key result: Exp10096 and Exp10095 were the longest listed compute-bound jobs at 21 minutes each, ahead of Exp10094 at 19 minutes. The evidence cannot explain their runtime, establish GPU efficiency, or show a parallel-model runner failure. Direct phase receipts and task-linked GPU/runner records are the next tooling priorities. See the [execution review](../results/operational_retro_2026_12_850.json).
+- acceptance: no data available this milestone; counts of criteria met and total criteria were not supplied.

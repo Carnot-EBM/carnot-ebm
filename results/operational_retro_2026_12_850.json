@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.850",
+  "generated_at": "2026-12-11T16:26:56Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 123.0,
+  "experiments_completed": 13,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10096: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 21.17,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10095: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 21.09,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10094: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 18.57,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10089: Qualify 14-task V850 contract with read-only historical_contract_input",
+      "duration_minutes": 10.6,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10093: Implement ULP-tie-safe, Kani-disciplined panic-free (2607.01504), zero",
+      "duration_minutes": 10.51,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 13 experiments in 123 minutes, including 5 compute-bound experiments. Exp10096 and Exp10095 led the compute-bound timing list, followed by Exp10094; their shared deterministic dual-pass Zero-Shift collection description does not explain the elapsed-time cause. GPU efficiency and DualGPURunner use cannot be determined from the supplied evidence.",
+  "bottlenecks_identified": [
+    "Exp10096 and Exp10095 each took 21 minutes; Exp10094 took 19 minutes. They are the longest listed compute-bound jobs, but the data provides no phase breakdown or root cause for their collection time.",
+    "Timing was reconstructed from disk modification times after the live git-log path found no commits. Without direct phase timings and overlap records, the review cannot attribute elapsed time to queueing, loading, inference, verification, or output writes.",
+    "GPU monitor not available: no data available this milestone for utilization. This is a measurement gap; utilization efficiency cannot be assessed.",
+    "Concurrent model count and runner identity: no data available this milestone. No DualGPURunner failure can be established; dual-pass collection alone does not imply models loaded in parallel."
+  ],
+  "improvements_suggested": [
+    "Write task-scoped timing receipts with start/end timestamps, monotonic phase durations, compute-bound classification, and terminal status. Use these receipts instead of disk modification times to identify which collection phase to optimize.",
+    "Collect task-linked GPU utilization and memory samples for compute-bound runs. Record an explicit unavailable state on monitor failure, and do not require GPU activity for synthesis-only work.",
+    "Log concurrent model count, GPU assignments, and runner identity at launch. Check carnot.pipeline.dual_gpu_harness.DualGPURunner use only when multiple models are loaded in parallel; single-model inference can correctly use one GPU.",
+    "Profile the named collection jobs before changing execution. If the profile shows avoidable repeated work, add resumable checkpoints and reuse only validated equivalent outputs; if it shows independent work that can overlap safely, schedule that overlap and measure the wall-time change."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the Exp10096/Exp10095/Exp10094 collection path with durable phase timing receipts, then optimize the measured slow phase.",
+    "Capture GPU samples and model-concurrency/runner metadata together so compute-bound utilization and conditional DualGPURunner use can be checked from evidence.",
+    "Use the measured collection profile to trial safe checkpoint reuse or independent-work overlap, then compare milestone wall time before adopting the change."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Savings are unquantified; estimated_time_savings_pct=0 is a conservative placeholder rather than a measured or predicted gain. The locked gpu_idle_on_compute_bound_tasks=false value means no confirmed idle finding in this artifact, not proof of efficient utilization while monitoring is unavailable. The bounded timing list supplies neither a full experiment roster nor acceptance outcomes, so full milestone ID bounds and a criteria-met fraction remain unknown."
+}
