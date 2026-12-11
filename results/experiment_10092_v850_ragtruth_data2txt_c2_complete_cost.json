@@ -1,0 +1,944 @@
+{
+  "MODEL_SPECS": [
+    "unsloth/Qwen3.8-27B-GGUF"
+  ],
+  "adaptation_cost_ready_score": 0,
+  "adaptation_guard_overhead": {
+    "measured": false
+  },
+  "amdahl_ceiling_summary": [],
+  "benchmark_item_count": 100,
+  "c2_complete_cost_ready_score": 0,
+  "c2_vs_c3_cost_comparison": [
+    {
+      "affects_gate": false,
+      "c2_config": {
+        "cuda_device_index": 1,
+        "env_vars": {
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "CUDA_VISIBLE_DEVICES": "1",
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+        },
+        "execution_mode": "dual_pass",
+        "generated_tokens": 0,
+        "llama_kwargs": {
+          "embedding": false,
+          "flash_attn": true,
+          "logits_all": true,
+          "main_gpu": 0,
+          "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+          "n_batch": 512,
+          "n_ctx": 2048,
+          "n_gpu_layers": -1,
+          "n_threads": 12,
+          "n_threads_batch": 12,
+          "n_ubatch": 512,
+          "seed": 8199687,
+          "split_mode": 0,
+          "tensor_split": [
+            1.0
+          ],
+          "verbose": true
+        },
+        "pad_length": 1024,
+        "reset_method": "memory_clear",
+        "rung_id": "gpu1_fa_fp32_nographs_lp1024_nb512"
+      },
+      "c2_latency": {
+        "measured": false
+      },
+      "c2_peak_used_mb": null,
+      "comparison_scope": "Descriptive comparison. Corpus, answer lengths, and context capacity differ.",
+      "config": {
+        "cuda_device_index": 1,
+        "env_vars": {
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "CUDA_VISIBLE_DEVICES": "1",
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+        },
+        "execution_mode": "dual_pass",
+        "generated_tokens": 0,
+        "llama_kwargs": {
+          "embedding": false,
+          "flash_attn": true,
+          "logits_all": true,
+          "main_gpu": 0,
+          "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+          "n_batch": 1024,
+          "n_ctx": 1024,
+          "n_gpu_layers": -1,
+          "n_threads": 12,
+          "n_threads_batch": 12,
+          "n_ubatch": 1024,
+          "seed": 8199687,
+          "split_mode": 0,
+          "tensor_split": [
+            1.0
+          ],
+          "verbose": true
+        },
+        "pad_length": 1024,
+        "reset_method": "memory_clear",
+        "rung_id": "gpu1_fa_fp32_nographs_nb1024"
+      },
+      "corpus": "Code-Agent",
+      "experiment_id": 10065,
+      "latency": {
+        "affects_gate": false,
+        "complete_service_mean_s": 4.915201079609494,
+        "complete_service_p50_p95_s": [
+          3.330333075718954,
+          11.706544817215764
+        ],
+        "component_mean_s": {
+          "inference": 2.3662046684333333,
+          "item_heads": 0.0006139649233333333,
+          "orchestration": 0.03630618864153176,
+          "output": 0.15318776294,
+          "preparation": 0.0016598778512949745,
+          "statistics": 2.3572286168200005
+        }
+      },
+      "local_speedup_claim": false,
+      "peak_used_mb": 17200
+    },
+    {
+      "affects_gate": false,
+      "c2_config": {
+        "cuda_device_index": 1,
+        "env_vars": {
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "CUDA_VISIBLE_DEVICES": "1",
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+        },
+        "execution_mode": "dual_pass",
+        "generated_tokens": 0,
+        "llama_kwargs": {
+          "embedding": false,
+          "flash_attn": true,
+          "logits_all": true,
+          "main_gpu": 0,
+          "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+          "n_batch": 512,
+          "n_ctx": 2048,
+          "n_gpu_layers": -1,
+          "n_threads": 12,
+          "n_threads_batch": 12,
+          "n_ubatch": 512,
+          "seed": 8199687,
+          "split_mode": 0,
+          "tensor_split": [
+            1.0
+          ],
+          "verbose": true
+        },
+        "pad_length": 1024,
+        "reset_method": "memory_clear",
+        "rung_id": "gpu1_fa_fp32_nographs_lp1024_nb512"
+      },
+      "c2_latency": {
+        "measured": false
+      },
+      "c2_peak_used_mb": null,
+      "comparison_scope": "Descriptive comparison. Corpus, answer lengths, and context capacity differ.",
+      "config": {
+        "cuda_device_index": 1,
+        "env_vars": {
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "CUDA_VISIBLE_DEVICES": "1",
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+        },
+        "execution_mode": "dual_pass",
+        "generated_tokens": 0,
+        "llama_kwargs": {
+          "embedding": false,
+          "flash_attn": true,
+          "logits_all": true,
+          "main_gpu": 0,
+          "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+          "n_batch": 1024,
+          "n_ctx": 1024,
+          "n_gpu_layers": -1,
+          "n_threads": 12,
+          "n_threads_batch": 12,
+          "n_ubatch": 1024,
+          "seed": 8199687,
+          "split_mode": 0,
+          "tensor_split": [
+            1.0
+          ],
+          "verbose": true
+        },
+        "pad_length": 1024,
+        "reset_method": "memory_clear",
+        "rung_id": "gpu1_fa_fp32_nographs_nb1024"
+      },
+      "corpus": "Wikipedia",
+      "experiment_id": 10015,
+      "latency": {
+        "affects_gate": false,
+        "complete_service_mean_s": 2.7832862986189624,
+        "complete_service_p50_p95_s": [
+          2.6889984691515565,
+          3.195051098614931
+        ],
+        "component_mean_s": {
+          "inference": 2.30998488086,
+          "item_heads": 0.0023695142866666666,
+          "orchestration": 0.039246213252013405,
+          "output": 0.0014496320033333331,
+          "preparation": 0.0017761505969489614,
+          "statistics": 0.4271765043066666,
+          "validation": 0.0012834033133333333
+        }
+      },
+      "local_speedup_claim": false,
+      "peak_used_mb": 17200
+    }
+  ],
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+      "sha256": "sha256:123e34dbcfaf92f2e5ada168174b9d307f7ed2005b125db7834e3e0c290fee97"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+      "sha256": "sha256:d6cedc2389a52f5d4bc9934ae87d3bdcbbac9c3594a51d4bd4acbddb1ab62ffb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v850_ragtruth_data2txt_c2_complete_cost_10092.py",
+      "sha256": "sha256:968a2dc2735584a626bbe5fe08986b2e56a4f72d3ecb90e99d2ef28c1ee591a2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v850-ragtruth-data2txt-c2-complete-cost-10092/spec.md",
+      "sha256": "sha256:9e17e2b0096cc87746b159170fc6b1464645366262cc626d4c6505d327b5020f"
+    }
+  ],
+  "complete_service_latency_summary": {
+    "measured": false
+  },
+  "concurrent_model_count": 1,
+  "cost_inventory_ready_score": 0,
+  "cross_process_max_abs_drift": null,
+  "current_work_receipts": [],
+  "duration_s": 192.45670901285484,
+  "evaluator_vault_opened": false,
+  "execution_blocker": "ValueError:gpu_process_failed_or_timed_out",
+  "experiment_id": 10092,
+  "external_hardware_rust_map": [
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Calibrate matched operations, transfer costs, and precision on local hardware",
+      "lead": "Wu et al. Distributed Digital Ising Machines",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2611.23883",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Compute, memory, synchronization, and communication cost terms"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Match GGUF scoring accuracy and charge sampling, encoding, and transfer costs",
+      "lead": "CN101 Digital Thermodynamic Computer",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2608.00754",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Digital stochastic equilibration and trajectory averages"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Port to llama.cpp and compare complete matrices under C2",
+      "lead": "Detent",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2611.10611",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Fix kernel selection inputs for batch invariant serving"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Match quantization, reduction order, and tensor parallel geometry",
+      "lead": "TBIK",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2511.17826",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Tree based invariant matrix multiplication and reductions"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Write scorer invariant harnesses; this gives no hardware speed evidence",
+      "lead": "Kani",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2607.01504",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Bounded Rust model checking and contracts"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Match calibration, basis, precision, synthesis, and durable state",
+      "lead": "KANELE",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://arxiv.org/abs/2512.12850",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Quantized spline lookup tables on FPGA"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Need a matched local device, calibrated mapping, and transfer measurements",
+      "lead": "Extropic Z1",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://extropic.ai/writing/from-one-to-one-billion",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Thermodynamic sampling hardware"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Simulation gives no physical device measurement",
+      "lead": "Extropic THRML",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://github.com/extropic-ai/thrml",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "JAX block Gibbs sampling and graph simulation"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Need matched scoring inputs, calibrated outputs, and complete service costs",
+      "lead": "Logical Intelligence Kona 1.0",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://logicalintelligence.com/kona",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Vendor energy based constraint reasoning"
+    },
+    {
+      "checked_on": "2026-12-11",
+      "citation_status": "primary_source_observed",
+      "evidence_class": "external_operation_mapping_only",
+      "integration_gap": "Need an auditable local operation and accuracy contract",
+      "lead": "Logical Intelligence Aleph",
+      "local_speedup": null,
+      "local_speedup_claim": false,
+      "source_url": "https://logicalintelligence.com/aleph",
+      "verification_method": "Primary web read; operation mapping is an inference",
+      "verifier_operation": "Vendor verified reasoning integration"
+    }
+  ],
+  "gate_check_summary": [
+    {
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/.coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/coverage.ini",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_v850_ragtruth_data2txt_c2_complete_cost_10092.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:dae5015777e9ccd46e8d3164952d1a181a894f4162bc55d9ec7b7b6b52a4d68d"
+      },
+      "timed_out": false,
+      "wall_time_s": 49.759928601793945
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "combine",
+        "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/coverage.ini",
+        "--data-file=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/.coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks"
+      ],
+      "exit_code": 0,
+      "name": "coverage_combine",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/coverage_combine.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/coverage_combine.stdout",
+        "sha256": "sha256:22fb4e751ba73613db4deeefa63c3d5dbcaa50bad9e6c0054e34beede7f2e2c8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11495843715965748
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+        "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+        "tests/python/test_v850_ragtruth_data2txt_c2_complete_cost_10092.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06442048493772745
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+        "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+        "tests/python/test_v850_ragtruth_data2txt_c2_complete_cost_10092.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06431492697447538
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+        "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.0168873816728592
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_v850_ragtruth_data2txt_c2_complete_cost_10092.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03233171533793211
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+            "statements": 274
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+            "statements": 18
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-I",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+        "--replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/cold_replay.stdout",
+        "sha256": "sha256:5d3135fc381d89bd47c8ef5aacb727ec75793bd365f9dd34ea61736ab4d43c9c"
+      },
+      "timed_out": false,
+      "wall_time_s": 2.318658937700093
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/adversarial_verify.py",
+        "--json",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/verifier_check.stdout",
+        "sha256": "sha256:7cf8a12c0639a31dbf6e053726206cf38a17a456005d96ecbadaf21b00364b47"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "flagged_count": 0,
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/candidate.json",
+            "exp_id": 10092,
+            "flag_count": 0,
+            "flags": [],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+            "loaded": true,
+            "max_severity": -1,
+            "title": ""
+          }
+        ]
+      },
+      "wall_time_s": 0.21522808307781816
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/qa/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11486933194100857
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "gpu_memory_summary": {
+    "basis": "Observed GPU1 samples",
+    "minimum_free_mb": null,
+    "peak_used_mb": null
+  },
+  "gpu_monitor_available": false,
+  "gpu_phase_timings_s": {},
+  "gpu_telemetry": [],
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -15,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": false,
+        "wall_time_s": 98.29387979768217
+      }
+    ],
+    "failure_lines": [],
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -15,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": false,
+        "wall_time_s": 98.29387979768217
+      }
+    ],
+    "timeouts": [],
+    "wall_time_s": 98.29387979768217
+  },
+  "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+  "inference_substrate": "live_gpu1_frozen_gguf_pad1024_dual_teacher_forcing",
+  "inference_substrate_class": "blocked_no_run",
+  "label_access_count": 0,
+  "measurement_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/measurements.json",
+    "sha256": "sha256:9aa321e8ef51e16a34697675db1a2513015835138b2469e7c6823a8484cb1e6c"
+  },
+  "methodology": "First 100 public RAGTruth Data2txt TRAIN240 items. Three fresh GPU1 processes retain Exp10078 C2. Two memory-cleared forwards score supplied answers. All 27 frozen heads match Exp10084. Exp10085 released state supplies CPU adaptation. Labels and evaluator files stay closed. C3 comparisons use different corpora and context capacities. They give no causal runtime speed claim. Matrix hashes prove exact equality. Unequal hashes leave numeric drift unmeasured. External leads provide no local hardware speed evidence.",
+  "milestone": "2026.12.850",
+  "native_decision_parity_rate": null,
+  "native_references": [
+    {
+      "path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libggml-base.so",
+      "sha256": "sha256:754e33298e035ef4b16404a2a3ebc92e77b970a306f37229352086d85a013096"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libggml-cpu.so",
+      "sha256": "sha256:4404ba4dcd102c539cc618a05cd7bdab145a422585d69b9ea8ba9ebbeaa1f4b5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libggml-cuda.so",
+      "sha256": "sha256:abd5b93fff20442614bd6f49da745e19e1257a54caa33a55a7d2ffb8b33db71f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libggml.so",
+      "sha256": "sha256:75736af30872eedc2f18cb446eb7a077e78d89e504d3039b99deae07387237ed"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libllama.so",
+      "sha256": "sha256:314a6ea6a8349938b2d3272f03278660bcbd61bc5082705d03b8720ba7278da3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/.venv/lib/python3.12/site-packages/llama_cpp/lib/libmtmd.so",
+      "sha256": "sha256:82f2eec7f41c64ccb73afd7deb79a0ccbc9ab51608d06e5c6d2c83f529b416ba"
+    }
+  ],
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/ragtruth_data2txt_c2_complete_cost_10092.py",
+        "statements": 274
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+        "statements": 18
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "measured": false,
+      "unit_id": "measurement"
+    }
+  ],
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.3317753253504634,
+      "end_monotonic_s": 2290669.39765493,
+      "start_monotonic_s": 2290669.065879605
+    },
+    "cold_replay": {
+      "duration_s": 2.3243644377216697,
+      "end_monotonic_s": 2290669.065879605,
+      "start_monotonic_s": 2290666.741515167
+    },
+    "compute": {
+      "duration_s": 37.873809420038015,
+      "end_monotonic_s": 2290615.032880296,
+      "start_monotonic_s": 2290577.159070876
+    },
+    "health_run": {
+      "duration_s": 98.29487781086937,
+      "end_monotonic_s": 2290767.692532741,
+      "start_monotonic_s": 2290669.39765493
+    },
+    "input_load": {
+      "duration_s": 0.5360367987304926,
+      "end_monotonic_s": 2290577.159070876,
+      "start_monotonic_s": 2290576.623034077
+    },
+    "launch": {
+      "duration_s": 1.3846355150453746,
+      "end_monotonic_s": 2290576.623034077,
+      "start_monotonic_s": 2290575.238398562
+    },
+    "owned_gates": {
+      "duration_s": 51.708634871058166,
+      "end_monotonic_s": 2290666.741515167,
+      "start_monotonic_s": 2290615.032880296
+    },
+    "publication": {
+      "duration_s": 0.0025748340412974358,
+      "end_monotonic_s": 2290767.695107575,
+      "start_monotonic_s": 2290767.692532741
+    }
+  },
+  "qualified_runtime_config": {
+    "cuda_device_index": 1,
+    "env_vars": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "GGML_CUDA_FORCE_CUBLAS_COMPUTE_32F": "1"
+    },
+    "execution_mode": "dual_pass",
+    "generated_tokens": 0,
+    "llama_kwargs": {
+      "embedding": false,
+      "flash_attn": true,
+      "logits_all": true,
+      "main_gpu": 0,
+      "model_path": "/home/ianblenke/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q4_K_M.gguf",
+      "n_batch": 512,
+      "n_ctx": 2048,
+      "n_gpu_layers": -1,
+      "n_threads": 12,
+      "n_threads_batch": 12,
+      "n_ubatch": 512,
+      "seed": 8199687,
+      "split_mode": 0,
+      "tensor_split": [
+        1.0
+      ],
+      "verbose": true
+    },
+    "pad_length": 1024,
+    "reset_method": "memory_clear",
+    "rung_id": "gpu1_fa_fp32_nographs_lp1024_nb512"
+  },
+  "random_seed": 10092,
+  "reproducibility_checksum": "sha256:186f387a89750b9f3592453f740ee41d9e4d0fb866f9b9096752772719d5d776",
+  "root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "rows": [
+    {
+      "absolute_metric": 0,
+      "adaptation_cost_ready_score": 0,
+      "c2_complete_cost_ready_score": 0,
+      "cost_inventory_ready_score": 0,
+      "gate_policy": "current_milestone_only_v1",
+      "local_speedup_claim": false,
+      "row_id": "native_service_cost",
+      "service_cost_ready_score": 0,
+      "verdict_class": "blocked"
+    }
+  ],
+  "run_date": "20261211",
+  "run_spec": {
+    "fresh_processes": 3,
+    "head_count": 27,
+    "measurement_cap_s": 3300,
+    "planned_forwards": 600,
+    "reference_experiment": 10084,
+    "role": "TRAIN240",
+    "runner_cap_s": 4800,
+    "slice_end": 100,
+    "slice_start": 0
+  },
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 1315313,
+    "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost"
+  },
+  "runner_selection": "single_gpu_leased_gpu1",
+  "service_cost_ready_score": 0,
+  "shared_prep_ab_max_abs_diff": null,
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10078_v849_zero_shift_chunked1024_runtime.json",
+      "sha256": "sha256:e65650af6f3311284f2046f54c47fc395d50eb50ee1bfcb1b3c682ac6026dba2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10084_v849_ragtruth_data2txt_prospective_energy.json",
+      "sha256": "sha256:c92d74b85d1988fd36ecd46aaf9c83c9b0b65ae9106b6c3d41e89d1d6ff442f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning.json",
+      "sha256": "sha256:05f4babc5d8062aaf5a5e8b5cbd86b390da55d5bc2aa0ae61444420f5a61f687"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10065_v848_codeagent_native_service_cost.json",
+      "sha256": "sha256:3a5580c2a50def6b8d6564cb1f425351c597101eca60b937da2f4a32e6ef7184"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10015_v844_wiki_complete_cost.json",
+      "sha256": "sha256:5ac20c17debb0e192ef72dbcaa1aa272ba1f4948adfeb9dccca8712107fa7194"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10076_v849_ragtruth_data2txt_cohort_authority.json",
+      "sha256": "sha256:c7e8eaa0bf1a527dbcbe393581c1ed480ca2a38d34715ac06fb45770f13e9133"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10076_v849_ragtruth_data2txt_cohort_authority/invocations/1796956834343942034/public_roster.json",
+      "sha256": "sha256:0b060eadad93a8989d91e9e29b60c4961579ac06c566ea8ec7349db28af07165"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10083_v849_ragtruth_data2txt_admission.json",
+      "sha256": "sha256:154c1eb3195f10408d6e526f0501074581719289b300e76b239feaf0304f8772"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10083_v849_ragtruth_data2txt_admission/1796970454991768823/full.json",
+      "sha256": "sha256:5e205ba58b10c032ac68a038a3b670272ed3ccef21fad6cf558ed405cf8ce9d0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10084_v849_ragtruth_data2txt_prospective_energy/1796972177583199674/predictions.json",
+      "sha256": "sha256:6b4048f3a4d4496fe302d36f2cbe45c9d9884e648c51fe0dd509bc3a09231624"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10084_v849_ragtruth_data2txt_prospective_energy/1796972177583199674/fitted_heads.json",
+      "sha256": "sha256:c818374de4641eaaae97dac95635cecefa560b32ca420de06f30254313cc884a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning/1796973343889178627/sealed/seal.json",
+      "sha256": "sha256:3ba20791202567cc7ee6e949be47376432f833d2d480a85952a728c4289065fc"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning/1796973343889178627/sealed/work.json",
+      "sha256": "sha256:2c0f68a42e1daf082c7862178c8a2e6ae95742fe80d930dc34ae622e643c14a1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning/1796973343889178627/recovery/full/state.json",
+      "sha256": "sha256:a5219b1a3fba279c238f5e880df648f86d61bba65ddcce50b18756c0f0aa2112"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning/1796973343889178627/sealed/heads.json",
+      "sha256": "sha256:7231f7805dac0b21d66fe28852cf5cd7b1384dec4d94b50a52f22b90c1095c45"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10085_v849_ragtruth_data2txt_shifted_self_learning/1796973343889178627/sealed/predictions.json",
+      "sha256": "sha256:befa9834e6463625b5dc12e587176002adcd2e9120d8e1bb920c624db976489c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10078_v849_zero_shift_chunked1024_runtime/invocations/1796958800099143951/work.json",
+      "sha256": "sha256:85961804aff1a12a32a2e925081ad13ebab309a200e72867732da784e037e877"
+    }
+  ],
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "inference_weights_loaded": false,
+    "physical_gpu": 1,
+    "quantization": "Q4_K_M",
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+  },
+  "task_clock_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost/1796990666857463306/clock.json",
+    "sha256": "sha256:999e3a2c09d329a3796b59c1f118e8627b3ecc4224635baeff46e9deb7c4823b"
+  },
+  "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-11T12:07:37.929910+00:00",
+    "started_at_utc": "2026-12-11T12:04:25.472849+00:00",
+    "wall_time_s": 192.45670901285484
+  },
+  "total_live_forwards": 0,
+  "verdict_class": "blocked",
+  "verifier_is_oracle": false
+}
