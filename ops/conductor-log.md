@@ -24481,3 +24481,4 @@ code |
 | 2026-12-11 06:41 UTC | Exp10083: Admit all 600 unexposed span- & severity | OK | 100 passed, 1 warning in 52.07s |
 | 2026-12-11 07:04 UTC | Exp10084: Fit and seal 27 prospective RAGTruth Dat | OK | 97 passed, 1 warning in 52.43s |
 | 2026-12-11 07:20 UTC | Exp10085: Run TAUTOLOGY-clean cross-runtime FR-11  | OK | 96 passed, 1 warning in 23.27s |
+| 2026-12-11 07:45 UTC | Exp10086: Authenticate Exp10084/Exp10085 seals, op | OK | 97 passed, 1 warning in 51.21s |
