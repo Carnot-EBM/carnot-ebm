@@ -24514,3 +24514,4 @@ code |
 | 2026-12-11 21:41 UTC | Exp10108: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 153.04s (0:02:33) |
 | 2026-12-11 22:18 UTC | Exp10109: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 146.95s (0:02:26) |
 | 2026-12-11 22:56 UTC | Exp10110: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 145.31s (0:02:25) |
+| 2026-12-11 23:26 UTC | Exp10111: Admit all 600 unexposed span- & high-Sub | OK | 104 passed, 1 warning in 81.96s (0:01:21) |
