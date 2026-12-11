@@ -24495,3 +24495,4 @@ code |
 | 2026-12-11 13:29 UTC | Exp10094: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 103.12s (0:01:43) |
 | 2026-12-11 14:02 UTC | Exp10095: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 97.66s (0:01:37) |
 | 2026-12-11 14:35 UTC | Exp10096: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 2 warnings in 71.33s (0:01:11) |
+| 2026-12-11 15:00 UTC | Exp10097: Admit all 510 unexposed span- & severity | OK | 103 passed, 1 warning in 59.85s |
