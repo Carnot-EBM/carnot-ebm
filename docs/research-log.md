@@ -8263,3 +8263,11 @@ GPU monitoring was unavailable. Compute utilization, concurrent-model execution,
 - acceptance: no data available this milestone; criteria met/total were not supplied, so an M/N result cannot be stated.
 
 The reconstructed wall time was 134.8 minutes for 14 experiments, including 5 compute-bound experiments. GPU monitoring was unavailable: no data available this milestone. Record phase timings and GPU/runner receipts, then profile the longest workloads before claiming savings. See [the operational retrospective](../results/operational_retro_2026_12_848.json).
+
+
+### Milestone 2026.12.849
+
+- exp_range: exp10078-exp10083 (bounds of the supplied timing entries only; full milestone range: no data available this milestone)
+- theme: Execution cost review of Zero-Shift Chunked-1024 runtime qualification and deterministic dual-pass collection.
+- key result: Runtime qualification led the listed compute durations; phase causes, GPU efficiency, and parallel-model runner use remain unknown. Timing receipts and GPU telemetry are the next tooling priorities. See the [operational retrospective](../results/operational_retro_2026_12_849.json).
+- acceptance: no data available this milestone (M/N criteria met cannot be determined from timing and GPU-state data).

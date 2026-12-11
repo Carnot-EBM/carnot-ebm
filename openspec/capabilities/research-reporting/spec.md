@@ -128764,3 +128764,8 @@ The review in `results/operational_retro_2026_12_844.json` adds interpretation w
 ## 2026-12-10 UTC — Operational review record for milestone 2026.12.847
 
 The artifact `results/operational_retro_2026_12_847.json` preserves the supplied locked fields and reviews execution efficiency using only the provided blocks. The elapsed ranking identifies candidates for profiling, without assigning unobserved causes. GPU samples and concurrent-model runner records are absent. The recommendations describe future tooling trials and make no measured savings or research acceptance claim. This documentation update introduces no runtime behavior and changes no requirement, scenario, or implementation status.
+
+
+### Milestone 2026.12.849 — Operational timing interpretation
+
+`results/operational_retro_2026_12_849.json` retains the supplied locked measurements and classifications. This review uses the elapsed ranking to select profiling priorities, without assigning an unobserved cause. GPU monitoring, model concurrency, acceptance criteria, and measured savings have no data available this milestone. Timing receipts and compute-phase telemetry are proposed tooling work. The existing `REQ-REPORT-5164` timing fallback contract and all implementation and acceptance statuses remain unchanged.

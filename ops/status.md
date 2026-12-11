@@ -20849,3 +20849,11 @@ The retrospective is in `results/operational_retro_2026_12_847.json`. It retains
 Validation: artifact structure, locked-field retention, numerical-source checks, append-only checks, protected-file hashes, whitespace lint, and scoped spec tracing passed. Timing-fallback fixture cases passed; cases that depend on historical checkout data failed. Whole-repository spec tracing reports missing references in unchanged tests. Existing document metadata headers are stale. The E2E plan has no runtime scenario applicable to this artifact and prose update.
 
 Reconciliation completed and failed on stale document metadata and the existing global spec-tracing issues. These checks do not change the supplied milestone evidence.
+
+
+### 2026-12-11 UTC — Milestone 2026.12.849 operational handoff
+
+The retrospective is saved in `results/operational_retro_2026_12_849.json` with its supplied timing and classification fields intact. The longest listed compute work is Exp10078, followed by Exp10082, Exp10080, and Exp10081. Their delay causes require phase records. GPU efficiency and concurrent-model runner use have no data available this milestone. Proposed follow-up work is task timing receipts, GPU and concurrency telemetry, then a measured optimization trial. This documentation update implements none of those tooling proposals and claims no research acceptance or measured savings.
+
+Validation: JSON structure, unchanged locked fields, append-only document history, protected file hashes, focused timing fallback tests, and diff whitespace checks passed. The repository-wide spec audit reports existing tests without requirement references. The reconciliation freshness check reports stale architecture metadata. The operational review changes no executable path, so no runtime E2E case in `ops/e2e-test-plan.md` applies.
+The full reconciliation run failed on those existing documentation freshness and spec-reference issues.

@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.849",
+  "generated_at": "2026-12-11T08:25:35Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 183.9,
+  "experiments_completed": 14,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10078: Qualify Carnot's FIRST Zero-Shift Unified Chunked-1024 GPU1 Runtime (C",
+      "duration_minutes": 42.19,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10082: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 27.03,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10080: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 26.47,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10081: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 25.58,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10083: Admit all 600 unexposed span- & severity-labeled RAGTruth Data2txt Zer",
+      "duration_minutes": 11.76,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.12.849 completed 14 experiments in the preserved 183.9 minutes, including 5 compute-bound experiments. Exp10078 led the listed compute-bound tasks at 42.19 minutes, followed by Exp10082 at 27.03, Exp10080 at 26.47, and Exp10081 at 25.58 minutes. Elapsed time alone cannot explain these durations or establish GPU efficiency and parallel-model runner use.",
+  "bottlenecks_identified": [
+    "The longest listed work was runtime qualification in Exp10078 and dual-pass collection in Exp10082, Exp10080, and Exp10081. Phase timings have no data available this milestone; the cause of their elapsed costs remains unknown.",
+    "GPU monitoring has no data available this milestone. This observation gap prevents assessment of compute-bound GPU efficiency; no GPU-idle bottleneck is established.",
+    "Concurrent-model counts and runner records have no data available this milestone. No failure to engage DualGPURunner can be established; dual-pass titles do not prove parallel model execution.",
+    "Timing was reconstructed from disk modification times. The supplied blocks do not separate task execution, waiting, and gaps between tasks."
+  ],
+  "improvements_suggested": [
+    "Persist task start/end timestamps and monotonic phase durations in per-task receipts. Separate queue, setup, model loading, inference, validation, and artifact writing costs.",
+    "Collect per-device utilization during compute-bound phases with explicit monitor availability. Keep missing samples distinct from measured idle, and treat synthesis-only GPU inactivity as expected.",
+    "Record concurrent model count, GPU assignment, and runner identity. Check DualGPURunner only for multiple models loaded in parallel; a single GGUF model can correctly use one GPU.",
+    "Profile Exp10078 first, then Exp10082, Exp10080, and Exp10081. Trial shared initialization or batching only if phase timings expose repeated overhead; preserve both passes and deterministic outputs, then measure the change."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Produce task timing receipts with phase spans so the next review can locate elapsed costs without disk-mtime reconstruction.",
+    "Attach GPU samples, monitor status, concurrent model count, and runner identity to compute-bound receipts before judging utilization or DualGPURunner compliance.",
+    "Use the listed duration ranking to choose a profiling target, then compare a bounded optimization trial against its baseline with identical validation."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked GPU-idle value is preserved as false; unavailable monitoring prevents interpreting it as measured efficiency. The integer savings field uses 0 to credit no supported savings estimate; it does not measure the proposed changes or imply they cannot help. The full experiment range, acceptance criteria and outcomes, and measured prospective savings have no data available this milestone."
+}

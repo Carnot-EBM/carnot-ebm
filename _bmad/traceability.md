@@ -6029,3 +6029,8 @@ The operational artifact and appended research and ops entries record the suppli
 ## 2026-12-10 UTC — Milestone 2026.12.847 operational evidence review
 
 `results/operational_retro_2026_12_847.json` records the requested interpretation of the supplied timing and GPU-state blocks. The update preserves the locked source fields and adds recommendations for collecting missing phase, GPU, and model-concurrency evidence. Existing requirements and scenarios retain their implementation and acceptance status. No runtime code changes are part of this review. Research acceptance and a savings forecast have no data available this milestone.
+
+
+### Milestone 2026.12.849 — Operational documentation reconciliation
+
+The operational artifact `results/operational_retro_2026_12_849.json` is linked from the changelog, status handoff, and research log. The existing timing fallback contract, `REQ-REPORT-5164`, remains unchanged. This review adds no implementation, requirement, scenario, or research acceptance result. Its interpretation is limited to the supplied timing and GPU-state blocks; the runner and phase-level evidence needed for a cause diagnosis is absent.
