@@ -1,6 +1,6 @@
 # Autoresearch conductor round
 
-- started: 2026-12-11T09:56:46.036968+00:00
+- started: 2026-12-11T10:30:07.705161+00:00
 - model: gpt-6-astra
 - max_iterations: 5
 
@@ -9,8 +9,8 @@
 - rejected: 5
 - pending_review: 0
 - circuit_breaker_tripped: False
-- breaker_invocation_start_position: 8952
-- breaker_historical_tail_at_start: 28
+- breaker_invocation_start_position: 8957
+- breaker_historical_tail_at_start: 33
 - breaker_invocation_local_tail_at_start: 0
 - breaker_invocation_local_tail_at_end: 5
 - generator_exhausted: False
@@ -40,7 +40,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Unequal weighting of the PCIB signals improves discrimination. Search 101 nonnegative mixtures, maximize training AUROC with `"incorrect"` as positive, and reject constant predictions. Among tied optima, select the middle candidate.: Energy regression on: verifier_auroc
+- Hypothesis: entity uptake and falsifiability need different weights—and possibly different signs—to distinguish incorrect steps. For `verifier_auroc`, measure the default, search a signed grid, then refine the best pair using tie-aware training AUROC.: Time budget exceeded
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -63,7 +63,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Regularized NCE training will improve `calibrated_decision`. Select the learning rate and stopping epoch using a stratified validation split, then retrain the fixed architecture on all supplied training rows.: Sandbox failed: AttributeError: '_LeafWrapper' object has no attribute 'layers'
+- Hypothesis: Equal weighting dilutes the stronger signal. Search 18 nonnegative weight pairs, emphasizing individual signals, and select the highest tie-aware training AUROC. Every candidate is evaluated directly through the supplied probe.: Energy regression on: verifier_auroc
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -86,7 +86,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Standardizing the two PCIB signals will improve fixed-schedule NCE training. Differentiate parameter arrays to avoid the `_LeafWrapper` failure, then fold normalization into the returned first-layer weights.: Energy regression on: calibrated_decision
+- Hypothesis: Regularized NCE training with a validation-selected learning rate and epoch count will improve `calibrated_decision` while limiting overconfidence. Search two Adam learning rates, then retrain the fixed architecture on all supplied training rows.: Energy regression on: calibrated_decision
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -109,7 +109,7 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: Unequal PCIB weights may improve `verifier_auroc`. Search a coarse grid, refine the best region, and break AUROC ties by selecting the middle of the widest run of optimal candidates. Treat “incorrect” as the positive class and reject constant scores.: Energy regression on: verifier_auroc
+- Hypothesis: Opposite-signed weights may suppress a misleading signal. Search a signed grid, then refine the best pair using tie-aware training AUROC, with “incorrect” as the positive class.: Time budget exceeded
 - agy_call_failed: ...8-flash-high is not recognized as a known model or custom model in settings
 Available models:
   Gemini 4 Neon (High)
@@ -132,5 +132,5 @@ Available models:
   Claude Sonnet 5.5 (Low)
   Claude Sonnet 5.5 (Medium)
   Claude Sonnet 5.5 (High)
-- Hypothesis: For `calibrated_decision`, modest weight decay and validation-selected training duration will improve generalization without standardizing the signals. Search three regularization strengths using the supplied NCE loss, then retrain on all training rows for the selected duration. Differentiate parameter arrays directly to avoid model-pytree reconstruction issues.: Energy regression on: calibrated_decision
+- Hypothesis: Tuning the balance between the two signals with a bounded, nonnegative grid can improve `verifier_auroc`. Search 33 weight pairs using actual probe scores, maximize tie-aware AUROC with “incorrect” positive, and reject constant predictions.: Energy regression on: verifier_auroc
 No hypothesis both won this round and committed cleanly.
