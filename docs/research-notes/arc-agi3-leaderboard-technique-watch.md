@@ -968,3 +968,11 @@ Neither mechanism requires game-source access or per-game hardcoding. These meas
 - **Yi-Chia Chen — (b), general-purpose drafter context reuse; requires no game-source access or per-game hardcoding.** Its adopted “Plan B” removes hyper-connections, folds the shared expert into the dense network, and injects target-context K/V so committed tokens skip the drafter trunk. At **110 concurrent requests**, trunk time fell **5.68→3.49 ms (39%)**. Retraining was necessary: offline acceptance initially dropped **3.618→0.569**, recovering to **3.531 after 8,251 steps**. Gameplay gains weren’t isolated. [Report, §E.9](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=70)  
   **POSSIBLE CARNOT LEVER:** Reuse target-model context inside speculative drafting to avoid processing committed history twice.
 
+## 2026-12-11 14:33 UTC -- NEW
+
+- **Tufa Labs — new level-conditioned GRPO; (b), general-purpose, requiring neither game-source access nor per-game hardcoding.** Its December 8 post-competition study trains Qwen3.8-27B on 21 games. Rewards compare **remaining score from the current level** against other rollouts reaching that level, preventing later flailing from receiving credit for earlier wins. Across 240 paired attempts on 15 locally held-out games, FP8 scores improved **13.80%→26.15%**; the gain’s 95% interval was **9.40–15.46 points**. Gains came from clearing later levels; median action savings on matched completed levels were zero. [Study](https://tufalabs.ai/research/arc-prize-2026-post-training/)
+
+  **POSSIBLE CARNOT LEVER:** Post-train the local generator with level-conditioned rewards to target recovery when induction stalls.
+
+- **Tufa Labs — new Flash-Next training/quantization diagnostic; (b), general-purpose, requiring neither source access nor per-game rules.** Training dense and expert LoRA adapters produced an uncertain BF16 improvement (**39.47%→41.21%**); the same checkpoint requantized to NVFP4 scored **37.61%→36.64%**. Quantization displaced expert weights **28×** farther than training updates, although this does not establish that rounding erased a real gain. Under a simulated shared Kaggle clock, the trained checkpoint performed worse (**p=0.0009**). [Analysis](https://tufalabs.ai/research/arc-prize-2026-post-training/)
+
