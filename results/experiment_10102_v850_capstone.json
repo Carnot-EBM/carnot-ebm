@@ -1,0 +1,3606 @@
+{
+  "MODEL_SPECS": [],
+  "authentication_issues": [
+    {
+      "error": "experiment_id",
+      "experiment_id": 10101
+    },
+    {
+      "error": "task_id",
+      "experiment_id": 10101
+    },
+    {
+      "error": "milestone",
+      "experiment_id": 10101
+    },
+    {
+      "error": "gate_policy",
+      "experiment_id": 10101
+    },
+    {
+      "error": "random_seed",
+      "experiment_id": 10101
+    },
+    {
+      "error": "reproducibility_checksum",
+      "experiment_id": 10101
+    }
+  ],
+  "c2_complete_cost_summary": {
+    "current_measurement": false,
+    "disposition": "blocked",
+    "gate_policy": "current_milestone_only_v1",
+    "measured_outcome_available": false,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/c2_complete_cost_summary.json",
+      "sha256": "sha256:ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+      "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+    },
+    "native_L_pad": 1024,
+    "qualification_observed": false,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/c2_complete_cost_summary_reported.json",
+      "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10092,
+    "target_model": "unknown_missing_producer",
+    "timings_affect_gate": false
+  },
+  "claim_scope": "Administrative reconciliation only; no scientific success inferred.",
+  "code_references": {
+    "python/carnot/reporting/v850_capstone.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/v850_capstone.py",
+      "sha256": "sha256:fe1d3528c657d1fdd7d1e40d2b81ec81e71491a1826b82277be781b0736ef432"
+    },
+    "scripts/experiments/experiment_10102_v850_capstone.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10102_v850_capstone.py",
+      "sha256": "sha256:dafed160a791c43c3834daa57a00d106ce95ed6ea39e4833658b469f45efb11c"
+    },
+    "tests/python/test_v850_capstone_10102.py": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v850_capstone_10102.py",
+      "sha256": "sha256:4a0f01598fce3693baa9a440133b36ddfab0d18a98d328f45b40231d65e68b4d"
+    }
+  },
+  "compact_table_references": {
+    "lineage": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/lineage.json",
+      "sha256": "sha256:13089fef9d3fc2a3786d183ed0258b5ccc4d997de7cd478e9c6fc7f0a170c4a9"
+    },
+    "sources": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/sources.json",
+      "sha256": "sha256:82efe27b0db195489126de9877703e0d478d60c7d57c4a8129643bfc70c391ed"
+    }
+  },
+  "continuation_decisions": {
+    "authority": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Seal new unexposed authority such as RAGTruth/QA or Qwen/ProcessBench. Keep pretraining exposure unknown. Never reuse exposed TEST180 labels."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "learning": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Separate pad configuration shift from cross-domain shift. Require blinded tests, delayed feedback, and PACE shadow recovery."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "native_cost": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Measure RAGTruth Data2txt native C2 complete service cost. Include adaptation and service work. Keep timing descriptive."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "parity": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Require RAGTruth/Summary 28-head and 4-token-head pure-Rust parity with zero unsafe blocks. Data2txt closure covers 27 heads only."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "publication": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Require stable G1-G4 and independent replication. Administrative readiness does not establish scientific efficacy."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "science": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Keep RAGTruth/Summary TEST180 nulls. Preserve span, severity, empty acceptance, and multiplicity limits. Infer no efficacy from qualification."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "synthesis": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Keep the 18-benchmark N=4940 synthesis blocked until authenticated evidence exists. Retain dependent cohorts and missing cells."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    },
+    "victris": {
+      "gate_policy": "current_milestone_only_v1",
+      "preserve_source_nulls_limitations_and_claim_boundaries": true,
+      "preserved_outcomes_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+        "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+      },
+      "reopen_conditions": [
+        "Keep the Victris v51 offline null. Require external heldout matches within the external 1000 ms reply budget."
+      ],
+      "retry_honest_null_as_win": false,
+      "target_milestone": "2026.12.851"
+    }
+  },
+  "duration_s": 202.4345558360219,
+  "eighteen_benchmark_synthesis_summary": {
+    "aggregation_only": true,
+    "current_measurement": false,
+    "dependency_caveats": [
+      "Keep blocked synthesis, dependent cohorts, missing cells, regime strata, and leave-one-out sensitivity explicit."
+    ],
+    "disposition": "disqualified",
+    "gate_policy": "current_milestone_only_v1",
+    "intended_benchmark_count": 18,
+    "intended_total_sealed_test_items": 4940,
+    "measured_outcome_available": false,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/eighteen_benchmark_synthesis_summary.json",
+      "sha256": "sha256:ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+      "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+    },
+    "qualification_observed": false,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/eighteen_benchmark_synthesis_summary_reported.json",
+      "sha256": "sha256:36c9ca2564378392b3e3ecb350d35230dc3c6257018387a4eabe75230ed5e0c3"
+    },
+    "scientific_success_inferred": false,
+    "source_experiment": 10101,
+    "target_model": "unknown_missing_producer"
+  },
+  "experiment_id": 10102,
+  "flagged_adversarial": false,
+  "g1": true,
+  "g2": true,
+  "g3": true,
+  "g4": true,
+  "gate_check_summary": {
+    "authentication_issues": [
+      {
+        "error": "experiment_id",
+        "experiment_id": 10101
+      },
+      {
+        "error": "task_id",
+        "experiment_id": 10101
+      },
+      {
+        "error": "milestone",
+        "experiment_id": 10101
+      },
+      {
+        "error": "gate_policy",
+        "experiment_id": 10101
+      },
+      {
+        "error": "random_seed",
+        "experiment_id": 10101
+      },
+      {
+        "error": "reproducibility_checksum",
+        "experiment_id": 10101
+      }
+    ],
+    "checks": [
+      {
+        "argv": [
+          "env",
+          "-u",
+          "COVERAGE_PROCESS_START",
+          "-u",
+          "COVERAGE_CORE",
+          "-u",
+          "PYTEST_ADDOPTS",
+          "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/.coverage",
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--rcfile=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/coverage.ini",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v850_capstone_10102.py"
+        ],
+        "exit_code": 0,
+        "name": "owned_tests",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/owned_tests.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/owned_tests.stdout",
+          "sha256": "sha256:08b9c28f6dd495c5ead226585b45792d72d00ca4888d8c0a4a24660ce8985415"
+        },
+        "timed_out": false,
+        "wall_time_s": 18.41500917635858
+      },
+      {
+        "exit_code": 0,
+        "importers": [],
+        "name": "ast_importer_check",
+        "passed": true,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "python/carnot/reporting/v850_capstone.py",
+          "scripts/experiments/experiment_10102_v850_capstone.py",
+          "tests/python/test_v850_capstone_10102.py"
+        ],
+        "exit_code": 0,
+        "name": "ruff",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/ruff.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/ruff.stdout",
+          "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.06387769989669323
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "python/carnot/reporting/v850_capstone.py",
+          "scripts/experiments/experiment_10102_v850_capstone.py",
+          "tests/python/test_v850_capstone_10102.py"
+        ],
+        "exit_code": 0,
+        "name": "format",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/format.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/format.stdout",
+          "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.06447896780446172
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "mypy",
+          "--config-file=/dev/null",
+          "--strict",
+          "--follow-imports=silent",
+          "--ignore-missing-imports",
+          "python/carnot/reporting/v850_capstone.py",
+          "scripts/experiments/experiment_10102_v850_capstone.py"
+        ],
+        "exit_code": 0,
+        "name": "mypy",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/mypy.stderr",
+          "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/mypy.stdout",
+          "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.16459215711802244
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "scripts/check_spec_coverage.py",
+          "tests/python/test_v850_capstone_10102.py"
+        ],
+        "exit_code": 0,
+        "name": "spec_coverage",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/spec_coverage.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/spec_coverage.stdout",
+          "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.032942954916507006
+      },
+      {
+        "exit_code": 0,
+        "name": "owned_coverage",
+        "passed": true,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "env",
+          "-u",
+          "PYTHONPATH",
+          "-C",
+          "/tmp",
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-u",
+          "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10102_v850_capstone.py",
+          "--replay",
+          "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/experiment_10102_v850_capstone.candidate.json"
+        ],
+        "exit_code": 0,
+        "name": "cold_replay",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_cold_replay.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_cold_replay.stdout",
+          "sha256": "sha256:055f8bc9ea97c1320e02944d083c391287143f24a0d50a42de042aa3e7eb41be"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.5150690167210996
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "scripts/adversarial_verify.py",
+          "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/experiment_10102_v850_capstone.candidate.json",
+          "--json"
+        ],
+        "exit_code": 0,
+        "name": "adversarial",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_adversarial.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_adversarial.stdout",
+          "sha256": "sha256:ca4313d90d2f544d55ee78b5a0afadbab054555e2a19b101ba5eaf6640669f54"
+        },
+        "timed_out": false,
+        "verifier_report": {
+          "flagged_count": 0,
+          "reports": [
+            {
+              "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/experiment_10102_v850_capstone.candidate.json",
+              "exp_id": 10102,
+              "flag_count": 0,
+              "flags": [],
+              "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+              "honest_verdict": "blocked_v850_upstream_reconciliation",
+              "loaded": true,
+              "max_severity": -1,
+              "title": ""
+            }
+          ]
+        },
+        "verifier_validated": true,
+        "wall_time_s": 0.3146041529253125
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "scripts/verdict_row_consistency_lint.py",
+          "--strict",
+          "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/experiment_10102_v850_capstone.candidate.json"
+        ],
+        "exit_code": 0,
+        "name": "strict_rows",
+        "passed": true,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_strict_rows.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_strict_rows.stdout",
+          "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.06407564179971814
+      }
+    ],
+    "gate_policy": "current_milestone_only_v1",
+    "upstream_affects_owned_readiness": false,
+    "upstream_blockers": [
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "blocked",
+        "experiment_id": 10092,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10092,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+          "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+        },
+        "reported_experiment_id": 10092,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10092,
+        "reported_task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "reported_verdict_class": "blocked",
+        "reproducibility_checksum": "sha256:186f387a89750b9f3592453f740ee41d9e4d0fb866f9b9096752772719d5d776",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": "ValueError:gpu_process_failed_or_timed_out",
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+          "reported_verdict_class": "blocked"
+        },
+        "verdict_class": "blocked"
+      },
+      {
+        "authentication_issue_count": 6,
+        "authentication_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "diagnostic_reference": null,
+        "disposition": "disqualified",
+        "experiment_id": 10101,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "blocked_gate_check_failed",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 6,
+        "identity_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "milestone": "2026.12.850",
+        "producer_authenticated": false,
+        "random_seed": 10101,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+          "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+        },
+        "reported_experiment_id": null,
+        "reported_gate_policy": null,
+        "reported_milestone": null,
+        "reported_random_seed": null,
+        "reported_task_id": null,
+        "reported_verdict_class": null,
+        "reproducibility_checksum": null,
+        "scientific_success_inferred": false,
+        "target_model": "unknown_missing_producer",
+        "task_id": "exp10101-eighteen-benchmark-regime-synthesis",
+        "upstream_blocker": {
+          "authentication_issues": [
+            "experiment_id",
+            "task_id",
+            "milestone",
+            "gate_policy",
+            "random_seed",
+            "reproducibility_checksum"
+          ],
+          "blocked_diagnostic_contract": {
+            "blocked_reason": "actual=0 == expected=1",
+            "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+            "failed_evidence_sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4",
+            "failed_expected": 1,
+            "failed_expected_type": "int",
+            "failed_field": "c2_complete_cost_ready_score",
+            "failed_observed": 0,
+            "failed_observed_type": "int",
+            "failed_operator": "==",
+            "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+            "version": "blocked_gate_diagnostic_v1"
+          },
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+          "honest_verdict": "blocked_gate_check_failed",
+          "reported_verdict_class": null
+        },
+        "verdict_class": "disqualified"
+      }
+    ]
+  },
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "health_run": {
+    "affects_gate": false,
+    "failed": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v849_capstone_10088.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stdout",
+          "sha256": "sha256:2b1161b698ade72330726c2e546cb9e07f615e92bb8e14b5ba0dc9f7e28d829f"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.044742811936885
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.09761993633583
+      }
+    ],
+    "failure_detail_references": [
+      {
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stdout",
+          "sha256": "sha256:2b1161b698ade72330726c2e546cb9e07f615e92bb8e14b5ba0dc9f7e28d829f"
+        }
+      },
+      {
+        "stderr": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        }
+      }
+    ],
+    "hard_time_limit_s": 180,
+    "passed": [],
+    "ran": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v849_capstone_10088.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stdout",
+          "sha256": "sha256:2b1161b698ade72330726c2e546cb9e07f615e92bb8e14b5ba0dc9f7e28d829f"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.044742811936885
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.09761993633583
+      }
+    ],
+    "timeouts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_v849_capstone_10088.py",
+          "tests/python/test_hard_exit_learning_qualification_8206.py",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/historical_e2e.stdout",
+          "sha256": "sha256:2b1161b698ade72330726c2e546cb9e07f615e92bb8e14b5ba0dc9f7e28d829f"
+        },
+        "timed_out": true,
+        "wall_time_s": 60.044742811936885
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.09761993633583
+      }
+    ],
+    "wall_time_s": 180.14293260825798
+  },
+  "historical_lineage_count": 61,
+  "honest_verdict": "blocked_v850_upstream_reconciliation",
+  "identity_issues": [
+    {
+      "authentication_issue_count": 6,
+      "authentication_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10101,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 6,
+      "identity_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "milestone": "2026.12.850",
+      "producer_authenticated": false,
+      "random_seed": 10101,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10101-eighteen-benchmark-regime-synthesis",
+      "upstream_blocker": {
+        "authentication_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "blocked_diagnostic_contract": {
+          "blocked_reason": "actual=0 == expected=1",
+          "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+          "failed_evidence_sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4",
+          "failed_expected": 1,
+          "failed_expected_type": "int",
+          "failed_field": "c2_complete_cost_ready_score",
+          "failed_observed": 0,
+          "failed_observed_type": "int",
+          "failed_operator": "==",
+          "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+          "version": "blocked_gate_diagnostic_v1"
+        },
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "honest_verdict": "blocked_gate_check_failed",
+        "reported_verdict_class": null
+      },
+      "verdict_class": "disqualified"
+    }
+  ],
+  "inference_substrate": "no_model_load_v850_capstone",
+  "inference_substrate_class": "no_model_load",
+  "methodology": "Authenticate all fourteen outcomes. Measure no new science. Owned checks determine readiness. Missing outcomes stay unknown. External blocks stay blocked.",
+  "milestone": "2026.12.850",
+  "outcome_rows": [
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10089,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_contract",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10089,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10089_v850_contract.json",
+        "sha256": "sha256:f99c472470a8568ad0f4886f731d987cddbd366cf33b02cb5e1f52bd1438af25"
+      },
+      "reported_experiment_id": 10089,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10089,
+      "reported_task_id": "exp10089-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:03e4fc9b02cf20c5e7247d3b437fea6b8975fc5efe81b6f1fd1bad0e711c3180",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10089-contract",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_contract",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10090,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10090,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10090_v850_ragtruth_summary_cohort_authority.json",
+        "sha256": "sha256:2abe88f54e62b69684504c0f150f24b9519214a9eb937f43558f4ae3e6ab59d8"
+      },
+      "reported_experiment_id": 10090,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10090,
+      "reported_task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:8729aba699cdb08da680bab807c448dc4d3f29351f68466ca68d6c3ceacac9a0",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10091,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10091,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10091_v850_victris_critical_token_scope_score_ising.json",
+        "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+      },
+      "reported_experiment_id": 10091,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10091,
+      "reported_task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:df396bf8f4921be175618238c906cc3852c9039b2fd1539bb687110a4c1e3e77",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10092,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10092,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+        "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+      },
+      "reported_experiment_id": 10092,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10092,
+      "reported_task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:186f387a89750b9f3592453f740ee41d9e4d0fb866f9b9096752772719d5d776",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": "ValueError:gpu_process_failed_or_timed_out",
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+        "reported_verdict_class": "blocked"
+      },
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10093,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10093,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10093_v850_ragtruth_data2txt_rust_parity.json",
+        "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+      },
+      "reported_experiment_id": 10093,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10093,
+      "reported_task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:745009409c18bc1babfcea2234ea785e9e8f7dd041e54021ef2c4ca9fa016504",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10094,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10094,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10094_v850_ragtruth_summary_logits_a.json",
+        "sha256": "sha256:4e2d07a701c5436862db31a840cff87b3ab9006174042c455f1bc0f26e165db3"
+      },
+      "reported_experiment_id": 10094,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10094,
+      "reported_task_id": "exp10094-ragtruth-summary-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0d88f1abbfd7c00b39ae6f7d2cb8acd2d64a205299e8736313c2504f39471d32",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10094-ragtruth-summary-logits-a",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10095,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10095,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10095_v850_ragtruth_summary_logits_b.json",
+        "sha256": "sha256:9efbcaae62ee45aae96db065ed4029ec2a75d5345dca5de27722a2f44538347c"
+      },
+      "reported_experiment_id": 10095,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10095,
+      "reported_task_id": "exp10095-ragtruth-summary-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4c0371c5f39e5cdbe1ed39e06b4b6f00d6d818f31358ca8b61a97f4bdcaf4986",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10095-ragtruth-summary-logits-b",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10096,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10096,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10096_v850_ragtruth_summary_logits_c.json",
+        "sha256": "sha256:1237dffdcbba81e942f62c30dee1bfb9b45d6936bb6114fce23bb3a062f4b713"
+      },
+      "reported_experiment_id": 10096,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10096,
+      "reported_task_id": "exp10096-ragtruth-summary-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:78f84bb1cd4d546032c5ba4e9240733f4468e47f1367da7272546081c45f5e14",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10096-ragtruth-summary-logits-c",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10097,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10097,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10097_v850_ragtruth_summary_admission.json",
+        "sha256": "sha256:80a672f4b367035527c0c6429d52c557f58cbc8eb77cfe07db52197b8f7df410"
+      },
+      "reported_experiment_id": 10097,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10097,
+      "reported_task_id": "exp10097-ragtruth-summary-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:5babb9f3b98ccb5469a97979ee94c0e2233f49a4d28d0897838c551c9152af4d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10097-ragtruth-summary-admission",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10098,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10098,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10098_v850_ragtruth_summary_prospective_energy.json",
+        "sha256": "sha256:d7d3b525e91da13c021bab3bfe48fad5aa85ac19c4fafad445750746260a8cf2"
+      },
+      "reported_experiment_id": 10098,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10098,
+      "reported_task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3b001154a27ffa4e5dcc952785f0a2c4b975606fde1361cbc1415b65cf082eac",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10099,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10099,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10099_v850_ragtruth_summary_shifted_self_learning.json",
+        "sha256": "sha256:acc424a4ba2f1aad77e637e11645e8813116703ded6a86e89aa2e2b10db7d922"
+      },
+      "reported_experiment_id": 10099,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10099,
+      "reported_task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:034278a0e486d299d83a655eeba67bf3361ab4b459d8d593f67747bdd355d3f4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10100,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10100,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10100_v850_ragtruth_summary_decision_audit.json",
+        "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+      },
+      "reported_experiment_id": 10100,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10100,
+      "reported_task_id": "exp10100-ragtruth-summary-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:13ffcfb3745d82b6318a3bd566c00f6d94476e8fbb0abca26fbd34f21b1a6b05",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10100-ragtruth-summary-decision-audit",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 6,
+      "authentication_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10101,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 6,
+      "identity_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "milestone": "2026.12.850",
+      "producer_authenticated": false,
+      "random_seed": 10101,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10101-eighteen-benchmark-regime-synthesis",
+      "upstream_blocker": {
+        "authentication_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "blocked_diagnostic_contract": {
+          "blocked_reason": "actual=0 == expected=1",
+          "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+          "failed_evidence_sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4",
+          "failed_expected": 1,
+          "failed_expected_type": "int",
+          "failed_field": "c2_complete_cost_ready_score",
+          "failed_observed": 0,
+          "failed_observed_type": "int",
+          "failed_operator": "==",
+          "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+          "version": "blocked_gate_diagnostic_v1"
+        },
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "honest_verdict": "blocked_gate_check_failed",
+        "reported_verdict_class": null
+      },
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10102,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v850_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10102,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/capstone_identity.json",
+        "sha256": "sha256:79bf79094debbe046ce14a79b9ede14bba0d1efbdb97b9b54d6ac913736f8e01"
+      },
+      "reported_experiment_id": 10102,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10102,
+      "reported_task_id": "exp10102-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:972b33dd4065c7165ce6b4de68cfbb46bd5928c9d0a9bc296710c275e294f594",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10102-capstone",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "identity_only_pending_owned_checks",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "blocked"
+    }
+  ],
+  "owned_statement_coverage": {
+    "complete": true,
+    "data_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/validation/.coverage",
+      "sha256": "sha256:5f0dc8545a4cf22eb28313dd39701fe74d6fddb8902f5a778b169a2b03862db1"
+    },
+    "files": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/v850_capstone.py",
+        "statements": 296
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10102_v850_capstone.py",
+        "statements": 13
+      }
+    ],
+    "percent": 100.0
+  },
+  "paper_ready": true,
+  "per_unit_rows": [
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10089,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_contract",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10089,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10089_v850_contract.json",
+        "sha256": "sha256:f99c472470a8568ad0f4886f731d987cddbd366cf33b02cb5e1f52bd1438af25"
+      },
+      "reported_experiment_id": 10089,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10089,
+      "reported_task_id": "exp10089-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:03e4fc9b02cf20c5e7247d3b437fea6b8975fc5efe81b6f1fd1bad0e711c3180",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10089-contract",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_contract",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10090,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10090,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10090_v850_ragtruth_summary_cohort_authority.json",
+        "sha256": "sha256:2abe88f54e62b69684504c0f150f24b9519214a9eb937f43558f4ae3e6ab59d8"
+      },
+      "reported_experiment_id": 10090,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10090,
+      "reported_task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:8729aba699cdb08da680bab807c448dc4d3f29351f68466ca68d6c3ceacac9a0",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10091,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10091,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10091_v850_victris_critical_token_scope_score_ising.json",
+        "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+      },
+      "reported_experiment_id": 10091,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10091,
+      "reported_task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:df396bf8f4921be175618238c906cc3852c9039b2fd1539bb687110a4c1e3e77",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10092,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10092,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+        "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+      },
+      "reported_experiment_id": 10092,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10092,
+      "reported_task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:186f387a89750b9f3592453f740ee41d9e4d0fb866f9b9096752772719d5d776",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": "ValueError:gpu_process_failed_or_timed_out",
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+        "reported_verdict_class": "blocked"
+      },
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10093,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10093,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10093_v850_ragtruth_data2txt_rust_parity.json",
+        "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+      },
+      "reported_experiment_id": 10093,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10093,
+      "reported_task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:745009409c18bc1babfcea2234ea785e9e8f7dd041e54021ef2c4ca9fa016504",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10094,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10094,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10094_v850_ragtruth_summary_logits_a.json",
+        "sha256": "sha256:4e2d07a701c5436862db31a840cff87b3ab9006174042c455f1bc0f26e165db3"
+      },
+      "reported_experiment_id": 10094,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10094,
+      "reported_task_id": "exp10094-ragtruth-summary-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0d88f1abbfd7c00b39ae6f7d2cb8acd2d64a205299e8736313c2504f39471d32",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10094-ragtruth-summary-logits-a",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10095,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10095,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10095_v850_ragtruth_summary_logits_b.json",
+        "sha256": "sha256:9efbcaae62ee45aae96db065ed4029ec2a75d5345dca5de27722a2f44538347c"
+      },
+      "reported_experiment_id": 10095,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10095,
+      "reported_task_id": "exp10095-ragtruth-summary-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4c0371c5f39e5cdbe1ed39e06b4b6f00d6d818f31358ca8b61a97f4bdcaf4986",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10095-ragtruth-summary-logits-b",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10096,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10096,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10096_v850_ragtruth_summary_logits_c.json",
+        "sha256": "sha256:1237dffdcbba81e942f62c30dee1bfb9b45d6936bb6114fce23bb3a062f4b713"
+      },
+      "reported_experiment_id": 10096,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10096,
+      "reported_task_id": "exp10096-ragtruth-summary-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:78f84bb1cd4d546032c5ba4e9240733f4468e47f1367da7272546081c45f5e14",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10096-ragtruth-summary-logits-c",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10097,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10097,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10097_v850_ragtruth_summary_admission.json",
+        "sha256": "sha256:80a672f4b367035527c0c6429d52c557f58cbc8eb77cfe07db52197b8f7df410"
+      },
+      "reported_experiment_id": 10097,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10097,
+      "reported_task_id": "exp10097-ragtruth-summary-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:5babb9f3b98ccb5469a97979ee94c0e2233f49a4d28d0897838c551c9152af4d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10097-ragtruth-summary-admission",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10098,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10098,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10098_v850_ragtruth_summary_prospective_energy.json",
+        "sha256": "sha256:d7d3b525e91da13c021bab3bfe48fad5aa85ac19c4fafad445750746260a8cf2"
+      },
+      "reported_experiment_id": 10098,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10098,
+      "reported_task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3b001154a27ffa4e5dcc952785f0a2c4b975606fde1361cbc1415b65cf082eac",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10099,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10099,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10099_v850_ragtruth_summary_shifted_self_learning.json",
+        "sha256": "sha256:acc424a4ba2f1aad77e637e11645e8813116703ded6a86e89aa2e2b10db7d922"
+      },
+      "reported_experiment_id": 10099,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10099,
+      "reported_task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:034278a0e486d299d83a655eeba67bf3361ab4b459d8d593f67747bdd355d3f4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10100,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10100,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10100_v850_ragtruth_summary_decision_audit.json",
+        "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+      },
+      "reported_experiment_id": 10100,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10100,
+      "reported_task_id": "exp10100-ragtruth-summary-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:13ffcfb3745d82b6318a3bd566c00f6d94476e8fbb0abca26fbd34f21b1a6b05",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10100-ragtruth-summary-decision-audit",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 6,
+      "authentication_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10101,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 6,
+      "identity_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "milestone": "2026.12.850",
+      "producer_authenticated": false,
+      "random_seed": 10101,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10101-eighteen-benchmark-regime-synthesis",
+      "upstream_blocker": {
+        "authentication_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "blocked_diagnostic_contract": {
+          "blocked_reason": "actual=0 == expected=1",
+          "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+          "failed_evidence_sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4",
+          "failed_expected": 1,
+          "failed_expected_type": "int",
+          "failed_field": "c2_complete_cost_ready_score",
+          "failed_observed": 0,
+          "failed_observed_type": "int",
+          "failed_operator": "==",
+          "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+          "version": "blocked_gate_diagnostic_v1"
+        },
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "honest_verdict": "blocked_gate_check_failed",
+        "reported_verdict_class": null
+      },
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10102,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v850_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10102,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/capstone_identity.json",
+        "sha256": "sha256:79bf79094debbe046ce14a79b9ede14bba0d1efbdb97b9b54d6ac913736f8e01"
+      },
+      "reported_experiment_id": 10102,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10102,
+      "reported_task_id": "exp10102-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:972b33dd4065c7165ce6b4de68cfbb46bd5928c9d0a9bc296710c275e294f594",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10102-capstone",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "identity_only_pending_owned_checks",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "blocked"
+    }
+  ],
+  "phase_log_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/phase_spans.jsonl",
+    "sha256": "sha256:48c93d30a7553e3990cf0f6dd2fd2ac06c8cea83bffcc10a0c68a7984a7335b0"
+  },
+  "phase_monotonic_spans": [
+    {
+      "end_monotonic": 2305720.224841177,
+      "phase": "launch",
+      "start_monotonic": 2305720.152280141
+    },
+    {
+      "end_monotonic": 2305720.885693543,
+      "phase": "input_load",
+      "start_monotonic": 2305720.224841177
+    },
+    {
+      "end_monotonic": 2305721.051620176,
+      "phase": "compute",
+      "start_monotonic": 2305720.885693543
+    },
+    {
+      "end_monotonic": 2305740.629846918,
+      "phase": "owned_gates",
+      "start_monotonic": 2305721.051620176
+    },
+    {
+      "end_monotonic": 2305741.050791304,
+      "phase": "cold_replay",
+      "start_monotonic": 2305740.629846918
+    },
+    {
+      "end_monotonic": 2305742.443511863,
+      "phase": "artifact_gates",
+      "start_monotonic": 2305741.050791304
+    },
+    {
+      "end_monotonic": 2305922.586610764,
+      "phase": "health_run",
+      "start_monotonic": 2305742.443511863
+    },
+    {
+      "end_monotonic": 2305922.586835977,
+      "phase": "publication",
+      "start_monotonic": 2305922.586610764
+    }
+  ],
+  "phase_timing_basis": "Append adjacent time.monotonic spans from runner entry through publication preparation. Serialization follows the final sample. Timing stays descriptive.",
+  "phase_timings_s": {
+    "artifact_gates": 1.392720558680594,
+    "cold_replay": 0.4209443861618638,
+    "compute": 0.1659266329370439,
+    "health_run": 180.14309890102595,
+    "input_load": 0.6608523661270738,
+    "launch": 0.07256103586405516,
+    "owned_gates": 19.578226741869003,
+    "publication": 0.00022521335631608963
+  },
+  "preserved_v849_anchors": {
+    "prior": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10088_v849_capstone.json",
+      "sha256": "sha256:a597a375abab13dfc8a58f838453ac789633aefd47e48432a8d610de4ee8622d"
+    },
+    "prior_manifest": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/change-proposals/v849-capstone-inputs.json",
+      "sha256": "sha256:16eb5e3a417b02fee8dbe1f5f5f14d72e2715c20ca303ef04b9ac3d0770d1b00"
+    }
+  },
+  "publication_gate_snapshot": {
+    "gates": {
+      "G1": {
+        "detail": "FoVer dual-condition AUROC artifact present (experiment_2850_fover_dual_condition_integrity_v4.json); CI reported=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      },
+      "G2": {
+        "detail": "reproducer confirmed: GitHub Actions workflow 'FoVer Headline Independent Reproducer' (.github/workflows/reproduce-fover-headline.yml), run 26725185125 on Carnot-EBM/carnot-ebm, 2026-05-31, conclusion=success. Clean ubuntu-latest runner, fresh CPU-only install from a clean checkout (non-operator environment), recomputed the FoVer headline AUROC via scripts/reproduce_fover_headline.py and asserted the published CIs: condition_A (production) AUROC in [0.9027, 0.9235] and learning_contribution in [0.0125, 0.0245] \u2014 both PASS. This is a CI-run independent reproducer per the Phase-1 ship gate ('could be a teammate, a CI run, or an external user'). Internally further de-risked by exp3430 (fresh git worktree + venv) and the local run on 2026-05-31 (AUROC 0.9131 within CI). NOTE: G2 attests the FoVer verifier-ensemble headline reproduces; it does NOT attest the broader energy-descent existential claim, which remains an honest-negative (Route-1/Route-2 bounded). Run: https://github.com/Carnot-EBM/carnot-ebm/actions/runs/26725185125",
+        "pass": true
+      },
+      "G3": {
+        "detail": "no retracted phrasings asserted as live claims",
+        "hits": [],
+        "pass": true
+      },
+      "G4": {
+        "detail": "experiment_2850_fover_dual_condition_integrity_v4.json: random_seed/seeds=True, reproducibility_checksum=True",
+        "pass": true,
+        "source": "experiment_2850_fover_dual_condition_integrity_v4.json"
+      }
+    },
+    "measurement_receipt": {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/publication_gate.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "publication_gates",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_gates.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/publication_gates.stdout",
+        "sha256": "sha256:e1b5f037271823dc0bcb132094749a1a0ce08f27d22c7f17573e052379a2a725"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.16405316488817334
+    },
+    "note": "Stable 4-condition gate (ops/north-star.md \u00a72). Replaces the redefinable publication_blocker_count. Report unmet_gates, not a count.",
+    "paper_ready": true,
+    "unmet_gates": []
+  },
+  "ragtruth_data2txt_rust_parity_summary": {
+    "current_measurement": false,
+    "decision_agreement_rate": 1.0,
+    "disposition": "passed",
+    "duration_s": 630.493358194828,
+    "evaluator_vault_opened": false,
+    "experiment_id": 10093,
+    "gate_policy": "current_milestone_only_v1",
+    "generated_tokens": 0,
+    "head_count": 27,
+    "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+    "inference_substrate": "independent_python_and_safe_rust_float64_cpu_replay",
+    "inference_substrate_class": "no_model_load",
+    "intended_head_count": 27,
+    "intended_token_head_count": 3,
+    "item_count": 600,
+    "max_abs_parity_diff_overall": 3.552713678800501e-14,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/ragtruth_data2txt_rust_parity_summary.json",
+      "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10093_v850_ragtruth_data2txt_rust_parity.json",
+      "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+    },
+    "methodology": "All 600 Data2txt items, 27 item heads, and three token heads. Independent native float64 scoring and CAL risk statistics. No fitting, annotation access, model load, efficacy claim, hardware speedup claim, or formal Kani proof.",
+    "milestone": "2026.12.850",
+    "native_process_s": 0.9666582960635424,
+    "python_batch_s": 1.282717022113502,
+    "qualification_observed": true,
+    "random_seed": 10093,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/ragtruth_data2txt_rust_parity_summary_reported.json",
+      "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+    },
+    "reproducibility_checksum": "sha256:745009409c18bc1babfcea2234ea785e9e8f7dd041e54021ef2c4ca9fa016504",
+    "required_unsafe_count": 0,
+    "run_date": "20261211",
+    "scientific_success_inferred": false,
+    "source_experiment": 10093,
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "task_id": "exp10093-ragtruth-data2txt-rust-parity",
+    "test_label_access_count": 0,
+    "timing_scope": "CPU replay; native time includes startup and IO; descriptive only",
+    "token_head_count": 3,
+    "unsafe_block_count": 0,
+    "verdict_class": "positive",
+    "verifier_is_oracle": false,
+    "work_directory": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10093_v850_ragtruth_data2txt_rust_parity/1796992925157411940"
+  },
+  "ragtruth_summary_science_summary": {
+    "authentication_monotonic_timestamp_ns": 2304188062673586,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 10090,
+    "claim_scope": "Retain the audit null, span and severity limits, and empty acceptance. No efficacy follows from qualification.",
+    "current_measurement": false,
+    "dataset": "RAGTruth/Summary",
+    "dependency_outcomes": [
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10090,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10090,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10090_v850_ragtruth_summary_cohort_authority.json",
+          "sha256": "sha256:2abe88f54e62b69684504c0f150f24b9519214a9eb937f43558f4ae3e6ab59d8"
+        },
+        "reported_experiment_id": 10090,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10090,
+        "reported_task_id": "exp10090-ragtruth-summary-cohort-authority",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:8729aba699cdb08da680bab807c448dc4d3f29351f68466ca68d6c3ceacac9a0",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10090-ragtruth-summary-cohort-authority",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10094,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10094,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10094_v850_ragtruth_summary_logits_a.json",
+          "sha256": "sha256:4e2d07a701c5436862db31a840cff87b3ab9006174042c455f1bc0f26e165db3"
+        },
+        "reported_experiment_id": 10094,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10094,
+        "reported_task_id": "exp10094-ragtruth-summary-logits-a",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:0d88f1abbfd7c00b39ae6f7d2cb8acd2d64a205299e8736313c2504f39471d32",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10094-ragtruth-summary-logits-a",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10095,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10095,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10095_v850_ragtruth_summary_logits_b.json",
+          "sha256": "sha256:9efbcaae62ee45aae96db065ed4029ec2a75d5345dca5de27722a2f44538347c"
+        },
+        "reported_experiment_id": 10095,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10095,
+        "reported_task_id": "exp10095-ragtruth-summary-logits-b",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:4c0371c5f39e5cdbe1ed39e06b4b6f00d6d818f31358ca8b61a97f4bdcaf4986",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10095-ragtruth-summary-logits-b",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10096,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10096,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10096_v850_ragtruth_summary_logits_c.json",
+          "sha256": "sha256:1237dffdcbba81e942f62c30dee1bfb9b45d6936bb6114fce23bb3a062f4b713"
+        },
+        "reported_experiment_id": 10096,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10096,
+        "reported_task_id": "exp10096-ragtruth-summary-logits-c",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:78f84bb1cd4d546032c5ba4e9240733f4468e47f1367da7272546081c45f5e14",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10096-ragtruth-summary-logits-c",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10097,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10097,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10097_v850_ragtruth_summary_admission.json",
+          "sha256": "sha256:80a672f4b367035527c0c6429d52c557f58cbc8eb77cfe07db52197b8f7df410"
+        },
+        "reported_experiment_id": 10097,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10097,
+        "reported_task_id": "exp10097-ragtruth-summary-admission",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:5babb9f3b98ccb5469a97979ee94c0e2233f49a4d28d0897838c551c9152af4d",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10097-ragtruth-summary-admission",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "passed",
+        "experiment_id": 10098,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10098,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10098_v850_ragtruth_summary_prospective_energy.json",
+          "sha256": "sha256:d7d3b525e91da13c021bab3bfe48fad5aa85ac19c4fafad445750746260a8cf2"
+        },
+        "reported_experiment_id": 10098,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10098,
+        "reported_task_id": "exp10098-ragtruth-summary-prospective-energy",
+        "reported_verdict_class": "positive",
+        "reproducibility_checksum": "sha256:3b001154a27ffa4e5dcc952785f0a2c4b975606fde1361cbc1415b65cf082eac",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10098-ragtruth-summary-prospective-energy",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+          "reported_verdict_class": "positive"
+        },
+        "verdict_class": "positive"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "null",
+        "experiment_id": 10099,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10099,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10099_v850_ragtruth_summary_shifted_self_learning.json",
+          "sha256": "sha256:acc424a4ba2f1aad77e637e11645e8813116703ded6a86e89aa2e2b10db7d922"
+        },
+        "reported_experiment_id": 10099,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10099,
+        "reported_task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+        "reported_verdict_class": "null",
+        "reproducibility_checksum": "sha256:034278a0e486d299d83a655eeba67bf3361ab4b459d8d593f67747bdd355d3f4",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+          "reported_verdict_class": "null"
+        },
+        "verdict_class": "null"
+      },
+      {
+        "authentication_issue_count": 0,
+        "authentication_issues": [],
+        "diagnostic_reference": null,
+        "disposition": "null",
+        "experiment_id": 10100,
+        "gate_policy": "current_milestone_only_v1",
+        "honest_verdict": "null",
+        "identity_basis": "producer",
+        "identity_check_count": 6,
+        "identity_issue_count": 0,
+        "identity_issues": [],
+        "milestone": "2026.12.850",
+        "producer_authenticated": true,
+        "random_seed": 10100,
+        "reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10100_v850_ragtruth_summary_decision_audit.json",
+          "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+        },
+        "reported_experiment_id": 10100,
+        "reported_gate_policy": "current_milestone_only_v1",
+        "reported_milestone": "2026.12.850",
+        "reported_random_seed": 10100,
+        "reported_task_id": "exp10100-ragtruth-summary-decision-audit",
+        "reported_verdict_class": "null",
+        "reproducibility_checksum": "sha256:13ffcfb3745d82b6318a3bd566c00f6d94476e8fbb0abca26fbd34f21b1a6b05",
+        "scientific_success_inferred": false,
+        "target_model": {
+          "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+          "quantization": "Q4_K_M",
+          "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+        },
+        "task_id": "exp10100-ragtruth-summary-decision-audit",
+        "upstream_blocker": {
+          "authentication_issues": [],
+          "blocked_diagnostic_contract": null,
+          "blocker": null,
+          "diagnostic_reference": null,
+          "execution_blocker": null,
+          "failed_checks": [],
+          "failed_upstream": null,
+          "honest_verdict": "null",
+          "reported_verdict_class": "null"
+        },
+        "verdict_class": "null"
+      }
+    ],
+    "disposition": "null",
+    "duration_s": 396.01658468227834,
+    "evaluator_vault_opened": true,
+    "experiment_id": 10100,
+    "gate_policy": "current_milestone_only_v1",
+    "generated_tokens": 0,
+    "honest_verdict": "null",
+    "inference_substrate": "deterministic_cpu_sealed_prediction_reduction",
+    "inference_substrate_class": "no_model_load",
+    "intended_item_head_count": 28,
+    "intended_test_sample_size": 180,
+    "intended_token_head_count": 4,
+    "label_open_monotonic_timestamp_ns": 2304188092366486,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/ragtruth_summary_science_summary.json",
+      "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10100_v850_ragtruth_summary_decision_audit.json",
+      "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+    },
+    "methodology": "One sealed TEST180 audit. No fits or threshold changes follow opening. Draw 10000 paired question samples with seed 10090. Artifact seed is 10100. Only positive primary intervals with Holm rejection support positive. Holm-adjusted secondary tests cannot rescue primary. All certificates remain calibration diagnostics.",
+    "milestone": "2026.12.850",
+    "qualification_observed": false,
+    "random_seed": 10100,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/ragtruth_summary_science_summary_reported.json",
+      "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+    },
+    "reproducibility_checksum": "sha256:13ffcfb3745d82b6318a3bd566c00f6d94476e8fbb0abca26fbd34f21b1a6b05",
+    "run_date": "20261211",
+    "scientific_success_inferred": false,
+    "seals_authenticated_before_label_open": true,
+    "shared_bootstrap_draws_checksum": "sha256:01a4706ac7c0d488b87640202764e8276b66b3629daeb624df8504677fcf841a",
+    "source_experiment": 10100,
+    "source_experiments": [
+      10090,
+      10094,
+      10095,
+      10096,
+      10097,
+      10098,
+      10099,
+      10100
+    ],
+    "target_model": {
+      "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q4_K_M",
+      "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+    },
+    "task_id": "exp10100-ragtruth-summary-decision-audit",
+    "test180_label_open_count": 1,
+    "test_item_count": 180,
+    "verdict_class": "null",
+    "verifier_is_oracle": false
+  },
+  "random_seed": 10102,
+  "reconciliation_ready_score": 1,
+  "reproducibility_checksum": "sha256:a4550307364123edb25e70ba5d2106d1e839508cfb89bde9fc62cd1d397e4fed",
+  "rows": [
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10089,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_contract",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10089,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10089_v850_contract.json",
+        "sha256": "sha256:f99c472470a8568ad0f4886f731d987cddbd366cf33b02cb5e1f52bd1438af25"
+      },
+      "reported_experiment_id": 10089,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10089,
+      "reported_task_id": "exp10089-contract",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:03e4fc9b02cf20c5e7247d3b437fea6b8975fc5efe81b6f1fd1bad0e711c3180",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10089-contract",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_contract",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10090,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10090,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10090_v850_ragtruth_summary_cohort_authority.json",
+        "sha256": "sha256:2abe88f54e62b69684504c0f150f24b9519214a9eb937f43558f4ae3e6ab59d8"
+      },
+      "reported_experiment_id": 10090,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10090,
+      "reported_task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:8729aba699cdb08da680bab807c448dc4d3f29351f68466ca68d6c3ceacac9a0",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10090-ragtruth-summary-cohort-authority",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_cohort_authority",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10091,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10091,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10091_v850_victris_critical_token_scope_score_ising.json",
+        "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+      },
+      "reported_experiment_id": 10091,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10091,
+      "reported_task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:df396bf8f4921be175618238c906cc3852c9039b2fd1539bb687110a4c1e3e77",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10091-victris-critical-token-scope-score-ising",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10092,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10092,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+        "sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4"
+      },
+      "reported_experiment_id": 10092,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10092,
+      "reported_task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "reported_verdict_class": "blocked",
+      "reproducibility_checksum": "sha256:186f387a89750b9f3592453f740ee41d9e4d0fb866f9b9096752772719d5d776",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10092-ragtruth-data2txt-c2-complete-cost",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": "ValueError:gpu_process_failed_or_timed_out",
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "blocked_native_precondition_or_safety_deadline",
+        "reported_verdict_class": "blocked"
+      },
+      "verdict_class": "blocked"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10093,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10093,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10093_v850_ragtruth_data2txt_rust_parity.json",
+        "sha256": "sha256:00c37d8bada0d50fe0fc5b0c0f76b4789546fc50c068abce2b41c40221d0be29"
+      },
+      "reported_experiment_id": 10093,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10093,
+      "reported_task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:745009409c18bc1babfcea2234ea785e9e8f7dd041e54021ef2c4ca9fa016504",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10093-ragtruth-data2txt-rust-parity",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_data2txt_rust_parity",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10094,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10094,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10094_v850_ragtruth_summary_logits_a.json",
+        "sha256": "sha256:4e2d07a701c5436862db31a840cff87b3ab9006174042c455f1bc0f26e165db3"
+      },
+      "reported_experiment_id": 10094,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10094,
+      "reported_task_id": "exp10094-ragtruth-summary-logits-a",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:0d88f1abbfd7c00b39ae6f7d2cb8acd2d64a205299e8736313c2504f39471d32",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10094-ragtruth-summary-logits-a",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_a",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10095,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10095,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10095_v850_ragtruth_summary_logits_b.json",
+        "sha256": "sha256:9efbcaae62ee45aae96db065ed4029ec2a75d5345dca5de27722a2f44538347c"
+      },
+      "reported_experiment_id": 10095,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10095,
+      "reported_task_id": "exp10095-ragtruth-summary-logits-b",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:4c0371c5f39e5cdbe1ed39e06b4b6f00d6d818f31358ca8b61a97f4bdcaf4986",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10095-ragtruth-summary-logits-b",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_b",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10096,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10096,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10096_v850_ragtruth_summary_logits_c.json",
+        "sha256": "sha256:1237dffdcbba81e942f62c30dee1bfb9b45d6936bb6114fce23bb3a062f4b713"
+      },
+      "reported_experiment_id": 10096,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10096,
+      "reported_task_id": "exp10096-ragtruth-summary-logits-c",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:78f84bb1cd4d546032c5ba4e9240733f4468e47f1367da7272546081c45f5e14",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10096-ragtruth-summary-logits-c",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_logits_c",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10097,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10097,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10097_v850_ragtruth_summary_admission.json",
+        "sha256": "sha256:80a672f4b367035527c0c6429d52c557f58cbc8eb77cfe07db52197b8f7df410"
+      },
+      "reported_experiment_id": 10097,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10097,
+      "reported_task_id": "exp10097-ragtruth-summary-admission",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:5babb9f3b98ccb5469a97979ee94c0e2233f49a4d28d0897838c551c9152af4d",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10097-ragtruth-summary-admission",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_admission",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "passed",
+      "experiment_id": 10098,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10098,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10098_v850_ragtruth_summary_prospective_energy.json",
+        "sha256": "sha256:d7d3b525e91da13c021bab3bfe48fad5aa85ac19c4fafad445750746260a8cf2"
+      },
+      "reported_experiment_id": 10098,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10098,
+      "reported_task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "reported_verdict_class": "positive",
+      "reproducibility_checksum": "sha256:3b001154a27ffa4e5dcc952785f0a2c4b975606fde1361cbc1415b65cf082eac",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10098-ragtruth-summary-prospective-energy",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "complete_positive_v850_ragtruth_summary_prospective_static",
+        "reported_verdict_class": "positive"
+      },
+      "verdict_class": "positive"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10099,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10099,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10099_v850_ragtruth_summary_shifted_self_learning.json",
+        "sha256": "sha256:acc424a4ba2f1aad77e637e11645e8813116703ded6a86e89aa2e2b10db7d922"
+      },
+      "reported_experiment_id": 10099,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10099,
+      "reported_task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:034278a0e486d299d83a655eeba67bf3361ab4b459d8d593f67747bdd355d3f4",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10099-ragtruth-summary-shifted-self-learning",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null_prospective_online_predictions_sealed_test180_unopened",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "null",
+      "experiment_id": 10100,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "null",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10100,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10100_v850_ragtruth_summary_decision_audit.json",
+        "sha256": "sha256:732346c4330ae51469fb122019d9bfeffe73c3758ab69d451f4e7c7c63dadad2"
+      },
+      "reported_experiment_id": 10100,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10100,
+      "reported_task_id": "exp10100-ragtruth-summary-decision-audit",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:13ffcfb3745d82b6318a3bd566c00f6d94476e8fbb0abca26fbd34f21b1a6b05",
+      "scientific_success_inferred": false,
+      "target_model": {
+        "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+        "quantization": "Q4_K_M",
+        "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169"
+      },
+      "task_id": "exp10100-ragtruth-summary-decision-audit",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "null",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "null"
+    },
+    {
+      "authentication_issue_count": 6,
+      "authentication_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "diagnostic_reference": null,
+      "disposition": "disqualified",
+      "experiment_id": 10101,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_gate_check_failed",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 6,
+      "identity_issues": [
+        "experiment_id",
+        "task_id",
+        "milestone",
+        "gate_policy",
+        "random_seed",
+        "reproducibility_checksum"
+      ],
+      "milestone": "2026.12.850",
+      "producer_authenticated": false,
+      "random_seed": 10101,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10101_eighteen_benchmark_regime_synthesis.json",
+        "sha256": "sha256:ade01b7df5013a95e9fde3f6a27205e0a60424b8c96aba1d08ee0dcfd860ae82"
+      },
+      "reported_experiment_id": null,
+      "reported_gate_policy": null,
+      "reported_milestone": null,
+      "reported_random_seed": null,
+      "reported_task_id": null,
+      "reported_verdict_class": null,
+      "reproducibility_checksum": null,
+      "scientific_success_inferred": false,
+      "target_model": "unknown_missing_producer",
+      "task_id": "exp10101-eighteen-benchmark-regime-synthesis",
+      "upstream_blocker": {
+        "authentication_issues": [
+          "experiment_id",
+          "task_id",
+          "milestone",
+          "gate_policy",
+          "random_seed",
+          "reproducibility_checksum"
+        ],
+        "blocked_diagnostic_contract": {
+          "blocked_reason": "actual=0 == expected=1",
+          "failed_evidence_path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10092_v850_ragtruth_data2txt_c2_complete_cost.json",
+          "failed_evidence_sha256": "sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4",
+          "failed_expected": 1,
+          "failed_expected_type": "int",
+          "failed_field": "c2_complete_cost_ready_score",
+          "failed_observed": 0,
+          "failed_observed_type": "int",
+          "failed_operator": "==",
+          "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+          "version": "blocked_gate_diagnostic_v1"
+        },
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": "exp10092-ragtruth-data2txt-c2-complete-cost",
+        "honest_verdict": "blocked_gate_check_failed",
+        "reported_verdict_class": null
+      },
+      "verdict_class": "disqualified"
+    },
+    {
+      "authentication_issue_count": 0,
+      "authentication_issues": [],
+      "diagnostic_reference": null,
+      "disposition": "blocked",
+      "experiment_id": 10102,
+      "gate_policy": "current_milestone_only_v1",
+      "honest_verdict": "blocked_v850_upstream_reconciliation",
+      "identity_basis": "producer",
+      "identity_check_count": 6,
+      "identity_issue_count": 0,
+      "identity_issues": [],
+      "milestone": "2026.12.850",
+      "producer_authenticated": true,
+      "random_seed": 10102,
+      "reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/capstone_identity.json",
+        "sha256": "sha256:79bf79094debbe046ce14a79b9ede14bba0d1efbdb97b9b54d6ac913736f8e01"
+      },
+      "reported_experiment_id": 10102,
+      "reported_gate_policy": "current_milestone_only_v1",
+      "reported_milestone": "2026.12.850",
+      "reported_random_seed": 10102,
+      "reported_task_id": "exp10102-capstone",
+      "reported_verdict_class": "null",
+      "reproducibility_checksum": "sha256:972b33dd4065c7165ce6b4de68cfbb46bd5928c9d0a9bc296710c275e294f594",
+      "scientific_success_inferred": false,
+      "target_model": "not_applicable_no_model_load",
+      "task_id": "exp10102-capstone",
+      "upstream_blocker": {
+        "authentication_issues": [],
+        "blocked_diagnostic_contract": null,
+        "blocker": null,
+        "diagnostic_reference": null,
+        "execution_blocker": null,
+        "failed_checks": [],
+        "failed_upstream": null,
+        "honest_verdict": "identity_only_pending_owned_checks",
+        "reported_verdict_class": "null"
+      },
+      "verdict_class": "blocked"
+    }
+  ],
+  "run_date": "20261211",
+  "runner_identity": {
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "hostname": "icbfl1",
+    "phase_log_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/phase_spans.jsonl",
+      "sha256": "sha256:48c93d30a7553e3990cf0f6dd2fd2ac06c8cea83bffcc10a0c68a7984a7335b0"
+    },
+    "phase_monotonic_spans": [
+      {
+        "end_monotonic": 2305720.224841177,
+        "phase": "launch",
+        "start_monotonic": 2305720.152280141
+      },
+      {
+        "end_monotonic": 2305720.885693543,
+        "phase": "input_load",
+        "start_monotonic": 2305720.224841177
+      },
+      {
+        "end_monotonic": 2305721.051620176,
+        "phase": "compute",
+        "start_monotonic": 2305720.885693543
+      },
+      {
+        "end_monotonic": 2305740.629846918,
+        "phase": "owned_gates",
+        "start_monotonic": 2305721.051620176
+      },
+      {
+        "end_monotonic": 2305741.050791304,
+        "phase": "cold_replay",
+        "start_monotonic": 2305740.629846918
+      },
+      {
+        "end_monotonic": 2305742.443511863,
+        "phase": "artifact_gates",
+        "start_monotonic": 2305741.050791304
+      },
+      {
+        "end_monotonic": 2305922.586610764,
+        "phase": "health_run",
+        "start_monotonic": 2305742.443511863
+      },
+      {
+        "end_monotonic": 2305922.586835977,
+        "phase": "publication",
+        "start_monotonic": 2305922.586610764
+      }
+    ],
+    "pid": 1693683,
+    "platform": "Linux-7.3.3-1-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.12.13",
+    "task_clock_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/task_clock.json",
+      "sha256": "sha256:2d660ca182a64540533c4d895148c56850e43c09fcf5ccb461bf5d78dabebd14"
+    },
+    "task_timestamps": {
+      "ended_at_utc": "2026-12-11T16:20:12.821376+00:00",
+      "started_at_utc": "2026-12-11T16:16:50.386729+00:00",
+      "wall_time_s": 202.4345558360219
+    }
+  },
+  "target_model": "not_applicable_no_model_load",
+  "task_classification": "synthesis_only",
+  "task_clock_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/task_clock.json",
+    "sha256": "sha256:2d660ca182a64540533c4d895148c56850e43c09fcf5ccb461bf5d78dabebd14"
+  },
+  "task_id": "exp10102-capstone",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-11T16:20:12.821376+00:00",
+    "started_at_utc": "2026-12-11T16:16:50.386729+00:00",
+    "wall_time_s": 202.4345558360219
+  },
+  "unmet_gates": [],
+  "verdict_class": "blocked",
+  "verifier_is_oracle": false,
+  "victris_summary": {
+    "arena_sim_installed": false,
+    "arena_strength_established": false,
+    "claim_scope": "offline finite-controller qualification; no external arena-strength evidence",
+    "current_measurement": false,
+    "disposition": "null",
+    "duration_s": 207.19757917895913,
+    "experiment_id": 10091,
+    "external_1000ms_budget_passed": true,
+    "external_reply_budget_ms": 1000,
+    "gate_policy": "current_milestone_only_v1",
+    "generated_tokens": 0,
+    "generation": 51,
+    "generation_count": 51,
+    "heldout_matches_played": 0,
+    "honest_verdict": "complete_null_victris_v51_critical_token_scope_score_ising",
+    "inference_substrate": "no_model_load_victris_v51",
+    "inference_substrate_class": "no_model_load",
+    "max_tick_ms": 1.1770720593631268,
+    "measured_outcome_available": true,
+    "measured_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/victris_summary.json",
+      "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+    },
+    "measurements": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10091_v850_victris_critical_token_scope_score_ising.json",
+      "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+    },
+    "milestone": "2026.12.850",
+    "phase_timing_basis": "runner-entry disjoint append-only monotonic elapsed seconds",
+    "preconditions_checked": true,
+    "qualification_observed": false,
+    "random_seed": 10091,
+    "reported_summary_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/victris_summary_reported.json",
+      "sha256": "sha256:f327a187a694fa8266960a6d3677e7e70cb22a247df87e86bbff78ef8f549fe1"
+    },
+    "reproducibility_checksum": "sha256:df396bf8f4921be175618238c906cc3852c9039b2fd1539bb687110a4c1e3e77",
+    "run_date": "20261211",
+    "scientific_success_inferred": false,
+    "source_experiment": 10091,
+    "target_model": "not_applicable_no_model_load",
+    "task_classification": "synthesis_only",
+    "task_id": "exp10091-victris-critical-token-scope-score-ising",
+    "verdict_class": "null",
+    "verifier_is_oracle": false
+  },
+  "work_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10102_v850_capstone/1797005810459079799/work.json",
+    "sha256": "sha256:6bec0936421798d7787eaf976fa9216cb17207d39ecb683917aaa7942fd02183"
+  }
+}
