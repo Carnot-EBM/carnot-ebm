@@ -24614,3 +24614,4 @@ code |
 | 2026-12-12 22:33 UTC | Exp10157: Cleanly fit and seal 31 prospective TAUR | OK | 92 passed, 1 warning in 23.02s |
 | 2026-12-12 22:50 UTC | Exp10158: Authenticate Exp10157 static and retaine | OK | 97 passed, 1 warning in 19.78s |
 | 2026-12-12 23:21 UTC | Exp10159: Measure 3rd-family native Zero-Shift Chu | OK | 94 passed, 1 warning in 50.26s |
+| 2026-12-12 23:38 UTC | Exp10160: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 100 passed, 1 warning in 26.44s |
