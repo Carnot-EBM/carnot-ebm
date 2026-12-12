@@ -24558,3 +24558,4 @@ code |
 | 2026-12-12 00:27 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_placebo_or_replicate_key age-week 1: OPEN 7 days: REA |
 | 2026-12-12 00:44 UTC | Exp10115: Execute SHA256-authenticated, read-only  | OK | 97 passed, 1 warning in 55.08s |
 | 2026-12-12 00:57 UTC | Exp10116: Unconditionally reconcile all 14 V851 ou | OK | 150 passed, 1 warning in 17.81s |
+| 2026-12-12 02:24 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
