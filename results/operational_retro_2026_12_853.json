@@ -1,0 +1,60 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.853",
+  "generated_at": "2026-12-12T14:35:16Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 96.4,
+  "experiments_completed": 12,
+  "compute_bound_experiments_count": 3,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10133: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 22.86,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10138: Measure native Zero-Shift Chunked-1024 (C2) complete-service cost on c",
+      "duration_minutes": 19.54,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10134: Admit all 900 unexposed cais/mmlu items (retaining Exp10122 Shard A & ",
+      "duration_minutes": 8.29,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10139: Prove PAIRED_METRIC_COLLAPSE-free, ULP-tie-safe, Kani-disciplined zero",
+      "duration_minutes": 7.49,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10140: Execute SHA256-authenticated, read-only Landmark 20-Benchmark Zero-Sin",
+      "duration_minutes": 6.5,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone completed 12 experiments in 96.4 minutes, including 3 compute-bound tasks. Exp10133 (22.86 minutes) and Exp10138 (19.54 minutes) were the longest listed compute-bound tasks, but the supplied timing data do not explain their durations. GPU efficiency and parallel-model runner use cannot be assessed from the available evidence.",
+  "bottlenecks_identified": [
+    "Exp10133 (22.86 minutes) and Exp10138 (19.54 minutes) lead the listed compute-bound durations and warrant profiling. Their titles describe dual-pass collection and native complete-service measurement, respectively; those descriptions do not establish a runtime cause.",
+    "Disk-mtime reconstruction provides elapsed intervals without execution phase costs or dependency records. Active inference, validation, artifact writing and waiting cannot be separated from these data.",
+    "GPU monitoring: no data available this milestone. The supplied evidence cannot establish utilization efficiency on compute-bound tasks.",
+    "Concurrent model loading and runner selection: no data available this milestone. No failure to engage DualGPURunner can be established."
+  ],
+  "improvements_suggested": [
+    "Add per-experiment phase records with monotonic start and end timestamps for model loading, inference, validation and artifact writing. Keep disk-mtime reconstruction as an explicitly labeled fallback.",
+    "Capture task-linked GPU samples, monitor availability, concurrent model count and runner identity. Future records should use an unknown GPU-idle state when monitoring is absent.",
+    "Profile Exp10133 and Exp10138 before changing model lifetime or batching. Compare complete execution time after each change to confirm a benefit.",
+    "Measure task dependencies to identify synthesis work that could overlap compute work without reading unfinished artifacts. Treat overlap as a proposal until the dependencies and benefit are verified.",
+    "Check DualGPURunner use only when evidence confirms multiple models loaded in parallel. A single loaded model can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument phase timing for Exp10133 and Exp10138, then optimize the dominant measured phase.",
+    "Restore task-linked GPU monitoring and record concurrent model count plus runner identity so efficiency and runner use become auditable.",
+    "Measure dependency-safe overlap between synthesis and compute work before changing scheduling."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked GPU-idle value is retained from the skeleton; unavailable monitoring cannot establish efficient GPU use. Missing phase and model-loading records prevent causal or DualGPURunner compliance conclusions. The required savings estimate uses 0 as an unquantified placeholder, not a measured reduction or a forecast of no benefit."
+}

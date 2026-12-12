@@ -20905,3 +20905,10 @@ The full reconciliation command finished with failures on the existing documenta
 Validation: artifact structure, unchanged locked fields, append-only history, protected-file hashes, and whitespace checks passed. The existing timing-fallback tests failed on historical reconstruction cases in unchanged code. The repository-wide spec check failed because unchanged tests lack requirement references. No runtime end-to-end scenario in `ops/e2e-test-plan.md` applies to this artifact and documentation update.
 
 The reconciliation command finished with failures for existing architecture-document freshness and missing test requirement references.
+
+
+## 2026-12-12 UTC — Milestone 2026.12.853 operational evidence
+
+The operational retrospective is saved in `results/operational_retro_2026_12_853.json`. It retains all locked fields, including the supplied GPU-idle value. That value does not establish efficient GPU use because monitoring is unavailable. Exp10133 and Exp10138 are the listed compute tasks to profile; elapsed times alone do not explain their costs. Concurrent model count and runner choice are unknown. Next tooling priorities are phase timing, task-linked GPU/model/runner records, and dependency measurements before scheduling changes. Acceptance criteria and the full executed experiment range were not supplied.
+
+Validation: artifact readback, locked-field preservation, append-only history, protected-file hashes and whitespace checks passed. Document-guard tests passed. Timing-fallback tests failed on historical reconstruction cases in unchanged code. The global spec audit failed on missing requirement references in unchanged tests. Reconciliation timed out during documentation freshness after reporting the existing stale architecture document. No runtime E2E scenario in `ops/e2e-test-plan.md` applies to this artifact and documentation update.
