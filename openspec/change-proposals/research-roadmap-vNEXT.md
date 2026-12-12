@@ -1,196 +1,201 @@
-# Carnot Research Roadmap v854: V853 Clean 12/12 Retained Assets (Triple Runtimes C0/C3/C2, Dual Native C2 Costs Exp10106/Exp10138, Four C2 Rust Parities Exp10093/10120/10121/10139, Unopened TAUR-Lab/MuSR Authority Exp10141, & 20-Source Transfer Heads Exp10135-Exp9799), TAUR-Lab/MuSR Long-Context Zero-Shift C2 Execution (Single Shard 0:300, 300-Item Admission, 31-Arm Prospective Energy + SHIFT-JEV 2610.34329 + GeoCA + TECP + CPR), Zero-Runtime-Confound Shifted Self-Learning (cais/mmlu C2 vs RAGTruth/Summary C2 -> MuSR C2 STREAM120 with COP 2512.07770 & OCIRA 2511.04275 Shadows), Sealed TEST90 Audit, 3rd-Family Native C2 Complete-Service Cost (MuSR Long-Context + 2610.03972/2602.05595 Map), Zero-Unsafe 31-Head Pure-Rust Parity (MuSR), Landmark 21-Benchmark 3-Family-C2 Synthesis (V828-V854, N=5,510, Exact C0 k=13 / C3 k=3 / C2 k=5), Pre-Sealed 22nd Unexposed Long-Context Authority (HaluEval/summarization-Long, 600 Length-Neutral Items, 100% >512 Tokens, 0 Overlap vs 57 Rosters), and Victris v55 (SHIFT-JEV / COP / OCIRA / MetaEBM)
+# Carnot Research Roadmap v855: V854 7/8 Retained Assets (Triple Runtimes C0/C3/C2, Dual Native C2 Costs Exp10106/Exp10138, Four C2 Rust Parities Exp10093/10120/10121/10139, Passed MuSR Shard Exp10145 / Admission Exp10146 / Shifted Self-Learning Exp10148, Unopened HaluEval/summarization-Long Authority Exp10153, & 20-Source Transfer Heads Exp10135-Exp9799), Clean TAUR-Lab/MuSR Closure (31-Arm Prospective Static Seal Fixing Exp10147 duration_s + CIC 2607.04430, Sealed TEST90 Audit, 3rd-Family Native MuSR C2 Cost + 2607.16183/2506.15121/2602.15985 Map, & Zero-Unsafe 31-Head Pure-Rust Parity), Full HaluEval/summarization-Long Zero-Shift C2 Replication (2x300 Shards, 600-Item Admission with 2605.18909 Decoupling, 32-Arm Prospective Energy + CIC, Shifted Self-Learning with 2511.12828 KAN-Forgetting Shadow, & Sealed TEST180 Audit), Landmark 22-Benchmark 4-Family-C2 & Short-vs-Long Synthesis (V828-V855, N=5,690, Exact C0 k=13 / C3 k=3 / C2 k=6), and Victris v56 (CIC / KAN-Forgetting / Thermo-Decoupling / Equilibrium-Thermo)
 
-**Milestone:** 2026.12.854
+**Milestone:** 2026.12.855
 **Created:** 2026-12-12 UTC
 **Status:** Proposed; no experiment execution or queue activation.
-**Predecessor:** 2026.12.853 (`experiments_completed=12` in `results/operational_retro_2026_12_853.json`, `sha256:ef0bba008fc895ae79bd5a982f55c035965b44ada00e494e9a88f13825e5c911`, `96.4 min` total). All twelve tasks (`Exp10131`–`Exp10142`) passed cleanly under `gate_policy = current_milestone_only_v1` with zero failures, zero adversarial flags, and `identity_issues=[]`: `Exp10131` contract (`sha256:e52818659dcdb7837fdc83a5bd4c505dc5bc1c4ae0106ee0add42374e21c5c93`), `Exp10132` Victris `v54_exp10132` (`sha256:b5c0a77df61b30b57eececb9cf4f85ddd08d0c7494967230c641a1e9caa56858`, `max_tick_ms=2.3853`, offline `null`), `Exp10133` clean `cais/mmlu` Zero-Shift `C2` Shard B (`sha256:2441f5109c68ec9ded4e01724d2044597a4e5f3674f89824e80e8daf7c190f3d`), `Exp10134`–`Exp10137` `cais/mmlu` admission + 30-arm seal + shifted self-learning + official `TEST300` audit (`sha256:b50d24794431aab24d02a02c098daa0364d5da1987c9ee099db9977dbfdf1044`, honest `null`, `kan_cl_from_mmlupro` `+9.90pp` over `kan_cl_from_ragtruth_qa`), `Exp10138` second-family native `cais/mmlu C2` complete-service cost (`sha256:b58b490a26a6fa7b7ce192efd210d06a84dfea6dcf4d12adedd29ccf6e93e21d`, `0.0` drift, `1.0` parity, `2.518s` mean, `13.995x` Amdahl, `16,746 MB` peak VRAM), `Exp10139` zero-unsafe 30-head `cais/mmlu` pure-Rust parity (`sha256:1fa269387aef99533d9a1eba10f222a248267c1d043c2ff161dc283bf8a4d922`, `5.68e-14`, `0` unsafe), `Exp10140` landmark 20-benchmark synthesis (`sha256:7ba489cd3b713ef21af8694d2af2b2172e413e73f0cdd688679ddab715cf2ea3`, `N=5,420`, `combined_rich` `+1.02pp` AUROC / `+0.0052` Brier, `CGM` `+4.13pp` AUROC / `+0.0067` Brier), `Exp10141` pre-sealed unopened `TAUR-Lab/MuSR` cohort authority (`sha256:e83212d35dc17da3dcfad12e3d44f6a23e7b6b426806c303627d13e181f8a564`, `300` unique narratives, `99.67%` >512 tokens, `0` overlap vs 56 rosters, `evaluator_vault_unopened=true`), and `Exp10142` capstone (`sha256:518b86fd569447a552e8294801b8c4e4d1d05f7a7d7a309e8f15de792055b00f`, `reconciliation_ready_score=1`, `G1–G4` all `true`, `unmet_gates=[]`, `historical_lineage_count=64`).
-**Execution contract:** Exactly **12 tasks, Exp10143 through Exp10154**, in the order below, across **four phases**. The full embedded YAML contract below equals `research-roadmap-next.yaml` byte for byte, including prompts, gates, and model metadata.
+**Predecessor:** 2026.12.854 (`experiments_completed=8` in `results/operational_retro_2026_12_854.json`, `sha256:bc79dca954ad16a35f101b6684828353cbc43d35c1136363adc33f73649bf797`, `60.7 min` total). Seven of eight executed tasks passed cleanly under `gate_policy = current_milestone_only_v1` with zero adversarial flags: `Exp10143` contract (`sha256:c1b235dc9aaacab84c8364485135f15f03d8a9280a982000d89a9bc373b95fe9`), `Exp10144` Victris `v55_exp10144` (`sha256:49d72f2ce2b517f68d44d8de8e5ad826b508c553f3c53cf272a92336a473a8c4`, `max_tick_ms=2.6523`, offline `null`), `Exp10145` `TAUR-Lab/MuSR` single Zero-Shift `C2` shard (`sha256:0b7a92abf840cf1b8f5ca49a9fe26d2bb8cdde06babe7715d16e3a24154c5771`, `602` GPU1 forwards, `0.0` spot-check diff), `Exp10146` `MuSR` 300-item admission (`sha256:2908cfb25c851d68f9ffc1563a214daf8a82b47432fb9962ea22057104488a34`), `Exp10148` `MuSR` shifted continuous self-learning (`sha256:0d30240dfba8cf22cf930cf9a3e201ec856b928cee812d38d4b3924a43464362`, `TEST90` unopened), `Exp10153` pre-sealed unopened `HaluEval/summarization-Long` cohort authority (`sha256:c122ccde527a26a0db984fa4ea88de2f7eba5b159132ebc5a4aa294261c55e8d`, `600` unique documents, `100.0%` >512 tokens, `answer_len_auroc=0.4801`, `0` overlap vs `57` rosters, 2x300 shards, `evaluator_vault_unopened=true`), and `Exp10154` capstone (`sha256:3bba51bf3fe31e74244b801a8021de60a7d3683a169f03fd8c968bf7beb0aef7`, `reconciliation_ready_score=1`, `G1–G4` all `true`, `unmet_gates=[]`, `historical_lineage_count=65`). Only `Exp10147` (`sha256:fe368a52f2bc3c4494cfe193735b98c9d2578fe25ac06f66157231b33f11b8f9`) disqualified — solely on `verifier_check` `METHODOLOGY_MISSING` warn for omitting top-level `duration_s` — pre-gate blocking `Exp10149`–`Exp10152` cleanly with zero wasted GPU time and keeping `Exp10141` `TEST90` strictly unopened.
+**Execution contract:** Exactly **14 tasks, Exp10155 through Exp10168**, in the order below, across **four phases**. The full embedded YAML contract below equals `research-roadmap-next.yaml` byte for byte, including prompts, gates, and model metadata.
 
-The [V853 preserved queue](research-roadmap-v853-queue-preserved-20261212.yaml) (`sha256:e38013ecb62c5ef939be8e9b30d3d6662099e9576af1c3263e3c81e41967b5f8`) and [V853 preserved design](research-roadmap-v853-preserved-20261212.md) (`sha256:c21bfa0516a70e78ce0683daec5c7e56ae49c05cce08199051197781279bdb14`) are saved byte for byte alongside `openspec/change-proposals/v853-contract-inputs.json` (`sha256:ef4cf04b01f35c9694f12123298c803033161a0c7a1970deb07831e71906b833`), `openspec/change-proposals/v853-capstone-inputs.json` (`sha256:4193090121176e6fce13be94373d4749b285659dd2b7777263bbf898469d3120`), `results/operational_retro_2026_12_853.json` (`sha256:ef0bba008fc895ae79bd5a982f55c035965b44ada00e494e9a88f13825e5c911`), and all V853 artifacts (`Exp10131`–`Exp10142`). The active queue (`research-roadmap.yaml`), conductor (`scripts/research_conductor.py`), completion archive, and exclusion manifest stay unchanged.
+The [V854 preserved queue](research-roadmap-v854-queue-preserved-20261212.yaml) (`sha256:3fdbe17a99482d70b11ce7915bb1d1129780d6e00a9ccf369706d4b4a9964cf2`) and [V854 preserved design](research-roadmap-v854-preserved-20261212.md) (`sha256:c8038cbea71c948f00a7f4fcf0a2d725a111196b7429b14b32bf9840fedd9f95`) are saved byte for byte alongside `openspec/change-proposals/v854-contract-inputs.json` (`sha256:04af3d6ff0f04de0e58380ae78c17fa1fb2c89a613d2f7773b41975057d66c70`), `openspec/change-proposals/v854-capstone-inputs.json` (`sha256:15b52f61a90ca913a6e9f15c6ccb184ef4bc84fd03be7f8fac5020b95e1c3c1f`), `results/operational_retro_2026_12_854.json` (`sha256:bc79dca954ad16a35f101b6684828353cbc43d35c1136363adc33f73649bf797`), and all V854 artifacts (`Exp10143`–`Exp10154`). The active queue (`research-roadmap.yaml`), conductor (`scripts/research_conductor.py`), completion archive, and exclusion manifest stay unchanged.
 
-## What V853 proved and why V854 advances the north star
+## What V854 proved and why V855 advances the north star
 
 | Experiment / Milestone | Observed outcome | What it does not establish |
 |---|---|---|
-| V853 Clean 12/12 Execution & `cais/mmlu` Closure (`Exp10133`–`Exp10137`) | **ALL 12 TASKS PASSED WITH ZERO FLAGS:** `Exp10133` fixed V852 Shard B cleanly; `Exp10137` (`cais/mmlu` `TEST300`, `N=300`) recorded an honest `null` (`-2.52pp` standalone, `-1.90pp` `combined_rich`, `+3.42pp` `CGM`), while online `kan_cl_from_mmlupro` beat `kan_cl_from_ragtruth_qa` by `+9.90pp` AUROC (`+0.0520` Brier). | `Zero-Shift C2` still spans only 2 dataset families (`RAGTruth` and `cais/mmlu`) and lacks a long-context multi-step narrative reasoning evaluation. V854 executes `Exp10141`'s pre-sealed `TAUR-Lab/MuSR` (`99.67%` >512 tokens) as Carnot's 3rd `C2` family (`Exp10145`–`Exp10149`). |
-| V853 Second-Family Native `C2` Cost & Rust Parity (`Exp10138`, `Exp10139`) | **DUAL-FAMILY `C2` COST & 4-BINARY RUST PARITY QUALIFIED:** `Exp10138` (`cais/mmlu`, `0.0` drift, `1.0` parity, `2.518s` mean, `13.995x` Amdahl) contrasted cleanly with `Exp10106` (`RAGTruth Data2txt`, `4.141s` mean, `2.423x` Amdahl); `Exp10139` proved 30-head zero-unsafe Rust parity (`5.68e-14`, `0` unsafe). | Neither cost authority measured >512-token long-context narrative reasoning, and `TAUR-Lab/MuSR` 31-head Rust parity remains owed once `Exp10147` seals. V854 closes both in `Exp10150` and `Exp10151`. |
-| V853 20-Benchmark Synthesis & Pre-Sealed `MuSR` (`Exp10140`, `Exp10141`, `Exp10142`) | **20 BENCHMARKS (`N=5,420`) & UNOPENED `MuSR` READY:** `Exp10140` confirmed `combined_rich` (`+1.02pp` AUROC / `+0.0052` Brier, `k=18`) and `CGM` (`+4.13pp` AUROC / `+0.0067` Brier, `k=9`) with `CI95` excluding zero; `Exp10141` pre-sealed `TAUR-Lab/MuSR` (`300` narratives, `0` overlap vs 56 rosters); `Exp10142` passed capstone (`G1–G4` all `true`). | V854 executes `MuSR` end-to-end, extends synthesis to 21 benchmarks (`N=5,510`, 3 `C2` families) in `Exp10152`, and pre-seals Carnot's 22nd authority (`HaluEval/summarization-Long`, `600` length-neutral >512-token documents, `0` overlap vs 57 rosters) in `Exp10153` to test V835's `+13.62pp` win at >512 tokens in V855. |
+| V854 Passed `MuSR` Shard, Admission, & Shifted Self-Learning (`Exp10145`, `Exp10146`, `Exp10148`) | **ALL LIVE `MuSR` GPU LOGITS & ONLINE SELF-LEARNING PASSED:** `Exp10145` collected all `602` GPU1 forwards (`0.0` spot-check diff); `Exp10146` admitted all `300` items (`<=1e-12`); `Exp10148` sealed zero-runtime-confound shifted self-learning (`cais/mmlu C2` vs `RAGTruth/Summary C2 -> MuSR C2 STREAM120`) while keeping `TEST90` unopened. | `Exp10147` omitted top-level `duration_s` (`METHODOLOGY_MISSING` warn), pre-gate blocking `Exp10149`–`Exp10152`. V855 retains `Exp10145`/`Exp10146`/`Exp10148`, cleanly closes `Exp10147` (`Exp10157` with `duration_s > 0` + missing-`duration_s` fail-closed tests), and runs `Exp10158`–`Exp10160`. |
+| V854 Pre-Sealed Unopened `HaluEval/summarization-Long` Authority (`Exp10153`) | **22ND UNEXPOSED LONG-CONTEXT AUTHORITY QUALIFIED:** `Exp10153` pre-sealed `600` unique length-matched documents (`100.0%` >512 tokens, `max_token_length=1022`, `answer_len_auroc=0.4801`, `0` overlap vs `57` rosters, `TRAIN240/CAL180/TEST180`, 2x300 Zero-Shift `C2` shards, `evaluator_vault_unopened=true`). | No GPU logits, heads, shifted self-learning, or sealed `TEST180` audit exist yet for `HaluEval/summarization-Long`. V855 executes all six stages end-to-end (`Exp10161`–`Exp10166`) to test whether Carnot's flagship `+13.62pp` V835 `HaluEval/summarization` win replicates at >512 tokens. |
+| V854 Victris v55 & Capstone (`Exp10144`, `Exp10154`) | **VICTRIS v55 & CAPSTONE QUALIFIED:** `Exp10144` qualified `v55_exp10144` (`max_tick_ms=2.6523`, offline `null`); `Exp10154` reconciled all 12 outcomes (`G1–G4` all `true`, `historical_lineage_count=65`) and froze V855 continuation boundaries. | Multi-benchmark synthesis remains at 20 benchmarks (`N=5,420`). V855 extends synthesis to **22 benchmarks across 4 `C2` families (`N=5,690`, exact `C0 k=13 / C3 k=3 / C2 k=6`)** in `Exp10167` and advances Victris to `v56_exp10156` in `Exp10156`. |
 
 ## Three biggest gaps between current state and PRD
 
-1. **FR-12 / North Star (Execute Pre-Sealed `TAUR-Lab/MuSR` Long-Context `Zero-Shift C2` Audit + 21-Benchmark 3-Family-`C2` Synthesis `N=5,510` + Pre-Seal `HaluEval/summarization-Long`):** `Exp10145`–`Exp10149` execute `Exp10141`'s unopened `TAUR-Lab/MuSR` cohort (`300` unique narratives, `99.67%` >512 tokens) under `Zero-Shift C2` with `SHIFT-JEV` (`2610.34329`), `GeoCA`, `TECP`, `CPR`, and 20-source zero-shot transfer; `Exp10152` extends synthesis to 21 benchmarks (`N=5,510`, `C0 k=13 / C3 k=3 / C2 k=5` across 3 families); and `Exp10153` pre-seals `HaluEval/summarization-Long` (`600` length-neutral 513..1024-token documents, `0` overlap vs 57 rosters) ready for V855.
-2. **FR-05 / FR-08 / NFR-01 / NFR-02 (3rd-Family Long-Context Native `C2` Complete-Service Cost + Zero-Unsafe 31-Head Pure-Rust Parity on `TAUR-Lab/MuSR`):** `Exp10150` measures native `Zero-Shift C2` complete-service cost on `TAUR-Lab/MuSR` (`600` GPU1 forwards across 3 fresh processes, mandatory `<2s` Real-Heads CPU Pre-Flight Parity Test vs `Exp10147`, `0.0` drift, `1.0` parity) alongside `Exp10106` (`RAGTruth Data2txt`) and `Exp10138` (`cais/mmlu`). `Exp10151` proves `PAIRED_METRIC_COLLAPSE`-free, ULP-tie-safe, `Kani`-disciplined zero-unsafe 31-head pure-Rust parity on `TAUR-Lab/MuSR` (`<=1e-12`, `0` unsafe).
-3. **FR-11 (Zero-Runtime-Confound Shifted Continuous Self-Learning with `COP` / `OCIRA` / `SHIFT-JEV` Shadows + Victris `v55_exp10144`):** `Exp10148` compares two same-runtime `Zero-Shift C2` priors (`V853 cais/mmlu C2` reasoning MCQA vs `V850 RAGTruth/Summary C2` >512-token narrative synthesis) onto `TAUR-Lab/MuSR C2 STREAM120` with `KAN-CL`, non-interfering `COP` (`2512.07770`) / `OCIRA` (`2511.04275`) / `SHIFT-JEV` (`2610.34329`) / `ExAUL` / `GeoCA` shadows (`0.0` diff), and real E2E-020 exit-73 recovery. `Exp10144` advances Victris to generation 55 (`v55_exp10144`).
+1. **FR-12 / North Star (Close `TAUR-Lab/MuSR` Sealed `TEST90` Audit + Execute Pre-Sealed `HaluEval/summarization-Long` >512-Token Replication + 22-Benchmark Synthesis `N=5,690`):** `Exp10157`–`Exp10158` fix `Exp10147`'s missing `duration_s` mechanically and open `TAUR-Lab/MuSR` `TEST90` once; `Exp10161`–`Exp10166` execute `Exp10153`'s pre-sealed `HaluEval/summarization-Long` (`100.0%` >512 tokens) end-to-end with `CIC` (`2607.04430`), `SHIFT-JEV` (`2610.34329`), and thermodynamic-decoupling diagnostics (`2605.18909`) to test long-context replication of Carnot's flagship `+13.62pp` V835 win; and `Exp10167` synthesizes all 22 sealed benchmarks (`N=5,690`, 4 `C2` families, paired short-vs-long `HaluEval/summarization` contrast).
+2. **FR-05 / FR-08 / NFR-01 / NFR-02 (3rd-Family Native `C2` Complete-Service Cost + Zero-Unsafe 31-Head Pure-Rust Parity on `TAUR-Lab/MuSR`):** `Exp10159` measures native `Zero-Shift C2` complete-service cost on long-context `TAUR-Lab/MuSR` (`600` GPU1 forwards across 3 fresh processes, mandatory `<2s` Real-Heads CPU Pre-Flight Parity vs `Exp10157`, `0.0` drift, `1.0` parity, 3-family Amdahl vs `Exp10106` & `Exp10138`). `Exp10160` proves `PAIRED_METRIC_COLLAPSE`-free, ULP-tie-safe, `Kani`-disciplined zero-unsafe 31-head pure-Rust parity on `TAUR-Lab/MuSR` (`<=1e-12`, `0` unsafe).
+3. **FR-11 (Same-Task Cross-Length vs Same-Runtime Cross-Family Shifted Continuous Self-Learning + `KAN-Forgetting` Shadow + Victris `v56_exp10156`):** `Exp10165` compares same-task cross-length/runtime transfer (`V835 HaluEval/summ C0 <=512` `Exp9894`) vs same-runtime cross-family transfer (`V850 RAGTruth/Summary C2 >512` `Exp10098`) onto `HaluEval/summarization-Long C2 STREAM240` with `KAN-CL`, non-interfering `KAN-Forgetting` (`2511.12828`) / `COP` / `OCIRA` / `SHIFT-JEV` shadows (`0.0` diff), and real E2E-020 exit-73 recovery. `Exp10156` advances Victris to generation 56 (`v56_exp10156`).
 
-The November 7 north star stays the oracle-distinct verifier. ARC-AGI-3 stays opportunistic and is not scheduled in V854. Generator weights stay frozen.
+The November 7 north star stays the oracle-distinct verifier. ARC-AGI-3 stays opportunistic and is not scheduled in V855. Generator weights stay frozen.
 
 ## Research recorded before experiment design
 
-The V854 scan in [research-references.md](../../research-references.md) checks all eight primary arXiv topics and all six secondary channels on 2026-12-12 UTC.
+The V855 scan in [research-references.md](../../research-references.md) checks all eight primary arXiv topics and all six secondary channels on 2026-12-12 UTC.
 
 | Finding | Experiment use | Boundary |
 |---|---|---|
-| *SHIFT-JEV: Monitoring, Certified Abstention, and Continual Adaptation under Shift* ([`arXiv:2610.34329`](https://arxiv.org/abs/2610.34329), Oct 2026) | Operationalized as frozen logit-consistency Learn-then-Test abstention (`shift_jev_abstention`) on `Pure-CAL90` (`Exp10147`/`Exp10149`/`Exp10151`), non-interfering online drift shadow (`Exp10148`), and Victris `v55` guard (`Exp10144`) | Explicit disclosure: frozen dual-pass logit space only (`generated_tokens=0`); zero generator edits |
-| *Distribution-informed Online Conformal Prediction (`COP`)* ([`arXiv:2512.07770`](https://arxiv.org/abs/2512.07770), Dec 2025) & *Online Conformal Inference with Retrospective Adjustment (`OCIRA`)* ([`arXiv:2511.04275`](https://arxiv.org/abs/2511.04275), Nov 2025) | Operationalized as strictly non-interfering online conformal shadows (`cop_online_conformal`, `ocira_retro_conformal`, `0.0` diff) in `Exp10148` delayed-block `STREAM120` and active Victris `v55` guards (`Exp10144`) | Shadow only in `Exp10148` (`0.0` interference); offline local proxies in `Exp10144` |
-| *Metacognitive Reasoning in Energy-Based Models* ([`arXiv:2610.00399`](https://arxiv.org/abs/2610.00399), Sept 2026) & *Distributional EBMs for Structured Reasoning* (`2605.18871`, May 2026) | Anchors Victris `v55` energy-budget guard (`Exp10144`) and frames `Exp10147`–`Exp10149` structured narrative abstention on `TAUR-Lab/MuSR` | Frozen dual-pass teacher-forced scoring (`generated_tokens=0`); no latent generation |
-| *Probabilistic Algorithms for Ising Machines* ([`arXiv:2610.03972`](https://arxiv.org/abs/2610.03972), Oct 2026), *Controllable Analog Ising Machine* ([`arXiv:2602.05595`](https://arxiv.org/abs/2602.05595), Feb 2026), `model-checking/kani`, `kan-rust`, `KANELÉ`, Extropic `Z1`/`THRML`, Logical Intelligence `Kona` | Anchors `Exp10151`'s zero-unsafe `Kani`-disciplined 31-head Rust binary and updates `Exp10150`/`Exp10152`'s Dec 2026 external hardware/Rust map | External leads only; zero local FPGA, ASIC, NPU, or TSU speedup claims; zero `unsafe` Rust blocks |
+| *Uncertainty-Aware Abstention in LLMs with Provable Alignment Guarantees (`CIC`)* ([`arXiv:2607.04430`](https://arxiv.org/abs/2607.04430), July 2026) | Operationalized as frozen logit-space selective abstention (`cic_provable_abstention`) on `Pure-CAL90` (`Exp10157`/`Exp10158`/`Exp10160`) and `Pure-CAL180` (`Exp10164`/`Exp10166`) plus active Victris `v56` guard (`Exp10156`) | Explicit disclosure: frozen dual-pass logit space only (`generated_tokens=0`); zero generator edits |
+| *Catastrophic Forgetting in Kolmogorov-Arnold Networks* ([`arXiv:2511.12828`](https://arxiv.org/abs/2511.12828), AAAI / Nov 2025) | Operationalized as non-interfering `kan_forgetting_retention_shadow` (`0.0` diff) in `Exp10165` delayed-block `STREAM240` and active Victris `v56` guard (`Exp10156`) | Shadow only in `Exp10165` (`0.0` interference); offline local proxy in `Exp10156` |
+| *Descriptive versus Regulatory Uncertainty in Bounded Predictive Systems* ([`arXiv:2605.18909`](https://arxiv.org/abs/2605.18909), May 2026) | Operationalized as frozen dual-pass entropy-vs-energy thermodynamic-decoupling diagnostics (`thermo_decoupling_gap`) in `Exp10161`–`Exp10166` and active Victris `v56` guard (`Exp10156`) | Frozen dual-pass teacher-forced scoring (`generated_tokens=0`); diagnostic feature only |
+| *Blueprint for Equilibrium-Based Differentiable Continuous-Variable Thermodynamic Computing* ([`arXiv:2607.16183`](https://arxiv.org/abs/2607.16183), July 2026), *Generative Thermodynamic Computing* ([`arXiv:2506.15121`](https://arxiv.org/abs/2506.15121), PRL), *FPGA-ASIC Co-Design for Ising Chips* ([`arXiv:2602.15985`](https://arxiv.org/abs/2602.15985), ICCAD), `model-checking/kani`, `kan-rust`, `KANELÉ`, Extropic `Z1`/`THRML`, Logical Intelligence `Kona` | Anchors Victris `v56` compute-budget guard (`Exp10156`), `Exp10160` zero-unsafe `Kani`-disciplined 31-head Rust binary, and `Exp10159`/`Exp10167` external hardware/Rust map | External leads only; zero local FPGA, ASIC, NPU, or TSU speedup claims; zero `unsafe` Rust blocks |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  O["Retained 30 passed scientific assets: Exp9774 C0 + Exp9981 C3 + Exp10078 C2 + Exp10106/10138 C2 costs + Exp10093/10120/10121/10139 C2 Rust parities + Exp10141 unopened TAUR-Lab/MuSR authority + 20 transfer head authorities (Exp10135-Exp9799) + 20 sealed audits"]
-  P["Validation Gate Policy (current_milestone_only_v1) + Unified Info-Only verifier_check + Structured spot_check Dict + Zero Brace Leaks + PAIRED_METRIC_COLLAPSE-Free Row-Lint + <10MB Primary JSON"]
-  C["Exp10143: V854 12-task contract, V780-V853 isolation, read-only historical_contract_inputs.py, retain 30 passed upstream assets + 20 sealed audits"]
-  V["Exp10144: Victris v55 SHIFT-JEV (2610.34329), COP (2512.07770), OCIRA (2511.04275), MetaEBM (2610.00399), 55-Gen Conformal Elo"]
-  SA["Exp10145: TAUR-Lab/MuSR Zero-Shift C2 Single Shard (nested shard_spec 0:300, 602 GPU1 fwds, 30 raw .npy pairs, hash_only retention, label_access_count=0)"]
-  M["Exp10146: Admit all 300 TAUR-Lab/MuSR items (30-pair float64 <=1e-12, HalluField + Fes + TECP + Rank-Gap + SHIFT-JEV features, label_access_count=0)"]
-  S["Exp10147: 31 prospective TAUR-Lab/MuSR item arms (11 in-domain + 20 zero-shot incl. cais/mmlu) + SHIFT-JEV + GeoCA + TECP + CPR + full conformal suite"]
-  L["Exp10148: Zero-Runtime-Confound FR-11 Shifted Self-Learning (cais/mmlu C2 vs RAGTruth/Summary C2 -> MuSR C2 STREAM120, KAN-CL, COP/OCIRA/SHIFT-JEV shadows 0.0 diff, E2E-020 exit-73)"]
-  E["Exp10149: One-Shot Sealed TAUR-Lab/MuSR TEST90 Audit (<10 MB compact, N=90, 10k bootstrap, seed=10141) + SHIFT-JEV/GeoCA/TECP/CPR + 3 Subtasks + 20-Source Transfer"]
-  K["Exp10150: 3rd-Family Native Zero-Shift C2 Complete-Service Cost on long-context MuSR (3 fresh GPU1 procs, 600 fwds, <2s Real-Heads Pre-Flight Parity vs Exp10147, 3-family Amdahl)"]
-  R["Exp10151: Clean PAIRED_METRIC_COLLAPSE-Free Kani-Disciplined 31-Head Pure-Rust Parity on TAUR-Lab/MuSR (300 items, <=1e-12, 0 unsafe)"]
-  X["Exp10152: Landmark 21-Benchmark 3-Family-C2 Synthesis (V828-V854, N=5,510, Exact C0 k=13 / C3 k=3 / C2 k=5 across 3 families, 3 C2 costs, 5 C2 Rust parities)"]
-  U["Exp10153: Pre-Seal 22nd Unexposed Long-Context Authority HaluEval/summarization-Long (600 length-neutral 513..1024-tok docs, 0 overlap vs 57 rosters, 2x300 C2 shards, unopened for V855)"]
-  Z["Exp10154: Unconditional 12-Outcome V854 Capstone Reconciliation (milestone==2026.12.854, G1-G4, V789-V853 lineage count 65, V855 boundaries)"]
+  O["Retained 34 passed scientific assets: C0/C3/C2 runtimes + 2 C2 costs + 4 C2 Rust parities + 4 MuSR assets (Exp10141/10145/10146/10148) + unopened HaluEval/summarization-Long (Exp10153) + 20 transfer heads (Exp10135-Exp9799) + 20 sealed audits"]
+  P["Validation Gate Policy (current_milestone_only_v1) + Positive Float duration_s > 0 & Missing-duration_s Fail-Closed Guard + Unified Info-Only verifier_check + PAIRED_METRIC_COLLAPSE-Free Row-Lint + <10MB Primary JSON"]
+  C["Exp10155: V855 14-task contract, V780-V854 isolation, read-only historical_contract_inputs.py, retain 34 passed upstream assets + 20 sealed audits"]
+  V["Exp10156: Victris v56 CIC (2607.04430), KAN-Forgetting (2511.12828), Thermo-Decoupling (2605.18909), Equilibrium-Thermo (2607.16183), 56-Gen Conformal Elo"]
+  MS["Exp10157: Clean TAUR-Lab/MuSR 31-Arm Prospective Static Seal (fixes Exp10147 duration_s, <=1e-12 diagnostic parity, CIC + SHIFT-JEV + GeoCA + TECP + CPR)"]
+  MA["Exp10158: One-Shot Sealed TAUR-Lab/MuSR TEST90 Audit (N=90, 10k bootstrap, seed=10141, authenticates Exp10157 + retained Exp10148)"]
+  MC["Exp10159: 3rd-Family Native C2 Complete-Service Cost on MuSR (GPU1 #1: 3 fresh procs, 600 fwds, <2s Real-Heads Pre-Flight Parity vs Exp10157)"]
+  MR["Exp10160: Clean PAIRED_METRIC_COLLAPSE-Free Kani-Disciplined 31-Head Pure-Rust Parity on MuSR (300 items, <=1e-12, 0 unsafe)"]
+  SLA["Exp10161: HaluEval/summarization-Long C2 Shard A (GPU1 #2: nested 0:300, 602 fwds, 30 raw .npy pairs, hash_only, 2605.18909 decoupling)"]
+  SLB["Exp10162: HaluEval/summarization-Long C2 Shard B (GPU1 #3: nested 300:600, 602 fwds, 30 raw .npy pairs, hash_only, 2605.18909 decoupling)"]
+  SLM["Exp10163: Admit all 600 HaluEval/summarization-Long items (60 raw .npy pairs float64 <=1e-12, label_access_count=0)"]
+  SLS["Exp10164: 32-Arm HaluEval/summarization-Long Prospective Static Seal (11 in-domain + 21 zero-shot incl. Exp10157 MuSR & Exp9894 Summ C0, CIC + SHIFT-JEV)"]
+  SLL["Exp10165: FR-11 Shifted Self-Learning (HaluEval/summ C0 vs RAGTruth/Summary C2 -> Summ-Long C2 STREAM240, KAN-Forgetting 2511.12828 shadow 0.0 diff, E2E-020 exit-73)"]
+  SLE["Exp10166: One-Shot Sealed HaluEval/summarization-Long TEST180 Audit (N=180, 10k bootstrap, seed=10153, >512-tok V835 replication test)"]
+  X["Exp10167: Landmark 22-Benchmark 4-Family-C2 & Short-vs-Long Synthesis (V828-V855, N=5,690, Exact C0 k=13 / C3 k=3 / C2 k=6, 3 C2 costs, 5 C2 Rust parities)"]
+  Z["Exp10168: Unconditional 14-Outcome V855 Capstone Reconciliation (milestone==2026.12.855, G1-G4, V789-V854 lineage count 66, V856 boundaries)"]
   P --> C
   O --> C
-  C --> SA --> M
-  C -. "retained Exp10141 MuSR" .-> M
-  M --> S --> E
-  M --> L --> E
-  C -. "20 transfer head authorities" .-> S
-  C -. "cais/mmlu C2 & RAGTruth/Summary C2" .-> L
-  M --> K
-  S --> K
-  L --> K
-  C -. "retained C2 runtime" .-> K
-  M --> R
-  S --> R
+  C --> MS --> MA
+  MS --> MC
+  MS --> MR
+  C --> SLA --> SLM
+  C --> SLB --> SLM
+  SLM --> SLS --> SLE
+  MS --> SLS
+  SLM --> SLL --> SLE
   C --> X
-  E --> X
-  K --> X
-  R --> X
-  C --> U
-  V --> Z
-  E --> Z
-  K --> Z
-  R --> Z
-  X --> Z
-  U --> Z
+  MA --> X
+  MC --> X
+  MR --> X
+  SLE --> X
   C --> Z
+  V --> Z
+  MA --> Z
+  MC --> Z
+  MR --> Z
+  SLE --> Z
+  X --> Z
 ```
 
-Labels stay strictly outside model inputs. `Exp10141` keeps `TAUR-Lab/MuSR` `TEST90` labels unopened through `Exp10145`–`Exp10148`, `Exp10150`, and `Exp10151`; `Exp10149` opens `TEST90` once after authenticating `Exp10147` and `Exp10148` seals; `Exp10152` reads only published audit/cost/parity JSONs with `label_access_count=0`; and `Exp10153` seals `HaluEval/summarization-Long` with `evaluator_vault_unopened=true`. Both GPU tasks (`Exp10145` and `Exp10150`) run teacher-forced forward passes and generate zero tokens.
+Labels stay strictly outside model inputs. `Exp10141` keeps `TAUR-Lab/MuSR` `TEST90` labels unopened through `Exp10157`, `Exp10159`, and `Exp10160`; `Exp10158` opens `TEST90` once after authenticating `Exp10157` and retained `Exp10148` seals. `Exp10153` keeps `HaluEval/summarization-Long` `TEST180` labels unopened through `Exp10161`–`Exp10165`; `Exp10166` opens `TEST180` once after authenticating `Exp10164` and `Exp10165` seals. `Exp10167` reads only published audit, cost, and parity JSONs with `label_access_count=0`. All three GPU1 tasks (`Exp10159`, `Exp10161`, `Exp10162`) run teacher-forced forward passes and generate zero tokens.
 
-## Phase 1 — Read-Only V854 Contract Retaining 30 Passed Assets and Victris v55 (`Exp10143`–`Exp10144`)
+## Phase 1 — Read-Only V855 Contract Retaining 34 Passed Assets and Victris v56 (`Exp10155`–`Exp10156`)
 
-`Exp10143` qualifies the 12-task V854 (`2026.12.854`) contract, isolates V780–V853 data-driven in `v854-contract-inputs.json` without modifying `historical_contract_inputs.py`, and directly retains all 30 passed upstream scientific assets (`Exp9774` `C0`, `Exp9981` `C3`, `Exp10078` `Zero-Shift C2`, `Exp10106`/`Exp10138` native `C2` costs, `Exp10093`/`Exp10120`/`Exp10121`/`Exp10139` `C2` pure-Rust parities, `Exp10141` unopened `TAUR-Lab/MuSR` cohort authority, and all 20 transfer head authorities `Exp10135`–`Exp9799`) plus all 20 prior sealed audits, `Exp10140` synthesis, and `Exp10142` lineage.
+`Exp10155` qualifies the 14-task V855 (`2026.12.855`) contract, isolates V780–V854 data-driven in `v855-contract-inputs.json` without modifying `historical_contract_inputs.py`, and directly retains all 34 passed upstream scientific assets (3 runtimes `C0`/`C3`/`C2`, 2 native `C2` costs `Exp10106`/`Exp10138`, 4 `C2` Rust parities `Exp10093`/`Exp10120`/`Exp10121`/`Exp10139`, 4 passed `MuSR` assets `Exp10141`/`Exp10145`/`Exp10146`/`Exp10148`, unopened `HaluEval/summarization-Long` cohort authority `Exp10153`, and all 20 transfer head authorities `Exp10135`–`Exp9799`) plus all 20 prior sealed audits, `Exp10140` synthesis, `Exp10144` Victris v55, and `Exp10154` V854 capstone.
 
-`Exp10144` advances FR-11 continuous self-learning in Victris from `v54_exp10132` to generation 55 (`v55_exp10144`) with `SHIFT-JEV` (`2610.34329`), `COP` (`2512.07770`), `OCIRA` (`2511.04275`), `Metacognitive EBM` (`2610.00399`), and 55-generation Conformal Elo under the external 1000 ms reply budget only.
+`Exp10156` advances FR-11 continuous self-learning in Victris from `v55_exp10144` to generation 56 (`v56_exp10156`) with `CIC` (`2607.04430`), `KAN-Forgetting` (`2511.12828`), `Thermodynamic-Decoupling` (`2605.18909`), `Equilibrium-Thermodynamic` budget (`2607.16183`), and 56-generation Conformal Elo under the external 1000 ms reply budget only.
 
-## Phase 2 — `TAUR-Lab/MuSR` Zero-Shift `C2` Single-Shard Logits & 300-Item Admission (`Exp10145`–`Exp10146`)
+## Phase 2 — Clean `TAUR-Lab/MuSR` Closure: 31-Arm Static Seal, Sealed `TEST90` Audit, 3rd-Family Native `C2` Cost, & 31-Head Pure-Rust Parity (`Exp10157`–`Exp10160`)
 
-`Exp10145` collects the complete single Zero-Shift `C2` GPU1 shard for `Exp10141`'s `TAUR-Lab/MuSR` cohort (`nested shard_spec 0:300`, `602` GPU1 forwards, `30` raw `.npy` pairs + `CARNOT_LOGITS_RETENTION=hash_only` for non-raw items, structured `spot_check_max_abs_logit_error` dict, unified info-only `verifier_check`, `0.0` spot-check/resume diff, `label_access_count=0`, `evaluator_vault_unopened=true`).
+`Exp10157` cleanly fixes `Exp10147`'s missing `duration_s` defect, seals all 31 prospective `TAUR-Lab/MuSR` item arms strictly on retained `Exp10146` `TRAIN120/CAL90` with `CIC` (`2607.04430`), `SHIFT-JEV` (`2610.34329`), `GeoCA`, `TECP`, `CPR`, and full conformal suite, verifies `<=1e-12` diagnostic parity against `Exp10147` `fitted_heads.json`, and enforces fail-closed missing-`duration_s` unit tests.
 
-`Exp10146` admits all `300` unexposed `TAUR-Lab/MuSR` items, cold-recomputes all `30` raw `.npy` pairs in float64 (`<=1e-12`), derives `HalluField` (`2509.10753`), `Fes` proxy (`2606.19404`), `TECP` (`2509.00461`), top-5 rank-gap (`2612.12950`), and `SHIFT-JEV` consistency features (`2610.34329`) with `label_access_count=0`, and publishes hashed views.
+`Exp10158` authenticates `Exp10157` and retained `Exp10148` seals before opening `Exp10141`'s sealed `TAUR-Lab/MuSR` `TEST90` vault once (`N=90`, 10,000 draws, `seed=10141`).
 
-## Phase 3 — `TAUR-Lab/MuSR` 31-Arm Prospective Energy + `SHIFT-JEV`, Zero-Runtime-Confound Shifted Self-Learning (`COP`/`OCIRA`), Sealed `TEST90` Audit, 3rd-Family Native `C2` Cost, & 31-Head Pure-Rust Parity (`Exp10147`–`Exp10151`)
+`Exp10159` measures Carnot's 3rd-family native `Zero-Shift C2` complete-service cost on long-context `TAUR-Lab/MuSR` (`100` `TRAIN120` items, `600` GPU1 forwards across 3 fresh processes, mandatory `<2s` Real-Heads CPU Pre-Flight Parity vs `Exp10157`, `0.0` drift, `1.0` parity, 3-family Amdahl vs `Exp10106` & `Exp10138`, updated Dec 2026 HW/Rust map).
 
-`Exp10147` fulfills the `Energy-Based Calibrated-Decision Training Floor` strictly on `TRAIN120/CAL90`, sealing 31 prospective `TAUR-Lab/MuSR` item arms (11 in-domain + 20 zero-shot incl. `Exp10135` `cais/mmlu`) with `SHIFT-JEV` (`2610.34329`), `GeoCA`, `TECP`, `CPR`, `CompCRC`, and the full conformal suite.
+`Exp10160` proves `PAIRED_METRIC_COLLAPSE`-free, ULP-tie-safe, `Kani`-disciplined zero-unsafe 31-head pure-Rust parity on `TAUR-Lab/MuSR` (`crates/carnot-core/src/bin/contrastive_energy_10160.rs`, `300` items, `<=1e-12`, `0` unsafe).
 
-`Exp10148` runs TAUTOLOGY-clean causal delayed-block FR-11 shifted continuous self-learning free of runtime confounds (`V853 cais/mmlu C2` vs `V850 RAGTruth/Summary C2 -> TAUR-Lab/MuSR Zero-Shift C2 STREAM120`, 4 blocks of 30) with `KAN-CL`, non-interfering `COP` (`2512.07770`) / `OCIRA` (`2511.04275`) / `SHIFT-JEV` (`2610.34329`) / `ExAUL` / `GeoCA` shadows (`0.0` diff), and real E2E-020 exit-73 recovery (`0.0` diff).
+## Phase 3 — Full `HaluEval/summarization-Long` Zero-Shift `C2` Long-Context Replication (`Exp10161`–`Exp10166`)
 
-`Exp10149` authenticates `Exp10147` and `Exp10148` seals before opening `Exp10141`'s sealed `TEST90` vault once (`N=90`, 10,000 draws, `seed=10141`, strictly `<10 MB` primary JSON via sidecars).
+`Exp10161` and `Exp10162` collect both Zero-Shift `C2` GPU1 shards (`nested shard_spec 0:300` and `300:600`, `602` forwards and `30` raw `.npy` pairs each, `CARNOT_LOGITS_RETENTION=hash_only` outside raw pairs, `HalluField` + `TECP` + top-5 rank-gap + `SHIFT-JEV` + `2605.18909` thermodynamic-decoupling features, `label_access_count=0`, `evaluator_vault_unopened=true`).
 
-`Exp10150` measures Carnot's 3rd-family native Zero-Shift `C2` complete-service cost on long-context `TAUR-Lab/MuSR` (`100` `TRAIN120` items, `600` GPU1 forwards across 3 fresh processes, mandatory `<2s` Real-Heads CPU Pre-Flight Parity Test against actual `Exp10147` `fitted_heads.json`, `0.0` drift, `1.0` parity, 3-family Amdahl ceiling vs `Exp10106` & `Exp10138`, updated Dec 2026 HW/Rust map).
+`Exp10163` admits all `600` unexposed `HaluEval/summarization-Long` items, cold-recomputes all `60` raw `.npy` pairs in float64 (`<=1e-12`), and publishes hashed split views (`label_access_count=0`).
 
-`Exp10151` proves `PAIRED_METRIC_COLLAPSE`-free, ULP-tie-safe, `Kani`-disciplined zero-unsafe 31-head pure-Rust parity on `TAUR-Lab/MuSR` (`crates/carnot-core/src/bin/contrastive_energy_10151.rs`, `300` items, `<=1e-12`, `0` unsafe, strict `row_lint` unit tests on mixed `1e-14`/`0.0` rows).
+`Exp10164` seals 32 prospective item arms (11 in-domain + 21 zero-shot including `Exp10157` `MuSR` and `Exp9894` `HaluEval/summ C0`) strictly on `TRAIN240/CAL180` with `CIC` (`2607.04430`), `SHIFT-JEV`, `GeoCA`, `TECP`, `CPR`, and full conformal suite.
 
-## Phase 4 — Landmark 21-Benchmark 3-Family-`C2` Synthesis (`N=5,510`), Pre-Sealed 22nd Unexposed Long-Context Authority (`HaluEval/summarization-Long`), and Unconditional V854 Capstone (`Exp10152`–`Exp10154`)
+`Exp10165` executes causal delayed-block FR-11 shifted continuous self-learning comparing same-task cross-length/runtime (`Exp9894 HaluEval/summ C0 <=512`) vs same-runtime cross-family (`Exp10098 RAGTruth/Summary C2 >512`) onto `HaluEval/summarization-Long C2 STREAM240` with `KAN-CL`, non-interfering `KAN-Forgetting` (`2511.12828`) / `COP` / `OCIRA` / `SHIFT-JEV` shadows (`0.0` diff), and real E2E-020 exit-73 recovery.
 
-`Exp10152` executes the read-only, SHA256-authenticated **21-benchmark cross-domain, cross-runtime (`C0 k=13` vs `C3 k=3` vs `Zero-Shift C2 k=5` across 3 independent families: `RAGTruth`, `cais/mmlu`, `TAUR-Lab/MuSR`, `runtime_count_discrepancy=null`), severity (`k=3`), rank-gap/span (`k=7`), `CGM` (`k=10`), & `combined_rich` (`k=19`) synthesis (`V828`–`V854`, `N=5,510`)** integrating ALL THREE native `C2` service costs (`Exp10106` + `Exp10138` + `Exp10150`) and ALL FIVE `C2` pure-Rust parity binaries (`Exp10093`, `Exp10120`, `Exp10121`, `Exp10139`, `Exp10151`).
+`Exp10166` authenticates `Exp10164` and `Exp10165` seals before opening `Exp10153`'s sealed `TEST180` vault once (`N=180`, 10,000 draws, `seed=10153`), directly testing whether Carnot's flagship `+13.62pp` V835 `HaluEval/summarization` win replicates at `100.0%` >512 tokens under `Zero-Shift C2`.
 
-`Exp10153` pre-seals `600` strictly unexposed length-matched unique-document `HaluEval/summarization-Long` items (`513..1024` tokens, `100.0%` >512 tokens, `|tok(right)-tok(hallu)| <= 8`, `paired_ans_len_auroc ~ 0.506`, `0` overlap vs all `57` V823–V853 retained rosters including `MuSR`, `TRAIN240/CAL180/TEST180`, 2 equal `300`-item Zero-Shift `C2` shards, `evaluator_vault_unopened=true`), ready for V855's long-context replication of Carnot's flagship `+13.62pp` V835 `HaluEval/summarization` win.
+## Phase 4 — Landmark 22-Benchmark 4-Family-`C2` & Paired Short-vs-Long Synthesis (`N=5,690`) and Unconditional V855 Capstone (`Exp10167`–`Exp10168`)
 
-`Exp10154` unconditionally reconciles all 12 V854 outcomes (`Exp10143`–`Exp10154`), recomputes stable G1–G4 via `scripts/publication_gate.py --json`, preserves V789–V853 lineage read-only (`historical_lineage_count=65`), integrates `Exp10144`/`Exp10149`/`Exp10150`/`Exp10151`/`Exp10152`/`Exp10153`, and freezes honest continuation boundaries for V855.
+`Exp10167` executes the read-only, SHA256-authenticated **22-benchmark cross-domain, cross-length, cross-runtime (`C0 k=13` vs `C3 k=3` vs `Zero-Shift C2 k=6` across 4 independent families: `RAGTruth`, `cais/mmlu`, `TAUR-Lab/MuSR`, `HaluEval/summarization-Long`, `runtime_count_discrepancy=null`), severity (`k=3`), rank-gap/span (`k=7`), `CGM` (`k=11`), & `combined_rich` (`k=20`) synthesis (`V828`–`V855`, `N=5,690`)**, integrating ALL THREE native `C2` service costs (`Exp10106`, `Exp10138`, `Exp10159`), ALL FIVE `C2` pure-Rust parity binaries (`Exp10093`, `Exp10120`, `Exp10121`, `Exp10139`, `Exp10160`), and the paired V835-vs-V855 short-vs-long `HaluEval/summarization` contrast.
+
+`Exp10168` unconditionally reconciles all 14 V855 outcomes (`Exp10155`–`Exp10168`), recomputes stable G1–G4 via `scripts/publication_gate.py --json`, preserves V789–V854 lineage read-only (`historical_lineage_count=66`), integrates `Exp10156`/`Exp10158`/`Exp10159`/`Exp10160`/`Exp10166`/`Exp10167`, and freezes honest continuation boundaries for V856 (including `HaluEval/summarization-Long` 32-head Rust parity, 4th-family native `C2` cost, and 23rd unexposed authority).
 
 ## Complete cost and hardware requirements
 
 | Resource | Requirement and claim boundary |
 |---|---|
-| CPU/RAM | 24-thread / 125 GiB host: current-milestone gating checks first under `current_milestone_only_v1` with `historical_contract_inputs.py` read-only, direct-import strict `mypy`, AST import inspection, unified info-only `verifier_check`, and `verdict_row_consistency_lint.py --strict`, then bounded non-blocking `health_run`; 30-pair float64 recompute, 31-arm fitting, 10,000-draw paired bootstrap, 21-benchmark DerSimonian-Laird synthesis, 57-roster `HaluEval/summarization-Long` shingle scan, real E2E-020 exit-73 recovery, and owned Rust `cargo build --release`/`test`/`clippy`. |
-| Private disk | At least 10 GiB free for 30 fresh Zero-Shift `C2` `TAUR-Lab/MuSR` `.npy` pairs (`CARNOT_LOGITS_RETENTION=hash_only` for all other items), native `C2` service-cost logs, hashed sidecars, Rust build artifacts, and `HaluEval/summarization-Long` cohort receipts. |
-| Dual RTX 3090 24 GB (GPU1) | Verify CUDA offload under exclusive `GpuLease`. Only TWO right-sized GPU1 tasks (`Exp10145` `TAUR-Lab/MuSR` single shard, `602` fwds `~22–26m`; `Exp10150` native `TAUR-Lab/MuSR C2` complete-service cost, `600` fwds across 3 fresh processes `~24–28m`; `CUDA_VISIBLE_DEVICES=1`, `generated_tokens=0`) stay >1,300s below the 3300s safety deadline and log task-linked `gpu_telemetry` stamped `milestone="2026.12.854"`, `gpu_monitor_available`, `concurrent_model_count=1`, `runner_selection="single_gpu_leased_gpu1"`, and structured dict `phase_timings_s`. |
-| Mandated model | Frozen `unsloth/Qwen3.8-27B-GGUF` (`Q4_K_M`, `architecture=qwen35`, `sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169`); pin GGUF, embedded tokenizer, and `libggml-*.so` hashes; `generated_tokens=0` across both GPU tasks (`Exp10145`, `Exp10150`). |
-| Victris `arena-sim` wheel | Optional local wheel; absent wheel qualifies `Exp10144` cleanly offline (`verdict_class=null`, `heldout_matches_played=0`). |
-| KV260 / PolarFire / GateMate / Wishlist | Preserve existing KV260 `k_max<=5`, PolarFire Linux CPU, and unchanged GateMate JTAG blocker. `2610.03972`, `2602.05595`, `EnerGNN` (`2610.33930`), `KANELÉ` (`2512.12850`), `FunKANLite` (`2609.36134`), Extropic `Z1`/`Torx`/`Thermalizers`/`THRML`, Logical Intelligence `Kona`, NPU, and larger FPGAs stay external leads with zero local speedup claims. |
+| CPU/RAM | 24-thread / 125 GiB host: current-milestone gating checks first under `current_milestone_only_v1` with `historical_contract_inputs.py` read-only, direct-import strict `mypy`, AST import inspection, positive float `duration_s > 0` + missing-`duration_s` fail-closed tests, unified info-only `verifier_check`, and `verdict_row_consistency_lint.py --strict`, then bounded non-blocking `health_run`; 60-pair float64 recompute, 31-arm & 32-arm fitting, 10,000-draw paired bootstraps, 22-benchmark DerSimonian-Laird synthesis, real E2E-020 exit-73 recovery, and owned Rust `cargo build --release`/`test`/`clippy`. |
+| Private disk | At least 15 GiB free for 60 fresh Zero-Shift `C2` `HaluEval/summarization-Long` `.npy` pairs (`CARNOT_LOGITS_RETENTION=hash_only` for all other items), native `MuSR C2` service-cost logs, hashed sidecars, and Rust build artifacts. |
+| Dual RTX 3090 24 GB (GPU1) | Verify CUDA offload under exclusive `GpuLease`. Exactly THREE right-sized GPU1 tasks (`Exp10159` native `MuSR C2` complete-service cost, `600` fwds across 3 fresh procs `~24–28m`; `Exp10161` `HaluEval/summ-Long` Shard A `602` fwds `~22–26m`; `Exp10162` `HaluEval/summ-Long` Shard B `602` fwds `~22–26m`; `CUDA_VISIBLE_DEVICES=1`, `generated_tokens=0`) stay >1,300s below the 3300s safety deadline and log task-linked `gpu_telemetry` stamped `milestone="2026.12.855"`, `gpu_monitor_available`, `concurrent_model_count=1`, `runner_selection="single_gpu_leased_gpu1"`, and structured dict `phase_timings_s`. |
+| Mandated model | Frozen `unsloth/Qwen3.8-27B-GGUF` (`Q4_K_M`, `architecture=qwen35`, `sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169`); pin GGUF, embedded tokenizer, and `libggml-*.so` hashes; `generated_tokens=0` across all three GPU tasks (`Exp10159`, `Exp10161`, `Exp10162`). |
+| Victris `arena-sim` wheel | Optional local wheel; absent wheel qualifies `Exp10156` cleanly offline (`verdict_class=null`, `heldout_matches_played=0`). |
+| KV260 / PolarFire / GateMate / Wishlist | Preserve existing KV260 `k_max<=5`, PolarFire Linux CPU, and unchanged GateMate JTAG blocker. `2607.16183`, `2506.15121`, `2602.15985`, `KANELÉ` (`2512.12850`), Extropic `Z1`/`Torx`/`Thermalizers`/`THRML`, Logical Intelligence `Kona`, NPU, and larger FPGAs stay external leads with zero local speedup claims. |
 
 ## Execution, routing and stop rules
 
-Every task prompt includes a numbered step requiring flushed progress lines at each phase boundary, before and after minute-scale calls, and inside long loops (`<=60s` heartbeat) so every silence gap stays below 600 seconds. Files over 200 lines must be written in chunks of at most 200 lines with progress messages between calls. Every task prompt contains ONLY placeholders `project_root` and `date` (zero raw brace literals). Each task stops measurement by 3300 seconds, reserving 1200 seconds for verification and 300 seconds for publication within the 4800-second hard cap. Every task obeys `gate_policy = current_milestone_only_v1`, keeps `historical_contract_inputs.py` unmodified, imports helpers directly from defining modules for strict `mypy`, uses AST import inspection, explicitly asserts `milestone=="2026.12.854"`, exact `task_id`, exact `experiment_id`, integer `random_seed`, `sha256` `reproducibility_checksum`, primary JSON `<10 MB`, `verdict_row_consistency_lint.py --strict` exit 0, and all four severity branches of unified `verifier_check` (explicitly asserting info-only `flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1` PASSES with no `flag_count==0` override) in owned tests, initializes fine-grained execution phase clocks strictly at runner entry, emits explicit `target_model` provenance, structured dict `phase_timings_s`, `task_timestamps`, `task_clock_reference`, and `runner_identity`, and records required field `health_run`. Both GPU tasks (`Exp10145`, `Exp10150`) nest planned budgets inside `shard_spec`/`run_spec`, emit structured `spot_check_max_abs_logit_error` dicts, set `CARNOT_LOGITS_RETENTION=hash_only` outside the 30 raw audit pairs, assert `row["milestone"]=="2026.12.854"` on every `gpu_telemetry` row, and unit-test BOTH completed `model_load_no_generation` and `blocked_*` `blocked_no_run` payloads against `scripts/adversarial_verify.py --json`. `Exp10151` forbids `"score"`, `"rate"`, `"mean"`, and `"delta"` substrings in per-row parity diff keys and unit-tests synthetic equal-ULP and mixed `1e-14`/`0.0` rows against both `adversarial_verify.py --json` and `verdict_row_consistency_lint.py --strict`.
+Every task prompt includes a numbered step requiring flushed progress lines at each phase boundary, before and after minute-scale calls, and inside long loops (`<=60s` heartbeat) so every silence gap stays below 600 seconds. Files over 200 lines must be written in chunks of at most 200 lines with progress messages between calls. Every task prompt contains ONLY placeholders `project_root` and `date` (zero raw brace literals). Each task stops measurement by 3300 seconds, reserving 1200 seconds for verification and 300 seconds for publication within the 4800-second hard cap. Every task obeys `gate_policy = current_milestone_only_v1`, keeps `historical_contract_inputs.py` unmodified, imports helpers directly from defining modules for strict `mypy`, uses AST import inspection, explicitly asserts `milestone=="2026.12.855"`, exact `task_id`, exact `experiment_id`, integer `random_seed`, `sha256` `reproducibility_checksum`, positive finite float `duration_s > 0`, fail-closed `scripts/adversarial_verify.py --json` rejection when `duration_s` is removed from a synthetic candidate payload, primary JSON `<10 MB`, `verdict_row_consistency_lint.py --strict` exit 0, and all four severity branches of unified `verifier_check` (explicitly asserting info-only `flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1` PASSES with no `flag_count==0` override) in owned tests, initializes fine-grained execution phase clocks strictly at runner entry, emits explicit `target_model` provenance, structured dict `phase_timings_s`, `task_timestamps`, `task_clock_reference`, and `runner_identity`, and records required field `health_run`. All three GPU tasks (`Exp10159`, `Exp10161`, `Exp10162`) nest planned budgets inside `run_spec`/`shard_spec`, emit structured `spot_check_max_abs_logit_error` dicts where applicable, set `CARNOT_LOGITS_RETENTION=hash_only` outside the 30 raw audit pairs per shard, assert `row["milestone"]=="2026.12.855"` on every `gpu_telemetry` row, and unit-test BOTH completed `model_load_no_generation` and `blocked_*` `blocked_no_run` payloads against `scripts/adversarial_verify.py --json`. `Exp10160` forbids `"score"`, `"rate"`, `"mean"`, and `"delta"` substrings in per-row parity diff keys and unit-tests synthetic equal-ULP and mixed `1e-14`/`0.0` rows against both `adversarial_verify.py --json` and `verdict_row_consistency_lint.py --strict`.
 
-`Exp10143` (contract) uses Claude Opus (`max_turns=100`). Formulaic `Exp10145` (`MuSR` single shard), `Exp10146` (`MuSR` 300-item admission), `Exp10150` (native `MuSR C2` complete-service cost), and `Exp10151` (`MuSR` 31-head Rust parity) use Codex `gpt-6.1-sol`. Victris v55, prospective static/20-source transfer, zero-runtime-confound shifted self-learning, sealed `TEST90` audit, landmark 21-benchmark synthesis, `HaluEval/summarization-Long` cohort authority, and capstone reconciliation (`Exp10144`, `Exp10147`, `Exp10148`, `Exp10149`, `Exp10152`, `Exp10153`, `Exp10154`, each `max_turns=50`) use Claude Sonnet. Both GPU tasks declare `unsloth/Qwen3.8-27B-GGUF` with `model_load_no_generation` (`generated_tokens=0`); all ten CPU tasks declare `no_model_load` and `MODEL_SPECS: []` with explicit `target_model`. No `gpt-6-luna` or Gemini tasks are scheduled.
+`Exp10155` (contract) uses Claude Opus (`max_turns=100`). Formulaic `Exp10159` (native `MuSR C2` complete-service cost), `Exp10160` (`MuSR` 31-head Rust parity), `Exp10161` (`HaluEval/summ-Long` Shard A), `Exp10162` (`HaluEval/summ-Long` Shard B), and `Exp10163` (`HaluEval/summ-Long` 600-item admission) use Codex `gpt-6.1-sol`. Victris v56, prospective static/transfer seals, sealed audits, shifted self-learning, landmark 22-benchmark synthesis, and capstone reconciliation (`Exp10156`, `Exp10157`, `Exp10158`, `Exp10164`, `Exp10165`, `Exp10166`, `Exp10167`, `Exp10168`, each `max_turns=50`) use Claude Sonnet. All three GPU tasks declare `unsloth/Qwen3.8-27B-GGUF` with `model_load_no_generation` (`generated_tokens=0`); all eleven CPU tasks declare `no_model_load` and `MODEL_SPECS: []` with explicit `target_model`. No `gpt-6-luna` or Gemini tasks are scheduled.
 
 ## Dependency graph and exact gate contract
 
-Conductor execution follows the exact table order below. `Exp10143`, `Exp10144`, and `Exp10154` have no structured upstream gate.
+Conductor execution follows the exact table order below. `Exp10155`, `Exp10156`, and `Exp10168` have no structured upstream gate.
 
 | Consumer | Required current upstream field(s), each == 1 |
 |---|---|
-| exp10143-contract | None; authenticate own inputs |
-| exp10144-victris-shiftjev-cop-ocira-metaebm | None; authenticate own inputs |
-| exp10145-musr-logits-a | exp10143-contract.v849_c2_runtime_retained_score; exp10143-contract.v853_musr_cohort_retained_score |
-| exp10146-musr-admission | exp10143-contract.v853_musr_cohort_retained_score; exp10145-musr-logits-a.musr_logits_a_ready_score |
-| exp10147-musr-prospective-energy | exp10146-musr-admission.musr_admission_ready_score; exp10143-contract.static_methods_ready_score; exp10143-contract.v853_mmlu_heads_retained_score; exp10143-contract.v851_ragtruth_qa_heads_retained_score; exp10143-contract.v850_ragtruth_summary_heads_retained_score; exp10143-contract.v849_ragtruth_data2txt_heads_retained_score; exp10143-contract.v848_ai2science_heads_retained_score; exp10143-contract.v846_codeagent_heads_retained_score; exp10143-contract.v845_truthfulqa_heads_retained_score; exp10143-contract.v844_wiki_heads_retained_score; exp10143-contract.v842_acl_heads_retained_score; exp10143-contract.v840_mmlupro_heads_retained_score; exp10143-contract.v838_nlifever_heads_retained_score; exp10143-contract.v837_tool_heads_retained_score; exp10143-contract.v836_readme_heads_retained_score; exp10143-contract.v835_summ_heads_retained_score; exp10143-contract.v834_gsmplus_heads_retained_score; exp10143-contract.v833_prmbench_heads_retained_score; exp10143-contract.v831_fever_heads_retained_score; exp10143-contract.v830_qa_heads_retained_score; exp10143-contract.v829_dialogue_heads_retained_score; exp10143-contract.v828_general_heads_retained_score |
-| exp10148-musr-shifted-self-learning | exp10146-musr-admission.musr_admission_ready_score; exp10143-contract.online_methods_ready_score; exp10143-contract.v853_mmlu_heads_retained_score; exp10143-contract.v850_ragtruth_summary_heads_retained_score |
-| exp10149-musr-decision-audit | exp10146-musr-admission.musr_admission_ready_score; exp10147-musr-prospective-energy.musr_static_predictions_ready_score; exp10148-musr-shifted-self-learning.musr_online_predictions_ready_score |
-| exp10150-musr-c2-complete-cost | exp10143-contract.v849_c2_runtime_retained_score; exp10146-musr-admission.musr_admission_ready_score; exp10147-musr-prospective-energy.musr_static_predictions_ready_score; exp10148-musr-shifted-self-learning.musr_online_predictions_ready_score |
-| exp10151-musr-rust-parity | exp10146-musr-admission.musr_admission_ready_score; exp10147-musr-prospective-energy.musr_static_predictions_ready_score |
-| exp10152-twenty-one-benchmark-regime-synthesis | exp10143-contract.contract_ready_score; exp10143-contract.v851_c2_complete_cost_retained_score; exp10143-contract.v853_mmlu_c2_complete_cost_retained_score; exp10143-contract.v850_ragtruth_data2txt_rust_parity_retained_score; exp10143-contract.v852_ragtruth_summary_rust_parity_retained_score; exp10143-contract.v852_ragtruth_qa_rust_parity_retained_score; exp10143-contract.v853_mmlu_rust_parity_retained_score; exp10149-musr-decision-audit.musr_audit_complete_score; exp10150-musr-c2-complete-cost.musr_c2_complete_cost_ready_score; exp10151-musr-rust-parity.musr_rust_parity_ready_score |
-| exp10153-summ-long-cohort-authority | exp10143-contract.contract_ready_score |
-| exp10154-capstone | None; authenticate own inputs |
+| exp10155-contract | None; authenticate own inputs |
+| exp10156-victris-cic-kanforget-thermo-decouple | None; authenticate own inputs |
+| exp10157-musr-prospective-energy | exp10155-contract.v854_musr_admission_retained_score; exp10155-contract.static_methods_ready_score; exp10155-contract.v853_mmlu_heads_retained_score; exp10155-contract.v851_ragtruth_qa_heads_retained_score; exp10155-contract.v850_ragtruth_summary_heads_retained_score; exp10155-contract.v849_ragtruth_data2txt_heads_retained_score; exp10155-contract.v848_ai2science_heads_retained_score; exp10155-contract.v846_codeagent_heads_retained_score; exp10155-contract.v845_truthfulqa_heads_retained_score; exp10155-contract.v844_wiki_heads_retained_score; exp10155-contract.v842_acl_heads_retained_score; exp10155-contract.v840_mmlupro_heads_retained_score; exp10155-contract.v838_nlifever_heads_retained_score; exp10155-contract.v837_tool_heads_retained_score; exp10155-contract.v836_readme_heads_retained_score; exp10155-contract.v835_summ_heads_retained_score; exp10155-contract.v834_gsmplus_heads_retained_score; exp10155-contract.v833_prmbench_heads_retained_score; exp10155-contract.v831_fever_heads_retained_score; exp10155-contract.v830_qa_heads_retained_score; exp10155-contract.v829_dialogue_heads_retained_score; exp10155-contract.v828_general_heads_retained_score |
+| exp10158-musr-decision-audit | exp10155-contract.v854_musr_admission_retained_score; exp10157-musr-prospective-energy.musr_static_predictions_ready_score; exp10155-contract.v854_musr_online_retained_score |
+| exp10159-musr-c2-complete-cost | exp10155-contract.v849_c2_runtime_retained_score; exp10155-contract.v854_musr_admission_retained_score; exp10157-musr-prospective-energy.musr_static_predictions_ready_score; exp10155-contract.v854_musr_online_retained_score |
+| exp10160-musr-rust-parity | exp10155-contract.v854_musr_admission_retained_score; exp10157-musr-prospective-energy.musr_static_predictions_ready_score |
+| exp10161-summ-long-logits-a | exp10155-contract.v849_c2_runtime_retained_score; exp10155-contract.v854_summ_long_cohort_retained_score |
+| exp10162-summ-long-logits-b | exp10155-contract.v849_c2_runtime_retained_score; exp10155-contract.v854_summ_long_cohort_retained_score |
+| exp10163-summ-long-admission | exp10155-contract.v854_summ_long_cohort_retained_score; exp10161-summ-long-logits-a.summ_long_logits_a_ready_score; exp10162-summ-long-logits-b.summ_long_logits_b_ready_score |
+| exp10164-summ-long-prospective-energy | exp10163-summ-long-admission.summ_long_admission_ready_score; exp10155-contract.static_methods_ready_score; exp10157-musr-prospective-energy.musr_static_predictions_ready_score; exp10155-contract.v853_mmlu_heads_retained_score; exp10155-contract.v851_ragtruth_qa_heads_retained_score; exp10155-contract.v850_ragtruth_summary_heads_retained_score; exp10155-contract.v849_ragtruth_data2txt_heads_retained_score; exp10155-contract.v848_ai2science_heads_retained_score; exp10155-contract.v846_codeagent_heads_retained_score; exp10155-contract.v845_truthfulqa_heads_retained_score; exp10155-contract.v844_wiki_heads_retained_score; exp10155-contract.v842_acl_heads_retained_score; exp10155-contract.v840_mmlupro_heads_retained_score; exp10155-contract.v838_nlifever_heads_retained_score; exp10155-contract.v837_tool_heads_retained_score; exp10155-contract.v836_readme_heads_retained_score; exp10155-contract.v835_summ_heads_retained_score; exp10155-contract.v834_gsmplus_heads_retained_score; exp10155-contract.v833_prmbench_heads_retained_score; exp10155-contract.v831_fever_heads_retained_score; exp10155-contract.v830_qa_heads_retained_score; exp10155-contract.v829_dialogue_heads_retained_score; exp10155-contract.v828_general_heads_retained_score |
+| exp10165-summ-long-shifted-self-learning | exp10163-summ-long-admission.summ_long_admission_ready_score; exp10155-contract.online_methods_ready_score; exp10155-contract.v835_summ_heads_retained_score; exp10155-contract.v850_ragtruth_summary_heads_retained_score |
+| exp10166-summ-long-decision-audit | exp10163-summ-long-admission.summ_long_admission_ready_score; exp10164-summ-long-prospective-energy.summ_long_static_predictions_ready_score; exp10165-summ-long-shifted-self-learning.summ_long_online_predictions_ready_score |
+| exp10167-twenty-two-benchmark-regime-synthesis | exp10155-contract.contract_ready_score; exp10155-contract.v851_c2_complete_cost_retained_score; exp10155-contract.v853_mmlu_c2_complete_cost_retained_score; exp10155-contract.v850_ragtruth_data2txt_rust_parity_retained_score; exp10155-contract.v852_ragtruth_summary_rust_parity_retained_score; exp10155-contract.v852_ragtruth_qa_rust_parity_retained_score; exp10155-contract.v853_mmlu_rust_parity_retained_score; exp10158-musr-decision-audit.musr_audit_complete_score; exp10159-musr-c2-complete-cost.musr_c2_complete_cost_ready_score; exp10160-musr-rust-parity.musr_rust_parity_ready_score; exp10166-summ-long-decision-audit.summ_long_audit_complete_score |
+| exp10168-capstone | None; authenticate own inputs |
 
 ## Task contract
 
-Exactly 12 tasks, Exp10143 through Exp10154, in this exact order. Each path is a distinct canonical deliverable.
+Exactly 14 tasks, Exp10155 through Exp10168, in this exact order. Each path is a distinct canonical deliverable.
 
 | Order | Phase | Task ID | Deliverable |
 |---|---|---|---|
-| 1 | 1 | exp10143-contract | results/experiment_10143_v854_contract.json |
-| 2 | 1 | exp10144-victris-shiftjev-cop-ocira-metaebm | results/experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.json |
-| 3 | 2 | exp10145-musr-logits-a | results/experiment_10145_v854_musr_logits_a.json |
-| 4 | 2 | exp10146-musr-admission | results/experiment_10146_v854_musr_admission.json |
-| 5 | 3 | exp10147-musr-prospective-energy | results/experiment_10147_v854_musr_prospective_energy.json |
-| 6 | 3 | exp10148-musr-shifted-self-learning | results/experiment_10148_v854_musr_shifted_self_learning.json |
-| 7 | 3 | exp10149-musr-decision-audit | results/experiment_10149_v854_musr_decision_audit.json |
-| 8 | 3 | exp10150-musr-c2-complete-cost | results/experiment_10150_v854_musr_c2_complete_cost.json |
-| 9 | 3 | exp10151-musr-rust-parity | results/experiment_10151_v854_musr_rust_parity.json |
-| 10 | 4 | exp10152-twenty-one-benchmark-regime-synthesis | results/experiment_10152_v854_twenty_one_benchmark_regime_synthesis.json |
-| 11 | 4 | exp10153-summ-long-cohort-authority | results/experiment_10153_v854_summ_long_cohort_authority.json |
-| 12 | 4 | exp10154-capstone | results/experiment_10154_v854_capstone.json |
+| 1 | 1 | exp10155-contract | results/experiment_10155_v855_contract.json |
+| 2 | 1 | exp10156-victris-cic-kanforget-thermo-decouple | results/experiment_10156_v855_victris_cic_kanforget_thermo_decouple.json |
+| 3 | 2 | exp10157-musr-prospective-energy | results/experiment_10157_v855_musr_prospective_energy.json |
+| 4 | 2 | exp10158-musr-decision-audit | results/experiment_10158_v855_musr_decision_audit.json |
+| 5 | 2 | exp10159-musr-c2-complete-cost | results/experiment_10159_v855_musr_c2_complete_cost.json |
+| 6 | 2 | exp10160-musr-rust-parity | results/experiment_10160_v855_musr_rust_parity.json |
+| 7 | 3 | exp10161-summ-long-logits-a | results/experiment_10161_v855_summ_long_logits_a.json |
+| 8 | 3 | exp10162-summ-long-logits-b | results/experiment_10162_v855_summ_long_logits_b.json |
+| 9 | 3 | exp10163-summ-long-admission | results/experiment_10163_v855_summ_long_admission.json |
+| 10 | 3 | exp10164-summ-long-prospective-energy | results/experiment_10164_v855_summ_long_prospective_energy.json |
+| 11 | 3 | exp10165-summ-long-shifted-self-learning | results/experiment_10165_v855_summ_long_shifted_self_learning.json |
+| 12 | 3 | exp10166-summ-long-decision-audit | results/experiment_10166_v855_summ_long_decision_audit.json |
+| 13 | 4 | exp10167-twenty-two-benchmark-regime-synthesis | results/experiment_10167_v855_twenty_two_benchmark_regime_synthesis.json |
+| 14 | 4 | exp10168-capstone | results/experiment_10168_v855_capstone.json |
 
 ## Embedded execution YAML contract
 
 ```yaml
-milestone: 2026.12.854
-milestone_title: V853 Clean 12/12 Retained Assets (Triple Runtimes C0/C3/C2, Dual Native C2 Costs Exp10106/Exp10138, Four
-  C2 Rust Parities Exp10093/10120/10121/10139, Unopened TAUR-Lab/MuSR Authority Exp10141, & 20-Source Transfer Heads Exp10135-Exp9799),
-  TAUR-Lab/MuSR Long-Context Zero-Shift C2 Execution (Single Shard 0:300, 300-Item Admission, 31-Arm Prospective Energy +
-  SHIFT-JEV 2610.34329 + GeoCA + TECP + CPR), Zero-Runtime-Confound Shifted Self-Learning (cais/mmlu C2 vs RAGTruth/Summary
-  C2 -> MuSR C2 STREAM120 with COP 2512.07770 & OCIRA 2511.04275 Shadows), Sealed TEST90 Audit, 3rd-Family Native C2 Complete-Service
-  Cost (MuSR Long-Context + 2610.03972/2602.05595 Map), Zero-Unsafe 31-Head Pure-Rust Parity (MuSR), Landmark 21-Benchmark
-  3-Family-C2 Synthesis (V828-V854, N=5,510, Exact C0 k=13 / C3 k=3 / C2 k=5), Pre-Sealed 22nd Unexposed Long-Context Authority
-  (HaluEval/summarization-Long, 600 Length-Neutral Items, 100% >512 Tokens, 0 Overlap vs 57 Rosters), and Victris v55 (SHIFT-JEV
-  / COP / OCIRA / MetaEBM)
+milestone: 2026.12.855
+milestone_title: V854 7/8 Retained Assets (Triple Runtimes C0/C3/C2, Dual Native C2 Costs Exp10106/Exp10138, Four C2 Rust
+  Parities Exp10093/10120/10121/10139, Passed MuSR Shard Exp10145 / Admission Exp10146 / Shifted Self-Learning Exp10148, Unopened
+  HaluEval/summarization-Long Authority Exp10153, & 20-Source Transfer Heads Exp10135-Exp9799), Clean TAUR-Lab/MuSR Closure
+  (31-Arm Prospective Static Seal Fixing Exp10147 duration_s + CIC 2607.04430, Sealed TEST90 Audit, 3rd-Family Native MuSR
+  C2 Cost + 2607.16183/2506.15121/2602.15985 Map, & Zero-Unsafe 31-Head Pure-Rust Parity), Full HaluEval/summarization-Long
+  Zero-Shift C2 Replication (2x300 Shards, 600-Item Admission with 2605.18909 Decoupling, 32-Arm Prospective Energy + CIC,
+  Shifted Self-Learning with 2511.12828 KAN-Forgetting Shadow, & Sealed TEST180 Audit), Landmark 22-Benchmark 4-Family-C2
+  & Short-vs-Long Synthesis (V828-V855, N=5,690, Exact C0 k=13 / C3 k=3 / C2 k=6), and Victris v56 (CIC / KAN-Forgetting /
+  Thermo-Decoupling / Equilibrium-Thermo)
 milestone_doc: openspec/change-proposals/research-roadmap-vNEXT.md
 tasks:
-- id: exp10143-contract
-  title: 'Exp10143: Qualify 12-task V854 contract with read-only historical_contract_inputs.py (V780-V853 isolation), programmatic
-    on-disk SHA256 pins, info-only verifier_check & PAIRED_METRIC_COLLAPSE-free guards, and retain 30 passed upstream scientific
-    assets (Exp9774 C0 + Exp9981 C3 + Exp10078 Zero-Shift C2 + Exp10106/Exp10138 native C2 costs + Exp10093/Exp10120/Exp10121/Exp10139
-    C2 Rust parities + Exp10141 unopened TAUR-Lab/MuSR authority + all 20 transfer head authorities Exp10135-Exp9799) plus
-    all 20 sealed audits, Exp10140 synthesis, and V853 Exp10142 lineage'
+- id: exp10155-contract
+  title: 'Exp10155: Qualify 14-task V855 contract with read-only historical_contract_inputs.py (V780-V854 isolation), programmatic
+    on-disk SHA256 pins, duration_s > 0 & info-only verifier_check guards, and retain 34 passed upstream scientific assets
+    (Exp9774 C0 + Exp9981 C3 + Exp10078 Zero-Shift C2 + Exp10106/Exp10138 native C2 costs + Exp10093/Exp10120/Exp10121/Exp10139
+    C2 Rust parities + Exp10141/10145/10146/10148 MuSR assets + Exp10153 unopened HaluEval/summarization-Long authority +
+    all 20 transfer head authorities Exp10135-Exp9799) plus all 20 sealed audits, Exp10140 synthesis, Exp10144 Victris v55,
+    and V854 Exp10154 lineage'
   phase: 1
   track: infrastructure
   priority: high
@@ -198,8 +203,8 @@ tasks:
   max_turns: 100
   estimated_wall_time_min: 14
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10143_v854_contract.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10155_v855_contract.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: opus
@@ -207,48 +212,47 @@ tasks:
   prompt: 'CONTEXT:
 
 
-    V853 (2026.12.853) executed all 12 tasks cleanly in 96.4 min (results/operational_retro_2026_12_853.json, sha256:ef0bba008fc895ae79bd5a982f55c035965b44ada00e494e9a88f13825e5c911)
-    with zero failures, zero adversarial flags, and identity_issues=[]: Exp10131 contract (sha256:e52818659dcdb7837fdc83a5bd4c505dc5bc1c4ae0106ee0add42374e21c5c93),
-    Exp10132 Victris v54 (sha256:b5c0a77df61b30b57eececb9cf4f85ddd08d0c7494967230c641a1e9caa56858, max_tick_ms=2.3853), Exp10133
-    cais/mmlu Shard B (sha256:2441f5109c68ec9ded4e01724d2044597a4e5f3674f89824e80e8daf7c190f3d), Exp10134 cais/mmlu 900-item
-    admission (sha256:a377a70c915d1a252f8b3e3c58c969b2d319660e9c0c23b0eb0263bfdff685f8), Exp10135 cais/mmlu 30-arm static
-    seal (sha256:4910146d0d50548e7c0da07fac104a6c0159d293094d565009dfb7128f382070), Exp10136 cais/mmlu shifted self-learning
-    (sha256:9fba5a97c16f06f76060f6db096bb0ee55ff23cc9273993652bdc739fcbf4adc), Exp10137 cais/mmlu official TEST300 audit (sha256:b50d24794431aab24d02a02c098daa0364d5da1987c9ee099db9977dbfdf1044,
-    honest null), Exp10138 cais/mmlu native C2 complete-service cost (sha256:b58b490a26a6fa7b7ce192efd210d06a84dfea6dcf4d12adedd29ccf6e93e21d,
-    0.0 drift, 1.0 parity, 2.518s mean, 13.995x Amdahl), Exp10139 cais/mmlu 30-head pure-Rust parity (sha256:1fa269387aef99533d9a1eba10f222a248267c1d043c2ff161dc283bf8a4d922,
-    5.68e-14, 0 unsafe), Exp10140 20-benchmark synthesis (sha256:7ba489cd3b713ef21af8694d2af2b2172e413e73f0cdd688679ddab715cf2ea3,
-    N=5420, combined_rich +1.02pp / +0.0052 Brier, CGM +4.13pp / +0.0067 Brier), Exp10141 unopened TAUR-Lab/MuSR 300-item
-    long-context cohort authority (sha256:e83212d35dc17da3dcfad12e3d44f6a23e7b6b426806c303627d13e181f8a564, 99.67% >512 tok,
-    0 overlap vs 56 rosters, evaluator_vault_unopened=true), and Exp10142 V853 capstone (sha256:518b86fd569447a552e8294801b8c4e4d1d05f7a7d7a309e8f15de792055b00f,
-    G1-G4 all true, historical_lineage_count=64). Preserved V853 files: research-roadmap-v853-preserved-20261212.md (sha256:c21bfa0516a70e78ce0683daec5c7e56ae49c05cce08199051197781279bdb14),
-    research-roadmap-v853-queue-preserved-20261212.yaml (sha256:e38013ecb62c5ef939be8e9b30d3d6662099e9576af1c3263e3c81e41967b5f8),
-    v853-contract-inputs.json (sha256:ef4cf04b01f35c9694f12123298c803033161a0c7a1970deb07831e71906b833), v853-capstone-inputs.json
-    (sha256:4193090121176e6fce13be94373d4749b285659dd2b7777263bbf898469d3120).
+    V854 (2026.12.854) ran 8 tasks in 60.7 min (results/operational_retro_2026_12_854.json, sha256:bc79dca954ad16a35f101b6684828353cbc43d35c1136363adc33f73649bf797).
+    Seven of eight executed tasks passed cleanly with zero adversarial flags: Exp10143 contract (sha256:c1b235dc9aaacab84c8364485135f15f03d8a9280a982000d89a9bc373b95fe9),
+    Exp10144 Victris v55 (sha256:49d72f2ce2b517f68d44d8de8e5ad826b508c553f3c53cf272a92336a473a8c4, max_tick_ms=2.6523, offline
+    null), Exp10145 MuSR single C2 shard (sha256:0b7a92abf840cf1b8f5ca49a9fe26d2bb8cdde06babe7715d16e3a24154c5771, 602 GPU1
+    fwds, 0.0 spot-check diff), Exp10146 MuSR 300-item admission (sha256:2908cfb25c851d68f9ffc1563a214daf8a82b47432fb9962ea22057104488a34),
+    Exp10148 MuSR shifted self-learning (sha256:0d30240dfba8cf22cf930cf9a3e201ec856b928cee812d38d4b3924a43464362, TEST90 unopened),
+    Exp10153 unopened HaluEval/summarization-Long 600-item authority (sha256:c122ccde527a26a0db984fa4ea88de2f7eba5b159132ebc5a4aa294261c55e8d,
+    100.0% >512 tok, answer_len_auroc=0.4801, 0 overlap vs 57 rosters, 2x300 shards), and Exp10154 V854 capstone (sha256:3bba51bf3fe31e74244b801a8021de60a7d3683a169f03fd8c968bf7beb0aef7,
+    G1-G4 all true, historical_lineage_count=65). Only Exp10147 (sha256:fe368a52f2bc3c4494cfe193735b98c9d2578fe25ac06f66157231b33f11b8f9)
+    disqualified, solely because top-level duration_s was omitted (METHODOLOGY_MISSING warn), pre-gate blocking Exp10149-Exp10152
+    cleanly. Preserved V854 files: research-roadmap-v854-preserved-20261212.md (sha256:c8038cbea71c948f00a7f4fcf0a2d725a111196b7429b14b32bf9840fedd9f95),
+    research-roadmap-v854-queue-preserved-20261212.yaml (sha256:3fdbe17a99482d70b11ce7915bb1d1129780d6e00a9ccf369706d4b4a9964cf2),
+    v854-contract-inputs.json (sha256:04af3d6ff0f04de0e58380ae78c17fa1fb2c89a613d2f7773b41975057d66c70), v854-capstone-inputs.json
+    (sha256:15b52f61a90ca913a6e9f15c6ccb184ef4bc84fd03be7f8fac5020b95e1c3c1f).
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/reporting/v853_contract.py (READ-ONLY)
+    - python/carnot/reporting/v854_contract.py (READ-ONLY)
 
-    - python/carnot/reporting/v853_contract_evidence.py (READ-ONLY)
+    - python/carnot/reporting/v854_contract_evidence.py (READ-ONLY)
 
-    - scripts/experiments/experiment_10131_v853_contract.py (READ-ONLY)
+    - scripts/experiments/experiment_10143_v854_contract.py (READ-ONLY)
 
-    - tests/python/test_v853_contract_10131.py (READ-ONLY)
+    - tests/python/test_v854_contract_10143.py (READ-ONLY)
 
-    - openspec/change-proposals/v853-contract-inputs.json (READ-ONLY)
+    - openspec/change-proposals/v854-contract-inputs.json (READ-ONLY)
 
 
     TASK:
 
 
-    Qualify the 12-task V854 (Exp10143-Exp10154) contract, isolate V780-V853 in openspec/change-proposals/v854-contract-inputs.json
-    without touching historical_contract_inputs.py, and retain all 30 passed upstream scientific assets (3 runtimes C0/C3/C2
-    + 2 native C2 service costs Exp10106/Exp10138 + 4 C2 Rust parities Exp10093/Exp10120/Exp10121/Exp10139 + unopened TAUR-Lab/MuSR
-    cohort authority Exp10141 + all 20 transfer head authorities Exp10135 cais/mmlu through Exp9799 General) plus all 20 prior
-    sealed audits, Exp10140 20-benchmark synthesis, and V853 Exp10132/Exp10142 lineage. Create ONLY new V854-owned files (openspec/capabilities/v854-contract-10143/spec.md,
-    v854-contract-inputs.json, v854_contract.py, v854_contract_evidence.py, experiment_10143_v854_contract.py, test_v854_contract_10143.py).
+    Qualify the 14-task V855 (Exp10155-Exp10168) contract, isolate V780-V854 in openspec/change-proposals/v855-contract-inputs.json
+    without touching historical_contract_inputs.py, and retain all 34 passed upstream scientific assets (3 runtimes C0/C3/C2
+    + 2 native C2 service costs Exp10106/Exp10138 + 4 C2 Rust parities Exp10093/Exp10120/Exp10121/Exp10139 + 4 passed MuSR
+    assets Exp10141/Exp10145/Exp10146/Exp10148 + unopened HaluEval/summarization-Long cohort authority Exp10153 + all 20 transfer
+    head authorities Exp10135 cais/mmlu through Exp9799 General) plus all 20 prior sealed audits, Exp10140 synthesis, Exp10144
+    Victris v55, and V854 Exp10154 lineage (keeping Exp10147 diagnostic-only and Exp10149-Exp10152 blocked-only). Create ONLY
+    new V855-owned files (openspec/capabilities/v855-contract-10155/spec.md, v855-contract-inputs.json, v855_contract.py,
+    v855_contract_evidence.py, experiment_10155_v855_contract.py, test_v855_contract_10155.py).
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -269,8 +273,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -292,42 +296,44 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10143] phase=...", flush=True)`) at every phase boundary, before and after
+    1. Emit a flushed progress line (`print("[exp10155] phase=...", flush=True)`) at every phase boundary, before and after
     every minute-scale subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Verify exact byte-for-byte parity between active V854 YAML and openspec/change-proposals/research-roadmap-vNEXT.md
-    for all 12 tasks, and verify every prompt uses only placeholders project_root and date.
+    2. Verify exact byte-for-byte parity between active V855 YAML and openspec/change-proposals/research-roadmap-vNEXT.md
+    for all 14 tasks, and verify every prompt uses only placeholders project_root and date.
 
-    3. Write spec.md (REQ-V854-CONTRACT-1..6, SCENARIO-V854-CONTRACT-1..6) and v854-contract-inputs.json pinning V780-V853
-    and all 30 retained scientific assets plus all 20 sealed audits.
+    3. Write spec.md (REQ-V855-CONTRACT-1..6, SCENARIO-V855-CONTRACT-1..6) and v855-contract-inputs.json pinning V780-V854
+    and all 34 retained scientific assets plus all 20 sealed audits.
 
-    4. Implement v854_contract_evidence.py, v854_contract.py, experiment_10143_v854_contract.py, and test_v854_contract_10143.py
-    (100.0% owned coverage, direct imports, all 4 verifier_check branches incl. info-only flag_count==1 passing, row_lint
-    strict exit 0, cold replay).
+    4. Implement v855_contract_evidence.py, v855_contract.py, experiment_10155_v855_contract.py, and test_v855_contract_10155.py
+    (100.0% owned coverage, direct imports, duration_s > 0 plus missing-duration_s fail-closed test, all 4 verifier_check
+    branches incl. info-only flag_count==1 passing, row_lint strict exit 0, cold replay).
 
-    5. Run owned gating checks, bounded post-gate health_run (<=300s), and publish results/experiment_10143_v854_contract.json.
+    5. Run owned gating checks, bounded post-gate health_run (<=300s), and publish results/experiment_10155_v855_contract.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10143), task_id ("exp10143-contract"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10143), reproducibility_checksum, inference_substrate, inference_substrate_class
+    experiment_id (10155), task_id ("exp10155-contract"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10155), reproducibility_checksum, duration_s, inference_substrate, inference_substrate_class
     ("no_model_load"), MODEL_SPECS ([]), target_model, verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference,
     runner_identity, health_run, contract_ready_score, replay_authority_ready_score, source_ready_score, static_methods_ready_score,
     online_methods_ready_score, v826_runtime_retained_score, v842_pad1024_runtime_retained_score, v849_c2_runtime_retained_score,
     v851_c2_complete_cost_retained_score, v853_mmlu_c2_complete_cost_retained_score, v850_ragtruth_data2txt_rust_parity_retained_score,
     v852_ragtruth_summary_rust_parity_retained_score, v852_ragtruth_qa_rust_parity_retained_score, v853_mmlu_rust_parity_retained_score,
-    v853_musr_cohort_retained_score, v853_mmlu_heads_retained_score, v851_ragtruth_qa_heads_retained_score, v850_ragtruth_summary_heads_retained_score,
+    v853_musr_cohort_retained_score, v854_musr_logits_a_retained_score, v854_musr_admission_retained_score, v854_musr_online_retained_score,
+    v854_summ_long_cohort_retained_score, v853_mmlu_heads_retained_score, v851_ragtruth_qa_heads_retained_score, v850_ragtruth_summary_heads_retained_score,
     v849_ragtruth_data2txt_heads_retained_score, v848_ai2science_heads_retained_score, v846_codeagent_heads_retained_score,
     v845_truthfulqa_heads_retained_score, v844_wiki_heads_retained_score, v842_acl_heads_retained_score, v840_mmlupro_heads_retained_score,
     v838_nlifever_heads_retained_score, v837_tool_heads_retained_score, v836_readme_heads_retained_score, v835_summ_heads_retained_score,
@@ -336,7 +342,7 @@ tasks:
     rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10143_v854_contract.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10155_v855_contract.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
   - experiment_id: exp9647-contract
@@ -589,10 +595,10 @@ tasks:
     retire_if_same_verdict: true
   - experiment_id: exp9297-contract
     verdict: complete_blocked_v791_contract
-    addressed_by: Exp9297 failed for two exact reasons — V791 shipped only 9 YAML tasks against a stale V790 design doc, and
-      direct_consumers_v788_contract timed out at 1200.06s (28 of 29 tests passed). V792 writes both matching 14-task files
-      together and splits direct_consumers_v788_contract into two disjoint fast node-list shards (part a and part b) while
-      isolating V791 into dedicated contract and victris shards (14 fast shards total).
+    addressed_by: "Exp9297 failed for two exact reasons \u2014 V791 shipped only 9 YAML tasks against a stale V790 design\
+      \ doc, and direct_consumers_v788_contract timed out at 1200.06s (28 of 29 tests passed). V792 writes both matching 14-task\
+      \ files together and splits direct_consumers_v788_contract into two disjoint fast node-list shards (part a and part\
+      \ b) while isolating V791 into dedicated contract and victris shards (14 fast shards total)."
     retire_if_same_verdict: true
   - experiment_id: exp9283-contract
     verdict: complete_disqualified_v790_contract
@@ -631,10 +637,10 @@ tasks:
     addressed_by: Retain prior failure. V792 preserves V791 queue bytes and embeds research-roadmap-next.yaml verbatim inside
       research-roadmap-vNEXT.md.
     retire_if_same_verdict: true
-- id: exp10144-victris-shiftjev-cop-ocira-metaebm
-  title: 'Exp10144: Advance Victris FR-11 self-learning to v55_exp10144 adding SHIFT-JEV certified shift abstention (arXiv:2610.34329),
-    COP distribution-informed online conformal (arXiv:2512.07770), OCIRA retrospective conformal adjustment (arXiv:2511.04275),
-    Metacognitive EBM budget guard (arXiv:2610.00399), and 55-gen Conformal Elo under external 1000 ms reply budget only'
+- id: exp10156-victris-cic-kanforget-thermo-decouple
+  title: 'Exp10156: Advance Victris FR-11 self-learning to v56_exp10156 adding CIC provable-alignment abstention (arXiv:2607.04430),
+    KAN catastrophic-forgetting retention guard (arXiv:2511.12828), thermodynamic decoupling guard (arXiv:2605.18909), equilibrium
+    thermodynamic compute-budget guard (arXiv:2607.16183), and 56-gen Conformal Elo under external 1000 ms reply budget only'
   phase: 1
   track: self_learning
   priority: high
@@ -642,8 +648,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 8
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10156_v855_victris_cic_kanforget_thermo_decouple.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
@@ -651,30 +657,32 @@ tasks:
   prompt: 'CONTEXT:
 
 
-    V853 Exp10132 qualified Victris generation 54 (v54_exp10132, sha256:b5c0a77df61b30b57eececb9cf4f85ddd08d0c7494967230c641a1e9caa56858,
-    max_tick_ms=2.3853, offline null, external 1000 ms reply budget passed). V854 advances continuous FR-11 self-learning
-    to generation 55 (v55_exp10144) integrating four verified 2025-2026 arXiv leads recorded in research-references.md: SHIFT-JEV
-    (arXiv:2610.34329), COP (arXiv:2512.07770), OCIRA (arXiv:2511.04275), and Metacognitive EBM (arXiv:2610.00399).
+    V854 Exp10144 qualified Victris generation 55 (v55_exp10144, sha256:49d72f2ce2b517f68d44d8de8e5ad826b508c553f3c53cf272a92336a473a8c4,
+    max_tick_ms=2.6523, offline null, external 1000 ms reply budget passed). V855 advances continuous FR-11 self-learning
+    to generation 56 (v56_exp10156) integrating four verified 2025-2026 arXiv leads recorded in research-references.md: CIC
+    (arXiv:2607.04430), KAN catastrophic-forgetting retention (arXiv:2511.12828), thermodynamic decoupling (arXiv:2605.18909),
+    and equilibrium continuous-variable thermodynamic computing budget (arXiv:2607.16183).
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/reporting/victris_v54_10132.py (READ-ONLY)
+    - python/carnot/reporting/victris_v55_10144.py (READ-ONLY)
 
-    - scripts/experiments/experiment_10132_v853_victris_geoca_exaul_tecp_energnn.py (READ-ONLY)
+    - scripts/experiments/experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.py (READ-ONLY)
 
-    - tests/python/test_victris_v54_10132.py (READ-ONLY)
+    - tests/python/test_victris_v55_10144.py (READ-ONLY)
 
 
     TASK:
 
 
-    Implement generation 55 Victris (v55_exp10144) as new V854-owned files only (openspec/capabilities/v854-victris-10144/spec.md,
-    victris_v55_10144.py, experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.py, test_victris_v55_10144.py). Add deterministic
-    local proxy guards for SHIFT-JEV, COP, OCIRA, and Metacognitive EBM, extend Conformal Elo and archive history to 55 generations
-    (v1_exp9258 through v55_exp10144), enforce only the external 1000 ms reply budget gate, and preserve honest offline null
-    (verdict_class="null", heldout_matches_played=0) when arena-sim wheel is absent.
+    Implement generation 56 Victris (v56_exp10156) as new V855-owned files only (openspec/capabilities/v855-victris-10156/spec.md,
+    victris_v56_10156.py, experiment_10156_v855_victris_cic_kanforget_thermo_decouple.py, test_victris_v56_10156.py). Add
+    deterministic local proxy guards for CIC, KAN-Forgetting retention, Thermodynamic Decoupling, and Equilibrium Thermodynamic
+    compute budget, extend Conformal Elo and archive history to 56 generations (v1_exp9258 through v56_exp10156), enforce
+    only the external 1000 ms reply budget gate, and preserve honest offline null (verdict_class="null", heldout_matches_played=0)
+    when arena-sim wheel is absent.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -695,8 +703,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -718,42 +726,40 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10144] phase=...", flush=True)`) at every phase boundary, before and after
-    every minute-scale subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
+    1. Emit a flushed progress line (`print("[exp10156] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Write spec.md (REQ-V854-VICTRIS-1..5, SCENARIO-V854-VICTRIS-1..5) disclosing proxy scope and offline null limits.
+    2. Write spec.md (REQ-V855-VICTRIS-1..6, SCENARIO-V855-VICTRIS-1..6).
 
-    3. Implement victris_v55_10144.py and experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.py in <=200-line chunks.
+    3. Implement victris_v56_10156.py, experiment_10156_v855_victris_cic_kanforget_thermo_decouple.py, and test_victris_v56_10156.py
+    (100.0% owned coverage, direct imports, duration_s > 0 plus missing-duration_s fail-closed test, all 4 verifier_check
+    branches, strict row_lint, external 1000 ms budget).
 
-    4. Write test_victris_v55_10144.py covering all 4 verifier_check branches, strict row_lint, 55 generations, external 1000
-    ms budget, and 100.0% owned coverage.
-
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.json.
+    4. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10156_v855_victris_cic_kanforget_thermo_decouple.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10144), task_id ("exp10144-victris-shiftjev-cop-ocira-metaebm"), milestone ("2026.12.854"), gate_policy
-    ("current_milestone_only_v1"), honest_verdict, verdict_class ("null"), random_seed (10144), reproducibility_checksum,
-    inference_substrate ("no_model_load_victris_v55"), inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model,
-    generated_tokens (0), verifier_is_oracle (false), generation (55), generation_count (55), archive_versions, victris_v55_ready_score,
-    external_reply_budget_ms (1000), external_1000ms_budget_passed, max_tick_ms, arena_sim_installed, arena_strength_established,
-    heldout_matches_played, shift_jev_guard_summary, cop_guard_summary, ocira_guard_summary, metaebm_guard_summary, conformal_elo_summary,
-    phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, rows, per_unit_rows, owned_statement_coverage,
-    gate_check_summary.
+    experiment_id (10156), task_id ("exp10156-victris-cic-kanforget-thermo-decouple"), milestone ("2026.12.855"), gate_policy
+    ("current_milestone_only_v1"), honest_verdict, verdict_class ("null"), random_seed (10156), reproducibility_checksum,
+    duration_s, inference_substrate ("no_model_load_victris_v56"), inference_substrate_class ("no_model_load"), MODEL_SPECS
+    ([]), target_model, generated_tokens (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference,
+    runner_identity, health_run, victris_v56_ready_score, generation_count (56), heldout_matches_played (0), max_tick_ms,
+    external_1000ms_budget_passed, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10144_v854_victris_shiftjev_cop_ocira_metaebm.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10156_v855_victris_cic_kanforget_thermo_decouple.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
   - experiment_id: exp9608-victris-stability-conformal-ocrc
@@ -934,1108 +940,153 @@ tasks:
       calibrated horizon-energy critic plus an online non-stationary opponent-mixture adapter (arXiv:2602.07205) under a strict
       sub-5ms per-tick CPU budget.
     retire_if_same_verdict: true
-- id: exp10145-musr-logits-a
-  title: 'Exp10145: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2) logits for TAUR-Lab/MuSR
-    complete single shard (nested shard_spec 0:300, 602 GPU1 fwds, 30 raw .npy pairs, HalluField + TECP + top-5 rank-gap,
-    CARNOT_LOGITS_RETENTION=hash_only, structured spot_check dict, unified info-only verifier_check, label_access_count=0)'
-  phase: 2
-  track: verification
-  priority: high
-  requires_gpu: true
-  max_turns: 50
-  estimated_wall_time_min: 25
-  per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10145_v854_musr_logits_a.json
-  inference_substrate_class: model_load_no_generation
-  MODEL_SPECS:
-  - unsloth/Qwen3.8-27B-GGUF
-  model: gpt-6.1-sol
-  agent_type: codex
-  gated_on:
-  - upstream: exp10143-contract
-    artifact_field: v849_c2_runtime_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v853_musr_cohort_retained_score
-    op: ==
-    value: 1
-  prompt: 'CONTEXT:
-
-
-    Exp10141 pre-sealed 300 strictly unexposed unique-narrative TAUR-Lab/MuSR items (sha256:e83212d35dc17da3dcfad12e3d44f6a23e7b6b426806c303627d13e181f8a564,
-    99.67% >512 tokens <=1022, TRAIN120/CAL90/TEST90, single Zero-Shift C2 shard a=[0,300], evaluator_vault_unopened=true,
-    public_roster sha256:675d41b00390b86bfb4ce40cce642b291436ce4b4ac98d09e07a5289e2035867). Exp10078 qualified the Zero-Shift
-    C2 runtime (L_pad=1024, n_batch=512, 0.0 diff). Exp10133 proved clean Shard B collection with structured spot_check_max_abs_logit_error
-    dict and unified info-only verifier_check without any flag_count==0 override.
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/mmlu_logits_b_10133.py (READ-ONLY)
-
-    - scripts/experiments/experiment_10133_v853_mmlu_logits_b.py (READ-ONLY)
-
-    - tests/python/test_mmlu_logits_b_10133.py (READ-ONLY)
-
-    - results/experiment_10141_v853_musr_cohort_authority.json (READ-ONLY)
-
-
-    TASK:
-
-
-    Collect deterministic dual-pass teacher-forced Zero-Shift C2 logits (CUDA_VISIBLE_DEVICES=1, exclusive GpuLease, generated_tokens=0)
-    for all 300 public TAUR-Lab/MuSR items in one shard (nested shard_spec with start=0, end=300, item_count=300, planned_forwards=602;
-    NEVER emit top-level slice_start or slice_end). Run 2 spot-check forwards plus 600 shard forwards (total_live_forwards=602).
-    Retain full raw float32 .npy logit pairs ONLY for the 30 deterministic audit indices (every 10th item) needed by Exp10146
-    cold float64 recompute; set CARNOT_LOGITS_RETENTION=hash_only for all other items so disk usage stays bounded. Compute
-    per-item HalluField thermo-stability statistics (arXiv:2509.10753), TECP token-entropy statistics (arXiv:2509.00461),
-    top-5 rank-gap statistics (arXiv:2612.12950), and SHIFT-JEV logit-margin/consistency features (arXiv:2610.34329). Emit
-    structured spot_check_max_abs_logit_error dict (keys measured, comparison, evidence_reference) and stamp milestone="2026.12.854"
-    on every gpu_telemetry row. NEVER read evaluator_vault.json (label_access_count=0, evaluator_vault_unopened=true). Unit-test
-    BOTH completed model_load_no_generation and blocked_no_run payloads against scripts/adversarial_verify.py --json, and
-    unit-test info-only flag_count=1/max_severity=0 passing.
-
-
-    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
-
-
-    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
-    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
-    shared module.
-
-
-    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
-    every timeout). health_run never changes a gate, verdict, or readiness score.
-
-
-    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
-    is the sole timing gate).
-
-
-    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
-    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
-
-
-    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
-
-
-    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
-    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
-    heartbeat intervals so no silence gap approaches 600s.
-
-
-    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
-    tool call stalls.
-
-
-    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
-
-
-    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
-    sentences, <=20 words per instruction, plain words, no emojis).
-
-
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print("[exp10145] phase=...", flush=True)`) at every phase boundary, before and after
-    model load and every subprocess, every <=25 items or <=60s inside the GPU1 loop, and between <=200-line file chunks.
-
-    2. Write openspec/capabilities/v854-musr-logits-a-10145/spec.md (REQ-V854-MUSR-LOGITS-1..6, SCENARIO-V854-MUSR-LOGITS-1..6).
-
-    3. Implement musr_logits_a_10145.py, experiment_10145_v854_musr_logits_a.py, and test_musr_logits_a_10145.py (100.0% owned
-    coverage, unified info-only verifier_check without flag_count==0 override, nested shard_spec, structured spot_check dict,
-    blocked_no_run test).
-
-    4. Run live GPU1 Zero-Shift C2 collection (602 fwds, atomic sidecar checkpoint resume parity 0.0, spot-check diff 0.0,
-    CARNOT_LOGITS_RETENTION=hash_only outside the 30 raw .npy audit pairs).
-
-    5. Run owned gating checks, bounded post-gate health_run (<=120s), and publish results/experiment_10145_v854_musr_logits_a.json.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    experiment_id (10145), task_id ("exp10145-musr-logits-a"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10145), reproducibility_checksum, inference_substrate ("live_gpu1_frozen_gguf_chunked1024_dual_teacher_forcing"),
-    inference_substrate_class ("model_load_no_generation"), MODEL_SPECS (["unsloth/Qwen3.8-27B-GGUF"]), target_model, generated_tokens
-    (0), label_access_count (0), evaluator_vault_unopened (true), verifier_is_oracle (false), phase_timings_s, task_timestamps,
-    task_clock_reference, runner_identity, health_run, musr_logits_a_ready_score, shard_spec, total_live_forwards (602), spot_check_max_abs_logit_error,
-    checkpoint_resume_max_abs_diff, gpu_telemetry, gpu_monitor_available, concurrent_model_count (1), runner_selection ("single_gpu_leased_gpu1"),
-    shard_output_reference, raw_npy_manifest_reference, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
-
-
-    Run: cd {project_root} && CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10145_v854_musr_logits_a.py
-    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
-  prior_failures:
-  - experiment_id: exp10123-mmlu-logits-b
-    verdict: complete_disqualified_v852_mmlu_logits_b
-    addressed_by: 'In V852, Exp10123 (results/experiment_10123_v852_mmlu_logits_b.json, sha256:b89d27f2c6597d185a068f851036341c728778a58c3e256e0e77ffa59822580f)
-      completed 100 percent of its 602 live GPU1 forwards (300:600), saved all 30 raw .npy pairs, achieved 0.0 spot-check
-      and resume diff, 100.0 percent owned coverage, and passed 10 of 11 gates. It disqualified solely because python/carnot/reporting/mmlu_logits_b_10123.py:963-966
-      appended ''and report["flag_count"] == 0'' on top of unified verifier_check(...), rejecting a single benign severity=''info''
-      notice (max_severity=0, warning_count=0, critical_count=0) triggered by bare float spot_check_max_abs_logit_error=0.0.
-      Exp10133 applies Error Lifecycle Step 6 mechanically: (1) emit structured dict spot_check_max_abs_logit_error={{measured,
-      comparison, evidence_reference}} matching passed Shards A (Exp10122) and C (Exp10124); (2) invoke unified verifier_check(report,
-      timed_out, exit_code) with NO extra flag_count==0 check; (3) assert in owned unit tests that an info-only report with
-      flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1 PASSES verifier_check; and (4) prove <=1e-12
-      numerical parity against diagnostic Exp10123.'
-    retire_if_same_verdict: true
-  - experiment_id: exp10053-ai2science-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V847, Exp10053 (sha256:ac55a1b052c14556bacee67d54db6b02b9cb9e3ad5645beed6341e080e6b29b5) pre-gate blocked
-      solely on Exp10048's 3-char train parquet SHA256 typo. Exp10062 authenticates the programmatic on-disk digest and unblocks
-      Exp10067.
-    retire_if_same_verdict: true
-  - experiment_id: exp9997-wiki-logits-b
-    verdict: disqualified_v843_wiki_logits_b
-    addressed_by: 'In V843, Exp9997 (results/experiment_9997_v843_wiki_logits_b.json, sha256:a84df734e83c1e85a43be5ae56e1e56d21f85121fe34100003caeabf5fa005a3)
-      finished 100 percent of its live GPU1 work (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0,
-      checkpoint_resume max_abs_diff=0.0, label_access_count=0, 100.0 percent coverage, cold_replay exit 0, 9/10 gates passed)
-      and disqualified solely on adversarial_verify.py CRITICAL: TAUTOLOGY because top-level integer slice_start/slice_end
-      (300/600) numerically collided with item_count=300, shard_item_count=300, and live_forward_count=600. Exp10009 moves
-      shard slice bounds strictly inside nested shard_spec (never top-level slice_start, slice_end, or duplicate shard_item_count/raw_npy_pair_count),
-      uses distinct top-level counts (item_count=300, collection_forward_count=600, spot_check_forward_count=2, overall_live_forwards=602,
-      raw_pair_count=30) matching passed V840 Exp9954-Exp9956, offloads per-item checkpoint refs to a hashed sidecar, verifies
-      <=1e-12 cross-run parity against diagnostic Exp9997, and adds a mandatory owned unit test running scripts/adversarial_verify.py
-      --json on synthetic shard payloads for 0:300, 300:600, and 600:900 asserting zero TAUTOLOGY flags and zero warnings/criticals.'
-    retire_if_same_verdict: true
-  - experiment_id: exp9970-acl-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V841, exp9970-acl-logits-b was pre-emptively skipped by the conductor (zero GPU/CPU waste) because upstream
-      exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official) != 78 check
-      (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
-      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9943-mmlupro-logits-b
-    verdict: complete_disqualified_v839_mmlupro_logits_b
-    addressed_by: In V839, Exp9943 (sha256:5af6605d505697a13a346604d6c9cd3c7e7bf4a644ee48967ff09ee86dd7176c) completed 100
-      percent of its GPU1 work cleanly (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0, 100
-      percent owned coverage, cold_replay passed) and disqualified SOLELY on verifier_check because V839 required exit_code==0
-      and flagged_count==0 while bit-exact 0.0 emits one severity='info' notice (max_severity=0, exit_code=1) — identical
-      to passed V838 Exp9929. Exp9955 enforces the unified V840 verifier_check predicate (accepting clean -1 and info-only
-      0, failing closed on warn/crit) and verifies <=1e-12 cross-run parity against diagnostic Exp9943.
-    retire_if_same_verdict: true
-  - experiment_id: exp9852-prmbench-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V832, exp9852-prmbench-logits-b (sha256:5ced5446910cfd5f0670fda15f2eb32db1dc38a5396a9dea3810b646fd20c22d)
-      was pre-gate blocked cleanly because Exp9849 disqualified on self-inflicted exposure rejection of Exp9843's un-evaluated
-      roster. V833 Exp9862 resolves that blocker via the Authenticated Evaluated-Exposure Rule with cryptographic zero-forward
-      unopened-vault proof and passing in-run cold replay.
-    retire_if_same_verdict: true
-  - experiment_id: exp9845-prmbench-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V831, exp9845-prmbench-logits-b (sha256:ba9d79d59a23ef085d3531f71a998ea5ea268bc76369fa60e279174104294507)
-      pre-gate blocked because upstream Exp9843 disqualified solely on outside_checkout_cold_replay. V832 Exp9849 cleanly
-      qualifies PRMBench_Preview cohort authority with in-run passing cold replay, unblocking Shard B on retained Exp9774
-      gpu1_fa_fp32_nographs_nb512 runtime.
-    retire_if_same_verdict: true
-  - experiment_id: exp9765-halueval-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V825, exp9765-halueval-logits-b was gate-blocked solely because Exp9761 returned pad512_runtime_ready_score=0
-      on two scale-unadjusted single-row CPU checks despite 0/200 canary glitches and 0.0 dual-pass isolation. V826 Exp9774
-      closes that exact runtime blocker via FP32-vs-default ablation + scale-aware CPU/feature parity, and Exp9773 retains
-      Exp9763's already-authenticated unopened HaluEval/general shards directly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9740-ragtruth-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V823, Exp9740 gate-blocked on Exp9736 and Exp9738. V824 resolves both via Exp9748 (flash_attn=True +
-      consensus_3of7) and Exp9750 (307 >= 300 3-task RAGTruth test cohort) and right-sizes Shard B to 100 qids / 300 answers.
-    retire_if_same_verdict: true
-  - experiment_id: exp9715-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V821, Exp9715 (results/experiment_9715_logits_b.json, sha256:17f817c7fa12dc81a4fd1ddfb0980e6575e84cb0964a8bf27037c790846665a0)
-      gate-blocked behind exp9712-logit-runtime.logit_runtime_ready_score==0. Exp9724 resolves Exp9712's single CPU-alignment
-      residual, unblocking Exp9727.
-    retire_if_same_verdict: true
-  - experiment_id: exp9703-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V820, exp9703-logits-b (results/experiment_9703_logits_b.json, sha256:b99855bbf102425cdca41d3055e0d2376fd6bdf2ac998979fb3bd227cef3e7c4)
-      gate-blocked because Exp9700 returned logit_runtime_ready_score=0 on 3/83 sporadic CUDA Graph/fused-cache glitches.
-      Exp9712 resolves determinism via a 5-rung 20-repeat canary and isolated CPU reference before unlocking Exp9715.
-    retire_if_same_verdict: true
-  - experiment_id: exp9691-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V819, exp9691-logits-b was gate-blocked behind exp9689-logit-runtime (logit_runtime_ready_score=0 due
-      to unpadded cross-bucket rows). V820 Exp9700 qualifies fixed-length right-padded (L_pad=256) single-pass cuda_cublas_fp32
-      forwards (bit-exact 0.00000 across all cutoffs, ~0.65s/answer), unlocking exp9703-logits-b to collect shard B (qids
-      100:200) cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9678-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V818, exp9678-logits-b was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
-      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
-      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
-      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
-    retire_if_same_verdict: true
-  - experiment_id: exp9665-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V817, pre-emptively skipped behind Exp9663/Exp9661. In V818, Exp9674 qualifies single-pass unchunked
-      n_batch=1024 qwen35 runtime and Exp9676 qualifies all three shard budgets, unblocking shard collection.
-    retire_if_same_verdict: true
-  - experiment_id: exp9652-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
-      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
-      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
-      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
-    retire_if_same_verdict: true
-  - experiment_id: exp9639-logits-b
-    verdict: blocked_gate_check_failed
-    addressed_by: In V815, exp9639-logits-b (sha256:2d93c8f2e6db772356baa87da39299d46a57f1d5cfa1b491bf4b42e8172e9bb2) failed
-      conductor pre-gate solely because Exp9637 returned logit_runtime_ready_score=0 on qwen35 serial-vs-chunk128 parity.
-      In V816, Exp9648 isolates the qwen35 cause and Exp9650 qualifies qualified_runtime_config before exp9652-logits-b runs.
-    retire_if_same_verdict: true
-  - experiment_id: exp9625-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V814, exp9625-logits-b cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
-      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
-      unblocking Phase 2-4 execution cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9611-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
-      experiments_completed=0, timing_integrity_mismatch=true), exp9611-logits-b cascade-skipped after ungated exp9605-contract
-      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
-      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
-      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
-    retire_if_same_verdict: true
-  - experiment_id: exp9597-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
-      exp9597-logits-b cascade-skipped behind exp9591-contract and exp9595-logit-runtime. V813 unblocks Phase 1 and Exp9609
-      first.
-    retire_if_same_verdict: true
-  - experiment_id: exp9583-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V811, Exp9583 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
-      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
-      --no-cov, max_workers=12).
-    retire_if_same_verdict: true
-  - experiment_id: exp9569-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V810, exp9569-logits-b cascade-skipped solely because upstream exp9567-logit-runtime was blocked by exp9564/exp9565.
-      Exp9578-Exp9579 remediate and qualify the full three-lane union to unblock Exp9581-Exp9583.
-    retire_if_same_verdict: true
-  - experiment_id: exp9555-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V809, exp9555-logits-b cascade-skipped solely because upstream exp9553-logit-runtime pre-gate blocked
-      on exp9551-forward-qualification. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9569.
-    retire_if_same_verdict: true
-  - experiment_id: exp9541-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V808, exp9541-logits-b cascade-skipped solely because exp9535-contract disqualified on 3 uncovered Attempt-1
-      CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight 100%
-      CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
-      exp9555-logits-b.
-    retire_if_same_verdict: true
-  - experiment_id: exp9527-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V807, exp9527-logits-b cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
-      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
-      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
-      pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9513-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V806, exp9513-logits-b cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
-      run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage tracing
-      so all 23 consumer shards pass and unblock Phase 2-4.
-    retire_if_same_verdict: true
-  - experiment_id: exp9499-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V805, exp9499-logits-b skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE memory-leak
-      (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate. In V806,
-      Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9485-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V804, exp9485-logits-b pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
-      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
-      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
-      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
-      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
-      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
-      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
-      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
-      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
-      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
-      ucla-mobility/EnerGS).
-    retire_if_same_verdict: true
-  - experiment_id: exp9471-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V803, exp9471-logits-b was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
-      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
-      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
-      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
-      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
-      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
-      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
-      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
-      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
-      GPU-CFR, and cpennetier/spectral-graph-diffusion).
-    retire_if_same_verdict: true
-  - experiment_id: exp9457-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V802, exp9457-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
-      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
-      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
-      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
-      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
-      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
-      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
-      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
-      / frankenjax / isax / energy-transformer leads).
-    retire_if_same_verdict: true
-  - experiment_id: exp9443-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V801, exp9443-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
-      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
-      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
-      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
-      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
-      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
-      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
-      and Logical Intelligence Kona/Aleph).
-    retire_if_same_verdict: true
-  - experiment_id: exp9429-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V800, exp9429-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
-      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
-      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
-      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
-      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
-      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
-      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
-      edisanch/extropic-thrml-exploration).
-    retire_if_same_verdict: true
-  - experiment_id: exp9415-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V799, exp9415-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
-      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
-      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
-      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
-      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
-      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
-      ferrotherm Rust Ising, KAMoE JAX).
-    retire_if_same_verdict: true
-  - experiment_id: exp9401-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V798, exp9401-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
-      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
-      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
-      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
-      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
-      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
-      FPGA-ASIC Ising co-design).
-    retire_if_same_verdict: true
-  - experiment_id: exp9387-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V797, exp9387-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
-      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
-      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
-      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
-      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
-    retire_if_same_verdict: true
-  - experiment_id: exp9373-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V796, exp9373-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
-      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
-      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
-      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
-    retire_if_same_verdict: true
-  - experiment_id: exp9359-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V795, exp9359-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
-      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
-      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
-      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
-      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
-    retire_if_same_verdict: true
-  - experiment_id: exp9345-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: In V794, exp9345-logits-b never executed (experiments_completed=0) because the 39-file uncommitted sequential
-      (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added test_v793_validation_remediation_9326.py,
-      and generation 793 was not yet isolated in historical_contract_inputs.py. V795 preserves V794 bytes, isolates generation
-      793 plus read-only root memoization in Exp9353, closes the 4 Exp9326 residuals in Exp9354, and integrates V795 arXiv
-      findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404, 2602.23455).
-    retire_if_same_verdict: true
-  - experiment_id: exp9331-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: exp9331-logits-b pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual mechanical
-      defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 -> exp9345-logits-b.
-    retire_if_same_verdict: true
-  - experiment_id: exp9303-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Exp9303 skipped in V791; V792 Exp9311 cleared 14/14 consumer shards and V793 fixes contract parity so Exp9325-Exp9329
-      unblock shard B.
-    retire_if_same_verdict: true
-  - experiment_id: exp9289-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Shard B never executed in V790.
-    retire_if_same_verdict: true
-  - experiment_id: exp9275-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: exp9275-logits-b skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes
-      those defects so Exp9283-Exp9287 unblock shard B.
-    retire_if_same_verdict: true
-  - experiment_id: exp9261-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. exp9261-logits-b skipped in V788.
-    retire_if_same_verdict: true
-  - experiment_id: exp9247-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
-      teacher-forced forwards after Exp9283-Exp9287 pass.
-    retire_if_same_verdict: true
-  - experiment_id: exp9233-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9233 skipped in V786.
-    retire_if_same_verdict: true
-  - experiment_id: exp9214-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9214 skipped in V784.
-    retire_if_same_verdict: true
-  - experiment_id: exp9200-logits-b
-    verdict: complete_blocked_declared_gate
-    addressed_by: Retain prior failure. Exp9289 executes only after Exp9283 source_ready_score==1 and Exp9287 logit_runtime_ready_score==1
-      and shard_feasible_score==1.
-    retire_if_same_verdict: true
-  - experiment_id: exp9185-logits-b
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. V790 remediates all five Exp9271 shard defects and qualifies full validation before
-      shard B collection.
-    retire_if_same_verdict: true
-  - experiment_id: exp9171-logits-b
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
-      teacher-forced forwards.
-    retire_if_same_verdict: true
-  - experiment_id: exp9157-logits-b
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9289 uses measured shard budgets from Exp9287 with per-qid checkpointing.
-    retire_if_same_verdict: true
-- id: exp10146-musr-admission
-  title: 'Exp10146: Admit all 300 unexposed TAUR-Lab/MuSR long-context items from Exp10145 single shard, cold-recompute 30
-    raw .npy pairs in float64 (<=1e-12), derive HalluField (2509.10753), Fes proxy (2606.19404), TECP (2509.00461), top-5
-    rank-gap (2612.12950), and SHIFT-JEV consistency features (2610.34329) with label_access_count=0'
+- id: exp10157-musr-prospective-energy
+  title: 'Exp10157: Cleanly fit and seal 31 prospective TAUR-Lab/MuSR item arms (fixing Exp10147 missing duration_s with <=1e-12
+    diagnostic parity + CIC 2607.04430 + SHIFT-JEV 2610.34329 + GeoCA + TECP + CPR + CompCRC + 20 zero-shot transfer heads)
+    strictly on retained Exp10146 TRAIN120/CAL90 (test_label_access_count=0)'
   phase: 2
   track: verification
   priority: high
   requires_gpu: false
   max_turns: 50
-  estimated_wall_time_min: 10
+  estimated_wall_time_min: 14
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10146_v854_musr_admission.json
-  inference_substrate_class: no_model_load
-  MODEL_SPECS: []
-  model: gpt-6.1-sol
-  agent_type: codex
-  gated_on:
-  - upstream: exp10143-contract
-    artifact_field: v853_musr_cohort_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10145-musr-logits-a
-    artifact_field: musr_logits_a_ready_score
-    op: ==
-    value: 1
-  prompt: 'CONTEXT:
-
-
-    Exp10141 sealed 300 unique-narrative TAUR-Lab/MuSR items (TRAIN120/CAL90/TEST90, 99.67% >512 tokens, evaluator_vault_unopened=true).
-    Exp10145 collected deterministic Zero-Shift C2 logits and 30 raw float32 .npy audit pairs across all 300 items.
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/mmlu_admission_10134.py (READ-ONLY)
-
-    - scripts/experiments/experiment_10134_v853_mmlu_admission.py (READ-ONLY)
-
-    - tests/python/test_mmlu_admission_10134.py (READ-ONLY)
-
-    - results/experiment_10141_v853_musr_cohort_authority.json (READ-ONLY)
-
-    - results/experiment_10145_v854_musr_logits_a.json (READ-ONLY)
-
-
-    TASK:
-
-
-    Authenticate Exp10141 and Exp10145 SHA256 references, admit all 300 TAUR-Lab/MuSR items, cold-recompute all 30 raw .npy
-    pairs in float64 verifying <=1e-12 max abs error, derive HalluField thermo-stability features (2509.10753), Fes spectral/entropy
-    proxy (2606.19404, explicitly disclosing frozen logit space with attention_spectra_used=false), TECP token-entropy (2509.00461),
-    top-5 rank-gap (2612.12950), and SHIFT-JEV consistency features (2610.34329), and publish hashed TRAIN120/CAL90/TEST90
-    feature views with label_access_count=0 and evaluator_vault_unopened=true.
-
-
-    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
-
-
-    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
-    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
-    shared module.
-
-
-    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
-    every timeout). health_run never changes a gate, verdict, or readiness score.
-
-
-    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
-    is the sole timing gate).
-
-
-    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
-    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
-
-
-    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
-
-
-    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
-    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
-    heartbeat intervals so no silence gap approaches 600s.
-
-
-    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
-    tool call stalls.
-
-
-    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
-
-
-    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
-    sentences, <=20 words per instruction, plain words, no emojis).
-
-
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print("[exp10146] phase=...", flush=True)`) at every phase boundary, before and after
-    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
-
-    2. Write openspec/capabilities/v854-musr-admission-10146/spec.md (REQ-V854-MUSR-ADMIT-1..5, SCENARIO-V854-MUSR-ADMIT-1..5).
-
-    3. Implement musr_admission_10146.py, experiment_10146_v854_musr_admission.py, and test_musr_admission_10146.py (100.0%
-    owned coverage).
-
-    4. Run 30-pair float64 cold recompute (<=1e-12), verify 300/300 coverage (TRAIN120/CAL90/TEST90), and write hashed sidecars.
-
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10146_v854_musr_admission.json.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    experiment_id (10146), task_id ("exp10146-musr-admission"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10146), reproducibility_checksum, inference_substrate ("cpu_authenticated_frozen_logits_float64_reduction"),
-    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), label_access_count
-    (0), evaluator_vault_unopened (true), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference,
-    runner_identity, health_run, musr_admission_ready_score, admitted_item_count (300), raw_pair_recompute_count (30), raw_pair_max_abs_error,
-    admitted_features_reference, hallufield_feature_summary, fes_proxy_feature_summary, tecp_feature_summary, shift_jev_feature_summary,
-    rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
-
-
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10146_v854_musr_admission.py
-    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
-  prior_failures:
-  - experiment_id: exp10125-mmlu-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V852, Exp10125 (results/experiment_10125_mmlu_admission.json, sha256:4bf713eacef990a9622cc35f0a3af67be46e9a3d7ecee2abbc85876037d2bfcc)
-      pre-gate blocked solely on exp10123-mmlu-logits-b.mmlu_logits_b_ready_score==0.0 (from Exp10123's flag_count==0 verifier_check
-      bug). Exp10134 combines retained passed Shards A (Exp10122) and C (Exp10124) with cleanly fixed Shard B (Exp10133) to
-      admit all 900 cais/mmlu items.
-    retire_if_same_verdict: true
-  - experiment_id: exp10054-ai2science-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V847, Exp10054 did not run because Exp10048 blocked on the 3-char train SHA256 typo, cascade-blocking
-      Exp10052-Exp10053. Exp10062 fixes the digest programmatically and unblocks Exp10066-Exp10068.
-    retire_if_same_verdict: true
-  - experiment_id: exp9999-wiki-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V843, Exp9999 pre-gate blocked cleanly with zero wasted compute because Exp9996-Exp9998 disqualified
-      solely on top-level slice_start/slice_end TAUTOLOGY flags. Exp10011 gates on TAUTOLOGY-clean V844 Shards A/B/C (Exp10008-Exp10010)
-      and retained passed Exp9994 cohort authority.
-    retire_if_same_verdict: true
-  - experiment_id: exp9972-acl-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V841, exp9972-acl-admission was pre-emptively skipped by the conductor (zero GPU/CPU waste) because upstream
-      exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official) != 78 check
-      (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
-      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9945-mmlupro-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V839, Exp9945 pre-gate blocked cleanly because Exp9942-Exp9944 disqualified solely on V839's overly strict
-      verifier_check rejecting info-only max_severity=0 on bit-exact 0.0 spot-check error. V840 Exp9954-Exp9956 enforce the
-      unified verifier_check predicate, unblocking Exp9957.
-    retire_if_same_verdict: true
-  - experiment_id: exp9788-halueval-admission
-    verdict: complete_null_v827_halueval_admission
-    addressed_by: In V827, Exp9788 (sha256:44868fdf6b91731c70830bab0bd678aeb948bcce3775747ef5ca1275a9f6593c) admitted all
-      900 items and cold-recomputed all 90 archived raw .npy logit pairs with max_abs_recompute_diff=0.0, label_access_count=0,
-      100.0 percent coverage (249/249), and passing owned_pytest/ruff/format/mypy/spec/cold_replay. It returned admission_ready_score=0
-      solely because candidate.json set MODEL_SPECS=[] without target_model, triggering adversarial_verify WARN METHODOLOGY_MISSING.
-      Exp9797 explicitly sets target_model='not_applicable_no_model_load' alongside MODEL_SPECS=[], checks adversarial_verify
-      via verifier_check (max_severity==0), and cross-checks 0.0 feature parity against Exp9788.
-    retire_if_same_verdict: true
-  - experiment_id: exp9779-halueval-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V826, Exp9779 (results/experiment_9779_halueval_admission.json, sha256:4045073b87c388b18074d8ad286cba14d94d97f4c9bfabce2cd43551838145bb)
-      blocked solely on exp9776-halueval-logits-a.logits_a_ready_score==0 (caused by halueval_logits_a_9776.py:849 checking
-      exit_code==0 on info-only adversarial_verify output), while Shards B (Exp9777) and C (Exp9778) both passed. Exp9788
-      consumes Exp9786's clean Shard A (with verifier_check) alongside retained Exp9777 Shard B and Exp9778 Shard C.
-    retire_if_same_verdict: true
-  - experiment_id: exp9767-halueval-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V825, Exp9767 was pre-emptively skipped because Shards A-C (Exp9764-Exp9766) were gate-blocked by Exp9761.
-      V826 Exp9774 closes the L_pad=512 CPU/feature parity wall and Exp9776-Exp9778 collect all 900 dual-pass items.
-    retire_if_same_verdict: true
-  - experiment_id: exp9741-ragtruth-admission
-    verdict: complete_blocked_conductor_skip
-    addressed_by: In V823, Exp9741 was pre-emptively skipped when Exp9739/Exp9740 gate-blocked on Exp9736/Exp9738. V824 closes
-      both prerequisites in Exp9748 and Exp9750 and admits all three balanced 100-qid shards (Exp9751-Exp9753).
-    retire_if_same_verdict: true
-  - experiment_id: exp9717-logit-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V821, Exp9717 was pre-emptively gate-blocked after Exp9714-Exp9716 blocked on Exp9712. Exp9724 closes
-      Exp9712's single CPU-alignment residual, unlocking Exp9726-Exp9729.
-    retire_if_same_verdict: true
-  - experiment_id: exp9705-logit-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V820, exp9705-logit-admission pre-emptively skipped behind exp9702/exp9703/exp9704 after Exp9700 returned
-      logit_runtime_ready_score=0. Exp9712 fixes the sporadic L_pad=256 CUDA Graph/fused-cache glitch to unlock Exp9714-Exp9716
-      and Exp9717.
-    retire_if_same_verdict: true
-  - experiment_id: exp9693-logit-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V819, exp9693-logit-admission was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
-      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9702-Exp9704 and exact 900-answer admission
-      in Exp9705.
-    retire_if_same_verdict: true
-  - experiment_id: exp9680-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V818, exp9680-logit-admission was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
-      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
-      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
-      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
-    retire_if_same_verdict: true
-  - experiment_id: exp9667-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V817, pre-emptively skipped behind Exp9664-Exp9666/Exp9661. Unblocked in V818 once Exp9674/Exp9676 qualify
-      single-pass n_batch=1024 qwen35 runtime and Shards A/B/C complete.
-    retire_if_same_verdict: true
-  - experiment_id: exp9654-logit-admission
-    verdict: blocked_gate_check_failed
-    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
-      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
-      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
-      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
-    retire_if_same_verdict: true
-  - experiment_id: exp9641-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V815, exp9641-logit-admission cascade-skipped after Exp9637 returned logit_runtime_ready_score=0 on qwen35
-      serial-vs-chunk128 parity. V816 fixes runtime qualification via Exp9648+Exp9650 so Exp9651-Exp9653 collect all 900 answers
-      for Exp9654.
-    retire_if_same_verdict: true
-  - experiment_id: exp9627-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V814, exp9627-logit-admission cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
-      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
-      unblocking Phase 2-4 execution cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9613-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
-      experiments_completed=0, timing_integrity_mismatch=true), exp9613-logit-admission cascade-skipped after ungated exp9605-contract
-      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
-      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
-      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
-    retire_if_same_verdict: true
-  - experiment_id: exp9599-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
-      exp9599-logit-admission cascade-skipped behind exp9596-logits-a, exp9597-logits-b, and exp9598-logits-c. V813 unblocks
-      Phase 1-2 first.
-    retire_if_same_verdict: true
-  - experiment_id: exp9585-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V811, Exp9585 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
-      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
-      --no-cov, max_workers=12).
-    retire_if_same_verdict: true
-  - experiment_id: exp9571-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V810, exp9571-logit-admission cascade-skipped solely because upstream shards exp9568-exp9570 were blocked
-      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9585.
-    retire_if_same_verdict: true
-  - experiment_id: exp9557-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V809, exp9557-logit-admission cascade-skipped solely because upstream logit shards exp9554-exp9556 were
-      blocked by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9571.
-    retire_if_same_verdict: true
-  - experiment_id: exp9543-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V808, exp9543-logit-admission cascade-skipped solely because exp9535-contract disqualified on 3 uncovered
-      Attempt-1 CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight
-      100% CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
-      exp9557-logit-admission.
-    retire_if_same_verdict: true
-  - experiment_id: exp9529-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V807, exp9529-logit-admission cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
-      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
-      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
-      pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9515-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V806, exp9515-logit-admission cascade-skipped after exp9507-contract disqualified solely on 2 Victris
-      shards run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage
-      tracing so all 23 consumer shards pass and unblock Phase 2-4.
-    retire_if_same_verdict: true
-  - experiment_id: exp9501-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V805, exp9501-logit-admission skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
-      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
-      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
-      pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9487-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V804, exp9487-logit-admission pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
-      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
-      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
-      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
-      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
-      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
-      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
-      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
-      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
-      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
-      ucla-mobility/EnerGS).
-    retire_if_same_verdict: true
-  - experiment_id: exp9473-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V803, exp9473-logit-admission was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
-      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
-      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
-      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
-      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
-      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
-      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
-      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
-      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
-      GPU-CFR, and cpennetier/spectral-graph-diffusion).
-    retire_if_same_verdict: true
-  - experiment_id: exp9459-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V802, exp9459-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
-      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
-      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
-      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
-      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
-      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
-      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
-      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
-      / frankenjax / isax / energy-transformer leads).
-    retire_if_same_verdict: true
-  - experiment_id: exp9445-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V801, exp9445-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
-      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
-      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
-      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
-      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
-      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
-      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
-      and Logical Intelligence Kona/Aleph).
-    retire_if_same_verdict: true
-  - experiment_id: exp9431-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V800, exp9431-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
-      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
-      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
-      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
-      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
-      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
-      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
-      edisanch/extropic-thrml-exploration).
-    retire_if_same_verdict: true
-  - experiment_id: exp9417-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V799, exp9417-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
-      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
-      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
-      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
-      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
-      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
-      ferrotherm Rust Ising, KAMoE JAX).
-    retire_if_same_verdict: true
-  - experiment_id: exp9403-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V798, exp9403-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
-      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
-      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
-      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
-      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
-      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
-      FPGA-ASIC Ising co-design).
-    retire_if_same_verdict: true
-  - experiment_id: exp9389-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V797, exp9389-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
-      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
-      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
-      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
-      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
-    retire_if_same_verdict: true
-  - experiment_id: exp9375-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V796, exp9375-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
-      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
-      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
-      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
-    retire_if_same_verdict: true
-  - experiment_id: exp9361-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V795, exp9361-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
-      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
-      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
-      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
-      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
-    retire_if_same_verdict: true
-  - experiment_id: exp9347-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: In V794, exp9347-logit-admission never executed (experiments_completed=0) because the 39-file uncommitted
-      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
-      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
-      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
-      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
-      2602.23455).
-    retire_if_same_verdict: true
-  - experiment_id: exp9333-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: exp9333-logit-admission pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
-      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
-      exp9347-logit-admission.
-    retire_if_same_verdict: true
-  - experiment_id: exp9305-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Exp9305 skipped in V791; V792 Exp9311 cleared 14/14 consumer shards and V793 fixes contract parity so Exp9325-Exp9332
-      unblock exact 900-answer admission.
-    retire_if_same_verdict: true
-  - experiment_id: exp9291-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Cohort admission never executed in V790.
-    retire_if_same_verdict: true
-  - experiment_id: exp9277-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Exp9277 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
-      so Exp9288-Exp9290 feed Exp9291.
-    retire_if_same_verdict: true
-  - experiment_id: exp9263-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9263 skipped in V788.
-    retire_if_same_verdict: true
-  - experiment_id: exp9235-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9235 skipped in V786.
-    retire_if_same_verdict: true
-  - experiment_id: exp9216-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9216 skipped in V784.
-    retire_if_same_verdict: true
-  - experiment_id: exp9202-logit-admission
-    verdict: complete_blocked_declared_gate
-    addressed_by: Retain prior failure. Exp9291 gates on all three V790 shard readiness scores.
-    retire_if_same_verdict: true
-  - experiment_id: exp9187-logit-admission
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9291 admits exactly 900 answers / 300 qids without dropping or substituting rows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9173-logit-admission
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9291 retains separate static TRAIN150 and online TRAIN100 views plus token-entropy
-      sequences for CES.
-    retire_if_same_verdict: true
-  - experiment_id: exp9159-logit-admission
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9291 cold-recomputes raw-vector statistics and verifies exact model custody hashes.
-    retire_if_same_verdict: true
-- id: exp10147-musr-prospective-energy
-  title: 'Exp10147: Fit and seal 31 prospective TAUR-Lab/MuSR item arms (11 in-domain incl. HalluField + 20 zero-shot transfer
-    heads Exp10135 cais/mmlu through Exp9799 General) strictly on TRAIN120/CAL90 with SHIFT-JEV (2610.34329), GeoCA (2604.27914),
-    TECP (2509.00461), CPR (2605.08077), CompCRC, and Pure-CAL90 FST-CP before TEST90 access'
-  phase: 3
-  track: verification
-  priority: high
-  requires_gpu: false
-  max_turns: 50
-  estimated_wall_time_min: 10
-  per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10147_v854_musr_prospective_energy.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10157_v855_musr_prospective_energy.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp10146-musr-admission
-    artifact_field: musr_admission_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_admission_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - upstream: exp10155-contract
     artifact_field: static_methods_ready_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id001
+    upstream: exp10155-contract
     artifact_field: v853_mmlu_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id002
+    upstream: exp10155-contract
     artifact_field: v851_ragtruth_qa_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id003
+    upstream: exp10155-contract
     artifact_field: v850_ragtruth_summary_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id004
+    upstream: exp10155-contract
     artifact_field: v849_ragtruth_data2txt_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id005
+    upstream: exp10155-contract
     artifact_field: v848_ai2science_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id006
+    upstream: exp10155-contract
     artifact_field: v846_codeagent_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id007
+    upstream: exp10155-contract
     artifact_field: v845_truthfulqa_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id008
+    upstream: exp10155-contract
     artifact_field: v844_wiki_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id009
+    upstream: exp10155-contract
     artifact_field: v842_acl_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id010
+    upstream: exp10155-contract
     artifact_field: v840_mmlupro_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id011
+    upstream: exp10155-contract
     artifact_field: v838_nlifever_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id012
+    upstream: exp10155-contract
     artifact_field: v837_tool_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id013
+    upstream: exp10155-contract
     artifact_field: v836_readme_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id014
+    upstream: exp10155-contract
     artifact_field: v835_summ_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id015
+    upstream: exp10155-contract
     artifact_field: v834_gsmplus_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id016
+    upstream: exp10155-contract
     artifact_field: v833_prmbench_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id017
+    upstream: exp10155-contract
     artifact_field: v831_fever_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id018
+    upstream: exp10155-contract
     artifact_field: v830_qa_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id019
+    upstream: exp10155-contract
     artifact_field: v829_dialogue_heads_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
+  - &id020
+    upstream: exp10155-contract
     artifact_field: v828_general_heads_retained_score
     op: ==
     value: 1
   prompt: 'CONTEXT:
 
 
-    Exp10146 admitted all 300 TAUR-Lab/MuSR items (TRAIN120/CAL90/TEST90, 99.67% >512 tokens, evaluator_vault_unopened=true).
-    This task fulfills CLAUDE.md Energy-Based Calibrated-Decision Training Floor strictly on TRAIN120/CAL90, sealing all 31
-    prospective arms (11 in-domain + 20 zero-shot transfer heads including V853 Exp10135 cais/mmlu) before Exp10149 opens
-    TEST90.
+    V854 Exp10146 cleanly admitted all 300 TAUR-Lab/MuSR items (sha256:2908cfb25c851d68f9ffc1563a214daf8a82b47432fb9962ea22057104488a34,
+    30 raw .npy pairs <=1e-12, label_access_count=0, evaluator_vault_unopened=true). V854 Exp10147 (sha256:fe368a52f2bc3c4494cfe193735b98c9d2578fe25ac06f66157231b33f11b8f9)
+    passed 9 of 10 gates cleanly (100.0% coverage across 458/458 statements, cold_replay exit 0, row_lint exit 0, test_label_access_count=0,
+    fitted_heads sha256:0f9c26712219a9755b2fc4ab9b07bce201040c6ccb42da600db10cde87241dbd) and disqualified solely on verifier_check
+    METHODOLOGY_MISSING because top-level duration_s was omitted. Exp10157 closes this cleanly with top-level positive float
+    duration_s > 0, synthetic missing-duration_s fail-closed unit testing, <=1e-12 parity verification against diagnostic
+    Exp10147 fitted_heads.json on matching heads, and CIC provable-alignment abstention (arXiv:2607.04430) alongside SHIFT-JEV
+    (2610.34329), GeoCA, TECP, CPR, and CompCRC.
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/reporting/mmlu_prospective_energy_10135.py (READ-ONLY)
+    - python/carnot/reporting/musr_prospective_energy_10147.py (READ-ONLY)
 
-    - scripts/experiments/experiment_10135_v853_mmlu_prospective_energy.py (READ-ONLY)
+    - scripts/experiments/experiment_10147_v854_musr_prospective_energy.py (READ-ONLY)
 
-    - tests/python/test_mmlu_prospective_energy_10135.py (READ-ONLY)
+    - tests/python/test_musr_prospective_energy_10147.py (READ-ONLY)
 
     - results/experiment_10146_v854_musr_admission.json (READ-ONLY)
 
@@ -2043,13 +1094,15 @@ tasks:
     TASK:
 
 
-    Fit 11 in-domain calibrated decision heads strictly on TRAIN120 (localized_contrastive_energy, probability_length_rich,
-    combined_rich, legacy_raw_energy, cgm_semantic_energy, cgm_prob_control, touckan_energy, spilled_energy_control, rank_gap_energy,
-    hallufield_thermo_energy, fes_proxy_energy) and evaluate 20 frozen zero-shot transfer heads (Exp10135 cais/mmlu through
-    Exp9799 General, zero refitting) for 31 total arms. Calibrate SHIFT-JEV certified abstention (arXiv:2610.34329, Learn-then-Test
-    threshold selection on Pure-CAL90), GeoCA (2604.27914), TECP (2509.00461), CPR (2605.08077), CompCRC (2611.11114), SCoRE,
-    SCOPE, SCRC-I, BB-CRC, BCEA, Betting e-CRC, SLICE, and Pure-CAL90 FST-CP strictly on CAL90. Keep TEST90 labels strictly
-    unopened (evaluator_vault_unopened=true). Seal fitted_heads.json and sealed_predictions.json with SHA256 digests.
+    Fulfill the Energy-Based Calibrated-Decision Training Floor strictly on retained Exp10146 TAUR-Lab/MuSR TRAIN120/CAL90
+    (test_label_access_count=0, evaluator_vault_unopened=true) as new V855-owned files only (openspec/capabilities/v855-musr-prospective-energy-10157/spec.md,
+    musr_prospective_energy_10157.py, experiment_10157_v855_musr_prospective_energy.py, test_musr_prospective_energy_10157.py).
+    Fit and seal all 31 prospective TAUR-Lab/MuSR item arms (11 in-domain incl. localized_contrastive_energy, probability_length_rich,
+    combined_rich, cgm_semantic_energy, cgm_prob_control, hallufield_thermo_energy, touckan_energy + 20 zero-shot transfer
+    heads from Exp10135 cais/mmlu through Exp9799 General), calibrate CIC (2607.04430), SHIFT-JEV (2610.34329), GeoCA (2604.27914),
+    TECP (2509.00461), CPR (2605.08077), CompCRC, FST-CP, e-CRC, and SLICE strictly on Pure-CAL90, verify <=1e-12 numerical
+    parity on matching fitted heads against diagnostic Exp10147 fitted_heads.json, emit positive finite float duration_s >
+    0, and publish SHA256-hashed fitted_heads.json and sealed_predictions.json.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -2070,8 +1123,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -2093,44 +1146,57 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10147] phase=...", flush=True)`) at every phase boundary, before and after
+    1. Emit a flushed progress line (`print("[exp10157] phase=...", flush=True)`) at every phase boundary, before and after
     every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Write openspec/capabilities/v854-musr-prospective-10147/spec.md (REQ-V854-MUSR-PROSP-1..5, SCENARIO-V854-MUSR-PROSP-1..5).
+    2. Write spec.md (REQ-V855-MUSR-STATIC-1..6, SCENARIO-V855-MUSR-STATIC-1..6).
 
-    3. Implement musr_prospective_energy_10147.py, experiment_10147_v854_musr_prospective_energy.py, and test_musr_prospective_energy_10147.py
-    (100.0% owned coverage, strict zero TEST90 access).
+    3. Implement musr_prospective_energy_10157.py, experiment_10157_v855_musr_prospective_energy.py, and test_musr_prospective_energy_10157.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus synthetic missing-duration_s fail-closed test
+    against scripts/adversarial_verify.py --json, all 4 verifier_check branches, strict row_lint, cold replay).
 
-    4. Fit 11 in-domain heads on TRAIN120, apply 20 frozen transfer heads, calibrate SHIFT-JEV/GeoCA/TECP/CPR/full conformal
-    suite on Pure-CAL90, and write SHA256-sealed fitted_heads and predictions.
+    4. Fit and seal all 31 arms strictly on TRAIN120/CAL90, verify <=1e-12 diagnostic parity vs Exp10147 fitted_heads.json,
+    verify test_label_access_count=0 and evaluator_vault_unopened=true, and save <10 MB primary JSON via sidecars.
 
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10147_v854_musr_prospective_energy.json.
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10157_v855_musr_prospective_energy.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10147), task_id ("exp10147-musr-prospective-energy"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10147), reproducibility_checksum, inference_substrate ("cpu_fitted_selectors_on_authenticated_frozen_logits"),
-    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), evaluator_vault_unopened
-    (true), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run,
-    musr_static_predictions_ready_score, arm_count (31), in_domain_arm_count (11), zero_shot_transfer_arm_count (20), fitted_heads_reference,
-    sealed_predictions_reference, shift_jev_calibration_summary, geoca_calibration_summary, tecp_calibration_summary, cpr_calibration_summary,
-    conformal_policy_summary, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
+    experiment_id (10157), task_id ("exp10157-musr-prospective-energy"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class ("null"), random_seed (10157), reproducibility_checksum, duration_s, inference_substrate
+    ("no_model_load_musr_prospective_static_v855"), inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model,
+    generated_tokens (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity,
+    health_run, musr_static_predictions_ready_score, arm_count (31), in_domain_arm_count (11), zero_shot_transfer_arm_count
+    (20), diagnostic_exp10147_max_abs_diff, test_label_access_count (0), evaluator_vault_unopened (true), fitted_heads_reference,
+    sealed_predictions_reference, cic_calibration_summary, shift_jev_calibration_summary, geoca_calibration_summary, tecp_calibration_summary,
+    cpr_calibration_summary, conformal_policy_summary, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10147_v854_musr_prospective_energy.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10157_v855_musr_prospective_energy.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
+  - &id021
+    experiment_id: exp10147-musr-prospective-energy
+    verdict: complete_disqualified_v854_musr_prospective_static
+    addressed_by: 'In V854, Exp10147 (results/experiment_10147_v854_musr_prospective_energy.json, sha256:fe368a52f2bc3c4494cfe193735b98c9d2578fe25ac06f66157231b33f11b8f9)
+      passed 9 of 10 gates cleanly (100.0% owned coverage across 458/458 statements, cold_replay exit 0, row_lint exit 0,
+      test_label_access_count=0, evaluator_vault_unopened=true) and disqualified solely on verifier_check (METHODOLOGY_MISSING
+      warn: Compute-bound artifact missing: duration_s. Methodology unverifiable.) because top-level duration_s was omitted.
+      V855 requires top-level positive float duration_s > 0 in every task artifact and enforces owned unit tests verifying
+      both duration_s > 0 passes and synthetic missing-duration_s fails closed under scripts/adversarial_verify.py --json.'
+    retire_if_same_verdict: true
   - experiment_id: exp10126-mmlu-prospective-energy
     verdict: blocked_gate_check_failed
     addressed_by: In V852, Exp10126 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
@@ -2445,525 +1511,45 @@ tasks:
     verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
     addressed_by: Retain prior failure. Exp9292 runs on CPU without LLM calls once admitted features exist.
     retire_if_same_verdict: true
-- id: exp10148-musr-shifted-self-learning
-  title: 'Exp10148: Run TAUTOLOGY-clean causal delayed-block FR-11 shifted continuous self-learning with ZERO runtime confound
-    (V853 cais/mmlu Zero-Shift C2 reasoning MCQA prior vs V850 RAGTruth/Summary Zero-Shift C2 long-context narrative prior
-    -> TAUR-Lab/MuSR Zero-Shift C2 STREAM120, 4 blocks of 30) with KAN-CL (2605.12306), non-interfering COP (2512.07770) /
-    OCIRA (2511.04275) / SHIFT-JEV (2610.34329) / ExAUL / GeoCA shadows (0.0 diff), and real E2E-020 exit-73 recovery'
-  phase: 3
-  track: self_learning
-  priority: high
-  requires_gpu: false
-  max_turns: 50
-  estimated_wall_time_min: 8
-  per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10148_v854_musr_shifted_self_learning.json
-  inference_substrate_class: no_model_load
-  MODEL_SPECS: []
-  model: sonnet
-  agent_type: claude
-  gated_on:
-  - upstream: exp10146-musr-admission
-    artifact_field: musr_admission_ready_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: online_methods_ready_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v853_mmlu_heads_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v850_ragtruth_summary_heads_retained_score
-    op: ==
-    value: 1
-  prompt: 'CONTEXT:
-
-
-    V853 Exp10136 compared same-domain cross-runtime MMLU-Pro C0 vs cross-domain same-runtime RAGTruth/QA C2 onto cais/mmlu
-    C2. Now Carnot has BOTH a reasoning-MCQA C2 prior (V853 Exp10135 cais/mmlu Zero-Shift C2) AND a long-context >512-token
-    narrative-synthesis C2 prior (V850 Exp10098 RAGTruth/Summary Zero-Shift C2). Comparing those two priors onto TAUR-Lab/MuSR
-    Zero-Shift C2 STREAM120 (120 items = 4 delayed blocks of 30) cleanly disentangles task structure (reasoning MCQA) from
-    long-context narrative format (>512 tokens) with ZERO runtime confound.
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/mmlu_shifted_self_learning_10136.py (READ-ONLY)
-
-    - scripts/experiments/experiment_10136_v853_mmlu_shifted_self_learning.py (READ-ONLY)
-
-    - tests/python/test_mmlu_shifted_self_learning_10136.py (READ-ONLY)
-
-    - results/experiment_10146_v854_musr_admission.json (READ-ONLY)
-
-
-    TASK:
-
-
-    Run deterministic causal delayed-block FR-11 shifted continuous self-learning on TAUR-Lab/MuSR TRAIN120 (STREAM120: 4
-    blocks of 30) comparing V853 cais/mmlu C2 prior vs V850 RAGTruth/Summary C2 prior across frozen, KAN-CL (2605.12306),
-    spline-refit, and matched probability controls. Attach five strictly non-interfering online diagnostic shadows (shadow_interference_max_abs_diff=0.0):
-    COP distribution-informed online conformal (arXiv:2512.07770), OCIRA retrospective conformal adjustment (arXiv:2511.04275),
-    SHIFT-JEV drift-triggered abstention (arXiv:2610.34329), ExAUL (2506.14067), and GeoCA (2604.27914). Verify real E2E-020
-    process-restart recovery (forced exit code 73 mid-stream with 0.0 recovery diff). Keep TEST90 strictly unopened (evaluator_vault_unopened=true)
-    and seal online predictions with SHA256 digests.
-
-
-    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
-
-
-    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
-    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
-    shared module.
-
-
-    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
-    every timeout). health_run never changes a gate, verdict, or readiness score.
-
-
-    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
-    is the sole timing gate).
-
-
-    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
-    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
-
-
-    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
-
-
-    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
-    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
-    heartbeat intervals so no silence gap approaches 600s.
-
-
-    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
-    tool call stalls.
-
-
-    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
-
-
-    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
-    sentences, <=20 words per instruction, plain words, no emojis).
-
-
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print("[exp10148] phase=...", flush=True)`) at every phase boundary, before and after
-    every subprocess, inside block loops, and between <=200-line file chunks.
-
-    2. Write openspec/capabilities/v854-musr-shifted-self-learning-10148/spec.md (REQ-V854-MUSR-SL-1..5, SCENARIO-V854-MUSR-SL-1..5).
-
-    3. Implement musr_shifted_self_learning_10148.py, experiment_10148_v854_musr_shifted_self_learning.py, and test_musr_shifted_self_learning_10148.py
-    (100.0% owned coverage, 0.0 shadow interference, E2E-020 exit-73 test).
-
-    4. Run STREAM120 (4 blocks of 30) with both C2 priors, verify E2E-020 exit-73 recovery (0.0 diff), and seal TEST90 predictions.
-
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10148_v854_musr_shifted_self_learning.json.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    experiment_id (10148), task_id ("exp10148-musr-shifted-self-learning"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class ("null"), random_seed (10148), reproducibility_checksum, inference_substrate ("deterministic_cpu_cached_logit_spline_adaptation"),
-    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), evaluator_vault_unopened
-    (true), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run,
-    musr_online_predictions_ready_score, stream_item_count (120), block_count (4), shadow_interference_max_abs_diff (0.0),
-    e2e_020_recovery_exit_code (73), e2e_020_recovery_max_abs_diff (0.0), cop_shadow_summary, ocira_shadow_summary, shift_jev_shadow_summary,
-    exaul_shadow_summary, geoca_shadow_summary, sealed_online_predictions_reference, rows, per_unit_rows, owned_statement_coverage,
-    gate_check_summary.
-
-
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10148_v854_musr_shifted_self_learning.py
-    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
-  prior_failures:
-  - experiment_id: exp10127-mmlu-shifted-self-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V852, Exp10127 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
-      bug. Exp10136 runs on cleanly admitted Exp10134 (900 cais/mmlu items) and adds non-interfering ExAUL (2506.14067) and
-      GeoCA (2604.27914) online shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp10056-ai2science-shifted-self-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V847, Exp10056 did not run because Exp10048 blocked on the 3-char train SHA256 typo. Exp10062-Exp10068
-      unblock admission and Exp10070 adds SCRC-I, CTRC, and CSA Ville e-process shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp10001-wiki-shifted-self-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V843, Exp10001 pre-gate blocked cleanly because Exp9996-Exp9998 disqualified on top-level slice_start/slice_end
-      TAUTOLOGY flags. Exp10013 gates on TAUTOLOGY-clean V844 admission (Exp10011) and retained V831 FEVER + V842 ACL authorities
-      in Exp10006.
-    retire_if_same_verdict: true
-  - experiment_id: exp9974-acl-shifted-self-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V841, exp9974-acl-shifted-self-learning was pre-emptively skipped by the conductor (zero GPU/CPU waste)
-      because upstream exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official)
-      != 78 check (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
-      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9921-tool-shifted-self-learning
-    verdict: complete_null_v837_tool_shifted_learning
-    addressed_by: In V837, Exp9921 (results/experiment_9921_v837_tool_shifted_self_learning.json, sha256:874563d98a3fd8058516a9414707fe58e37beec7468a33001759db9d55101a84)
-      passed all owned functional/coverage/recovery checks but was marked disposition='blocked' in Exp9925 because three top-level
-      numeric fields (label_access_count=360.0, stream_items=360.0, stream_item_count=360.0) triggered CRITICAL TAUTOLOGY
-      in adversarial_verify.py. Exp9934 eliminates duplicate top-level numeric aliases (keeping only top-level label_access_count
-      while nesting stream_schedule block_count=12 and block_size=30), enforces scripts/adversarial_verify.py --json max_severity==0
-      BEFORE publication, and tests same-domain pure-regime-shift (V831 FEVER Contradiction -> V838 NLI-FEVER NEI) plus extrinsic
-      warm-start (V835 Summ -> NEI).
-    retire_if_same_verdict: true
-  - experiment_id: exp9790-shifted-stream-self-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V827, Exp9790 was gate-blocked solely because Exp9788 set admission_ready_score=0 on an omitted target_model
-      warning. Exp9797 fixes target_model provenance cleanly, unblocking Exp9800.
-    retire_if_same_verdict: true
-  - experiment_id: exp9769-shifted-stream-self-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V825, Exp9769 was pre-emptively skipped because Exp9767 was blocked upstream by Exp9761. V826 Exp9774+Exp9776-Exp9779
-      supply the admitted 900-item HaluEval/general dual-pass stream cleanly, and Exp9781 owns its local cohort/decision helpers
-      so it never imports Exp9780.
-    retire_if_same_verdict: true
-  - experiment_id: exp9743-lowdim-delayed-learning
-    verdict: complete_blocked_conductor_skip
-    addressed_by: In V823, Exp9743 was skipped upstream of Exp9741. V824 unblocks admission via Exp9748 and Exp9750-Exp9754
-      and adds non-interfering 2609.30811/2602.20151/2512.09850/2603.24704 shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9719-delayed-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V821, Exp9719 was pre-emptively gate-blocked behind Exp9717/Exp9712. Exp9724 resolves Exp9712's single
-      CPU-alignment residual, unlocking Exp9726-Exp9731.
-    retire_if_same_verdict: true
-  - experiment_id: exp9707-delayed-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V820, exp9707-delayed-learning pre-emptively skipped behind exp9705-logit-admission after Exp9700 returned
-      logit_runtime_ready_score=0. Exp9712 resolves L_pad=256 CUDA determinism to unlock Exp9714-Exp9717 and Exp9719.
-    retire_if_same_verdict: true
-  - experiment_id: exp9695-delayed-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V819, exp9695-delayed-learning was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
-      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9705 admission and Exp9707 continuous delayed
-      self-learning with Continual Calibration (2604.23987), Ledger (2609.06921), and Verify-to-Amplify (2603.03538) shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9682-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V818, exp9682-delayed-learning was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
-      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
-      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
-      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
-    retire_if_same_verdict: true
-  - experiment_id: exp9669-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V817, pre-emptively skipped behind Exp9667/Exp9661. Unblocked in V818 once Exp9674-Exp9680 admit the
-      900-answer single-pass cohort; adds non-interfering ORCA (2604.01170), Delayed Verification Instability (2606.27409),
-      and Conformal Error Attribution shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9656-delayed-learning
-    verdict: blocked_gate_check_failed
-    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
-      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
-      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
-      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
-    retire_if_same_verdict: true
-  - experiment_id: exp9643-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V815, exp9643-delayed-learning cascade-skipped behind Exp9637's qwen35 parity block. V816 unblocks runtime
-      qualification via Exp9648+Exp9650 and cohort admission in Exp9654 before Exp9656 runs.
-    retire_if_same_verdict: true
-  - experiment_id: exp9629-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V814, exp9629-delayed-learning cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test
-      timeout. In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY
-      (current_milestone_only_v1), unblocking Phase 2-4 execution cleanly.
-    retire_if_same_verdict: true
-  - experiment_id: exp9615-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
-      experiments_completed=0, timing_integrity_mismatch=true), exp9615-delayed-learning cascade-skipped after ungated exp9605-contract
-      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
-      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
-      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
-    retire_if_same_verdict: true
-  - experiment_id: exp9601-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
-      exp9601-delayed-learning cascade-skipped behind exp9599-logit-admission and exp9591-contract. V813 unblocks Phase 1-2
-      first and adds non-interfering Stability-Compensated Threshold (2611.21384), Smoothed Small-Set Conformal (2611.27315),
-      CA-OCRC (2611.17059), and Universal Delayed OCO (2610.28058) shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9587-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V811, Exp9587 cascade-skipped behind Exp9585/Exp9579 after Exp9577 timed out on unsplit owned_tests and
-      8-worker coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 and adds non-interfering Blackwell-ACI
-      (2510.15824), Adversarial Semi-Bandit OCP (2604.17984), and Conformal Regret Calibration (2611.11973) shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9573-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V810, exp9573-delayed-learning cascade-skipped solely because upstream exp9571-logit-admission was blocked
-      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9587; V811 adds non-interfering
-      Audit-Certified Conformal Routing (OpenReview 2026), Pooled Cost Projection (OpenReview 2026), and CRC Feasibility Bounds
-      (2606.29054) shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9559-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V809, exp9559-delayed-learning cascade-skipped solely because upstream exp9557-logit-admission was blocked
-      by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9573; V810 also adds non-interfering
-      NP-OGD (2605.21107), OCPQ (2608.07139), and Helmholtz Free Energy (2602.19498) shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9545-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V808, exp9545-delayed-learning cascade-skipped behind exp9535-contract's 3-line Attempt-1 CLI coverage
-      miss and Attempt-2 timeout. Exp9549 fixes CLI pre-flight coverage and LPT scheduling to unblock Exp9559, which adds
-      non-interfering LEDGER (2609.06921), OCEA (2610.15011), and ORCA (2604.01170) shadows alongside MKAN (2606.17886), CompCRC
-      (2611.11114), and Randomized CRC (2509.21404).
-    retire_if_same_verdict: true
-  - experiment_id: exp9531-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V807, exp9531-delayed-learning cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
-      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
-      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
-      pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9517-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V806, exp9517-delayed-learning cascade-skipped after exp9507-contract disqualified solely on 2 Victris
-      shards run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage
-      tracing so all 23 consumer shards pass and unblock Phase 2-4.
-    retire_if_same_verdict: true
-  - experiment_id: exp9503-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V805, exp9503-delayed-learning skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
-      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
-      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
-      pipeline.
-    retire_if_same_verdict: true
-  - experiment_id: exp9489-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V804, exp9489-delayed-learning pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
-      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
-      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
-      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
-      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
-      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
-      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
-      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
-      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
-      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
-      ucla-mobility/EnerGS).
-    retire_if_same_verdict: true
-  - experiment_id: exp9475-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V803, exp9475-delayed-learning was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
-      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
-      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
-      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
-      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
-      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
-      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
-      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
-      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
-      GPU-CFR, and cpennetier/spectral-graph-diffusion).
-    retire_if_same_verdict: true
-  - experiment_id: exp9461-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V802, exp9461-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
-      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
-      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
-      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
-      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
-      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
-      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
-      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
-      / frankenjax / isax / energy-transformer leads).
-    retire_if_same_verdict: true
-  - experiment_id: exp9447-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V801, exp9447-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
-      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
-      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
-      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
-      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
-      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
-      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
-      and Logical Intelligence Kona/Aleph).
-    retire_if_same_verdict: true
-  - experiment_id: exp9433-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V800, exp9433-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
-      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
-      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
-      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
-      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
-      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
-      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
-      edisanch/extropic-thrml-exploration).
-    retire_if_same_verdict: true
-  - experiment_id: exp9419-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V799, exp9419-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
-      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
-      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
-      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
-      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
-      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
-      ferrotherm Rust Ising, KAMoE JAX).
-    retire_if_same_verdict: true
-  - experiment_id: exp9405-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V798, exp9405-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
-      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
-      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
-      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
-      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
-      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
-      FPGA-ASIC Ising co-design).
-    retire_if_same_verdict: true
-  - experiment_id: exp9391-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V797, exp9391-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
-      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
-      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
-      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
-      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
-    retire_if_same_verdict: true
-  - experiment_id: exp9377-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V796, exp9377-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
-      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
-      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
-      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
-      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
-      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
-    retire_if_same_verdict: true
-  - experiment_id: exp9363-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V795, exp9363-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
-      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
-      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
-      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
-      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
-    retire_if_same_verdict: true
-  - experiment_id: exp9349-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: In V794, exp9349-delayed-learning never executed (experiments_completed=0) because the 39-file uncommitted
-      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
-      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
-      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
-      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
-      2602.23455).
-    retire_if_same_verdict: true
-  - experiment_id: exp9335-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: exp9335-delayed-learning pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
-      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
-      exp9349-delayed-learning.
-    retire_if_same_verdict: true
-  - experiment_id: exp9293-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Exp9293 skipped in V790 and V791/V792 truncated before Phase 3; V793 emits all 14 matching tasks and adds
-      non-interfering SCoRE e-value selective-risk (arXiv:2603.24704) and continual-calibration coverage-collapse/corrupted-feedback
-      (arXiv:2604.23987, 2605.20515) shadow telemetry.
-    retire_if_same_verdict: true
-  - experiment_id: exp9279-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Exp9279 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
-      so Exp9291 feeds Exp9293, adding non-interfering arXiv:2611.23427 stability-versus-plasticity update telemetry alongside
-      Exp9225, Exp9244, and arXiv:2610.10829 shadows.
-    retire_if_same_verdict: true
-  - experiment_id: exp9265-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9265 skipped in V788.
-    retire_if_same_verdict: true
-  - experiment_id: exp9237-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9237 skipped in V786.
-    retire_if_same_verdict: true
-  - experiment_id: exp9218-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9218 skipped in V784.
-    retire_if_same_verdict: true
-  - experiment_id: exp9204-delayed-learning
-    verdict: complete_blocked_declared_gate
-    addressed_by: Retain prior failure. Exp9293 gates on Exp9291 admission_ready_score==1 and Exp9283 online_methods_ready_score==1.
-    retire_if_same_verdict: true
-  - experiment_id: exp9189-delayed-learning
-    verdict: blocked_upstream_retired
-    addressed_by: Retain prior failure. Exp9293 runs the six frozen Exp9132 continuous-learning arms with real E2E-020 hard-exit
-      recovery.
-    retire_if_same_verdict: true
-  - experiment_id: exp9175-delayed-learning
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9293 seals raw pre-sigmoid logits before and after every update plus shadow streams
-      from Exp9225 and Exp9244.
-    retire_if_same_verdict: true
-  - experiment_id: exp9161-delayed-learning
-    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
-    addressed_by: Retain prior failure. Exp9293 preserves exact TRAIN100 initialization, CAL50 guard and untouched TEST100
-      retention.
-    retire_if_same_verdict: true
-- id: exp10149-musr-decision-audit
-  title: 'Exp10149: Authenticate Exp10147/Exp10148 seals, open Exp10141 TAUR-Lab/MuSR sealed TEST90 vault once (<10 MB compact
-    primary JSON via sidecars, N=90, 10,000 paired bootstrap draws, seed=10141), audit GAP-ORACLE-DISTINCT, combined_rich
-    fusion, symmetric CGM, HalluField, Fes proxy, SHIFT-JEV (2610.34329) + GeoCA + TECP + CPR, 3 subtask strata (team_allocation
-    / object_placements / murder_mystery), 20-source transfer, and zero-runtime-confound self-learning'
-  phase: 3
+- id: exp10158-musr-decision-audit
+  title: 'Exp10158: Authenticate Exp10157 static and retained Exp10148 online seals, open Exp10141 TAUR-Lab/MuSR sealed TEST90
+    vault once (<10 MB compact JSON via sidecars, N=90, 10,000 paired bootstrap draws, seed=10141), and audit GAP-ORACLE-DISTINCT,
+    combined_rich, symmetric CGM, CIC + SHIFT-JEV + GeoCA + TECP + CPR + full conformal suite, 3 narrative subtasks, 20-source
+    transfer, and zero-runtime-confound shifted self-learning (cais/mmlu C2 vs RAGTruth/Summary C2)'
+  phase: 2
   track: verification
   priority: high
   requires_gpu: false
   max_turns: 50
   estimated_wall_time_min: 12
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10149_v854_musr_decision_audit.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10158_v855_musr_decision_audit.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
   agent_type: claude
   gated_on:
-  - upstream: exp10146-musr-admission
-    artifact_field: musr_admission_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_admission_retained_score
     op: ==
     value: 1
-  - upstream: exp10147-musr-prospective-energy
+  - upstream: exp10157-musr-prospective-energy
     artifact_field: musr_static_predictions_ready_score
     op: ==
     value: 1
-  - upstream: exp10148-musr-shifted-self-learning
-    artifact_field: musr_online_predictions_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_online_retained_score
     op: ==
     value: 1
   prompt: 'CONTEXT:
 
 
-    Exp10141 sealed TAUR-Lab/MuSR TEST90 (90 balanced narratives: team_allocation=72, object_placements=12, murder_mystery=6;
-    99.67% >512 tokens; evaluator_vault sha256:d76b8acb7ec69579dccef3a9662d8affd935297548d6f5e157cdb3fec79ea2b1). Exp10147
-    sealed all 31 static arms and conformal policies; Exp10148 sealed all zero-runtime-confound online arms before label access.
+    Exp10141 pre-sealed 300 unexposed TAUR-Lab/MuSR long-context narratives (99.67% >512 tokens, 3 subtasks: murder_mystery,
+    object_placements, team_allocation, sealed TEST90 vault strictly unopened through Exp10145, Exp10146, Exp10148, and Exp10157).
+    Exp10157 sealed all 31 static predictions (incl. CIC 2607.04430 and SHIFT-JEV 2610.34329) and retained Exp10148 sealed
+    zero-runtime-confound shifted self-learning predictions (cais/mmlu C2 vs RAGTruth/Summary C2 -> MuSR C2 STREAM120 with
+    COP/OCIRA/SHIFT-JEV shadows).
 
 
     EXISTING CODE TO READ FIRST:
@@ -2975,7 +1561,7 @@ tasks:
 
     - tests/python/test_mmlu_decision_audit_10137.py (READ-ONLY)
 
-    - results/experiment_10147_v854_musr_prospective_energy.json (READ-ONLY)
+    - results/experiment_10141_v853_musr_cohort_authority.json (READ-ONLY)
 
     - results/experiment_10148_v854_musr_shifted_self_learning.json (READ-ONLY)
 
@@ -2983,15 +1569,14 @@ tasks:
     TASK:
 
 
-    Authenticate Exp10147 and Exp10148 SHA256 seals first, record monotonic timestamp, then open Exp10141 TEST90 evaluator
-    vault exactly once (test90_label_open_count=1, N=90). Run 10,000 paired bootstrap draws (seed=10141) with Holm multiplicity
-    control across all 31 static arms and online arms. Audit primary GAP-ORACLE-DISTINCT (localized_contrastive_energy vs
-    probability_length_rich), combined_rich incremental energy fusion, symmetric CGM (cgm_semantic_energy vs cgm_prob_control),
-    HalluField (2509.10753), Fes proxy (2606.19404), SHIFT-JEV (2610.34329) / GeoCA / TECP / CPR / CompCRC / full conformal
-    suite, 3 subtask strata (team_allocation, object_placements, murder_mystery), 20-source zero-shot transfer matrix (comparing
-    cais/mmlu C2 vs RAGTruth/Summary C2 vs MMLU-Pro C0 vs ARC-Challenge C0), and zero-runtime-confound shifted self-learning.
-    Report honest null unless CI95 excludes 0 in the target direction on both AUROC and Brier. Keep primary JSON strictly
-    <10 MB via SHA256 sidecars.
+    Authenticate Exp10157 static and retained Exp10148 online SHA256 seals before opening Exp10141''s sealed TAUR-Lab/MuSR
+    TEST90 vault exactly once (N=90, 10,000 paired bootstrap draws, seed=10141). Create ONLY new V855-owned files (openspec/capabilities/v855-musr-decision-audit-10158/spec.md,
+    musr_decision_audit_10158.py, experiment_10158_v855_musr_decision_audit.py, test_musr_decision_audit_10158.py). Audit
+    standalone localized_contrastive_energy vs probability_length_rich (GAP-ORACLE-DISTINCT), combined_rich incremental fusion,
+    symmetric CGM (cgm_semantic_energy vs cgm_prob_control), CIC (2607.04430), SHIFT-JEV (2610.34329), GeoCA, TECP, CPR, CompCRC,
+    FST-CP, e-CRC, SLICE, 3 narrative subtask strata, 20-source zero-shot transfer, and shifted continuous self-learning (cais/mmlu
+    C2 vs RAGTruth/Summary C2). Emit honest verdict_class (positive only if primary CI95 excludes 0 on both AUROC and Brier;
+    otherwise null). Keep primary JSON strictly <10 MB via hashed sidecars.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -3012,8 +1597,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -3035,46 +1620,54 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10149] phase=...", flush=True)`) at every phase boundary, before and after
-    bootstrap/subprocess calls, inside loops at <=60s intervals, and between <=200-line file chunks.
+    1. Emit a flushed progress line (`print("[exp10158] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Write openspec/capabilities/v854-musr-decision-audit-10149/spec.md (REQ-V854-MUSR-AUDIT-1..5, SCENARIO-V854-MUSR-AUDIT-1..5).
+    2. Write spec.md (REQ-V855-MUSR-AUDIT-1..6, SCENARIO-V855-MUSR-AUDIT-1..6).
 
-    3. Implement musr_decision_audit_10149.py, experiment_10149_v854_musr_decision_audit.py, and test_musr_decision_audit_10149.py
-    (100.0% owned coverage, strict seal-before-open ordering check, honest null discipline).
+    3. Implement musr_decision_audit_10158.py, experiment_10158_v855_musr_decision_audit.py, and test_musr_decision_audit_10158.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, all 4
+    verifier_check branches, strict row_lint, cold replay).
 
-    4. Authenticate seals, open TEST90 once, run 10,000-draw paired bootstrap (seed=10141), and store full tables in SHA256
-    sidecars.
+    4. Authenticate Exp10157 and Exp10148 seals, open Exp10141 TEST90 vault once, run 10,000-draw paired bootstrap (seed=10141),
+    and write compact <10 MB JSON + hashed sidecars.
 
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10149_v854_musr_decision_audit.json.
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10158_v855_musr_decision_audit.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10149), task_id ("exp10149-musr-decision-audit"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10149), reproducibility_checksum, inference_substrate ("deterministic_cpu_sealed_prediction_reduction"),
+    experiment_id (10158), task_id ("exp10158-musr-decision-audit"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10158), reproducibility_checksum, duration_s, inference_substrate ("no_model_load_musr_sealed_test90_audit_v855"),
     inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle
-    (false), seals_authenticated_before_label_open (true), evaluator_vault_opened (true), test90_label_open_count (1), test_item_count
-    (90), bootstrap_draws (10000), bootstrap_seed (10141), phase_timings_s, task_timestamps, task_clock_reference, runner_identity,
-    health_run, musr_audit_complete_score, primary_gap_oracle_distinct_summary, combined_rich_fusion_summary, secondary_cgm_summary,
-    hallufield_thermo_summary, fes_proxy_summary, subtask_stratification_summary, shift_jev_conformal_summary, geoca_conformal_summary,
-    tecp_conformal_summary, cpr_conformal_summary, static_arm_metrics, online_arm_metrics, twenty_source_transfer_summary,
-    rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
+    (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, musr_audit_complete_score,
+    test_item_count (90), bootstrap_draws (10000), bootstrap_seed (10141), primary_comparison, combined_rich_comparison, cgm_comparison,
+    cic_audit_summary, shift_jev_audit_summary, conformal_audit_summary, subtask_strata_summary, zero_shot_transfer_summary,
+    shifted_self_learning_summary, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10149_v854_musr_decision_audit.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10158_v855_musr_decision_audit.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
+  - &id022
+    experiment_id: exp10149-musr-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V854, Exp10149 (sha256:dbe0d06751935e6594518a616af3e69be3499e8a2189a52b4098e359d417f9de) pre-gate blocked
+      cleanly because Exp10147 omitted top-level duration_s (musr_static_predictions_ready_score=0), keeping Exp10141 TEST90
+      strictly unopened. V855 closes Exp10147 cleanly in Exp10157 with positive float duration_s > 0 and missing-duration_s
+      fail-closed unit tests before auditing sealed TEST90.
+    retire_if_same_verdict: true
   - experiment_id: exp10128-mmlu-decision-audit
     verdict: blocked_gate_check_failed
     addressed_by: In V852, Exp10128 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
@@ -3438,161 +2031,107 @@ tasks:
     addressed_by: Retain prior failure. Exp9294 scores frozen whole-answer Qwen3.8-27B forward logits on authenticated human
       responses with matched probability+length and donor controls.
     retire_if_same_verdict: true
-- id: exp10150-musr-c2-complete-cost
-  title: 'Exp10150: Measure 3rd-family native Zero-Shift Chunked-1024 (C2) complete-service cost on long-context TAUR-Lab/MuSR
-    TRAIN120 (100 items, 99.7% >512 tokens, 600 GPU1 fwds across 3 fresh procs, mandatory <2s Real-Heads CPU Pre-Flight Parity
-    Test vs Exp10147, 0.0 drift, 1.0 parity, 3-family Amdahl vs Exp10106 & Exp10138, and Dec 2026 external HW/Rust map incl.
-    2610.03972 / 2602.05595 / 2610.00399)'
-  phase: 3
+- id: exp10159-musr-c2-complete-cost
+  title: 'Exp10159: Measure 3rd-family native Zero-Shift Chunked-1024 (C2) complete-service cost on long-context TAUR-Lab/MuSR
+    (100 TRAIN120 items, 600 GPU1 fwds across 3 fresh procs, mandatory <2s Real-Heads CPU Pre-Flight Parity vs Exp10157, 0.0
+    drift, 1.0 parity, 3-family Amdahl vs Exp10106/Exp10138, updated 2607.16183/2506.15121/2602.15985 HW/Rust map)'
+  phase: 2
   track: efficiency
   priority: high
   requires_gpu: true
   max_turns: 50
   estimated_wall_time_min: 28
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10150_v854_musr_c2_complete_cost.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10159_v855_musr_c2_complete_cost.json
   inference_substrate_class: model_load_no_generation
   MODEL_SPECS:
   - unsloth/Qwen3.8-27B-GGUF
   model: gpt-6.1-sol
   agent_type: codex
   gated_on:
-  - upstream: exp10143-contract
+  - upstream: exp10155-contract
     artifact_field: v849_c2_runtime_retained_score
     op: ==
     value: 1
-  - upstream: exp10146-musr-admission
-    artifact_field: musr_admission_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_admission_retained_score
     op: ==
     value: 1
-  - upstream: exp10147-musr-prospective-energy
+  - upstream: exp10157-musr-prospective-energy
     artifact_field: musr_static_predictions_ready_score
     op: ==
     value: 1
-  - upstream: exp10148-musr-shifted-self-learning
-    artifact_field: musr_online_predictions_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_online_retained_score
     op: ==
     value: 1
-  prompt: 'CONTEXT:
-
-
-    Exp10106 measured native Zero-Shift C2 complete-service cost on RAGTruth Data2txt (4.141s mean, 2.423x Amdahl) and Exp10138
-    measured it on short-response cais/mmlu MCQA (2.518s mean, 13.995x Amdahl, 0.0 drift, 1.0 parity, 16,746 MB peak VRAM).
-    Neither benchmark measured >512-token long-context narrative reasoning. TAUR-Lab/MuSR (99.67% >512 tokens) provides Carnot''s
-    third independent Zero-Shift C2 family for complete-service cost profiling.
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/mmlu_c2_complete_cost_10138.py (READ-ONLY)
-
-    - scripts/experiments/experiment_10138_v853_mmlu_c2_complete_cost.py (READ-ONLY)
-
-    - tests/python/test_mmlu_c2_complete_cost_10138.py (READ-ONLY)
-
-    - results/experiment_10106_v851_ragtruth_data2txt_c2_complete_cost.json (READ-ONLY)
-
-    - results/experiment_10138_v853_mmlu_c2_complete_cost.json (READ-ONLY)
-
-
-    TASK:
-
-
-    Measure native Zero-Shift C2 complete-service cost on the first 100 public TAUR-Lab/MuSR TRAIN120 items across 3 fresh
-    GPU1 processes (600 live forwards, generated_tokens=0, CUDA_VISIBLE_DEVICES=1, exclusive GpuLease, CARNOT_LOGITS_RETENTION=hash_only,
-    label_access_count=0, evaluator_vault_opened=false). Include a mandatory <2s Real-Heads CPU Pre-Flight Parity Test in
-    owned unit tests loading actual Exp10147 fitted_heads.json (all 31 head keys) and scoring real Exp10146 TRAIN120[0] with
-    <=1e-12 parity BEFORE acquiring GpuLease. Nest planned budgets inside run_spec (never emit top-level requested_live_forwards),
-    emit structured spot_check_max_abs_logit_error dict, verify 0.0 cross-process drift and 1.0 decision parity, include adaptation
-    replay from Exp10148, compare 3-family Amdahl ceilings (Exp10106 Data2txt vs Exp10138 MMLU vs Exp10150 MuSR), and update
-    the Dec 2026 external hardware/Rust operation map (2610.03972, 2602.05595, 2610.00399, EnerGNN 2610.33930, KANELÉ, Extropic
-    Z1/THRML, Logical Intelligence Kona; zero local hardware speedup claims). Keep all timing descriptive only.
-
-
-    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
-
-
-    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
-    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
-    shared module.
-
-
-    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
-    every timeout). health_run never changes a gate, verdict, or readiness score.
-
-
-    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
-    is the sole timing gate).
-
-
-    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
-    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
-
-
-    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
-
-
-    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
-    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
-    heartbeat intervals so no silence gap approaches 600s.
-
-
-    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
-    tool call stalls.
-
-
-    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
-
-
-    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
-    sentences, <=20 words per instruction, plain words, no emojis).
-
-
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print("[exp10150] phase=...", flush=True)`) at every phase boundary, before and after
-    every process launch/model load/subprocess, every <=20 items or <=60s inside GPU1 loops, and between <=200-line file chunks.
-
-    2. Write openspec/capabilities/v854-musr-c2-complete-cost-10150/spec.md (REQ-V854-MUSR-COST-1..6, SCENARIO-V854-MUSR-COST-1..6).
-
-    3. Implement musr_c2_complete_cost_10150.py, experiment_10150_v854_musr_c2_complete_cost.py, and test_musr_c2_complete_cost_10150.py
-    (100.0% owned coverage, <2s Real-Heads Pre-Flight Parity Test vs Exp10147, nested run_spec, structured spot_check dict,
-    completed and blocked_no_run adversarial_verify tests).
-
-    4. Run 3 fresh GPU1 processes (600 live fwds, CARNOT_LOGITS_RETENTION=hash_only, 0.0 drift, 1.0 parity, GPU telemetry
-    stamped milestone="2026.12.854"), plus adaptation replay and 3-family Amdahl synthesis.
-
-    5. Run owned gating checks, cold replay (<30s CPU), bounded health_run (<=120s), and publish results/experiment_10150_v854_musr_c2_complete_cost.json.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    experiment_id (10150), task_id ("exp10150-musr-c2-complete-cost"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10150), reproducibility_checksum, inference_substrate ("live_gpu1_frozen_gguf_pad1024_dual_teacher_forcing"),
-    inference_substrate_class ("model_load_no_generation"), MODEL_SPECS (["unsloth/Qwen3.8-27B-GGUF"]), target_model, generated_tokens
-    (0), label_access_count (0), evaluator_vault_opened (false), verifier_is_oracle (false), phase_timings_s, task_timestamps,
-    task_clock_reference, runner_identity, health_run, musr_c2_complete_cost_ready_score, c2_complete_cost_ready_score, service_cost_ready_score,
-    adaptation_cost_ready_score, cost_inventory_ready_score, real_heads_preflight_parity_passed (true), run_spec, total_live_forwards
-    (600), cross_process_max_abs_drift (0.0), native_decision_parity_rate (1.0), max_abs_head_prob_diff, complete_service_cost_summary,
-    amdahl_ceiling_summary, three_family_c2_amdahl_comparison, gpu_memory_summary, gpu_telemetry, gpu_monitor_available, concurrent_model_count
-    (1), runner_selection, external_hw_rust_map, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
-
-
-    Run: cd {project_root} && CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10150_v854_musr_c2_complete_cost.py
-    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prompt: "CONTEXT:\n\nExp10106 (RAGTruth Data2txt, 4.141s mean, 2.423x Amdahl) and Exp10138 (cais/mmlu, 2.518s mean, 13.995x\
+    \ Amdahl) qualified dual-family native Zero-Shift C2 complete-service costs. Neither measured >512-token multi-step narrative\
+    \ reasoning. Exp10159 benchmarks Carnot's 3rd-family native Zero-Shift C2 complete-service cost on 100 long-context TAUR-Lab/MuSR\
+    \ TRAIN120 items (600 live GPU1 forwards across 3 fresh processes, generated_tokens=0, CARNOT_LOGITS_RETENTION=hash_only)\
+    \ with mandatory <2s Real-Heads CPU Pre-Flight Parity Test against actual Exp10157 fitted_heads.json BEFORE acquiring\
+    \ GpuLease, and updates the Dec 2026 external hardware/Rust map (arXiv:2607.16183, 2506.15121, 2602.15985, KANEL\xC9,\
+    \ Kani).\n\nEXISTING CODE TO READ FIRST:\n\n- python/carnot/reporting/mmlu_c2_complete_cost_10138.py (READ-ONLY)\n- scripts/experiments/experiment_10138_v853_mmlu_c2_complete_cost.py\
+    \ (READ-ONLY)\n- tests/python/test_mmlu_c2_complete_cost_10138.py (READ-ONLY)\n- results/experiment_10146_v854_musr_admission.json\
+    \ (READ-ONLY)\n\nTASK:\n\nMeasure native Zero-Shift Chunked-1024 (C2) complete-service cost on 100 TAUR-Lab/MuSR TRAIN120\
+    \ items across 3 fresh GPU1 worker processes (CUDA_VISIBLE_DEVICES=1, exclusive GpuLease, 200 fwds per process = 600 total_live_forwards,\
+    \ generated_tokens=0, CARNOT_LOGITS_RETENTION=hash_only, nested run_spec so zero TAUTOLOGY collision). Create ONLY new\
+    \ V855-owned files (openspec/capabilities/v855-musr-c2-complete-cost-10159/spec.md, musr_c2_complete_cost_10159.py, experiment_10159_v855_musr_c2_complete_cost.py,\
+    \ test_musr_c2_complete_cost_10159.py). Include a mandatory <2s Real-Heads CPU Pre-Flight Parity Test in owned unit tests\
+    \ loading actual Exp10157 fitted_heads.json and scoring real Exp10146 TRAIN120[0] (asserting set(heads.keys()) <= set(designs.keys())\
+    \ and <=1e-12 parity before GPU execution). Measure full-service latency (LLM forward + feature extraction + 31-head scoring\
+    \ + online update + durable persistence), compute 3-family Amdahl ceiling vs Exp10106 and Exp10138, stamp milestone=\"\
+    2026.12.855\" on every gpu_telemetry row, keep label_access_count=0 on TEST90, and unit-test BOTH completed model_load_no_generation\
+    \ and blocked_no_run payloads against scripts/adversarial_verify.py --json.\n\nVALIDATION GATE POLICY (operator decision\
+    \ 2026-11-30; gate_policy = current_milestone_only_v1):\n\n- Gating checks cover ONLY files created or modified by THIS\
+    \ task plus existing tests that directly import a modified module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py\
+    \ or any pre-existing shared module.\n\n- Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run\
+    \ (record what ran, every failure, and every timeout). health_run never changes a gate, verdict, or readiness score.\n\
+    \n- Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply\
+    \ budget is the sole timing gate).\n\n- Emit gate_policy = \"current_milestone_only_v1\", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;\
+    \ never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer\
+    \ random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s\
+    \ (initialized at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle\
+    \ = false.\n\nLIVENESS, CHUNKING, AND STE100 DISCIPLINE:\n\n- Flush a timestamped progress line (`print(..., flush=True)`)\
+    \ at EVERY phase boundary, BEFORE and AFTER every minute-scale call (model load, inference, benchmark, pytest, cold replay,\
+    \ cargo build, subprocess), and inside long loops at <=60s heartbeat intervals so no silence gap approaches 600s.\n\n\
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single\
+    \ tool call stalls.\n\n- Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed\
+    \ sidecars.\n\n- Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit:\
+    \ short active sentences, <=20 words per instruction, plain words, no emojis).\n\n- Owned unit tests MUST explicitly assert:\
+    \ milestone == \"2026.12.855\", exact task_id, exact experiment_id, integer random_seed, sha256 reproducibility_checksum,\
+    \ positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py --json when duration_s\
+    \ is removed from a synthetic candidate payload, unified verifier_check across all four severity branches (clean -1, info-only\
+    \ 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py\
+    \ --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON\
+    \ <10 MB, and 100.0% owned statement coverage.\n\nCONCRETE STEPS:\n\n1. Emit a flushed progress line (`print(\"[exp10159]\
+    \ phase=...\", flush=True)`) at every phase boundary, before and after model load, each GPU worker process, pytest, and\
+    \ cold replay, inside item loops at <=60s intervals, and between <=200-line file chunks.\n2. Write spec.md (REQ-V855-MUSR-COST-1..6,\
+    \ SCENARIO-V855-MUSR-COST-1..6).\n3. Implement musr_c2_complete_cost_10159.py, experiment_10159_v855_musr_c2_complete_cost.py,\
+    \ and test_musr_c2_complete_cost_10159.py (100.0% owned coverage, direct imports, mandatory <2s Real-Heads CPU Pre-Flight\
+    \ Parity Test vs actual Exp10157 fitted_heads.json, duration_s > 0 plus missing-duration_s fail-closed test, completed\
+    \ + blocked_no_run adversarial_verify tests, all 4 verifier_check branches, strict row_lint).\n4. Execute 3 fresh GPU1\
+    \ worker processes (200 fwds each, 600 total, CARNOT_LOGITS_RETENTION=hash_only), verify 0.0 cross-process drift and 1.0\
+    \ parity, and compute 3-family Amdahl ceiling plus external HW/Rust map (external leads only, zero local HW speedup claims).\n\
+    5. Run owned gating checks, <30s CPU cold replay, bounded health_run (<=120s), and publish results/experiment_10159_v855_musr_c2_complete_cost.json.\n\
+    \nREQUIRED ARTIFACT FIELDS:\nexperiment_id (10159), task_id (\"exp10159-musr-c2-complete-cost\"), milestone (\"2026.12.855\"\
+    ), gate_policy (\"current_milestone_only_v1\"), honest_verdict, verdict_class, random_seed (10159), reproducibility_checksum,\
+    \ duration_s, inference_substrate (\"live_gpu1_frozen_gguf_chunked1024_complete_service_cost\"), inference_substrate_class\
+    \ (\"model_load_no_generation\"), MODEL_SPECS ([\"unsloth/Qwen3.8-27B-GGUF\"]), target_model, generated_tokens (0), verifier_is_oracle\
+    \ (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, musr_c2_complete_cost_ready_score,\
+    \ run_spec, total_live_forwards (600), cross_process_max_abs_diff, parity_pass_rate, mean_service_s, amdahl_ceiling, three_family_cost_comparison,\
+    \ external_hw_rust_map, peak_vram_mb, gpu_telemetry, gpu_monitor_available, concurrent_model_count (1), runner_selection\
+    \ (\"single_gpu_leased_gpu1\"), rows, per_unit_rows, owned_statement_coverage, gate_check_summary.\n\nRun: cd {project_root}\
+    \ && CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10159_v855_musr_c2_complete_cost.py\
+    \ --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py."
   prior_failures:
+  - experiment_id: exp10150-musr-c2-complete-cost
+    verdict: blocked_gate_check_failed
+    addressed_by: In V854, Exp10150 (sha256:b18c69c430a104a1b32171a59e59edcd805371780873aaa9fa4f3815926c4fe4) pre-gate blocked
+      cleanly with zero wasted GPU time because Exp10147 omitted top-level duration_s. V855 closes Exp10147 cleanly in Exp10157
+      (duration_s > 0) and runs Exp10159 with mandatory <2s Real-Heads CPU Pre-Flight Parity Test against Exp10157 fitted_heads.json.
+    retire_if_same_verdict: true
   - experiment_id: exp10092-ragtruth-data2txt-c2-complete-cost
     verdict: blocked_native_precondition_or_safety_deadline
     addressed_by: In V850, Exp10092 (sha256:7923adacca1d874a6b54a7290849b8d128ba193468d5b6d54e52578660d0d7b4) crashed on item
@@ -3979,44 +2518,43 @@ tasks:
     addressed_by: Retain prior failure. Exp9295 maps measured component fractions against CPU, GPU and future KAN/Ising/thermodynamic/FPGA/TSU
       kernels.
     retire_if_same_verdict: true
-- id: exp10151-musr-rust-parity
-  title: 'Exp10151: Prove PAIRED_METRIC_COLLAPSE-free, ULP-tie-safe, Kani-disciplined zero-unsafe 31-head pure-Rust parity
-    on TAUR-Lab/MuSR (crates/carnot-core/src/bin/contrastive_energy_10151.rs, 300 items, <=1e-12, 0 unsafe, SHIFT-JEV + GeoCA
-    + TECP + CPR conformal parity, strict row_lint unit tests on mixed 1e-14/0.0 rows)'
-  phase: 3
+- id: exp10160-musr-rust-parity
+  title: 'Exp10160: Prove PAIRED_METRIC_COLLAPSE-free, ULP-tie-safe, Kani-disciplined zero-unsafe 31-head pure-Rust parity
+    on TAUR-Lab/MuSR (300 items, <=1e-12 vs Exp10157 Python float64, 0 unsafe, strict row_lint unit tests on mixed 1e-14/0.0
+    rows)'
+  phase: 2
   track: rust_parity
   priority: high
   requires_gpu: false
   max_turns: 50
-  estimated_wall_time_min: 10
+  estimated_wall_time_min: 14
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10151_v854_musr_rust_parity.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10160_v855_musr_rust_parity.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: gpt-6.1-sol
   agent_type: codex
   gated_on:
-  - upstream: exp10146-musr-admission
-    artifact_field: musr_admission_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_musr_admission_retained_score
     op: ==
     value: 1
-  - upstream: exp10147-musr-prospective-energy
+  - upstream: exp10157-musr-prospective-energy
     artifact_field: musr_static_predictions_ready_score
     op: ==
     value: 1
   prompt: 'CONTEXT:
 
 
-    Exp10093 (RAGTruth Data2txt), Exp10120 (RAGTruth/Summary), Exp10121 (RAGTruth/QA), and Exp10139 (cais/mmlu 30-head, 5.68e-14,
-    0 unsafe) proved PAIRED_METRIC_COLLAPSE-free zero-unsafe pure-Rust parity across all four prior C2 authorities. Exp10151
-    closes pure-Rust parity for Carnot''s fifth C2 authority (TAUR-Lab/MuSR, 31 heads, 300 items).
+    Exp10093 (RAGTruth Data2txt), Exp10120 (RAGTruth/Summary), Exp10121 (RAGTruth/QA), and Exp10139 (cais/mmlu, 5.68e-14,
+    0 unsafe) proved PAIRED_METRIC_COLLAPSE-free zero-unsafe pure-Rust parity on four Zero-Shift C2 benchmarks. Exp10160 adds
+    Carnot''s 5th Zero-Shift C2 pure-Rust parity binary for all 31 TAUR-Lab/MuSR item arms sealed in Exp10157 (incl. CIC 2607.04430
+    and SHIFT-JEV 2610.34329 conformal decision policies) across all 300 admitted items from Exp10146.
 
 
     EXISTING CODE TO READ FIRST:
 
-
-    - crates/carnot-core/src/bin/contrastive_energy_10139.rs (READ-ONLY)
 
     - python/carnot/reporting/mmlu_rust_parity_10139.py (READ-ONLY)
 
@@ -4024,18 +2562,20 @@ tasks:
 
     - tests/python/test_mmlu_rust_parity_10139.py (READ-ONLY)
 
+    - crates/carnot-core/src/bin/contrastive_energy_10139.rs (READ-ONLY)
+
 
     TASK:
 
 
-    Create crates/carnot-core/src/bin/contrastive_energy_10151.rs (zero unsafe blocks, panic-free Kani-disciplined finite-float
-    checks, ULP-tie-safe sorting) plus Python harness musr_rust_parity_10151.py, experiment_10151_v854_musr_rust_parity.py,
-    and test_musr_rust_parity_10151.py. Verify <=1e-12 max abs parity diff across all 31 heads and 300 TAUR-Lab/MuSR items
-    (including SHIFT-JEV, GeoCA, TECP, and CPR decision thresholds, decision_agreement_rate=1.0, label_access_count=0, evaluator_vault_unopened=true).
-    Forbid substrings score, rate, mean, and delta in per-row parity diff keys so PAIRED_METRIC_COLLAPSE never triggers, and
-    unit-test synthetic equal-ULP and mixed 1e-14/0.0 rows against both adversarial_verify.py --json and verdict_row_consistency_lint.py
-    --strict. Run cargo fmt --check, cargo clippy -D warnings, cargo test, and cargo build --release strictly for the owned
-    binary.
+    Implement a zero-unsafe, panic-free, Kani-disciplined pure-Rust binary (crates/carnot-core/src/bin/contrastive_energy_10160.rs)
+    plus V855-owned Python harness and tests (openspec/capabilities/v855-musr-rust-parity-10160/spec.md, musr_rust_parity_10160.py,
+    experiment_10160_v855_musr_rust_parity.py, test_musr_rust_parity_10160.py) verifying <=1e-12 numerical parity against
+    Exp10157 float64 across all 300 TAUR-Lab/MuSR items and all 31 item heads (plus CIC, SHIFT-JEV, GeoCA, TECP, CPR, CompCRC,
+    FST-CP, e-CRC, SLICE). Forbid substrings "score", "rate", "mean", and "delta" in per-row parity diff keys to prevent PAIRED_METRIC_COLLAPSE,
+    and unit-test synthetic equal-ULP and mixed 1e-14/0.0 rows against both scripts/adversarial_verify.py --json and scripts/verdict_row_consistency_lint.py
+    --strict. Run cargo build --release --bin contrastive_energy_10160, cargo clippy -p carnot-core --bin contrastive_energy_10160
+    -- -D warnings, cargo fmt --check, and zero-unsafe AST check.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -4056,8 +2596,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -4079,44 +2619,52 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10151] phase=...", flush=True)`) at every phase boundary, before and after
-    cargo build/test/clippy and pytest calls, and between <=200-line file chunks.
+    1. Emit a flushed progress line (`print("[exp10160] phase=...", flush=True)`) at every phase boundary, before and after
+    cargo build, clippy, pytest, and cold replay, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Write openspec/capabilities/v854-musr-rust-parity-10151/spec.md (REQ-V854-MUSR-RUST-1..5, SCENARIO-V854-MUSR-RUST-1..5).
+    2. Write spec.md (REQ-V855-MUSR-RUST-1..6, SCENARIO-V855-MUSR-RUST-1..6).
 
-    3. Implement crates/carnot-core/src/bin/contrastive_energy_10151.rs (0 unsafe blocks) and verify cargo fmt/clippy/test/release.
+    3. Implement crates/carnot-core/src/bin/contrastive_energy_10160.rs (0 unsafe blocks, ULP-tie-safe, Kani-disciplined bounds
+    checks), musr_rust_parity_10160.py, experiment_10160_v855_musr_rust_parity.py, and test_musr_rust_parity_10160.py (100.0%
+    owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, equal-ULP & mixed
+    1e-14/0.0 row_lint/adversarial_verify tests, all 4 verifier_check branches).
 
-    4. Implement musr_rust_parity_10151.py, experiment_10151_v854_musr_rust_parity.py, and test_musr_rust_parity_10151.py
-    (100.0% owned coverage, mixed 1e-14/0.0 strict row_lint tests).
+    4. Build and run contrastive_energy_10160 across all 300 TAUR-Lab/MuSR items, verify <=1e-12 parity across all 31 heads
+    and 0 unsafe blocks, and keep label_access_count=0 on TEST90.
 
-    5. Run full 300-item 31-head Python-vs-Rust parity (<=1e-12, 1.0 agreement), owned checks, cold replay, bounded health_run
-    (<=120s), and publish results/experiment_10151_v854_musr_rust_parity.json.
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10160_v855_musr_rust_parity.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10151), task_id ("exp10151-musr-rust-parity"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10151), reproducibility_checksum, inference_substrate ("independent_python_and_safe_rust_float64_cpu_replay"),
-    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), label_access_count
-    (0), evaluator_vault_unopened (true), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference,
-    runner_identity, health_run, musr_rust_parity_ready_score, item_count (300), head_count (31), unsafe_block_count (0),
-    max_abs_parity_diff_overall, parity_summary, decision_agreement_rate (1.0), python_batch_s, native_process_s, kani_discipline_summary,
-    rust_binary_reference, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
+    experiment_id (10160), task_id ("exp10160-musr-rust-parity"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10160), reproducibility_checksum, duration_s, inference_substrate ("no_model_load_musr_pure_rust_parity_v855"),
+    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle
+    (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, musr_rust_parity_ready_score,
+    head_count (31), item_count (300), max_abs_parity_diff_overall, unsafe_block_count (0), rust_binary_path, rust_binary_sha256,
+    rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10151_v854_musr_rust_parity.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10160_v855_musr_rust_parity.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
+  - experiment_id: exp10151-musr-rust-parity
+    verdict: blocked_gate_check_failed
+    addressed_by: In V854, Exp10151 (sha256:c0050fdd345174081fdb5eafa08ba7dfba4bdcf3fdf8f7fd0ed3848c50576522) pre-gate blocked
+      cleanly because Exp10147 omitted top-level duration_s. V855 closes Exp10147 cleanly in Exp10157 (duration_s > 0) and
+      runs Exp10160 zero-unsafe 31-head pure-Rust parity on TAUR-Lab/MuSR.
+    retire_if_same_verdict: true
   - experiment_id: exp10107-ragtruth-summary-rust-parity
     verdict: complete_disqualified_v851_ragtruth_summary_rust_parity
     addressed_by: In V851, Exp10107 (results/experiment_10107_v851_ragtruth_summary_rust_parity.json, sha256:7a56b4602076fb304b36f500037bc49763a3f3c516a74c73f0e93b376b243979)
@@ -4183,98 +2731,69 @@ tasks:
       stays fully isolated in crates/carnot-core/src/bin/contrastive_energy_9793.rs with zero shared-module mutations, explicit
       SHA256-pinned Exp9788/Exp9789 JSON inputs, zero label access, and current_milestone_only_v1 gating.
     retire_if_same_verdict: true
-- id: exp10152-twenty-one-benchmark-regime-synthesis
-  title: 'Exp10152: Execute SHA256-authenticated, read-only Landmark 21-Benchmark Zero-Singleton Cross-Domain, Cross-Runtime
-    (Exact C0 k=13 vs C3 k=3 vs Zero-Shift C2 k=5 across 3 Independent Families: RAGTruth, cais/mmlu, TAUR-Lab/MuSR), 3-Family
-    Native C2 Cost (Exp10106 + Exp10138 + Exp10150), 5-Binary C2 Rust Parity (Exp10093/10120/10121/10139/10151), CGM (k=10),
-    & combined_rich (k=19) Synthesis (V828-V854, N=5,510, label_access_count=0)'
-  phase: 4
-  track: synthesis
+- id: exp10161-summ-long-logits-a
+  title: 'Exp10161: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2) GPU1 logits for HaluEval/summarization-Long
+    Shard A (nested shard_spec 0:300, 602 fwds, 30 raw .npy pairs, HalluField + TECP + rank-gap + SHIFT-JEV + 2605.18909 decoupling,
+    CARNOT_LOGITS_RETENTION=hash_only, label_access_count=0)'
+  phase: 3
+  track: verification
   priority: high
-  requires_gpu: false
+  requires_gpu: true
   max_turns: 50
-  estimated_wall_time_min: 10
+  estimated_wall_time_min: 26
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10152_v854_twenty_one_benchmark_regime_synthesis.json
-  inference_substrate_class: no_model_load
-  MODEL_SPECS: []
-  model: sonnet
-  agent_type: claude
+  milestone: 2026.12.855
+  deliverable: results/experiment_10161_v855_summ_long_logits_a.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - unsloth/Qwen3.8-27B-GGUF
+  model: gpt-6.1-sol
+  agent_type: codex
   gated_on:
-  - upstream: exp10143-contract
-    artifact_field: contract_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v849_c2_runtime_retained_score
     op: ==
     value: 1
-  - upstream: exp10143-contract
-    artifact_field: v851_c2_complete_cost_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v853_mmlu_c2_complete_cost_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v850_ragtruth_data2txt_rust_parity_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v852_ragtruth_summary_rust_parity_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v852_ragtruth_qa_rust_parity_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10143-contract
-    artifact_field: v853_mmlu_rust_parity_retained_score
-    op: ==
-    value: 1
-  - upstream: exp10149-musr-decision-audit
-    artifact_field: musr_audit_complete_score
-    op: ==
-    value: 1
-  - upstream: exp10150-musr-c2-complete-cost
-    artifact_field: musr_c2_complete_cost_ready_score
-    op: ==
-    value: 1
-  - upstream: exp10151-musr-rust-parity
-    artifact_field: musr_rust_parity_ready_score
+  - upstream: exp10155-contract
+    artifact_field: v854_summ_long_cohort_retained_score
     op: ==
     value: 1
   prompt: 'CONTEXT:
 
 
-    V853 Exp10140 synthesized 20 sealed benchmarks (N=5,420, C0 k=13 / C3 k=3 / C2 k=4 across 2 families) showing combined_rich
-    (+1.02pp AUROC / +0.0052 Brier, k=18) and CGM (+4.13pp AUROC / +0.0067 Brier, k=9) positive with CI95 excluding zero while
-    standalone stayed -0.98pp null. Adding Exp10149 TAUR-Lab/MuSR TEST90 (N=90), Exp10150 3rd-family long-context C2 cost,
-    and Exp10151 31-head Rust parity completes a 21-benchmark synthesis (N=5,510) spanning 3 independent Zero-Shift C2 dataset
-    families (RAGTruth, cais/mmlu, TAUR-Lab/MuSR).
+    Exp10153 pre-sealed 600 strictly unexposed length-matched unique-document HaluEval/summarization-Long items (sha256:c122ccde527a26a0db984fa4ea88de2f7eba5b159132ebc5a4aa294261c55e8d,
+    100.0% >512 tokens <=1022, answer_len_auroc=0.4801, 0 overlap vs 57 rosters, TRAIN240/CAL180/TEST180, two equal Zero-Shift
+    C2 shards a=[0,300] sha256:40d1e4fa418a07b66432975d5515480fd37e222af7058aa542f7ca55b1398ab1 and b=[300,600] sha256:de6e2affa06e1d272dd39a1ac5d8a055163c38a5886aa8d45488aa121bd2f3f0,
+    evaluator_vault_unopened=true). Exp10145 proved clean single-shard Zero-Shift C2 GPU1 collection (602 fwds, 0.0 spot-check
+    diff, structured spot_check_max_abs_logit_error dict).
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/reporting/twenty_benchmark_regime_synthesis_10140.py (READ-ONLY)
+    - python/carnot/reporting/musr_logits_a_10145.py (READ-ONLY)
 
-    - scripts/experiments/experiment_10140_v853_twenty_benchmark_regime_synthesis.py (READ-ONLY)
+    - scripts/experiments/experiment_10145_v854_musr_logits_a.py (READ-ONLY)
 
-    - tests/python/test_twenty_benchmark_regime_synthesis_10140.py (READ-ONLY)
+    - tests/python/test_musr_logits_a_10145.py (READ-ONLY)
 
-    - results/experiment_10140_v853_twenty_benchmark_regime_synthesis.json (READ-ONLY)
+    - results/experiment_10153_v854_summ_long_cohort_authority.json (READ-ONLY)
 
 
     TASK:
 
 
-    Execute a strictly read-only, SHA256-authenticated 21-benchmark synthesis (V828-V854, N=5,510 sealed TEST items, label_access_count=0,
-    evaluator_vault_opened=false, aggregation_only=true). Compute DerSimonian-Laird random-effects meta-analyses for standalone
-    energy (k=21), combined_rich incremental fusion (k=19), symmetric CGM (k=10), Mycelium regime stratification (zero singletons;
-    step/expert reasoning k=6 with MuSR), exact runtime strata (C0 k=13 / C3 k=3 / C2 k=5 across 3 families, runtime_count_discrepancy=null),
-    severity (k=3), span/rank-gap (k=7), 21x21 transfer matrix, 3-family native C2 cost synthesis (Exp10106 Data2txt + Exp10138
-    MMLU + Exp10150 MuSR), 5-binary C2 Rust parity synthesis (Exp10093/10120/10121/10139/10151, 0 unsafe total), and leave-one-out
-    sensitivity. Preserve all honest nulls, dependent-cohort caveats, and claim limits. Keep primary JSON strictly <10 MB
-    via SHA256 evidence sidecar.
+    Collect deterministic dual-pass teacher-forced Zero-Shift C2 logits (CUDA_VISIBLE_DEVICES=1, exclusive GpuLease, generated_tokens=0)
+    for HaluEval/summarization-Long Shard A (nested shard_spec with start=0, end=300, item_count=300, planned_forwards=602;
+    NEVER emit top-level slice_start or slice_end). Create ONLY new V855-owned files (openspec/capabilities/v855-summ-long-logits-a-10161/spec.md,
+    summ_long_logits_a_10161.py, experiment_10161_v855_summ_long_logits_a.py, test_summ_long_logits_a_10161.py). Run 2 spot-check
+    forwards plus 600 shard forwards (total_live_forwards=602). Retain raw float32 .npy logit pairs ONLY for the 30 deterministic
+    audit indices (every 10th item) needed by Exp10163 cold float64 recompute; set CARNOT_LOGITS_RETENTION=hash_only for all
+    other items. Compute per-item HalluField (2509.10753), TECP (2509.00461), top-5 rank-gap (2612.12950), SHIFT-JEV (2610.34329),
+    and thermodynamic-decoupling entropy-vs-energy features (2605.18909). Emit structured spot_check_max_abs_logit_error dict
+    (measured, comparison, evidence_reference) and stamp milestone="2026.12.855" on every gpu_telemetry row. NEVER read evaluator_vault.json
+    (label_access_count=0, evaluator_vault_unopened=true). Unit-test BOTH completed model_load_no_generation and blocked_no_run
+    payloads against scripts/adversarial_verify.py --json.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -4295,8 +2814,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -4318,47 +2837,3010 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10152] phase=...", flush=True)`) at every phase boundary, before and after
-    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
+    1. Emit a flushed progress line (`print("[exp10161] phase=...", flush=True)`) at every phase boundary, before and after
+    model load, spot-check, shard loop checkpoints (<=60s heartbeat), pytest, and cold replay, and between <=200-line file
+    chunks.
 
-    2. Write openspec/capabilities/v854-twenty-one-benchmark-synthesis-10152/spec.md (REQ-V854-SYNTH-1..5, SCENARIO-V854-SYNTH-1..5).
+    2. Write spec.md (REQ-V855-SUMMLONG-A-1..6, SCENARIO-V855-SUMMLONG-A-1..6).
 
-    3. Implement twenty_one_benchmark_regime_synthesis_10152.py, experiment_10152_v854_twenty_one_benchmark_regime_synthesis.py,
-    and test_twenty_one_benchmark_regime_synthesis_10152.py (100.0% owned coverage, zero vault access, exact runtime counts).
+    3. Implement summ_long_logits_a_10161.py, experiment_10161_v855_summ_long_logits_a.py, and test_summ_long_logits_a_10161.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, completed
+    + blocked_no_run adversarial_verify tests, all 4 verifier_check branches, strict row_lint).
 
-    4. Authenticate all 21 sealed audits, 3 native C2 costs, and 5 C2 Rust parities; write evidence sidecar and primary JSON
-    (<10 MB).
+    4. Execute GPU1 Shard A (0:300, 602 fwds, 30 raw .npy pairs, CARNOT_LOGITS_RETENTION=hash_only, atomic sidecar resume),
+    verify spot_check_max_abs_logit_error.measured == 0.0 and label_access_count == 0.
 
-    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10152_v854_twenty_one_benchmark_regime_synthesis.json.
+    5. Run owned gating checks, CPU cold replay, bounded health_run (<=120s), and publish results/experiment_10161_v855_summ_long_logits_a.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10152), task_id ("exp10152-twenty-one-benchmark-regime-synthesis"), milestone ("2026.12.854"), gate_policy
-    ("current_milestone_only_v1"), honest_verdict, verdict_class ("null"), random_seed (10152), reproducibility_checksum,
-    inference_substrate ("no_model_load_v854_sealed_aggregate_synthesis"), inference_substrate_class ("no_model_load"), MODEL_SPECS
-    ([]), target_model, generated_tokens (0), label_access_count (0), evaluator_vault_opened (false), aggregation_only (true),
-    verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, twenty_one_benchmark_synthesis_ready_score,
-    benchmark_count (21), total_sealed_test_items (5510), c2_dataset_family_count (3), c2_dataset_families, singleton_mycelium_strata_count
-    (0), singleton_runtime_strata_count (0), runtime_stratum_counts, runtime_count_discrepancy (null), standalone_meta_summary,
-    combined_rich_meta_summary, cgm_meta_summary, mycelium_regime_stratification, severity_meta_summary, span_localization_meta_summary,
-    twenty_one_by_twenty_one_transfer_reference, native_c2_cost_comparison_summary, rust_parity_integration_summary, external_hw_rust_map,
+    experiment_id (10161), task_id ("exp10161-summ-long-logits-a"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10161), reproducibility_checksum, duration_s, inference_substrate ("live_gpu1_frozen_gguf_chunked1024_dual_teacher_forcing"),
+    inference_substrate_class ("model_load_no_generation"), MODEL_SPECS (["unsloth/Qwen3.8-27B-GGUF"]), target_model, generated_tokens
+    (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run,
+    summ_long_logits_a_ready_score, shard_spec, total_live_forwards (602), spot_check_max_abs_logit_error, raw_pair_count
+    (30), logits_retention_mode ("hash_only_outside_30_raw_pairs"), label_access_count (0), evaluator_vault_unopened (true),
+    gpu_telemetry, gpu_monitor_available, concurrent_model_count (1), runner_selection ("single_gpu_leased_gpu1"), shard_records_reference,
     rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10152_v854_twenty_one_benchmark_regime_synthesis.py
+    Run: cd {project_root} && CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10161_v855_summ_long_logits_a.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
+  - experiment_id: exp10123-mmlu-logits-b
+    verdict: complete_disqualified_v852_mmlu_logits_b
+    addressed_by: 'In V852, Exp10123 (results/experiment_10123_v852_mmlu_logits_b.json, sha256:b89d27f2c6597d185a068f851036341c728778a58c3e256e0e77ffa59822580f)
+      completed 100 percent of its 602 live GPU1 forwards (300:600), saved all 30 raw .npy pairs, achieved 0.0 spot-check
+      and resume diff, 100.0 percent owned coverage, and passed 10 of 11 gates. It disqualified solely because python/carnot/reporting/mmlu_logits_b_10123.py:963-966
+      appended ''and report["flag_count"] == 0'' on top of unified verifier_check(...), rejecting a single benign severity=''info''
+      notice (max_severity=0, warning_count=0, critical_count=0) triggered by bare float spot_check_max_abs_logit_error=0.0.
+      Exp10133 applies Error Lifecycle Step 6 mechanically: (1) emit structured dict spot_check_max_abs_logit_error={{measured,
+      comparison, evidence_reference}} matching passed Shards A (Exp10122) and C (Exp10124); (2) invoke unified verifier_check(report,
+      timed_out, exit_code) with NO extra flag_count==0 check; (3) assert in owned unit tests that an info-only report with
+      flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1 PASSES verifier_check; and (4) prove <=1e-12
+      numerical parity against diagnostic Exp10123.'
+    retire_if_same_verdict: true
+  - experiment_id: exp10053-ai2science-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10053 (sha256:ac55a1b052c14556bacee67d54db6b02b9cb9e3ad5645beed6341e080e6b29b5) pre-gate blocked
+      solely on Exp10048's 3-char train parquet SHA256 typo. Exp10062 authenticates the programmatic on-disk digest and unblocks
+      Exp10067.
+    retire_if_same_verdict: true
+  - experiment_id: exp9997-wiki-logits-b
+    verdict: disqualified_v843_wiki_logits_b
+    addressed_by: 'In V843, Exp9997 (results/experiment_9997_v843_wiki_logits_b.json, sha256:a84df734e83c1e85a43be5ae56e1e56d21f85121fe34100003caeabf5fa005a3)
+      finished 100 percent of its live GPU1 work (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0,
+      checkpoint_resume max_abs_diff=0.0, label_access_count=0, 100.0 percent coverage, cold_replay exit 0, 9/10 gates passed)
+      and disqualified solely on adversarial_verify.py CRITICAL: TAUTOLOGY because top-level integer slice_start/slice_end
+      (300/600) numerically collided with item_count=300, shard_item_count=300, and live_forward_count=600. Exp10009 moves
+      shard slice bounds strictly inside nested shard_spec (never top-level slice_start, slice_end, or duplicate shard_item_count/raw_npy_pair_count),
+      uses distinct top-level counts (item_count=300, collection_forward_count=600, spot_check_forward_count=2, overall_live_forwards=602,
+      raw_pair_count=30) matching passed V840 Exp9954-Exp9956, offloads per-item checkpoint refs to a hashed sidecar, verifies
+      <=1e-12 cross-run parity against diagnostic Exp9997, and adds a mandatory owned unit test running scripts/adversarial_verify.py
+      --json on synthetic shard payloads for 0:300, 300:600, and 600:900 asserting zero TAUTOLOGY flags and zero warnings/criticals.'
+    retire_if_same_verdict: true
+  - experiment_id: exp9970-acl-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9970-acl-logits-b was pre-emptively skipped by the conductor (zero GPU/CPU waste) because upstream
+      exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official) != 78 check
+      (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9943-mmlupro-logits-b
+    verdict: complete_disqualified_v839_mmlupro_logits_b
+    addressed_by: "In V839, Exp9943 (sha256:5af6605d505697a13a346604d6c9cd3c7e7bf4a644ee48967ff09ee86dd7176c) completed 100\
+      \ percent of its GPU1 work cleanly (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0,\
+      \ 100 percent owned coverage, cold_replay passed) and disqualified SOLELY on verifier_check because V839 required exit_code==0\
+      \ and flagged_count==0 while bit-exact 0.0 emits one severity='info' notice (max_severity=0, exit_code=1) \u2014 identical\
+      \ to passed V838 Exp9929. Exp9955 enforces the unified V840 verifier_check predicate (accepting clean -1 and info-only\
+      \ 0, failing closed on warn/crit) and verifies <=1e-12 cross-run parity against diagnostic Exp9943."
+    retire_if_same_verdict: true
+  - experiment_id: exp9852-prmbench-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V832, exp9852-prmbench-logits-b (sha256:5ced5446910cfd5f0670fda15f2eb32db1dc38a5396a9dea3810b646fd20c22d)
+      was pre-gate blocked cleanly because Exp9849 disqualified on self-inflicted exposure rejection of Exp9843's un-evaluated
+      roster. V833 Exp9862 resolves that blocker via the Authenticated Evaluated-Exposure Rule with cryptographic zero-forward
+      unopened-vault proof and passing in-run cold replay.
+    retire_if_same_verdict: true
+  - experiment_id: exp9845-prmbench-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V831, exp9845-prmbench-logits-b (sha256:ba9d79d59a23ef085d3531f71a998ea5ea268bc76369fa60e279174104294507)
+      pre-gate blocked because upstream Exp9843 disqualified solely on outside_checkout_cold_replay. V832 Exp9849 cleanly
+      qualifies PRMBench_Preview cohort authority with in-run passing cold replay, unblocking Shard B on retained Exp9774
+      gpu1_fa_fp32_nographs_nb512 runtime.
+    retire_if_same_verdict: true
+  - experiment_id: exp9765-halueval-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, exp9765-halueval-logits-b was gate-blocked solely because Exp9761 returned pad512_runtime_ready_score=0
+      on two scale-unadjusted single-row CPU checks despite 0/200 canary glitches and 0.0 dual-pass isolation. V826 Exp9774
+      closes that exact runtime blocker via FP32-vs-default ablation + scale-aware CPU/feature parity, and Exp9773 retains
+      Exp9763's already-authenticated unopened HaluEval/general shards directly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9740-ragtruth-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V823, Exp9740 gate-blocked on Exp9736 and Exp9738. V824 resolves both via Exp9748 (flash_attn=True +
+      consensus_3of7) and Exp9750 (307 >= 300 3-task RAGTruth test cohort) and right-sizes Shard B to 100 qids / 300 answers.
+    retire_if_same_verdict: true
+  - experiment_id: exp9715-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9715 (results/experiment_9715_logits_b.json, sha256:17f817c7fa12dc81a4fd1ddfb0980e6575e84cb0964a8bf27037c790846665a0)
+      gate-blocked behind exp9712-logit-runtime.logit_runtime_ready_score==0. Exp9724 resolves Exp9712's single CPU-alignment
+      residual, unblocking Exp9727.
+    retire_if_same_verdict: true
+  - experiment_id: exp9703-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9703-logits-b (results/experiment_9703_logits_b.json, sha256:b99855bbf102425cdca41d3055e0d2376fd6bdf2ac998979fb3bd227cef3e7c4)
+      gate-blocked because Exp9700 returned logit_runtime_ready_score=0 on 3/83 sporadic CUDA Graph/fused-cache glitches.
+      Exp9712 resolves determinism via a 5-rung 20-repeat canary and isolated CPU reference before unlocking Exp9715.
+    retire_if_same_verdict: true
+  - experiment_id: exp9691-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9691-logits-b was gate-blocked behind exp9689-logit-runtime (logit_runtime_ready_score=0 due
+      to unpadded cross-bucket rows). V820 Exp9700 qualifies fixed-length right-padded (L_pad=256) single-pass cuda_cublas_fp32
+      forwards (bit-exact 0.00000 across all cutoffs, ~0.65s/answer), unlocking exp9703-logits-b to collect shard B (qids
+      100:200) cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9678-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9678-logits-b was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9665-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9663/Exp9661. In V818, Exp9674 qualifies single-pass unchunked
+      n_batch=1024 qwen35 runtime and Exp9676 qualifies all three shard budgets, unblocking shard collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9652-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9639-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V815, exp9639-logits-b (sha256:2d93c8f2e6db772356baa87da39299d46a57f1d5cfa1b491bf4b42e8172e9bb2) failed
+      conductor pre-gate solely because Exp9637 returned logit_runtime_ready_score=0 on qwen35 serial-vs-chunk128 parity.
+      In V816, Exp9648 isolates the qwen35 cause and Exp9650 qualifies qualified_runtime_config before exp9652-logits-b runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9625-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9625-logits-b cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
+      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
+      unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9611-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9611-logits-b cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9597-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9597-logits-b cascade-skipped behind exp9591-contract and exp9595-logit-runtime. V813 unblocks Phase 1 and Exp9609
+      first.
+    retire_if_same_verdict: true
+  - experiment_id: exp9583-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9583 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
+      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
+      --no-cov, max_workers=12).
+    retire_if_same_verdict: true
+  - experiment_id: exp9569-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9569-logits-b cascade-skipped solely because upstream exp9567-logit-runtime was blocked by exp9564/exp9565.
+      Exp9578-Exp9579 remediate and qualify the full three-lane union to unblock Exp9581-Exp9583.
+    retire_if_same_verdict: true
+  - experiment_id: exp9555-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9555-logits-b cascade-skipped solely because upstream exp9553-logit-runtime pre-gate blocked
+      on exp9551-forward-qualification. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9569.
+    retire_if_same_verdict: true
+  - experiment_id: exp9541-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9541-logits-b cascade-skipped solely because exp9535-contract disqualified on 3 uncovered Attempt-1
+      CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight 100%
+      CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
+      exp9555-logits-b.
+    retire_if_same_verdict: true
+  - experiment_id: exp9527-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9527-logits-b cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9513-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9513-logits-b cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
+      run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage tracing
+      so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9499-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9499-logits-b skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE memory-leak
+      (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate. In V806,
+      Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9485-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9485-logits-b pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9471-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9471-logits-b was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9457-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9457-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9443-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9443-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9429-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9429-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9415-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9415-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9401-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9401-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9387-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9387-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9373-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9373-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9359-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9359-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9345-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9345-logits-b never executed (experiments_completed=0) because the 39-file uncommitted sequential
+      (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added test_v793_validation_remediation_9326.py,
+      and generation 793 was not yet isolated in historical_contract_inputs.py. V795 preserves V794 bytes, isolates generation
+      793 plus read-only root memoization in Exp9353, closes the 4 Exp9326 residuals in Exp9354, and integrates V795 arXiv
+      findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404, 2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9331-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: exp9331-logits-b pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual mechanical
+      defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 -> exp9345-logits-b.
+    retire_if_same_verdict: true
+  - experiment_id: exp9303-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9303 skipped in V791; V792 Exp9311 cleared 14/14 consumer shards and V793 fixes contract parity so Exp9325-Exp9329
+      unblock shard B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9289-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Shard B never executed in V790.
+    retire_if_same_verdict: true
+  - experiment_id: exp9275-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: exp9275-logits-b skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes
+      those defects so Exp9283-Exp9287 unblock shard B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9261-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. exp9261-logits-b skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9247-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
+      teacher-forced forwards after Exp9283-Exp9287 pass.
+    retire_if_same_verdict: true
+  - experiment_id: exp9233-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9233 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9214-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9214 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9200-logits-b
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9289 executes only after Exp9283 source_ready_score==1 and Exp9287 logit_runtime_ready_score==1
+      and shard_feasible_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9185-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. V790 remediates all five Exp9271 shard defects and qualifies full validation before
+      shard B collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9171-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
+      teacher-forced forwards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9157-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9289 uses measured shard budgets from Exp9287 with per-qid checkpointing.
+    retire_if_same_verdict: true
+- id: exp10162-summ-long-logits-b
+  title: 'Exp10162: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2) GPU1 logits for HaluEval/summarization-Long
+    Shard B (nested shard_spec 300:600, 602 fwds, 30 raw .npy pairs, HalluField + TECP + rank-gap + SHIFT-JEV + 2605.18909
+    decoupling, CARNOT_LOGITS_RETENTION=hash_only, label_access_count=0)'
+  phase: 3
+  track: verification
+  priority: high
+  requires_gpu: true
+  max_turns: 50
+  estimated_wall_time_min: 26
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10162_v855_summ_long_logits_b.json
+  inference_substrate_class: model_load_no_generation
+  MODEL_SPECS:
+  - unsloth/Qwen3.8-27B-GGUF
+  model: gpt-6.1-sol
+  agent_type: codex
+  gated_on:
+  - upstream: exp10155-contract
+    artifact_field: v849_c2_runtime_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v854_summ_long_cohort_retained_score
+    op: ==
+    value: 1
+  prompt: 'CONTEXT:
+
+
+    Exp10153 pre-sealed 600 strictly unexposed length-matched unique-document HaluEval/summarization-Long items (sha256:c122ccde527a26a0db984fa4ea88de2f7eba5b159132ebc5a4aa294261c55e8d,
+    100.0% >512 tokens <=1022, Shard B b=[300,600] sha256:de6e2affa06e1d272dd39a1ac5d8a055163c38a5886aa8d45488aa121bd2f3f0,
+    evaluator_vault_unopened=true). Exp10162 collects the second and final Zero-Shift C2 GPU1 shard (300:600) with identical
+    feature extraction and strict TAUTOLOGY-free schema.
+
+
+    EXISTING CODE TO READ FIRST:
+
+
+    - python/carnot/reporting/musr_logits_a_10145.py (READ-ONLY)
+
+    - scripts/experiments/experiment_10145_v854_musr_logits_a.py (READ-ONLY)
+
+    - tests/python/test_musr_logits_a_10145.py (READ-ONLY)
+
+    - results/experiment_10153_v854_summ_long_cohort_authority.json (READ-ONLY)
+
+
+    TASK:
+
+
+    Collect deterministic dual-pass teacher-forced Zero-Shift C2 logits (CUDA_VISIBLE_DEVICES=1, exclusive GpuLease, generated_tokens=0)
+    for HaluEval/summarization-Long Shard B (nested shard_spec with start=300, end=600, item_count=300, planned_forwards=602;
+    NEVER emit top-level slice_start or slice_end). Create ONLY new V855-owned files (openspec/capabilities/v855-summ-long-logits-b-10162/spec.md,
+    summ_long_logits_b_10162.py, experiment_10162_v855_summ_long_logits_b.py, test_summ_long_logits_b_10162.py). Run 2 spot-check
+    forwards plus 600 shard forwards (total_live_forwards=602). Retain raw float32 .npy logit pairs ONLY for the 30 deterministic
+    audit indices (every 10th item) needed by Exp10163 cold float64 recompute; set CARNOT_LOGITS_RETENTION=hash_only for all
+    other items. Compute identical HalluField (2509.10753), TECP (2509.00461), top-5 rank-gap (2612.12950), SHIFT-JEV (2610.34329),
+    and thermodynamic-decoupling features (2605.18909). Emit structured spot_check_max_abs_logit_error dict (measured, comparison,
+    evidence_reference) and stamp milestone="2026.12.855" on every gpu_telemetry row. NEVER read evaluator_vault.json (label_access_count=0,
+    evaluator_vault_unopened=true). Unit-test BOTH completed model_load_no_generation and blocked_no_run payloads against
+    scripts/adversarial_verify.py --json.
+
+
+    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
+
+
+    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
+    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
+    shared module.
+
+
+    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
+    every timeout). health_run never changes a gate, verdict, or readiness score.
+
+
+    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
+    is the sole timing gate).
+
+
+    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
+    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+
+
+    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
+
+
+    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
+    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
+    heartbeat intervals so no silence gap approaches 600s.
+
+
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
+    tool call stalls.
+
+
+    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
+
+
+    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
+    sentences, <=20 words per instruction, plain words, no emojis).
+
+
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
+
+
+    CONCRETE STEPS:
+
+
+    1. Emit a flushed progress line (`print("[exp10162] phase=...", flush=True)`) at every phase boundary, before and after
+    model load, spot-check, shard loop checkpoints (<=60s heartbeat), pytest, and cold replay, and between <=200-line file
+    chunks.
+
+    2. Write spec.md (REQ-V855-SUMMLONG-B-1..6, SCENARIO-V855-SUMMLONG-B-1..6).
+
+    3. Implement summ_long_logits_b_10162.py, experiment_10162_v855_summ_long_logits_b.py, and test_summ_long_logits_b_10162.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, completed
+    + blocked_no_run adversarial_verify tests, all 4 verifier_check branches, strict row_lint).
+
+    4. Execute GPU1 Shard B (300:600, 602 fwds, 30 raw .npy pairs, CARNOT_LOGITS_RETENTION=hash_only, atomic sidecar resume),
+    verify spot_check_max_abs_logit_error.measured == 0.0 and label_access_count == 0.
+
+    5. Run owned gating checks, CPU cold replay, bounded health_run (<=120s), and publish results/experiment_10162_v855_summ_long_logits_b.json.
+
+
+    REQUIRED ARTIFACT FIELDS:
+
+    experiment_id (10162), task_id ("exp10162-summ-long-logits-b"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10162), reproducibility_checksum, duration_s, inference_substrate ("live_gpu1_frozen_gguf_chunked1024_dual_teacher_forcing"),
+    inference_substrate_class ("model_load_no_generation"), MODEL_SPECS (["unsloth/Qwen3.8-27B-GGUF"]), target_model, generated_tokens
+    (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run,
+    summ_long_logits_b_ready_score, shard_spec, total_live_forwards (602), spot_check_max_abs_logit_error, raw_pair_count
+    (30), logits_retention_mode ("hash_only_outside_30_raw_pairs"), label_access_count (0), evaluator_vault_unopened (true),
+    gpu_telemetry, gpu_monitor_available, concurrent_model_count (1), runner_selection ("single_gpu_leased_gpu1"), shard_records_reference,
+    rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
+
+
+    Run: cd {project_root} && CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10162_v855_summ_long_logits_b.py
+    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prior_failures:
+  - experiment_id: exp10123-mmlu-logits-b
+    verdict: complete_disqualified_v852_mmlu_logits_b
+    addressed_by: 'In V852, Exp10123 (results/experiment_10123_v852_mmlu_logits_b.json, sha256:b89d27f2c6597d185a068f851036341c728778a58c3e256e0e77ffa59822580f)
+      completed 100 percent of its 602 live GPU1 forwards (300:600), saved all 30 raw .npy pairs, achieved 0.0 spot-check
+      and resume diff, 100.0 percent owned coverage, and passed 10 of 11 gates. It disqualified solely because python/carnot/reporting/mmlu_logits_b_10123.py:963-966
+      appended ''and report["flag_count"] == 0'' on top of unified verifier_check(...), rejecting a single benign severity=''info''
+      notice (max_severity=0, warning_count=0, critical_count=0) triggered by bare float spot_check_max_abs_logit_error=0.0.
+      Exp10133 applies Error Lifecycle Step 6 mechanically: (1) emit structured dict spot_check_max_abs_logit_error={{measured,
+      comparison, evidence_reference}} matching passed Shards A (Exp10122) and C (Exp10124); (2) invoke unified verifier_check(report,
+      timed_out, exit_code) with NO extra flag_count==0 check; (3) assert in owned unit tests that an info-only report with
+      flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1 PASSES verifier_check; and (4) prove <=1e-12
+      numerical parity against diagnostic Exp10123.'
+    retire_if_same_verdict: true
+  - experiment_id: exp10053-ai2science-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10053 (sha256:ac55a1b052c14556bacee67d54db6b02b9cb9e3ad5645beed6341e080e6b29b5) pre-gate blocked
+      solely on Exp10048's 3-char train parquet SHA256 typo. Exp10062 authenticates the programmatic on-disk digest and unblocks
+      Exp10067.
+    retire_if_same_verdict: true
+  - experiment_id: exp9997-wiki-logits-b
+    verdict: disqualified_v843_wiki_logits_b
+    addressed_by: 'In V843, Exp9997 (results/experiment_9997_v843_wiki_logits_b.json, sha256:a84df734e83c1e85a43be5ae56e1e56d21f85121fe34100003caeabf5fa005a3)
+      finished 100 percent of its live GPU1 work (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0,
+      checkpoint_resume max_abs_diff=0.0, label_access_count=0, 100.0 percent coverage, cold_replay exit 0, 9/10 gates passed)
+      and disqualified solely on adversarial_verify.py CRITICAL: TAUTOLOGY because top-level integer slice_start/slice_end
+      (300/600) numerically collided with item_count=300, shard_item_count=300, and live_forward_count=600. Exp10009 moves
+      shard slice bounds strictly inside nested shard_spec (never top-level slice_start, slice_end, or duplicate shard_item_count/raw_npy_pair_count),
+      uses distinct top-level counts (item_count=300, collection_forward_count=600, spot_check_forward_count=2, overall_live_forwards=602,
+      raw_pair_count=30) matching passed V840 Exp9954-Exp9956, offloads per-item checkpoint refs to a hashed sidecar, verifies
+      <=1e-12 cross-run parity against diagnostic Exp9997, and adds a mandatory owned unit test running scripts/adversarial_verify.py
+      --json on synthetic shard payloads for 0:300, 300:600, and 600:900 asserting zero TAUTOLOGY flags and zero warnings/criticals.'
+    retire_if_same_verdict: true
+  - experiment_id: exp9970-acl-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9970-acl-logits-b was pre-emptively skipped by the conductor (zero GPU/CPU waste) because upstream
+      exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official) != 78 check
+      (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9943-mmlupro-logits-b
+    verdict: complete_disqualified_v839_mmlupro_logits_b
+    addressed_by: "In V839, Exp9943 (sha256:5af6605d505697a13a346604d6c9cd3c7e7bf4a644ee48967ff09ee86dd7176c) completed 100\
+      \ percent of its GPU1 work cleanly (300 items, 600 forwards, 30 raw .npy pairs, spot_check_max_abs_logit_error=0.0,\
+      \ 100 percent owned coverage, cold_replay passed) and disqualified SOLELY on verifier_check because V839 required exit_code==0\
+      \ and flagged_count==0 while bit-exact 0.0 emits one severity='info' notice (max_severity=0, exit_code=1) \u2014 identical\
+      \ to passed V838 Exp9929. Exp9955 enforces the unified V840 verifier_check predicate (accepting clean -1 and info-only\
+      \ 0, failing closed on warn/crit) and verifies <=1e-12 cross-run parity against diagnostic Exp9943."
+    retire_if_same_verdict: true
+  - experiment_id: exp9852-prmbench-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V832, exp9852-prmbench-logits-b (sha256:5ced5446910cfd5f0670fda15f2eb32db1dc38a5396a9dea3810b646fd20c22d)
+      was pre-gate blocked cleanly because Exp9849 disqualified on self-inflicted exposure rejection of Exp9843's un-evaluated
+      roster. V833 Exp9862 resolves that blocker via the Authenticated Evaluated-Exposure Rule with cryptographic zero-forward
+      unopened-vault proof and passing in-run cold replay.
+    retire_if_same_verdict: true
+  - experiment_id: exp9845-prmbench-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V831, exp9845-prmbench-logits-b (sha256:ba9d79d59a23ef085d3531f71a998ea5ea268bc76369fa60e279174104294507)
+      pre-gate blocked because upstream Exp9843 disqualified solely on outside_checkout_cold_replay. V832 Exp9849 cleanly
+      qualifies PRMBench_Preview cohort authority with in-run passing cold replay, unblocking Shard B on retained Exp9774
+      gpu1_fa_fp32_nographs_nb512 runtime.
+    retire_if_same_verdict: true
+  - experiment_id: exp9765-halueval-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, exp9765-halueval-logits-b was gate-blocked solely because Exp9761 returned pad512_runtime_ready_score=0
+      on two scale-unadjusted single-row CPU checks despite 0/200 canary glitches and 0.0 dual-pass isolation. V826 Exp9774
+      closes that exact runtime blocker via FP32-vs-default ablation + scale-aware CPU/feature parity, and Exp9773 retains
+      Exp9763's already-authenticated unopened HaluEval/general shards directly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9740-ragtruth-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V823, Exp9740 gate-blocked on Exp9736 and Exp9738. V824 resolves both via Exp9748 (flash_attn=True +
+      consensus_3of7) and Exp9750 (307 >= 300 3-task RAGTruth test cohort) and right-sizes Shard B to 100 qids / 300 answers.
+    retire_if_same_verdict: true
+  - experiment_id: exp9715-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9715 (results/experiment_9715_logits_b.json, sha256:17f817c7fa12dc81a4fd1ddfb0980e6575e84cb0964a8bf27037c790846665a0)
+      gate-blocked behind exp9712-logit-runtime.logit_runtime_ready_score==0. Exp9724 resolves Exp9712's single CPU-alignment
+      residual, unblocking Exp9727.
+    retire_if_same_verdict: true
+  - experiment_id: exp9703-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9703-logits-b (results/experiment_9703_logits_b.json, sha256:b99855bbf102425cdca41d3055e0d2376fd6bdf2ac998979fb3bd227cef3e7c4)
+      gate-blocked because Exp9700 returned logit_runtime_ready_score=0 on 3/83 sporadic CUDA Graph/fused-cache glitches.
+      Exp9712 resolves determinism via a 5-rung 20-repeat canary and isolated CPU reference before unlocking Exp9715.
+    retire_if_same_verdict: true
+  - experiment_id: exp9691-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9691-logits-b was gate-blocked behind exp9689-logit-runtime (logit_runtime_ready_score=0 due
+      to unpadded cross-bucket rows). V820 Exp9700 qualifies fixed-length right-padded (L_pad=256) single-pass cuda_cublas_fp32
+      forwards (bit-exact 0.00000 across all cutoffs, ~0.65s/answer), unlocking exp9703-logits-b to collect shard B (qids
+      100:200) cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9678-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9678-logits-b was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9665-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9663/Exp9661. In V818, Exp9674 qualifies single-pass unchunked
+      n_batch=1024 qwen35 runtime and Exp9676 qualifies all three shard budgets, unblocking shard collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9652-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9639-logits-b
+    verdict: blocked_gate_check_failed
+    addressed_by: In V815, exp9639-logits-b (sha256:2d93c8f2e6db772356baa87da39299d46a57f1d5cfa1b491bf4b42e8172e9bb2) failed
+      conductor pre-gate solely because Exp9637 returned logit_runtime_ready_score=0 on qwen35 serial-vs-chunk128 parity.
+      In V816, Exp9648 isolates the qwen35 cause and Exp9650 qualifies qualified_runtime_config before exp9652-logits-b runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9625-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9625-logits-b cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
+      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
+      unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9611-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9611-logits-b cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9597-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9597-logits-b cascade-skipped behind exp9591-contract and exp9595-logit-runtime. V813 unblocks Phase 1 and Exp9609
+      first.
+    retire_if_same_verdict: true
+  - experiment_id: exp9583-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9583 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
+      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
+      --no-cov, max_workers=12).
+    retire_if_same_verdict: true
+  - experiment_id: exp9569-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9569-logits-b cascade-skipped solely because upstream exp9567-logit-runtime was blocked by exp9564/exp9565.
+      Exp9578-Exp9579 remediate and qualify the full three-lane union to unblock Exp9581-Exp9583.
+    retire_if_same_verdict: true
+  - experiment_id: exp9555-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9555-logits-b cascade-skipped solely because upstream exp9553-logit-runtime pre-gate blocked
+      on exp9551-forward-qualification. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9569.
+    retire_if_same_verdict: true
+  - experiment_id: exp9541-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9541-logits-b cascade-skipped solely because exp9535-contract disqualified on 3 uncovered Attempt-1
+      CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight 100%
+      CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
+      exp9555-logits-b.
+    retire_if_same_verdict: true
+  - experiment_id: exp9527-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9527-logits-b cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9513-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9513-logits-b cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
+      run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage tracing
+      so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9499-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9499-logits-b skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE memory-leak
+      (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate. In V806,
+      Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9485-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9485-logits-b pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9471-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9471-logits-b was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9457-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9457-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9443-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9443-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9429-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9429-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9415-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9415-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9401-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9401-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9387-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9387-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9373-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9373-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9359-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9359-logits-b never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9345-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9345-logits-b never executed (experiments_completed=0) because the 39-file uncommitted sequential
+      (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added test_v793_validation_remediation_9326.py,
+      and generation 793 was not yet isolated in historical_contract_inputs.py. V795 preserves V794 bytes, isolates generation
+      793 plus read-only root memoization in Exp9353, closes the 4 Exp9326 residuals in Exp9354, and integrates V795 arXiv
+      findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404, 2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9331-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: exp9331-logits-b pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual mechanical
+      defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 -> exp9345-logits-b.
+    retire_if_same_verdict: true
+  - experiment_id: exp9303-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9303 skipped in V791; V792 Exp9311 cleared 14/14 consumer shards and V793 fixes contract parity so Exp9325-Exp9329
+      unblock shard B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9289-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Shard B never executed in V790.
+    retire_if_same_verdict: true
+  - experiment_id: exp9275-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: exp9275-logits-b skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes
+      those defects so Exp9283-Exp9287 unblock shard B.
+    retire_if_same_verdict: true
+  - experiment_id: exp9261-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. exp9261-logits-b skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9247-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
+      teacher-forced forwards after Exp9283-Exp9287 pass.
+    retire_if_same_verdict: true
+  - experiment_id: exp9233-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9233 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9214-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9214 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9200-logits-b
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9289 executes only after Exp9283 source_ready_score==1 and Exp9287 logit_runtime_ready_score==1
+      and shard_feasible_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9185-logits-b
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. V790 remediates all five Exp9271 shard defects and qualifies full validation before
+      shard B collection.
+    retire_if_same_verdict: true
+  - experiment_id: exp9171-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9289 collects all 100 lexical qids 100:200 (300 answers) using frozen Qwen3.8-27B
+      teacher-forced forwards.
+    retire_if_same_verdict: true
+  - experiment_id: exp9157-logits-b
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9289 uses measured shard budgets from Exp9287 with per-qid checkpointing.
+    retire_if_same_verdict: true
+- id: exp10163-summ-long-admission
+  title: 'Exp10163: Admit all 600 unexposed HaluEval/summarization-Long items from Exp10161/Exp10162 shards, cold-recompute
+    60 raw .npy pairs in float64 (<=1e-12), derive HalluField + Fes + TECP + top-5 rank-gap + SHIFT-JEV + 2605.18909 thermodynamic-decoupling
+    features, and publish hashed views (label_access_count=0)'
+  phase: 3
+  track: verification
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 12
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10163_v855_summ_long_admission.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: gpt-6.1-sol
+  agent_type: codex
+  gated_on:
+  - upstream: exp10155-contract
+    artifact_field: v854_summ_long_cohort_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10161-summ-long-logits-a
+    artifact_field: summ_long_logits_a_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10162-summ-long-logits-b
+    artifact_field: summ_long_logits_b_ready_score
+    op: ==
+    value: 1
+  prompt: 'CONTEXT:
+
+
+    Exp10153 sealed 600 unexposed HaluEval/summarization-Long items (TRAIN240/CAL180/TEST180, 100.0% >512 tokens, evaluator_vault_unopened=true).
+    Exp10161 (Shard A 0:300) and Exp10162 (Shard B 300:600) collected all 1,204 Zero-Shift C2 GPU1 forwards and 60 raw float32
+    .npy audit pairs. Exp10163 merges both shards, cold-recomputes all 60 raw .npy pairs in float64 (<=1e-12), derives all
+    item features (incl. 2605.18909 thermodynamic-decoupling gap), and seals split views with label_access_count=0.
+
+
+    EXISTING CODE TO READ FIRST:
+
+
+    - python/carnot/reporting/musr_admission_10146.py (READ-ONLY)
+
+    - python/carnot/reporting/mmlu_admission_10134.py (READ-ONLY)
+
+    - scripts/experiments/experiment_10146_v854_musr_admission.py (READ-ONLY)
+
+    - tests/python/test_musr_admission_10146.py (READ-ONLY)
+
+
+    TASK:
+
+
+    Admit all 600 HaluEval/summarization-Long items combining Exp10161 (0:300) and Exp10162 (300:600) against Exp10153''s
+    public roster and role seal as new V855-owned files only (openspec/capabilities/v855-summ-long-admission-10163/spec.md,
+    summ_long_admission_10163.py, experiment_10163_v855_summ_long_admission.py, test_summ_long_admission_10163.py). Cold-recompute
+    all 60 raw float32 .npy pairs in float64 (max_abs_diff <= 1e-12), derive HalluField (2509.10753), Fes proxy (2606.19404),
+    TECP (2509.00461), top-5 rank-gap (2612.12950), SHIFT-JEV (2610.34329), and thermodynamic-decoupling features (2605.18909),
+    verify zero duplicate item IDs and exact split counts (TRAIN240/CAL180/TEST180), NEVER read evaluator_vault.json (label_access_count=0,
+    evaluator_vault_unopened=true), and publish SHA256-hashed split views.
+
+
+    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
+
+
+    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
+    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
+    shared module.
+
+
+    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
+    every timeout). health_run never changes a gate, verdict, or readiness score.
+
+
+    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
+    is the sole timing gate).
+
+
+    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
+    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+
+
+    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
+
+
+    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
+    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
+    heartbeat intervals so no silence gap approaches 600s.
+
+
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
+    tool call stalls.
+
+
+    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
+
+
+    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
+    sentences, <=20 words per instruction, plain words, no emojis).
+
+
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
+
+
+    CONCRETE STEPS:
+
+
+    1. Emit a flushed progress line (`print("[exp10163] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
+
+    2. Write spec.md (REQ-V855-SUMMLONG-ADMIT-1..6, SCENARIO-V855-SUMMLONG-ADMIT-1..6).
+
+    3. Implement summ_long_admission_10163.py, experiment_10163_v855_summ_long_admission.py, and test_summ_long_admission_10163.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, all 4
+    verifier_check branches, strict row_lint, cold replay).
+
+    4. Merge Shards A and B, cold-recompute all 60 raw .npy pairs in float64 (<=1e-12), verify label_access_count=0 and evaluator_vault_unopened=true,
+    and save hashed split views.
+
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10163_v855_summ_long_admission.json.
+
+
+    REQUIRED ARTIFACT FIELDS:
+
+    experiment_id (10163), task_id ("exp10163-summ-long-admission"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10163), reproducibility_checksum, duration_s, inference_substrate ("no_model_load_summ_long_admission_v855"),
+    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle
+    (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, summ_long_admission_ready_score,
+    admitted_item_count (600), split_counts, raw_pair_recompute_count (60), raw_pair_max_abs_diff, label_access_count (0),
+    evaluator_vault_unopened (true), admitted_features_reference, view_references, raw_audit_reference, rows, per_unit_rows,
+    owned_statement_coverage, gate_check_summary.
+
+
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10163_v855_summ_long_admission.py
+    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prior_failures:
+  - experiment_id: exp10125-mmlu-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V852, Exp10125 (results/experiment_10125_mmlu_admission.json, sha256:4bf713eacef990a9622cc35f0a3af67be46e9a3d7ecee2abbc85876037d2bfcc)
+      pre-gate blocked solely on exp10123-mmlu-logits-b.mmlu_logits_b_ready_score==0.0 (from Exp10123's flag_count==0 verifier_check
+      bug). Exp10134 combines retained passed Shards A (Exp10122) and C (Exp10124) with cleanly fixed Shard B (Exp10133) to
+      admit all 900 cais/mmlu items.
+    retire_if_same_verdict: true
+  - experiment_id: exp10054-ai2science-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10054 did not run because Exp10048 blocked on the 3-char train SHA256 typo, cascade-blocking
+      Exp10052-Exp10053. Exp10062 fixes the digest programmatically and unblocks Exp10066-Exp10068.
+    retire_if_same_verdict: true
+  - experiment_id: exp9999-wiki-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V843, Exp9999 pre-gate blocked cleanly with zero wasted compute because Exp9996-Exp9998 disqualified
+      solely on top-level slice_start/slice_end TAUTOLOGY flags. Exp10011 gates on TAUTOLOGY-clean V844 Shards A/B/C (Exp10008-Exp10010)
+      and retained passed Exp9994 cohort authority.
+    retire_if_same_verdict: true
+  - experiment_id: exp9972-acl-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9972-acl-admission was pre-emptively skipped by the conductor (zero GPU/CPU waste) because upstream
+      exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official) != 78 check
+      (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9945-mmlupro-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V839, Exp9945 pre-gate blocked cleanly because Exp9942-Exp9944 disqualified solely on V839's overly strict
+      verifier_check rejecting info-only max_severity=0 on bit-exact 0.0 spot-check error. V840 Exp9954-Exp9956 enforce the
+      unified verifier_check predicate, unblocking Exp9957.
+    retire_if_same_verdict: true
+  - experiment_id: exp9788-halueval-admission
+    verdict: complete_null_v827_halueval_admission
+    addressed_by: In V827, Exp9788 (sha256:44868fdf6b91731c70830bab0bd678aeb948bcce3775747ef5ca1275a9f6593c) admitted all
+      900 items and cold-recomputed all 90 archived raw .npy logit pairs with max_abs_recompute_diff=0.0, label_access_count=0,
+      100.0 percent coverage (249/249), and passing owned_pytest/ruff/format/mypy/spec/cold_replay. It returned admission_ready_score=0
+      solely because candidate.json set MODEL_SPECS=[] without target_model, triggering adversarial_verify WARN METHODOLOGY_MISSING.
+      Exp9797 explicitly sets target_model='not_applicable_no_model_load' alongside MODEL_SPECS=[], checks adversarial_verify
+      via verifier_check (max_severity==0), and cross-checks 0.0 feature parity against Exp9788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9779-halueval-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V826, Exp9779 (results/experiment_9779_halueval_admission.json, sha256:4045073b87c388b18074d8ad286cba14d94d97f4c9bfabce2cd43551838145bb)
+      blocked solely on exp9776-halueval-logits-a.logits_a_ready_score==0 (caused by halueval_logits_a_9776.py:849 checking
+      exit_code==0 on info-only adversarial_verify output), while Shards B (Exp9777) and C (Exp9778) both passed. Exp9788
+      consumes Exp9786's clean Shard A (with verifier_check) alongside retained Exp9777 Shard B and Exp9778 Shard C.
+    retire_if_same_verdict: true
+  - experiment_id: exp9767-halueval-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, Exp9767 was pre-emptively skipped because Shards A-C (Exp9764-Exp9766) were gate-blocked by Exp9761.
+      V826 Exp9774 closes the L_pad=512 CPU/feature parity wall and Exp9776-Exp9778 collect all 900 dual-pass items.
+    retire_if_same_verdict: true
+  - experiment_id: exp9741-ragtruth-admission
+    verdict: complete_blocked_conductor_skip
+    addressed_by: In V823, Exp9741 was pre-emptively skipped when Exp9739/Exp9740 gate-blocked on Exp9736/Exp9738. V824 closes
+      both prerequisites in Exp9748 and Exp9750 and admits all three balanced 100-qid shards (Exp9751-Exp9753).
+    retire_if_same_verdict: true
+  - experiment_id: exp9717-logit-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9717 was pre-emptively gate-blocked after Exp9714-Exp9716 blocked on Exp9712. Exp9724 closes
+      Exp9712's single CPU-alignment residual, unlocking Exp9726-Exp9729.
+    retire_if_same_verdict: true
+  - experiment_id: exp9705-logit-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9705-logit-admission pre-emptively skipped behind exp9702/exp9703/exp9704 after Exp9700 returned
+      logit_runtime_ready_score=0. Exp9712 fixes the sporadic L_pad=256 CUDA Graph/fused-cache glitch to unlock Exp9714-Exp9716
+      and Exp9717.
+    retire_if_same_verdict: true
+  - experiment_id: exp9693-logit-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9693-logit-admission was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
+      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9702-Exp9704 and exact 900-answer admission
+      in Exp9705.
+    retire_if_same_verdict: true
+  - experiment_id: exp9680-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9680-logit-admission was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9667-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9664-Exp9666/Exp9661. Unblocked in V818 once Exp9674/Exp9676 qualify
+      single-pass n_batch=1024 qwen35 runtime and Shards A/B/C complete.
+    retire_if_same_verdict: true
+  - experiment_id: exp9654-logit-admission
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9641-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V815, exp9641-logit-admission cascade-skipped after Exp9637 returned logit_runtime_ready_score=0 on qwen35
+      serial-vs-chunk128 parity. V816 fixes runtime qualification via Exp9648+Exp9650 so Exp9651-Exp9653 collect all 900 answers
+      for Exp9654.
+    retire_if_same_verdict: true
+  - experiment_id: exp9627-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9627-logit-admission cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
+      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
+      unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9613-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9613-logit-admission cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9599-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9599-logit-admission cascade-skipped behind exp9596-logits-a, exp9597-logits-b, and exp9598-logits-c. V813 unblocks
+      Phase 1-2 first.
+    retire_if_same_verdict: true
+  - experiment_id: exp9585-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9585 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
+      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
+      --no-cov, max_workers=12).
+    retire_if_same_verdict: true
+  - experiment_id: exp9571-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9571-logit-admission cascade-skipped solely because upstream shards exp9568-exp9570 were blocked
+      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9585.
+    retire_if_same_verdict: true
+  - experiment_id: exp9557-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9557-logit-admission cascade-skipped solely because upstream logit shards exp9554-exp9556 were
+      blocked by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9571.
+    retire_if_same_verdict: true
+  - experiment_id: exp9543-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9543-logit-admission cascade-skipped solely because exp9535-contract disqualified on 3 uncovered
+      Attempt-1 CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight
+      100% CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
+      exp9557-logit-admission.
+    retire_if_same_verdict: true
+  - experiment_id: exp9529-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9529-logit-admission cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9515-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9515-logit-admission cascade-skipped after exp9507-contract disqualified solely on 2 Victris
+      shards run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage
+      tracing so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9501-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9501-logit-admission skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
+      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
+      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9487-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9487-logit-admission pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9473-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9473-logit-admission was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9459-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9459-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9445-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9445-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9431-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9431-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9417-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9417-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9403-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9403-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9389-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9389-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9375-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9375-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9361-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9361-logit-admission never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9347-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9347-logit-admission never executed (experiments_completed=0) because the 39-file uncommitted
+      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
+      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
+      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
+      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
+      2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9333-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: exp9333-logit-admission pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
+      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
+      exp9347-logit-admission.
+    retire_if_same_verdict: true
+  - experiment_id: exp9305-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9305 skipped in V791; V792 Exp9311 cleared 14/14 consumer shards and V793 fixes contract parity so Exp9325-Exp9332
+      unblock exact 900-answer admission.
+    retire_if_same_verdict: true
+  - experiment_id: exp9291-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Cohort admission never executed in V790.
+    retire_if_same_verdict: true
+  - experiment_id: exp9277-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9277 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
+      so Exp9288-Exp9290 feed Exp9291.
+    retire_if_same_verdict: true
+  - experiment_id: exp9263-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9263 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9235-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9235 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9216-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9216 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9202-logit-admission
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9291 gates on all three V790 shard readiness scores.
+    retire_if_same_verdict: true
+  - experiment_id: exp9187-logit-admission
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9291 admits exactly 900 answers / 300 qids without dropping or substituting rows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9173-logit-admission
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9291 retains separate static TRAIN150 and online TRAIN100 views plus token-entropy
+      sequences for CES.
+    retire_if_same_verdict: true
+  - experiment_id: exp9159-logit-admission
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9291 cold-recomputes raw-vector statistics and verifies exact model custody hashes.
+    retire_if_same_verdict: true
+- id: exp10164-summ-long-prospective-energy
+  title: 'Exp10164: Fit and seal 32 prospective HaluEval/summarization-Long item arms (11 in-domain + 21 zero-shot incl. Exp10157
+    MuSR C2 & Exp9894 HaluEval/summ C0) with CIC (2607.04430), SHIFT-JEV (2610.34329), GeoCA, TECP, CPR, CompCRC, & full conformal
+    suite strictly on TRAIN240/CAL180 (test_label_access_count=0)'
+  phase: 3
+  track: verification
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 14
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10164_v855_summ_long_prospective_energy.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: sonnet
+  agent_type: claude
+  gated_on:
+  - upstream: exp10163-summ-long-admission
+    artifact_field: summ_long_admission_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: static_methods_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10157-musr-prospective-energy
+    artifact_field: musr_static_predictions_ready_score
+    op: ==
+    value: 1
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  prompt: 'CONTEXT:
+
+
+    Exp10163 admitted all 600 unexposed HaluEval/summarization-Long items (TRAIN240/CAL180/TEST180, 100.0% >512 tokens, evaluator_vault_unopened=true).
+    Exp10164 fulfills the Energy-Based Calibrated-Decision Training Floor strictly on TRAIN240/CAL180, sealing 32 prospective
+    item arms (11 in-domain + 21 zero-shot transfer heads including Exp10157 TAUR-Lab/MuSR C2 and Exp9894 HaluEval/summarization
+    C0 short-context twin) with CIC provable-alignment abstention (arXiv:2607.04430), SHIFT-JEV (2610.34329), GeoCA, TECP,
+    CPR, CompCRC, and full conformal suite while preserving positive float duration_s > 0.
+
+
+    EXISTING CODE TO READ FIRST:
+
+
+    - python/carnot/reporting/musr_prospective_energy_10147.py (READ-ONLY)
+
+    - python/carnot/reporting/mmlu_prospective_energy_10135.py (READ-ONLY)
+
+    - scripts/experiments/experiment_10147_v854_musr_prospective_energy.py (READ-ONLY)
+
+    - results/experiment_10163_v855_summ_long_admission.json (READ-ONLY)
+
+
+    TASK:
+
+
+    Fit and seal all 32 prospective HaluEval/summarization-Long item arms strictly on Exp10163 TRAIN240/CAL180 (test_label_access_count=0,
+    evaluator_vault_unopened=true) as new V855-owned files only (openspec/capabilities/v855-summ-long-prospective-energy-10164/spec.md,
+    summ_long_prospective_energy_10164.py, experiment_10164_v855_summ_long_prospective_energy.py, test_summ_long_prospective_energy_10164.py).
+    Include 11 in-domain arms (localized_contrastive_energy, probability_length_rich, combined_rich, cgm_semantic_energy,
+    cgm_prob_control, hallufield_thermo_energy, touckan_energy, etc.) plus all 21 zero-shot transfer heads (Exp10157 MuSR
+    + Exp10135 cais/mmlu through Exp9799 General, explicitly tracking Exp9894 HaluEval/summ C0 vs Exp10098 RAGTruth/Summary
+    C2). Calibrate CIC (2607.04430), SHIFT-JEV (2610.34329), GeoCA, TECP, CPR, CompCRC, FST-CP, e-CRC, and SLICE strictly
+    on Pure-CAL180. Emit positive finite float duration_s > 0 and publish SHA256-hashed fitted_heads.json and sealed_predictions.json.
+
+
+    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
+
+
+    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
+    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
+    shared module.
+
+
+    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
+    every timeout). health_run never changes a gate, verdict, or readiness score.
+
+
+    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
+    is the sole timing gate).
+
+
+    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
+    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+
+
+    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
+
+
+    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
+    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
+    heartbeat intervals so no silence gap approaches 600s.
+
+
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
+    tool call stalls.
+
+
+    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
+
+
+    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
+    sentences, <=20 words per instruction, plain words, no emojis).
+
+
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
+
+
+    CONCRETE STEPS:
+
+
+    1. Emit a flushed progress line (`print("[exp10164] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
+
+    2. Write spec.md (REQ-V855-SUMMLONG-STATIC-1..6, SCENARIO-V855-SUMMLONG-STATIC-1..6).
+
+    3. Implement summ_long_prospective_energy_10164.py, experiment_10164_v855_summ_long_prospective_energy.py, and test_summ_long_prospective_energy_10164.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus synthetic missing-duration_s fail-closed test,
+    all 4 verifier_check branches, strict row_lint, cold replay).
+
+    4. Fit and seal all 32 arms strictly on TRAIN240/CAL180, verify test_label_access_count=0 and evaluator_vault_unopened=true,
+    and write <10 MB primary JSON via sidecars.
+
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10164_v855_summ_long_prospective_energy.json.
+
+
+    REQUIRED ARTIFACT FIELDS:
+
+    experiment_id (10164), task_id ("exp10164-summ-long-prospective-energy"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class ("null"), random_seed (10164), reproducibility_checksum, duration_s, inference_substrate
+    ("no_model_load_summ_long_prospective_static_v855"), inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model,
+    generated_tokens (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity,
+    health_run, summ_long_static_predictions_ready_score, arm_count (32), in_domain_arm_count (11), zero_shot_transfer_arm_count
+    (21), test_label_access_count (0), evaluator_vault_unopened (true), fitted_heads_reference, sealed_predictions_reference,
+    cic_calibration_summary, shift_jev_calibration_summary, geoca_calibration_summary, tecp_calibration_summary, cpr_calibration_summary,
+    conformal_policy_summary, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
+
+
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10164_v855_summ_long_prospective_energy.py
+    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prior_failures:
+  - *id021
+  - experiment_id: exp10126-mmlu-prospective-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V852, Exp10126 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
+      bug. Exp10135 runs on cleanly admitted Exp10134 (900 cais/mmlu items) and adds GeoCA (2604.27914) and TECP (2509.00461)
+      conformal calibration on Pure-CAL240.
+    retire_if_same_verdict: true
+  - experiment_id: exp10055-ai2science-prospective-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10055 did not run because Exp10048 blocked on the 3-char train SHA256 typo. Exp10062-Exp10068
+      unblock admission and Exp10069 adds SCRC-I (2512.12844) and CTRC (2502.20285).
+    retire_if_same_verdict: true
+  - experiment_id: exp10000-wiki-prospective-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V843, Exp10000 pre-gate blocked cleanly because Exp9996-Exp9998 disqualified on top-level slice_start/slice_end
+      TAUTOLOGY flags. Exp10012 gates on TAUTOLOGY-clean V844 admission (Exp10011) and all 12 retained transfer head authorities
+      in Exp10006.
+    retire_if_same_verdict: true
+  - experiment_id: exp9973-acl-prospective-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9973-acl-prospective-energy was pre-emptively skipped by the conductor (zero GPU/CPU waste)
+      because upstream exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official)
+      != 78 check (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9789-prospective-contrastive-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V827, Exp9789 was gate-blocked solely because Exp9788 set admission_ready_score=0 on an omitted target_model
+      warning despite 0.0 recompute diff across 90 raw pairs. Exp9797 fixes target_model provenance cleanly, unblocking Exp9799
+      on the exact 900-item HaluEval/general admitted view.
+    retire_if_same_verdict: true
+  - experiment_id: exp9768-prospective-contrastive-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, Exp9768 was pre-emptively skipped because Exp9767 was blocked upstream by Exp9761. V826 Exp9774+Exp9776-Exp9779
+      supply the admitted 900-item HaluEval/general dual-pass dataset cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9742-prospective-static-energy
+    verdict: complete_blocked_conductor_skip
+    addressed_by: In V823, Exp9742 was skipped upstream of Exp9741. V824 unblocks admission via Exp9748 and Exp9750-Exp9754
+      so blind TRAIN150/CAL50 prospective raw_energy fitting runs cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9718-static-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9718 was pre-emptively gate-blocked behind Exp9717/Exp9712. Exp9724 resolves Exp9712's single
+      CPU-alignment residual, unlocking Exp9726-Exp9730.
+    retire_if_same_verdict: true
+  - experiment_id: exp9706-static-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9706-static-energy pre-emptively skipped behind exp9705-logit-admission after Exp9700 returned
+      logit_runtime_ready_score=0. Exp9712 resolves L_pad=256 CUDA determinism to unlock Exp9714-Exp9717 and Exp9718.
+    retire_if_same_verdict: true
+  - experiment_id: exp9694-static-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9694-static-energy was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
+      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9705 admission and Exp9706 five-arm static
+      calibrated binary-energy fitting.
+    retire_if_same_verdict: true
+  - experiment_id: exp9681-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9681-static-energy was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9668-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9667/Exp9661. Unblocked in V818 once Exp9674-Exp9680 admit the
+      900-answer single-pass cohort.
+    retire_if_same_verdict: true
+  - experiment_id: exp9655-static-energy
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9642-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V815, exp9642-static-energy cascade-skipped behind Exp9637's qwen35 parity block. V816 unblocks runtime
+      qualification via Exp9648+Exp9650 and full cohort admission in Exp9654 before Exp9655 runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9628-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9628-static-energy cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
+      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
+      unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9614-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9614-static-energy cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9600-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9600-static-energy cascade-skipped behind exp9599-logit-admission and exp9591-contract. V813 unblocks Phase 1-2 first.
+    retire_if_same_verdict: true
+  - experiment_id: exp9586-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9586 cascade-skipped behind Exp9579 after Exp9577 timed out on unsplit owned_tests and 8-worker
+      coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 (split owned/contract shards, non-owning
+      --no-cov, max_workers=12).
+    retire_if_same_verdict: true
+  - experiment_id: exp9572-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9572-static-energy cascade-skipped solely because upstream exp9571-logit-admission was blocked
+      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9586.
+    retire_if_same_verdict: true
+  - experiment_id: exp9558-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9558-static-energy cascade-skipped solely because upstream exp9557-logit-admission was blocked
+      by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9572.
+    retire_if_same_verdict: true
+  - experiment_id: exp9544-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9544-static-energy cascade-skipped solely because exp9535-contract disqualified on 3 uncovered
+      Attempt-1 CLI lines and Attempt-2 tail-straggler timeout despite passing 29/29 shards. Exp9549 enforces a <15s pre-flight
+      100% CLI coverage gate, splits v808_contract into two 15-node shards, and schedules parallel shards LPT-first to unblock
+      exp9558-static-energy.
+    retire_if_same_verdict: true
+  - experiment_id: exp9530-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9530-static-energy cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9516-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9516-static-energy cascade-skipped after exp9507-contract disqualified solely on 2 Victris shards
+      run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage tracing
+      so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9502-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9502-static-energy skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
+      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
+      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9488-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9488-static-energy pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9474-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9474-static-energy was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9460-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9460-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9446-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9446-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9432-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9432-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9418-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9418-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9404-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9404-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9390-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9390-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9376-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9376-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9362-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9362-static-energy never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9348-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9348-static-energy never executed (experiments_completed=0) because the 39-file uncommitted
+      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
+      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
+      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
+      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
+      2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9334-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: exp9334-static-energy pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
+      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
+      exp9348-static-energy.
+    retire_if_same_verdict: true
+  - experiment_id: exp9292-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9292 skipped in V790 and V791/V792 truncated before Phase 3; V793 emits all 14 matching tasks so Exp9325-Exp9333
+      unblock static energy fitting.
+    retire_if_same_verdict: true
+  - experiment_id: exp9278-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9278 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
+      so Exp9291 feeds Exp9292.
+    retire_if_same_verdict: true
+  - experiment_id: exp9264-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9264 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9236-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9236 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9217-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9217 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9203-static-energy
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9292 gates on Exp9291 admission_ready_score==1 and Exp9283 static_methods_ready_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9188-static-energy
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9292 fits the five frozen Exp9126 binary Gibbs energy arms on TRAIN150/CAL50/TEST100.
+    retire_if_same_verdict: true
+  - experiment_id: exp9174-static-energy
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9292 seals all TEST probabilities, logits and typed decisions before evaluator
+      access.
+    retire_if_same_verdict: true
+  - experiment_id: exp9160-static-energy
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9292 runs on CPU without LLM calls once admitted features exist.
+    retire_if_same_verdict: true
+- id: exp10165-summ-long-shifted-self-learning
+  title: 'Exp10165: Run TAUTOLOGY-clean causal delayed-block FR-11 shifted continuous self-learning (HaluEval/summ C0 <=512
+    vs RAGTruth/Summary C2 >512 -> HaluEval/summ-Long C2 STREAM240) with KAN-CL, non-interfering KAN-Forgetting (2511.12828)
+    / COP / OCIRA / SHIFT-JEV shadows (0.0 diff), and real E2E-020 exit-73 recovery (test_label_access_count=0)'
+  phase: 3
+  track: self_learning
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 12
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10165_v855_summ_long_shifted_self_learning.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: sonnet
+  agent_type: claude
+  gated_on:
+  - upstream: exp10163-summ-long-admission
+    artifact_field: summ_long_admission_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: online_methods_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v835_summ_heads_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v850_ragtruth_summary_heads_retained_score
+    op: ==
+    value: 1
+  prompt: 'CONTEXT:
+
+
+    Exp10165 tests FR-11 continuous self-learning under a clean causal contrast on HaluEval/summarization-Long STREAM240 (4
+    delayed blocks of 60 from Exp10163 TRAIN240, test_label_access_count=0, evaluator_vault_unopened=true): same-task cross-length/runtime
+    prior (V835 Exp9894 HaluEval/summarization C0 <=512) vs same-runtime cross-family prior (V850 Exp10098 RAGTruth/Summary
+    C2 >512). Adds a non-interfering KAN-Forgetting spline-retention shadow (arXiv:2511.12828, 0.0 diff) alongside COP (2512.07770),
+    OCIRA (2511.04275), SHIFT-JEV (2610.34329), ExAUL, and GeoCA shadows, plus real E2E-020 exit-73 hard-exit crash recovery
+    (0.0 diff).
+
+
+    EXISTING CODE TO READ FIRST:
+
+
+    - python/carnot/reporting/musr_shifted_self_learning_10148.py (READ-ONLY)
+
+    - scripts/experiments/experiment_10148_v854_musr_shifted_self_learning.py (READ-ONLY)
+
+    - tests/python/test_musr_shifted_self_learning_10148.py (READ-ONLY)
+
+    - results/experiment_10163_v855_summ_long_admission.json (READ-ONLY)
+
+
+    TASK:
+
+
+    Implement causal delayed-block FR-11 shifted continuous self-learning on Exp10163 HaluEval/summarization-Long STREAM240
+    (4 blocks of 60) as new V855-owned files only (openspec/capabilities/v855-summ-long-shifted-self-learning-10165/spec.md,
+    summ_long_shifted_self_learning_10165.py, experiment_10165_v855_summ_long_shifted_self_learning.py, test_summ_long_shifted_self_learning_10165.py).
+    Compare KAN-CL warm-started from Exp9894 (HaluEval/summ C0) vs Exp10098 (RAGTruth/Summary C2) plus matched probability
+    online control; attach strictly non-interfering shadows for KAN-Forgetting retention (2511.12828), COP (2512.07770), OCIRA
+    (2511.04275), SHIFT-JEV (2610.34329), ExAUL, and GeoCA (verify 0.0 diff against unshadowed online state); verify real
+    E2E-020 exit-73 subprocess crash recovery (0.0 diff); keep test_label_access_count=0 and evaluator_vault_unopened=true;
+    and seal online predictions for Exp10166.
+
+
+    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
+
+
+    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
+    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
+    shared module.
+
+
+    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
+    every timeout). health_run never changes a gate, verdict, or readiness score.
+
+
+    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
+    is the sole timing gate).
+
+
+    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
+    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+
+
+    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
+
+
+    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
+    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
+    heartbeat intervals so no silence gap approaches 600s.
+
+
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
+    tool call stalls.
+
+
+    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
+
+
+    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
+    sentences, <=20 words per instruction, plain words, no emojis).
+
+
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
+
+
+    CONCRETE STEPS:
+
+
+    1. Emit a flushed progress line (`print("[exp10165] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess and E2E-020 recovery child, inside loops at <=60s intervals, and between <=200-line file chunks.
+
+    2. Write spec.md (REQ-V855-SUMMLONG-ONLINE-1..6, SCENARIO-V855-SUMMLONG-ONLINE-1..6).
+
+    3. Implement summ_long_shifted_self_learning_10165.py, experiment_10165_v855_summ_long_shifted_self_learning.py, and test_summ_long_shifted_self_learning_10165.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, all 4
+    verifier_check branches, strict row_lint, cold replay).
+
+    4. Execute STREAM240 delayed-block adaptation, verify 0.0 shadow interference and 0.0 E2E-020 exit-73 recovery diff, verify
+    test_label_access_count=0, and seal online predictions.
+
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10165_v855_summ_long_shifted_self_learning.json.
+
+
+    REQUIRED ARTIFACT FIELDS:
+
+    experiment_id (10165), task_id ("exp10165-summ-long-shifted-self-learning"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class ("null"), random_seed (10165), reproducibility_checksum, duration_s, inference_substrate
+    ("no_model_load_summ_long_shifted_online_v855"), inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model,
+    generated_tokens (0), verifier_is_oracle (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity,
+    health_run, summ_long_online_predictions_ready_score, stream_item_count (240), block_count (4), shadow_interference_max_abs_diff
+    (0.0), kan_forgetting_shadow_summary, e2e_020_recovery_max_abs_diff (0.0), test_label_access_count (0), evaluator_vault_unopened
+    (true), online_heads_reference, online_predictions_reference, sealed_online_predictions_reference, rows, per_unit_rows,
+    owned_statement_coverage, gate_check_summary.
+
+
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10165_v855_summ_long_shifted_self_learning.py
+    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prior_failures:
+  - experiment_id: exp10127-mmlu-shifted-self-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V852, Exp10127 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
+      bug. Exp10136 runs on cleanly admitted Exp10134 (900 cais/mmlu items) and adds non-interfering ExAUL (2506.14067) and
+      GeoCA (2604.27914) online shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp10056-ai2science-shifted-self-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10056 did not run because Exp10048 blocked on the 3-char train SHA256 typo. Exp10062-Exp10068
+      unblock admission and Exp10070 adds SCRC-I, CTRC, and CSA Ville e-process shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp10001-wiki-shifted-self-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V843, Exp10001 pre-gate blocked cleanly because Exp9996-Exp9998 disqualified on top-level slice_start/slice_end
+      TAUTOLOGY flags. Exp10013 gates on TAUTOLOGY-clean V844 admission (Exp10011) and retained V831 FEVER + V842 ACL authorities
+      in Exp10006.
+    retire_if_same_verdict: true
+  - experiment_id: exp9974-acl-shifted-self-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9974-acl-shifted-self-learning was pre-emptively skipped by the conductor (zero GPU/CPU waste)
+      because upstream exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official)
+      != 78 check (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9921-tool-shifted-self-learning
+    verdict: complete_null_v837_tool_shifted_learning
+    addressed_by: In V837, Exp9921 (results/experiment_9921_v837_tool_shifted_self_learning.json, sha256:874563d98a3fd8058516a9414707fe58e37beec7468a33001759db9d55101a84)
+      passed all owned functional/coverage/recovery checks but was marked disposition='blocked' in Exp9925 because three top-level
+      numeric fields (label_access_count=360.0, stream_items=360.0, stream_item_count=360.0) triggered CRITICAL TAUTOLOGY
+      in adversarial_verify.py. Exp9934 eliminates duplicate top-level numeric aliases (keeping only top-level label_access_count
+      while nesting stream_schedule block_count=12 and block_size=30), enforces scripts/adversarial_verify.py --json max_severity==0
+      BEFORE publication, and tests same-domain pure-regime-shift (V831 FEVER Contradiction -> V838 NLI-FEVER NEI) plus extrinsic
+      warm-start (V835 Summ -> NEI).
+    retire_if_same_verdict: true
+  - experiment_id: exp9790-shifted-stream-self-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V827, Exp9790 was gate-blocked solely because Exp9788 set admission_ready_score=0 on an omitted target_model
+      warning. Exp9797 fixes target_model provenance cleanly, unblocking Exp9800.
+    retire_if_same_verdict: true
+  - experiment_id: exp9769-shifted-stream-self-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, Exp9769 was pre-emptively skipped because Exp9767 was blocked upstream by Exp9761. V826 Exp9774+Exp9776-Exp9779
+      supply the admitted 900-item HaluEval/general dual-pass stream cleanly, and Exp9781 owns its local cohort/decision helpers
+      so it never imports Exp9780.
+    retire_if_same_verdict: true
+  - experiment_id: exp9743-lowdim-delayed-learning
+    verdict: complete_blocked_conductor_skip
+    addressed_by: In V823, Exp9743 was skipped upstream of Exp9741. V824 unblocks admission via Exp9748 and Exp9750-Exp9754
+      and adds non-interfering 2609.30811/2602.20151/2512.09850/2603.24704 shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9719-delayed-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9719 was pre-emptively gate-blocked behind Exp9717/Exp9712. Exp9724 resolves Exp9712's single
+      CPU-alignment residual, unlocking Exp9726-Exp9731.
+    retire_if_same_verdict: true
+  - experiment_id: exp9707-delayed-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9707-delayed-learning pre-emptively skipped behind exp9705-logit-admission after Exp9700 returned
+      logit_runtime_ready_score=0. Exp9712 resolves L_pad=256 CUDA determinism to unlock Exp9714-Exp9717 and Exp9719.
+    retire_if_same_verdict: true
+  - experiment_id: exp9695-delayed-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9695-delayed-learning was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
+      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9705 admission and Exp9707 continuous delayed
+      self-learning with Continual Calibration (2604.23987), Ledger (2609.06921), and Verify-to-Amplify (2603.03538) shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9682-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9682-delayed-learning was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9669-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9667/Exp9661. Unblocked in V818 once Exp9674-Exp9680 admit the
+      900-answer single-pass cohort; adds non-interfering ORCA (2604.01170), Delayed Verification Instability (2606.27409),
+      and Conformal Error Attribution shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9656-delayed-learning
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9643-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V815, exp9643-delayed-learning cascade-skipped behind Exp9637's qwen35 parity block. V816 unblocks runtime
+      qualification via Exp9648+Exp9650 and cohort admission in Exp9654 before Exp9656 runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9629-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9629-delayed-learning cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test
+      timeout. In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY
+      (current_milestone_only_v1), unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9615-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9615-delayed-learning cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9601-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9601-delayed-learning cascade-skipped behind exp9599-logit-admission and exp9591-contract. V813 unblocks Phase 1-2
+      first and adds non-interfering Stability-Compensated Threshold (2611.21384), Smoothed Small-Set Conformal (2611.27315),
+      CA-OCRC (2611.17059), and Universal Delayed OCO (2610.28058) shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9587-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9587 cascade-skipped behind Exp9585/Exp9579 after Exp9577 timed out on unsplit owned_tests and
+      8-worker coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 and adds non-interfering Blackwell-ACI
+      (2510.15824), Adversarial Semi-Bandit OCP (2604.17984), and Conformal Regret Calibration (2611.11973) shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9573-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9573-delayed-learning cascade-skipped solely because upstream exp9571-logit-admission was blocked
+      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9587; V811 adds non-interfering
+      Audit-Certified Conformal Routing (OpenReview 2026), Pooled Cost Projection (OpenReview 2026), and CRC Feasibility Bounds
+      (2606.29054) shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9559-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9559-delayed-learning cascade-skipped solely because upstream exp9557-logit-admission was blocked
+      by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9573; V810 also adds non-interfering
+      NP-OGD (2605.21107), OCPQ (2608.07139), and Helmholtz Free Energy (2602.19498) shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9545-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9545-delayed-learning cascade-skipped behind exp9535-contract's 3-line Attempt-1 CLI coverage
+      miss and Attempt-2 timeout. Exp9549 fixes CLI pre-flight coverage and LPT scheduling to unblock Exp9559, which adds
+      non-interfering LEDGER (2609.06921), OCEA (2610.15011), and ORCA (2604.01170) shadows alongside MKAN (2606.17886), CompCRC
+      (2611.11114), and Randomized CRC (2509.21404).
+    retire_if_same_verdict: true
+  - experiment_id: exp9531-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9531-delayed-learning cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9517-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9517-delayed-learning cascade-skipped after exp9507-contract disqualified solely on 2 Victris
+      shards run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage
+      tracing so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9503-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9503-delayed-learning skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
+      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
+      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9489-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9489-delayed-learning pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9475-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9475-delayed-learning was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9461-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9461-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9447-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9447-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9433-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9433-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9419-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9419-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9405-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9405-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9391-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9391-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9377-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9377-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9363-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9363-delayed-learning never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9349-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9349-delayed-learning never executed (experiments_completed=0) because the 39-file uncommitted
+      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
+      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
+      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
+      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
+      2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9335-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: exp9335-delayed-learning pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
+      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
+      exp9349-delayed-learning.
+    retire_if_same_verdict: true
+  - experiment_id: exp9293-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9293 skipped in V790 and V791/V792 truncated before Phase 3; V793 emits all 14 matching tasks and adds
+      non-interfering SCoRE e-value selective-risk (arXiv:2603.24704) and continual-calibration coverage-collapse/corrupted-feedback
+      (arXiv:2604.23987, 2605.20515) shadow telemetry.
+    retire_if_same_verdict: true
+  - experiment_id: exp9279-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9279 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
+      so Exp9291 feeds Exp9293, adding non-interfering arXiv:2611.23427 stability-versus-plasticity update telemetry alongside
+      Exp9225, Exp9244, and arXiv:2610.10829 shadows.
+    retire_if_same_verdict: true
+  - experiment_id: exp9265-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9265 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9237-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9237 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9218-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9218 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9204-delayed-learning
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9293 gates on Exp9291 admission_ready_score==1 and Exp9283 online_methods_ready_score==1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9189-delayed-learning
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9293 runs the six frozen Exp9132 continuous-learning arms with real E2E-020 hard-exit
+      recovery.
+    retire_if_same_verdict: true
+  - experiment_id: exp9175-delayed-learning
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9293 seals raw pre-sigmoid logits before and after every update plus shadow streams
+      from Exp9225 and Exp9244.
+    retire_if_same_verdict: true
+  - experiment_id: exp9161-delayed-learning
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9293 preserves exact TRAIN100 initialization, CAL50 guard and untouched TEST100
+      retention.
+    retire_if_same_verdict: true
+- id: exp10166-summ-long-decision-audit
+  title: 'Exp10166: Authenticate Exp10164/Exp10165 seals, open Exp10153 HaluEval/summarization-Long sealed TEST180 vault once
+    (<10 MB compact JSON via sidecars, N=180, 10,000 paired bootstrap draws, seed=10153), and audit long-context >512-token
+    replication of Carnot''s flagship +13.62pp V835 HaluEval/summarization win, combined_rich, symmetric CGM, CIC + SHIFT-JEV
+    + 2605.18909 decoupling, length tertiles, 21-source transfer, and shifted self-learning'
+  phase: 3
+  track: verification
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 12
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10166_v855_summ_long_decision_audit.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: sonnet
+  agent_type: claude
+  gated_on:
+  - upstream: exp10163-summ-long-admission
+    artifact_field: summ_long_admission_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10164-summ-long-prospective-energy
+    artifact_field: summ_long_static_predictions_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10165-summ-long-shifted-self-learning
+    artifact_field: summ_long_online_predictions_ready_score
+    op: ==
+    value: 1
+  prompt: 'CONTEXT:
+
+
+    In V835 (Exp9896), Carnot recorded its flagship oracle-distinct north-star win on short-context HaluEval/summarization
+    (<=512 tokens, C0): standalone localized_contrastive_energy beat matched probability_length_rich by +13.62pp AUROC and
+    +0.0582 Brier. Exp10153 pre-sealed 600 strictly unexposed length-matched >512-token HaluEval/summarization-Long documents
+    (100.0% >512 tokens, answer_len_auroc=0.4801, 0 overlap vs 57 rosters, sealed TEST180 vault strictly unopened). Exp10164
+    sealed all 32 static predictions and Exp10165 sealed shifted online predictions. Exp10166 opens TEST180 once to test whether
+    Carnot''s flagship grounded-summarization win replicates at >512 tokens under Zero-Shift C2.
+
+
+    EXISTING CODE TO READ FIRST:
+
+
+    - python/carnot/reporting/mmlu_decision_audit_10137.py (READ-ONLY)
+
+    - scripts/experiments/experiment_10137_v853_mmlu_decision_audit.py (READ-ONLY)
+
+    - tests/python/test_mmlu_decision_audit_10137.py (READ-ONLY)
+
+    - results/experiment_10153_v854_summ_long_cohort_authority.json (READ-ONLY)
+
+
+    TASK:
+
+
+    Authenticate Exp10164 static and Exp10165 online SHA256 seals before opening Exp10153''s sealed HaluEval/summarization-Long
+    TEST180 vault exactly once (N=180, 10,000 paired bootstrap draws, seed=10153). Create ONLY new V855-owned files (openspec/capabilities/v855-summ-long-decision-audit-10166/spec.md,
+    summ_long_decision_audit_10166.py, experiment_10166_v855_summ_long_decision_audit.py, test_summ_long_decision_audit_10166.py).
+    Audit standalone localized_contrastive_energy vs probability_length_rich (GAP-ORACLE-DISTINCT), combined_rich incremental
+    fusion, symmetric CGM, CIC (2607.04430), SHIFT-JEV (2610.34329), thermodynamic-decoupling diagnostics (2605.18909), GeoCA,
+    TECP, CPR, CompCRC, FST-CP, e-CRC, SLICE, length tertiles, 21-source zero-shot transfer (explicitly contrasting Exp9894
+    HaluEval/summ C0 vs Exp10098 RAGTruth/Summary C2 vs Exp10157 MuSR C2), and shifted continuous self-learning. Emit honest
+    verdict_class (positive only if primary CI95 excludes 0 on both AUROC and Brier; otherwise null). Keep primary JSON strictly
+    <10 MB via hashed sidecars.
+
+
+    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
+
+
+    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
+    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
+    shared module.
+
+
+    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
+    every timeout). health_run never changes a gate, verdict, or readiness score.
+
+
+    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
+    is the sole timing gate).
+
+
+    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
+    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+
+
+    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
+
+
+    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
+    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
+    heartbeat intervals so no silence gap approaches 600s.
+
+
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
+    tool call stalls.
+
+
+    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
+
+
+    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
+    sentences, <=20 words per instruction, plain words, no emojis).
+
+
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
+
+
+    CONCRETE STEPS:
+
+
+    1. Emit a flushed progress line (`print("[exp10166] phase=...", flush=True)`) at every phase boundary, before and after
+    every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
+
+    2. Write spec.md (REQ-V855-SUMMLONG-AUDIT-1..6, SCENARIO-V855-SUMMLONG-AUDIT-1..6).
+
+    3. Implement summ_long_decision_audit_10166.py, experiment_10166_v855_summ_long_decision_audit.py, and test_summ_long_decision_audit_10166.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, all 4
+    verifier_check branches, strict row_lint, cold replay).
+
+    4. Authenticate Exp10164 and Exp10165 seals, open Exp10153 TEST180 vault once, run 10,000-draw paired bootstrap (seed=10153),
+    and write compact <10 MB JSON + hashed sidecars.
+
+    5. Run owned gating checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10166_v855_summ_long_decision_audit.json.
+
+
+    REQUIRED ARTIFACT FIELDS:
+
+    experiment_id (10166), task_id ("exp10166-summ-long-decision-audit"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10166), reproducibility_checksum, duration_s, inference_substrate ("no_model_load_summ_long_sealed_test180_audit_v855"),
+    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle
+    (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, summ_long_audit_complete_score,
+    test_item_count (180), bootstrap_draws (10000), bootstrap_seed (10153), primary_comparison, combined_rich_comparison,
+    cgm_comparison, cic_audit_summary, shift_jev_audit_summary, thermo_decoupling_audit_summary, conformal_audit_summary,
+    length_tertile_summary, zero_shot_transfer_summary, shifted_self_learning_summary, rows, per_unit_rows, owned_statement_coverage,
+    gate_check_summary.
+
+
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10166_v855_summ_long_decision_audit.py
+    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
+  prior_failures:
+  - *id022
+  - experiment_id: exp10128-mmlu-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V852, Exp10128 was pre-gate skipped because upstream Exp10125 blocked on Exp10123's flag_count==0 verifier_check
+      bug, keeping Exp10118's TEST300 vault strictly unopened. Exp10137 authenticates Exp10135 and Exp10136 seals and opens
+      official TEST300 once.
+    retire_if_same_verdict: true
+  - experiment_id: exp10057-ai2science-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V847, Exp10057 did not run because Exp10048 blocked on the 3-char train SHA256 typo. Exp10062-Exp10070
+      unblock the sealed audit and Exp10071 adds SCRC-I, CTRC tail-risk, and Kotte feasibility floor.
+    retire_if_same_verdict: true
+  - experiment_id: exp10002-wiki-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V843, Exp10002 pre-gate blocked cleanly because Exp9996-Exp9998 disqualified on top-level slice_start/slice_end
+      TAUTOLOGY flags. Exp10014 gates on TAUTOLOGY-clean V844 admission (Exp10011), prospective seals (Exp10012), and shifted
+      self-learning seals (Exp10013).
+    retire_if_same_verdict: true
+  - experiment_id: exp9975-acl-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V841, exp9975-acl-decision-audit was pre-emptively skipped by the conductor (zero GPU/CPU waste) because
+      upstream exp9966-acl-cohort-authority blocked exp9967-pad1024-runtime-determinism solely on its brittle len(official)
+      != 78 check (actual measured eligible official test rows = 79). V842 Exp9980 fixes the check via the Range-Checked All-Eligible-Official-Holdout
+      Rule, unblocking Exp9981 and the entire ACL pipeline cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9840-fever-decision-audit
+    verdict: complete_null_v831_fever_decision_audit
+    addressed_by: In V831, Exp9840 (results/experiment_9840_v831_fever_decision_audit.json, sha256:ce631ce638c176cc8d229783f371ca55e6632f01a63c6fd68c461200c5bee31e)
+      was an honest scientific null on FEVER Gold Evidence TEST300 while proving localized_contrastive_energy beat legacy_raw_energy
+      by +13.35pp AUROC and adaptive_localized_energy beat adaptive control by +0.0421 Brier, and diagnosing that fixed ascending
+      FST-CP halted at tau=0.01 on empty CAL150 support. Exp9857 audits a completely independent mathematical/logical step-reasoning
+      cohort (PRMBench_Preview TEST200, 8 error categories) with TRAIN300-OOF-Quantile FST-CP plus Bai & Ramdas e-closure
+      recertification (arXiv:2610.35821) eliminating the empty-set early stop.
+    retire_if_same_verdict: true
+  - experiment_id: exp9801-prospective-decision-audit
+    verdict: complete_null_v828_decision_audit
+    addressed_by: In V828, Exp9801 (sha256:d9a03647b237688accbd0da6f7aafea4843a5454d1d6e73e71945de1364bd18b) ran cleanly on
+      open-domain HaluEval/general (no knowledge passage, only 44/300 errors) and exposed a symmetric-residual calibration
+      dead-zone (conformal_radius=0.745..0.844 forcing 0/300 accepted on all 8 static arms) plus long-response degradation
+      of linear lce (short=0.6716, medium=0.5145, long=0.4695; combined_rich=0.5973; adaptive_scale_bias Brier 0.5927->0.1266).
+      Exp9814 audits a NEW completely unexposed knowledge-grounded 50/50-balanced corpus (HaluEval/dialogue, ~150 TEST300
+      errors = 3.4x statistical power), eliminates the calibration dead-zone via Exp9804's accept_lte=0.1 + SCRC (2512.12844),
+      and adds cross-dataset transfer.
+    retire_if_same_verdict: true
+  - experiment_id: exp9791-prospective-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V827, Exp9791 was pre-emptively skipped because Exp9789/Exp9790 blocked on Exp9788's missing target_model
+      warning. Exp9797-Exp9800 close that defect cleanly, delivering authenticated sealed predictions for the one-shot TEST300
+      audit.
+    retire_if_same_verdict: true
+  - experiment_id: exp9770-prospective-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V825, Exp9770 was pre-emptively skipped because Exp9767-Exp9769 were blocked upstream by Exp9761. V826
+      Exp9774+Exp9776-Exp9781 produce all sealed static and online TEST300 predictions cleanly while keeping TEST300 labels
+      unopened until Exp9782.
+    retire_if_same_verdict: true
+  - experiment_id: exp9757-prospective-decision-audit
+    verdict: complete_null_v824_decision_audit
+    addressed_by: In V824, Exp9757 (sha256:89e391681a0374b6f12be93aa37e9d1e1c9bcb9d9694ecc6e7188ce931f869ad) returned an honest
+      null on multi-task RAGTruth TEST100 because Exp9126 global-mean raw_energy reduced to 3 non-constant scalars that averaged
+      out localized hallucination spans, Data2txt (82.1%) vs QA/Summary (~24%) base-rate skew created Simpson's paradox, and
+      IID STREAM150 had zero drift. V825 seals a fresh unexposed single-domain HaluEval/general TEST300 (300 independent queries,
+      3x test power), upgrades to localized tail + context-contrastive energy matched fairly against probability_length_rich,
+      and tests FR-11 self-learning under genuine cross-domain shift (V824 RAGTruth prior -> HaluEval/general).
+    retire_if_same_verdict: true
+  - experiment_id: exp9744-prospective-decision-audit
+    verdict: complete_blocked_conductor_skip
+    addressed_by: In V823, Exp9744 was skipped upstream of Exp9741-Exp9743. V824 unblocks the full prospective RAGTruth chain
+      and adds per-task_type (QA/Data2txt/Summary) audit slices plus 2602.18671/2606.08158/2605.03971 reference leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9720-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V821, Exp9720 was pre-emptively gate-blocked behind Exp9717/Exp9712. Exp9724 resolves Exp9712's single
+      CPU-alignment residual, unlocking Exp9726-Exp9732.
+    retire_if_same_verdict: true
+  - experiment_id: exp9708-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V820, exp9708-decision-audit pre-emptively skipped behind exp9705-logit-admission after Exp9700 returned
+      logit_runtime_ready_score=0. Exp9712 resolves L_pad=256 CUDA determinism to unlock Exp9714-Exp9719 and Exp9720.
+    retire_if_same_verdict: true
+  - experiment_id: exp9696-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V819, exp9696-decision-audit was cascade-blocked behind exp9689-logit-runtime. V820 Exp9700 qualifies
+      fixed-length right-padded (L_pad=256) single-pass forwards, unlocking Exp9705 admission and Exp9708 multi-lens decision
+      audit.
+    retire_if_same_verdict: true
+  - experiment_id: exp9683-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V818, exp9683-decision-audit was pre-emptively skipped behind Exp9674 (diagnosis_ready_score=0 on cross-bucket
+      raw_parity) and Exp9676 (blocked_gate_check_failed). In V819, Exp9687 resolves Exp9674's cross-bucket GEMM kernel-dispatch
+      conflation via separated same-length causal prefix invariance + cross-bucket metric invariance and real compiled FP32
+      cuBLAS runtime flags, unlocking Exp9689 and this task under gate_policy=current_milestone_only_v1.
+    retire_if_same_verdict: true
+  - experiment_id: exp9670-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V817, pre-emptively skipped behind Exp9667/Exp9661. Unblocked in V818 once Exp9674-Exp9680 admit the
+      900-answer single-pass cohort; adds non-interfering ORCA (2604.01170), Delayed Verification Instability (2606.27409),
+      Thermodynamic Signatures (2606.19404), and OSCAR/Specification-Guided/CRANE leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9657-decision-audit
+    verdict: blocked_gate_check_failed
+    addressed_by: In V816, this task was pre-emptively gate-blocked solely because Exp9647 (sha256:b9f9760478c51e0b663245accaa88c15311ba0168c96b6d49f48023b9ec7ee79)
+      modified historical_contract_inputs.py and timed out on direct_importers (1800.08s, contract_ready_score=0), cascade-blocking
+      Exp9648-Exp9658. In V817, Exp9660 keeps historical_contract_inputs.py read-only (mirroring V815 Exp9633's 26.7s pass),
+      unlocking Exp9661 qwen35 chunk-parity diagnosis and downstream frozen Qwen3.8-27B collection and evaluation.
+    retire_if_same_verdict: true
+  - experiment_id: exp9644-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V815, exp9644-decision-audit cascade-skipped behind Exp9637's qwen35 parity block. V816 unblocks runtime
+      qualification via Exp9648+Exp9650 and cohort admission in Exp9654 before Exp9657 runs.
+    retire_if_same_verdict: true
+  - experiment_id: exp9630-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V814, exp9630-decision-audit cascade-skipped behind Exp9619's pre-unblock .git/index.lock pre-test timeout.
+      In V815, the stale lock is cleared and Phase 1 (Exp9633-Exp9635) runs natively under VALIDATION GATE POLICY (current_milestone_only_v1),
+      unblocking Phase 2-4 execution cleanly.
+    retire_if_same_verdict: true
+  - experiment_id: exp9616-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V813 (results/operational_retro_2026_11_813.json, sha256:da8449e83434545e51d0cb5437a9acfbc1d7eb2eaa52754ecb44ac2c7e427fbb,
+      experiments_completed=0, timing_integrity_mismatch=true), exp9616-decision-audit cascade-skipped after ungated exp9605-contract
+      retired on 3x 1200s sequential (-n 0) smart-subset pre-test timeouts caused by uncommitted V811-V812 test files. V814
+      unblocks exp9619-contract via pre-activation checkpoint commit, lean <200-line v812_contract thin wrappers, and <180s
+      owned tests so all downstream V814 gates evaluate against fresh V814 artifacts.
+    retire_if_same_verdict: true
+  - experiment_id: exp9602-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V812 (sha256:8a10e83114f0b4315a7b628a71fd5ef2a1841b17aefa733bcc8872bc06930a53, experiments_completed=0),
+      exp9602-decision-audit cascade-skipped behind exp9599-logit-admission. V813 unblocks Phase 1-2 first and adds non-interfering
+      2611.21384, 2611.27315, 2611.21379, 2611.17059, 2610.28058 slices plus deferred post-panel EBT Reading Difficulty (2606.23382),
+      Conformal Selective Acting (2605.20270), and Constrained Decoding Taxonomy (2610.35328) leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9588-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V811, Exp9588 cascade-skipped behind Exp9585/Exp9579 after Exp9577 timed out on unsplit owned_tests and
+      8-worker coverage-traced reporting shards. V812 unblocks Phase 1 via Exp9591-Exp9593 and adds non-interfering Conformal
+      Regret Calibration (2611.11973), Blackwell-ACI (2510.15824), Semi-Bandit OCP (2604.17984) audit slices and V812 deferred
+      leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9574-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V810, exp9574-decision-audit cascade-skipped solely because upstream exp9571-logit-admission was blocked
+      by exp9564/exp9565. Exp9578-Exp9579 remediate and qualify the full union to unblock Exp9581-Exp9588; V811 adds non-interfering
+      Pooled Cost Projection (OpenReview 2026), Audit-Certified Conformal Routing (OpenReview 2026), and CRC Feasibility (2606.29054)
+      slices plus deferred Classical Energies (2611.17309), Retrieval-Warmed EBR (2606.26476), and EBCN (2605.00960) leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9560-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V809, exp9560-decision-audit cascade-skipped solely because upstream exp9557-logit-admission was blocked
+      by exp9551. Exp9564-Exp9565 remediate and qualify the full union to unblock Exp9567-Exp9574; V810 also adds non-interfering
+      Helmholtz Free Energy (2602.19498), NP-OGD (2605.21107), and OCPQ (2608.07139) slices plus Metacognitive EBM (2610.00399)
+      and EBM-CoT (2511.07124) deferred leads.
+    retire_if_same_verdict: true
+  - experiment_id: exp9546-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V808, exp9546-decision-audit cascade-skipped behind exp9535-contract's 3-line Attempt-1 CLI coverage
+      miss and Attempt-2 timeout. Exp9549 unblocks Exp9560, which adds non-interfering LEDGER (2609.06921), OCEA (2610.15011),
+      OpenReview CAVEAT hypothesis-space-inadequacy triage, and ORCA (2604.01170) slices plus deferred Query-Key Ensembles
+      and Energy-Based Reasoners (2611.08977) notes.
+    retire_if_same_verdict: true
+  - experiment_id: exp9532-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V807, exp9532-decision-audit cascade-skipped solely because exp9521-contract disqualified on direct_consumers_v790
+      (test_victris_ensemble_selfplay_9286.py:269 still bundled in parallel_coverage). Exp9535 extracts all three legacy Victris
+      files (9258, 9272, 9286) into serial_no_trace (29 shards total), unblocking Exp9536-Exp9537 and the Phase 2-4 human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9518-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V806, exp9518-decision-audit cascade-skipped after exp9507-contract disqualified solely on 2 Victris
+      shards run under 8-worker contention + coverage tracing. Exp9521 runs the 4 Victris shards serially without coverage
+      tracing so all 23 consumer shards pass and unblock Phase 2-4.
+    retire_if_same_verdict: true
+  - experiment_id: exp9504-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V805, exp9504-decision-audit skipped on retired upstream after Exp9493 disqualified on the _YAML_CACHE
+      memory-leak (+541..+957MB) and mutable-cache bug across 8 historical consumer shards and Exp9494 was refused at pre-gate.
+      In V806, Exp9507 repairs both defects first, unblocking Exp9508, Exp9509, and the complete frozen Qwen3.8-27B human-panel
+      pipeline.
+    retire_if_same_verdict: true
+  - experiment_id: exp9490-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V804, exp9490-decision-audit pre-emptively gate-skipped (experiments_completed=0, results/operational_retro_2026_11_804.json
+      sha256:3a384b3709842dda80dd5e0f47aee1290a474726ece4a6274438e9b1b1573b6a) after ungated upstream Exp9479 hit the 1200s
+      sequential (-n 0) smart-subset pre-test cap (36 uncommitted V789-V793 test files from HEAD ca5b54da3a). V805 preserves
+      V804 byte-for-byte (queue sha256:43282caa1578519b583bccc4de61e593450320bbf66b59d6690c99cb9cd77c5e, design sha256:448b7aa46df6f2e4443e2106385819ba3a168213e2233dd991a2ffb189922f1c),
+      flags the operator pre-test checkpoint prerequisite before activation, lands read-only root memoization in Exp9493,
+      closes the 4 Exp9326 residuals in Exp9494, and integrates V805 arXiv/conference findings (2603.02196 Conformal Policy
+      Control ICML 2026 Spotlight reference-policy likelihood-ratio guard, 2601.17131 gadget-game sequential-equilibrium subgame
+      refinement, 2605.27482 E2-LoRA ICML 2026 principal-energy continual drift diagnostic, 2606.01019 Hybrid Verified Decoding
+      payoff-guided verification allocation, 2609.23742 constrained-decoding semantic gap exact pin, 2606.12478 Boltzmann
+      Attention Ising-coupling lead, 2608.27072 Fast Weight Attention, VERGE SMT Minimal Correction Subsets, GraphKAN, and
+      ucla-mobility/EnerGS).
+    retire_if_same_verdict: true
+  - experiment_id: exp9476-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V803, exp9476-decision-audit was pre-emptively skipped (blocked_upstream_retired, experiments_completed=0,
+      results/operational_retro_2026_11_803.json sha256:695ecf2b17114d1a9af3d17471cd0c2e73ea4142e7762f78424dbc724f910ddc)
+      because upstream Exp9465 never executed behind the 1200s uncommitted smart-subset pre-test wall (HEAD ca5b54da3a). V804
+      preserves V803 byte-for-byte, flags operator pre-test checkpoint relief before activation, isolates V793-V803 with read-only
+      root memoization in Exp9479, closes the 4 Exp9326 residuals in Exp9480, and integrates V804 findings (2611.25981 Safe
+      Subgame Resolving four-term safety certificate + blueprint fallback, 2611.31065 Tail-CRC single-pass upper-tail surprise
+      conformal risk control, CompCRC additive multi-stage cascade risk budgets, 2509.19830 KAN minimax Sobolev convergence
+      + OpenReview 2026 KAN risk regimes, 2604.20098 DCF ICML 2026, 2602.01637 CCI TMLR 2026 three-way certification, 2611.02507
+      Specification-Guided Decoding, 2512.22597 EnFlow, 2611.14383 Dai & Du EBM perspective, EMNLP 2026 EBT reading difficulty,
+      GPU-CFR, and cpennetier/spectral-graph-diffusion).
+    retire_if_same_verdict: true
+  - experiment_id: exp9462-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V802, exp9462-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_802.json
+      sha256:c6263062bb0025a30bc7e877f5d0c9049a974f5e17681791ecb7655d1514b928) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9451 could
+      launch. V803 preserves V802 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V802 with read-only root memoization in Exp9465, closes the 4 Exp9326 residuals in Exp9466, and integrates V803
+      arXiv/conference findings (2602.04364 Anytime-Valid Conformal Risk Control NeurIPS 2026, 2602.16537 Optimal Training-Conditional
+      Regret online conformal drift detection, 2508.18473 Multiple-Testing conformal p-value hallucination aggregation ACL
+      2026, 2610.06829 CLIFT compositional polarity-aware lift, 2603.28248 Structured Latent-Trajectory EBRM, 2610.41089 CIRCE
+      constraint-graph complexity estimation, REDE trajectory denoising, 2609.15439 Online Local Thermodynamic Learning, 2605.24752
+      Ising learning-to-sample spectral threshold, 2512.24558 multi-FPGA sparse NQS Boltzmann computers, and 2602.19045 peapods
+      / frankenjax / isax / energy-transformer leads).
+    retire_if_same_verdict: true
+  - experiment_id: exp9448-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V801, exp9448-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_801.json
+      sha256:c2834d07d55b70759d79532f2239141cf63c70dc5bcf37d02c2aaf61b6980889) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9437 could
+      launch. V802 preserves V801 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V801 with read-only root memoization in Exp9451, closes the 4 Exp9326 residuals in Exp9452, and integrates V802
+      arXiv/conference findings (2605.05497 OLCP-Hedge localized online conformal prediction, 2606.06486 RP-Regret adaptive-opponent
+      repeated games, 2607.24562 HG-CRC hierarchical group-conditional conformal risk control, 2604.13991 prompt-adaptive
+      conformal factuality, 2605.18796 UCCI isotonic cascade routing, 2602.02056 on-chip FPGA spline-locality KAN online learning,
+      2602.05595 CAIM controllable analog Ising machine, 2606.11341 Energy-Conserved Neural Pipelines, Extropic Thermo RSI,
+      and Logical Intelligence Kona/Aleph).
+    retire_if_same_verdict: true
+  - experiment_id: exp9434-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V800, exp9434-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_800.json
+      sha256:5abda74fa895d8261e9027d2720bc27e21e1fa41e78f0a870360218e80bafaf5) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9423 could
+      launch. V801 preserves V800 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V800 with read-only root memoization in Exp9437, closes the 4 Exp9326 residuals in Exp9438, and integrates V801
+      arXiv/conference findings (2506.14067 ExAUL adversarial-bandit conformal abstention, 2610.16318 TAPS post-hoc selective
+      abstention, 2608.17994 COLM 2026 Clopper-Pearson FDR judging, 2603.04827 Multilevel-KAN spline-to-MLP training, 2603.12248
+      EBFT feature-matching EBM, 2407.00740 LaSEr-Edit span localization, 2609.38355 HalluScoring 2026, 2509.23043 IsingFormer
+      learned PT proposals, 2604.01564 parallel p-bit Ising cost landscape, Extropic Z1T, uulm-mrm/energy-flow-classifier,
+      edisanch/extropic-thrml-exploration).
+    retire_if_same_verdict: true
+  - experiment_id: exp9420-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V799, exp9420-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_799.json
+      sha256:917485b5aa40e0b161c49285b75c320eca6d35e4c6033601100579b0a11b4199) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9409 could
+      launch. V800 preserves V799 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V799 with read-only root memoization in Exp9423, closes the 4 Exp9326 residuals in Exp9424, and integrates V800
+      arXiv/conference findings (2602.01285 MACI multiplicative conformal inference, EMFuse ICLR 2026 energy-additive policy
+      fusion, 2504.15240 Conformalized-KANs, 2610.00985 KAN spline-activation scaling laws, 2609.00581 Enoki, FlowScore, The
+      Reasoning Trap, GNNev FM 2026, 2504.09246 Type-Constrained Code Generation, 2503.08918 & 2503.08063 critical Ising samplers,
+      ferrotherm Rust Ising, KAMoE JAX).
+    retire_if_same_verdict: true
+  - experiment_id: exp9406-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V798, exp9406-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_798.json
+      sha256:17ac2e58e6ef33576f3a977f6c78612235e863a0e040539a1d4262cef76e9bf4) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9395 could
+      launch. V799 preserves V798 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V798 with read-only root memoization in Exp9409, closes the 4 Exp9326 residuals in Exp9410, and integrates V799
+      arXiv findings (2610.19996 GURI token-identity gray-box detection, 2604.27914 Geometry-Calibrated Conformal Abstention,
+      Staggered Integral multi-step conformal horizon guard, LACE capacity trigger, 2610.02066 External Observers, 2509.24770
+      CHARM, 2611.00843 Specification-Guided Generation, 2606.25313 1M p-bit multi-FPGA Ising, 2507.02701 T-KAM, 2602.15985
+      FPGA-ASIC Ising co-design).
+    retire_if_same_verdict: true
+  - experiment_id: exp9392-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V797, exp9392-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_797.json
+      sha256:b2058febc041aa96632ec4efd3c0d8dc6ca25dd44c42fecea4af5b35e4c2da7d) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9381 could
+      launch. V798 preserves V797 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V797 with read-only root memoization in Exp9395, closes the 4 Exp9326 residuals in Exp9396, and integrates V798
+      arXiv findings (2609.07251 Delayed-ACI r=tau/L, Conformalized-KAN, 2607.07026 Diffusion-LM FA constrained decoding,
+      2601.07525 In-Writing, 2610.13368 Anechoic FPGA Ising, 2607.00170 Thermodynamic AI, 2610.03972 Ising Machines).
+    retire_if_same_verdict: true
+  - experiment_id: exp9378-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V796, exp9378-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_796.json
+      sha256:15a0c1fe2720b78ea3df74594acdae5498da172ea7aa158cc0bd97c8f4ebee85) because 36 uncommitted/untracked V789-V793
+      test files from HEAD ca5b54da3a exceeded the 1200s sequential (-n 0) smart-subset pre-test cap before Exp9367 could
+      launch. V797 preserves V796 byte-for-byte, flags the operator pre-test checkpoint prerequisite before activation, isolates
+      V793-V796 with read-only root memoization in Exp9381, closes the 4 Exp9326 residuals in Exp9382, and integrates V797
+      arXiv findings (2605.18871, 2607.10128, 2510.09312, 2504.05419, 2610.41511, 2503.21076, 2605.14953, 2608.07139).
+    retire_if_same_verdict: true
+  - experiment_id: exp9364-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V795, exp9364-decision-audit never executed (experiments_completed=0, results/operational_retro_2026_11_795.json)
+      because uncommitted V789-V793 tests (~39 files from HEAD ca5b54da3a) exceeded the 1200s sequential (-n 0) smart-subset
+      pre-test cap before Exp9353 could run. V796 preserves V795 byte-for-byte, flags the operator pre-test checkpoint prerequisite
+      before activation, isolates V793-V795 with read-only root memoization in Exp9367, closes the 4 Exp9326 residuals in
+      Exp9368, and integrates V796 arXiv findings (2611.08977, 2606.10198, 2502.06884, 2503.01195, 2511.08570, 2512.16762).
+    retire_if_same_verdict: true
+  - experiment_id: exp9350-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: In V794, exp9350-decision-audit never executed (experiments_completed=0) because the 39-file uncommitted
+      sequential (-n 0) smart-subset pre-test crossed the 1200s conductor timeout after Exp9325 (1070.95s) + Exp9326 added
+      test_v793_validation_remediation_9326.py, and generation 793 was not yet isolated in historical_contract_inputs.py.
+      V795 preserves V794 bytes, isolates generation 793 plus read-only root memoization in Exp9353, closes the 4 Exp9326
+      residuals in Exp9354, and integrates V795 arXiv findings (2605.12306, 2605.20270, 2608.01460, 2609.04445, 2606.19404,
+      2602.23455).
+    retire_if_same_verdict: true
+  - experiment_id: exp9336-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: exp9336-decision-audit pre-emptively gate-blocked in V793 solely because Exp9326 disqualified on 4 residual
+      mechanical defects (after passing 12/13 Exp9271 shards). V794 Exp9340 closes all 4 residuals and unblocks Exp9341 ->
+      exp9350-decision-audit.
+    retire_if_same_verdict: true
+  - experiment_id: exp9294-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9294 skipped in V790 and V791/V792 truncated before Phase 3; V793 emits all 14 matching tasks and adds
+      descriptive CRC pre-deployment feasibility/phase-diagram bounds (arXiv:2606.29054) and SCoRE e-value selective-risk
+      diagnostics (arXiv:2603.24704).
+    retire_if_same_verdict: true
+  - experiment_id: exp9280-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Exp9280 skipped in V789 because Exp9271 failed on five mechanical shard defects. Exp9284 fixes those defects
+      so Exp9291-Exp9293 feed Exp9294.
+    retire_if_same_verdict: true
+  - experiment_id: exp9266-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9266 skipped in V788.
+    retire_if_same_verdict: true
+  - experiment_id: exp9238-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9238 skipped in V786.
+    retire_if_same_verdict: true
+  - experiment_id: exp9219-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9219 skipped in V784.
+    retire_if_same_verdict: true
+  - experiment_id: exp9205-decision-audit
+    verdict: complete_blocked_declared_gate
+    addressed_by: Retain prior failure. Exp9294 gates on Exp9291 admission_ready_score==1 and audits static and online branches
+      independently.
+    retire_if_same_verdict: true
+  - experiment_id: exp9190-decision-audit
+    verdict: blocked_upstream_retired
+    addressed_by: Retain prior failure. Exp9294 evaluates all original two static, seven learning, and three CES bounds without
+      altering primary thresholds.
+    retire_if_same_verdict: true
+  - experiment_id: exp9176-decision-audit
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9294 keeps exact Brier moments, gauge controls and label-ambiguity envelopes descriptive
+      only.
+    retire_if_same_verdict: true
+  - experiment_id: exp9162-energy-audit
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9294 recomputes static TEST bounds from per-unit rows under seed 777121.
+    retire_if_same_verdict: true
+  - experiment_id: exp9163-learning-audit
+    verdict: 'GATE_BLOCK: upstream retired; no canonical honest_verdict artifact'
+    addressed_by: Retain prior failure. Exp9294 recomputes whole-stream learning bounds under seed 778135.
+    retire_if_same_verdict: true
+  - experiment_id: exp6980-spilled-energy-requalification
+    verdict: complete_null_spilled_energy_requalification_retired
+    addressed_by: Retain prior failure. Exp9294 scores frozen whole-answer Qwen3.8-27B forward logits on authenticated human
+      responses with matched probability+length and donor controls.
+    retire_if_same_verdict: true
+- id: exp10167-twenty-two-benchmark-regime-synthesis
+  title: 'Exp10167: Execute SHA256-authenticated, read-only 22-benchmark cross-domain, cross-length, cross-runtime (Exact
+    C0 k=13 vs C3 k=3 vs Zero-Shift C2 k=6 across 4 independent families: RAGTruth, cais/mmlu, TAUR-Lab/MuSR, HaluEval/summarization-Long),
+    severity (k=3), rank-gap/span (k=7), CGM (k=11), & combined_rich (k=20) synthesis (V828-V855, N=5,690 sealed TEST items,
+    paired V835-vs-V855 short-vs-long HaluEval/summ contrast, 3 native C2 costs, 5 C2 Rust parities, label_access_count=0)'
+  phase: 4
+  track: synthesis
+  priority: high
+  requires_gpu: false
+  max_turns: 50
+  estimated_wall_time_min: 14
+  per_unit_rows: true
+  milestone: 2026.12.855
+  deliverable: results/experiment_10167_v855_twenty_two_benchmark_regime_synthesis.json
+  inference_substrate_class: no_model_load
+  MODEL_SPECS: []
+  model: sonnet
+  agent_type: claude
+  gated_on:
+  - upstream: exp10155-contract
+    artifact_field: contract_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v851_c2_complete_cost_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v853_mmlu_c2_complete_cost_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v850_ragtruth_data2txt_rust_parity_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v852_ragtruth_summary_rust_parity_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v852_ragtruth_qa_rust_parity_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10155-contract
+    artifact_field: v853_mmlu_rust_parity_retained_score
+    op: ==
+    value: 1
+  - upstream: exp10158-musr-decision-audit
+    artifact_field: musr_audit_complete_score
+    op: ==
+    value: 1
+  - upstream: exp10159-musr-c2-complete-cost
+    artifact_field: musr_c2_complete_cost_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10160-musr-rust-parity
+    artifact_field: musr_rust_parity_ready_score
+    op: ==
+    value: 1
+  - upstream: exp10166-summ-long-decision-audit
+    artifact_field: summ_long_audit_complete_score
+    op: ==
+    value: 1
+  prompt: "CONTEXT:\n\nExp10140 synthesized 20 sealed benchmarks (N=5,420; C0 k=13 / C3 k=3 / C2 k=4 across 2 families), confirming\
+    \ combined_rich (+1.02pp AUROC / +0.0052 Brier, k=18) and CGM (+4.13pp AUROC / +0.0067 Brier, k=9) with CI95 excluding\
+    \ zero. V855 adds two long-context Zero-Shift C2 audits \u2014 Exp10158 (TAUR-Lab/MuSR, N=90) and Exp10166 (HaluEval/summarization-Long,\
+    \ N=180) \u2014 plus Exp10159 (3rd-family native MuSR C2 cost) and Exp10160 (5th C2 pure-Rust parity binary, 31 heads).\
+    \ Exp10167 executes the read-only SHA256-authenticated 22-benchmark synthesis (V828-V855, N=5,690, exact C0 k=13 / C3\
+    \ k=3 / C2 k=6 across 4 families, label_access_count=0) including the paired short-vs-long HaluEval/summarization (Exp9896\
+    \ C0 <=512 vs Exp10166 C2 >512) replication contrast.\n\nEXISTING CODE TO READ FIRST:\n\n- python/carnot/reporting/twenty_benchmark_regime_synthesis_10140.py\
+    \ (READ-ONLY)\n- scripts/experiments/experiment_10140_v853_twenty_benchmark_regime_synthesis.py (READ-ONLY)\n- tests/python/test_v853_twenty_benchmark_regime_synthesis_10140.py\
+    \ (READ-ONLY)\n- results/experiment_10140_v853_twenty_benchmark_regime_synthesis.json (READ-ONLY)\n\nTASK:\n\nExecute\
+    \ the read-only SHA256-authenticated 22-benchmark synthesis (V828-V855, N=5,690 sealed TEST items, label_access_count=0)\
+    \ as new V855-owned files only (openspec/capabilities/v855-twenty-two-benchmark-synthesis-10167/spec.md, twenty_two_benchmark_regime_synthesis_10167.py,\
+    \ experiment_10167_v855_twenty_two_benchmark_regime_synthesis.py, test_v855_twenty_two_benchmark_regime_synthesis_10167.py).\
+    \ Authenticate all 22 published sealed audit JSONs, compute DerSimonian-Laird random-effects meta-analyses across all\
+    \ 22 benchmarks (standalone, combined_rich k=20, symmetric CGM k=11, severity k=3, span/rank-gap k=7, exact runtime counts\
+    \ C0=13 / C3=3 / C2=6 with runtime_count_discrepancy=null), compute the paired short-vs-long HaluEval/summarization replication\
+    \ contrast (Exp9896 vs Exp10166), integrate all 3 native C2 complete-service costs (Exp10106, Exp10138, Exp10159) and\
+    \ all 5 C2 pure-Rust parity binaries (Exp10093, Exp10120, Exp10121, Exp10139, Exp10160), and preserve honest verdict_class=\"\
+    null\" (descriptive meta-synthesis, not a new primary significance claim). Keep primary JSON strictly <10 MB via hashed\
+    \ sidecars.\n\nVALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):\n\n- Gating\
+    \ checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified module\
+    \ (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing shared\
+    \ module.\n\n- Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every\
+    \ failure, and every timeout). health_run never changes a gate, verdict, or readiness score.\n\n- Wall-clock timing is\
+    \ a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget is the sole timing\
+    \ gate).\n\n- Emit gate_policy = \"current_milestone_only_v1\", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;\
+    \ never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer\
+    \ random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s\
+    \ (initialized at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle\
+    \ = false.\n\nLIVENESS, CHUNKING, AND STE100 DISCIPLINE:\n\n- Flush a timestamped progress line (`print(..., flush=True)`)\
+    \ at EVERY phase boundary, BEFORE and AFTER every minute-scale call (model load, inference, benchmark, pytest, cold replay,\
+    \ cargo build, subprocess), and inside long loops at <=60s heartbeat intervals so no silence gap approaches 600s.\n\n\
+    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single\
+    \ tool call stalls.\n\n- Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed\
+    \ sidecars.\n\n- Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit:\
+    \ short active sentences, <=20 words per instruction, plain words, no emojis).\n\n- Owned unit tests MUST explicitly assert:\
+    \ milestone == \"2026.12.855\", exact task_id, exact experiment_id, integer random_seed, sha256 reproducibility_checksum,\
+    \ positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py --json when duration_s\
+    \ is removed from a synthetic candidate payload, unified verifier_check across all four severity branches (clean -1, info-only\
+    \ 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py\
+    \ --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON\
+    \ <10 MB, and 100.0% owned statement coverage.\n\nCONCRETE STEPS:\n\n1. Emit a flushed progress line (`print(\"[exp10167]\
+    \ phase=...\", flush=True)`) at every phase boundary, before and after every subprocess, inside loops at <=60s intervals,\
+    \ and between <=200-line file chunks.\n2. Write spec.md (REQ-V855-SYNTH-1..6, SCENARIO-V855-SYNTH-1..6).\n3. Implement\
+    \ twenty_two_benchmark_regime_synthesis_10167.py, experiment_10167_v855_twenty_two_benchmark_regime_synthesis.py, and\
+    \ test_v855_twenty_two_benchmark_regime_synthesis_10167.py (100.0% owned coverage, direct imports, positive float duration_s\
+    \ > 0 plus missing-duration_s fail-closed test, all 4 verifier_check branches, strict row_lint, cold replay).\n4. Authenticate\
+    \ all 22 sealed audit JSONs, 3 native C2 costs, and 5 C2 Rust parity binaries, run DerSimonian-Laird meta-analyses and\
+    \ paired short-vs-long contrast, verify label_access_count=0, and write <10 MB JSON + hashed sidecars.\n5. Run owned gating\
+    \ checks, cold replay, bounded health_run (<=120s), and publish results/experiment_10167_v855_twenty_two_benchmark_regime_synthesis.json.\n\
+    \nREQUIRED ARTIFACT FIELDS:\nexperiment_id (10167), task_id (\"exp10167-twenty-two-benchmark-regime-synthesis\"), milestone\
+    \ (\"2026.12.855\"), gate_policy (\"current_milestone_only_v1\"), honest_verdict, verdict_class (\"null\"), random_seed\
+    \ (10167), reproducibility_checksum, duration_s, inference_substrate (\"no_model_load_v855_sealed_aggregate_synthesis\"\
+    ), inference_substrate_class (\"no_model_load\"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle\
+    \ (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, twenty_two_benchmark_synthesis_ready_score,\
+    \ benchmark_count (22), total_sealed_test_items (5690), runtime_counts, runtime_count_discrepancy (null), standalone_meta_summary,\
+    \ combined_rich_meta_summary, cgm_meta_summary, paired_summ_short_vs_long_contrast, three_family_c2_cost_summary, five_binary_c2_rust_parity_summary,\
+    \ label_access_count (0), rows, per_unit_rows, owned_statement_coverage, gate_check_summary.\n\nRun: cd {project_root}\
+    \ && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10167_v855_twenty_two_benchmark_regime_synthesis.py\
+    \ --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py."
+  prior_failures:
+  - experiment_id: exp10152-twenty-one-benchmark-regime-synthesis
+    verdict: blocked_gate_check_failed
+    addressed_by: In V854, Exp10152 pre-emptively skipped because Exp10149, Exp10150, and Exp10151 pre-gate blocked on Exp10147
+      missing top-level duration_s. V855 closes MuSR end-to-end (Exp10157-Exp10160), executes pre-sealed HaluEval/summarization-Long
+      (Exp10161-Exp10166), and synthesizes all 22 benchmarks (N=5,690).
+    retire_if_same_verdict: true
   - experiment_id: exp10129-twenty-benchmark-regime-synthesis
     verdict: blocked_gate_check_failed
     addressed_by: In V852, Exp10129 was pre-gate skipped because upstream Exp10128 blocked on Exp10125/Exp10123's flag_count==0
@@ -4396,236 +5878,12 @@ tasks:
       (2608.01460) synthesis over 13 sealed V828-V844 benchmarks (N=3,800 TEST items) with zero re-fitting and zero label
       access.
     retire_if_same_verdict: true
-- id: exp10153-summ-long-cohort-authority
-  title: 'Exp10153: Pre-seal 600 strictly unexposed length-matched unique-document HaluEval/summarization-Long items (513..1024
-    tokens, 100.0% >512 tokens, |tok(right)-tok(hallu)| <= 8, paired_ans_len_auroc ~ 0.506, 0 overlap vs all 57 V823-V853
-    retained rosters incl. MuSR, TRAIN240/CAL180/TEST180, 2 equal 300-item Zero-Shift C2 shards, evaluator_vault_unopened=true
-    ready for V855 long-context replication of Carnot''s +13.62pp V835 win)'
-  phase: 4
-  track: verification
-  priority: high
-  requires_gpu: false
-  max_turns: 50
-  estimated_wall_time_min: 10
-  per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10153_v854_summ_long_cohort_authority.json
-  inference_substrate_class: no_model_load
-  MODEL_SPECS: []
-  model: sonnet
-  agent_type: claude
-  gated_on:
-  - upstream: exp10143-contract
-    artifact_field: contract_ready_score
-    op: ==
-    value: 1
-  prompt: 'CONTEXT:
-
-
-    V835 Exp9896 (HaluEval/summarization <=512 tokens, C0) delivered Carnot''s strongest oracle-distinct north-star win (+13.62pp
-    AUROC, +0.0582 Brier, combined_rich 0.9224), while RAGTruth/Summary (C2, >512 tokens) was an honest null. Direct on-disk
-    verification of cached HaluEval/summarization (data-00000-of-00001.parquet, sha256:cd76d30208ac70446426a7f124c00c62c5e257077e46455f3e928cf888ae48cf)
-    with frozen unsloth/Qwen3.8-27B-GGUF (vocab_only=True, add_bos=False) and exact 12-word shingle scanning across all 57
-    V823-V853 retained rosters (2,968,154 shingles including Exp10141 MuSR) confirmed 797 strictly unexposed unique documents
-    with 513 <= min(lr, lh) and max(lr, lh) <= 1022 and |tok(right)-tok(hallu)| <= 8 (paired_ans_len_auroc=0.5058, 0 overlap).
-
-
-    EXISTING CODE TO READ FIRST:
-
-
-    - python/carnot/reporting/musr_cohort_authority_10141.py (READ-ONLY)
-
-    - python/carnot/reporting/summ_cohort_authority_9888.py (READ-ONLY)
-
-    - scripts/experiments/experiment_10141_v853_musr_cohort_authority.py (READ-ONLY)
-
-    - tests/python/test_musr_cohort_authority_10141.py (READ-ONLY)
-
-
-    TASK:
-
-
-    Pre-seal Carnot''s 22nd unexposed authority (HaluEval/summarization-Long) strictly unopened (evaluator_vault_unopened=true,
-    forward_passes=0, generated_tokens=0, scientific_efficacy_measured=false) ready for V855 Zero-Shift C2 execution. Authenticate
-    cached data-00000-of-00001.parquet (sha256:cd76d30208ac70446426a7f124c00c62c5e257077e46455f3e928cf888ae48cf) and frozen
-    Qwen3.8-27B GGUF (vocab_only=True). Deduplicate by normalized document, scan exact 12-word shingles against all 57 V823-V853
-    retained public rosters (prior_authorities = (*MUSR_PRIOR, 10141), excluding any overlap), require 512 < min(lr, lh),
-    max(lr, lh) <= 1024, and |tok(right_summary) - tok(hallucinated_summary)| <= 8 (using exact V835 templates Document/Summary),
-    and use Range-Checked Eligibility (admitting cleanly when eligible_count >= 600, NEVER brittle exact equality). Deterministically
-    select 600 unique documents with seed=10153, assign exactly one balanced class per unique document (300 faith / 300 hallu)
-    across TRAIN240 (120/120), CAL180 (90/90), and TEST180 (90/90), partition into 2 equal Zero-Shift C2 shards (a=[0,300],
-    b=[300,600]), seal public roster and roles BEFORE writing the private evaluator vault, and verify outside-checkout cold
-    replay without vault reads.
-
-
-    VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
-
-
-    - Gating checks cover ONLY files created or modified by THIS task plus existing tests that directly import a modified
-    module (AST import inspection). Never modify python/carnot/reporting/historical_contract_inputs.py or any pre-existing
-    shared module.
-
-
-    - Older milestone suites run ONLY in a bounded, post-gate non-blocking health_run (record what ran, every failure, and
-    every timeout). health_run never changes a gate, verdict, or readiness score.
-
-
-    - Wall-clock timing is a reported measurement only (never assert timing in new tests; external Victris 1000 ms reply budget
-    is the sole timing gate).
-
-
-    - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
-    never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
-
-
-    LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
-
-
-    - Flush a timestamped progress line (`print(..., flush=True)`) at EVERY phase boundary, BEFORE and AFTER every minute-scale
-    call (model load, inference, benchmark, pytest, cold replay, cargo build, subprocess), and inside long loops at <=60s
-    heartbeat intervals so no silence gap approaches 600s.
-
-
-    - Write any file over ~200 lines in chunks of <=200 lines with a flushed progress message between writes so no single
-    tool call stalls.
-
-
-    - Stop measurement by 3300s within the 4800s hard cap. Keep primary JSON strictly <10 MB via SHA256-hashed sidecars.
-
-
-    - Write all new prose, docstrings, comments, and spec text in Simplified Technical English (STE100-spirit: short active
-    sentences, <=20 words per instruction, plain words, no emojis).
-
-
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
-
-
-    CONCRETE STEPS:
-
-
-    1. Emit a flushed progress line (`print("[exp10153] phase=...", flush=True)`) at every phase boundary, before and after
-    tokenizer load/57-roster scan/subprocess calls, inside loops at <=60s intervals, and between <=200-line file chunks.
-
-    2. Write openspec/capabilities/v854-summ-long-cohort-authority-10153/spec.md (REQ-V854-SUMMLONG-1..5, SCENARIO-V854-SUMMLONG-1..5).
-
-    3. Implement summ_long_cohort_authority_10153.py, experiment_10153_v854_summ_long_cohort_authority.py, and test_summ_long_cohort_authority_10153.py
-    (100.0% owned coverage, range-checked eligibility, 57-roster scan).
-
-    4. Run authority sealing (0 overlap vs 57 rosters, 100.0% >512 tokens, answer_len_auroc ~ 0.50, 2x300 shards, vault unopened).
-
-    5. Run owned gating checks, outside-checkout cold replay, bounded health_run (<=120s), and publish results/experiment_10153_v854_summ_long_cohort_authority.json.
-
-
-    REQUIRED ARTIFACT FIELDS:
-
-    experiment_id (10153), task_id ("exp10153-summ-long-cohort-authority"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10153), reproducibility_checksum, inference_substrate ("authenticated_gguf_vocabulary_only"),
-    inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, verifier_is_oracle (false), forward_passes
-    (0), generated_tokens (0), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, summ_long_cohort_authority_ready_score,
-    total_item_count (600), unique_document_count (600), gt512_fraction (1.0), role_class_counts, answer_len_auroc, prompt_len_auroc,
-    prior_rosters_checked (57), prior_exposure_overlap_count (0), shard_boundaries, public_roster_reference, shard_roster_reference,
-    role_seal_reference, evaluator_vault_reference, evaluator_vault_unopened (true), pretraining_exposure_status ("unknown"),
-    rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
-
-
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10153_v854_summ_long_cohort_authority.py
-    --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
-  prior_failures:
-  - experiment_id: exp10048-ai2science-cohort-authority
-    verdict: 'blocked: source bytes differ from the approved digest'
-    addressed_by: In V847, Exp10048 (sha256:d116f027f53e695eaa3dadb67e07f0a863b0e5faf1b44bbca0cea26007cd80a7) passed test
-      and validation digests and blocked solely because the V847 prompt hand-transcribed 55c6 instead of 916c in train-00000-of-00001.parquet.
-      Exp10062 injects all three digests programmatically from disk (train sha256:e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb).
-    retire_if_same_verdict: true
-  - experiment_id: exp9966-acl-cohort-authority
-    verdict: blocked_v841_acl_source_eligibility_mismatch
-    addressed_by: In V841, Exp9966 (results/experiment_9966_v841_acl_cohort_authority.json, sha256:cfa800620672298f4abae8b258a10d004c9e3d9804d6add84412784f9b6485e8)
-      passed ALL 10 technical gates (owned_tests, ast_importer_check, ruff, format, strict mypy, spec_coverage, 100.0 percent
-      owned coverage across 376/376 statements, outside_checkout_cold_replay exit 0, adversarial_verify, strict_rows) and
-      materialized zero public roster or vault (zero exposure). It blocked solely because acl_cohort_authority_9966.py:295
-      enforced brittle exact equality len(official) != 78 (from a quick planning pre-estimate) when the exact frozen Qwen3.8-27B
-      tokenizer + corpus-bounded 12-word shingle filter measured 79 eligible official test-00000 rows (1 MORE clean row) and
-      903 total eligible unique-context rows (448 faith, 455 hallu, excluded_shingle_overlap_count=1). Exp9980 keeps the exact
-      same eligibility filter (zero label-driven reselection), replaces exact equality ==78 with the Range-Checked All-Eligible-Official-Holdout
-      Rule (75 <= len(official) <= 150 plus algebraic class-pool feasibility for 840 balanced TRAIN300/CAL240/TEST300 items,
-      admitting all 79 measured eligible official test rows + 221 disjoint train rows into balanced TEST300 with fresh seed=9980),
-      and adds owned unit tests covering boundary official counts (78, 79, 80 pass; <75 or infeasible class balance fail closed).
-    retire_if_same_verdict: true
-  - experiment_id: exp9849-prmbench-cohort-authority
-    verdict: complete_disqualified_v832_prmbench_cohort_authority
-    addressed_by: 'In V832, Exp9849 (results/experiment_9849_v832_prmbench_cohort_authority.json, sha256:e5331edc054717237c2635b89f7470b3edf78afb1128f9681a532ad1b930ba7f)
-      passed every code, test, 100 percent coverage, lint, mypy, spec, verifier, row-lint, and outside_checkout_cold_replay
-      (returncode=0) gate. It failed solely on cohort_admission (eligible_candidate_count=88 < 600) because prmbench_cohort_authority_9849.py
-      applied exposure_policy=''prior public roster included regardless of verdict'', which swept in Exp9843''s un-evaluated,
-      label-unopened, zero-forward public_roster.json (sha256:4eb1c021f0a0d7f5ac94392a8a6955d48d57c31646123aa7ef69cdab71e6d546)
-      and rejected 610 of PRMBench_Preview''s 693 eligible questions. Exp9862 implements the Authenticated Evaluated-Exposure
-      Rule: every actually-evaluated prior cohort (Exp9738, Exp9750, Exp9763, Exp9794, Exp9804, Exp9817, Exp9830) stays strictly
-      in the exposure set, while Exp9843''s un-evaluated roster is excluded ONLY after cryptographically authenticating Exp9843
-      (ready=0, evaluator_labels_unopened=true), Exp9844-Exp9846 (blocked_gate_check_failed, duration_s=0.0), Exp9849 (item_count=0,
-      evaluator_labels_unopened=true), and Exp9851-Exp9853 (blocked_gate_check_failed, duration_s=0.0), proving zero PRMBench
-      items were ever forwarded or had labels opened.'
-    retire_if_same_verdict: true
-  - experiment_id: exp9843-prmbench-cohort-authority
-    verdict: complete_disqualified_v831_prmbench_cohort_authority
-    addressed_by: In V831, Exp9843 (results/experiment_9843_v831_prmbench_cohort_authority.json, sha256:1aef6594dd6bdd4f43b126e75c40136c831429683f472fc1d19d1b71680462b6)
-      passed 9 of 10 gates (including 100 percent coverage, 1.20s bounded exposure scan, 693 eligible -> 600 sealed unique-question
-      items across 8 error categories, max_total_tokens=512, zero overlap, vault unopened). It failed solely on outside_checkout_cold_replay
-      (returncode=1, 0.216s, empty stdout) during its 15:34 run before an on-disk fix at 15:35 passed cold replay (returncode=0)
-      without republishing. Exp9849 writes fresh V832-owned PRMBench authority modules with self-contained sys.path/cwd isolation
-      for outside-checkout cold replay, verifies cold replay passes inside the published invocation before publishing, records
-      diagnostic cross-check against Exp9843's public roster without inheriting Exp9843's disqualified verdict, and preregisters
-      OOF-Quantile FST-CP (2609.37493 / CARE 2606.08969) plus e-closure recertification (2610.35821) to close V831 Exp9838's
-      stopped_at=0.01 empty-set cliff.
-    retire_if_same_verdict: true
-  - experiment_id: exp9794-halueval-dialogue-cohort-authority
-    verdict: complete_null_v827_halueval_dialogue_cohort_authority
-    addressed_by: In V827, Exp9794 (sha256:49d35325b76ea28e04c7ef6e95db762dee960485fc48cb1078523dfe6ebe6925) verified 7,332
-      eligible candidates and sealed 900 unexposed HaluEval/dialogue items (max_total_tokens=270 <= 512, zero ID/shingle overlap,
-      roles_sealed_before_label_access=true, 100.0 percent coverage), failing dialogue_cohort_authority_ready_score=0 solely
-      on adversarial_verify WARN METHODOLOGY_MISSING because target_model was omitted. Exp9804 explicitly binds target_model
-      tokenizer-metadata provenance (matching the 2026-12-04 repair) and checks adversarial_verify via verifier_check (max_severity==0).
-    retire_if_same_verdict: true
-  - experiment_id: exp9738-ragtruth-cohort-authority
-    verdict: complete_null_v823_ragtruth_cohort
-    addressed_by: In V823, Exp9738 (sha256:8f84cb3896381581abdc5ea6795bf91de6e69430dc9244b8e61842957d9b526d) yielded only
-      49/300 QA source_ids because all 2,515 RAGTruth train source_ids were previously exposed (leaving only 150 QA test source_ids
-      < 300) and 5-word prompt shingles falsely collided on common English phrases (93/150 QA rejected). Exp9750 expands to
-      all 3 ID-disjoint RAGTruth test tasks (QA, Data2txt, Summary = 450 test source_ids) with 12-word prose-body shingle
-      exclusion against all 39 exposed files, verified on disk to yield 307 >= 300 clean <=1024-token source_ids (143 QA,
-      84 Data2txt, 80 Summary, 40.8 percent hallucination rate) split into 3 shards.
-    retire_if_same_verdict: true
-  - experiment_id: exp8084-fresh-cohort-methods
-    verdict: complete_blocked_available_history
-    addressed_by: Exp8084 required 768 RAGTruth groups across all task types. Direct disk check on 2026-12-02 confirmed data/ragtruth/
-      has 857 QA source_ids untouched by Exp7994 (519 with max_chars<=3000 and all 3 open-weight siblings). Exp9738 seals
-      300 unexposed shingle-disjoint QA source_ids (900 answers, <=1024 Qwen3.8-27B tokens) before reading labels and pre-registers
-      raw_energy.
-    retire_if_same_verdict: true
-  - experiment_id: exp7994-development-cohort
-    verdict: complete_null_development_cohort
-    addressed_by: Exp7994 used 384 RAGTruth source_ids (132 QA) as a development cohort. Exp9738 excludes all Exp7994/Exp3669/Exp8084/realistic_factual_corpus/Exp9097
-      source_ids and 5-word shingles first.
-    retire_if_same_verdict: true
-  - experiment_id: exp2823
-    verdict: flagged_adversarial_fabricated_95us
-    addressed_by: In 2026.05.267, exp2823 was fabricated under gemini-cli in 95 microseconds with no real model or dataset
-      run; ops/exclusion_manifest.yaml explicitly marked it 'Honest re-run under codex/claude pending'. Exp10020 runs deterministically
-      under Claude/Python on authenticated cached truthful_qa/generation/validation-00000-of-00001.parquet (sha256:dfb1004b8ab83b22e8e476c76d5ac6074ff35c43946a724e810de3d83c3e21a5)
-      with frozen Qwen3.8-27B vocab_only tokenization, outside-checkout cold replay, 100.0 percent owned statement coverage,
-      and unified adversarial_verify.
-    retire_if_same_verdict: true
-- id: exp10154-capstone
-  title: 'Exp10154: Unconditionally reconcile all 12 V854 outcomes (Exp10143-Exp10154), recompute stable G1-G4 publication
-    gate, preserve V789-V853 lineage read-only (historical_lineage_count=65), integrate Exp10144 Victris v55, Exp10149 TAUR-Lab/MuSR
-    TEST90 audit, Exp10150 3rd-family native MuSR C2 cost, Exp10151 31-head MuSR Rust parity, Exp10152 21-benchmark 3-family-C2
-    synthesis (N=5,510), and Exp10153 pre-sealed HaluEval/summarization-Long authority, assert exact milestone/task_id/seed
-    identity, enforce <10 MB primary JSON, and freeze honest V855 continuation boundaries'
+- id: exp10168-capstone
+  title: 'Exp10168: Unconditionally reconcile all 14 V855 outcomes (Exp10155-Exp10168), recompute stable G1-G4 publication
+    gate, preserve V789-V854 lineage read-only (historical_lineage_count=66), integrate Exp10156 Victris v56, Exp10158 MuSR
+    TEST90 audit, Exp10159 3rd-family native MuSR C2 cost, Exp10160 31-head MuSR Rust parity, Exp10166 HaluEval/summarization-Long
+    TEST180 audit, and Exp10167 22-benchmark synthesis (N=5,690), assert exact identity & duration_s > 0, enforce <10 MB primary
+    JSON, and freeze honest V856 continuation boundaries'
   phase: 4
   track: capstone
   priority: high
@@ -4633,8 +5891,8 @@ tasks:
   max_turns: 50
   estimated_wall_time_min: 10
   per_unit_rows: true
-  milestone: 2026.12.854
-  deliverable: results/experiment_10154_v854_capstone.json
+  milestone: 2026.12.855
+  deliverable: results/experiment_10168_v855_capstone.json
   inference_substrate_class: no_model_load
   MODEL_SPECS: []
   model: sonnet
@@ -4642,36 +5900,37 @@ tasks:
   prompt: 'CONTEXT:
 
 
-    V853 Exp10142 passed capstone cleanly (sha256:518b86fd569447a552e8294801b8c4e4d1d05f7a7d7a309e8f15de792055b00f, reconciliation_ready_score=1,
-    G1-G4 all true, unmet_gates=[], historical_lineage_count=64, identity_issues=[]). Exp10154 unconditionally reconciles
-    all 12 V854 outcomes (Exp10143-Exp10154) regardless of upstream pass/null/block.
+    V854 capstone Exp10154 (sha256:3bba51bf3fe31e74244b801a8021de60a7d3683a169f03fd8c968bf7beb0aef7) passed reconciliation_ready_score=1
+    (G1-G4 all true, historical_lineage_count=65) with verdict_class="blocked". Exp10168 unconditionally reconciles all 14
+    V855 outcomes (Exp10155-Exp10168), preserves V789-V854 lineage read-only (historical_lineage_count=66), recomputes G1-G4
+    via scripts/publication_gate.py --json, and freezes honest V856 continuation boundaries (including HaluEval/summarization-Long
+    32-head pure-Rust parity, 4th-family native C2 service cost, and 23rd unexposed authority).
 
 
     EXISTING CODE TO READ FIRST:
 
 
-    - python/carnot/reporting/v853_capstone.py (READ-ONLY)
+    - python/carnot/reporting/v854_capstone.py (READ-ONLY)
 
-    - python/carnot/reporting/v853_capstone_evidence.py (READ-ONLY)
+    - python/carnot/reporting/v854_capstone_evidence.py (READ-ONLY)
 
-    - scripts/experiments/experiment_10142_v853_capstone.py (READ-ONLY)
+    - scripts/experiments/experiment_10154_v854_capstone.py (READ-ONLY)
 
-    - tests/python/test_v853_capstone_10142.py (READ-ONLY)
+    - tests/python/test_v854_capstone_10154.py (READ-ONLY)
 
-    - openspec/change-proposals/v853-capstone-inputs.json (READ-ONLY)
+    - openspec/change-proposals/v854-capstone-inputs.json (READ-ONLY)
 
 
     TASK:
 
 
-    Implement V854 unconditional 12-outcome capstone reconciliation in new V854-owned files only (openspec/capabilities/v854-capstone-10154/spec.md,
-    v854-capstone-inputs.json, v854_capstone_evidence.py, v854_capstone.py, experiment_10154_v854_capstone.py, test_v854_capstone_10154.py).
-    Authenticate all 12 V854 artifacts and their exact producer identity fields (milestone=="2026.12.854", task_id, experiment_id,
-    random_seed), preserve V789-V853 lineage read-only (historical_lineage_count=65), recompute stable G1-G4 via scripts/publication_gate.py
-    --json, integrate Exp10144 Victris v55, Exp10149 MuSR TEST90 audit, Exp10150 3rd-family MuSR C2 cost, Exp10151 31-head
-    MuSR Rust parity, Exp10152 21-benchmark synthesis (N=5,510), and Exp10153 pre-sealed HaluEval/summarization-Long authority,
-    and freeze honest V855 continuation boundaries. Emit verdict_class="blocked" (never partial) if external upstreams blocked;
-    emit verdict_class="positive" when all 12 outcomes authenticate cleanly.
+    Unconditionally reconcile all 14 V855 outcomes (Exp10155-Exp10168) as new V855-owned files only (openspec/capabilities/v855-capstone-10168/spec.md,
+    openspec/change-proposals/v855-capstone-inputs.json, v855_capstone_evidence.py, v855_capstone.py, experiment_10168_v855_capstone.py,
+    test_v855_capstone_10168.py). Preserve V789-V854 lineage read-only (historical_lineage_count=66), recompute stable G1-G4
+    via scripts/publication_gate.py --json, integrate Exp10156 Victris v56, Exp10158 MuSR TEST90 audit, Exp10159 3rd-family
+    MuSR C2 cost, Exp10160 31-head MuSR Rust parity, Exp10166 HaluEval/summarization-Long TEST180 audit, and Exp10167 22-benchmark
+    synthesis (N=5,690), and freeze honest V856 continuation boundaries. Emit verdict_class="blocked" (never partial) if external
+    upstreams blocked; emit verdict_class="positive" when all 14 outcomes authenticate cleanly.
 
 
     VALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):
@@ -4692,8 +5951,8 @@ tasks:
 
     - Emit gate_policy = "current_milestone_only_v1", verdict_class (positive|circular_positive|null|blocked|disqualified|partial;
     never emit partial for external upstream blocks), per_unit_rows alongside rows, gate_check_summary, health_run, integer
-    random_seed, sha256 reproducibility_checksum, structured dict phase_timings_s (initialized at runner entry), task_timestamps,
-    task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
+    random_seed, sha256 reproducibility_checksum, positive finite float duration_s > 0, structured dict phase_timings_s (initialized
+    at runner entry), task_timestamps, task_clock_reference, runner_identity, target_model, and verifier_is_oracle = false.
 
 
     LIVENESS, CHUNKING, AND STE100 DISCIPLINE:
@@ -4715,44 +5974,53 @@ tasks:
     sentences, <=20 words per instruction, plain words, no emojis).
 
 
-    - Owned unit tests MUST explicitly assert: milestone == "2026.12.854", exact task_id, exact experiment_id, integer random_seed,
-    sha256 reproducibility_checksum, unified verifier_check across all four severity branches (clean -1, info-only 0 with
-    flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn 1, crit 2), scripts/verdict_row_consistency_lint.py
-    --strict exit 0 on the final schema, direct imports from defining modules (strict mypy --strict clean), primary JSON <10
-    MB, and 100.0% owned statement coverage.
+    - Owned unit tests MUST explicitly assert: milestone == "2026.12.855", exact task_id, exact experiment_id, integer random_seed,
+    sha256 reproducibility_checksum, positive finite float duration_s > 0, fail-closed rejection by scripts/adversarial_verify.py
+    --json when duration_s is removed from a synthetic candidate payload, unified verifier_check across all four severity
+    branches (clean -1, info-only 0 with flag_count>=1 and exit_code==1 MUST PASS without any flag_count==0 override, warn
+    1, crit 2), scripts/verdict_row_consistency_lint.py --strict exit 0 on the final schema, direct imports from defining
+    modules (strict mypy --strict clean), primary JSON <10 MB, and 100.0% owned statement coverage.
 
 
     CONCRETE STEPS:
 
 
-    1. Emit a flushed progress line (`print("[exp10154] phase=...", flush=True)`) at every phase boundary, before and after
+    1. Emit a flushed progress line (`print("[exp10168] phase=...", flush=True)`) at every phase boundary, before and after
     every subprocess, inside loops at <=60s intervals, and between <=200-line file chunks.
 
-    2. Write spec.md (REQ-V854-CAPSTONE-1..6, SCENARIO-V854-CAPSTONE-1..6) and v854-capstone-inputs.json pinning V853 Exp10142.
+    2. Write spec.md (REQ-V855-CAPSTONE-1..6, SCENARIO-V855-CAPSTONE-1..6) and v855-capstone-inputs.json pinning V854 Exp10154.
 
-    3. Implement v854_capstone_evidence.py, v854_capstone.py, experiment_10154_v854_capstone.py, and test_v854_capstone_10154.py
-    (100.0% owned coverage, direct imports, all 4 verifier_check branches, strict row_lint).
+    3. Implement v855_capstone_evidence.py, v855_capstone.py, experiment_10168_v855_capstone.py, and test_v855_capstone_10168.py
+    (100.0% owned coverage, direct imports, positive float duration_s > 0 plus missing-duration_s fail-closed test, all 4
+    verifier_check branches, strict row_lint).
 
-    4. Run scripts/publication_gate.py --json, authenticate all 12 V854 outcomes, verify identity_issues=[], and write <10
+    4. Run scripts/publication_gate.py --json, authenticate all 14 V855 outcomes, verify identity_issues=[], and write <10
     MB JSON.
 
-    5. Run owned gating checks, cold replay, bounded health_run (<=180s), and publish results/experiment_10154_v854_capstone.json.
+    5. Run owned gating checks, cold replay, bounded health_run (<=180s), and publish results/experiment_10168_v855_capstone.json.
 
 
     REQUIRED ARTIFACT FIELDS:
 
-    experiment_id (10154), task_id ("exp10154-capstone"), milestone ("2026.12.854"), gate_policy ("current_milestone_only_v1"),
-    honest_verdict, verdict_class, random_seed (10154), reproducibility_checksum, inference_substrate ("no_model_load_v854_capstone"),
+    experiment_id (10168), task_id ("exp10168-capstone"), milestone ("2026.12.855"), gate_policy ("current_milestone_only_v1"),
+    honest_verdict, verdict_class, random_seed (10168), reproducibility_checksum, duration_s, inference_substrate ("no_model_load_v855_capstone"),
     inference_substrate_class ("no_model_load"), MODEL_SPECS ([]), target_model, generated_tokens (0), verifier_is_oracle
     (false), phase_timings_s, task_timestamps, task_clock_reference, runner_identity, health_run, reconciliation_ready_score,
-    g1, g2, g3, g4, paper_ready, unmet_gates, historical_lineage_count (65), identity_issues, victris_summary, musr_science_summary,
-    musr_c2_cost_summary, musr_rust_parity_summary, twenty_one_benchmark_synthesis_summary, summ_long_authority_summary, continuation_decisions,
+    g1, g2, g3, g4, paper_ready, unmet_gates, historical_lineage_count (66), identity_issues, victris_summary, musr_science_summary,
+    musr_c2_cost_summary, musr_rust_parity_summary, summ_long_science_summary, twenty_two_benchmark_synthesis_summary, continuation_decisions,
     outcome_rows, rows, per_unit_rows, owned_statement_coverage, gate_check_summary.
 
 
-    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10154_v854_capstone.py
+    Run: cd {project_root} && JAX_PLATFORMS=cpu .venv/bin/python -u scripts/experiments/experiment_10168_v855_capstone.py
     --date {date}. Do NOT push. Do NOT modify scripts/research_conductor.py.'
   prior_failures:
+  - experiment_id: exp10154-capstone
+    verdict: blocked_v854_upstream_reconciliation
+    addressed_by: In V854, Exp10154 (sha256:3bba51bf3fe31e74244b801a8021de60a7d3683a169f03fd8c968bf7beb0aef7) passed reconciliation_ready_score=1
+      with verdict_class=blocked because Exp10147 omitted top-level duration_s and cascade-blocked Exp10149-Exp10152. V855
+      enforces positive float duration_s > 0 and synthetic missing-duration_s fail-closed unit tests across all 14 tasks so
+      every upstream completes cleanly.
+    retire_if_same_verdict: true
   - experiment_id: exp10130-capstone
     verdict: blocked_v852_upstream_reconciliation
     addressed_by: In V852, Exp10130 (results/experiment_10130_v852_capstone.json, sha256:70c83e940df32a7e7cd256894de7898a730f0c6e2f804a0273c196c7bf9a8f67)
