@@ -5247,3 +5247,10 @@ Turns 9 to 14 (2026-10-19 to 2026-10-20). Start times were not recorded. Token c
 | current | 2026-12-10T09:32:08Z (first recorded clock reading) | 2026-12-10T09:36:58Z | User-requested retrospective and appended documentation completed; focused checks passed; repository-wide spec gaps and stale headers remain. | unavailable |
 
 Session summary: authoritative token counts and costs are unavailable because the prescribed `scripts/session-metrics.py` is absent. The task start preceded the first recorded clock reading, so full cycle time is unmeasured. Runtime E2E scenarios were not applicable; broad reconciliation stopped after reporting stale headers.
+
+
+## Session: 2026-12-12 Milestone 2026.12.854 Research Plan
+
+| Turn | Start | End | Description | Tokens |
+|------|-------|-----|-------------|--------|
+| 1 | 2026-12-12T16:16:23Z | 2026-12-12T16:31:31Z | Plan milestone 2026.12.854 (Exp10143-Exp10154): audit V853 12/12 clean passes (96.4 min, zero adversarial flags; Exp10137 cais/mmlu honest null; Exp10138 second-family C2 cost 2.518s/13.995x Amdahl; Exp10139 30-head Rust parity 5.68e-14/0 unsafe; Exp10140 20-benchmark synthesis N=5,420 combined_rich +1.02pp/+0.0052 Brier & CGM +4.13pp/+0.0067 Brier; Exp10141 pre-sealed unopened TAUR-Lab/MuSR 300 narratives 99.67% >512 tok), verify cached HaluEval/summarization-Long (797 length-matched >512-tok docs, paired_ans_len_auroc=0.5058, 0 overlap vs 57 rosters), scan all 8 primary arXiv topics and 6 secondary channels (SHIFT-JEV 2610.34329, COP 2512.07770, OCIRA 2511.04275, MetaEBM 2610.00399, 2610.03972, 2602.05595), append `research-references.md`, preserve V853 byte-for-byte, emit matching 12-task `research-roadmap-next.yaml` (`sha256:3fdbe17a...`) and `openspec/change-proposals/research-roadmap-vNEXT.md` (`sha256:c8038cbe...`) with exact byte-for-byte embedded YAML parity, pass all five linters, and update `_bmad/architecture.md`, `ops/status.md`, and `ops/changelog.md`. | unavailable |
