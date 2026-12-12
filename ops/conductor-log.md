@@ -24585,3 +24585,5 @@ code |
 | 2026-12-12 11:57 UTC | Exp10135: Fit and seal 30 prospective cais/mmlu it | OK | 96 passed, 1 warning in 32.61s |
 | 2026-12-12 12:11 UTC | Exp10136: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 27.62s |
 | 2026-12-12 12:39 UTC | Exp10137: Authenticate Exp10135/Exp10136 seals, op | OK | 100 passed, 1 warning in 68.50s (0:01:08) |
+| 2026-12-12 13:13 UTC | Exp10138: Measure native Zero-Shift Chunked-1024 ( | OK | 98 passed, 1 warning in 92.48s (0:01:32) |
+| 2026-12-12 13:15 UTC | Conductor re-exec: fresh committed source | OK | 659117f7a970 -> 436652370b4e; argv preserved |
