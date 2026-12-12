@@ -24583,3 +24583,4 @@ code |
 | 2026-12-12 11:14 UTC | Exp10133: Collect TAUTOLOGY-clean deterministic du | OK | 99 passed, 1 warning in 181.94s (0:03:01) |
 | 2026-12-12 11:38 UTC | Exp10134: Admit all 900 unexposed cais/mmlu items  | OK | 93 passed, 1 warning in 62.20s (0:01:02) |
 | 2026-12-12 11:57 UTC | Exp10135: Fit and seal 30 prospective cais/mmlu it | OK | 96 passed, 1 warning in 32.61s |
+| 2026-12-12 12:11 UTC | Exp10136: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 27.62s |
