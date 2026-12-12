@@ -24589,3 +24589,4 @@ code |
 | 2026-12-12 13:15 UTC | Conductor re-exec: fresh committed source | OK | 659117f7a970 -> 436652370b4e; argv preserved |
 | 2026-12-12 13:38 UTC | Exp10139: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 98 passed, 1 warning in 46.30s |
 | 2026-12-12 13:58 UTC | Exp10140: Execute SHA256-authenticated, read-only  | OK | 96 passed, 1 warning in 61.92s (0:01:01) |
+| 2026-12-12 14:17 UTC | Exp10141: Pre-seal 300 strictly unexposed unique-n | OK | 92 passed, 1 warning in 12.46s |
