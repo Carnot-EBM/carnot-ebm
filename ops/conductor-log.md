@@ -24556,3 +24556,4 @@ code |
 | 2026-12-12 00:27 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::check_moat_claim_rigor age-week 3: OPEN 21 days: REAL_BUG |
 | 2026-12-12 00:27 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_metric_items_from_top_or_pass_rates age-week 1: OPEN 7 d |
 | 2026-12-12 00:27 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | adversarial_verify.py::_is_placebo_or_replicate_key age-week 1: OPEN 7 days: REA |
+| 2026-12-12 00:44 UTC | Exp10115: Execute SHA256-authenticated, read-only  | OK | 97 passed, 1 warning in 55.08s |
