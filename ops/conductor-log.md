@@ -24581,3 +24581,4 @@ code |
 | 2026-12-12 10:21 UTC | Exp10131: Qualify 12-task V853 contract with read- | OK | 127 passed, 1 warning in 114.02s (0:01:54) |
 | 2026-12-12 10:34 UTC | Exp10132: Advance Victris FR-11 self-learning to v | OK | 96 passed, 1 warning in 17.57s |
 | 2026-12-12 11:14 UTC | Exp10133: Collect TAUTOLOGY-clean deterministic du | OK | 99 passed, 1 warning in 181.94s (0:03:01) |
+| 2026-12-12 11:38 UTC | Exp10134: Admit all 900 unexposed cais/mmlu items  | OK | 93 passed, 1 warning in 62.20s (0:01:02) |
