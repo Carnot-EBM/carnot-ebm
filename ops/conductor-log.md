@@ -24565,3 +24565,4 @@ code |
 | 2026-12-12 03:55 UTC | Exp10118: Seal 900 strictly unexposed unique-quest | OK | 96 passed, 1 warning in 15.93s |
 | 2026-12-12 04:11 UTC | Exp10119: Advance Victris FR-11 self-learning to v | OK | 96 passed, 1 warning in 17.67s |
 | 2026-12-12 04:28 UTC | Exp10120: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 97 passed, 1 warning in 62.85s (0:01:02) |
+| 2026-12-12 05:03 UTC | Exp10121: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 98 passed, 1 warning in 130.68s (0:02:10) |
