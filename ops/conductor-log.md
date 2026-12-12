@@ -24597,3 +24597,4 @@ code |
 | 2026-12-12 17:09 UTC | Exp10143: Qualify 12-task V854 contract with read- | OK | 124 passed, 1 warning in 121.55s (0:02:01) |
 | 2026-12-12 17:23 UTC | Exp10144: Advance Victris FR-11 self-learning to v | OK | 95 passed, 1 warning in 18.46s |
 | 2026-12-12 17:59 UTC | Exp10145: Collect TAUTOLOGY-clean deterministic du | OK | 99 passed, 1 warning in 170.25s (0:02:50) |
+| 2026-12-12 18:22 UTC | Exp10146: Admit all 300 unexposed TAUR-Lab/MuSR lo | OK | 108 passed, 1 warning in 34.80s |
