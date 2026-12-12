@@ -24592,3 +24592,5 @@ code |
 | 2026-12-12 14:17 UTC | Exp10141: Pre-seal 300 strictly unexposed unique-n | OK | 92 passed, 1 warning in 12.46s |
 | 2026-12-12 14:30 UTC | Exp10142: Unconditionally reconcile all 12 V853 ou | OK | 123 passed, 1 warning in 18.38s |
 | 2026-12-12 15:59 UTC | Audit receipt STALE: arc-self-solve-audit | BLOCK | timeout after 900s |
+| 2026-12-12 16:32 UTC | Plan milestone 2026.12.854 | OK | 12 tasks proposed |
+| 2026-12-12 16:51 UTC | Milestone 2026.12.854 activated | OK | 12 tasks queued |
