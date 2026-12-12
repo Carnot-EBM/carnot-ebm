@@ -24516,3 +24516,4 @@ code |
 | 2026-12-11 22:56 UTC | Exp10110: Collect TAUTOLOGY-clean deterministic du | OK | 98 passed, 1 warning in 145.31s (0:02:25) |
 | 2026-12-11 23:26 UTC | Exp10111: Admit all 600 unexposed span- & high-Sub | OK | 104 passed, 1 warning in 81.96s (0:01:21) |
 | 2026-12-11 23:50 UTC | Exp10112: Fit and seal 29 prospective RAGTruth/QA  | OK | 103 passed, 1 warning in 76.38s (0:01:16) |
+| 2026-12-12 00:01 UTC | Exp10113: Run TAUTOLOGY-clean causal delayed-block | OK | 100 passed, 1 warning in 26.95s |
