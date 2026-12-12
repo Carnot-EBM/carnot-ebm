@@ -1,0 +1,5372 @@
+{
+  "MODEL_SPECS": [],
+  "admitted_features_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/full.json",
+    "sha256": "sha256:240dd29ca4b2258930c1ab91f5397aff3ece1f51e40a3bbc3db5a85f02ee9df0"
+  },
+  "admitted_item_count": 300,
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v854-musr-admission-10146/spec.md",
+      "sha256": "sha256:2483c26bf475355d044dee87961693b8baf06bbf48be558ff84de19725d53dfd"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/__init__.py",
+      "sha256": "sha256:26c3d41a5588cb685be0c5c53593e5d6ac84c7ae8ec1b263ce64b91c5cc7fe9d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/acl_admission_9986.py",
+      "sha256": "sha256:9a34258bc309f79bea5587cea2ea4c206ac3bc479a601b7192b4c88c71f0b182"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/gsmplus_admission_9880.py",
+      "sha256": "sha256:c6ee572a0d4907e8ba4cb1f0fa9db347611822bd3ed5d3b441e784132165796f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/halueval_admission_9788.py",
+      "sha256": "sha256:5966d2e796d9f1294c0491e25d57fb3aa10447a14fa059cb39064425d8b272a8"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlu_admission_10134.py",
+      "sha256": "sha256:6a73ca6963f1c83cea706f40cfe62ec4c250159fd49a157a68db9074a696efb7"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlupro_admission_9957.py",
+      "sha256": "sha256:b20b79ae29ac5e3273bd7d16a8cb9bd76d56a34a201f293f4eb87cdad14c9863"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/musr_admission_10146.py",
+      "sha256": "sha256:7d9846d15b057611aa78ddcad47d1b1a0477813cb0f97437be919fd87da1df34"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/pad512_runtime_runner_9774.py",
+      "sha256": "sha256:8c4ca10b8a85e8c1f8b1fcd076c8ed815394e6468ad13035d5ca54729551e3b5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/summ_cohort_authority_9888.py",
+      "sha256": "sha256:408d0440771063678d04ab611681c6a1fc5ae7f3aead82a8fdf376151c8cb284"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/testing/code_importers.py",
+      "sha256": "sha256:65ed8ea73cc62cf93b4162bbbf2d5de522ceefe0aef16666431bfc9ea79cb587"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10146_v854_musr_admission.py",
+      "sha256": "sha256:c99505dd49dee19c6504a163afe310c028f517d2b318283e0398f608c36b771d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_musr_admission_10146.py",
+      "sha256": "sha256:894cfd1913358daa982aa624e3c5268b49687ba291f3d8cd9f09cc5eec5a4b21"
+    }
+  ],
+  "duration_s": 248.95051396731287,
+  "evaluator_vault_opened": false,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10146,
+  "fes_proxy_feature_summary": {
+    "attention_matrix_probe_count": 0,
+    "attention_spectra_used": false,
+    "item_count": 300,
+    "paper": "https://arxiv.org/abs/2606.19404",
+    "space": "frozen_logits",
+    "spectral_form_factor_computed": false
+  },
+  "gate_check_summary": [
+    {
+      "method": "python_AST",
+      "name": "ast_importers",
+      "observed": [],
+      "passed": true,
+      "tests": [
+        "tests/python/test_musr_admission_10146.py"
+      ]
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/musr_admission_10146.py,scripts/experiments/experiment_10146_v854_musr_admission.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_musr_admission_10146.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:9b7dee3b283b22e23287b40f297ca595b61d20c809b6dc59db0468df3613138d"
+      },
+      "timed_out": false,
+      "wall_time_s": 101.7844753540121
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/musr_admission_10146.py",
+        "scripts/experiments/experiment_10146_v854_musr_admission.py",
+        "tests/python/test_musr_admission_10146.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06447072373703122
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/musr_admission_10146.py",
+        "scripts/experiments/experiment_10146_v854_musr_admission.py",
+        "tests/python/test_musr_admission_10146.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06434868602082133
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/musr_admission_10146.py",
+        "scripts/experiments/experiment_10146_v854_musr_admission.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 1.5171611746773124
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_musr_admission_10146.py"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06451491825282574
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/musr_admission_10146.py",
+            "statements": 270
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10146_v854_musr_admission.py",
+            "statements": 16
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "-I",
+        "-c",
+        "import os,runpy;os.chdir(\"/tmp\");runpy.run_path('/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10146_v854_musr_admission.py',run_name=\"__main__\")",
+        "--verify",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/cold_replay.stdout",
+        "sha256": "sha256:53c82402d7b28788c76868882e53e783665d0b2272f6eab002b49dfbc991c105"
+      },
+      "timed_out": false,
+      "wall_time_s": 7.9824270200915635
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/adversarial_verify.py",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/candidate.json",
+        "--json"
+      ],
+      "exit_code": 1,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/verifier_check.stdout",
+        "sha256": "sha256:a1646b8004d8a87f77a59cda08c9426c683c70b7dfa9a894a5c89b8c3edc38fe"
+      },
+      "timed_out": false,
+      "verifier_report": {
+        "reports": [
+          {
+            "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/candidate.json",
+            "critical_count": 0,
+            "exp_id": 10146,
+            "flag_count": 1,
+            "flags": [
+              {
+                "detail": "raw_pair_max_abs_error=0.0 (exactly zero). Confirm this is not a stub default.",
+                "kind": "IMPLAUSIBLE_PERFECT",
+                "severity": "info"
+              }
+            ],
+            "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+            "honest_verdict": "complete_positive_v854_musr_admission",
+            "loaded": true,
+            "max_severity": 0,
+            "title": "",
+            "warning_count": 0
+          }
+        ]
+      },
+      "wall_time_s": 0.3657984137535095
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.1149955652654171
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "hallufield_feature_summary": {
+    "fixed_path_only": true,
+    "item_count": 300,
+    "paper": "https://arxiv.org/abs/2509.10753",
+    "temperatures": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "health_run": {
+    "affects_gate": false,
+    "cap_s": 120,
+    "failed": [
+      "repository_health"
+    ],
+    "failure_details": [],
+    "ran": [
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 120.05841429624707
+      }
+    ],
+    "timeouts": [
+      "repository_health"
+    ],
+    "wall_time_s": 120.05841429624707
+  },
+  "honest_verdict": "complete_positive_v854_musr_admission",
+  "inference_substrate": "cpu_authenticated_frozen_logits_float64_reduction",
+  "inference_substrate_class": "no_model_load",
+  "label_access_count": 0,
+  "methodology": "Admission certifies public numerical custody only. All features use a fixed teacher-forced path. HalluField uses temperature energy and entropy ranges. Fes uses frozen logit space, without attention spectra. TECP uses vocabulary token entropy, without sampled generations or conformal calibration. Rank gaps use four adjacent differences among five log probabilities, without trained attribution. SHIFT-JEV uses cross-context top-token consistency and margin differences, without option permutations, certification, or adaptation. No detector is fitted. No detection accuracy or paper performance is measured.",
+  "milestone": "2026.12.854",
+  "musr_admission_ready_score": 1,
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/musr_admission_10146.py",
+        "statements": 270
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10146_v854_musr_admission.py",
+        "statements": 16
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "per_unit_rows": [
+    {
+      "conditional_rank_gap_mean": 1.050482988357544,
+      "item_id": "TAUR-Lab/MuSR:8bddae58a75f077e58899e7fd2cdeeaf6d2a1e08859147e6e68ddd8b2f9e4bec",
+      "selection_order": 0,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2700933814048767,
+      "item_id": "TAUR-Lab/MuSR:1b80f0d40b490c83180e020ac298b056c464af3430590a6498d397427df948b5",
+      "selection_order": 1,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2204142332077026,
+      "item_id": "TAUR-Lab/MuSR:a7abf23d6e176988418c4662e95dfbd932f80f07e8d871265a59b52c7ccfca24",
+      "selection_order": 2,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.367995159966605,
+      "item_id": "TAUR-Lab/MuSR:87dad00984c48370fd8dab704f12521bfbe1d3bb91398a31b435be320a6b5341",
+      "selection_order": 3,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2099732359250386,
+      "item_id": "TAUR-Lab/MuSR:40b2c4559adb14e8a3e6b556be98b69aa39380773bdb1a6c5d153f1b4e7bf4f6",
+      "selection_order": 4,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1090170036662708,
+      "item_id": "TAUR-Lab/MuSR:adab5c37b42d092d6a6de4986c9f425318b1af877f839bc6ed7d96a831a7a0ca",
+      "selection_order": 5,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4103474400260234,
+      "item_id": "TAUR-Lab/MuSR:0e57c6688cea3675710f77f443f504fc9b944d2efaaa31411d46c9f50406cc3c",
+      "selection_order": 6,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2849472219293767,
+      "item_id": "TAUR-Lab/MuSR:1c002cf770c1e47bbcdd6abedd59b64754689efc92915937c63645df2d867fcb",
+      "selection_order": 7,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1791068407205436,
+      "item_id": "TAUR-Lab/MuSR:d7dbed6e9100737e517d4cf8ad93ce0b4b6e82ab7c04017e67148368bd56df7a",
+      "selection_order": 8,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.280803163846334,
+      "item_id": "TAUR-Lab/MuSR:c8e27ab3f1b4e54ee330f32157ffc83a74058f4be5a334a872f3348685176877",
+      "selection_order": 9,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.085608894174749,
+      "item_id": "TAUR-Lab/MuSR:4c6b61f2dc428e1a9bc9cb38a82d7f43966dbc40bb384cd8c17d2644be0a3ecf",
+      "selection_order": 10,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2462563713391621,
+      "item_id": "TAUR-Lab/MuSR:4b4d1f213737ad032a728c0d06e20ddc77cf21af74e306b0cd7036347f23da30",
+      "selection_order": 11,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.550781774520874,
+      "item_id": "TAUR-Lab/MuSR:911f40d3481dcf7884449011c6488387a1957f3ba19027d99d3afacd5a615ca1",
+      "selection_order": 12,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2236183773387563,
+      "item_id": "TAUR-Lab/MuSR:409d7d151613b8f2768040a3031f21c7f7a78e23864455722b4736be876892e9",
+      "selection_order": 13,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3642569184303284,
+      "item_id": "TAUR-Lab/MuSR:fe693e74f2b4bc6ad6171eecfe265c3bc9fbd64f412240911613f9639181b2fc",
+      "selection_order": 14,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.166502017241258,
+      "item_id": "TAUR-Lab/MuSR:30e817324528a288dead5c16f81981892e5e680cb15f836d6ab3f5fb60888bb5",
+      "selection_order": 15,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.533155345916748,
+      "item_id": "TAUR-Lab/MuSR:32b4ffafb6d7bd667d1625659756338a09b65dd8de356ad289cedae601127838",
+      "selection_order": 16,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2448848883310952,
+      "item_id": "TAUR-Lab/MuSR:9bbfed15fc5afae2a8de742108229c437204c1abbf77d196f6bcd1f5ddb50e3c",
+      "selection_order": 17,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.231353793825422,
+      "item_id": "TAUR-Lab/MuSR:40bc2dcb2a020ac324b5132734a80b9f0a189b090f5d323e5f29558464c87fc8",
+      "selection_order": 18,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1053747177124023,
+      "item_id": "TAUR-Lab/MuSR:927ec1ad1fab52540b69af4cd14b2d8d8591d4c0618e400a0931e4889c1f0437",
+      "selection_order": 19,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3367981314659119,
+      "item_id": "TAUR-Lab/MuSR:06f4bb248181e2dd6d47ce8c403f5b3088284b480fa89072f55fceb5a02520ca",
+      "selection_order": 20,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3701016704241433,
+      "item_id": "TAUR-Lab/MuSR:c017c8c828de47656917d2a1f659bb71001a7b062ba8ce5762d7e8b20161b59e",
+      "selection_order": 21,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2893538236618043,
+      "item_id": "TAUR-Lab/MuSR:0a805bf296729d8ef3ba810b933220903621dbcc0129ae7206cd1548767698f7",
+      "selection_order": 22,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.5500447068895613,
+      "item_id": "TAUR-Lab/MuSR:60818e77ea7dfa91b7bb175715457fcceae87f2191533a288e80e78c5f8d36eb",
+      "selection_order": 23,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3161739110946655,
+      "item_id": "TAUR-Lab/MuSR:6bc03b800887ca20f12068d538b89a519557d4398fac1c12722cf762ad99b1dc",
+      "selection_order": 24,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.361527180671692,
+      "item_id": "TAUR-Lab/MuSR:eee4a3364ce9010570fd561b0ce367bca8bed9d9b661fd45f4c08b31557a0199",
+      "selection_order": 25,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2913252873854204,
+      "item_id": "TAUR-Lab/MuSR:4f07678e8ae9869e8acdadc28bdeb185c10da3c451f73f71aa81fd53affcbfc2",
+      "selection_order": 26,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 0.9572276852347634,
+      "item_id": "TAUR-Lab/MuSR:7f5290254d8b7dc3b17df49bb96e7b567170ad63c2e04a5cadaf08260017b35d",
+      "selection_order": 27,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1824281930923461,
+      "item_id": "TAUR-Lab/MuSR:60b9f05e9772df6da3442817017ce711f28450c7bda24f2515c3a9ffeefaf4c7",
+      "selection_order": 28,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2602339744567872,
+      "item_id": "TAUR-Lab/MuSR:82946b2357f4b74f7982cb5a3f45d278b0b1d0a6b11aeeb8a6487470d63d4263",
+      "selection_order": 29,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.367462734381358,
+      "item_id": "TAUR-Lab/MuSR:1717dbcabfed030df46775ca521a4bc5502306815ac9289c0ee8f28b06f3c3bc",
+      "selection_order": 30,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3561772866682573,
+      "item_id": "TAUR-Lab/MuSR:af9880b5351a5d9a02acf258a5b6dfccc0a826e5b7f5244d503bd77c7bd497f5",
+      "selection_order": 31,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.302522877852122,
+      "item_id": "TAUR-Lab/MuSR:2f3d79c50b8cdd688f28a9b209f6e5fe185ab27cdec43dedf5a4a225fcd33ce4",
+      "selection_order": 32,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.0648869752883912,
+      "item_id": "TAUR-Lab/MuSR:9f5a885338e4b901fe0cb72acbbeccb22a05a334a6211e3840c0ac29682bfca5",
+      "selection_order": 33,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2146342992782595,
+      "item_id": "TAUR-Lab/MuSR:e3a2bda6bcd3c31f56c11e257dc31ec30ea54a3ffe260f817424a3f14d652c4b",
+      "selection_order": 34,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2728160619735718,
+      "item_id": "TAUR-Lab/MuSR:1d5fa4a8ebaa323f26f569085465f8e80affd752ab9d9b576bee411614c2448a",
+      "selection_order": 35,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3179476477883079,
+      "item_id": "TAUR-Lab/MuSR:a1fb354dac8863f9b31869c5d685fd7900e1413646980e7c778010c21aa0f16c",
+      "selection_order": 36,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4256598215836744,
+      "item_id": "TAUR-Lab/MuSR:304957265cdbc05390fb8ec04e6a637844cb9e13a42df530617b08a68a70f8f4",
+      "selection_order": 37,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3020697723735464,
+      "item_id": "TAUR-Lab/MuSR:4a5973bc0b5653dbc8ddc7502c6736987335a7b85310cb1bcff432f0831c3952",
+      "selection_order": 38,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.283313830693563,
+      "item_id": "TAUR-Lab/MuSR:c163c10448621e5ed1983c48ebcfccbbb178d43664eb1192c4bd76c85a502e30",
+      "selection_order": 39,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4341700474421186,
+      "item_id": "TAUR-Lab/MuSR:7b839aa87465ab588b4dbbfaf5755e6196e9b16a7fe413b3200c5045d33a44ce",
+      "selection_order": 40,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2274305603720925,
+      "item_id": "TAUR-Lab/MuSR:3646abd65100ad51fea23c0d45dade8ef980ab8eea7461a61eeb9ac83b51e971",
+      "selection_order": 41,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3357367674509684,
+      "item_id": "TAUR-Lab/MuSR:6b4168d97d7fcafbd3802853b110c6b92ed533785687ce4cda07db6123ebbd9b",
+      "selection_order": 42,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3644087314605713,
+      "item_id": "TAUR-Lab/MuSR:ad3cab680b663a08073a51c723b26cb544d3d1a6553a3a2cc880fe822cc9d1d1",
+      "selection_order": 43,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2495990883220327,
+      "item_id": "TAUR-Lab/MuSR:99270c4a7f3d3ef631e3f20208400c8e5940d041b5dc0dbcfcb8286a936e7be9",
+      "selection_order": 44,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1955136571611675,
+      "item_id": "TAUR-Lab/MuSR:b0419a8fad72e1349466b735afb35f84f6d5bae1afb2f03c30da1227e9dc9f5b",
+      "selection_order": 45,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2637655951760032,
+      "item_id": "TAUR-Lab/MuSR:d7315f97ad74c8a0fa0c49e1c55402800928b336ab30ec2a06212912d8061039",
+      "selection_order": 46,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2727484504381814,
+      "item_id": "TAUR-Lab/MuSR:5908ab529e8da77f5527c517b590c1fb16b7c23b1eca385e25556f511aff9f80",
+      "selection_order": 47,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4014702439308167,
+      "item_id": "TAUR-Lab/MuSR:4715a62717624cde7eacb583112ce4f1d41724c9f0cf8017535db607e68b2875",
+      "selection_order": 48,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2812052690065823,
+      "item_id": "TAUR-Lab/MuSR:0b6ead8675222b0a4dc164881bf133d2a2e45ac97881b6462ec3f2476c151ab2",
+      "selection_order": 49,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3058890104293823,
+      "item_id": "TAUR-Lab/MuSR:d665d75aec5a0071bd57e10ebb05d46b1cd5ab2b65d588a1ddbbdeba356c80de",
+      "selection_order": 50,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.245054264863332,
+      "item_id": "TAUR-Lab/MuSR:ee66eba2807dcc351a1589aa4352e5acd0c2e30e7b12f6ce2cf6b75cd8439c66",
+      "selection_order": 51,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3475894451141357,
+      "item_id": "TAUR-Lab/MuSR:971ed855858566f634ca10c9e4beda64eba949394bafaf4c910456f698473f56",
+      "selection_order": 52,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3675083716710408,
+      "item_id": "TAUR-Lab/MuSR:f613053dda6618131d32d54e00ae94a094f9d8928220178a02bf5c2d61cb0335",
+      "selection_order": 53,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.5802501440048218,
+      "item_id": "TAUR-Lab/MuSR:b96f98c51dae1ab23428868f6de807694590e62984bb4f0e4c2b5de00330128b",
+      "selection_order": 54,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.116422176361084,
+      "item_id": "TAUR-Lab/MuSR:1f4d9513124c3b8a05e63ab3142123c5adc03f423c3ce16b6c7f965489d0a401",
+      "selection_order": 55,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.162361361763694,
+      "item_id": "TAUR-Lab/MuSR:b36e486e1e4faa80b81ad63d740c2c865922161829e7d593f4076f91d37654b1",
+      "selection_order": 56,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2455562353134155,
+      "item_id": "TAUR-Lab/MuSR:e22f2a71a9d0274c572919205ddfc032838331b4022e0bbab7d1de9993b8a171",
+      "selection_order": 57,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.135974645614624,
+      "item_id": "TAUR-Lab/MuSR:2ee40a93408240b80722b741e94ab8e0794b9aa1325f12197d57afe2822d0faa",
+      "selection_order": 58,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3695088083093816,
+      "item_id": "TAUR-Lab/MuSR:03c92f013699ef369d78e10d566a48880c20f8996c754d9df2f0f768a4201f43",
+      "selection_order": 59,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.336759877204895,
+      "item_id": "TAUR-Lab/MuSR:1193e72b8705c2cfb241977238ac15cf76e2a945d8c246ba79d7505c19fa13ff",
+      "selection_order": 60,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.240159728310325,
+      "item_id": "TAUR-Lab/MuSR:6a06a87c0d05b1773488fd82745581058971b063563e88e90d5930d4bc22a0ea",
+      "selection_order": 61,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2272554744373667,
+      "item_id": "TAUR-Lab/MuSR:5b2e8fc03ac8e82627104f5d5c85e595e269377a9483e421924400f31afbc440",
+      "selection_order": 62,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1023807525634766,
+      "item_id": "TAUR-Lab/MuSR:49a83310bb4127cea34ce107cb472bea5d84e43d216df3837c5949ced2691ee6",
+      "selection_order": 63,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4279669125874836,
+      "item_id": "TAUR-Lab/MuSR:66d9825c3a52f932ae41bbb67023b658f2123ed0367b9f0618e35262560b5f70",
+      "selection_order": 64,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2155401706695557,
+      "item_id": "TAUR-Lab/MuSR:fb6b3753eca35d636ea0ba606e0cb97c5a54113563895c7a34e91a1064bedc00",
+      "selection_order": 65,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2512983842329544,
+      "item_id": "TAUR-Lab/MuSR:6ac613f970232374f4abaae126f9492798fa34d0aa58c98d5a8a564de1c50d47",
+      "selection_order": 66,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1157646395943381,
+      "item_id": "TAUR-Lab/MuSR:d9ae85115754d7969690a86faaa5dbc54fad94603641f40f185be1f2f6ee5eee",
+      "selection_order": 67,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.148976453145345,
+      "item_id": "TAUR-Lab/MuSR:658ed146657c596d0d04ed217d1451d47b60cc146f101df2225fcb8b4d41c0f9",
+      "selection_order": 68,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4933974544207254,
+      "item_id": "TAUR-Lab/MuSR:4407a17bb6a686eee5ed95fd83bcb54dee09b4c2821331032084d9acd9a2d490",
+      "selection_order": 69,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2137743693131666,
+      "item_id": "TAUR-Lab/MuSR:01fd52ac440a1687597a3bd852ea4cb764c60ddffdef686cda33ca79303dc6ff",
+      "selection_order": 70,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.128491379997947,
+      "item_id": "TAUR-Lab/MuSR:115c50768d4d7b39e6226bb4b3c28ef9c04b168843722f97f00cb4d69f39330b",
+      "selection_order": 71,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.0322990616162617,
+      "item_id": "TAUR-Lab/MuSR:6f5707de125e7ffa5483c072b6e6d16736a68829218d9f87332fcb1593047030",
+      "selection_order": 72,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3518157998720806,
+      "item_id": "TAUR-Lab/MuSR:b3074e491e029b204077ea9b2a8bb605a0353be16135a9837f45c827c8cc73b2",
+      "selection_order": 73,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.118026928468184,
+      "item_id": "TAUR-Lab/MuSR:fb5b07879ffa9db5d66ffc4987b47237d66140ee6720e004b8dfd3af277144cc",
+      "selection_order": 74,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1891464233398439,
+      "item_id": "TAUR-Lab/MuSR:385b385141ec03fd81434a4ba8c5a866c512edb23474a855739ed6f55dfb9077",
+      "selection_order": 75,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.164740460259574,
+      "item_id": "TAUR-Lab/MuSR:cf0c6045a6ac7a3a7ce222c122386e4300c750af11e3bbaf90e5c904002eb201",
+      "selection_order": 76,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3223483221871513,
+      "item_id": "TAUR-Lab/MuSR:9061653ab6675e6bba8cb7b7b8417f3e1c4b2186218f0c2166c83307c166d3a9",
+      "selection_order": 77,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.4584136207898457,
+      "item_id": "TAUR-Lab/MuSR:d581cf8d20cad85f081c10a98b5d7e105310f18e30cc13608ce6e57f83195424",
+      "selection_order": 78,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2791515046899968,
+      "item_id": "TAUR-Lab/MuSR:c24b2b12928bf8d38e346f70332b7fd0ee4bc96216c823d5ca2c86ea0d516cd8",
+      "selection_order": 79,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1011806634756236,
+      "item_id": "TAUR-Lab/MuSR:b52e863d2ccf3f169b06e0e7bca4dffc0010e1311c697a2eb2b43acd2a7ad8fc",
+      "selection_order": 80,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.374231381849809,
+      "item_id": "TAUR-Lab/MuSR:75661db2e88dd605c4d00fe3f9dae417f346302a1b7411e42dc68f4d918ea872",
+      "selection_order": 81,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1789051055908202,
+      "item_id": "TAUR-Lab/MuSR:fd04a3aef5f16d17f30ff186b1db010a6c3633b074a33635614a7b5eff91ae3f",
+      "selection_order": 82,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2469500132969447,
+      "item_id": "TAUR-Lab/MuSR:b5fdcf32b82cc0d5f4969b3edbe5fff0eaee948d6068ad11edd03f4dad031167",
+      "selection_order": 83,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3927454749743142,
+      "item_id": "TAUR-Lab/MuSR:3fea3d0dfbdeb777bccb6e471d7fc2e18ca8ea879b762631b8d426e960b80d7c",
+      "selection_order": 84,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.328789710998535,
+      "item_id": "TAUR-Lab/MuSR:d5070a496aeb48911a7c68e1baa9028d46fd37fd5bac903f39277b1cf3675d4b",
+      "selection_order": 85,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2612808346748352,
+      "item_id": "TAUR-Lab/MuSR:a567fb27a840919c2c270f90ab93ad61624ab1de6b7acbaa78b97ddecf49482e",
+      "selection_order": 86,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3882351239522297,
+      "item_id": "TAUR-Lab/MuSR:924c4a7e66874ba6f70a380e6b12040e03c852a9ff5d54e843eca35be5589b8f",
+      "selection_order": 87,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.1478232622146607,
+      "item_id": "TAUR-Lab/MuSR:e2afebc38f0ffd6ce35de816192162abd87c02a08f40971685be468caa80953f",
+      "selection_order": 88,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2770772630518132,
+      "item_id": "TAUR-Lab/MuSR:0ea201d4d901bca2209749ebf7964b7db907e9f2fa7edf004bfaa4c0099c5059",
+      "selection_order": 89,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3721544525840064,
+      "item_id": "TAUR-Lab/MuSR:a5dce31f0d7357f14681aa81d16ea19c0fbbf877d2c382676dbf970164830633",
+      "selection_order": 90,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3499951362609863,
+      "item_id": "TAUR-Lab/MuSR:ee73ae298eccc3acab9099b100fa79427bd652cd2245a80d86254bdc72153d28",
+      "selection_order": 91,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5550222873687742,
+      "item_id": "TAUR-Lab/MuSR:69601e7f107ff02c16c8d0b00728ff172000c0b4f5e150a36d5b274162619e4f",
+      "selection_order": 92,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2531034396244929,
+      "item_id": "TAUR-Lab/MuSR:118ed2a91e6fff26cb234497cb9c22caeaf05fd3a00fea861820dd5412962e76",
+      "selection_order": 93,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.529262736439705,
+      "item_id": "TAUR-Lab/MuSR:d55182edf169ff74a465f357d7e7f08cbe3023009f0eb4bc2ef60322c5299ffd",
+      "selection_order": 94,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.2966639359792074,
+      "item_id": "TAUR-Lab/MuSR:f4f31b3d6c4ea2991bf0b045b12c979b5f8237bee32758f2efc4a130936041ea",
+      "selection_order": 95,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3404934604962666,
+      "item_id": "TAUR-Lab/MuSR:25e9ed45c5a63c395f596ec424a50568a8a63208475623e628afd35a96496aa6",
+      "selection_order": 96,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1277562039239066,
+      "item_id": "TAUR-Lab/MuSR:0b5747aa226dd6a853eaa75272ca86fc6f4a9298b260ea26c995d9f93d12979a",
+      "selection_order": 97,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1872349977493286,
+      "item_id": "TAUR-Lab/MuSR:f7ed8df23cd637204d12dffd4ba78e3713c57e23a35b6331a833512d1c839d8a",
+      "selection_order": 98,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.20993328094482422,
+      "item_id": "TAUR-Lab/MuSR:2b6cfcf52c152026abd3066ea2270fcd27145aff7e7ea659484f0eb53ca82116",
+      "selection_order": 99,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.367508888244629,
+      "item_id": "TAUR-Lab/MuSR:c5b0328c3647b61e837c72ef7e3b39835753e5d203f7f84291a37f94b3dff1d1",
+      "selection_order": 100,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.312036673227946,
+      "item_id": "TAUR-Lab/MuSR:c3e186082930a16e77e27383139116c2d52d2df76f87a56e95062c40ac39d4e8",
+      "selection_order": 101,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.6193162202835083,
+      "item_id": "TAUR-Lab/MuSR:0fc1bedd5d96b28eb1b3522a64c91d35278f058bbdf2dc2451af062efa580fe5",
+      "selection_order": 102,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8817834854125977,
+      "item_id": "TAUR-Lab/MuSR:9d85018a332434fc52b0957534e66ed05b8bd0203beeb83a1ec915078f39cf31",
+      "selection_order": 103,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0800365209579468,
+      "item_id": "TAUR-Lab/MuSR:80d0fe6983d676524fc6c6d384060295281b40e535c4d600ba5a11460d5f8d2b",
+      "selection_order": 104,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.6809132893880209,
+      "item_id": "TAUR-Lab/MuSR:0f2905a812f5d55be6c925a7fad42c8e6914908b12a483822c4e3d18c0954470",
+      "selection_order": 105,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.0705963373184204,
+      "item_id": "TAUR-Lab/MuSR:a1227e3121a9d27cf75bb4a4c40e56c1eb5bb2b4f1e983a07cacaa088e3c9c19",
+      "selection_order": 106,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8733968734741211,
+      "item_id": "TAUR-Lab/MuSR:4491e84e40cb6df98d887f01bf390623b4094dcdaac643a02586cc68d7757fa8",
+      "selection_order": 107,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.0642707347869873,
+      "item_id": "TAUR-Lab/MuSR:51ae442991fa0b95a2ba73f8c92bb45446c443090fc2d3d74bc52eeb8f5e584b",
+      "selection_order": 108,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3869173526763916,
+      "item_id": "TAUR-Lab/MuSR:f64dd95d6600101f36de6d476bd1633f4d9f5bad3843632f674894af6a412736",
+      "selection_order": 109,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8490617275238037,
+      "item_id": "TAUR-Lab/MuSR:4701fa3e84335933553c903bb44f0019fa7aca1cc5b50c338f1ab22e4fc9409c",
+      "selection_order": 110,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.189057469367981,
+      "item_id": "TAUR-Lab/MuSR:b69ce68c49401bded9dbb6c2f0adfa507046f7c6886cd3ee10f5c641b502f6ee",
+      "selection_order": 111,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.8002921740214028,
+      "item_id": "TAUR-Lab/MuSR:8f2385cae2ac7e2caa705ee63e91264165c74c7066fe22e99e5df31b5bda97f7",
+      "selection_order": 112,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 0.7885134220123291,
+      "item_id": "TAUR-Lab/MuSR:e592229c076ed78305bed3cea5b73bd73f720df5cdc0ddf2ea22f52c072201ae",
+      "selection_order": 113,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.7769966125488281,
+      "item_id": "TAUR-Lab/MuSR:40087014c062c075732c44fba951da326fc5462447410dcfb0b8c07bf259ad70",
+      "selection_order": 114,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.876225471496582,
+      "item_id": "TAUR-Lab/MuSR:1e65b72d8c4ba77dd9f54074a2a60008df9b6372c62dc2862fa067886ea9f4ea",
+      "selection_order": 115,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.9153804779052734,
+      "item_id": "TAUR-Lab/MuSR:096fcefacc892f2aa255b0ec24b3d337f6e73cf658fc7d7dac017726fd46419f",
+      "selection_order": 116,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.461431860923767,
+      "item_id": "TAUR-Lab/MuSR:e74b21dab49c9fd0adb9a8a7ee56b8459e9a24d43d4b429d51d90e3d927758dd",
+      "selection_order": 117,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.7225866317749023,
+      "item_id": "TAUR-Lab/MuSR:74ace1d3efe53b0959cebb34535a08433a8049fd097b83f343ff77260471212f",
+      "selection_order": 118,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.427657127380371,
+      "item_id": "TAUR-Lab/MuSR:652fd8eb5204585bb5be6291550797e248f9ddccd348fa1f66c2a6ad32b58fb7",
+      "selection_order": 119,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3979165951410928,
+      "item_id": "TAUR-Lab/MuSR:3476df853c23e61fa20e55078252c62b5f0543606fd6a667f2423c83617bef13",
+      "selection_order": 120,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3619634021412244,
+      "item_id": "TAUR-Lab/MuSR:b3b75f96d16e5eec4b56d043d3b4919444866f795e50012243d9ce3ec17bd0cf",
+      "selection_order": 121,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.0765967735877404,
+      "item_id": "TAUR-Lab/MuSR:6fa9efceaa16ad70c15ae1a9de82153e7797be25126fa214005b091469a18ac2",
+      "selection_order": 122,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2927288413047788,
+      "item_id": "TAUR-Lab/MuSR:ab06737d6cc37f896aa40d43de5aa8f9c9eaa3c1e06570e9b12cd2021b7d398b",
+      "selection_order": 123,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3271803557872772,
+      "item_id": "TAUR-Lab/MuSR:31d265e7c40ebf655f06005ebd6f8cea97ab9b6670fe1d2f1e618d5bb6b5a39f",
+      "selection_order": 124,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.502820638509897,
+      "item_id": "TAUR-Lab/MuSR:2c61f10b30e0604fe68eec7f0b8e0a479b9935018315a7c8d154340d6236bc71",
+      "selection_order": 125,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3597582777341208,
+      "item_id": "TAUR-Lab/MuSR:0c21be2b9927e225824c97b7efd5300269ef0876c48124f4abe8e807046a8fec",
+      "selection_order": 126,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4483622312545776,
+      "item_id": "TAUR-Lab/MuSR:25cd0288462fd3d777e5780a79ac7fedb706000b59b9a86d7c4685f6ddd38cb0",
+      "selection_order": 127,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.015665352344513,
+      "item_id": "TAUR-Lab/MuSR:ec229c4fe9f7be11ba820c70be9e771a2a3d4710d6b35d738069302e9eacc2ce",
+      "selection_order": 128,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2933470836052527,
+      "item_id": "TAUR-Lab/MuSR:35d5022916433d8f1d481763d7028d05a748ee5a95306a15caddec9543da5e1e",
+      "selection_order": 129,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.0334722562269731,
+      "item_id": "TAUR-Lab/MuSR:e055a65c5d9b7eb02e4eec9514c02d06ea342c710f491e999001593d3619e025",
+      "selection_order": 130,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3468868017196656,
+      "item_id": "TAUR-Lab/MuSR:3d78bddf448e391549175ff2c4c8724e2bd3cf011b0278708b46592d3f5f80b0",
+      "selection_order": 131,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2058712720870972,
+      "item_id": "TAUR-Lab/MuSR:9b26d396a6166d62b84de82de4c94842a03113112fb0d8e2799ff8affaf6bc1c",
+      "selection_order": 132,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4610609358007258,
+      "item_id": "TAUR-Lab/MuSR:78afc25b5e950218caecef248a64cc2f97ba01e9a7d2671c6ee579bf9d923af1",
+      "selection_order": 133,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2195986834439365,
+      "item_id": "TAUR-Lab/MuSR:818c531daaf0c9301ddc7b0ddb36a8a7a160b4fb94fd6111f9626f3f61a31501",
+      "selection_order": 134,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4115271568298338,
+      "item_id": "TAUR-Lab/MuSR:df24dd5b5c45ae931d2f2c9bb7d77e71453b06acea1d0bac2a6eb2c00f100327",
+      "selection_order": 135,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1324161688486736,
+      "item_id": "TAUR-Lab/MuSR:4447c221ac364f66bff7c3618d01d3100543497a7fb0dfe9968eaea90a01fa70",
+      "selection_order": 136,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2725665304395888,
+      "item_id": "TAUR-Lab/MuSR:a55ea02c4ede3665e6e4c27e66424c4cd5c41dcf0ded566c6c5cebe9da42d225",
+      "selection_order": 137,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2894452268427068,
+      "item_id": "TAUR-Lab/MuSR:dd10c457f21bca4d7837502c8f66183e0be5084c098500c5f8fcc9b402218726",
+      "selection_order": 138,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.313696591059367,
+      "item_id": "TAUR-Lab/MuSR:745276c2d452b4d841c1287513b9b40cf6db3799e6d94a14f9330dcad492fb8e",
+      "selection_order": 139,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.1640210151672363,
+      "item_id": "TAUR-Lab/MuSR:6e30bedfc63ffe837f91809bf12fba9a114559344502dd3fea3a31f8b1e72896",
+      "selection_order": 140,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3418346101587468,
+      "item_id": "TAUR-Lab/MuSR:b5f94bf1dd757f3f60bc6c1285da75bdbd229eb96cb6c33ac4485cc2d24d0bd4",
+      "selection_order": 141,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3791280388832092,
+      "item_id": "TAUR-Lab/MuSR:738b31104d63e5936658001aa990c2e85765e4fffe621ad0f5a5415217facdff",
+      "selection_order": 142,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1108441829681395,
+      "item_id": "TAUR-Lab/MuSR:7548ccfaf585c1da6f98f157e2d7a3f59d8a62fd201260450967fd2d2211f8ed",
+      "selection_order": 143,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2793075243632,
+      "item_id": "TAUR-Lab/MuSR:191fa7597e9f42cea665fcc038214202624e451498cb5b1f75d78470f88e9fa0",
+      "selection_order": 144,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2686117887496948,
+      "item_id": "TAUR-Lab/MuSR:6a9391d7f94b02b85b4e6193a3df754678d2a0bafa42a37a6dfb9b06592bf4db",
+      "selection_order": 145,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.307543138662974,
+      "item_id": "TAUR-Lab/MuSR:471b2cf874660194d726878c98a6f244eef1c2e55ba8bb6b1e85d64f1cc66303",
+      "selection_order": 146,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.278254508972168,
+      "item_id": "TAUR-Lab/MuSR:bb51ae8304ff9078d2192a62f2c582740959e6a7107afe66101d2fdd59570807",
+      "selection_order": 147,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4196256124056303,
+      "item_id": "TAUR-Lab/MuSR:3b585683922e3b97b46fd0c4b274197d485dc05d09ef771370c22ba8ffa37b4b",
+      "selection_order": 148,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.394751723607381,
+      "item_id": "TAUR-Lab/MuSR:ae4134c463036e7ec5946398002719b7978dcd886fcd481d4738e49ddbee17f8",
+      "selection_order": 149,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.261900078166615,
+      "item_id": "TAUR-Lab/MuSR:255424538d42a83a05b807c7f068c91a9c160062cbd3cfd29e71553bb49a182f",
+      "selection_order": 150,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2953168262134898,
+      "item_id": "TAUR-Lab/MuSR:942e010ac22cfd34b54b4cdcee9926098061007316c34fd5d267b051f48c85aa",
+      "selection_order": 151,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1728564671107702,
+      "item_id": "TAUR-Lab/MuSR:b6ed53a240d6fcfd26c306bcf85e3d8d89a1134f9353b6b1f86227e131c09477",
+      "selection_order": 152,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2025389194488525,
+      "item_id": "TAUR-Lab/MuSR:daf894aae4cfc48629162d4642ae33d3c3e5427aa2a5cc6748e036089f155dbe",
+      "selection_order": 153,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.305664127523249,
+      "item_id": "TAUR-Lab/MuSR:cb2245afee660274ab8cf713823fea1d0c902f3164a9b8eb84d37661491593e4",
+      "selection_order": 154,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1751565499739214,
+      "item_id": "TAUR-Lab/MuSR:37e13a7d094271977a619d6cbaf63077ccfe62fce467f54646adb7bc7ee54a8e",
+      "selection_order": 155,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1236260467105441,
+      "item_id": "TAUR-Lab/MuSR:3652c217fe768df19673f17662bb0b21fdf748952002b81e006a29a4eb1b5625",
+      "selection_order": 156,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.3679365600858415,
+      "item_id": "TAUR-Lab/MuSR:745d3fb6decb7ed2be7eb25530029e5aaf7f795eb1114de047dceb909cb27d02",
+      "selection_order": 157,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2734629869461058,
+      "item_id": "TAUR-Lab/MuSR:893f76fdfa15ee5b24064c42b2bd9ae095435635c794d2f229d712c9563d1a76",
+      "selection_order": 158,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.394377339969982,
+      "item_id": "TAUR-Lab/MuSR:2776f90973785ffb5be8d097032586aa689293a01c62f529a4cd11547ecd5901",
+      "selection_order": 159,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.482290267944336,
+      "item_id": "TAUR-Lab/MuSR:94fba748191932acb916e525452d26fb9827a08f75c09a98f1a0587d8bbcc35b",
+      "selection_order": 160,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2369752363725142,
+      "item_id": "TAUR-Lab/MuSR:5fc2241f02b344727ec90b25df4416329daf29b6c36a050ae912c4893dbb0bfb",
+      "selection_order": 161,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4567494825883345,
+      "item_id": "TAUR-Lab/MuSR:d951f41f6d13b3f1688784667864580035fad69baf848322c89202370d34e118",
+      "selection_order": 162,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3426467180252075,
+      "item_id": "TAUR-Lab/MuSR:06b30148aadcf6d9e48c35faa31ae7f01ad0012899da1c26528ee19400936d05",
+      "selection_order": 163,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2630910634994506,
+      "item_id": "TAUR-Lab/MuSR:8411108f6a738f82579b507930ed286c097fe7d661f1dae820541b312ad1e547",
+      "selection_order": 164,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2369379848241806,
+      "item_id": "TAUR-Lab/MuSR:002f04e44ec8675cf965fbc1dd1814ffaea1f43912966117f6b5bec2ee899d72",
+      "selection_order": 165,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.3472530444463093,
+      "item_id": "TAUR-Lab/MuSR:a524d573e0e6e38691fc569bb9cf2e316c745cff148e768f9717dba8008749d9",
+      "selection_order": 166,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1898386279741924,
+      "item_id": "TAUR-Lab/MuSR:126d6a783b5079585969571bae75f7249092c3f45048ecb07fe88ddb75c7df08",
+      "selection_order": 167,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.7373108334011502,
+      "item_id": "TAUR-Lab/MuSR:7858f314cd5fce1cdb3f74bed24b787ccd49ba52c76d9a770fd508e39df7b1af",
+      "selection_order": 168,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 18
+    },
+    {
+      "conditional_rank_gap_mean": 1.236558985710144,
+      "item_id": "TAUR-Lab/MuSR:c01a90efee7681b6f891e5cdec0a18dbf014eee11f00316d857df2dc80c7354c",
+      "selection_order": 169,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4885191734020526,
+      "item_id": "TAUR-Lab/MuSR:20816c192ec727c3fec59a66e71394045eeee07702d161d48037bfdec8ac1423",
+      "selection_order": 170,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2105379471412072,
+      "item_id": "TAUR-Lab/MuSR:3ab3c0b1ce1f8638dc0c066ae34468347334ad6892e5f3d21d89272e22236888",
+      "selection_order": 171,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1894418759779497,
+      "item_id": "TAUR-Lab/MuSR:388d10ff26e19238f044116dc3f489e981c429cb128c0d7c735c0f6ca162e83a",
+      "selection_order": 172,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5026596784591675,
+      "item_id": "TAUR-Lab/MuSR:5753176b5d3d2358b9412e2825044924e0f160d7854a68690533c7553d373d69",
+      "selection_order": 173,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2661978403727212,
+      "item_id": "TAUR-Lab/MuSR:af74f0cd22caf77116c0ab3c1948cbaef51d3693bdf9c61d6b292c6f2e8d6c2b",
+      "selection_order": 174,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.459544266973223,
+      "item_id": "TAUR-Lab/MuSR:54d35f56f08f55a1df2576a32efcf64e971820673b8aef3df7ef0ef0f950ce98",
+      "selection_order": 175,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1747008887204258,
+      "item_id": "TAUR-Lab/MuSR:a97269a863fbc9c13213f188ddb92843fe0655536c296f8bc379386bed123b9b",
+      "selection_order": 176,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.268818525167612,
+      "item_id": "TAUR-Lab/MuSR:9dc670be09eba459322e450f0e6022f2eb84618d1d88aaeb4749c71230a7bb98",
+      "selection_order": 177,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2652297236702656,
+      "item_id": "TAUR-Lab/MuSR:d671e4d50413e64e9f8ebd019ba2a6912a09708ef7e0e20fb7e6c004722bdba1",
+      "selection_order": 178,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3229736487070718,
+      "item_id": "TAUR-Lab/MuSR:ae9a3076472de2433b2fc90e1cc167bc521f612acc1a251d712020a1b4dc8016",
+      "selection_order": 179,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 0.9916554450988768,
+      "item_id": "TAUR-Lab/MuSR:4cca0eccf7eaf04e409d9aa82b4fbe779e6b085bb3d79cbcf637eb77318deed1",
+      "selection_order": 180,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3563707241645224,
+      "item_id": "TAUR-Lab/MuSR:8471b2a74c04ad8d07e8f68c5875a45ddf0036fb4c19b97ccc67c0c868bb69c4",
+      "selection_order": 181,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3422019879023235,
+      "item_id": "TAUR-Lab/MuSR:c75c1fe464ab824d8981fc3d03f0898a54565c9e5c3ecb4777d758e7813ad892",
+      "selection_order": 182,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2922506765885786,
+      "item_id": "TAUR-Lab/MuSR:87d3bfaa9933b2c2969547404aa08fd8fae6e421793d4f7c9584364f115c7ecc",
+      "selection_order": 183,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3102268088947642,
+      "item_id": "TAUR-Lab/MuSR:9dd1b0488d8ee871e43db29705a2997b699e20d3a6084f30ae9178d3347c5718",
+      "selection_order": 184,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.50420214732488,
+      "item_id": "TAUR-Lab/MuSR:e266c7d6976f63e1fb7c6fed9a69bb47729264b450328ad7eb091c43f2602232",
+      "selection_order": 185,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.330629283731634,
+      "item_id": "TAUR-Lab/MuSR:5ee0b37a44a183d7985fb06df6fe206eff1ba3671e122001cef63173dc219137",
+      "selection_order": 186,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.307995709505948,
+      "item_id": "TAUR-Lab/MuSR:49262787c7e600a4a6351bc9819ede6cb44f14354c69b31c4df9fceb52ea096c",
+      "selection_order": 187,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.364119604229927,
+      "item_id": "TAUR-Lab/MuSR:2b8cbf094de1ddec901583a2efb6955e31f00b321a551e94ceb3d8f22091f9ac",
+      "selection_order": 188,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.0723651988165719,
+      "item_id": "TAUR-Lab/MuSR:811ac796d61a950c410d451ae07c586c1e4054798dde53672e2ecd02bf1956aa",
+      "selection_order": 189,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2114434025504373,
+      "item_id": "TAUR-Lab/MuSR:cc163ca71731d30fc32b432301882239f6b1b97f0ade0fa82f2c7d353dd5b7f7",
+      "selection_order": 190,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2328933238983155,
+      "item_id": "TAUR-Lab/MuSR:d2f209c231fddc322a3d2c1075b38b0f06de3ec5c5746c41792a60c0394e63db",
+      "selection_order": 191,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.405924984386989,
+      "item_id": "TAUR-Lab/MuSR:439da9667a218f894a2337231245ef9c0bbcefe8e495a3a8bea09a8acb9eab25",
+      "selection_order": 192,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.0421586831410727,
+      "item_id": "TAUR-Lab/MuSR:9bab1086a94ed7d5626b10c2fc2931134b1b8de97fde41853e0292fc11d8c5a2",
+      "selection_order": 193,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.5329515139261882,
+      "item_id": "TAUR-Lab/MuSR:eb1bab5a6f28fb8c24697d56197653a7c59074a6ea38060a4de247669d175b78",
+      "selection_order": 194,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 0.6534852981567383,
+      "item_id": "TAUR-Lab/MuSR:8ae300699210c2970adfd9cd8a20e4e4d80840a59a1945ccee766958cf72dc1a",
+      "selection_order": 195,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.48574328422546387,
+      "item_id": "TAUR-Lab/MuSR:d639df6e9daf7065cca4d275d01566e3d86bffbd6a0d64df9bef6c6ed439c8bb",
+      "selection_order": 196,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.1277297735214233,
+      "item_id": "TAUR-Lab/MuSR:2d2276946d94cb77e1fc054122bb22ee140b492240613538b1bbe5eac1ce3aa8",
+      "selection_order": 197,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0684971809387207,
+      "item_id": "TAUR-Lab/MuSR:931a629cf93372ee524ef13ad27a2b6b0d38c6ccf231fb9b2eef9c1e6e0caa8b",
+      "selection_order": 198,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.2915303707122803,
+      "item_id": "TAUR-Lab/MuSR:2c1dded7c70a492a192e77db6e3a204797e1851869f631b42a322064603c03c6",
+      "selection_order": 199,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.45868921279907227,
+      "item_id": "TAUR-Lab/MuSR:19820a6fc5793eca28a7f2b3aeefbfee1e316881090166ecdbefdcbe976ba2b6",
+      "selection_order": 200,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.6137139797210693,
+      "item_id": "TAUR-Lab/MuSR:57e3bf86fee1646b086d5cce47cfabf87c5e7e390f5906caf858977e3ab7c403",
+      "selection_order": 201,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.1074672937393188,
+      "item_id": "TAUR-Lab/MuSR:f9473808ba31cf9e5f3fddd16fd0d897ff607fa74ac12a694bc6149ad6fdadea",
+      "selection_order": 202,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2890138626098633,
+      "item_id": "TAUR-Lab/MuSR:ee5d1c9bd904a92053dfa61b2970f146cdb69299b1cb8e2e4d446598804a3bb6",
+      "selection_order": 203,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0498263835906982,
+      "item_id": "TAUR-Lab/MuSR:c5df2dbb7bab906b17af615688487b929681f543710b0cbd9e40ea81237f96f4",
+      "selection_order": 204,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.5570321083068848,
+      "item_id": "TAUR-Lab/MuSR:80e61bb941370af3da200a1822aae025857441e78c80dafa3fdf0902606b5ebf",
+      "selection_order": 205,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3545639514923096,
+      "item_id": "TAUR-Lab/MuSR:e508ef56310ae84f293f52b2b17c481e3080078ba680aff381f64dfa98527b24",
+      "selection_order": 206,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.632649302482605,
+      "item_id": "TAUR-Lab/MuSR:f0d5da3cc38421b3d30554208a7dac431802085318d62b1e9d5c8363db80229b",
+      "selection_order": 207,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6608256498972576,
+      "item_id": "TAUR-Lab/MuSR:e874d48223ca09880eececc4c6ab6c26221d0a74d93fb55330303d37fa5bcdbe",
+      "selection_order": 208,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.6051340103149414,
+      "item_id": "TAUR-Lab/MuSR:f7e02905a0043bd9af273e55e57e91df33dab47441ccbdcefaa4e40c37f71414",
+      "selection_order": 209,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6482497374216716,
+      "item_id": "TAUR-Lab/MuSR:d463fdec55566c779df926012f3cebc438c475137c9e0b44bafc07ad3d25cf37",
+      "selection_order": 210,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2680437088012695,
+      "item_id": "TAUR-Lab/MuSR:9868d5c3e0b228546fcdf68f5b616bd3368064ea2691026c05e70ba2d2c1d6d5",
+      "selection_order": 211,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.397560885974339,
+      "item_id": "TAUR-Lab/MuSR:12c8ed492c423c9b6d1b4f5bf17570e5da18b9a6ccce74c4cb376c3869084b2b",
+      "selection_order": 212,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.4322818756103515,
+      "item_id": "TAUR-Lab/MuSR:8870a6ec9030cbaaa7ed07b20c11d70fea55c9874a0fd10a628fd6464e641b83",
+      "selection_order": 213,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3668337235083947,
+      "item_id": "TAUR-Lab/MuSR:5e398391ab8d77d768d98a23284856babf184c874d23d5a03703ad951cf0a1db",
+      "selection_order": 214,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.0130592126112719,
+      "item_id": "TAUR-Lab/MuSR:a7c1d93b3e8659e5b6ae1735458d208cb48acc975c8a26e36ace1d3abd389e6e",
+      "selection_order": 215,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4088654120763142,
+      "item_id": "TAUR-Lab/MuSR:89f51105f110ecebeca4d7e01389050c877570d68f46d8cf27cf173bfa94be48",
+      "selection_order": 216,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3027854164441426,
+      "item_id": "TAUR-Lab/MuSR:0d7a2f53e844b613c87771433cf8c28fa7a333877944d1718bd8d54ccddb95de",
+      "selection_order": 217,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2130863904953002,
+      "item_id": "TAUR-Lab/MuSR:acb443194a43148306bd0a7af7805b6f7d21416562a185d58564f5a432136864",
+      "selection_order": 218,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1615920617030218,
+      "item_id": "TAUR-Lab/MuSR:d67c9597b09c3b6dee85cbb1708843e29ea378f3cdac3b5d06b3097836efc4a3",
+      "selection_order": 219,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 0.9898187563969538,
+      "item_id": "TAUR-Lab/MuSR:57501b315ddf5ab075ace961fe1c866e3013ca151b930d473647bc380ffccdc5",
+      "selection_order": 220,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.379815046603863,
+      "item_id": "TAUR-Lab/MuSR:198be3ad748987c57fdda7a45a490f98cd05d10ba9c0c1cac6d08827dfb82086",
+      "selection_order": 221,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1854679151014849,
+      "item_id": "TAUR-Lab/MuSR:1f2398d9712e3ae520ccf316271affc5377bba3ca46b19daed8279644818a62f",
+      "selection_order": 222,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3820070670201228,
+      "item_id": "TAUR-Lab/MuSR:40f3fc757c4d0e8521304d022778a886d7ad7f79b8a2236158b4302f234e9e89",
+      "selection_order": 223,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1379324793815613,
+      "item_id": "TAUR-Lab/MuSR:b82fa12df348fc6c2389839ea56972be7cafa0bd503e25af32ec138be2cc9c08",
+      "selection_order": 224,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1646613836288453,
+      "item_id": "TAUR-Lab/MuSR:d4452c144a3993b7943171868e4f96f39dfa83408c3cd39434bc144d1ba931cf",
+      "selection_order": 225,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1798166795210405,
+      "item_id": "TAUR-Lab/MuSR:b160768fd853499db7551a05dfea21ed737f25591a33ce5dce7dc14efe514d39",
+      "selection_order": 226,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3693821646950461,
+      "item_id": "TAUR-Lab/MuSR:fe7d94ef38e6ad8c1db3555a43a11986939fc4fa124c13ddfbc30a9e7c6e36fe",
+      "selection_order": 227,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1052598303014582,
+      "item_id": "TAUR-Lab/MuSR:7b04da516fa1896a93420c7223d4727d6ce3bc040ae107f6b16e1650c86c9188",
+      "selection_order": 228,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1525692072781648,
+      "item_id": "TAUR-Lab/MuSR:b5ddd0fad467db5ed77d1c7e9842f875abd781b36f91ac969810dc5c6fdbe592",
+      "selection_order": 229,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1600698557767,
+      "item_id": "TAUR-Lab/MuSR:5759adf2537083ac9f0643ff423aa277264fd1ad91f04058499cb6f88de482c0",
+      "selection_order": 230,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1002551592313325,
+      "item_id": "TAUR-Lab/MuSR:38290b8cef8aead12de4cf99eb608bbea279f17f86add0022c1cf6ae0824157f",
+      "selection_order": 231,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.44473405679067,
+      "item_id": "TAUR-Lab/MuSR:b3858a12ee5678f52810017bb41cf3e5b16ccd0f06d02bf8e429d826a68a9384",
+      "selection_order": 232,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2290616512298584,
+      "item_id": "TAUR-Lab/MuSR:945950d630d8a0b4de9b0634959b714990a4acb649062272d67fdd0151e8aa03",
+      "selection_order": 233,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1317036151885986,
+      "item_id": "TAUR-Lab/MuSR:588713c8ee74b636e59a6ba4abacf2b9990ab8e3cce2b9c62706bd904740027a",
+      "selection_order": 234,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2158536477522417,
+      "item_id": "TAUR-Lab/MuSR:58bc14a0325910c2210ea77539107b7dcafdbbeed0c2589e6bf5df6ef7160731",
+      "selection_order": 235,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2659886413150363,
+      "item_id": "TAUR-Lab/MuSR:e0a232de6192fa4643dfbe0ef527b1df4fe78102a81d77721a17959bfd5d0ae1",
+      "selection_order": 236,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.1828755736351013,
+      "item_id": "TAUR-Lab/MuSR:29ba27b9ec5c90a93f6684ab0a668d45560d9a867d1b856666cd789b30e96ca6",
+      "selection_order": 237,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2256250814958052,
+      "item_id": "TAUR-Lab/MuSR:a8037db5a6f19d7327939de593b9ea720cf75e7524dc21324e72b617ad77a9d7",
+      "selection_order": 238,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2971571142023262,
+      "item_id": "TAUR-Lab/MuSR:990250313d256b766efb94a54f824cbe3d6be65a4c11e157673c226dfb023fe2",
+      "selection_order": 239,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.015929122765859,
+      "item_id": "TAUR-Lab/MuSR:cbb6266dce823002b936d854e94d460bffcb59948b5b26e10dc7c42396b2af42",
+      "selection_order": 240,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.243950435093471,
+      "item_id": "TAUR-Lab/MuSR:183b47dfbf8df951a3bf959c9b737e9d86743ed44fb581e572030ef4d1c8fecb",
+      "selection_order": 241,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.0665893337943337,
+      "item_id": "TAUR-Lab/MuSR:58b26bad519b30ec173ad818932b58fab217d3b1173dbfd624825389379c857e",
+      "selection_order": 242,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5240407784779868,
+      "item_id": "TAUR-Lab/MuSR:f9b087ce4ff162e4263d1e4ce03b1170002ccc674c09311919cd3ecf9b9a1b01",
+      "selection_order": 243,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4278208315372467,
+      "item_id": "TAUR-Lab/MuSR:af38cec46cac44955e528e8d5581d3ea4a2201227a19333c778295ce6fcb57f7",
+      "selection_order": 244,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.1715927307422345,
+      "item_id": "TAUR-Lab/MuSR:6c60150bd283c858ba695bac725ba68c86d9ff9f8f8b5746ea4374391683a9b5",
+      "selection_order": 245,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2648633176630193,
+      "item_id": "TAUR-Lab/MuSR:ff6c89259feaa3913946c3ae12131db49d806d3837a361d2b34f1bb3ec23a062",
+      "selection_order": 246,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.327810029188792,
+      "item_id": "TAUR-Lab/MuSR:891ec9f47ee55cfe4c93d0f40edc916fa857ff16d57bbf939cd6a989b4f6530b",
+      "selection_order": 247,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1131094802509653,
+      "item_id": "TAUR-Lab/MuSR:a89b04a7e8559cb8498dae98a02df72dd3b881f621a839ed0a0d897a9311e818",
+      "selection_order": 248,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 0.8949932711465018,
+      "item_id": "TAUR-Lab/MuSR:b529fc3b113561b11dccca00b9545f1d0dcef8d7c51b17226254a5c89dd09c34",
+      "selection_order": 249,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2247778971989949,
+      "item_id": "TAUR-Lab/MuSR:fbc7649d55aa7b11331331ecb59185bda02e047167dbc1af23e444ec08fdc730",
+      "selection_order": 250,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 18
+    },
+    {
+      "conditional_rank_gap_mean": 1.235153701570299,
+      "item_id": "TAUR-Lab/MuSR:28b259fe3bc8ea09c1e59ad1fda0a6cd76ebed9120bf382b035e4dc8464c5bf1",
+      "selection_order": 251,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.330523512580178,
+      "item_id": "TAUR-Lab/MuSR:0b61fee78b4d0969492f259ca6c5d969197109d9bbb59a61eb5b18c1b30c0e68",
+      "selection_order": 252,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4748085339864094,
+      "item_id": "TAUR-Lab/MuSR:fb0a322fa1be3ba699f6b29705895cd2ae11578d262b053f71449e1564504c5f",
+      "selection_order": 253,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3321689642392671,
+      "item_id": "TAUR-Lab/MuSR:f16f3ee1440ec538af3a8033a79218005570c03a41ac82f7497865010e7c327c",
+      "selection_order": 254,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4116379618644714,
+      "item_id": "TAUR-Lab/MuSR:70f60789859dc11a28c241d15ac9f30b0407f3e1c6f38ef06abbca8ff7451c0f",
+      "selection_order": 255,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.260889273423415,
+      "item_id": "TAUR-Lab/MuSR:808d60c59ab02acde24f513176d10276732952cf4ab1946a44a7be824675ab61",
+      "selection_order": 256,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1854998631910845,
+      "item_id": "TAUR-Lab/MuSR:88a53bca333ad89a3a5f080bdc617b9dba538acd68524745baf868aeb7133c19",
+      "selection_order": 257,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2336965004603069,
+      "item_id": "TAUR-Lab/MuSR:a7ce74d19ec4c6e0ccfc267a0a9334cfa4c29a06ff6a75fa6415cf183f7c852d",
+      "selection_order": 258,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3003729473460806,
+      "item_id": "TAUR-Lab/MuSR:6aceda3f3fef9e744b636db681e7d635bb9fd2a22b1c715b94cd4322c70bb139",
+      "selection_order": 259,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2060013055801393,
+      "item_id": "TAUR-Lab/MuSR:cccc91594bd7138b587f8b6e5dee59ac2ec5cb52b7f0c2116a37fde0afb374e4",
+      "selection_order": 260,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1643500328063965,
+      "item_id": "TAUR-Lab/MuSR:437e1d79d8495b0d4856c1299d03c24a410e48b0706effbd76bf2caca742b0a6",
+      "selection_order": 261,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.282781759897868,
+      "item_id": "TAUR-Lab/MuSR:1a01ae128683e7d2176d7ca41e7cae643700ead6f93b117dbc2ee5ed9f0742f1",
+      "selection_order": 262,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4901816844940186,
+      "item_id": "TAUR-Lab/MuSR:835092d61bf89b3d43e1d0aa9d1d1fb62595f102ff814a36fe07e030128f8f19",
+      "selection_order": 263,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.411181569099426,
+      "item_id": "TAUR-Lab/MuSR:ec1c588340616bfd92b6d11a20fcf447165f61f30bf92839dbdea5d59791480e",
+      "selection_order": 264,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3422377390020033,
+      "item_id": "TAUR-Lab/MuSR:a456c2b0fa903dcd7b60b56cb387326f3a13a717252f274d8b4266130b93fe22",
+      "selection_order": 265,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 17
+    },
+    {
+      "conditional_rank_gap_mean": 1.2272992985589164,
+      "item_id": "TAUR-Lab/MuSR:d4e3950364b814ff5bf5f53736c8fc2b8926953ec659690d030491d06ba8bf2e",
+      "selection_order": 266,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2824474424123764,
+      "item_id": "TAUR-Lab/MuSR:5b1e0b72b0de5870b84c70c5446a6a7b101cb36562c9227ba43f351ec83e81ea",
+      "selection_order": 267,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.4058620062741367,
+      "item_id": "TAUR-Lab/MuSR:ec4538d215a566e9a5583f140ea02f0a9869dd12c45f29d0775fe26d1064540e",
+      "selection_order": 268,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2194691354578193,
+      "item_id": "TAUR-Lab/MuSR:5bc41b4b94f1e2823c4daca7b7f56b3a12d4fac1664d5fa79ede316bb8763b89",
+      "selection_order": 269,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2478125360276964,
+      "item_id": "TAUR-Lab/MuSR:787c090dfa67ff670075afc74ab1aa49450acfa8ca6edc3fa02b2fa4e4065362",
+      "selection_order": 270,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2075112104415895,
+      "item_id": "TAUR-Lab/MuSR:5ec2d4615125fc8b26078e50de63d10a9b06e73c2116443cda9be7761291ad99",
+      "selection_order": 271,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4344745874404907,
+      "item_id": "TAUR-Lab/MuSR:e13e731d344cbcff76bcd390ba94f4b99a41fe3a336ddf520761021908d75d7f",
+      "selection_order": 272,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.3700387279192607,
+      "item_id": "TAUR-Lab/MuSR:a2275b19f9e73e37329aa93317555495540ba09edaaf758d073396efb0c5fc8e",
+      "selection_order": 273,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2153185280886565,
+      "item_id": "TAUR-Lab/MuSR:9083943358b776dffb7c35c059ac82819803b2550681beac0ccabbc5483325d8",
+      "selection_order": 274,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2268295288085935,
+      "item_id": "TAUR-Lab/MuSR:30f5bf63977bccdff80b44e765d6f46e5fc4b9fd217e98d345de4c1d670a74e5",
+      "selection_order": 275,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4298859323774062,
+      "item_id": "TAUR-Lab/MuSR:29eb9d1c2937554d2b7af354e3005b77f5c9c9be6c25a21540886a057311f300",
+      "selection_order": 276,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2128684520721433,
+      "item_id": "TAUR-Lab/MuSR:b9f6641239abea6ed7efd89402d92e142dd534bfd7ab206983bfb0a32840acda",
+      "selection_order": 277,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3525055538524282,
+      "item_id": "TAUR-Lab/MuSR:e812847fd4935d1c264e40665d844f50aebbb1534a04249b2b54a0290c2600d7",
+      "selection_order": 278,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4605309312993826,
+      "item_id": "TAUR-Lab/MuSR:ff2b4e9e43905a941389a416f0c09f3b4e32a96bcee5aa7d6e33414d92f1d84a",
+      "selection_order": 279,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4531150062878926,
+      "item_id": "TAUR-Lab/MuSR:d84a6d6eae409661191ff6bdb3b5154da17f89b3a8a270802a861f32354d2c1d",
+      "selection_order": 280,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3374858299891152,
+      "item_id": "TAUR-Lab/MuSR:219e51c3e4f2579a818b9dc3fd0862bef7ef3abe9392a649ce3591b26ee72516",
+      "selection_order": 281,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 0.370450496673584,
+      "item_id": "TAUR-Lab/MuSR:63243577cac147cfd82b4ed65638f6f82e483a1a9064d216aa85082ddbe21c5f",
+      "selection_order": 282,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.6645081043243408,
+      "item_id": "TAUR-Lab/MuSR:6d633f69a40975288ba632b3131014c45c6fb55e37aae75c357d6b78d0038359",
+      "selection_order": 283,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.5390044053395588,
+      "item_id": "TAUR-Lab/MuSR:0a8093075e76b5ebf31c148680e0adc3a86f3c878548baa8c10eba1b10547606",
+      "selection_order": 284,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.125410556793213,
+      "item_id": "TAUR-Lab/MuSR:d5157e46ad6211c47a793ebfc931e15cc038cfd294757ca8274c927352e99888",
+      "selection_order": 285,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.36704182624816895,
+      "item_id": "TAUR-Lab/MuSR:590fb7a03c4bc1751ed994b5cf31aa4b12db8f74c120359039e49277f1ae3839",
+      "selection_order": 286,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.7030016581217449,
+      "item_id": "TAUR-Lab/MuSR:f6bbc5bf4d89d6e10e4edd4a6016325b46fdb03c7fb81be5522dbf7c8e86792b",
+      "selection_order": 287,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.102734088897705,
+      "item_id": "TAUR-Lab/MuSR:a584b8a0f1418ae9cf1a5d6af5fd23050eeff15a7a3c65e1603d00ae97452325",
+      "selection_order": 288,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3832229773203533,
+      "item_id": "TAUR-Lab/MuSR:68c8928221e33c376f74703ccea67e70256fe7eaccb4de5f44382f0f1e84ed40",
+      "selection_order": 289,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.1797630786895752,
+      "item_id": "TAUR-Lab/MuSR:4d3eec034187a7a8530e94d17c139a50dc2d285e5a210a46f90e2f4200659d5b",
+      "selection_order": 290,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.0908591747283936,
+      "item_id": "TAUR-Lab/MuSR:9fcb354a0c2d33ad6fd3468b303ed2c425d3d8c7a838d9d92f5e337dd2fff2ab",
+      "selection_order": 291,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.7634055614471436,
+      "item_id": "TAUR-Lab/MuSR:925f20f0198c4e27f4980957d1badadae4cc2a4a217fed0c744990f4156c8923",
+      "selection_order": 292,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2390809059143066,
+      "item_id": "TAUR-Lab/MuSR:29cd324915a0852503cdfdd50ff7b80a04e6e57fdee55b67e0f62811ecc5cb6c",
+      "selection_order": 293,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.8981474041938782,
+      "item_id": "TAUR-Lab/MuSR:3b6f2ecada9c47dbb1e85ff572fa4bc38503f23eb03ccaef5a3f1749729388f8",
+      "selection_order": 294,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 4
+    },
+    {
+      "conditional_rank_gap_mean": 2.178152561187744,
+      "item_id": "TAUR-Lab/MuSR:602a14798b55814b37be84d26f4c0c210803bd2421f05a813f8e772d56f06b14",
+      "selection_order": 295,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2183669805526733,
+      "item_id": "TAUR-Lab/MuSR:eeff5f2007839c3e836474e8cb6684f8eaf884f4239d43fcdee83fab409206b8",
+      "selection_order": 296,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6028422117233276,
+      "item_id": "TAUR-Lab/MuSR:1dd7269fe884eef619bcb6a72f003779a078158dcac9ca72cc99bf7bbf40ef38",
+      "selection_order": 297,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.927449107170105,
+      "item_id": "TAUR-Lab/MuSR:a28bb9fd93b9b57de33281dfe72320ec675f598cf6cc5a760310da69a3b6f3c4",
+      "selection_order": 298,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.6055166721343994,
+      "item_id": "TAUR-Lab/MuSR:26e56531c5513c56e45e25d7c05d3da40bfa7d9de359c14defcab8876859e31e",
+      "selection_order": 299,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    }
+  ],
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 16.737245350144804,
+      "end_s": 128.8915741443634,
+      "start_s": 112.1543287942186
+    },
+    "authentication": {
+      "duration_s": 0.6040863590314984,
+      "end_s": 0.7955229100771248,
+      "start_s": 0.1914365510456264
+    },
+    "health_run": {
+      "duration_s": 120.05893982294947,
+      "end_s": 248.95051396731287,
+      "start_s": 128.8915741443634
+    },
+    "launch": {
+      "duration_s": 0.1914365510456264,
+      "end_s": 0.1914365510456264,
+      "start_s": 0.0
+    },
+    "measurement": {
+      "duration_s": 7.2019963171333075,
+      "end_s": 7.997519227210432,
+      "start_s": 0.7955229100771248
+    },
+    "owned_gates": {
+      "duration_s": 104.15680956700817,
+      "end_s": 112.1543287942186,
+      "start_s": 7.997519227210432
+    }
+  },
+  "random_seed": 10146,
+  "rank_gap_feature_summary": {
+    "adjacent_gap_count": 4,
+    "attribution_computed": false,
+    "item_count": 300,
+    "paper": "https://arxiv.org/abs/2612.12950",
+    "top_k": 5
+  },
+  "raw_audit_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/raw-audit.json",
+    "sha256": "sha256:53055b3b3f85b653aaff89eb28fc2ebf232419d1f46d5faade0ea1948bed6808"
+  },
+  "raw_pair_max_abs_error": 0.0,
+  "raw_pair_recompute_count": 30,
+  "reproducibility_checksum": "sha256:cb7190e04d26c27a51089e81c0f3c4677e463537f532b936509f6361a4effff0",
+  "rows": [
+    {
+      "conditional_rank_gap_mean": 1.050482988357544,
+      "item_id": "TAUR-Lab/MuSR:8bddae58a75f077e58899e7fd2cdeeaf6d2a1e08859147e6e68ddd8b2f9e4bec",
+      "selection_order": 0,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2700933814048767,
+      "item_id": "TAUR-Lab/MuSR:1b80f0d40b490c83180e020ac298b056c464af3430590a6498d397427df948b5",
+      "selection_order": 1,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2204142332077026,
+      "item_id": "TAUR-Lab/MuSR:a7abf23d6e176988418c4662e95dfbd932f80f07e8d871265a59b52c7ccfca24",
+      "selection_order": 2,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.367995159966605,
+      "item_id": "TAUR-Lab/MuSR:87dad00984c48370fd8dab704f12521bfbe1d3bb91398a31b435be320a6b5341",
+      "selection_order": 3,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2099732359250386,
+      "item_id": "TAUR-Lab/MuSR:40b2c4559adb14e8a3e6b556be98b69aa39380773bdb1a6c5d153f1b4e7bf4f6",
+      "selection_order": 4,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1090170036662708,
+      "item_id": "TAUR-Lab/MuSR:adab5c37b42d092d6a6de4986c9f425318b1af877f839bc6ed7d96a831a7a0ca",
+      "selection_order": 5,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4103474400260234,
+      "item_id": "TAUR-Lab/MuSR:0e57c6688cea3675710f77f443f504fc9b944d2efaaa31411d46c9f50406cc3c",
+      "selection_order": 6,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2849472219293767,
+      "item_id": "TAUR-Lab/MuSR:1c002cf770c1e47bbcdd6abedd59b64754689efc92915937c63645df2d867fcb",
+      "selection_order": 7,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1791068407205436,
+      "item_id": "TAUR-Lab/MuSR:d7dbed6e9100737e517d4cf8ad93ce0b4b6e82ab7c04017e67148368bd56df7a",
+      "selection_order": 8,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.280803163846334,
+      "item_id": "TAUR-Lab/MuSR:c8e27ab3f1b4e54ee330f32157ffc83a74058f4be5a334a872f3348685176877",
+      "selection_order": 9,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.085608894174749,
+      "item_id": "TAUR-Lab/MuSR:4c6b61f2dc428e1a9bc9cb38a82d7f43966dbc40bb384cd8c17d2644be0a3ecf",
+      "selection_order": 10,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2462563713391621,
+      "item_id": "TAUR-Lab/MuSR:4b4d1f213737ad032a728c0d06e20ddc77cf21af74e306b0cd7036347f23da30",
+      "selection_order": 11,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.550781774520874,
+      "item_id": "TAUR-Lab/MuSR:911f40d3481dcf7884449011c6488387a1957f3ba19027d99d3afacd5a615ca1",
+      "selection_order": 12,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2236183773387563,
+      "item_id": "TAUR-Lab/MuSR:409d7d151613b8f2768040a3031f21c7f7a78e23864455722b4736be876892e9",
+      "selection_order": 13,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3642569184303284,
+      "item_id": "TAUR-Lab/MuSR:fe693e74f2b4bc6ad6171eecfe265c3bc9fbd64f412240911613f9639181b2fc",
+      "selection_order": 14,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.166502017241258,
+      "item_id": "TAUR-Lab/MuSR:30e817324528a288dead5c16f81981892e5e680cb15f836d6ab3f5fb60888bb5",
+      "selection_order": 15,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.533155345916748,
+      "item_id": "TAUR-Lab/MuSR:32b4ffafb6d7bd667d1625659756338a09b65dd8de356ad289cedae601127838",
+      "selection_order": 16,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2448848883310952,
+      "item_id": "TAUR-Lab/MuSR:9bbfed15fc5afae2a8de742108229c437204c1abbf77d196f6bcd1f5ddb50e3c",
+      "selection_order": 17,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.231353793825422,
+      "item_id": "TAUR-Lab/MuSR:40bc2dcb2a020ac324b5132734a80b9f0a189b090f5d323e5f29558464c87fc8",
+      "selection_order": 18,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1053747177124023,
+      "item_id": "TAUR-Lab/MuSR:927ec1ad1fab52540b69af4cd14b2d8d8591d4c0618e400a0931e4889c1f0437",
+      "selection_order": 19,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3367981314659119,
+      "item_id": "TAUR-Lab/MuSR:06f4bb248181e2dd6d47ce8c403f5b3088284b480fa89072f55fceb5a02520ca",
+      "selection_order": 20,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3701016704241433,
+      "item_id": "TAUR-Lab/MuSR:c017c8c828de47656917d2a1f659bb71001a7b062ba8ce5762d7e8b20161b59e",
+      "selection_order": 21,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2893538236618043,
+      "item_id": "TAUR-Lab/MuSR:0a805bf296729d8ef3ba810b933220903621dbcc0129ae7206cd1548767698f7",
+      "selection_order": 22,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.5500447068895613,
+      "item_id": "TAUR-Lab/MuSR:60818e77ea7dfa91b7bb175715457fcceae87f2191533a288e80e78c5f8d36eb",
+      "selection_order": 23,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3161739110946655,
+      "item_id": "TAUR-Lab/MuSR:6bc03b800887ca20f12068d538b89a519557d4398fac1c12722cf762ad99b1dc",
+      "selection_order": 24,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.361527180671692,
+      "item_id": "TAUR-Lab/MuSR:eee4a3364ce9010570fd561b0ce367bca8bed9d9b661fd45f4c08b31557a0199",
+      "selection_order": 25,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2913252873854204,
+      "item_id": "TAUR-Lab/MuSR:4f07678e8ae9869e8acdadc28bdeb185c10da3c451f73f71aa81fd53affcbfc2",
+      "selection_order": 26,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 0.9572276852347634,
+      "item_id": "TAUR-Lab/MuSR:7f5290254d8b7dc3b17df49bb96e7b567170ad63c2e04a5cadaf08260017b35d",
+      "selection_order": 27,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1824281930923461,
+      "item_id": "TAUR-Lab/MuSR:60b9f05e9772df6da3442817017ce711f28450c7bda24f2515c3a9ffeefaf4c7",
+      "selection_order": 28,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2602339744567872,
+      "item_id": "TAUR-Lab/MuSR:82946b2357f4b74f7982cb5a3f45d278b0b1d0a6b11aeeb8a6487470d63d4263",
+      "selection_order": 29,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.367462734381358,
+      "item_id": "TAUR-Lab/MuSR:1717dbcabfed030df46775ca521a4bc5502306815ac9289c0ee8f28b06f3c3bc",
+      "selection_order": 30,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3561772866682573,
+      "item_id": "TAUR-Lab/MuSR:af9880b5351a5d9a02acf258a5b6dfccc0a826e5b7f5244d503bd77c7bd497f5",
+      "selection_order": 31,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.302522877852122,
+      "item_id": "TAUR-Lab/MuSR:2f3d79c50b8cdd688f28a9b209f6e5fe185ab27cdec43dedf5a4a225fcd33ce4",
+      "selection_order": 32,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.0648869752883912,
+      "item_id": "TAUR-Lab/MuSR:9f5a885338e4b901fe0cb72acbbeccb22a05a334a6211e3840c0ac29682bfca5",
+      "selection_order": 33,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2146342992782595,
+      "item_id": "TAUR-Lab/MuSR:e3a2bda6bcd3c31f56c11e257dc31ec30ea54a3ffe260f817424a3f14d652c4b",
+      "selection_order": 34,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2728160619735718,
+      "item_id": "TAUR-Lab/MuSR:1d5fa4a8ebaa323f26f569085465f8e80affd752ab9d9b576bee411614c2448a",
+      "selection_order": 35,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3179476477883079,
+      "item_id": "TAUR-Lab/MuSR:a1fb354dac8863f9b31869c5d685fd7900e1413646980e7c778010c21aa0f16c",
+      "selection_order": 36,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4256598215836744,
+      "item_id": "TAUR-Lab/MuSR:304957265cdbc05390fb8ec04e6a637844cb9e13a42df530617b08a68a70f8f4",
+      "selection_order": 37,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3020697723735464,
+      "item_id": "TAUR-Lab/MuSR:4a5973bc0b5653dbc8ddc7502c6736987335a7b85310cb1bcff432f0831c3952",
+      "selection_order": 38,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.283313830693563,
+      "item_id": "TAUR-Lab/MuSR:c163c10448621e5ed1983c48ebcfccbbb178d43664eb1192c4bd76c85a502e30",
+      "selection_order": 39,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4341700474421186,
+      "item_id": "TAUR-Lab/MuSR:7b839aa87465ab588b4dbbfaf5755e6196e9b16a7fe413b3200c5045d33a44ce",
+      "selection_order": 40,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2274305603720925,
+      "item_id": "TAUR-Lab/MuSR:3646abd65100ad51fea23c0d45dade8ef980ab8eea7461a61eeb9ac83b51e971",
+      "selection_order": 41,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3357367674509684,
+      "item_id": "TAUR-Lab/MuSR:6b4168d97d7fcafbd3802853b110c6b92ed533785687ce4cda07db6123ebbd9b",
+      "selection_order": 42,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3644087314605713,
+      "item_id": "TAUR-Lab/MuSR:ad3cab680b663a08073a51c723b26cb544d3d1a6553a3a2cc880fe822cc9d1d1",
+      "selection_order": 43,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2495990883220327,
+      "item_id": "TAUR-Lab/MuSR:99270c4a7f3d3ef631e3f20208400c8e5940d041b5dc0dbcfcb8286a936e7be9",
+      "selection_order": 44,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1955136571611675,
+      "item_id": "TAUR-Lab/MuSR:b0419a8fad72e1349466b735afb35f84f6d5bae1afb2f03c30da1227e9dc9f5b",
+      "selection_order": 45,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2637655951760032,
+      "item_id": "TAUR-Lab/MuSR:d7315f97ad74c8a0fa0c49e1c55402800928b336ab30ec2a06212912d8061039",
+      "selection_order": 46,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2727484504381814,
+      "item_id": "TAUR-Lab/MuSR:5908ab529e8da77f5527c517b590c1fb16b7c23b1eca385e25556f511aff9f80",
+      "selection_order": 47,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4014702439308167,
+      "item_id": "TAUR-Lab/MuSR:4715a62717624cde7eacb583112ce4f1d41724c9f0cf8017535db607e68b2875",
+      "selection_order": 48,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2812052690065823,
+      "item_id": "TAUR-Lab/MuSR:0b6ead8675222b0a4dc164881bf133d2a2e45ac97881b6462ec3f2476c151ab2",
+      "selection_order": 49,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3058890104293823,
+      "item_id": "TAUR-Lab/MuSR:d665d75aec5a0071bd57e10ebb05d46b1cd5ab2b65d588a1ddbbdeba356c80de",
+      "selection_order": 50,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.245054264863332,
+      "item_id": "TAUR-Lab/MuSR:ee66eba2807dcc351a1589aa4352e5acd0c2e30e7b12f6ce2cf6b75cd8439c66",
+      "selection_order": 51,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3475894451141357,
+      "item_id": "TAUR-Lab/MuSR:971ed855858566f634ca10c9e4beda64eba949394bafaf4c910456f698473f56",
+      "selection_order": 52,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3675083716710408,
+      "item_id": "TAUR-Lab/MuSR:f613053dda6618131d32d54e00ae94a094f9d8928220178a02bf5c2d61cb0335",
+      "selection_order": 53,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.5802501440048218,
+      "item_id": "TAUR-Lab/MuSR:b96f98c51dae1ab23428868f6de807694590e62984bb4f0e4c2b5de00330128b",
+      "selection_order": 54,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.116422176361084,
+      "item_id": "TAUR-Lab/MuSR:1f4d9513124c3b8a05e63ab3142123c5adc03f423c3ce16b6c7f965489d0a401",
+      "selection_order": 55,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.162361361763694,
+      "item_id": "TAUR-Lab/MuSR:b36e486e1e4faa80b81ad63d740c2c865922161829e7d593f4076f91d37654b1",
+      "selection_order": 56,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2455562353134155,
+      "item_id": "TAUR-Lab/MuSR:e22f2a71a9d0274c572919205ddfc032838331b4022e0bbab7d1de9993b8a171",
+      "selection_order": 57,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.135974645614624,
+      "item_id": "TAUR-Lab/MuSR:2ee40a93408240b80722b741e94ab8e0794b9aa1325f12197d57afe2822d0faa",
+      "selection_order": 58,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3695088083093816,
+      "item_id": "TAUR-Lab/MuSR:03c92f013699ef369d78e10d566a48880c20f8996c754d9df2f0f768a4201f43",
+      "selection_order": 59,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.336759877204895,
+      "item_id": "TAUR-Lab/MuSR:1193e72b8705c2cfb241977238ac15cf76e2a945d8c246ba79d7505c19fa13ff",
+      "selection_order": 60,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.240159728310325,
+      "item_id": "TAUR-Lab/MuSR:6a06a87c0d05b1773488fd82745581058971b063563e88e90d5930d4bc22a0ea",
+      "selection_order": 61,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2272554744373667,
+      "item_id": "TAUR-Lab/MuSR:5b2e8fc03ac8e82627104f5d5c85e595e269377a9483e421924400f31afbc440",
+      "selection_order": 62,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1023807525634766,
+      "item_id": "TAUR-Lab/MuSR:49a83310bb4127cea34ce107cb472bea5d84e43d216df3837c5949ced2691ee6",
+      "selection_order": 63,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4279669125874836,
+      "item_id": "TAUR-Lab/MuSR:66d9825c3a52f932ae41bbb67023b658f2123ed0367b9f0618e35262560b5f70",
+      "selection_order": 64,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2155401706695557,
+      "item_id": "TAUR-Lab/MuSR:fb6b3753eca35d636ea0ba606e0cb97c5a54113563895c7a34e91a1064bedc00",
+      "selection_order": 65,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2512983842329544,
+      "item_id": "TAUR-Lab/MuSR:6ac613f970232374f4abaae126f9492798fa34d0aa58c98d5a8a564de1c50d47",
+      "selection_order": 66,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1157646395943381,
+      "item_id": "TAUR-Lab/MuSR:d9ae85115754d7969690a86faaa5dbc54fad94603641f40f185be1f2f6ee5eee",
+      "selection_order": 67,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.148976453145345,
+      "item_id": "TAUR-Lab/MuSR:658ed146657c596d0d04ed217d1451d47b60cc146f101df2225fcb8b4d41c0f9",
+      "selection_order": 68,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4933974544207254,
+      "item_id": "TAUR-Lab/MuSR:4407a17bb6a686eee5ed95fd83bcb54dee09b4c2821331032084d9acd9a2d490",
+      "selection_order": 69,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2137743693131666,
+      "item_id": "TAUR-Lab/MuSR:01fd52ac440a1687597a3bd852ea4cb764c60ddffdef686cda33ca79303dc6ff",
+      "selection_order": 70,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.128491379997947,
+      "item_id": "TAUR-Lab/MuSR:115c50768d4d7b39e6226bb4b3c28ef9c04b168843722f97f00cb4d69f39330b",
+      "selection_order": 71,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.0322990616162617,
+      "item_id": "TAUR-Lab/MuSR:6f5707de125e7ffa5483c072b6e6d16736a68829218d9f87332fcb1593047030",
+      "selection_order": 72,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3518157998720806,
+      "item_id": "TAUR-Lab/MuSR:b3074e491e029b204077ea9b2a8bb605a0353be16135a9837f45c827c8cc73b2",
+      "selection_order": 73,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.118026928468184,
+      "item_id": "TAUR-Lab/MuSR:fb5b07879ffa9db5d66ffc4987b47237d66140ee6720e004b8dfd3af277144cc",
+      "selection_order": 74,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1891464233398439,
+      "item_id": "TAUR-Lab/MuSR:385b385141ec03fd81434a4ba8c5a866c512edb23474a855739ed6f55dfb9077",
+      "selection_order": 75,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.164740460259574,
+      "item_id": "TAUR-Lab/MuSR:cf0c6045a6ac7a3a7ce222c122386e4300c750af11e3bbaf90e5c904002eb201",
+      "selection_order": 76,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3223483221871513,
+      "item_id": "TAUR-Lab/MuSR:9061653ab6675e6bba8cb7b7b8417f3e1c4b2186218f0c2166c83307c166d3a9",
+      "selection_order": 77,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.4584136207898457,
+      "item_id": "TAUR-Lab/MuSR:d581cf8d20cad85f081c10a98b5d7e105310f18e30cc13608ce6e57f83195424",
+      "selection_order": 78,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2791515046899968,
+      "item_id": "TAUR-Lab/MuSR:c24b2b12928bf8d38e346f70332b7fd0ee4bc96216c823d5ca2c86ea0d516cd8",
+      "selection_order": 79,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1011806634756236,
+      "item_id": "TAUR-Lab/MuSR:b52e863d2ccf3f169b06e0e7bca4dffc0010e1311c697a2eb2b43acd2a7ad8fc",
+      "selection_order": 80,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.374231381849809,
+      "item_id": "TAUR-Lab/MuSR:75661db2e88dd605c4d00fe3f9dae417f346302a1b7411e42dc68f4d918ea872",
+      "selection_order": 81,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1789051055908202,
+      "item_id": "TAUR-Lab/MuSR:fd04a3aef5f16d17f30ff186b1db010a6c3633b074a33635614a7b5eff91ae3f",
+      "selection_order": 82,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2469500132969447,
+      "item_id": "TAUR-Lab/MuSR:b5fdcf32b82cc0d5f4969b3edbe5fff0eaee948d6068ad11edd03f4dad031167",
+      "selection_order": 83,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.3927454749743142,
+      "item_id": "TAUR-Lab/MuSR:3fea3d0dfbdeb777bccb6e471d7fc2e18ca8ea879b762631b8d426e960b80d7c",
+      "selection_order": 84,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.328789710998535,
+      "item_id": "TAUR-Lab/MuSR:d5070a496aeb48911a7c68e1baa9028d46fd37fd5bac903f39277b1cf3675d4b",
+      "selection_order": 85,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2612808346748352,
+      "item_id": "TAUR-Lab/MuSR:a567fb27a840919c2c270f90ab93ad61624ab1de6b7acbaa78b97ddecf49482e",
+      "selection_order": 86,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3882351239522297,
+      "item_id": "TAUR-Lab/MuSR:924c4a7e66874ba6f70a380e6b12040e03c852a9ff5d54e843eca35be5589b8f",
+      "selection_order": 87,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.1478232622146607,
+      "item_id": "TAUR-Lab/MuSR:e2afebc38f0ffd6ce35de816192162abd87c02a08f40971685be468caa80953f",
+      "selection_order": 88,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2770772630518132,
+      "item_id": "TAUR-Lab/MuSR:0ea201d4d901bca2209749ebf7964b7db907e9f2fa7edf004bfaa4c0099c5059",
+      "selection_order": 89,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3721544525840064,
+      "item_id": "TAUR-Lab/MuSR:a5dce31f0d7357f14681aa81d16ea19c0fbbf877d2c382676dbf970164830633",
+      "selection_order": 90,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3499951362609863,
+      "item_id": "TAUR-Lab/MuSR:ee73ae298eccc3acab9099b100fa79427bd652cd2245a80d86254bdc72153d28",
+      "selection_order": 91,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5550222873687742,
+      "item_id": "TAUR-Lab/MuSR:69601e7f107ff02c16c8d0b00728ff172000c0b4f5e150a36d5b274162619e4f",
+      "selection_order": 92,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2531034396244929,
+      "item_id": "TAUR-Lab/MuSR:118ed2a91e6fff26cb234497cb9c22caeaf05fd3a00fea861820dd5412962e76",
+      "selection_order": 93,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.529262736439705,
+      "item_id": "TAUR-Lab/MuSR:d55182edf169ff74a465f357d7e7f08cbe3023009f0eb4bc2ef60322c5299ffd",
+      "selection_order": 94,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.2966639359792074,
+      "item_id": "TAUR-Lab/MuSR:f4f31b3d6c4ea2991bf0b045b12c979b5f8237bee32758f2efc4a130936041ea",
+      "selection_order": 95,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3404934604962666,
+      "item_id": "TAUR-Lab/MuSR:25e9ed45c5a63c395f596ec424a50568a8a63208475623e628afd35a96496aa6",
+      "selection_order": 96,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1277562039239066,
+      "item_id": "TAUR-Lab/MuSR:0b5747aa226dd6a853eaa75272ca86fc6f4a9298b260ea26c995d9f93d12979a",
+      "selection_order": 97,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1872349977493286,
+      "item_id": "TAUR-Lab/MuSR:f7ed8df23cd637204d12dffd4ba78e3713c57e23a35b6331a833512d1c839d8a",
+      "selection_order": 98,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.20993328094482422,
+      "item_id": "TAUR-Lab/MuSR:2b6cfcf52c152026abd3066ea2270fcd27145aff7e7ea659484f0eb53ca82116",
+      "selection_order": 99,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.367508888244629,
+      "item_id": "TAUR-Lab/MuSR:c5b0328c3647b61e837c72ef7e3b39835753e5d203f7f84291a37f94b3dff1d1",
+      "selection_order": 100,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.312036673227946,
+      "item_id": "TAUR-Lab/MuSR:c3e186082930a16e77e27383139116c2d52d2df76f87a56e95062c40ac39d4e8",
+      "selection_order": 101,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.6193162202835083,
+      "item_id": "TAUR-Lab/MuSR:0fc1bedd5d96b28eb1b3522a64c91d35278f058bbdf2dc2451af062efa580fe5",
+      "selection_order": 102,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8817834854125977,
+      "item_id": "TAUR-Lab/MuSR:9d85018a332434fc52b0957534e66ed05b8bd0203beeb83a1ec915078f39cf31",
+      "selection_order": 103,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0800365209579468,
+      "item_id": "TAUR-Lab/MuSR:80d0fe6983d676524fc6c6d384060295281b40e535c4d600ba5a11460d5f8d2b",
+      "selection_order": 104,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.6809132893880209,
+      "item_id": "TAUR-Lab/MuSR:0f2905a812f5d55be6c925a7fad42c8e6914908b12a483822c4e3d18c0954470",
+      "selection_order": 105,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.0705963373184204,
+      "item_id": "TAUR-Lab/MuSR:a1227e3121a9d27cf75bb4a4c40e56c1eb5bb2b4f1e983a07cacaa088e3c9c19",
+      "selection_order": 106,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8733968734741211,
+      "item_id": "TAUR-Lab/MuSR:4491e84e40cb6df98d887f01bf390623b4094dcdaac643a02586cc68d7757fa8",
+      "selection_order": 107,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.0642707347869873,
+      "item_id": "TAUR-Lab/MuSR:51ae442991fa0b95a2ba73f8c92bb45446c443090fc2d3d74bc52eeb8f5e584b",
+      "selection_order": 108,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3869173526763916,
+      "item_id": "TAUR-Lab/MuSR:f64dd95d6600101f36de6d476bd1633f4d9f5bad3843632f674894af6a412736",
+      "selection_order": 109,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.8490617275238037,
+      "item_id": "TAUR-Lab/MuSR:4701fa3e84335933553c903bb44f0019fa7aca1cc5b50c338f1ab22e4fc9409c",
+      "selection_order": 110,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.189057469367981,
+      "item_id": "TAUR-Lab/MuSR:b69ce68c49401bded9dbb6c2f0adfa507046f7c6886cd3ee10f5c641b502f6ee",
+      "selection_order": 111,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.8002921740214028,
+      "item_id": "TAUR-Lab/MuSR:8f2385cae2ac7e2caa705ee63e91264165c74c7066fe22e99e5df31b5bda97f7",
+      "selection_order": 112,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 0.7885134220123291,
+      "item_id": "TAUR-Lab/MuSR:e592229c076ed78305bed3cea5b73bd73f720df5cdc0ddf2ea22f52c072201ae",
+      "selection_order": 113,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.7769966125488281,
+      "item_id": "TAUR-Lab/MuSR:40087014c062c075732c44fba951da326fc5462447410dcfb0b8c07bf259ad70",
+      "selection_order": 114,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.876225471496582,
+      "item_id": "TAUR-Lab/MuSR:1e65b72d8c4ba77dd9f54074a2a60008df9b6372c62dc2862fa067886ea9f4ea",
+      "selection_order": 115,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.9153804779052734,
+      "item_id": "TAUR-Lab/MuSR:096fcefacc892f2aa255b0ec24b3d337f6e73cf658fc7d7dac017726fd46419f",
+      "selection_order": 116,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.461431860923767,
+      "item_id": "TAUR-Lab/MuSR:e74b21dab49c9fd0adb9a8a7ee56b8459e9a24d43d4b429d51d90e3d927758dd",
+      "selection_order": 117,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.7225866317749023,
+      "item_id": "TAUR-Lab/MuSR:74ace1d3efe53b0959cebb34535a08433a8049fd097b83f343ff77260471212f",
+      "selection_order": 118,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.427657127380371,
+      "item_id": "TAUR-Lab/MuSR:652fd8eb5204585bb5be6291550797e248f9ddccd348fa1f66c2a6ad32b58fb7",
+      "selection_order": 119,
+      "static_role": "TRAIN120",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3979165951410928,
+      "item_id": "TAUR-Lab/MuSR:3476df853c23e61fa20e55078252c62b5f0543606fd6a667f2423c83617bef13",
+      "selection_order": 120,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3619634021412244,
+      "item_id": "TAUR-Lab/MuSR:b3b75f96d16e5eec4b56d043d3b4919444866f795e50012243d9ce3ec17bd0cf",
+      "selection_order": 121,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.0765967735877404,
+      "item_id": "TAUR-Lab/MuSR:6fa9efceaa16ad70c15ae1a9de82153e7797be25126fa214005b091469a18ac2",
+      "selection_order": 122,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2927288413047788,
+      "item_id": "TAUR-Lab/MuSR:ab06737d6cc37f896aa40d43de5aa8f9c9eaa3c1e06570e9b12cd2021b7d398b",
+      "selection_order": 123,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3271803557872772,
+      "item_id": "TAUR-Lab/MuSR:31d265e7c40ebf655f06005ebd6f8cea97ab9b6670fe1d2f1e618d5bb6b5a39f",
+      "selection_order": 124,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.502820638509897,
+      "item_id": "TAUR-Lab/MuSR:2c61f10b30e0604fe68eec7f0b8e0a479b9935018315a7c8d154340d6236bc71",
+      "selection_order": 125,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3597582777341208,
+      "item_id": "TAUR-Lab/MuSR:0c21be2b9927e225824c97b7efd5300269ef0876c48124f4abe8e807046a8fec",
+      "selection_order": 126,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4483622312545776,
+      "item_id": "TAUR-Lab/MuSR:25cd0288462fd3d777e5780a79ac7fedb706000b59b9a86d7c4685f6ddd38cb0",
+      "selection_order": 127,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.015665352344513,
+      "item_id": "TAUR-Lab/MuSR:ec229c4fe9f7be11ba820c70be9e771a2a3d4710d6b35d738069302e9eacc2ce",
+      "selection_order": 128,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2933470836052527,
+      "item_id": "TAUR-Lab/MuSR:35d5022916433d8f1d481763d7028d05a748ee5a95306a15caddec9543da5e1e",
+      "selection_order": 129,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.0334722562269731,
+      "item_id": "TAUR-Lab/MuSR:e055a65c5d9b7eb02e4eec9514c02d06ea342c710f491e999001593d3619e025",
+      "selection_order": 130,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3468868017196656,
+      "item_id": "TAUR-Lab/MuSR:3d78bddf448e391549175ff2c4c8724e2bd3cf011b0278708b46592d3f5f80b0",
+      "selection_order": 131,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2058712720870972,
+      "item_id": "TAUR-Lab/MuSR:9b26d396a6166d62b84de82de4c94842a03113112fb0d8e2799ff8affaf6bc1c",
+      "selection_order": 132,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4610609358007258,
+      "item_id": "TAUR-Lab/MuSR:78afc25b5e950218caecef248a64cc2f97ba01e9a7d2671c6ee579bf9d923af1",
+      "selection_order": 133,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2195986834439365,
+      "item_id": "TAUR-Lab/MuSR:818c531daaf0c9301ddc7b0ddb36a8a7a160b4fb94fd6111f9626f3f61a31501",
+      "selection_order": 134,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4115271568298338,
+      "item_id": "TAUR-Lab/MuSR:df24dd5b5c45ae931d2f2c9bb7d77e71453b06acea1d0bac2a6eb2c00f100327",
+      "selection_order": 135,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1324161688486736,
+      "item_id": "TAUR-Lab/MuSR:4447c221ac364f66bff7c3618d01d3100543497a7fb0dfe9968eaea90a01fa70",
+      "selection_order": 136,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2725665304395888,
+      "item_id": "TAUR-Lab/MuSR:a55ea02c4ede3665e6e4c27e66424c4cd5c41dcf0ded566c6c5cebe9da42d225",
+      "selection_order": 137,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2894452268427068,
+      "item_id": "TAUR-Lab/MuSR:dd10c457f21bca4d7837502c8f66183e0be5084c098500c5f8fcc9b402218726",
+      "selection_order": 138,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.313696591059367,
+      "item_id": "TAUR-Lab/MuSR:745276c2d452b4d841c1287513b9b40cf6db3799e6d94a14f9330dcad492fb8e",
+      "selection_order": 139,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.1640210151672363,
+      "item_id": "TAUR-Lab/MuSR:6e30bedfc63ffe837f91809bf12fba9a114559344502dd3fea3a31f8b1e72896",
+      "selection_order": 140,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3418346101587468,
+      "item_id": "TAUR-Lab/MuSR:b5f94bf1dd757f3f60bc6c1285da75bdbd229eb96cb6c33ac4485cc2d24d0bd4",
+      "selection_order": 141,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3791280388832092,
+      "item_id": "TAUR-Lab/MuSR:738b31104d63e5936658001aa990c2e85765e4fffe621ad0f5a5415217facdff",
+      "selection_order": 142,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1108441829681395,
+      "item_id": "TAUR-Lab/MuSR:7548ccfaf585c1da6f98f157e2d7a3f59d8a62fd201260450967fd2d2211f8ed",
+      "selection_order": 143,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2793075243632,
+      "item_id": "TAUR-Lab/MuSR:191fa7597e9f42cea665fcc038214202624e451498cb5b1f75d78470f88e9fa0",
+      "selection_order": 144,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2686117887496948,
+      "item_id": "TAUR-Lab/MuSR:6a9391d7f94b02b85b4e6193a3df754678d2a0bafa42a37a6dfb9b06592bf4db",
+      "selection_order": 145,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.307543138662974,
+      "item_id": "TAUR-Lab/MuSR:471b2cf874660194d726878c98a6f244eef1c2e55ba8bb6b1e85d64f1cc66303",
+      "selection_order": 146,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.278254508972168,
+      "item_id": "TAUR-Lab/MuSR:bb51ae8304ff9078d2192a62f2c582740959e6a7107afe66101d2fdd59570807",
+      "selection_order": 147,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4196256124056303,
+      "item_id": "TAUR-Lab/MuSR:3b585683922e3b97b46fd0c4b274197d485dc05d09ef771370c22ba8ffa37b4b",
+      "selection_order": 148,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.394751723607381,
+      "item_id": "TAUR-Lab/MuSR:ae4134c463036e7ec5946398002719b7978dcd886fcd481d4738e49ddbee17f8",
+      "selection_order": 149,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.261900078166615,
+      "item_id": "TAUR-Lab/MuSR:255424538d42a83a05b807c7f068c91a9c160062cbd3cfd29e71553bb49a182f",
+      "selection_order": 150,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2953168262134898,
+      "item_id": "TAUR-Lab/MuSR:942e010ac22cfd34b54b4cdcee9926098061007316c34fd5d267b051f48c85aa",
+      "selection_order": 151,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1728564671107702,
+      "item_id": "TAUR-Lab/MuSR:b6ed53a240d6fcfd26c306bcf85e3d8d89a1134f9353b6b1f86227e131c09477",
+      "selection_order": 152,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2025389194488525,
+      "item_id": "TAUR-Lab/MuSR:daf894aae4cfc48629162d4642ae33d3c3e5427aa2a5cc6748e036089f155dbe",
+      "selection_order": 153,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.305664127523249,
+      "item_id": "TAUR-Lab/MuSR:cb2245afee660274ab8cf713823fea1d0c902f3164a9b8eb84d37661491593e4",
+      "selection_order": 154,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1751565499739214,
+      "item_id": "TAUR-Lab/MuSR:37e13a7d094271977a619d6cbaf63077ccfe62fce467f54646adb7bc7ee54a8e",
+      "selection_order": 155,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1236260467105441,
+      "item_id": "TAUR-Lab/MuSR:3652c217fe768df19673f17662bb0b21fdf748952002b81e006a29a4eb1b5625",
+      "selection_order": 156,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.3679365600858415,
+      "item_id": "TAUR-Lab/MuSR:745d3fb6decb7ed2be7eb25530029e5aaf7f795eb1114de047dceb909cb27d02",
+      "selection_order": 157,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2734629869461058,
+      "item_id": "TAUR-Lab/MuSR:893f76fdfa15ee5b24064c42b2bd9ae095435635c794d2f229d712c9563d1a76",
+      "selection_order": 158,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.394377339969982,
+      "item_id": "TAUR-Lab/MuSR:2776f90973785ffb5be8d097032586aa689293a01c62f529a4cd11547ecd5901",
+      "selection_order": 159,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.482290267944336,
+      "item_id": "TAUR-Lab/MuSR:94fba748191932acb916e525452d26fb9827a08f75c09a98f1a0587d8bbcc35b",
+      "selection_order": 160,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2369752363725142,
+      "item_id": "TAUR-Lab/MuSR:5fc2241f02b344727ec90b25df4416329daf29b6c36a050ae912c4893dbb0bfb",
+      "selection_order": 161,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4567494825883345,
+      "item_id": "TAUR-Lab/MuSR:d951f41f6d13b3f1688784667864580035fad69baf848322c89202370d34e118",
+      "selection_order": 162,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3426467180252075,
+      "item_id": "TAUR-Lab/MuSR:06b30148aadcf6d9e48c35faa31ae7f01ad0012899da1c26528ee19400936d05",
+      "selection_order": 163,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2630910634994506,
+      "item_id": "TAUR-Lab/MuSR:8411108f6a738f82579b507930ed286c097fe7d661f1dae820541b312ad1e547",
+      "selection_order": 164,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.2369379848241806,
+      "item_id": "TAUR-Lab/MuSR:002f04e44ec8675cf965fbc1dd1814ffaea1f43912966117f6b5bec2ee899d72",
+      "selection_order": 165,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.3472530444463093,
+      "item_id": "TAUR-Lab/MuSR:a524d573e0e6e38691fc569bb9cf2e316c745cff148e768f9717dba8008749d9",
+      "selection_order": 166,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1898386279741924,
+      "item_id": "TAUR-Lab/MuSR:126d6a783b5079585969571bae75f7249092c3f45048ecb07fe88ddb75c7df08",
+      "selection_order": 167,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.7373108334011502,
+      "item_id": "TAUR-Lab/MuSR:7858f314cd5fce1cdb3f74bed24b787ccd49ba52c76d9a770fd508e39df7b1af",
+      "selection_order": 168,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 18
+    },
+    {
+      "conditional_rank_gap_mean": 1.236558985710144,
+      "item_id": "TAUR-Lab/MuSR:c01a90efee7681b6f891e5cdec0a18dbf014eee11f00316d857df2dc80c7354c",
+      "selection_order": 169,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4885191734020526,
+      "item_id": "TAUR-Lab/MuSR:20816c192ec727c3fec59a66e71394045eeee07702d161d48037bfdec8ac1423",
+      "selection_order": 170,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2105379471412072,
+      "item_id": "TAUR-Lab/MuSR:3ab3c0b1ce1f8638dc0c066ae34468347334ad6892e5f3d21d89272e22236888",
+      "selection_order": 171,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1894418759779497,
+      "item_id": "TAUR-Lab/MuSR:388d10ff26e19238f044116dc3f489e981c429cb128c0d7c735c0f6ca162e83a",
+      "selection_order": 172,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5026596784591675,
+      "item_id": "TAUR-Lab/MuSR:5753176b5d3d2358b9412e2825044924e0f160d7854a68690533c7553d373d69",
+      "selection_order": 173,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2661978403727212,
+      "item_id": "TAUR-Lab/MuSR:af74f0cd22caf77116c0ab3c1948cbaef51d3693bdf9c61d6b292c6f2e8d6c2b",
+      "selection_order": 174,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.459544266973223,
+      "item_id": "TAUR-Lab/MuSR:54d35f56f08f55a1df2576a32efcf64e971820673b8aef3df7ef0ef0f950ce98",
+      "selection_order": 175,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.1747008887204258,
+      "item_id": "TAUR-Lab/MuSR:a97269a863fbc9c13213f188ddb92843fe0655536c296f8bc379386bed123b9b",
+      "selection_order": 176,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.268818525167612,
+      "item_id": "TAUR-Lab/MuSR:9dc670be09eba459322e450f0e6022f2eb84618d1d88aaeb4749c71230a7bb98",
+      "selection_order": 177,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2652297236702656,
+      "item_id": "TAUR-Lab/MuSR:d671e4d50413e64e9f8ebd019ba2a6912a09708ef7e0e20fb7e6c004722bdba1",
+      "selection_order": 178,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3229736487070718,
+      "item_id": "TAUR-Lab/MuSR:ae9a3076472de2433b2fc90e1cc167bc521f612acc1a251d712020a1b4dc8016",
+      "selection_order": 179,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 0.9916554450988768,
+      "item_id": "TAUR-Lab/MuSR:4cca0eccf7eaf04e409d9aa82b4fbe779e6b085bb3d79cbcf637eb77318deed1",
+      "selection_order": 180,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.3563707241645224,
+      "item_id": "TAUR-Lab/MuSR:8471b2a74c04ad8d07e8f68c5875a45ddf0036fb4c19b97ccc67c0c868bb69c4",
+      "selection_order": 181,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3422019879023235,
+      "item_id": "TAUR-Lab/MuSR:c75c1fe464ab824d8981fc3d03f0898a54565c9e5c3ecb4777d758e7813ad892",
+      "selection_order": 182,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2922506765885786,
+      "item_id": "TAUR-Lab/MuSR:87d3bfaa9933b2c2969547404aa08fd8fae6e421793d4f7c9584364f115c7ecc",
+      "selection_order": 183,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3102268088947642,
+      "item_id": "TAUR-Lab/MuSR:9dd1b0488d8ee871e43db29705a2997b699e20d3a6084f30ae9178d3347c5718",
+      "selection_order": 184,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.50420214732488,
+      "item_id": "TAUR-Lab/MuSR:e266c7d6976f63e1fb7c6fed9a69bb47729264b450328ad7eb091c43f2602232",
+      "selection_order": 185,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.330629283731634,
+      "item_id": "TAUR-Lab/MuSR:5ee0b37a44a183d7985fb06df6fe206eff1ba3671e122001cef63173dc219137",
+      "selection_order": 186,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.307995709505948,
+      "item_id": "TAUR-Lab/MuSR:49262787c7e600a4a6351bc9819ede6cb44f14354c69b31c4df9fceb52ea096c",
+      "selection_order": 187,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.364119604229927,
+      "item_id": "TAUR-Lab/MuSR:2b8cbf094de1ddec901583a2efb6955e31f00b321a551e94ceb3d8f22091f9ac",
+      "selection_order": 188,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.0723651988165719,
+      "item_id": "TAUR-Lab/MuSR:811ac796d61a950c410d451ae07c586c1e4054798dde53672e2ecd02bf1956aa",
+      "selection_order": 189,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2114434025504373,
+      "item_id": "TAUR-Lab/MuSR:cc163ca71731d30fc32b432301882239f6b1b97f0ade0fa82f2c7d353dd5b7f7",
+      "selection_order": 190,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2328933238983155,
+      "item_id": "TAUR-Lab/MuSR:d2f209c231fddc322a3d2c1075b38b0f06de3ec5c5746c41792a60c0394e63db",
+      "selection_order": 191,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.405924984386989,
+      "item_id": "TAUR-Lab/MuSR:439da9667a218f894a2337231245ef9c0bbcefe8e495a3a8bea09a8acb9eab25",
+      "selection_order": 192,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.0421586831410727,
+      "item_id": "TAUR-Lab/MuSR:9bab1086a94ed7d5626b10c2fc2931134b1b8de97fde41853e0292fc11d8c5a2",
+      "selection_order": 193,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.5329515139261882,
+      "item_id": "TAUR-Lab/MuSR:eb1bab5a6f28fb8c24697d56197653a7c59074a6ea38060a4de247669d175b78",
+      "selection_order": 194,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 0.6534852981567383,
+      "item_id": "TAUR-Lab/MuSR:8ae300699210c2970adfd9cd8a20e4e4d80840a59a1945ccee766958cf72dc1a",
+      "selection_order": 195,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.48574328422546387,
+      "item_id": "TAUR-Lab/MuSR:d639df6e9daf7065cca4d275d01566e3d86bffbd6a0d64df9bef6c6ed439c8bb",
+      "selection_order": 196,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.1277297735214233,
+      "item_id": "TAUR-Lab/MuSR:2d2276946d94cb77e1fc054122bb22ee140b492240613538b1bbe5eac1ce3aa8",
+      "selection_order": 197,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0684971809387207,
+      "item_id": "TAUR-Lab/MuSR:931a629cf93372ee524ef13ad27a2b6b0d38c6ccf231fb9b2eef9c1e6e0caa8b",
+      "selection_order": 198,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.2915303707122803,
+      "item_id": "TAUR-Lab/MuSR:2c1dded7c70a492a192e77db6e3a204797e1851869f631b42a322064603c03c6",
+      "selection_order": 199,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.45868921279907227,
+      "item_id": "TAUR-Lab/MuSR:19820a6fc5793eca28a7f2b3aeefbfee1e316881090166ecdbefdcbe976ba2b6",
+      "selection_order": 200,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.6137139797210693,
+      "item_id": "TAUR-Lab/MuSR:57e3bf86fee1646b086d5cce47cfabf87c5e7e390f5906caf858977e3ab7c403",
+      "selection_order": 201,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.1074672937393188,
+      "item_id": "TAUR-Lab/MuSR:f9473808ba31cf9e5f3fddd16fd0d897ff607fa74ac12a694bc6149ad6fdadea",
+      "selection_order": 202,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2890138626098633,
+      "item_id": "TAUR-Lab/MuSR:ee5d1c9bd904a92053dfa61b2970f146cdb69299b1cb8e2e4d446598804a3bb6",
+      "selection_order": 203,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.0498263835906982,
+      "item_id": "TAUR-Lab/MuSR:c5df2dbb7bab906b17af615688487b929681f543710b0cbd9e40ea81237f96f4",
+      "selection_order": 204,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.5570321083068848,
+      "item_id": "TAUR-Lab/MuSR:80e61bb941370af3da200a1822aae025857441e78c80dafa3fdf0902606b5ebf",
+      "selection_order": 205,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3545639514923096,
+      "item_id": "TAUR-Lab/MuSR:e508ef56310ae84f293f52b2b17c481e3080078ba680aff381f64dfa98527b24",
+      "selection_order": 206,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.632649302482605,
+      "item_id": "TAUR-Lab/MuSR:f0d5da3cc38421b3d30554208a7dac431802085318d62b1e9d5c8363db80229b",
+      "selection_order": 207,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6608256498972576,
+      "item_id": "TAUR-Lab/MuSR:e874d48223ca09880eececc4c6ab6c26221d0a74d93fb55330303d37fa5bcdbe",
+      "selection_order": 208,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.6051340103149414,
+      "item_id": "TAUR-Lab/MuSR:f7e02905a0043bd9af273e55e57e91df33dab47441ccbdcefaa4e40c37f71414",
+      "selection_order": 209,
+      "static_role": "CAL90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6482497374216716,
+      "item_id": "TAUR-Lab/MuSR:d463fdec55566c779df926012f3cebc438c475137c9e0b44bafc07ad3d25cf37",
+      "selection_order": 210,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.2680437088012695,
+      "item_id": "TAUR-Lab/MuSR:9868d5c3e0b228546fcdf68f5b616bd3368064ea2691026c05e70ba2d2c1d6d5",
+      "selection_order": 211,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.397560885974339,
+      "item_id": "TAUR-Lab/MuSR:12c8ed492c423c9b6d1b4f5bf17570e5da18b9a6ccce74c4cb376c3869084b2b",
+      "selection_order": 212,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.4322818756103515,
+      "item_id": "TAUR-Lab/MuSR:8870a6ec9030cbaaa7ed07b20c11d70fea55c9874a0fd10a628fd6464e641b83",
+      "selection_order": 213,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3668337235083947,
+      "item_id": "TAUR-Lab/MuSR:5e398391ab8d77d768d98a23284856babf184c874d23d5a03703ad951cf0a1db",
+      "selection_order": 214,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.0130592126112719,
+      "item_id": "TAUR-Lab/MuSR:a7c1d93b3e8659e5b6ae1735458d208cb48acc975c8a26e36ace1d3abd389e6e",
+      "selection_order": 215,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4088654120763142,
+      "item_id": "TAUR-Lab/MuSR:89f51105f110ecebeca4d7e01389050c877570d68f46d8cf27cf173bfa94be48",
+      "selection_order": 216,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3027854164441426,
+      "item_id": "TAUR-Lab/MuSR:0d7a2f53e844b613c87771433cf8c28fa7a333877944d1718bd8d54ccddb95de",
+      "selection_order": 217,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2130863904953002,
+      "item_id": "TAUR-Lab/MuSR:acb443194a43148306bd0a7af7805b6f7d21416562a185d58564f5a432136864",
+      "selection_order": 218,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1615920617030218,
+      "item_id": "TAUR-Lab/MuSR:d67c9597b09c3b6dee85cbb1708843e29ea378f3cdac3b5d06b3097836efc4a3",
+      "selection_order": 219,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 0.9898187563969538,
+      "item_id": "TAUR-Lab/MuSR:57501b315ddf5ab075ace961fe1c866e3013ca151b930d473647bc380ffccdc5",
+      "selection_order": 220,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.379815046603863,
+      "item_id": "TAUR-Lab/MuSR:198be3ad748987c57fdda7a45a490f98cd05d10ba9c0c1cac6d08827dfb82086",
+      "selection_order": 221,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1854679151014849,
+      "item_id": "TAUR-Lab/MuSR:1f2398d9712e3ae520ccf316271affc5377bba3ca46b19daed8279644818a62f",
+      "selection_order": 222,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3820070670201228,
+      "item_id": "TAUR-Lab/MuSR:40f3fc757c4d0e8521304d022778a886d7ad7f79b8a2236158b4302f234e9e89",
+      "selection_order": 223,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1379324793815613,
+      "item_id": "TAUR-Lab/MuSR:b82fa12df348fc6c2389839ea56972be7cafa0bd503e25af32ec138be2cc9c08",
+      "selection_order": 224,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1646613836288453,
+      "item_id": "TAUR-Lab/MuSR:d4452c144a3993b7943171868e4f96f39dfa83408c3cd39434bc144d1ba931cf",
+      "selection_order": 225,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1798166795210405,
+      "item_id": "TAUR-Lab/MuSR:b160768fd853499db7551a05dfea21ed737f25591a33ce5dce7dc14efe514d39",
+      "selection_order": 226,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.3693821646950461,
+      "item_id": "TAUR-Lab/MuSR:fe7d94ef38e6ad8c1db3555a43a11986939fc4fa124c13ddfbc30a9e7c6e36fe",
+      "selection_order": 227,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1052598303014582,
+      "item_id": "TAUR-Lab/MuSR:7b04da516fa1896a93420c7223d4727d6ce3bc040ae107f6b16e1650c86c9188",
+      "selection_order": 228,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1525692072781648,
+      "item_id": "TAUR-Lab/MuSR:b5ddd0fad467db5ed77d1c7e9842f875abd781b36f91ac969810dc5c6fdbe592",
+      "selection_order": 229,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1600698557767,
+      "item_id": "TAUR-Lab/MuSR:5759adf2537083ac9f0643ff423aa277264fd1ad91f04058499cb6f88de482c0",
+      "selection_order": 230,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.1002551592313325,
+      "item_id": "TAUR-Lab/MuSR:38290b8cef8aead12de4cf99eb608bbea279f17f86add0022c1cf6ae0824157f",
+      "selection_order": 231,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.44473405679067,
+      "item_id": "TAUR-Lab/MuSR:b3858a12ee5678f52810017bb41cf3e5b16ccd0f06d02bf8e429d826a68a9384",
+      "selection_order": 232,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2290616512298584,
+      "item_id": "TAUR-Lab/MuSR:945950d630d8a0b4de9b0634959b714990a4acb649062272d67fdd0151e8aa03",
+      "selection_order": 233,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1317036151885986,
+      "item_id": "TAUR-Lab/MuSR:588713c8ee74b636e59a6ba4abacf2b9990ab8e3cce2b9c62706bd904740027a",
+      "selection_order": 234,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2158536477522417,
+      "item_id": "TAUR-Lab/MuSR:58bc14a0325910c2210ea77539107b7dcafdbbeed0c2589e6bf5df6ef7160731",
+      "selection_order": 235,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2659886413150363,
+      "item_id": "TAUR-Lab/MuSR:e0a232de6192fa4643dfbe0ef527b1df4fe78102a81d77721a17959bfd5d0ae1",
+      "selection_order": 236,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.1828755736351013,
+      "item_id": "TAUR-Lab/MuSR:29ba27b9ec5c90a93f6684ab0a668d45560d9a867d1b856666cd789b30e96ca6",
+      "selection_order": 237,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2256250814958052,
+      "item_id": "TAUR-Lab/MuSR:a8037db5a6f19d7327939de593b9ea720cf75e7524dc21324e72b617ad77a9d7",
+      "selection_order": 238,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2971571142023262,
+      "item_id": "TAUR-Lab/MuSR:990250313d256b766efb94a54f824cbe3d6be65a4c11e157673c226dfb023fe2",
+      "selection_order": 239,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.015929122765859,
+      "item_id": "TAUR-Lab/MuSR:cbb6266dce823002b936d854e94d460bffcb59948b5b26e10dc7c42396b2af42",
+      "selection_order": 240,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.243950435093471,
+      "item_id": "TAUR-Lab/MuSR:183b47dfbf8df951a3bf959c9b737e9d86743ed44fb581e572030ef4d1c8fecb",
+      "selection_order": 241,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.0665893337943337,
+      "item_id": "TAUR-Lab/MuSR:58b26bad519b30ec173ad818932b58fab217d3b1173dbfd624825389379c857e",
+      "selection_order": 242,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.5240407784779868,
+      "item_id": "TAUR-Lab/MuSR:f9b087ce4ff162e4263d1e4ce03b1170002ccc674c09311919cd3ecf9b9a1b01",
+      "selection_order": 243,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.4278208315372467,
+      "item_id": "TAUR-Lab/MuSR:af38cec46cac44955e528e8d5581d3ea4a2201227a19333c778295ce6fcb57f7",
+      "selection_order": 244,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.1715927307422345,
+      "item_id": "TAUR-Lab/MuSR:6c60150bd283c858ba695bac725ba68c86d9ff9f8f8b5746ea4374391683a9b5",
+      "selection_order": 245,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.2648633176630193,
+      "item_id": "TAUR-Lab/MuSR:ff6c89259feaa3913946c3ae12131db49d806d3837a361d2b34f1bb3ec23a062",
+      "selection_order": 246,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.327810029188792,
+      "item_id": "TAUR-Lab/MuSR:891ec9f47ee55cfe4c93d0f40edc916fa857ff16d57bbf939cd6a989b4f6530b",
+      "selection_order": 247,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.1131094802509653,
+      "item_id": "TAUR-Lab/MuSR:a89b04a7e8559cb8498dae98a02df72dd3b881f621a839ed0a0d897a9311e818",
+      "selection_order": 248,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 0.8949932711465018,
+      "item_id": "TAUR-Lab/MuSR:b529fc3b113561b11dccca00b9545f1d0dcef8d7c51b17226254a5c89dd09c34",
+      "selection_order": 249,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2247778971989949,
+      "item_id": "TAUR-Lab/MuSR:fbc7649d55aa7b11331331ecb59185bda02e047167dbc1af23e444ec08fdc730",
+      "selection_order": 250,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 18
+    },
+    {
+      "conditional_rank_gap_mean": 1.235153701570299,
+      "item_id": "TAUR-Lab/MuSR:28b259fe3bc8ea09c1e59ad1fda0a6cd76ebed9120bf382b035e4dc8464c5bf1",
+      "selection_order": 251,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.330523512580178,
+      "item_id": "TAUR-Lab/MuSR:0b61fee78b4d0969492f259ca6c5d969197109d9bbb59a61eb5b18c1b30c0e68",
+      "selection_order": 252,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4748085339864094,
+      "item_id": "TAUR-Lab/MuSR:fb0a322fa1be3ba699f6b29705895cd2ae11578d262b053f71449e1564504c5f",
+      "selection_order": 253,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.3321689642392671,
+      "item_id": "TAUR-Lab/MuSR:f16f3ee1440ec538af3a8033a79218005570c03a41ac82f7497865010e7c327c",
+      "selection_order": 254,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.4116379618644714,
+      "item_id": "TAUR-Lab/MuSR:70f60789859dc11a28c241d15ac9f30b0407f3e1c6f38ef06abbca8ff7451c0f",
+      "selection_order": 255,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.260889273423415,
+      "item_id": "TAUR-Lab/MuSR:808d60c59ab02acde24f513176d10276732952cf4ab1946a44a7be824675ab61",
+      "selection_order": 256,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.1854998631910845,
+      "item_id": "TAUR-Lab/MuSR:88a53bca333ad89a3a5f080bdc617b9dba538acd68524745baf868aeb7133c19",
+      "selection_order": 257,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2336965004603069,
+      "item_id": "TAUR-Lab/MuSR:a7ce74d19ec4c6e0ccfc267a0a9334cfa4c29a06ff6a75fa6415cf183f7c852d",
+      "selection_order": 258,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3003729473460806,
+      "item_id": "TAUR-Lab/MuSR:6aceda3f3fef9e744b636db681e7d635bb9fd2a22b1c715b94cd4322c70bb139",
+      "selection_order": 259,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2060013055801393,
+      "item_id": "TAUR-Lab/MuSR:cccc91594bd7138b587f8b6e5dee59ac2ec5cb52b7f0c2116a37fde0afb374e4",
+      "selection_order": 260,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.1643500328063965,
+      "item_id": "TAUR-Lab/MuSR:437e1d79d8495b0d4856c1299d03c24a410e48b0706effbd76bf2caca742b0a6",
+      "selection_order": 261,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.282781759897868,
+      "item_id": "TAUR-Lab/MuSR:1a01ae128683e7d2176d7ca41e7cae643700ead6f93b117dbc2ee5ed9f0742f1",
+      "selection_order": 262,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4901816844940186,
+      "item_id": "TAUR-Lab/MuSR:835092d61bf89b3d43e1d0aa9d1d1fb62595f102ff814a36fe07e030128f8f19",
+      "selection_order": 263,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 15
+    },
+    {
+      "conditional_rank_gap_mean": 1.411181569099426,
+      "item_id": "TAUR-Lab/MuSR:ec1c588340616bfd92b6d11a20fcf447165f61f30bf92839dbdea5d59791480e",
+      "selection_order": 264,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3422377390020033,
+      "item_id": "TAUR-Lab/MuSR:a456c2b0fa903dcd7b60b56cb387326f3a13a717252f274d8b4266130b93fe22",
+      "selection_order": 265,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 17
+    },
+    {
+      "conditional_rank_gap_mean": 1.2272992985589164,
+      "item_id": "TAUR-Lab/MuSR:d4e3950364b814ff5bf5f53736c8fc2b8926953ec659690d030491d06ba8bf2e",
+      "selection_order": 266,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2824474424123764,
+      "item_id": "TAUR-Lab/MuSR:5b1e0b72b0de5870b84c70c5446a6a7b101cb36562c9227ba43f351ec83e81ea",
+      "selection_order": 267,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.4058620062741367,
+      "item_id": "TAUR-Lab/MuSR:ec4538d215a566e9a5583f140ea02f0a9869dd12c45f29d0775fe26d1064540e",
+      "selection_order": 268,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2194691354578193,
+      "item_id": "TAUR-Lab/MuSR:5bc41b4b94f1e2823c4daca7b7f56b3a12d4fac1664d5fa79ede316bb8763b89",
+      "selection_order": 269,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2478125360276964,
+      "item_id": "TAUR-Lab/MuSR:787c090dfa67ff670075afc74ab1aa49450acfa8ca6edc3fa02b2fa4e4065362",
+      "selection_order": 270,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 9
+    },
+    {
+      "conditional_rank_gap_mean": 1.2075112104415895,
+      "item_id": "TAUR-Lab/MuSR:5ec2d4615125fc8b26078e50de63d10a9b06e73c2116443cda9be7761291ad99",
+      "selection_order": 271,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 10
+    },
+    {
+      "conditional_rank_gap_mean": 1.4344745874404907,
+      "item_id": "TAUR-Lab/MuSR:e13e731d344cbcff76bcd390ba94f4b99a41fe3a336ddf520761021908d75d7f",
+      "selection_order": 272,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 16
+    },
+    {
+      "conditional_rank_gap_mean": 1.3700387279192607,
+      "item_id": "TAUR-Lab/MuSR:a2275b19f9e73e37329aa93317555495540ba09edaaf758d073396efb0c5fc8e",
+      "selection_order": 273,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.2153185280886565,
+      "item_id": "TAUR-Lab/MuSR:9083943358b776dffb7c35c059ac82819803b2550681beac0ccabbc5483325d8",
+      "selection_order": 274,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.2268295288085935,
+      "item_id": "TAUR-Lab/MuSR:30f5bf63977bccdff80b44e765d6f46e5fc4b9fd217e98d345de4c1d670a74e5",
+      "selection_order": 275,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.4298859323774062,
+      "item_id": "TAUR-Lab/MuSR:29eb9d1c2937554d2b7af354e3005b77f5c9c9be6c25a21540886a057311f300",
+      "selection_order": 276,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 14
+    },
+    {
+      "conditional_rank_gap_mean": 1.2128684520721433,
+      "item_id": "TAUR-Lab/MuSR:b9f6641239abea6ed7efd89402d92e142dd534bfd7ab206983bfb0a32840acda",
+      "selection_order": 277,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 13
+    },
+    {
+      "conditional_rank_gap_mean": 1.3525055538524282,
+      "item_id": "TAUR-Lab/MuSR:e812847fd4935d1c264e40665d844f50aebbb1534a04249b2b54a0290c2600d7",
+      "selection_order": 278,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4605309312993826,
+      "item_id": "TAUR-Lab/MuSR:ff2b4e9e43905a941389a416f0c09f3b4e32a96bcee5aa7d6e33414d92f1d84a",
+      "selection_order": 279,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 11
+    },
+    {
+      "conditional_rank_gap_mean": 1.4531150062878926,
+      "item_id": "TAUR-Lab/MuSR:d84a6d6eae409661191ff6bdb3b5154da17f89b3a8a270802a861f32354d2c1d",
+      "selection_order": 280,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 1.3374858299891152,
+      "item_id": "TAUR-Lab/MuSR:219e51c3e4f2579a818b9dc3fd0862bef7ef3abe9392a649ce3591b26ee72516",
+      "selection_order": 281,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 12
+    },
+    {
+      "conditional_rank_gap_mean": 0.370450496673584,
+      "item_id": "TAUR-Lab/MuSR:63243577cac147cfd82b4ed65638f6f82e483a1a9064d216aa85082ddbe21c5f",
+      "selection_order": 282,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 0.6645081043243408,
+      "item_id": "TAUR-Lab/MuSR:6d633f69a40975288ba632b3131014c45c6fb55e37aae75c357d6b78d0038359",
+      "selection_order": 283,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.5390044053395588,
+      "item_id": "TAUR-Lab/MuSR:0a8093075e76b5ebf31c148680e0adc3a86f3c878548baa8c10eba1b10547606",
+      "selection_order": 284,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.125410556793213,
+      "item_id": "TAUR-Lab/MuSR:d5157e46ad6211c47a793ebfc931e15cc038cfd294757ca8274c927352e99888",
+      "selection_order": 285,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.36704182624816895,
+      "item_id": "TAUR-Lab/MuSR:590fb7a03c4bc1751ed994b5cf31aa4b12db8f74c120359039e49277f1ae3839",
+      "selection_order": 286,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    },
+    {
+      "conditional_rank_gap_mean": 1.7030016581217449,
+      "item_id": "TAUR-Lab/MuSR:f6bbc5bf4d89d6e10e4edd4a6016325b46fdb03c7fb81be5522dbf7c8e86792b",
+      "selection_order": 287,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.102734088897705,
+      "item_id": "TAUR-Lab/MuSR:a584b8a0f1418ae9cf1a5d6af5fd23050eeff15a7a3c65e1603d00ae97452325",
+      "selection_order": 288,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.3832229773203533,
+      "item_id": "TAUR-Lab/MuSR:68c8928221e33c376f74703ccea67e70256fe7eaccb4de5f44382f0f1e84ed40",
+      "selection_order": 289,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.1797630786895752,
+      "item_id": "TAUR-Lab/MuSR:4d3eec034187a7a8530e94d17c139a50dc2d285e5a210a46f90e2f4200659d5b",
+      "selection_order": 290,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 3
+    },
+    {
+      "conditional_rank_gap_mean": 1.0908591747283936,
+      "item_id": "TAUR-Lab/MuSR:9fcb354a0c2d33ad6fd3468b303ed2c425d3d8c7a838d9d92f5e337dd2fff2ab",
+      "selection_order": 291,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.7634055614471436,
+      "item_id": "TAUR-Lab/MuSR:925f20f0198c4e27f4980957d1badadae4cc2a4a217fed0c744990f4156c8923",
+      "selection_order": 292,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2390809059143066,
+      "item_id": "TAUR-Lab/MuSR:29cd324915a0852503cdfdd50ff7b80a04e6e57fdee55b67e0f62811ecc5cb6c",
+      "selection_order": 293,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.8981474041938782,
+      "item_id": "TAUR-Lab/MuSR:3b6f2ecada9c47dbb1e85ff572fa4bc38503f23eb03ccaef5a3f1749729388f8",
+      "selection_order": 294,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 4
+    },
+    {
+      "conditional_rank_gap_mean": 2.178152561187744,
+      "item_id": "TAUR-Lab/MuSR:602a14798b55814b37be84d26f4c0c210803bd2421f05a813f8e772d56f06b14",
+      "selection_order": 295,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.2183669805526733,
+      "item_id": "TAUR-Lab/MuSR:eeff5f2007839c3e836474e8cb6684f8eaf884f4239d43fcdee83fab409206b8",
+      "selection_order": 296,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.6028422117233276,
+      "item_id": "TAUR-Lab/MuSR:1dd7269fe884eef619bcb6a72f003779a078158dcac9ca72cc99bf7bbf40ef38",
+      "selection_order": 297,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 1.927449107170105,
+      "item_id": "TAUR-Lab/MuSR:a28bb9fd93b9b57de33281dfe72320ec675f598cf6cc5a760310da69a3b6f3c4",
+      "selection_order": 298,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 2
+    },
+    {
+      "conditional_rank_gap_mean": 0.6055166721343994,
+      "item_id": "TAUR-Lab/MuSR:26e56531c5513c56e45e25d7c05d3da40bfa7d9de359c14defcab8876859e31e",
+      "selection_order": 299,
+      "static_role": "TEST90",
+      "status": "admitted",
+      "token_count": 1
+    }
+  ],
+  "run_date": "20261212",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10146_v854_musr_admission.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 3054773
+  },
+  "scientific_efficacy_measured": false,
+  "shift_jev_feature_summary": {
+    "adaptation_performed": false,
+    "certification_performed": false,
+    "item_count": 300,
+    "option_permutations_used": false,
+    "paper": "https://arxiv.org/abs/2610.34329",
+    "scope": "Cross-context token consistency and logit margins."
+  },
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10141_v853_musr_cohort_authority.json",
+      "sha256": "sha256:e83212d35dc17da3dcfad12e3d44f6a23e7b6b426806c303627d13e181f8a564"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10145_v854_musr_logits_a.json",
+      "sha256": "sha256:0b7a92abf840cf1b8f5ca49a9fe26d2bb8cdde06babe7715d16e3a24154c5771"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10141_v853_musr_cohort_authority/invocations/1797084552254502864/public_roster.json",
+      "sha256": "sha256:675d41b00390b86bfb4ce40cce642b291436ce4b4ac98d09e07a5289e2035867"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10141_v853_musr_cohort_authority/invocations/1797084552254502864/shard_a.json",
+      "sha256": "sha256:675d41b00390b86bfb4ce40cce642b291436ce4b4ac98d09e07a5289e2035867"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10141_v853_musr_cohort_authority/invocations/1797084552254502864/role_seal.json",
+      "sha256": "sha256:29f97d42110246a80ee5ce72c91e1f0a7dbb2931ee82db56970a2712d61046cb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/work.json",
+      "sha256": "sha256:c24dfd550d4164973f9026151a05a68845a9d369cab4afe3e92b827e71f30949"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/features.json",
+      "sha256": "sha256:c12e6dfcb71f96c699585116a358c418e31292b10d0719176b94799eccd1d564"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/token-traces.json",
+      "sha256": "sha256:ad7015e6d39a9f42d08dd994d2fd8b9c2ddbb3b4a23810a18e3c2f0b94f0764c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/raw-manifest.json",
+      "sha256": "sha256:04d4bd6e4fce92282ad8d0f33b9b2a5ff40476afebd30e2ef21ce3ce0249f91f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/runtime.json",
+      "sha256": "sha256:a99af63e98fc64232d94cf967ed0a7cca1f8cdf77d1538e866f04258cd90594c"
+    }
+  ],
+  "source_root": "/home/ianblenke/github.com/ianblenke/carnot",
+  "split_counts": {
+    "CAL90": 90,
+    "TEST90": 90,
+    "TRAIN120": 120
+  },
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "weights_loaded_for_inference": false
+  },
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2399266.261118463,
+    "utc_origin": "2026-12-12T18:15:56.495568+00:00"
+  },
+  "task_id": "exp10146-musr-admission",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-12T18:20:05.447125+00:00",
+    "started_at_utc": "2026-12-12T18:15:56.495568+00:00"
+  },
+  "tecp_feature_summary": {
+    "calibration_performed": false,
+    "item_count": 300,
+    "paper": "https://arxiv.org/abs/2509.00461",
+    "sampled_generation_entropy_used": false,
+    "scope": "Vocabulary token entropy on one frozen path."
+  },
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "view_references": {
+    "CAL90": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/CAL90.json",
+      "sha256": "sha256:ca3f00a635bf04a70f1fe97667869c93cc14279567cc9a30a1a1d457b8b1474d"
+    },
+    "TEST90": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/TEST90.json",
+      "sha256": "sha256:b5c5785308bb919bd627861c60a85d8012fe666b64faa842504cfb04f6ed32e7"
+    },
+    "TRAIN120": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/TRAIN120.json",
+      "sha256": "sha256:ae268cee2d326a8d4f2293728ffbe57d21ed0026818b53537d923057149c3e9c"
+    },
+    "full": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/full.json",
+      "sha256": "sha256:240dd29ca4b2258930c1ab91f5397aff3ece1f51e40a3bbc3db5a85f02ee9df0"
+    },
+    "token_traces": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/token_traces.json",
+      "sha256": "sha256:33d9ce2bf146056e75b6fb595938143be8bf546856ae9919268e9e5144bcad5f"
+    }
+  }
+}
