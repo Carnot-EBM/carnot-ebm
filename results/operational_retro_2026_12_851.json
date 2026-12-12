@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.851",
+  "generated_at": "2026-12-12T01:02:09Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 161.5,
+  "experiments_completed": 14,
+  "compute_bound_experiments_count": 5,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10106: Benchmark Carnot's FIRST qualified native Zero-Shift Chunked-1024 (C2:",
+      "duration_minutes": 27.06,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10110: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 25.87,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10109: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 24.97,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10108: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 23.55,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10111: Admit all 600 unexposed span- & high-Subtle severity-labeled RAGTruth/",
+      "duration_minutes": 12.48,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "Milestone 2026.12.851 completed 14 experiments in 161.5 minutes, including 5 compute-bound tasks. The longest listed compute-bound intervals were Exp10106 (27.06 minutes), Exp10110 (25.87 minutes), Exp10109 (24.97 minutes), and Exp10108 (23.55 minutes); their delay causes are unknown. GPU efficiency and DualGPURunner engagement cannot be determined from the supplied evidence.",
+  "bottlenecks_identified": [
+    "The native Zero-Shift benchmark and deterministic dual-pass collections have the longest listed compute-bound intervals. Disk-mtime reconstruction does not separate waiting, model loading, inference, artifact writes, or validation. These tasks are profiling priorities; the evidence does not establish avoidable overhead or the milestone critical path.",
+    "GPU utilization evidence: no data available this milestone; the GPU monitor was unavailable. The locked gpu_idle_on_compute_bound_tasks=false value is preserved, but it does not establish efficient utilization. No GPU-idle bottleneck is asserted; synthesis-only tasks do not require GPU activity.",
+    "Parallel-model counts and runner receipts: no data available this milestone. Dual-pass collection does not establish concurrent model loading, so no failure to engage DualGPURunner is demonstrated."
+  ],
+  "improvements_suggested": [
+    "Write milestone-scoped monotonic start/end receipts with phase durations for waiting, model loading, inference, artifact writes, and validation. Use these receipts instead of disk-mtime inference to select the largest measured cost.",
+    "Record GPU-monitor health and task-scoped utilization samples alongside each compute-bound receipt. Keep unavailable telemetry distinct from observed activity or observed idling.",
+    "Profile repeated deterministic dual-pass collection setup and resume work. If repeated work is measured, reuse compatible prepared inputs or validated completed chunks with hash checks and task isolation. Preserve required passes, fresh-process checks, and reproducibility checks.",
+    "Record concurrent model loads and the actual runner. Use DualGPURunner when multiple models are loaded in parallel; allow single-model inference to use a single GPU. Do not infer model concurrency from a dual-pass task title."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Add phase timing receipts to the native benchmark and deterministic dual-pass collection path to locate measurable overhead.",
+    "Add task-scoped GPU monitoring and record model concurrency plus runner selection so utilization can be assessed.",
+    "Use the phase measurements to remove repeated preparation or resume work where safe, then compare equivalent runs before claiming savings."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The supplied timing excerpt and locked artifact values are the only measurement sources; the artifact retains its pre-filled precision. Estimated savings remain unmeasured; the required integer field uses a conservative zero, not a measured absence of potential gains. Full experiment-range evidence, research acceptance counts, and model-concurrency evidence are unavailable, so the narrative marks these limits explicitly."
+}

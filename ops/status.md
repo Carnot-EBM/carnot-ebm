@@ -20869,3 +20869,13 @@ The [retrospective](../results/operational_retro_2026_12_850.json) records 13 co
 Validation: artifact structure, locked-field preservation, append-only history, protected-file hashes, and whitespace lint passed. The timing fallback suite failed in historical-data cases because reconstruction returned empty experiment lists. The repository-wide spec audit found missing requirement references in unchanged tests. Reconciliation reported stale architecture metadata. No runtime E2E scenario from ops/e2e-test-plan.md applies to this artifact and documentation update.
 
 The full reconciliation command finished with failures on the existing documentation-freshness and spec-reference checks.
+
+### Milestone 2026.12.851 — operational retrospective
+
+- The operational review is complete in `results/operational_retro_2026_12_851.json`; all locked fields remain unchanged.
+- Compute-bound delay causes, GPU efficiency, and parallel-model runner engagement remain unverified. Prioritize phase receipts and task-scoped telemetry before tuning repeated collection work.
+- Proposed tooling remains a recommendation. This documentation update changes no implementation or capability requirements.
+
+Validation: artifact structure, unchanged locked fields, append-only history, protected-file hashes, and whitespace checks passed. The existing timing-fallback tests failed on historical reconstruction cases in unchanged code. The repository-wide spec check failed because unchanged tests lack requirement references. No runtime end-to-end scenario in `ops/e2e-test-plan.md` applies to this artifact and documentation update.
+
+The reconciliation command finished with failures for existing architecture-document freshness and missing test requirement references.

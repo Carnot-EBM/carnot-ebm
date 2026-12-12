@@ -8278,3 +8278,10 @@ The reconstructed wall time was 134.8 minutes for 14 experiments, including 5 co
 - theme: Execution cost of deterministic dual-pass Zero-Shift collection and missing runtime telemetry.
 - key result: Exp10096 and Exp10095 were the longest listed compute-bound jobs at 21 minutes each, ahead of Exp10094 at 19 minutes. The evidence cannot explain their runtime, establish GPU efficiency, or show a parallel-model runner failure. Direct phase receipts and task-linked GPU/runner records are the next tooling priorities. See the [execution review](../results/operational_retro_2026_12_850.json).
 - acceptance: no data available this milestone; counts of criteria met and total criteria were not supplied.
+
+### Milestone 2026.12.851
+
+- exp_range: exp10106-exp10111 (bounds of the supplied timing excerpt only; the full milestone range is unavailable).
+- theme: Operational timing review of the native Zero-Shift benchmark and deterministic dual-pass collection work.
+- key result: Recorded 161.5 minutes across 14 experiments, including 5 compute-bound tasks. Their longest listed intervals lack phase attribution. GPU efficiency and parallel-model runner use cannot be assessed; no data available this milestone for those checks.
+- acceptance: unknown/unknown criteria met; no data available this milestone for research acceptance counts. Timing completion does not establish research acceptance.
