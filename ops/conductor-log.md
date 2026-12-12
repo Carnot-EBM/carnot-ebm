@@ -24569,3 +24569,8 @@ code |
 | 2026-12-12 05:53 UTC | Exp10122: Collect TAUTOLOGY-clean deterministic du | OK | 101 passed, 1 warning in 272.19s (0:04:32) |
 | 2026-12-12 06:38 UTC | Exp10123: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 171.01s (0:02:51) |
 | 2026-12-12 07:16 UTC | Exp10124: Collect TAUTOLOGY-clean deterministic du | OK | 97 passed, 1 warning in 170.08s (0:02:50) |
+| 2026-12-12 07:19 UTC | Exp10125: Admit all 900 unexposed cais/mmlu items  | GATE_BLOCK | gate-unsat(final): 1 of 4 gate(s) failed; first failure: exp10123-mmlu-logits-b.mmlu_logits_b_ready_score (actual=0.0 == expected=1) |
+| 2026-12-12 07:21 UTC | Exp10126: Fit and seal 30 prospective cais/mmlu it | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10125-mmlu-admission) |
+| 2026-12-12 07:21 UTC | Exp10127: Run TAUTOLOGY-clean causal delayed-block | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10125-mmlu-admission) |
+| 2026-12-12 07:21 UTC | Exp10128: Authenticate Exp10126/Exp10127 seals, op | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10125-mmlu-admission, exp10126-mmlu-prospective-energy, exp10127-mmlu-shifted-self-learning) |
+| 2026-12-12 07:21 UTC | Exp10129: Execute SHA256-authenticated, read-only | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10128-mmlu-decision-audit) |
