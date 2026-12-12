@@ -24567,3 +24567,4 @@ code |
 | 2026-12-12 04:28 UTC | Exp10120: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 97 passed, 1 warning in 62.85s (0:01:02) |
 | 2026-12-12 05:03 UTC | Exp10121: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 98 passed, 1 warning in 130.68s (0:02:10) |
 | 2026-12-12 05:53 UTC | Exp10122: Collect TAUTOLOGY-clean deterministic du | OK | 101 passed, 1 warning in 272.19s (0:04:32) |
+| 2026-12-12 06:38 UTC | Exp10123: Collect TAUTOLOGY-clean deterministic du | OK | 96 passed, 1 warning in 171.01s (0:02:51) |
