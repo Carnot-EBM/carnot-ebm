@@ -20916,3 +20916,12 @@ The reconciliation command finished with failures for existing architecture-docu
 The operational retrospective is saved in `results/operational_retro_2026_12_853.json`. It retains all locked fields, including the supplied GPU-idle value. That value does not establish efficient GPU use because monitoring is unavailable. Exp10133 and Exp10138 are the listed compute tasks to profile; elapsed times alone do not explain their costs. Concurrent model count and runner choice are unknown. Next tooling priorities are phase timing, task-linked GPU/model/runner records, and dependency measurements before scheduling changes. Acceptance criteria and the full executed experiment range were not supplied.
 
 Validation: artifact readback, locked-field preservation, append-only history, protected-file hashes and whitespace checks passed. Document-guard tests passed. Timing-fallback tests failed on historical reconstruction cases in unchanged code. The global spec audit failed on missing requirement references in unchanged tests. Reconciliation timed out during documentation freshness after reporting the existing stale architecture document. No runtime E2E scenario in `ops/e2e-test-plan.md` applies to this artifact and documentation update.
+
+
+## 2026-12-12 — Execution review for milestone 2026.12.854
+
+Working: `results/operational_retro_2026_12_854.json` preserves the locked milestone timings and records the limits of their interpretation. The retrospective and research-log entry report execution costs without inferring research acceptance.
+
+Next: collect direct phase timings for collection and fitting, restore task-linked GPU/model/runner observations, and profile synthesis CPU/file-I/O costs. GPU efficiency, DualGPURunner compliance, duration causes, and potential savings remain unknown from the supplied data.
+
+Validation: final artifact readback, locked-field preservation, append-only records, protected-file hashes, document-guard unit tests, scoped spec traceability, and whitespace checks passed. The global spec audit failed on missing requirement references in unchanged tests. The bounded reconciliation run timed out during documentation freshness after reporting the existing stale architecture document. No runtime scenario in `ops/e2e-test-plan.md` applies to this artifact and documentation update; the end-to-end record check opened the final JSON and verified its linked research-log entry.

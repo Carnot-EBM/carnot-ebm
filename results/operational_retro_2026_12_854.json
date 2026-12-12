@@ -1,0 +1,59 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.854",
+  "generated_at": "2026-12-12T19:38:01Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 60.7,
+  "experiments_completed": 8,
+  "compute_bound_experiments_count": 2,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10145: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 19.85,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10147: Fit and seal 31 prospective TAUR-Lab/MuSR item arms (11 in-domain incl",
+      "duration_minutes": 18.35,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10153: Pre-seal 600 strictly unexposed length-matched unique-document HaluEva",
+      "duration_minutes": 5.03,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10143: Qualify 12-task V854 contract with read-only historical_contract_input",
+      "duration_minutes": 4.66,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10146: Admit all 300 unexposed TAUR-Lab/MuSR long-context items from Exp10145",
+      "duration_minutes": 4.15,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The locked timing record covers 60.7 minutes and 8 completed experiments, including 2 compute-bound tasks. Exp10145 took 19.85 minutes and Exp10153 took 5.03 minutes; their phase costs were not supplied. GPU monitoring was unavailable, leaving utilization efficiency and parallel-model runner use unknown.",
+  "bottlenecks_identified": [
+    "Exp10145 is the longest listed compute-bound task at 19.85 minutes. Its dual-pass collection workload is a profiling priority; the data does not explain the duration.",
+    "Exp10147 took 18.35 minutes as synthesis-only work. This is another profiling priority, but its fitting, sealing, and orchestration costs are not separated; GPU inactivity would be expected.",
+    "File-modification-time reconstruction supplies elapsed intervals without phase or dependency traces. The supplied data cannot identify queue delays, overlapping work, or the milestone critical path.",
+    "GPU utilization and concurrent-model runner evidence: no data available this milestone. Missing observations prevent an efficiency assessment or a finding of DualGPURunner noncompliance."
+  ],
+  "improvements_suggested": [
+    "Write task-linked monotonic start/end events and phase spans for setup, collection or fitting, validation, artifact writes, and waits. Keep direct execution timings separate from file-mtime reconstruction.",
+    "Capture process-linked GPU samples for compute-bound tasks, including explicit sampler availability, loaded-model overlap, device assignment, and runner identity. Preserve unknown utilization when monitoring fails.",
+    "Check DualGPURunner engagement only when concurrent model loading is confirmed. A single-model inference task can correctly use one GPU.",
+    "Add opt-in CPU and file-I/O profiles for fitting and sealing work like Exp10147. Use the measured hotspot to choose an optimization, then compare elapsed time with unchanged validation requirements."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument future collection and fitting jobs with phase receipts, using Exp10145 and Exp10147 as the workload priorities. Optimize the largest measured phase before changing scheduling.",
+    "Restore task-linked GPU monitoring and record model concurrency plus runner identity so compute efficiency can be checked from evidence.",
+    "Profile synthesis fitting and sealing to find avoidable CPU, file-I/O, or repeated-work costs; confirm any proposed reduction with a matched timing comparison."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "The locked gpu_idle_on_compute_bound_tasks=false flag is preserved; absent monitoring cannot establish efficient GPU use. Concurrent-model counts and DualGPURunner engagement have no data available this milestone, so compliance remains unknown. The required savings estimate is 0 as an unquantified placeholder; timing completion also does not establish research acceptance."
+}

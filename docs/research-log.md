@@ -8301,3 +8301,13 @@ The reconstructed wall time was 134.8 minutes for 14 experiments, including 5 co
 - theme: Find execution costs while preserving uncertainty about GPU efficiency.
 - key result: Exp10133 and Exp10138 head the compute timing list. Missing phase records prevent a cause finding; GPU efficiency and parallel-model runner compliance have no data available this milestone.
 - acceptance: no data available this milestone (M/N criteria met were not present in the supplied data).
+
+
+### Milestone 2026.12.854
+
+- exp_range: exp10143-exp10153 (lowest and highest identifiers in the supplied timing entries; the full executed range is unavailable).
+- theme: Measure the execution cost of dual-pass collection and prospective fitting before selecting optimizations.
+- key result: Exp10145 led compute execution at 19.85 minutes; Exp10153 took 5.03 minutes. Exp10147 used 18.35 minutes for synthesis. The timing data does not identify the causes of these durations.
+- acceptance: unknown/unknown criteria met — no data available this milestone for criteria met or total criteria.
+
+GPU utilization and parallel-model runner engagement have no data available this milestone. The review therefore cannot establish GPU efficiency or a DualGPURunner failure. The next tooling changes should record phase costs, task-linked GPU samples, model concurrency, and CPU/file-I/O profiles for synthesis fitting. These are profiling proposals; their time savings remain unquantified. See the [operational artifact](../results/operational_retro_2026_12_854.json).
