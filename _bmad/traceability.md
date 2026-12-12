@@ -1,6 +1,29 @@
 # Carnot — Traceability Matrix
 
-**Last Updated:** 2026-12-10 (V848 contract repair)
+**Last Updated:** 2026-12-12 (V853 contract repair)
+
+## 2026-12-12 UTC — V853 prompt escaping repair
+
+`REQ-V853-CONTRACT-1` and `SCENARIO-V853-CONTRACT-1` bind the corrected active
+roadmap to byte-identical embedded YAML, current SHA256 pins and the full task
+digest. `v853_contract_evidence.authority` escapes only raw configured literals,
+preserves already escaped prompts, and rejects malformed nesting and unknown
+fields even with matching task hashes. Seven new prompt controls reproduce the
+original pin/parity failure, valid-prompt rejection and malformed-prompt acceptance.
+The original 39 contract tests remain byte-identical and pass alongside them.
+`REQ-V853-CONTRACT-3` and `REQ-V853-CONTRACT-5` qualify all ten gates, 279/279
+statements with zero exclusions, and real cold replay, adversarial verification and strict row checks
+on the 588045-byte primary (`contract_ready_score=1`). E2E-018/021 and
+`REQ-CONDUCTOR-FIXGATE-1` checks pass all 35 cases; conductor and historical input
+bytes are unchanged. The intentional E2E plan edit was reviewed independently of
+two unattributed pytest mutation markers; review receipts are retained in
+`/tmp/carnot-v853-authored-doc-markers/`.
+`REQ-V853-CONTRACT-6` records both historical-bundle and full-suite timeouts in the
+120-second health run without affecting readiness. Global spec tracing retains
+1141 existing missing references, so whole-repository health/coverage are not
+qualified. Reconciliation also reports the existing architecture date of
+2026-10-11. Receipts:
+`results/raw/experiment_10131_v853_contract/invocations/1797070056156844813/`.
 
 ## 2026-12-10 UTC — V848 prompt escaping repair
 

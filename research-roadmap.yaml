@@ -802,7 +802,7 @@ tasks:
     \ evaluator_vault_unopened=true) under openspec/capabilities/v853-mmlu-logits-b-10133/spec.md. Save 30 raw float32 .npy\
     \ pairs, HalluField multi-temperature T in [0.5, 1.0, 2.0] energy/entropy stability features (2509.10753), top-5 rank-gap\
     \ vectors (2612.12950), and sidecar atomic checkpoint resume (0.0 diff). Prove <=1e-12 numerical parity vs diagnostic\
-    \ Exp10123. Emit structured dict spot_check_max_abs_logit_error={measured, comparison, evidence_reference}, stamp milestone==\"\
+    \ Exp10123. Emit structured dict spot_check_max_abs_logit_error={{measured, comparison, evidence_reference}}, stamp milestone==\"\
     2026.12.853\" on every gpu_telemetry row, forbid any flag_count==0 override on verifier_check, and unit-test BOTH completed\
     \ (model_load_no_generation) and blocked_* (blocked_no_run) payloads plus info-only flag_count=1/max_severity=0 passing\
     \ verifier_check.\n\nVALIDATION GATE POLICY (operator decision 2026-11-30; gate_policy = current_milestone_only_v1):\n\
@@ -852,8 +852,8 @@ tasks:
       and resume diff, 100.0 percent owned coverage, and passed 10 of 11 gates. It disqualified solely because python/carnot/reporting/mmlu_logits_b_10123.py:963-966
       appended ''and report["flag_count"] == 0'' on top of unified verifier_check(...), rejecting a single benign severity=''info''
       notice (max_severity=0, warning_count=0, critical_count=0) triggered by bare float spot_check_max_abs_logit_error=0.0.
-      Exp10133 applies Error Lifecycle Step 6 mechanically: (1) emit structured dict spot_check_max_abs_logit_error={measured,
-      comparison, evidence_reference} matching passed Shards A (Exp10122) and C (Exp10124); (2) invoke unified verifier_check(report,
+      Exp10133 applies Error Lifecycle Step 6 mechanically: (1) emit structured dict spot_check_max_abs_logit_error={{measured,
+      comparison, evidence_reference}} matching passed Shards A (Exp10122) and C (Exp10124); (2) invoke unified verifier_check(report,
       timed_out, exit_code) with NO extra flag_count==0 check; (3) assert in owned unit tests that an info-only report with
       flag_count=1, max_severity=0, warning_count=0, critical_count=0, exit_code=1 PASSES verifier_check; and (4) prove <=1e-12
       numerical parity against diagnostic Exp10123.'

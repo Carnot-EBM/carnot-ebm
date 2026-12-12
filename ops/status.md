@@ -1,6 +1,24 @@
 # Carnot — Operational Status
 
-**Last Updated:** 2026-12-12 (Milestone 2026.12.853 research plan proposed)
+**Last Updated:** 2026-12-12 (V853 contract repair qualified)
+
+## 2026-12-12 UTC — V853 contract repair qualified
+
+Fixed double escaping in the V853 prompt validator and aligned the design's
+embedded YAML and V853 manifest pins/task digest with the already corrected active
+queue. Current queue pin is `sha256:e38013ecb62c5ef939be8e9b30d3d6662099e9576af1c3263e3c81e41967b5f8`;
+current design pin is `sha256:c21bfa0516a70e78ce0683daec5c7e56ae49c05cce08199051197781279bdb14`.
+All 46 current tests and 35 separate E2E/fix-erasure tests pass. All ten owned
+gates pass with 279/279 statements covered and zero exclusions. The real runner
+published `results/experiment_10131_v853_contract.json` (588045 bytes,
+`contract_ready_score=1`, `sha256:e52818659dcdb7837fdc83a5bd4c505dc5bc1c4ae0106ee0add42374e21c5c93`)
+after final cold replay, adversarial verification and strict row checks.
+Original tests, conductor bytes and historical inputs remain unchanged.
+The 120-second health run timed out in both the historical bundle and full Python
+suite; whole-repository tests and coverage remain unverified. Scoped tracing
+passes; the global spec audit retains 1141 existing missing references, and
+reconciliation reports the existing architecture date of 2026-10-11. Receipts:
+`results/raw/experiment_10131_v853_contract/invocations/1797070056156844813/`.
 
 ## 2026-12-12 UTC — Milestone 2026.12.853 research plan proposed
 

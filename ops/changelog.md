@@ -1,5 +1,26 @@
 # Carnot — Changelog
 
+## 2026-12-12 UTC — Repair V853 contract prompt validation
+
+- Escape raw configured literals once, preserve already escaped prompts, and
+  reject malformed nesting and unknown formatting fields. Align embedded design
+  YAML and V853 SHA256 pins, task digest and manifest checksum with the corrected
+  active queue, preserving its existing edits and all historical inputs.
+- Add seven regression cases; all 39 original contract tests remain unchanged.
+  All 46 current tests and 35 E2E-018/021/fix-erasure cases pass. All ten owned
+  gates pass with 279/279 statements covered and zero exclusions; Ruff, strict
+  mypy, scoped spec tracing, roadmap gate/harness checks and canonical URL lint pass.
+- Republish the 588045-byte Exp10131 primary with `contract_ready_score=1` after
+  real outside-checkout replay, adversarial verification and strict row checks.
+  Receipts: `results/raw/experiment_10131_v853_contract/invocations/1797070056156844813/`.
+  The 120-second historical health run records two timeouts; whole-repository
+  tests/coverage remain unverified. Global spec tracing retains 1141 existing gaps;
+  reconciliation reports the existing architecture date of 2026-10-11.
+- Reconcile the spec, traceability and E2E plan. The E2E plan was an intentional
+  agent-authored edit during pytest, so its two unattributed mutation markers were
+  reviewed and archived in `/tmp/carnot-v853-authored-doc-markers/` without reverting
+  the document. `scripts/research_conductor.py` remains byte-identical.
+
 ## 2026-12-12 UTC — Plan milestone 2026.12.853 (Exp10131–Exp10142)
 
 - Triggered by user instruction to plan the next research milestone after `2026.12.852` completed (`results/operational_retro_2026_12_852.json`, `sha256:a6fb01c3d49956579cd8f3f6da139b25d112f283fb1eacdd2e098f963ed7b21d`, `experiments_completed=9`, `110.4 min`).

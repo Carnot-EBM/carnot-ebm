@@ -1,5 +1,18 @@
 # Carnot — E2E Test Plan
 
+## V853 prompt escaping regression qualification
+
+For `SCENARIO-V853-CONTRACT-1`, run
+`tests/python/test_v853_contract_10131.py` and
+`tests/python/test_v853_prompt_escaping.py`. Require exact corrected queue/design
+parity, current SHA256 pins and task digest, raw/already escaped literal acceptance,
+and rejection of malformed nesting and unknown fields even with matching hashes.
+Run the real Exp10131 runner, require all ten owned gates, 100% statements with
+zero exclusions in its two modules and CLI, and cold replay plus strict row and
+adversarial verification of the final primary. Preserve every original assertion,
+historical input bytes and conductor bytes; run E2E-018/021 and fix-erasure tests.
+Record bounded whole-repository health separately from current qualification.
+
 ## Historical source and coverage isolation regressions
 
 For `SCENARIO-REPORT-8406-RETAINED-INPUTS`,
@@ -27,7 +40,7 @@ original manifest keys/bytes and private historical-root isolation active.
 Require 100% statements with zero exclusions across the affected contracts/capstones
 and real CLI children, plus unchanged E2E-018/021 and fix-erasure checks.
 
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-12
 
 ## E2E Test Strategy
 
