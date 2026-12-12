@@ -24602,3 +24602,5 @@ code |
 | 2026-12-12 18:54 UTC | Exp10148: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 23.84s |
 | 2026-12-12 18:56 UTC | Exp10149: Authenticate Exp10147/Exp10148 seals, op | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
 | 2026-12-12 18:59 UTC | Exp10150: Measure 3rd-family native Zero-Shift Chu | GATE_BLOCK | gate-unsat(final): 1 of 4 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
+| 2026-12-12 19:01 UTC | Exp10151: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
+| 2026-12-12 19:03 UTC | Exp10152: Execute SHA256-authenticated, read-only | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10149-musr-decision-audit, exp10150-musr-c2-complete-cost, exp10151-musr-rust-parity) |
