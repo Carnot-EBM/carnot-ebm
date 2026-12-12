@@ -24601,3 +24601,4 @@ code |
 | 2026-12-12 18:40 UTC | Exp10147: Fit and seal 31 prospective TAUR-Lab/MuS | OK | 90 passed, 1 warning in 20.28s |
 | 2026-12-12 18:54 UTC | Exp10148: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 23.84s |
 | 2026-12-12 18:56 UTC | Exp10149: Authenticate Exp10147/Exp10148 seals, op | GATE_BLOCK | gate-unsat(final): 1 of 3 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
+| 2026-12-12 18:59 UTC | Exp10150: Measure 3rd-family native Zero-Shift Chu | GATE_BLOCK | gate-unsat(final): 1 of 4 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
