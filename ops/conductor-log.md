@@ -24599,3 +24599,4 @@ code |
 | 2026-12-12 17:59 UTC | Exp10145: Collect TAUTOLOGY-clean deterministic du | OK | 99 passed, 1 warning in 170.25s (0:02:50) |
 | 2026-12-12 18:22 UTC | Exp10146: Admit all 300 unexposed TAUR-Lab/MuSR lo | OK | 108 passed, 1 warning in 34.80s |
 | 2026-12-12 18:40 UTC | Exp10147: Fit and seal 31 prospective TAUR-Lab/MuS | OK | 90 passed, 1 warning in 20.28s |
+| 2026-12-12 18:54 UTC | Exp10148: Run TAUTOLOGY-clean causal delayed-block | OK | 99 passed, 1 warning in 23.84s |
