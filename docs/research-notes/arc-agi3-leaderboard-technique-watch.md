@@ -976,3 +976,15 @@ Neither mechanism requires game-source access or per-game hardcoding. These meas
 
 - **Tufa Labs — new Flash-Next training/quantization diagnostic; (b), general-purpose, requiring neither source access nor per-game rules.** Training dense and expert LoRA adapters produced an uncertain BF16 improvement (**39.47%→41.21%**); the same checkpoint requantized to NVFP4 scored **37.61%→36.64%**. Quantization displaced expert weights **28×** farther than training updates, although this does not establish that rounding erased a real gain. Under a simulated shared Kaggle clock, the trained checkpoint performed worse (**p=0.0009**). [Analysis](https://tufalabs.ai/research/arc-prize-2026-post-training/)
 
+## 2026-12-12 14:31 UTC -- NEW
+
+- **NVARC3 — newly located recovery for truncated reasoning; (b), general-purpose, requiring no game-source access or per-game hardcoding.** A secondary code analysis reports that replies truncated before producing a tool call receive an explicit reasoning closure, followed by a **3,072-token continuation of the same assistant message**. Calls hitting the output limit fell **2.28%→0.12%**; an isolated gameplay gain wasn’t established. [Code analysis](https://halleywiki.com/blog/machine-learning/learn-from-kaggle/kaggle-arc-agi-3-2026-solutions/)
+
+  **POSSIBLE CARNOT LEVER:** Recover token-capped generator attempts through bounded continuations, retaining verifier checks before execution.
+
+- **NVARC3 — newly located failed-program guard; (b), general-purpose, requiring no game-source access or per-game hardcoding.** The same analysis describes **AST-normalized fingerprints** for Python snippets causing RESET, death, no change, memory exhaustion or timeout. A repeated snippet is blocked once within that level; immediate identical resubmission explicitly overrides the block. No isolated score gain is reported. [Code analysis](https://halleywiki.com/blog/machine-learning/learn-from-kaggle/kaggle-arc-agi-3-2026-solutions/)
+
+  **POSSIBLE CARNOT LEVER:** Fingerprint failed probe programs so cosmetic edits cannot silently repeat costly experiments.
+
+- **xz — newly located speculative-decoding memory optimization; (b), general-purpose, requiring no game-source access or per-game hardcoding.** Stores **one committed recurrent state per session**, then lazily replays accepted drafts using a chunked matrix update, replacing per-draft state snapshots. At **37 concurrent sessions**, reported Gated DeltaNet processing fell **7.37→3.30 ms per step**. This is a serving measurement, without an isolated gameplay gain. [Writeup, §2.1](https://github.com/xz259/arc-prize-2026-solutions/blob/main/arc3/docs/writeup.md#21-throughput), [implementation](https://github.com/xz259/arc-prize-2026-solutions/blob/main/vllm/stage2/rollback.py).
+
