@@ -1,0 +1,4443 @@
+{
+  "MODEL_SPECS": [],
+  "code_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/musr_rust_parity_10160.py",
+      "sha256": "sha256:2441e18caecfa5d863046958c822a74e9be90bd85244eceb06860f5cef6e4108"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+      "sha256": "sha256:a6b048f1f40f7cc53fca16c32485ce69050213296fe5be0e48596610bb45c6b1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_musr_rust_parity_10160.py",
+      "sha256": "sha256:a36e2311d1651440311746a803b8e4134fc9e6c9a9d5fa34e1d37b0d1167ea54"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/openspec/capabilities/v855-musr-rust-parity-10160/spec.md",
+      "sha256": "sha256:2b4b31424a8b4f6b30e8a97b31502ccfa6f5f3cd7ed1b0e8f53425c5ea16254b"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/bin/contrastive_energy_10160.rs",
+      "sha256": "sha256:7fbe33b0b1c5fe59a0270b5bf577f0501a4ea39d271f35f0da311ab36e6d199a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/crates/carnot-core/src/bin/contrastive_energy_10139.rs",
+      "sha256": "sha256:ae06a13aaf1f5337368627eb6ea518f8b7c5a1903130b0a277be915e3ff1064d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/mmlu_rust_parity_10139.py",
+      "sha256": "sha256:709e90e1e32c031de0046520e562e704995bdad060d00183a0f5aa9c03e4d86d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10139_v853_mmlu_rust_parity.py",
+      "sha256": "sha256:a140f7f232cdeee7f2dfd557d941e6ec6cc77ee12259e6f76f16efd23f776759"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/tests/python/test_v853_mmlu_rust_parity_10139.py",
+      "sha256": "sha256:43a35fc5af49b6f599ee01fa3a583743de8867001a4a8b9feb2cdfcf34b27577"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/python/carnot/reporting/historical_contract_inputs.py",
+      "sha256": "sha256:80792d39d2a0d069f87c8dd14d86dfdcd8a793c5c344ce57cb2b49179bb03c6c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/scripts/research_conductor.py",
+      "sha256": "sha256:436652370b4e8c40b30de1131c01545b9a510ae939df66414748fbf6bc6b0dbb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/ops/status.md",
+      "sha256": "sha256:62a653f4ce52918f868c372529128f78bd26a0399da2612845f445c4bf7d8430"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/ops/changelog.md",
+      "sha256": "sha256:7009a997fe4d30d051868f59ec9fdbbd40f90e457a046a4e8ae4816bf369352f"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/_bmad/traceability.md",
+      "sha256": "sha256:38610610d79d0ddbf6277f3f6ac9b3866585fb29b60bc12d72f0310bb5441800"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10157_v855_musr_prospective_energy.json",
+      "sha256": "sha256:8925fb1292f058a6e2e1cc01366f945f5a5db8337919f10b15eb9922294a49b3"
+    }
+  ],
+  "decision_agreement_exact": true,
+  "decision_agreement_rate": 1.0,
+  "descriptive_speedup_summary": {
+    "native_process_s": 0.21490511717274785,
+    "python_batch_s": 0.10758068040013313,
+    "timing_is_gate": false
+  },
+  "duration_s": 174.31537411920726,
+  "evaluator_vault_unopened": true,
+  "experiment_id": 10160,
+  "gate_check_summary": [
+    {
+      "importers": [],
+      "name": "ast_importers",
+      "passed": true,
+      "tested": [
+        "tests/python/test_musr_rust_parity_10160.py"
+      ]
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_10160",
+        "--features",
+        "serde_json/float_roundtrip"
+      ],
+      "exit_code": 0,
+      "name": "cargo_build",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_build.stderr",
+        "sha256": "sha256:68e79362d296f0daa297b8fae6ba1b1e8b9b0e729ae5b41e7b8d549bc270c5b0"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_build.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11539399577304721
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_10160",
+        "--features",
+        "serde_json/float_roundtrip"
+      ],
+      "exit_code": 0,
+      "name": "cargo_test",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_test.stderr",
+        "sha256": "sha256:13e7e2f15558f4d3dd2789039a07fccd7965f530ce0a6a4a522f0ba85b20715b"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_test.stdout",
+        "sha256": "sha256:239dfcb8ace1b7f3dc3b97ac1223dbd41f9449779ea108600f61dd30bb72ad0f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11538320500403643
+    },
+    {
+      "argv": [
+        "env",
+        "RUSTC_WORKSPACE_WRAPPER=clippy-driver",
+        "cargo",
+        "rustc",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_10160",
+        "--features",
+        "serde_json/float_roundtrip",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "name": "cargo_clippy",
+      "passed": true,
+      "scope": "clippy-driver -D warnings on the owned binary; exact package clippy runs in health_run",
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_clippy.stderr",
+        "sha256": "sha256:b4806fc1d083e269f938f965d81754b5fba69a615937c6c798561c2160977cff"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/cargo_clippy.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.11441643023863435
+    },
+    {
+      "argv": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2021",
+        "crates/carnot-core/src/bin/contrastive_energy_10160.rs"
+      ],
+      "exit_code": 0,
+      "name": "rustfmt",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/rustfmt.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/rustfmt.stdout",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.03215538011863828
+    },
+    {
+      "argv": [
+        "env",
+        "COVERAGE_FILE=/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/coverage",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--include=python/carnot/reporting/musr_rust_parity_10160.py,scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+        "-m",
+        "pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_musr_rust_parity_10160.py"
+      ],
+      "exit_code": 0,
+      "name": "owned_pytest",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/owned_pytest.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/owned_pytest.stdout",
+        "sha256": "sha256:86312dd8f8474dd6254b228e6510744c61d9f1d27b9698dea86b45b9b19cd474"
+      },
+      "timed_out": false,
+      "wall_time_s": 66.82785407174379
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python/carnot/reporting/musr_rust_parity_10160.py",
+        "scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+        "tests/python/test_musr_rust_parity_10160.py"
+      ],
+      "exit_code": 0,
+      "name": "ruff",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/ruff.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/ruff.stdout",
+        "sha256": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06406420888379216
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python/carnot/reporting/musr_rust_parity_10160.py",
+        "scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+        "tests/python/test_musr_rust_parity_10160.py"
+      ],
+      "exit_code": 0,
+      "name": "format",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/format.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/format.stdout",
+        "sha256": "sha256:eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06443520588800311
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--config-file=/dev/null",
+        "--strict",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "python/carnot/reporting/musr_rust_parity_10160.py",
+        "scripts/experiments/experiment_10160_v855_musr_rust_parity.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/mypy.stderr",
+        "sha256": "sha256:7e8d701e15061b0e9a0dda89e1f9efa18bd1b9f2645e8367af04cb7cb07bc4b9"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/mypy.stdout",
+        "sha256": "sha256:f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.6654997002333403
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/check_spec_coverage.py",
+        "tests/python/test_musr_rust_parity_10160.py",
+        "crates/carnot-core/src/bin/contrastive_energy_10160.rs"
+      ],
+      "exit_code": 0,
+      "name": "spec",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/spec.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/spec.stdout",
+        "sha256": "sha256:6644208cd27e4922e3d0a384c76d7ab391526c4699a11e15ca8d08878d4ad867"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.031671482138335705
+    },
+    {
+      "argv": [
+        "env",
+        "RUSTC_BOOTSTRAP=1",
+        "rustc",
+        "--edition=2021",
+        "-Zunpretty=ast-tree",
+        "crates/carnot-core/src/bin/contrastive_energy_10160.rs"
+      ],
+      "exit_code": 0,
+      "name": "rust_ast",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/rust_ast.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/checks/logs/rust_ast.stdout",
+        "sha256": "sha256:cd59a72055b5f716dd99592cfb0af1a071c82844851b6dd6206e5f017b0c94b8"
+      },
+      "timed_out": false,
+      "unsafe_block_count": 0,
+      "wall_time_s": 0.21403938299044967
+    },
+    {
+      "index_operation_count": 0,
+      "name": "safety_scan",
+      "panic_operation_count": 0,
+      "passed": true,
+      "unsafe_block_count": 0
+    },
+    {
+      "count": 0,
+      "name": "zero_tautology",
+      "passed": true
+    },
+    {
+      "name": "owned_statement_coverage",
+      "observed": {
+        "excluded": 0,
+        "missing": 0,
+        "per_file": [
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "python/carnot/reporting/musr_rust_parity_10160.py",
+            "statements": 304
+          },
+          {
+            "excluded": [],
+            "missing": [],
+            "path": "scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+            "statements": 17
+          }
+        ],
+        "percent_covered": 100.0
+      },
+      "passed": true
+    },
+    {
+      "hashes": {
+        "_bmad/traceability.md": "sha256:38610610d79d0ddbf6277f3f6ac9b3866585fb29b60bc12d72f0310bb5441800",
+        "crates/carnot-core/src/bin/contrastive_energy_10139.rs": "sha256:ae06a13aaf1f5337368627eb6ea518f8b7c5a1903130b0a277be915e3ff1064d",
+        "ops/changelog.md": "sha256:7009a997fe4d30d051868f59ec9fdbbd40f90e457a046a4e8ae4816bf369352f",
+        "ops/status.md": "sha256:62a653f4ce52918f868c372529128f78bd26a0399da2612845f445c4bf7d8430",
+        "python/carnot/reporting/historical_contract_inputs.py": "sha256:80792d39d2a0d069f87c8dd14d86dfdcd8a793c5c344ce57cb2b49179bb03c6c",
+        "python/carnot/reporting/mmlu_rust_parity_10139.py": "sha256:709e90e1e32c031de0046520e562e704995bdad060d00183a0f5aa9c03e4d86d",
+        "results/experiment_10157_v855_musr_prospective_energy.json": "sha256:8925fb1292f058a6e2e1cc01366f945f5a5db8337919f10b15eb9922294a49b3",
+        "scripts/experiments/experiment_10139_v853_mmlu_rust_parity.py": "sha256:a140f7f232cdeee7f2dfd557d941e6ec6cc77ee12259e6f76f16efd23f776759",
+        "scripts/research_conductor.py": "sha256:436652370b4e8c40b30de1131c01545b9a510ae939df66414748fbf6bc6b0dbb",
+        "tests/python/test_v853_mmlu_rust_parity_10139.py": "sha256:43a35fc5af49b6f599ee01fa3a583743de8867001a4a8b9feb2cdfcf34b27577"
+      },
+      "name": "nonmutation",
+      "passed": true
+    },
+    {
+      "argv": [
+        "env",
+        "--unset=PYTHONPATH",
+        "--chdir=/tmp",
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "-u",
+        "/home/ianblenke/github.com/ianblenke/carnot/scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+        "--cold-replay",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "cold_replay",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/cold/cold_replay.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/cold/cold_replay.stdout",
+        "sha256": "sha256:8934decddfc019ad93eab3319022a1d45c034a3f95e29c91dfb1648f52cb64a3"
+      },
+      "timed_out": false,
+      "wall_time_s": 4.725556361023337
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/adversarial_verify.py",
+        "--json",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "verifier_check",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/qualified/verifier_check.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/qualified/verifier_check.stdout",
+        "sha256": "sha256:bc41d759ba2bf5ce62961423392ee5373c30953362feb321fc1363ca74de2a3e"
+      },
+      "timed_out": false,
+      "verifier_report": [
+        {
+          "artifact": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/candidate.json",
+          "critical_count": 0,
+          "exp_id": 10160,
+          "flag_count": 0,
+          "flags": [],
+          "gate_version": "ae28795667a48450d09996b15d8f355cb9089aa13e59b3469ce270c6da07c901",
+          "honest_verdict": "complete_positive_v855_musr_rust_parity",
+          "loaded": true,
+          "max_severity": -1,
+          "title": "",
+          "warning_count": 0
+        }
+      ],
+      "wall_time_s": 0.2146858382038772
+    },
+    {
+      "argv": [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+        "scripts/verdict_row_consistency_lint.py",
+        "--strict",
+        "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/candidate.json"
+      ],
+      "exit_code": 0,
+      "name": "row_lint",
+      "passed": true,
+      "stderr_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/qualified/row_lint.stderr",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_reference": {
+        "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/qualified/row_lint.stdout",
+        "sha256": "sha256:ee074d5bb8b91ca76fdccddf28bef0972686a2b5f2b4ba3b16b180901e0b938f"
+      },
+      "timed_out": false,
+      "wall_time_s": 0.06417642999440432
+    }
+  ],
+  "gate_policy": "current_milestone_only_v1",
+  "generated_tokens": 0,
+  "head_count": 31,
+  "health_run": {
+    "affects_gate": false,
+    "cap_s": 120,
+    "failed": [
+      "package_clippy",
+      "package_fmt",
+      "historical_e2e",
+      "repository_health"
+    ],
+    "failure_details": [
+      "error: unneeded late initialization",
+      "error: could not compile `carnot-core` (lib) due to 1 previous error"
+    ],
+    "passed": [],
+    "ran": [
+      [
+        "cargo",
+        "clippy",
+        "-p",
+        "carnot-core",
+        "--bin",
+        "contrastive_energy_10160",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "-n0",
+        "-o",
+        "addopts=",
+        "--no-cov",
+        "-q",
+        "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+        "tests/python/test_restricted_decision_audit_8210.py"
+      ],
+      [
+        "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+        "tests/python",
+        "-q"
+      ]
+    ],
+    "receipts": [
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "-p",
+          "carnot-core",
+          "--bin",
+          "contrastive_energy_10160",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 101,
+        "name": "package_clippy",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/package_clippy.stderr",
+          "sha256": "sha256:5c0f45bd00926a89a760be857ffda1d77db0fe7955e19bd985e6ffc78b77d7fd"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/package_clippy.stdout",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.7657350730150938
+      },
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "exit_code": 1,
+        "name": "package_fmt",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/package_fmt.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/package_fmt.stdout",
+          "sha256": "sha256:c606e5502efc33175563a590616fe8b61153ed93f33db40e81f36bc3c0a479c0"
+        },
+        "timed_out": false,
+        "wall_time_s": 0.5655562258325517
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "-n0",
+          "-o",
+          "addopts=",
+          "--no-cov",
+          "-q",
+          "tests/python/test_experiment_7891_v685_authority_lifecycle.py",
+          "tests/python/test_restricted_decision_audit_8210.py"
+        ],
+        "exit_code": -9,
+        "name": "historical_e2e",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/historical_e2e.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/historical_e2e.stdout",
+          "sha256": "sha256:3c2ba573911f514041a2ce1305997c3c2bdb52640281129eaec51c7c01ed02d8"
+        },
+        "timed_out": true,
+        "wall_time_s": 15.036131023894995
+      },
+      {
+        "argv": [
+          "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/pytest",
+          "tests/python",
+          "-q"
+        ],
+        "exit_code": -9,
+        "name": "repository_health",
+        "passed": false,
+        "stderr_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/repository_health.stderr",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout_reference": {
+          "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/health/repository_health.stdout",
+          "sha256": "sha256:e3aacda51df003a85d2c543044d9c4f14628e4e8f751512fba8ef9ea76daf7f4"
+        },
+        "timed_out": true,
+        "wall_time_s": 78.07520024292171
+      }
+    ],
+    "timeouts": [
+      "historical_e2e",
+      "repository_health"
+    ],
+    "wall_time_s": 94.44653921201825
+  },
+  "honest_verdict": "complete_positive_v855_musr_rust_parity",
+  "inference_substrate": "no_model_load_musr_pure_rust_parity_v855",
+  "inference_substrate_class": "no_model_load",
+  "item_count": 300,
+  "kani_discipline_summary": {
+    "checked_bounds": true,
+    "finite_guards": true,
+    "formal_kani_proof": false,
+    "panic_operations": 0,
+    "reference": "https://arxiv.org/abs/2607.01504",
+    "unsafe_blocks": 0
+  },
+  "label_access_count": 0,
+  "max_abs_parity_diff_overall": 2.6645352591003757e-14,
+  "methodology": "All 300 MuSR items and 31 frozen heads use independent native float64 scoring. Public CAL factors supply binary operands. No label files, fitting, or model loads occur. Parity gives no efficacy or speed claim. Kani discipline does not mean formal proof.",
+  "milestone": "2026.12.855",
+  "musr_rust_parity_ready_score": 1,
+  "native_process_s": 0.21490511717274785,
+  "native_receipt": {
+    "argv": [
+      "/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_10160",
+      "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/operands.json",
+      "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/native.json"
+    ],
+    "exit_code": 0,
+    "name": "native_score",
+    "passed": true,
+    "stderr_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/logs/native_score.stderr",
+      "sha256": "sha256:a4183434059f441e1d519db1654c51a062ad2e28f4197553d1a53134784e862c"
+    },
+    "stdout_reference": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/logs/native_score.stdout",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "wall_time_s": 0.21490511717274785
+  },
+  "numerical_diagnostics": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/diagnostics.json",
+    "sha256": "sha256:7d3c499563b30078a7aa8b3e7d8679cd1019b0e25d8235fa396beb156fec2fb4"
+  },
+  "owned_statement_coverage": {
+    "excluded": 0,
+    "missing": 0,
+    "per_file": [
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "python/carnot/reporting/musr_rust_parity_10160.py",
+        "statements": 304
+      },
+      {
+        "excluded": [],
+        "missing": [],
+        "path": "scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+        "statements": 17
+      }
+    ],
+    "percent_covered": 100.0
+  },
+  "parity_summary": {
+    "bbcrc_diff": 0.0,
+    "bcea_diff": 1.7763568394002505e-15,
+    "betting_ecrc_diff": 2.220446049250313e-16,
+    "cic_diff": 3.1086244689504383e-15,
+    "compcrc_diff": 0.0,
+    "cpr_diff": 2.220446049250313e-16,
+    "fst_cp_diff": 3.885780586188048e-15,
+    "geoca_diff": 2.55351295663786e-15,
+    "hallufield_diff": 6.661338147750939e-16,
+    "prob_all_heads_diff": 6.217248937900877e-15,
+    "sc_conformal_diff": 2.6645352591003757e-14,
+    "scope_diff": 0.0,
+    "scrc_i_diff": 2.220446049250313e-16,
+    "shift_jev_diff": 3.9968028886505635e-15,
+    "slice_diff": 7.105427357601002e-15,
+    "tecp_diff": 0.0
+  },
+  "per_unit_rows": [
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8bddae58a75f077e58899e7fd2cdeeaf6d2a1e08859147e6e68ddd8b2f9e4bec",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1b80f0d40b490c83180e020ac298b056c464af3430590a6498d397427df948b5",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a7abf23d6e176988418c4662e95dfbd932f80f07e8d871265a59b52c7ccfca24",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:87dad00984c48370fd8dab704f12521bfbe1d3bb91398a31b435be320a6b5341",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:40b2c4559adb14e8a3e6b556be98b69aa39380773bdb1a6c5d153f1b4e7bf4f6",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:adab5c37b42d092d6a6de4986c9f425318b1af877f839bc6ed7d96a831a7a0ca",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0e57c6688cea3675710f77f443f504fc9b944d2efaaa31411d46c9f50406cc3c",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1c002cf770c1e47bbcdd6abedd59b64754689efc92915937c63645df2d867fcb",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d7dbed6e9100737e517d4cf8ad93ce0b4b6e82ab7c04017e67148368bd56df7a",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c8e27ab3f1b4e54ee330f32157ffc83a74058f4be5a334a872f3348685176877",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4c6b61f2dc428e1a9bc9cb38a82d7f43966dbc40bb384cd8c17d2644be0a3ecf",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4b4d1f213737ad032a728c0d06e20ddc77cf21af74e306b0cd7036347f23da30",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:911f40d3481dcf7884449011c6488387a1957f3ba19027d99d3afacd5a615ca1",
+      "parity_summary": {
+        "prob_all_heads_diff": 9.992007221626409e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:409d7d151613b8f2768040a3031f21c7f7a78e23864455722b4736be876892e9",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fe693e74f2b4bc6ad6171eecfe265c3bc9fbd64f412240911613f9639181b2fc",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:30e817324528a288dead5c16f81981892e5e680cb15f836d6ab3f5fb60888bb5",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:32b4ffafb6d7bd667d1625659756338a09b65dd8de356ad289cedae601127838",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9bbfed15fc5afae2a8de742108229c437204c1abbf77d196f6bcd1f5ddb50e3c",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:40bc2dcb2a020ac324b5132734a80b9f0a189b090f5d323e5f29558464c87fc8",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:927ec1ad1fab52540b69af4cd14b2d8d8591d4c0618e400a0931e4889c1f0437",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:06f4bb248181e2dd6d47ce8c403f5b3088284b480fa89072f55fceb5a02520ca",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c017c8c828de47656917d2a1f659bb71001a7b062ba8ce5762d7e8b20161b59e",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0a805bf296729d8ef3ba810b933220903621dbcc0129ae7206cd1548767698f7",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.106226635438361e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:60818e77ea7dfa91b7bb175715457fcceae87f2191533a288e80e78c5f8d36eb",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6bc03b800887ca20f12068d538b89a519557d4398fac1c12722cf762ad99b1dc",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:eee4a3364ce9010570fd561b0ce367bca8bed9d9b661fd45f4c08b31557a0199",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4f07678e8ae9869e8acdadc28bdeb185c10da3c451f73f71aa81fd53affcbfc2",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.0547118733938987e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:7f5290254d8b7dc3b17df49bb96e7b567170ad63c2e04a5cadaf08260017b35d",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:60b9f05e9772df6da3442817017ce711f28450c7bda24f2515c3a9ffeefaf4c7",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:82946b2357f4b74f7982cb5a3f45d278b0b1d0a6b11aeeb8a6487470d63d4263",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1717dbcabfed030df46775ca521a4bc5502306815ac9289c0ee8f28b06f3c3bc",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:af9880b5351a5d9a02acf258a5b6dfccc0a826e5b7f5244d503bd77c7bd497f5",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2f3d79c50b8cdd688f28a9b209f6e5fe185ab27cdec43dedf5a4a225fcd33ce4",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.1086244689504383e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9f5a885338e4b901fe0cb72acbbeccb22a05a334a6211e3840c0ac29682bfca5",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e3a2bda6bcd3c31f56c11e257dc31ec30ea54a3ffe260f817424a3f14d652c4b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1d5fa4a8ebaa323f26f569085465f8e80affd752ab9d9b576bee411614c2448a",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a1fb354dac8863f9b31869c5d685fd7900e1413646980e7c778010c21aa0f16c",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:304957265cdbc05390fb8ec04e6a637844cb9e13a42df530617b08a68a70f8f4",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4a5973bc0b5653dbc8ddc7502c6736987335a7b85310cb1bcff432f0831c3952",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c163c10448621e5ed1983c48ebcfccbbb178d43664eb1192c4bd76c85a502e30",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.2212453270876722e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:7b839aa87465ab588b4dbbfaf5755e6196e9b16a7fe413b3200c5045d33a44ce",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3646abd65100ad51fea23c0d45dade8ef980ab8eea7461a61eeb9ac83b51e971",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6b4168d97d7fcafbd3802853b110c6b92ed533785687ce4cda07db6123ebbd9b",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ad3cab680b663a08073a51c723b26cb544d3d1a6553a3a2cc880fe822cc9d1d1",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:99270c4a7f3d3ef631e3f20208400c8e5940d041b5dc0dbcfcb8286a936e7be9",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b0419a8fad72e1349466b735afb35f84f6d5bae1afb2f03c30da1227e9dc9f5b",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d7315f97ad74c8a0fa0c49e1c55402800928b336ab30ec2a06212912d8061039",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5908ab529e8da77f5527c517b590c1fb16b7c23b1eca385e25556f511aff9f80",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4715a62717624cde7eacb583112ce4f1d41724c9f0cf8017535db607e68b2875",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0b6ead8675222b0a4dc164881bf133d2a2e45ac97881b6462ec3f2476c151ab2",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d665d75aec5a0071bd57e10ebb05d46b1cd5ab2b65d588a1ddbbdeba356c80de",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ee66eba2807dcc351a1589aa4352e5acd0c2e30e7b12f6ce2cf6b75cd8439c66",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:971ed855858566f634ca10c9e4beda64eba949394bafaf4c910456f698473f56",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f613053dda6618131d32d54e00ae94a094f9d8928220178a02bf5c2d61cb0335",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b96f98c51dae1ab23428868f6de807694590e62984bb4f0e4c2b5de00330128b",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1f4d9513124c3b8a05e63ab3142123c5adc03f423c3ce16b6c7f965489d0a401",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b36e486e1e4faa80b81ad63d740c2c865922161829e7d593f4076f91d37654b1",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.552713678800501e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e22f2a71a9d0274c572919205ddfc032838331b4022e0bbab7d1de9993b8a171",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2ee40a93408240b80722b741e94ab8e0794b9aa1325f12197d57afe2822d0faa",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:03c92f013699ef369d78e10d566a48880c20f8996c754d9df2f0f768a4201f43",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1193e72b8705c2cfb241977238ac15cf76e2a945d8c246ba79d7505c19fa13ff",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6a06a87c0d05b1773488fd82745581058971b063563e88e90d5930d4bc22a0ea",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5b2e8fc03ac8e82627104f5d5c85e595e269377a9483e421924400f31afbc440",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:49a83310bb4127cea34ce107cb472bea5d84e43d216df3837c5949ced2691ee6",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:66d9825c3a52f932ae41bbb67023b658f2123ed0367b9f0618e35262560b5f70",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fb6b3753eca35d636ea0ba606e0cb97c5a54113563895c7a34e91a1064bedc00",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6ac613f970232374f4abaae126f9492798fa34d0aa58c98d5a8a564de1c50d47",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d9ae85115754d7969690a86faaa5dbc54fad94603641f40f185be1f2f6ee5eee",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:658ed146657c596d0d04ed217d1451d47b60cc146f101df2225fcb8b4d41c0f9",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4407a17bb6a686eee5ed95fd83bcb54dee09b4c2821331032084d9acd9a2d490",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:01fd52ac440a1687597a3bd852ea4cb764c60ddffdef686cda33ca79303dc6ff",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:115c50768d4d7b39e6226bb4b3c28ef9c04b168843722f97f00cb4d69f39330b",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6f5707de125e7ffa5483c072b6e6d16736a68829218d9f87332fcb1593047030",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b3074e491e029b204077ea9b2a8bb605a0353be16135a9837f45c827c8cc73b2",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.4432899320127035e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fb5b07879ffa9db5d66ffc4987b47237d66140ee6720e004b8dfd3af277144cc",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:385b385141ec03fd81434a4ba8c5a866c512edb23474a855739ed6f55dfb9077",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:cf0c6045a6ac7a3a7ce222c122386e4300c750af11e3bbaf90e5c904002eb201",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9061653ab6675e6bba8cb7b7b8417f3e1c4b2186218f0c2166c83307c166d3a9",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d581cf8d20cad85f081c10a98b5d7e105310f18e30cc13608ce6e57f83195424",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c24b2b12928bf8d38e346f70332b7fd0ee4bc96216c823d5ca2c86ea0d516cd8",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b52e863d2ccf3f169b06e0e7bca4dffc0010e1311c697a2eb2b43acd2a7ad8fc",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:75661db2e88dd605c4d00fe3f9dae417f346302a1b7411e42dc68f4d918ea872",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fd04a3aef5f16d17f30ff186b1db010a6c3633b074a33635614a7b5eff91ae3f",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b5fdcf32b82cc0d5f4969b3edbe5fff0eaee948d6068ad11edd03f4dad031167",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3fea3d0dfbdeb777bccb6e471d7fc2e18ca8ea879b762631b8d426e960b80d7c",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d5070a496aeb48911a7c68e1baa9028d46fd37fd5bac903f39277b1cf3675d4b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a567fb27a840919c2c270f90ab93ad61624ab1de6b7acbaa78b97ddecf49482e",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:924c4a7e66874ba6f70a380e6b12040e03c852a9ff5d54e843eca35be5589b8f",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e2afebc38f0ffd6ce35de816192162abd87c02a08f40971685be468caa80953f",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.27675647831893e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0ea201d4d901bca2209749ebf7964b7db907e9f2fa7edf004bfaa4c0099c5059",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a5dce31f0d7357f14681aa81d16ea19c0fbbf877d2c382676dbf970164830633",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ee73ae298eccc3acab9099b100fa79427bd652cd2245a80d86254bdc72153d28",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:69601e7f107ff02c16c8d0b00728ff172000c0b4f5e150a36d5b274162619e4f",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:118ed2a91e6fff26cb234497cb9c22caeaf05fd3a00fea861820dd5412962e76",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d55182edf169ff74a465f357d7e7f08cbe3023009f0eb4bc2ef60322c5299ffd",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f4f31b3d6c4ea2991bf0b045b12c979b5f8237bee32758f2efc4a130936041ea",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:25e9ed45c5a63c395f596ec424a50568a8a63208475623e628afd35a96496aa6",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0b5747aa226dd6a853eaa75272ca86fc6f4a9298b260ea26c995d9f93d12979a",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f7ed8df23cd637204d12dffd4ba78e3713c57e23a35b6331a833512d1c839d8a",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.9968028886505635e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2b6cfcf52c152026abd3066ea2270fcd27145aff7e7ea659484f0eb53ca82116",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c5b0328c3647b61e837c72ef7e3b39835753e5d203f7f84291a37f94b3dff1d1",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.27675647831893e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c3e186082930a16e77e27383139116c2d52d2df76f87a56e95062c40ac39d4e8",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0fc1bedd5d96b28eb1b3522a64c91d35278f058bbdf2dc2451af062efa580fe5",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.1086244689504383e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9d85018a332434fc52b0957534e66ed05b8bd0203beeb83a1ec915078f39cf31",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:80d0fe6983d676524fc6c6d384060295281b40e535c4d600ba5a11460d5f8d2b",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0f2905a812f5d55be6c925a7fad42c8e6914908b12a483822c4e3d18c0954470",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a1227e3121a9d27cf75bb4a4c40e56c1eb5bb2b4f1e983a07cacaa088e3c9c19",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.552713678800501e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4491e84e40cb6df98d887f01bf390623b4094dcdaac643a02586cc68d7757fa8",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:51ae442991fa0b95a2ba73f8c92bb45446c443090fc2d3d74bc52eeb8f5e584b",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f64dd95d6600101f36de6d476bd1633f4d9f5bad3843632f674894af6a412736",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.329070518200751e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4701fa3e84335933553c903bb44f0019fa7aca1cc5b50c338f1ab22e4fc9409c",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.217248937900877e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b69ce68c49401bded9dbb6c2f0adfa507046f7c6886cd3ee10f5c641b502f6ee",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.329070518200751e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8f2385cae2ac7e2caa705ee63e91264165c74c7066fe22e99e5df31b5bda97f7",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e592229c076ed78305bed3cea5b73bd73f720df5cdc0ddf2ea22f52c072201ae",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:40087014c062c075732c44fba951da326fc5462447410dcfb0b8c07bf259ad70",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1e65b72d8c4ba77dd9f54074a2a60008df9b6372c62dc2862fa067886ea9f4ea",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:096fcefacc892f2aa255b0ec24b3d337f6e73cf658fc7d7dac017726fd46419f",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e74b21dab49c9fd0adb9a8a7ee56b8459e9a24d43d4b429d51d90e3d927758dd",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:74ace1d3efe53b0959cebb34535a08433a8049fd097b83f343ff77260471212f",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:652fd8eb5204585bb5be6291550797e248f9ddccd348fa1f66c2a6ad32b58fb7",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TRAIN120"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3476df853c23e61fa20e55078252c62b5f0543606fd6a667f2423c83617bef13",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b3b75f96d16e5eec4b56d043d3b4919444866f795e50012243d9ce3ec17bd0cf",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6fa9efceaa16ad70c15ae1a9de82153e7797be25126fa214005b091469a18ac2",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ab06737d6cc37f896aa40d43de5aa8f9c9eaa3c1e06570e9b12cd2021b7d398b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:31d265e7c40ebf655f06005ebd6f8cea97ab9b6670fe1d2f1e618d5bb6b5a39f",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2c61f10b30e0604fe68eec7f0b8e0a479b9935018315a7c8d154340d6236bc71",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0c21be2b9927e225824c97b7efd5300269ef0876c48124f4abe8e807046a8fec",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:25cd0288462fd3d777e5780a79ac7fedb706000b59b9a86d7c4685f6ddd38cb0",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ec229c4fe9f7be11ba820c70be9e771a2a3d4710d6b35d738069302e9eacc2ce",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:35d5022916433d8f1d481763d7028d05a748ee5a95306a15caddec9543da5e1e",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e055a65c5d9b7eb02e4eec9514c02d06ea342c710f491e999001593d3619e025",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3d78bddf448e391549175ff2c4c8724e2bd3cf011b0278708b46592d3f5f80b0",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9b26d396a6166d62b84de82de4c94842a03113112fb0d8e2799ff8affaf6bc1c",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:78afc25b5e950218caecef248a64cc2f97ba01e9a7d2671c6ee579bf9d923af1",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:818c531daaf0c9301ddc7b0ddb36a8a7a160b4fb94fd6111f9626f3f61a31501",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:df24dd5b5c45ae931d2f2c9bb7d77e71453b06acea1d0bac2a6eb2c00f100327",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4447c221ac364f66bff7c3618d01d3100543497a7fb0dfe9968eaea90a01fa70",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a55ea02c4ede3665e6e4c27e66424c4cd5c41dcf0ded566c6c5cebe9da42d225",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:dd10c457f21bca4d7837502c8f66183e0be5084c098500c5f8fcc9b402218726",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:745276c2d452b4d841c1287513b9b40cf6db3799e6d94a14f9330dcad492fb8e",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6e30bedfc63ffe837f91809bf12fba9a114559344502dd3fea3a31f8b1e72896",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b5f94bf1dd757f3f60bc6c1285da75bdbd229eb96cb6c33ac4485cc2d24d0bd4",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:738b31104d63e5936658001aa990c2e85765e4fffe621ad0f5a5415217facdff",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:7548ccfaf585c1da6f98f157e2d7a3f59d8a62fd201260450967fd2d2211f8ed",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:191fa7597e9f42cea665fcc038214202624e451498cb5b1f75d78470f88e9fa0",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.9968028886505635e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6a9391d7f94b02b85b4e6193a3df754678d2a0bafa42a37a6dfb9b06592bf4db",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:471b2cf874660194d726878c98a6f244eef1c2e55ba8bb6b1e85d64f1cc66303",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:bb51ae8304ff9078d2192a62f2c582740959e6a7107afe66101d2fdd59570807",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3b585683922e3b97b46fd0c4b274197d485dc05d09ef771370c22ba8ffa37b4b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ae4134c463036e7ec5946398002719b7978dcd886fcd481d4738e49ddbee17f8",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:255424538d42a83a05b807c7f068c91a9c160062cbd3cfd29e71553bb49a182f",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:942e010ac22cfd34b54b4cdcee9926098061007316c34fd5d267b051f48c85aa",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b6ed53a240d6fcfd26c306bcf85e3d8d89a1134f9353b6b1f86227e131c09477",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:daf894aae4cfc48629162d4642ae33d3c3e5427aa2a5cc6748e036089f155dbe",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:cb2245afee660274ab8cf713823fea1d0c902f3164a9b8eb84d37661491593e4",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:37e13a7d094271977a619d6cbaf63077ccfe62fce467f54646adb7bc7ee54a8e",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3652c217fe768df19673f17662bb0b21fdf748952002b81e006a29a4eb1b5625",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:745d3fb6decb7ed2be7eb25530029e5aaf7f795eb1114de047dceb909cb27d02",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:893f76fdfa15ee5b24064c42b2bd9ae095435635c794d2f229d712c9563d1a76",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2776f90973785ffb5be8d097032586aa689293a01c62f529a4cd11547ecd5901",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.4424906541753444e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:94fba748191932acb916e525452d26fb9827a08f75c09a98f1a0587d8bbcc35b",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5fc2241f02b344727ec90b25df4416329daf29b6c36a050ae912c4893dbb0bfb",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d951f41f6d13b3f1688784667864580035fad69baf848322c89202370d34e118",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:06b30148aadcf6d9e48c35faa31ae7f01ad0012899da1c26528ee19400936d05",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8411108f6a738f82579b507930ed286c097fe7d661f1dae820541b312ad1e547",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:002f04e44ec8675cf965fbc1dd1814ffaea1f43912966117f6b5bec2ee899d72",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a524d573e0e6e38691fc569bb9cf2e316c745cff148e768f9717dba8008749d9",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:126d6a783b5079585969571bae75f7249092c3f45048ecb07fe88ddb75c7df08",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:7858f314cd5fce1cdb3f74bed24b787ccd49ba52c76d9a770fd508e39df7b1af",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c01a90efee7681b6f891e5cdec0a18dbf014eee11f00316d857df2dc80c7354c",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:20816c192ec727c3fec59a66e71394045eeee07702d161d48037bfdec8ac1423",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3ab3c0b1ce1f8638dc0c066ae34468347334ad6892e5f3d21d89272e22236888",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:388d10ff26e19238f044116dc3f489e981c429cb128c0d7c735c0f6ca162e83a",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5753176b5d3d2358b9412e2825044924e0f160d7854a68690533c7553d373d69",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:af74f0cd22caf77116c0ab3c1948cbaef51d3693bdf9c61d6b292c6f2e8d6c2b",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:54d35f56f08f55a1df2576a32efcf64e971820673b8aef3df7ef0ef0f950ce98",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a97269a863fbc9c13213f188ddb92843fe0655536c296f8bc379386bed123b9b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.6629367034256575e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9dc670be09eba459322e450f0e6022f2eb84618d1d88aaeb4749c71230a7bb98",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d671e4d50413e64e9f8ebd019ba2a6912a09708ef7e0e20fb7e6c004722bdba1",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ae9a3076472de2433b2fc90e1cc167bc521f612acc1a251d712020a1b4dc8016",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4cca0eccf7eaf04e409d9aa82b4fbe779e6b085bb3d79cbcf637eb77318deed1",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8471b2a74c04ad8d07e8f68c5875a45ddf0036fb4c19b97ccc67c0c868bb69c4",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c75c1fe464ab824d8981fc3d03f0898a54565c9e5c3ecb4777d758e7813ad892",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:87d3bfaa9933b2c2969547404aa08fd8fae6e421793d4f7c9584364f115c7ecc",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9dd1b0488d8ee871e43db29705a2997b699e20d3a6084f30ae9178d3347c5718",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e266c7d6976f63e1fb7c6fed9a69bb47729264b450328ad7eb091c43f2602232",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5ee0b37a44a183d7985fb06df6fe206eff1ba3671e122001cef63173dc219137",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:49262787c7e600a4a6351bc9819ede6cb44f14354c69b31c4df9fceb52ea096c",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2b8cbf094de1ddec901583a2efb6955e31f00b321a551e94ceb3d8f22091f9ac",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:811ac796d61a950c410d451ae07c586c1e4054798dde53672e2ecd02bf1956aa",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:cc163ca71731d30fc32b432301882239f6b1b97f0ade0fa82f2c7d353dd5b7f7",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d2f209c231fddc322a3d2c1075b38b0f06de3ec5c5746c41792a60c0394e63db",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:439da9667a218f894a2337231245ef9c0bbcefe8e495a3a8bea09a8acb9eab25",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9bab1086a94ed7d5626b10c2fc2931134b1b8de97fde41853e0292fc11d8c5a2",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:eb1bab5a6f28fb8c24697d56197653a7c59074a6ea38060a4de247669d175b78",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8ae300699210c2970adfd9cd8a20e4e4d80840a59a1945ccee766958cf72dc1a",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d639df6e9daf7065cca4d275d01566e3d86bffbd6a0d64df9bef6c6ed439c8bb",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2d2276946d94cb77e1fc054122bb22ee140b492240613538b1bbe5eac1ce3aa8",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:931a629cf93372ee524ef13ad27a2b6b0d38c6ccf231fb9b2eef9c1e6e0caa8b",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.774758283725532e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:2c1dded7c70a492a192e77db6e3a204797e1851869f631b42a322064603c03c6",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:19820a6fc5793eca28a7f2b3aeefbfee1e316881090166ecdbefdcbe976ba2b6",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:57e3bf86fee1646b086d5cce47cfabf87c5e7e390f5906caf858977e3ab7c403",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f9473808ba31cf9e5f3fddd16fd0d897ff607fa74ac12a694bc6149ad6fdadea",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.552713678800501e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ee5d1c9bd904a92053dfa61b2970f146cdb69299b1cb8e2e4d446598804a3bb6",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:c5df2dbb7bab906b17af615688487b929681f543710b0cbd9e40ea81237f96f4",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:80e61bb941370af3da200a1822aae025857441e78c80dafa3fdf0902606b5ebf",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e508ef56310ae84f293f52b2b17c481e3080078ba680aff381f64dfa98527b24",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f0d5da3cc38421b3d30554208a7dac431802085318d62b1e9d5c8363db80229b",
+      "parity_summary": {
+        "prob_all_heads_diff": 5.551115123125783e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e874d48223ca09880eececc4c6ab6c26221d0a74d93fb55330303d37fa5bcdbe",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f7e02905a0043bd9af273e55e57e91df33dab47441ccbdcefaa4e40c37f71414",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "CAL90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d463fdec55566c779df926012f3cebc438c475137c9e0b44bafc07ad3d25cf37",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9868d5c3e0b228546fcdf68f5b616bd3368064ea2691026c05e70ba2d2c1d6d5",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:12c8ed492c423c9b6d1b4f5bf17570e5da18b9a6ccce74c4cb376c3869084b2b",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:8870a6ec9030cbaaa7ed07b20c11d70fea55c9874a0fd10a628fd6464e641b83",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5e398391ab8d77d768d98a23284856babf184c874d23d5a03703ad951cf0a1db",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a7c1d93b3e8659e5b6ae1735458d208cb48acc975c8a26e36ace1d3abd389e6e",
+      "parity_summary": {
+        "prob_all_heads_diff": 9.992007221626409e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:89f51105f110ecebeca4d7e01389050c877570d68f46d8cf27cf173bfa94be48",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0d7a2f53e844b613c87771433cf8c28fa7a333877944d1718bd8d54ccddb95de",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.2212453270876722e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:acb443194a43148306bd0a7af7805b6f7d21416562a185d58564f5a432136864",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d67c9597b09c3b6dee85cbb1708843e29ea378f3cdac3b5d06b3097836efc4a3",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:57501b315ddf5ab075ace961fe1c866e3013ca151b930d473647bc380ffccdc5",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:198be3ad748987c57fdda7a45a490f98cd05d10ba9c0c1cac6d08827dfb82086",
+      "parity_summary": {
+        "prob_all_heads_diff": 9.992007221626409e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1f2398d9712e3ae520ccf316271affc5377bba3ca46b19daed8279644818a62f",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:40f3fc757c4d0e8521304d022778a886d7ad7f79b8a2236158b4302f234e9e89",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b82fa12df348fc6c2389839ea56972be7cafa0bd503e25af32ec138be2cc9c08",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d4452c144a3993b7943171868e4f96f39dfa83408c3cd39434bc144d1ba931cf",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b160768fd853499db7551a05dfea21ed737f25591a33ce5dce7dc14efe514d39",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fe7d94ef38e6ad8c1db3555a43a11986939fc4fa124c13ddfbc30a9e7c6e36fe",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:7b04da516fa1896a93420c7223d4727d6ce3bc040ae107f6b16e1650c86c9188",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b5ddd0fad467db5ed77d1c7e9842f875abd781b36f91ac969810dc5c6fdbe592",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5759adf2537083ac9f0643ff423aa277264fd1ad91f04058499cb6f88de482c0",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:38290b8cef8aead12de4cf99eb608bbea279f17f86add0022c1cf6ae0824157f",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b3858a12ee5678f52810017bb41cf3e5b16ccd0f06d02bf8e429d826a68a9384",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:945950d630d8a0b4de9b0634959b714990a4acb649062272d67fdd0151e8aa03",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:588713c8ee74b636e59a6ba4abacf2b9990ab8e3cce2b9c62706bd904740027a",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:58bc14a0325910c2210ea77539107b7dcafdbbeed0c2589e6bf5df6ef7160731",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e0a232de6192fa4643dfbe0ef527b1df4fe78102a81d77721a17959bfd5d0ae1",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:29ba27b9ec5c90a93f6684ab0a668d45560d9a867d1b856666cd789b30e96ca6",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.4432899320127035e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a8037db5a6f19d7327939de593b9ea720cf75e7524dc21324e72b617ad77a9d7",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:990250313d256b766efb94a54f824cbe3d6be65a4c11e157673c226dfb023fe2",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:cbb6266dce823002b936d854e94d460bffcb59948b5b26e10dc7c42396b2af42",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:183b47dfbf8df951a3bf959c9b737e9d86743ed44fb581e572030ef4d1c8fecb",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:58b26bad519b30ec173ad818932b58fab217d3b1173dbfd624825389379c857e",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f9b087ce4ff162e4263d1e4ce03b1170002ccc674c09311919cd3ecf9b9a1b01",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:af38cec46cac44955e528e8d5581d3ea4a2201227a19333c778295ce6fcb57f7",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6c60150bd283c858ba695bac725ba68c86d9ff9f8f8b5746ea4374391683a9b5",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ff6c89259feaa3913946c3ae12131db49d806d3837a361d2b34f1bb3ec23a062",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.887379141862766e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:891ec9f47ee55cfe4c93d0f40edc916fa857ff16d57bbf939cd6a989b4f6530b",
+      "parity_summary": {
+        "prob_all_heads_diff": 7.771561172376096e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a89b04a7e8559cb8498dae98a02df72dd3b881f621a839ed0a0d897a9311e818",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b529fc3b113561b11dccca00b9545f1d0dcef8d7c51b17226254a5c89dd09c34",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fbc7649d55aa7b11331331ecb59185bda02e047167dbc1af23e444ec08fdc730",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:28b259fe3bc8ea09c1e59ad1fda0a6cd76ebed9120bf382b035e4dc8464c5bf1",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0b61fee78b4d0969492f259ca6c5d969197109d9bbb59a61eb5b18c1b30c0e68",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:fb0a322fa1be3ba699f6b29705895cd2ae11578d262b053f71449e1564504c5f",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f16f3ee1440ec538af3a8033a79218005570c03a41ac82f7497865010e7c327c",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:70f60789859dc11a28c241d15ac9f30b0407f3e1c6f38ef06abbca8ff7451c0f",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:808d60c59ab02acde24f513176d10276732952cf4ab1946a44a7be824675ab61",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:88a53bca333ad89a3a5f080bdc617b9dba538acd68524745baf868aeb7133c19",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a7ce74d19ec4c6e0ccfc267a0a9334cfa4c29a06ff6a75fa6415cf183f7c852d",
+      "parity_summary": {
+        "prob_all_heads_diff": 9.992007221626409e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6aceda3f3fef9e744b636db681e7d635bb9fd2a22b1c715b94cd4322c70bb139",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:cccc91594bd7138b587f8b6e5dee59ac2ec5cb52b7f0c2116a37fde0afb374e4",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:437e1d79d8495b0d4856c1299d03c24a410e48b0706effbd76bf2caca742b0a6",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1a01ae128683e7d2176d7ca41e7cae643700ead6f93b117dbc2ee5ed9f0742f1",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:835092d61bf89b3d43e1d0aa9d1d1fb62595f102ff814a36fe07e030128f8f19",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ec1c588340616bfd92b6d11a20fcf447165f61f30bf92839dbdea5d59791480e",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a456c2b0fa903dcd7b60b56cb387326f3a13a717252f274d8b4266130b93fe22",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d4e3950364b814ff5bf5f53736c8fc2b8926953ec659690d030491d06ba8bf2e",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5b1e0b72b0de5870b84c70c5446a6a7b101cb36562c9227ba43f351ec83e81ea",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ec4538d215a566e9a5583f140ea02f0a9869dd12c45f29d0775fe26d1064540e",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5bc41b4b94f1e2823c4daca7b7f56b3a12d4fac1664d5fa79ede316bb8763b89",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:787c090dfa67ff670075afc74ab1aa49450acfa8ca6edc3fa02b2fa4e4065362",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.3306690738754696e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:5ec2d4615125fc8b26078e50de63d10a9b06e73c2116443cda9be7761291ad99",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e13e731d344cbcff76bcd390ba94f4b99a41fe3a336ddf520761021908d75d7f",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a2275b19f9e73e37329aa93317555495540ba09edaaf758d073396efb0c5fc8e",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9083943358b776dffb7c35c059ac82819803b2550681beac0ccabbc5483325d8",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:30f5bf63977bccdff80b44e765d6f46e5fc4b9fd217e98d345de4c1d670a74e5",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:29eb9d1c2937554d2b7af354e3005b77f5c9c9be6c25a21540886a057311f300",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:b9f6641239abea6ed7efd89402d92e142dd534bfd7ab206983bfb0a32840acda",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:e812847fd4935d1c264e40665d844f50aebbb1534a04249b2b54a0290c2600d7",
+      "parity_summary": {
+        "prob_all_heads_diff": 9.43689570931383e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:ff2b4e9e43905a941389a416f0c09f3b4e32a96bcee5aa7d6e33414d92f1d84a",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d84a6d6eae409661191ff6bdb3b5154da17f89b3a8a270802a861f32354d2c1d",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.661338147750939e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:219e51c3e4f2579a818b9dc3fd0862bef7ef3abe9392a649ce3591b26ee72516",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:63243577cac147cfd82b4ed65638f6f82e483a1a9064d216aa85082ddbe21c5f",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.7763568394002505e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:6d633f69a40975288ba632b3131014c45c6fb55e37aae75c357d6b78d0038359",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:0a8093075e76b5ebf31c148680e0adc3a86f3c878548baa8c10eba1b10547606",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:d5157e46ad6211c47a793ebfc931e15cc038cfd294757ca8274c927352e99888",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.774758283725532e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:590fb7a03c4bc1751ed994b5cf31aa4b12db8f74c120359039e49277f1ae3839",
+      "parity_summary": {
+        "prob_all_heads_diff": 8.881784197001252e-16
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:f6bbc5bf4d89d6e10e4edd4a6016325b46fdb03c7fb81be5522dbf7c8e86792b",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a584b8a0f1418ae9cf1a5d6af5fd23050eeff15a7a3c65e1603d00ae97452325",
+      "parity_summary": {
+        "prob_all_heads_diff": 4.440892098500626e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:68c8928221e33c376f74703ccea67e70256fe7eaccb4de5f44382f0f1e84ed40",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.5543122344752192e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:4d3eec034187a7a8530e94d17c139a50dc2d285e5a210a46f90e2f4200659d5b",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.1086244689504383e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:9fcb354a0c2d33ad6fd3468b303ed2c425d3d8c7a838d9d92f5e337dd2fff2ab",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:925f20f0198c4e27f4980957d1badadae4cc2a4a217fed0c744990f4156c8923",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:29cd324915a0852503cdfdd50ff7b80a04e6e57fdee55b67e0f62811ecc5cb6c",
+      "parity_summary": {
+        "prob_all_heads_diff": 3.552713678800501e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:3b6f2ecada9c47dbb1e85ff572fa4bc38503f23eb03ccaef5a3f1749729388f8",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.1102230246251565e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:602a14798b55814b37be84d26f4c0c210803bd2421f05a813f8e772d56f06b14",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.9984014443252818e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:eeff5f2007839c3e836474e8cb6684f8eaf884f4239d43fcdee83fab409206b8",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.220446049250313e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:1dd7269fe884eef619bcb6a72f003779a078158dcac9ca72cc99bf7bbf40ef38",
+      "parity_summary": {
+        "prob_all_heads_diff": 2.6645352591003757e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:a28bb9fd93b9b57de33281dfe72320ec675f598cf6cc5a760310da69a3b6f3c4",
+      "parity_summary": {
+        "prob_all_heads_diff": 1.3322676295501878e-15
+      },
+      "static_role": "TEST90"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head_count": 31,
+      "item_id": "TAUR-Lab/MuSR:26e56531c5513c56e45e25d7c05d3da40bfa7d9de359c14defcab8876859e31e",
+      "parity_summary": {
+        "prob_all_heads_diff": 6.106226635438361e-16
+      },
+      "static_role": "TEST90"
+    }
+  ],
+  "phase_timings_s": {
+    "artifact_gates": {
+      "duration_s": 0.6351172192953527,
+      "end_s": 79.868786345236,
+      "start_s": 79.23366912594065
+    },
+    "cold_replay": {
+      "duration_s": 4.73640698287636,
+      "end_s": 79.23366912594065,
+      "start_s": 74.49726214306429
+    },
+    "compute": {
+      "duration_s": 2.7139355619437993,
+      "end_s": 5.539710090029985,
+      "start_s": 2.8257745280861855
+    },
+    "health_run": {
+      "duration_s": 94.44657159270719,
+      "end_s": 174.3153579379432,
+      "start_s": 79.868786345236
+    },
+    "input_load": {
+      "duration_s": 1.3857596879824996,
+      "end_s": 2.8257745280861855,
+      "start_s": 1.4400148401036859
+    },
+    "launch": {
+      "duration_s": 1.4400148401036859,
+      "end_s": 1.4400148401036859,
+      "start_s": 0.0
+    },
+    "owned_gates": {
+      "duration_s": 68.9575520530343,
+      "end_s": 74.49726214306429,
+      "start_s": 5.539710090029985
+    },
+    "publication": {
+      "duration_s": 1.618126407265663e-05,
+      "end_s": 174.31537411920726,
+      "start_s": 174.3153579379432
+    }
+  },
+  "prediction_references": {
+    "python": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/python.json",
+      "sha256": "sha256:7d7e8f4215c9b03eb0e09346a45b475f15fc7fd7d87cf1ccdb7110af76ab1e88"
+    },
+    "rust": {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965/native.json",
+      "sha256": "sha256:84b8f1bffbb91bb40dd3b633fbce7dac763def10aa72c1a5551d6027994eacc1"
+    }
+  },
+  "python_batch_s": 0.10758068040013313,
+  "random_seed": 10160,
+  "reproducibility_checksum": "sha256:86b847f9c6a0619af05af7637147c57c0d982b8743a6a3866d673fd1ebc9f810",
+  "rows": [
+    {
+      "decision_agreement_exact": true,
+      "head": "localized_contrastive_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 1.1102230246251565e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 9.992007221626409e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 3.885780586188048e-15,
+        "geoca_diff": 8.881784197001252e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.886579864025407e-15,
+        "slice_diff": 6.661338147750939e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "probability_length_rich",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.7755575615628914e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 2.220446049250313e-16,
+        "fst_cp_diff": 8.881784197001252e-16,
+        "geoca_diff": 2.1094237467877974e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 1.7763568394002505e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 6.661338147750939e-16,
+        "slice_diff": 8.881784197001252e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "combined_rich",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.6653345369377348e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 2.220446049250313e-16,
+        "fst_cp_diff": 2.1094237467877974e-15,
+        "geoca_diff": 1.1102230246251565e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 1.7763568394002505e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.220446049250313e-16,
+        "slice_diff": 1.3322676295501878e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "legacy_raw_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 3.1086244689504383e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 3.885780586188048e-15,
+        "geoca_diff": 1.3322676295501878e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 8.881784197001252e-16,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.7763568394002505e-15,
+        "slice_diff": 6.661338147750939e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "cgm_semantic_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.220446049250313e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 2.220446049250313e-16,
+        "geoca_diff": 3.3306690738754696e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 4.440892098500626e-16,
+        "sc_conformal_diff": 1.7763568394002505e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.220446049250313e-16,
+        "slice_diff": 4.440892098500626e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "cgm_prob_control",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 7.771561172376096e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 2.4424906541753444e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 3.9968028886505635e-15,
+        "slice_diff": 6.661338147750939e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "touckan_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 9.992007221626409e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 1.3322676295501878e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 9.992007221626409e-16,
+        "slice_diff": 6.661338147750939e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "spilled_energy_control",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.7755575615628914e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 8.881784197001252e-16,
+        "geoca_diff": 1.1102230246251565e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 5.551115123125783e-16,
+        "sc_conformal_diff": 1.5543122344752192e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.3322676295501878e-15,
+        "slice_diff": 1.3322676295501878e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "rank_gap_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.7755575615628914e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 8.881784197001252e-16,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 1.1102230246251565e-15,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.220446049250313e-16,
+        "slice_diff": 1.1102230246251565e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "hallufield_thermo_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 3.3306690738754696e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 2.220446049250313e-16,
+        "geoca_diff": 6.661338147750939e-16,
+        "hallufield_diff": 6.661338147750939e-16,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 1.7763568394002505e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.887379141862766e-15,
+        "slice_diff": 6.661338147750939e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "fes_proxy_energy",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 9.992007221626409e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 1.1102230246251565e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 1.3322676295501878e-15,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 4.440892098500626e-16,
+        "slice_diff": 1.3322676295501878e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "mmlu_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 5.551115123125783e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 5.551115123125783e-16,
+        "geoca_diff": 2.220446049250313e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.55351295663786e-15,
+        "slice_diff": 8.881784197001252e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "ragtruth_qa_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 6.661338147750939e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.220446049250313e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 2.1094237467877974e-15,
+        "geoca_diff": 2.1094237467877974e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.661338147750939e-16,
+        "sc_conformal_diff": 8.881784197001252e-16,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 8.673617379884035e-18,
+        "shift_jev_diff": 1.3322676295501878e-15,
+        "slice_diff": 7.105427357601002e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "ragtruth_summary_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 4.440892098500626e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.55351295663786e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 1.3322676295501878e-15,
+        "geoca_diff": 2.4424906541753444e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 1.5543122344752192e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 4.163336342344337e-17,
+        "shift_jev_diff": 4.440892098500626e-16,
+        "slice_diff": 8.881784197001252e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "ragtruth_data2txt_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 1.1102230246251565e-15,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.3322676295501878e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 2.220446049250313e-16,
+        "geoca_diff": 2.220446049250313e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 4.6629367034256575e-15,
+        "sc_conformal_diff": 2.6645352591003757e-14,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.7763568394002505e-15,
+        "slice_diff": 4.6629367034256575e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "ai2science_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.887379141862766e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 2.220446049250313e-15,
+        "geoca_diff": 2.55351295663786e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 2.6645352591003757e-15,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.887379141862766e-15,
+        "slice_diff": 2.6645352591003757e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "codeagent_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.7755575615628914e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 8.881784197001252e-16,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 6.217248937900877e-15,
+        "sc_conformal_diff": 2.6645352591003757e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.7763568394002505e-15,
+        "slice_diff": 6.217248937900877e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "truthfulqa_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 7.771561172376096e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 3.3306690738754696e-16,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 4.440892098500626e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.886579864025407e-15,
+        "slice_diff": 8.881784197001252e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "wiki_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 7.771561172376096e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 1.9984014443252818e-15,
+        "geoca_diff": 1.9984014443252818e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 2.220446049250313e-15,
+        "sc_conformal_diff": 1.0658141036401503e-14,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 7.771561172376096e-16,
+        "slice_diff": 2.220446049250313e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "acl_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 1.7763568394002505e-15,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 3.1086244689504383e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 1.2212453270876722e-15,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 3.9968028886505635e-15,
+        "sc_conformal_diff": 7.105427357601002e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.9984014443252818e-15,
+        "slice_diff": 3.9968028886505635e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "mmlupro_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 2.220446049250313e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.4424906541753444e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 2.220446049250313e-15,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 2.220446049250313e-15,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 5.551115123125783e-17,
+        "shift_jev_diff": 2.220446049250313e-16,
+        "slice_diff": 2.220446049250313e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "nlifever_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 4.440892098500626e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.3322676295501878e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 2.4424906541753444e-15,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 3.1086244689504383e-15,
+        "sc_conformal_diff": 3.552713678800501e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.55351295663786e-15,
+        "slice_diff": 3.1086244689504383e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "tool_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 7.771561172376096e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.3322676295501878e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 2.1094237467877974e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 2.220446049250313e-15,
+        "sc_conformal_diff": 7.993605777301127e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 1.1102230246251565e-16,
+        "shift_jev_diff": 1.887379141862766e-15,
+        "slice_diff": 4.440892098500626e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "readme_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 4.440892098500626e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.6653345369377348e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 6.661338147750939e-16,
+        "geoca_diff": 3.3306690738754696e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 4.440892098500626e-15,
+        "sc_conformal_diff": 5.329070518200751e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 2.220446049250313e-16,
+        "shift_jev_diff": 5.551115123125783e-16,
+        "slice_diff": 4.440892098500626e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "summ_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 3.3306690738754696e-16,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 5.551115123125783e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 8.881784197001252e-16,
+        "sc_conformal_diff": 1.1102230246251565e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 2.220446049250313e-16,
+        "slice_diff": 8.881784197001252e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "gsmplus_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 4.440892098500626e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.3322676295501878e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 1.3322676295501878e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 7.771561172376096e-16,
+        "sc_conformal_diff": 9.992007221626409e-16,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 2.117582368135751e-22,
+        "shift_jev_diff": 1.3322676295501878e-15,
+        "slice_diff": 7.771561172376096e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "prmbench_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 3.1086244689504383e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 1.2212453270876722e-15,
+        "geoca_diff": 1.5543122344752192e-15,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 1.9984014443252818e-15,
+        "sc_conformal_diff": 1.3322676295501878e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 1.1102230246251565e-16,
+        "shift_jev_diff": 1.9984014443252818e-15,
+        "slice_diff": 3.552713678800501e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "fever_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 4.440892098500626e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.6653345369377348e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 6.661338147750939e-16,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 4.440892098500626e-15,
+        "sc_conformal_diff": 3.552713678800501e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 6.661338147750939e-16,
+        "slice_diff": 4.440892098500626e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "qa_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 2.7755575615628914e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 8.881784197001252e-16,
+        "geoca_diff": 8.881784197001252e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 2.220446049250313e-15,
+        "sc_conformal_diff": 7.105427357601002e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 0.0,
+        "shift_jev_diff": 1.9984014443252818e-15,
+        "slice_diff": 2.220446049250313e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "dialogue_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 1.1102230246251565e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.7763568394002505e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 0.0,
+        "fst_cp_diff": 4.440892098500626e-16,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 1.1102230246251565e-16,
+        "sc_conformal_diff": 6.661338147750939e-16,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 5.551115123125783e-17,
+        "shift_jev_diff": 2.886579864025407e-15,
+        "slice_diff": 2.220446049250313e-16,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    },
+    {
+      "decision_agreement_exact": true,
+      "head": "general_localized_transfer",
+      "item_count": 300,
+      "parity_summary": {
+        "bbcrc_diff": 0.0,
+        "bcea_diff": 3.3306690738754696e-16,
+        "betting_ecrc_diff": 2.220446049250313e-16,
+        "cic_diff": 1.3322676295501878e-15,
+        "compcrc_diff": 0.0,
+        "cpr_diff": 1.1102230246251565e-16,
+        "fst_cp_diff": 2.55351295663786e-15,
+        "geoca_diff": 4.440892098500626e-16,
+        "hallufield_diff": 0.0,
+        "prob_all_heads_diff": 3.552713678800501e-15,
+        "sc_conformal_diff": 4.440892098500626e-15,
+        "scope_diff": 0.0,
+        "scrc_i_diff": 2.220446049250313e-16,
+        "shift_jev_diff": 2.7755575615628914e-15,
+        "slice_diff": 3.552713678800501e-15,
+        "tecp_diff": 0.0
+      },
+      "status": "completed"
+    }
+  ],
+  "run_date": "20261212",
+  "runner_identity": {
+    "cli": "scripts/experiments/experiment_10160_v855_musr_rust_parity.py",
+    "executable": "/home/ianblenke/github.com/ianblenke/carnot/.venv/bin/python",
+    "host": "icbfl1",
+    "pid": 3209395
+  },
+  "rust_binary_path": "/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_10160",
+  "rust_binary_reference": {
+    "path": "/home/ianblenke/github.com/ianblenke/carnot/target/release/contrastive_energy_10160",
+    "sha256": "sha256:7b8937df8004498da10eab011c406c0a12046ce83663f27c4fd1606d13759a66"
+  },
+  "rust_binary_sha256": "sha256:7b8937df8004498da10eab011c406c0a12046ce83663f27c4fd1606d13759a66",
+  "source_references": [
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10157_v855_musr_prospective_energy.json",
+      "sha256": "sha256:8925fb1292f058a6e2e1cc01366f945f5a5db8337919f10b15eb9922294a49b3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10157_v855_musr_prospective_energy/1797114524107782347/fitted_heads.json",
+      "sha256": "sha256:4d605b43a71be70694bd2bee9268e0df000f27dd206959f92e4a99299c56f897"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10157_v855_musr_prospective_energy/1797114524107782347/sealed_predictions.json",
+      "sha256": "sha256:58f79897da37d91fa7bf5378cd0e5f127f250820ae06f3a96ce287d61e40e62a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10146_v854_musr_admission.json",
+      "sha256": "sha256:2908cfb25c851d68f9ffc1563a214daf8a82b47432fb9962ea22057104488a34"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10141_v853_musr_cohort_authority.json",
+      "sha256": "sha256:e83212d35dc17da3dcfad12e3d44f6a23e7b6b426806c303627d13e181f8a564"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10135_v853_mmlu_prospective_energy.json",
+      "sha256": "sha256:4910146d0d50548e7c0da07fac104a6c0159d293094d565009dfb7128f382070"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10146_v854_musr_admission/1797099356686911837/full.json",
+      "sha256": "sha256:240dd29ca4b2258930c1ab91f5397aff3ece1f51e40a3bbc3db5a85f02ee9df0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10141_v853_musr_cohort_authority/invocations/1797084552254502864/public_roster.json",
+      "sha256": "sha256:675d41b00390b86bfb4ce40cce642b291436ce4b4ac98d09e07a5289e2035867"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10141_v853_musr_cohort_authority/invocations/1797084552254502864/role_seal.json",
+      "sha256": "sha256:29f97d42110246a80ee5ce72c91e1f0a7dbb2931ee82db56970a2712d61046cb"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10145_v854_musr_logits_a.json",
+      "sha256": "sha256:0b7a92abf840cf1b8f5ca49a9fe26d2bb8cdde06babe7715d16e3a24154c5771"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10145_v854_musr_logits_a/invocations/1797096919431157486/features.json",
+      "sha256": "sha256:c12e6dfcb71f96c699585116a358c418e31292b10d0719176b94799eccd1d564"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10135_v853_mmlu_prospective_energy/1797076208331195854/fitted_heads.json",
+      "sha256": "sha256:373f09f4970e8511494fed6710804fdda8e2f2a81b0f9ec1f23dec8e0688ac64"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10112_v851_ragtruth_qa_prospective_energy.json",
+      "sha256": "sha256:d2392374c3c682080a848c8f468929a05eac2aea85cff600a3e72eacff6f5ee4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10112_v851_ragtruth_qa_prospective_energy/1797032361561092292/fitted_heads.json",
+      "sha256": "sha256:edc7b12eae7c16c7ab75c7ed7c759b2df7026c242ea21ff9a898409c6982e8c1"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10098_v850_ragtruth_summary_prospective_energy.json",
+      "sha256": "sha256:d7d3b525e91da13c021bab3bfe48fad5aa85ac19c4fafad445750746260a8cf2"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10098_v850_ragtruth_summary_prospective_energy/1797002120781035772/fitted_heads.json",
+      "sha256": "sha256:9137450ddc0e60b9b879c2278005ab8c3943c3580c4634b144054b8774fc9731"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10084_v849_ragtruth_data2txt_prospective_energy.json",
+      "sha256": "sha256:c92d74b85d1988fd36ecd46aaf9c83c9b0b65ae9106b6c3d41e89d1d6ff442f0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10084_v849_ragtruth_data2txt_prospective_energy/1796972177583199674/fitted_heads.json",
+      "sha256": "sha256:c818374de4641eaaae97dac95635cecefa560b32ca420de06f30254313cc884a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10069_v848_ai2science_prospective_energy.json",
+      "sha256": "sha256:2a1fefb839291ac0407fc0f1aa5b19919fe569c1e5c9483cdd784f96788c7c24"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10069_v848_ai2science_prospective_energy/1796938909742719279/fitted_heads.json",
+      "sha256": "sha256:ccfc69bb112b02814379ef54211994b8c77124baf84b3b636b016a0b0ca397f3"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10040_v846_codeagent_prospective_energy.json",
+      "sha256": "sha256:45340dab735b6c518d020074878da4255ab923d3fd5fe405329d7d8a16bd43ec"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10040_v846_codeagent_prospective_energy/1796877365509905544/fitted_heads.json",
+      "sha256": "sha256:c7114ec2b0ac9064f284e07c3de730ecc467386deb9d313a5d3106990d370365"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10026_v845_truthfulqa_prospective_energy.json",
+      "sha256": "sha256:98afe89d201d6e46fab8fd6e480aae4a460c97b79ed18cca073e140aac8497c6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10026_v845_truthfulqa_prospective_energy/1796843472879289360/fitted_heads.json",
+      "sha256": "sha256:be03510e2436dc4a4517fb72088d1d62e5def52875a54582ffeba268c5340f83"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_10012_v844_wiki_prospective_energy.json",
+      "sha256": "sha256:95c724e0154111fb98469d5b8e50a9529feb3ccc1a2d8e498dbb9aa4ebd93695"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10012_v844_wiki_prospective_energy/1796813042526141220/fitted_heads.json",
+      "sha256": "sha256:e5b0b8421a7c5b8a0141157089d5e0fa79f37c13a4bb7bd3ee3441074c7fca42"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9987_v842_acl_prospective_energy.json",
+      "sha256": "sha256:4f34c1c2d5b5c4301df05375116a396083ac6e3307ad2287fd9795128ef230f4"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9987_v842_acl_prospective_energy/1796756594956490175/fitted_heads.json",
+      "sha256": "sha256:cf1d5d8c53783124d901d16c7a7e0a1bc53c4b8d271789ddb66662baab0d27fd"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9958_v840_mmlupro_prospective_energy.json",
+      "sha256": "sha256:5564f133af1104643b812570fc8d794255f317605d3e2d597dfe1dc0fb0a2c8c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9958_v840_mmlupro_prospective_energy/1796706252235170083/fitted_heads.json",
+      "sha256": "sha256:a479a708385f4857fe0e1fb65a045252c9ecead17e066e3d2d16d11efca1ab28"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9933_v838_nlifever_prospective_energy.json",
+      "sha256": "sha256:336196c8f8a574c567e585dd8bea1f0bc56b9edf3cbd9ca13f05862e1007f62c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9933_v838_nlifever_prospective_energy/1796664720317178809/fitted_heads.json",
+      "sha256": "sha256:4348103397d6a6ac2ba46d498a6dd72749d6f2809888d2a41f165c8f723d5842"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9920_v837_tool_prospective_energy.json",
+      "sha256": "sha256:76a0c1af8605edb7c839d3e8c1c072b2d41873e206a3434928c1bb26da3ec7d9"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9920_v837_tool_prospective_energy/1796637504468289706/fitted_heads.json",
+      "sha256": "sha256:0b1e27c988dfa4a5dd4300786a1f06b4992300cb6a37d29c081b0bb97e3cdde5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9907_v836_readme_prospective_energy.json",
+      "sha256": "sha256:6c22ae7a85657b94843afb5c8e52b1e819340248b918dbfab84750e4317d12a6"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9907_v836_readme_prospective_energy/1796611517177552328/fitted_heads.json",
+      "sha256": "sha256:8e583156709f5f104f2e90354b357bb45a1c759325552a04980f7152c2a3ae55"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9894_v835_summ_prospective_energy.json",
+      "sha256": "sha256:f76338b306abed9f4450b22324990574786a334d33fdfec4c8c11139a9fddf12"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9894_v835_summ_prospective_energy/1796585896922588933/fitted_heads.json",
+      "sha256": "sha256:47a86ffd6068e6c2404f1bc7c1ae544cf7a6fcc552e4b2c6cda33a93aefdbb0e"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9881_v834_gsmplus_prospective_energy.json",
+      "sha256": "sha256:6d33b9de43366db801d585558a7cdd25b214f1ec7be43cc3e0ca84452d3e0e1c"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9881_v834_gsmplus_prospective_energy/1796559821012798520/fitted_heads.json",
+      "sha256": "sha256:5a22ff84d1e8b8f955cd8e2268fbe3c3273a7d065c99878d0f55b961552811c5"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9868_v833_prmbench_prospective_energy.json",
+      "sha256": "sha256:b2e4586b63b935718be789a441ed7093ce8c7200daf905af3a9eb1ff96063d75"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9868_v833_prmbench_prospective_energy/1796533867551071079/fitted_heads.json",
+      "sha256": "sha256:56beb38035c0ed65e823648251adc744283f1b1eb7800f1d28ffad793d61df24"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9838_v831_fever_prospective_energy.json",
+      "sha256": "sha256:65a9104290c62c9c3d0983afcd3ccdd9ee96889ed52325ed41db66339ee2e830"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9838_v831_fever_prospective_energy/1796494898441490621/fitted_heads.json",
+      "sha256": "sha256:f32bbef049c95917b86ec2dd77c96732d20ef1602e764f7788b515ef0a378508"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9825_v830_qa_prospective_energy.json",
+      "sha256": "sha256:a0dbc712823fc547937a4f5e7b7722ae13c1520000a0bd2e27232dc0aecdcd2a"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9825_v830_qa_prospective_energy/1796466491082778180/fitted_heads.json",
+      "sha256": "sha256:acabf2deea71ca2187cf8af0d2e63a29f7d36ed5ab097bd057ddbd2582632246"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9812_v829_dialogue_prospective_energy.json",
+      "sha256": "sha256:78203e423bc103897e36db4a5fb3753d72a1c714702042a1357c57b1da33c711"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9812_v829_dialogue_prospective_energy/1796433749096818268/fitted_heads.json",
+      "sha256": "sha256:baa3c7efc77271ecff1467c293e63587726e4dae4b7dd96f92db53ac59a24ae0"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/experiment_9799_v828_prospective_contrastive_energy.json",
+      "sha256": "sha256:0070d4773bd0c21d769c082194e700b7fae1e43ad5389dc48829fd9f8f1f113d"
+    },
+    {
+      "path": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_9799_v828_prospective_contrastive_energy/1796400618128689260/fitted_heads.json",
+      "sha256": "sha256:7b66b8816849ab90675a7888bc5893ae0c230e64d7ee9ad3f1ef18e0b2c63107"
+    }
+  ],
+  "target_model": {
+    "hf_id": "unsloth/Qwen3.8-27B-GGUF",
+    "inference_invoked": false,
+    "sha256": "sha256:7e78da5d7e3ae28d178121f58646953305f3e5bd3cb46f4a75584e8b6c6fe169",
+    "weights_loaded_for_inference": false
+  },
+  "task_clock_reference": {
+    "clock": "time.monotonic",
+    "origin_s": 2418324.459816251,
+    "utc_origin": "2026-12-12T23:33:34.694266+00:00"
+  },
+  "task_id": "exp10160-musr-rust-parity",
+  "task_timestamps": {
+    "ended_at_utc": "2026-12-12T23:36:29.010991+00:00",
+    "started_at_utc": "2026-12-12T23:33:34.694266+00:00",
+    "wall_time_s": 174.31537411920726
+  },
+  "timing_scope": "CPU replay; native time includes startup and IO; descriptive only",
+  "unsafe_block_count": 0,
+  "verdict_class": "positive",
+  "verifier_is_oracle": false,
+  "work_directory": "/home/ianblenke/github.com/ianblenke/carnot/results/raw/experiment_10160_v855_musr_rust_parity/1797118417520092965"
+}
