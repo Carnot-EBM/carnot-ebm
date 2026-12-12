@@ -1,0 +1,58 @@
+{
+  "schema": "carnot.operational_retro.v64",
+  "milestone": "2026.12.852",
+  "generated_at": "2026-12-12T07:40:08Z",
+  "retro_type": "operational_full",
+  "total_wall_time_minutes": 110.4,
+  "experiments_completed": 9,
+  "compute_bound_experiments_count": 4,
+  "slowest_experiments": [
+    {
+      "experiment": "Exp10122: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 24.05,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10124: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 22.19,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10123: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-102",
+      "duration_minutes": 21.04,
+      "compute_bound": true
+    },
+    {
+      "experiment": "Exp10121: Prove PAIRED_METRIC_COLLAPSE-free, ULP-tie-safe, Kani-disciplined zero",
+      "duration_minutes": 13.48,
+      "compute_bound": false
+    },
+    {
+      "experiment": "Exp10117: Qualify 14-task V852 contract with read-only historical_contract_input",
+      "duration_minutes": 8.6,
+      "compute_bound": false
+    }
+  ],
+  "gpu_idle_on_compute_bound_tasks": false,
+  "reconstructed_from_disk_mtime": true,
+  "timing_integrity_mismatch": false,
+  "summary": "The milestone records 9 completed experiments over 110.4 minutes, including 4 compute-bound tasks. Exp10122 (24.05 minutes), Exp10124 (22.19 minutes), and Exp10123 (21.04 minutes) are the longest listed compute-bound experiments; their titles describe dual-pass collection, but the cause of their runtime is unknown. GPU utilization: no data available this milestone.",
+  "bottlenecks_identified": [
+    "The longest listed compute-bound work is the collection performed by Exp10122, Exp10124, and Exp10123; the supplied timing establishes their rank but does not isolate the source of delay.",
+    "Timing attribution is limited by disk-mtime reconstruction: there is no phase breakdown for model loading, inference, validation, or artifact writing. This limits diagnosis rather than proving overhead in any phase.",
+    "Compute-task GPU telemetry is unavailable, which prevents assessment of utilization efficiency. Concurrent model counts and runner identity are also absent, so a DualGPURunner engagement failure cannot be established."
+  ],
+  "improvements_suggested": [
+    "Write durable task timing receipts with monotonic spans for preparation, model loading, inference, validation, and artifact writing; use these receipts for future milestone timing.",
+    "Attach process-scoped GPU observations, concurrent model counts, and runner identity to compute-task receipts. Report missing monitoring as unknown, and treat synthesis-only GPU inactivity as expected.",
+    "Profile Exp10122, Exp10124, and Exp10123 collection phases, then test model-session or immutable preparation reuse only if repeated setup is measured. Verify equivalent collection outputs and compare elapsed time before claiming savings.",
+    "Check DualGPURunner engagement only when receipts show multiple models executing in parallel. A dual-pass title does not establish model concurrency; single-model execution can correctly use a single GPU."
+  ],
+  "top_3_highest_leverage_actions": [
+    "Instrument the slow collection path with durable phase timing so the next optimization targets a measured source of delay.",
+    "Restore task-linked GPU monitoring and record model concurrency plus runner selection to make utilization and parallel-runner checks answerable.",
+    "Use the phase measurements to run a bounded trial of compatible session or preparation reuse, retaining output checks and measured elapsed-time comparisons."
+  ],
+  "estimated_time_savings_pct": 0,
+  "meta_reflection": "Disk-mtime durations identify profiling priorities but cannot explain whether collection time was useful inference or avoidable overhead. The locked false GPU-idle value is preserved; absent monitoring does not establish efficient GPU use, and no concurrent-model evidence establishes a missed DualGPURunner invocation. The savings value is an unmeasured placeholder that credits no savings; research acceptance counts are also unavailable."
+}
