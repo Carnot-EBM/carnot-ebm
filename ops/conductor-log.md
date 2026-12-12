@@ -24605,3 +24605,4 @@ code |
 | 2026-12-12 19:01 UTC | Exp10151: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | GATE_BLOCK | gate-unsat(final): 1 of 2 gate(s) failed; first failure: exp10147-musr-prospective-energy.musr_static_predictions_ready_score (actual=0 == expected=1) |
 | 2026-12-12 19:03 UTC | Exp10152: Execute SHA256-authenticated, read-only | GATE_BLOCK | Pre-emptive skip: upstream retired (exp10149-musr-decision-audit, exp10150-musr-c2-complete-cost, exp10151-musr-rust-parity) |
 | 2026-12-12 19:21 UTC | Exp10153: Pre-seal 600 strictly unexposed length-m | OK | 91 passed, 1 warning in 13.02s |
+| 2026-12-12 19:33 UTC | Exp10154: Unconditionally reconcile all 12 V854 ou | OK | 124 passed, 1 warning in 20.10s |
