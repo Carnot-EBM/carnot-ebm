@@ -99866,3 +99866,124 @@ milestones:
       boundaries'
     deliverable: results/experiment_10102_v850_capstone.json
     result: OK
+- id: 2026.12.851
+  title: V850 12/14 Retained Triple Runtimes (Exp9774 C0, Exp9981 C3 & Exp10078 Zero-Shift C2) & 18-Source Transfer Heads
+    (Exp10098 RAGTruth/Summary through Exp9799 General), Clean Native Zero-Shift Chunked-1024 (C2) Complete-Service Cost Benchmark
+    with Real-Heads CPU Pre-Flight Parity (fixing Exp10092 KeyError + arXiv:2604.03345 KAN Hardware Complexity & 2611.23883
+    Distributed Ising Map), Clean ULP-Tie-Safe Kani-Disciplined 28-Head + 4-Token-Head Pure-Rust Parity (RAGTruth/Summary),
+    Third Zero-Shift C2 Span & High-Subtle Severity Authority (RAGTruth/QA, 600 Balanced Items, 47.1% >512 Tokens, 0 Overlap
+    vs 53 Rosters, 231 Subtle Sources, Completing All 3 RAGTruth Tasks), 3-Shard Zero-Shift C2 Logits & 600-Item Admission
+    with Top-5 Rank-Gap Attribution (arXiv:2612.12950) & RAG Retrieval-Coverage (arXiv:2610.22615), Sealed TEST180 Audit with
+    Rank-Gap (2612.12950) + Retrieval-Coverage Stratification (2610.22615) + CompCRC (2611.11114) + SCoRE + SCOPE + Severity-CTRC
+    + CFC-PAC + CAELUM + 3-Way Span-FDR + combined_rich Fusion, Cross-Task vs Cross-Family Shifted Self-Learning (RAGTruth/Summary
+    C2 vs HaluEval/qa C0 -> RAGTruth/QA C2), 19-Benchmark Zero-Singleton Cross-Runtime & Full-RAGTruth Synthesis (V828-V851,
+    N=5,120), and Victris v52 (CompCRC / Rank-Gap / RAG-Coverage / KAN-HW)
+  doc: openspec/change-proposals/research-roadmap-vNEXT.md
+  completed: '2026-12-12'
+  finding: See conductor log for per-experiment results.
+  tasks:
+  - id: exp10103-contract
+    title: 'Exp10103: Qualify 14-task V851 contract with read-only historical_contract_inputs.py (V780-V850 isolation), programmatic
+      on-disk SHA256 pins, nested anti-TAUTOLOGY & <10 MB primary-JSON guards, and retain 21 passed upstream scientific assets
+      (Exp9774 C0 + Exp9981 C3 + Exp10078 Zero-Shift C2 + all 18 transfer head authorities Exp10098 RAGTruth/Summary through
+      Exp9799 General) plus all 18 sealed audits, Exp10083/10085/10090/10091/10093/10097/10099/10100, and V850 Exp10102 lineage
+      (keeping Exp10092 and Exp10101 diagnostic-only)'
+    deliverable: results/experiment_10103_v851_contract.json
+    result: OK
+  - id: exp10104-ragtruth-qa-cohort-authority
+    title: 'Exp10104: Seal 600 strictly unexposed unique-source balanced RAGTruth/QA items (<=1024 Qwen3.8-27B tokens, ~47.1%
+      >512 tokens, 0 overlap vs 33 V823-V850 authorities across 53 rosters, Range-Checked Official-Holdout [5, 25] admitting
+      all 10 clean official test sources, TRAIN240/CAL180/TEST180, 3x200 shards, human spans + high-Subtle Evident/Subtle
+      vault + arXiv:2610.22615 lexical retrieval-coverage score)'
+    deliverable: results/experiment_10104_v851_ragtruth_qa_cohort_authority.json
+    result: OK
+  - id: exp10105-victris-compcrc-rankgap-ragcov-kanhw
+    title: 'Exp10105: Advance Victris FR-11 continuous self-learning to v52_exp10105 with CompCRC Multi-Stage Cascade Budget
+      Controller (arXiv:2611.11114), Top-k Rank-Gap Attribution Guard (arXiv:2612.12950), RAG Retrieval-Coverage Guard (arXiv:2610.22615),
+      KAN Hardware-Complexity Guard (arXiv:2604.03345), and 52-generation Conformal Elo under external 1000 ms reply budget
+      only'
+    deliverable: results/experiment_10105_v851_victris_compcrc_rankgap_ragcov_kanhw.json
+    result: OK
+  - id: exp10106-ragtruth-data2txt-c2-complete-cost
+    title: 'Exp10106: Benchmark Carnot''s FIRST qualified native Zero-Shift Chunked-1024 (C2: L_pad=1024 n_batch=512) complete-service
+      cost across 3 fresh GPU1 processes on 100 RAGTruth Data2txt TRAIN240 items with mandatory <2s Real-Heads CPU Pre-Flight
+      Parity Test (fixing Exp10092 KeyError, 600 live forwards, 0.0 drift, 100% parity vs Exp10084, shared-prep A/B 0.0 diff,
+      Amdahl ceiling & VRAM vs C3, adaptation overhead vs Exp10085, and Dec 2026 external HW/Rust map incl. arXiv:2604.03345
+      KAN complexity & 2611.23883 Distributed Ising)'
+    deliverable: results/experiment_10106_v851_ragtruth_data2txt_c2_complete_cost.json
+    result: OK
+  - id: exp10107-ragtruth-summary-rust-parity
+    title: 'Exp10107: Implement ULP-tie-safe, Kani-disciplined panic-free (2607.01504), zero-unsafe pure-Rust parity binary
+      crates/carnot-core/src/bin/contrastive_energy_10107.rs across all 510 RAGTruth/Summary items, 28 item heads, 4 token/span
+      heads (incl. arXiv:2612.12952 token_critical_attribution), SCoRE, SCOPE, Severity-CTRC, CFC-PAC, CAELUM, SCRC-I, BB-CRC,
+      BCEA, Betting e-CRC, SLICE, Pure-CAL150 FST-CP, and 3-way Span-FDR (<=1e-12, 0 unsafe)'
+    deliverable: results/experiment_10107_v851_ragtruth_summary_rust_parity.json
+    result: OK
+  - id: exp10108-ragtruth-qa-logits-a
+    title: 'Exp10108: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2: L_pad=1024 n_batch=512)
+      GPU1 logits & UTF-8 byte-offset token traces with top-5 rank-gap vectors (arXiv:2612.12950) for RAGTruth/QA Shard A
+      (nested shard_spec 0:200, 402 live forwards, 20 raw .npy pairs, sidecar atomic resume 0.0 diff, 0.0 spot-check error,
+      label_access_count=0, generated_tokens=0)'
+    deliverable: results/experiment_10108_v851_ragtruth_qa_logits_a.json
+    result: OK
+  - id: exp10109-ragtruth-qa-logits-b
+    title: 'Exp10109: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2: L_pad=1024 n_batch=512)
+      GPU1 logits & UTF-8 byte-offset token traces with top-5 rank-gap vectors (arXiv:2612.12950) for RAGTruth/QA Shard B
+      (nested shard_spec 200:400, 402 live forwards, 20 raw .npy pairs, sidecar atomic resume 0.0 diff, 0.0 spot-check error,
+      label_access_count=0, generated_tokens=0)'
+    deliverable: results/experiment_10109_v851_ragtruth_qa_logits_b.json
+    result: OK
+  - id: exp10110-ragtruth-qa-logits-c
+    title: 'Exp10110: Collect TAUTOLOGY-clean deterministic dual-pass Zero-Shift Chunked-1024 (C2: L_pad=1024 n_batch=512)
+      GPU1 logits & UTF-8 byte-offset token traces with top-5 rank-gap vectors (arXiv:2612.12950) for RAGTruth/QA Shard C
+      (nested shard_spec 400:600, 402 live forwards, 20 raw .npy pairs, sidecar atomic resume 0.0 diff, 0.0 spot-check error,
+      label_access_count=0, generated_tokens=0)'
+    deliverable: results/experiment_10110_v851_ragtruth_qa_logits_c.json
+    result: OK
+  - id: exp10111-ragtruth-qa-admission
+    title: 'Exp10111: Admit all 600 unexposed span- & high-Subtle severity-labeled RAGTruth/QA Zero-Shift C2 items across
+      Shards A/B/C (Exp10108-Exp10110), cold-recompute all 60 raw .npy pairs in float64 (diff<=1e-12), derive symmetric CGM
+      + Semantic/Spilled/CORTEX/GURI/SHARS/PACE/Yamada-Arase/CAELUM/Critical-Token (2612.12952)/Top-5 Rank-Gap (2612.12950)/Retrieval-Coverage
+      (2610.22615) features & UTF-8 token traces with zero label access, and publish hashed static/online/token views'
+    deliverable: results/experiment_10111_v851_ragtruth_qa_admission.json
+    result: OK
+  - id: exp10112-ragtruth-qa-prospective-energy
+    title: 'Exp10112: Fit and seal 29 prospective RAGTruth/QA item arms (10 in-domain + 19 unchanged zero-shot heads from
+      all 18 retained authorities Exp10098 RAGTruth/Summary through Exp9799 General) plus 5 token/span heads (adding arXiv:2612.12950
+      token_rank_gap_attribution alongside 2612.12952 token_critical_attribution) on TRAIN240/CAL180 with CompCRC (2611.11114),
+      SCoRE, SCOPE, Severity-CTRC, CFC-PAC, CAELUM, SCRC-I, BB-CRC, BCEA, Betting e-CRC, SLICE, Pure-CAL180 FST-CP, and 3-Way
+      Span-FDR'
+    deliverable: results/experiment_10112_v851_ragtruth_qa_prospective_energy.json
+    result: OK
+  - id: exp10113-ragtruth-qa-shifted-self-learning
+    title: 'Exp10113: Run TAUTOLOGY-clean causal delayed-block FR-11 shifted continuous self-learning (V850 RAGTruth/Summary
+      C2 same-family cross-task prior vs V830 HaluEval/qa C0 cross-family same-task prior -> RAGTruth/QA Zero-Shift C2 STREAM240,
+      8 delayed blocks of 30) with KAN-CL (2605.12306), non-interfering CompCRC (2611.11114) / Retrieval-Coverage (2610.22615)
+      / Rank-Gap (2612.12950) / CA-OCRC (2611.17059) / SCoRE / SCOPE / PACE shadows (0.0 diff), and real E2E-020 exit-73 recovery
+      (0.0 diff)'
+    deliverable: results/experiment_10113_v851_ragtruth_qa_shifted_self_learning.json
+    result: OK
+  - id: exp10114-ragtruth-qa-decision-audit
+    title: 'Exp10114: Authenticate Exp10112/Exp10113 seals, open Exp10104 RAGTruth/QA TEST180 labels, human spans & high-Subtle
+      Evident/Subtle severity vault once (N=180, 10,000 paired bootstrap draws, seed=10104, strictly <10 MB primary JSON via
+      hashed sidecars), auditing GAP-ORACLE-DISTINCT, combined_rich fusion, symmetric CGM, arXiv:2610.22615 Retrieval-Coverage
+      Tertiles, arXiv:2612.12950 Top-5 Rank-Gap Attribution vs 2612.12952 Critical-Token / Contrastive-Energy / Entropy, Evident
+      vs Subtle Severity, CompCRC (2611.11114) + full conformal suite, 3-way Span-FDR, 18-source transfer, and shifted self-learning'
+    deliverable: results/experiment_10114_v851_ragtruth_qa_decision_audit.json
+    result: OK
+  - id: exp10115-nineteen-benchmark-regime-synthesis
+    title: "Exp10115: Execute SHA256-authenticated, read-only 19-benchmark cross-domain, cross-runtime (C0 k=12 vs C3 k=4\
+      \ vs Zero-Shift C2 k=3 \u2014 zero runtime or Mycelium singletons, completing all 3 RAGTruth tasks), severity-aware\
+      \ (k=3), rank-gap/critical-token/span (k=7), CGM (k=8), & combined_rich incremental energy-fusion (k=17) synthesis (V828-V851,\
+      \ N=5,120 sealed TEST items, integrating Exp10100 RAGTruth/Summary, Exp10114 RAGTruth/QA, Exp10106 native C2 cost, Exp10093\
+      \ & Exp10107 pure-Rust parity, label_access_count=0)"
+    deliverable: results/experiment_10115_v851_nineteen_benchmark_regime_synthesis.json
+    result: OK
+  - id: exp10116-capstone
+    title: 'Exp10116: Unconditionally reconcile all 14 V851 outcomes (Exp10103-Exp10116), recompute stable G1-G4 publication
+      gate, preserve V789-V850 lineage read-only (historical_lineage_count=62), integrate Exp10105 Victris v52, Exp10106 native
+      C2 complete-service cost, Exp10107 RAGTruth/Summary 28-head + 4-token-head pure-Rust parity, Exp10114 RAGTruth/QA TEST180
+      audit, and Exp10115 19-benchmark synthesis (N=5,120), assert exact milestone/task_id/seed identity, enforce <10 MB primary
+      JSON, and freeze honest V852 continuation boundaries'
+    deliverable: results/experiment_10116_v851_capstone.json
+    result: OK
