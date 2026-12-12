@@ -24564,3 +24564,4 @@ code |
 | 2026-12-12 03:35 UTC | Exp10117: Qualify 14-task V852 contract with read- | OK | 299 passed, 1 warning in 314.04s (0:05:14) |
 | 2026-12-12 03:55 UTC | Exp10118: Seal 900 strictly unexposed unique-quest | OK | 96 passed, 1 warning in 15.93s |
 | 2026-12-12 04:11 UTC | Exp10119: Advance Victris FR-11 self-learning to v | OK | 96 passed, 1 warning in 17.67s |
+| 2026-12-12 04:28 UTC | Exp10120: Prove PAIRED_METRIC_COLLAPSE-free, ULP-t | OK | 97 passed, 1 warning in 62.85s (0:01:02) |
