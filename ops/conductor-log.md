@@ -24660,3 +24660,4 @@ code |
 | 2026-12-13 00:04 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9868_v833_prmbench_prospective_energy.json age-week 1: OPEN 7 days: C |
 | 2026-12-13 00:04 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9881_v834_gsmplus_prospective_energy.json age-week 1: OPEN 7 days: CL |
 | 2026-12-13 00:04 UTC | OPERATOR-ATTENTION: AUDIT_FINDING_UNTRIAGED | WARN | experiment_9897_v835_summ_complete_cost.json age-week 1: OPEN 7 days: CLAIM_OVER |
+| 2026-12-13 00:27 UTC | Exp10161: Collect TAUTOLOGY-clean deterministic du | OK | 101 passed, 1 warning in 195.27s (0:03:15) |
